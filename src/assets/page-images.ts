@@ -23,12 +23,12 @@ import treeColor from "#assets/pages/tree-color.webp";
 import treeLine from "#assets/pages/tree.webp";
 import wreathColor from "#assets/pages/wreath-color.webp";
 import wreathLine from "#assets/pages/wreath.webp";
+import gingerbreadHouseColorSample from "#assets/samples/gingerbread-house-color.webp";
+import gingerbreadHouseLineSample from "#assets/samples/gingerbread-house.webp";
 import sleighColorSample from "#assets/samples/sleigh-color.webp";
 import sleighLineSample from "#assets/samples/sleigh.webp";
-import snowmanColorSample from "#assets/samples/snowman-color.webp";
-import snowmanLineSample from "#assets/samples/snowman.webp";
-import treeColorSample from "#assets/samples/tree-color.webp";
-import treeLineSample from "#assets/samples/tree.webp";
+import treeFriendsColorSample from "#assets/samples/tree-friends-color.webp";
+import treeFriendsLineSample from "#assets/samples/tree-friends.webp";
 import { PageImage, SamplePage } from "#source/ebook.ts";
 
 export const pageImages: Readonly<Record<PageImage, PageImageSet>> = {
@@ -46,9 +46,12 @@ export const pageImages: Readonly<Record<PageImage, PageImageSet>> = {
   [PageImage.WREATH]: { color: wreathColor, line: wreathLine },
 };
 export const sampleImages: Readonly<Record<SamplePage, PageImageSet>> = {
+  [SamplePage.GINGERBREAD_HOUSE]: {
+    color: gingerbreadHouseColorSample,
+    line: gingerbreadHouseLineSample,
+  },
   [SamplePage.SLEIGH]: { color: sleighColorSample, line: sleighLineSample },
-  [SamplePage.SNOWMAN]: { color: snowmanColorSample, line: snowmanLineSample },
-  [SamplePage.TREE]: { color: treeColorSample, line: treeLineSample },
+  [SamplePage.TREE_FRIENDS]: { color: treeFriendsColorSample, line: treeFriendsLineSample },
 };
 
 export type PageImageSet = {

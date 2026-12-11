@@ -2,10 +2,10 @@ import { expect, test } from "vitest";
 import { copy, formatCopyText } from "#source/copy.ts";
 import { PricePhase, formattedPrice, phaseGroups, phaseTexts } from "#source/price-phase.ts";
 
-const ONE_REAL_TWENTY_FIVE_IN_CENTS = 125;
-const ONE_REAL_SIXTY_SIX_IN_CENTS = 166;
 const OFFER_PRICE_IN_CENTS = 1497;
 const REGULAR_PRICE_IN_CENTS = 1990;
+const THIRTY_ONE_CENTS = 31;
+const FORTY_ONE_CENTS = 41;
 
 test("the numeric prices match the prices in the copy", () => {
   expect(formattedPrice(OFFER_PRICE_IN_CENTS)).toBe(copy.text.price);
@@ -15,11 +15,11 @@ test("the numeric prices match the prices in the copy", () => {
 test("the price per page follows the price of each phase", () => {
   expect(phaseTexts.pricePerPage[PricePhase.OFFER]).toBe(
     formatCopyText(copy.text.pricePerPage, {
-      price: formattedPrice(ONE_REAL_TWENTY_FIVE_IN_CENTS),
+      price: formattedPrice(THIRTY_ONE_CENTS),
     }),
   );
   expect(phaseTexts.pricePerPage[PricePhase.REGULAR]).toBe(
-    formatCopyText(copy.text.pricePerPage, { price: formattedPrice(ONE_REAL_SIXTY_SIX_IN_CENTS) }),
+    formatCopyText(copy.text.pricePerPage, { price: formattedPrice(FORTY_ONE_CENTS) }),
   );
 });
 

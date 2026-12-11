@@ -23,7 +23,10 @@ import { PriceSize } from "#source/price-size.ts";
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 
-const offerSamples = [SamplePage.SLEIGH, SamplePage.SNOWMAN] as const;
+const offerSamples = [
+  SamplePage.GINGERBREAD_HOUSE,
+  SamplePage.TREE_FRIENDS,
+] as const;
 const perks = [
   { icon: IconName.DOWNLOAD, label: copy.text.perkDownload },
   { icon: IconName.PRINTER, label: copy.text.perkPrint },
@@ -37,7 +40,7 @@ const slides: ReadonlyArray<Slide> = [
   })),
   [
     {
-      image: sampleImages[SamplePage.TREE].color,
+      image: sampleImages[SamplePage.GINGERBREAD_HOUSE].color,
       label: copy.text.slideColorExample,
     },
   ],

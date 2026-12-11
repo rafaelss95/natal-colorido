@@ -67,7 +67,7 @@ export const copy = {
       "Você tem 7 dias para pedir o dinheiro de volta, sem precisar explicar o motivo.",
     faqGuaranteeQuestion: "E se eu não gostar ou precisar de ajuda?",
     faqPageCountAnswer:
-      "São {count} páginas, só com o contorno, prontas para pintar em qualquer ordem. As versões coloridas do site são ideias de cores.",
+      "São {count} desenhos só com o contorno, prontos para pintar em qualquer ordem. O PDF também traz um calendário do Advento, um certificado de artista e todos os desenhos já pintados, como ideias de cores.",
     faqPageCountQuestion: "Quantas páginas tem e como elas vêm?",
     faqPaymentLead: ". Formas de pagamento:",
     faqPaymentTiming:
@@ -114,10 +114,10 @@ export const copy = {
     offerLabelLastDays: "Últimos dias da oferta",
     offerSubtitle:
       "Livro de colorir com Crispim, a rena Rubi, o boneco Algodão e muito aconchego de Natal.",
+    pageGingerbreadHouse: "Casinha de biscoito",
     pageSleigh: "Crispim e Rubi no trenó",
-    pageSnowman: "Algodão, o boneco de neve",
     pageTitle: "Natal Colorido: livro de colorir de Natal em PDF",
-    pageTree: "Árvore com presentes",
+    pageTreeFriends: "Rubi e Algodão na árvore",
     paintOnScreen: "Pinte na tela",
     paintedDayLabel: "Dia {day}, já pintado",
     paymentMethods: "Pix, cartão de crédito ou boleto",

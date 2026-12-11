@@ -14,7 +14,7 @@ Parents and relatives of children from 2 to 8 who want a cheap activity for the 
 
 ## Product
 
-- 12 coloring pages in one PDF, sized for A4 paper
+- 48 coloring pages in one PDF, sized for A4 paper, with an Advent calendar, an artist certificate, and every page already colored as ideas
 - The child colors on paper from any printer, or on a tablet or phone in a drawing app
 - Three recurring characters: Santa (Crispim), the reindeer (Rubi), and the snowman
 - R$ 14,97 until December 24, then R$ 19,90

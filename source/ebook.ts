@@ -1,9 +1,9 @@
 import { copy } from "#source/copy.ts";
 
 export enum SamplePage {
+  GINGERBREAD_HOUSE = "gingerbread-house",
   SLEIGH = "sleigh",
-  SNOWMAN = "snowman",
-  TREE = "tree",
+  TREE_FRIENDS = "tree-friends",
 }
 
 export enum PageImage {
@@ -21,11 +21,11 @@ export enum PageImage {
   WREATH = "wreath",
 }
 
-const BOOK_PAGE_COUNT = 12;
+const BOOK_PAGE_COUNT = 48;
 export const samplePages = [
   { image: SamplePage.SLEIGH, title: copy.text.pageSleigh },
-  { image: SamplePage.SNOWMAN, title: copy.text.pageSnowman },
-  { image: SamplePage.TREE, title: copy.text.pageTree },
+  { image: SamplePage.GINGERBREAD_HOUSE, title: copy.text.pageGingerbreadHouse },
+  { image: SamplePage.TREE_FRIENDS, title: copy.text.pageTreeFriends },
 ] as const satisfies ReadonlyArray<SamplePageEntry>;
 
 export const ebook: Ebook = {
