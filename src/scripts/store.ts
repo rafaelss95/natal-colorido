@@ -27,7 +27,7 @@ const bookSideAttributes = [
   "data-under-left",
   "data-under-right",
 ] as const;
-const themeStorageKey = "natal-theme";
+const themeStorageKey = "theme";
 const store = requiredElement<HTMLElement>('[data-part="store"]');
 const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
 const themeToggle = requiredElement<HTMLButtonElement>('[data-part="theme-toggle"]');
