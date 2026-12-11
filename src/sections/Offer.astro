@@ -7,6 +7,7 @@ import EbookCover from "#components/EbookCover.astro";
 import Icon from "#components/Icon.astro";
 import Pending from "#components/Pending.astro";
 import Price from "#components/Price.astro";
+import Scarcity from "#components/Scarcity.astro";
 import ValueOrPending from "#components/ValueOrPending.astro";
 import { ButtonVariant } from "#source/button-variant.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
@@ -99,15 +100,11 @@ type Slide = {
         <div class="price-line">
           <Price size={PriceSize.OFFER} />
           <span class="price-tag">
-            <Icon
-              class="gold-icon"
-              name={IconName.SPARKLES}
-              size={IconSize.MEDIUM}
-            />
+            <Icon isGold name={IconName.SPARKLES} size={IconSize.MEDIUM} />
             {copy.text.digitalBook}
           </span>
         </div>
-        <p class="scarcity">{copy.text.scarcity}</p>
+        <Scarcity />
         <ul class="perks">
           <li class="perk">
             <Icon

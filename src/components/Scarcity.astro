@@ -1,0 +1,25 @@
+---
+import { copy } from "#source/copy.ts";
+
+type Props = {
+  isOnDarkBackground?: boolean;
+};
+
+const { isOnDarkBackground = false } = Astro.props;
+---
+<p class:list={["scarcity", { "scarcity-on-dark": isOnDarkBackground }]}>
+  {copy.text.scarcity}
+</p>
+<style>
+  .scarcity {
+    color: var(--natal-text-soft);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    margin: 0;
+    max-width: 28rem;
+  }
+
+  .scarcity-on-dark {
+    color: color-mix(in oklab, var(--natal-snow) 75%, transparent);
+  }
+</style>

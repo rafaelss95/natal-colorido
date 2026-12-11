@@ -92,10 +92,6 @@ svg {
   display: none !important;
 }
 
-[data-pending] {
-  visibility: hidden;
-}
-
 ::-webkit-scrollbar {
   height: 0.5rem;
   width: 0.5rem;
@@ -216,10 +212,6 @@ svg {
   }
 }
 
-.gold-icon {
-  color: var(--natal-gold);
-}
-
 .art {
   display: block;
   height: auto;
@@ -274,40 +266,9 @@ svg {
   text-decoration: line-through;
 }
 
-.scarcity {
-  color: var(--natal-text-soft);
-  font-size: 0.875rem;
-  line-height: 1.4;
-  margin: 0;
-  max-width: 28rem;
-}
-
-.float {
-  animation: float 5s ease-in-out infinite;
-  transform: rotate(var(--float-rotate, 0deg));
-}
-
-.float-card {
-  background-color: var(--paper-white);
-  border-radius: 0.75rem;
-  overflow: hidden;
-  padding: 0.375rem;
-}
-
 @keyframes fade-in {
   from {
     opacity: 0;
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--float-rotate, 0deg));
-  }
-
-  50% {
-    transform: translateY(-0.625rem) rotate(calc(var(--float-rotate, 0deg) + 1.5deg));
   }
 }
 
@@ -320,10 +281,5 @@ svg {
   .reveal,
   .reveal-item {
     transition-property: opacity;
-  }
-
-  .float {
-    animation: none;
-    transform: none;
   }
 }

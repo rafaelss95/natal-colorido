@@ -1,12 +1,14 @@
 ---
-import { Image } from "astro:assets";
 import { pageImages } from "#assets/page-images.ts";
 import BuyButton from "#components/BuyButton.astro";
+import FloatCard from "#components/FloatCard.astro";
 import Icon from "#components/Icon.astro";
 import Price from "#components/Price.astro";
+import Scarcity from "#components/Scarcity.astro";
 import { ButtonVariant } from "#source/button-variant.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
 import { PageImage } from "#source/ebook.ts";
+import { FloatCardVariant } from "#source/float-card-variant.ts";
 import { IconName, IconSize } from "#source/icons.ts";
 import { PriceSize } from "#source/price-size.ts";
 import { starPath } from "#source/star-path.ts";
@@ -62,7 +64,11 @@ const pills = [
         <ul class="final-pills">
           {pills.map((pill) => (
             <li class="final-pill">
-              <Icon class="gold-icon" name={pill.icon} size={IconSize.MEDIUM} />
+              <Icon
+                class="final-pill-icon"
+                name={pill.icon}
+                size={IconSize.MEDIUM}
+              />
               {pill.label}
             </li>
           ))}
@@ -71,59 +77,34 @@ const pills = [
           <div class="tight-lines">
             <p class="final-price-label">{copy.text.christmasOfferLabel}</p>
             <Price size={PriceSize.FINAL} />
-            <p class="scarcity scarcity-final">{copy.text.scarcity}</p>
+            <Scarcity isOnDarkBackground />
           </div>
           <BuyButton variant={ButtonVariant.FULL} />
         </div>
       </div>
       <div aria-hidden="true" class="final-visual">
-        <div class="final-float final-float-left float">
-          <div class="float-card float-card-final">
-            <Image
-              alt=""
-              class="art"
-              loading="eager"
-              src={pageImages[PageImage.RUBI].line}
-            />
-          </div>
-        </div>
-        <div class="final-float final-float-right float">
-          <div class="float-card float-card-final">
-            <Image
-              alt=""
-              class="art"
-              loading="eager"
-              src={pageImages[PageImage.SLEIGH].color}
-            />
-          </div>
-        </div>
-        <div class="final-float final-float-center float">
-          <div class="float-card float-card-final float-card-ring">
-            <Image
-              alt=""
-              class="art"
-              loading="eager"
-              src={pageImages[PageImage.CRISPIM].color}
-            />
-          </div>
-        </div>
+        <FloatCard
+          class="final-float final-float-left"
+          image={pageImages[PageImage.RUBI].line}
+          variant={FloatCardVariant.FINAL}
+        />
+        <FloatCard
+          class="final-float final-float-right"
+          image={pageImages[PageImage.SLEIGH].color}
+          variant={FloatCardVariant.FINAL}
+        />
+        <FloatCard
+          class="final-float final-float-center"
+          image={pageImages[PageImage.CRISPIM].color}
+          variant={FloatCardVariant.RING}
+        />
       </div>
     </div>
   </div>
 </section>
 <style>
-  .scarcity-final {
-    color: color-mix(in oklab, var(--natal-snow) 75%, transparent);
-  }
-
-  .float-card-final {
-    box-shadow: 0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 0.25);
-  }
-
-  .float-card-ring {
-    box-shadow:
-      0 0 0 0.25rem color-mix(in oklab, var(--natal-gold) 60%, transparent),
-      0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 0.25);
+  [data-pending] {
+    visibility: hidden;
   }
 
   .final-section {
@@ -245,7 +226,7 @@ const pills = [
     margin-top: 1.5rem;
   }
 
-  .final-pill .gold-icon {
+  .final-pill .final-pill-icon {
     color: color-mix(in oklab, var(--natal-gold) 42%, var(--natal-snow));
   }
 

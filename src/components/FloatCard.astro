@@ -1,0 +1,67 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import type { FloatCardVariant } from "#source/float-card-variant.ts";
+
+type Props = {
+  class?: string;
+  image: ImageMetadata;
+  variant: FloatCardVariant;
+};
+
+const { class: className, image, variant } = Astro.props;
+---
+<div class:list={["float", className]}>
+  <div class:list={["float-card", `float-card-${variant}`]}>
+    <Image alt="" class="art" loading="eager" src={image} />
+  </div>
+</div>
+<style>
+  .float {
+    animation: float 5s ease-in-out infinite;
+    transform: rotate(var(--float-rotate, 0deg));
+  }
+
+  .float-card {
+    background-color: var(--paper-white);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    padding: 0.375rem;
+  }
+
+  .float-card-final {
+    box-shadow: 0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 0.25);
+  }
+
+  .float-card-hero {
+    box-shadow:
+      0 0 0 0.0625rem rgb(0 0 0 / 0.05),
+      0 1.25rem 1.5625rem -0.3125rem rgb(0 0 0 / 0.1),
+      0 0.5rem 0.625rem -0.375rem rgb(0 0 0 / 0.1);
+  }
+
+  .float-card-ring {
+    box-shadow:
+      0 0 0 0.25rem color-mix(in oklab, var(--natal-gold) 60%, transparent),
+      0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 0.25);
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--float-rotate, 0deg));
+    }
+
+    50% {
+      transform: translateY(-0.625rem)
+        rotate(calc(var(--float-rotate, 0deg) + 1.5deg));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .float {
+      animation: none;
+      transform: none;
+    }
+  }
+</style>
