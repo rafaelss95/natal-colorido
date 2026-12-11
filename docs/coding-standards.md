@@ -98,6 +98,8 @@ Style elements with classes or element selectors. Do not style an id selector. A
 
 Use CSS custom properties for colors and fonts. A hex color lives only in a style sheet. Every custom property in use is declared.
 
+Inside a flex or grid container, space the items with `gap`, not margins. Margins stay for a text stack whose spacing changes from line to line, for an optical nudge such as aligning an icon with the first line of text, and for an intentional overlap.
+
 Use `rem` for lengths, including borders. Do not use `px`. Use `em` only for `letter-spacing`, where the spacing follows the font size.
 
 Name breakpoints with `@custom-media` and use those names in `@media`. Do not write a raw width in a media query.
