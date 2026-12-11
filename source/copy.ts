@@ -47,6 +47,7 @@ export const copy = {
     detailPayment: "Formas de pagamento",
     detailPrice: "Preço",
     detailPrintSize: "Tamanho de impressão",
+    detailsSummary: "Ficha do livro",
     discountOff: "OFF",
     discountPercent: "{percent}%",
     ebookTitle: "Natal Colorido",
@@ -91,8 +92,7 @@ export const copy = {
     finalFlowPaint: "Pinte",
     finalText: "Crispim, Rubi, Algodão e muito aconchego para colorir do seu jeito.",
     finalTitle: "Um Natal para colorir, no seu tempo",
-    footerText:
-      "Livro de colorir 100% digital: baixe, imprima ou pinte em um dispositivo compatível.",
+    footerText: "Livro de colorir 100% digital. Baixe, imprima ou pinte.",
     forWhomEyebrow: "Para a família",
     forWhomTitle: "Para colorir em casa",
     freePageFileName: "natal-colorido-pagina-gratis.pdf",
@@ -195,7 +195,7 @@ export const copy = {
     shareCopyLabel: "Copiar link",
     shareImageAlt:
       "Capa do livro Natal Colorido ao lado de páginas do Crispim e da Rubi para colorir",
-    shareLabel: "Compartilhe com a família",
+    shareLabel: "Compartilhe com quem vai gostar",
     shareMessage: "Achei este livro de colorir de Natal para as crianças: {url}",
     shareTitle: "Natal Colorido, livro de colorir digital",
     shareWhatsAppLabel: "Compartilhar no WhatsApp",
