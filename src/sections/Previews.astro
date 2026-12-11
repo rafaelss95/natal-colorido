@@ -1,16 +1,14 @@
 ---
 import { Image } from "astro:assets";
-import { pageImages, sampleImages } from "#assets/page-images.ts";
+import { sampleImages } from "#assets/page-images.ts";
 import BuyButton from "#components/BuyButton.astro";
-import Icon from "#components/Icon.astro";
 import PageZoom from "#components/PageZoom.astro";
 import SectionHeading from "#components/SectionHeading.astro";
 import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
 import { ButtonVariant } from "#source/button-variant.ts";
 import { ButtonWidth } from "#source/button-width.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
-import { PageImage, ebook, samplePages } from "#source/ebook.ts";
-import { IconName, IconSize } from "#source/icons.ts";
+import { ebook, samplePages } from "#source/ebook.ts";
 
 const pageCount = ebook.pageCount ?? samplePages.length;
 ---
@@ -98,32 +96,7 @@ const pageCount = ebook.pageCount ?? samplePages.length;
             })}
           </p>
           <p class="sample-more-text">{copy.text.samplesMoreText}</p>
-          <BuyButton
-            label={copy.text.samplesMoreBuy}
-            variant={ButtonVariant.COMPACT}
-            width={ButtonWidth.FULL}
-          />
-        </li>
-        <li class="sample-card sample-free">
-          <div class="page-art">
-            <Image
-              alt=""
-              class="page-photo"
-              loading="lazy"
-              quality={ART_IMAGE_QUALITY_PERCENT}
-              src={pageImages[PageImage.RUBI].line}
-            />
-          </div>
-          <p class="sample-free-title">{copy.text.freePageTitle}</p>
-          <a
-            class="free-page"
-            data-part="free-page"
-            download={copy.text.freePageFileName}
-            href="/free-page.pdf"
-          >
-            <Icon name={IconName.DOWNLOAD} size={IconSize.MEDIUM} />
-            {copy.text.freePageLabel}
-          </a>
+          <BuyButton variant={ButtonVariant.COMPACT} width={ButtonWidth.FULL} />
         </li>
       </ul>
       <p class="sample-note">
@@ -139,27 +112,6 @@ const pageCount = ebook.pageCount ?? samplePages.length;
   import "#scripts/preview-mode.ts";
 </script>
 <style>
-  .free-page {
-    align-items: center;
-    border-radius: 624.9375rem;
-    box-shadow: 0 0 0 0.0625rem
-      color-mix(in oklab, var(--pine-ink) 40%, transparent);
-    color: var(--pine-ink);
-    display: inline-flex;
-    font-size: 0.875rem;
-    font-weight: 600;
-    gap: 0.375rem;
-    min-height: 2.5rem;
-    padding-inline: 1rem;
-    transition: background-color 0.15s var(--ease-standard);
-  }
-
-  .free-page:hover {
-    @media (hover: hover) {
-      background-color: var(--card-background);
-    }
-  }
-
   .page-art {
     aspect-ratio: 4 / 5;
     display: flex;
@@ -278,22 +230,6 @@ const pageCount = ebook.pageCount ?? samplePages.length;
     flex-direction: column;
     gap: 0.5rem;
     padding: 0.75rem;
-  }
-
-  .sample-free {
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .sample-free .page-art {
-    width: 70%;
-  }
-
-  .sample-free-title {
-    color: var(--book-ink);
-    font-family: var(--font-festive);
-    font-size: 1.125rem;
-    font-weight: 600;
   }
 
   .sample-grid {

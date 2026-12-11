@@ -1,9 +1,6 @@
 import { copy } from "#source/copy.ts";
 
 export enum SamplePage {
-  CRISPIM = "crispim",
-  ELF = "elf",
-  NATIVITY = "nativity",
   SLEIGH = "sleigh",
   SNOWMAN = "snowman",
   TREE = "tree",
@@ -26,10 +23,7 @@ export enum PageImage {
 
 const BOOK_PAGE_COUNT = 12;
 export const samplePages = [
-  { image: SamplePage.CRISPIM, title: copy.text.pageCrispim },
   { image: SamplePage.SLEIGH, title: copy.text.pageSleigh },
-  { image: SamplePage.ELF, title: copy.text.pageElf },
-  { image: SamplePage.NATIVITY, title: copy.text.pageNativity },
   { image: SamplePage.SNOWMAN, title: copy.text.pageSnowman },
   { image: SamplePage.TREE, title: copy.text.pageTree },
 ] as const satisfies ReadonlyArray<SamplePageEntry>;
@@ -40,7 +34,7 @@ export const ebook: Ebook = {
   deliveryMethod: copy.text.deliveryMethod,
   offerPriceInCents: 1497,
   pageCount: BOOK_PAGE_COUNT,
-  paymentMethods: copy.text.paymentPix,
+  paymentMethods: copy.text.paymentMethods,
   printSize: copy.text.printSize,
   regularPriceInCents: 1990,
   supportEmail: "rafaelsantana3095@gmail.com",

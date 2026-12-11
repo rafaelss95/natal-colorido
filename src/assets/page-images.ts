@@ -23,12 +23,6 @@ import treeColor from "#assets/pages/tree-color.webp";
 import treeLine from "#assets/pages/tree.webp";
 import wreathColor from "#assets/pages/wreath-color.webp";
 import wreathLine from "#assets/pages/wreath.webp";
-import crispimColorSample from "#assets/samples/crispim-color.webp";
-import crispimLineSample from "#assets/samples/crispim.webp";
-import elfColorSample from "#assets/samples/elf-color.webp";
-import elfLineSample from "#assets/samples/elf.webp";
-import nativityColorSample from "#assets/samples/nativity-color.webp";
-import nativityLineSample from "#assets/samples/nativity.webp";
 import sleighColorSample from "#assets/samples/sleigh-color.webp";
 import sleighLineSample from "#assets/samples/sleigh.webp";
 import snowmanColorSample from "#assets/samples/snowman-color.webp";
@@ -52,9 +46,6 @@ export const pageImages: Readonly<Record<PageImage, PageImageSet>> = {
   [PageImage.WREATH]: { color: wreathColor, line: wreathLine },
 };
 export const sampleImages: Readonly<Record<SamplePage, PageImageSet>> = {
-  [SamplePage.CRISPIM]: { color: crispimColorSample, line: crispimLineSample },
-  [SamplePage.ELF]: { color: elfColorSample, line: elfLineSample },
-  [SamplePage.NATIVITY]: { color: nativityColorSample, line: nativityLineSample },
   [SamplePage.SLEIGH]: { color: sleighColorSample, line: sleighLineSample },
   [SamplePage.SNOWMAN]: { color: snowmanColorSample, line: snowmanLineSample },
   [SamplePage.TREE]: { color: treeColorSample, line: treeLineSample },
