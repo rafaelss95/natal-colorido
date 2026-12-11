@@ -8,6 +8,7 @@ import Scarcity from "#components/Scarcity.astro";
 import SectionHeading from "#components/SectionHeading.astro";
 import WhatsAppIcon from "#components/WhatsAppIcon.astro";
 import { ButtonVariant } from "#source/button-variant.ts";
+import { ButtonWidth } from "#source/button-width.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
 import { PageImage } from "#source/ebook.ts";
 import { FloatCardVariant } from "#source/float-card-variant.ts";
@@ -67,16 +68,9 @@ const pills = [
             size={HeadingSize.EXTRA_LARGE}
             title={copy.text.finalTitle}
           >
-            <p
-              class="final-eyebrow"
-              data-part="final-eyebrow"
-              data-pending
-              slot="eyebrow"
-            >
+            <p class="final-eyebrow" slot="eyebrow">
               <span aria-hidden="true" class="final-dot" />
-              <span data-part="final-eyebrow-text">
-                {formatCopyText(copy.text.finalCountdownMany, { days: "00" })}
-              </span>
+              {copy.text.finalEyebrow}
             </p>
             {copy.text.finalText}
           </SectionHeading>
@@ -98,7 +92,10 @@ const pills = [
               <Price size={PriceSize.FINAL} />
               <Scarcity isOnDarkBackground />
             </div>
-            <BuyButton variant={ButtonVariant.FULL} />
+            <BuyButton
+              variant={ButtonVariant.FULL}
+              width={ButtonWidth.FULL_ON_PHONE}
+            />
           </div>
           <a
             class="family-share"
@@ -134,9 +131,6 @@ const pills = [
     </div>
   </div>
 </section>
-<script>
-  import "#scripts/final-eyebrow.ts";
-</script>
 <style>
   .family-share {
     align-items: center;
@@ -207,7 +201,6 @@ const pills = [
   }
 
   .final-dot {
-    animation: blink-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     background-color: var(--gold);
     border-radius: 624.9375rem;
     height: 0.375rem;
@@ -336,16 +329,6 @@ const pills = [
 
     @media (--tablet-screen) {
       height: 20rem;
-    }
-  }
-
-  [data-pending] {
-    visibility: hidden;
-  }
-
-  @keyframes blink-soft {
-    50% {
-      opacity: 0.5;
     }
   }
 </style>

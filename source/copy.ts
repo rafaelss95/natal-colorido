@@ -75,9 +75,7 @@ export const copy = {
       "Pode! Em um dispositivo compatível, abra o arquivo em um aplicativo que permita desenhar ou fazer anotações. Com uma caneta digital, a experiência fica ainda mais gostosa.",
     faqScreenQuestion: "Posso colorir no tablet ou no celular?",
     faqTitle: "Tudo o que você precisa saber antes de comprar",
-    finalCountdownMany: "Faltam {days} dias para o Natal",
-    finalCountdownOne: "Falta 1 dia para o Natal",
-    finalCountdownToday: "Hoje é Natal!",
+    finalEyebrow: "Receba na hora e pinte hoje",
     finalText: "Crispim, Rubi, Algodão e muito aconchego para colorir do seu jeito.",
     finalTitle: "Um Natal para colorir, no seu tempo",
     footerText:
