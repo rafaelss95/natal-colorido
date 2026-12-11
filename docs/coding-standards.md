@@ -12,11 +12,19 @@ Write code, file names, test titles, docs, commits, and logs in American English
 
 Use `color`, not `colour`. Use `center`, not `centre`. Use `gray`, not `grey`. Use `-ize`, not `-ise`. Use `behavior`, not `behaviour`. Use `canceled`, not `cancelled`. Use `catalog`, not `catalogue`. Use `favorite`, not `favourite`. Use `license`, not `licence`.
 
-Text shown to visitors lives in `source/copy.ts` and may be Portuguese. Every other file stays in English.
+Text shown to visitors lives in `source/copy.ts` and may be Portuguese. Route files in `src/pages`, their dynamic segments, and the URLs they publish are Portuguese too. Everything else stays in English.
 
 Do not abbreviate names. Write `configuration`, not `config`. Write `maximum` and `minimum`, not `max` and `min`. The allowed abbreviations are `alt`, `css`, `faq`, `href`, `html`, `id`, `json`, `og`, `src`, and `url`.
 
 Do not use an em dash in prose. Do not use a semicolon in prose. Do not use bold or capitals for emphasis in the middle of a sentence. Use a period or a comma and start a new sentence when you need a break.
+
+## Visitor copy
+
+`source/copy.ts` exports `copy`. Visible text lives in `copy.text` under English camelCase keys. Every key is used somewhere, either as `copy.text.key` or as a quoted key in a static map. Markup and scripts read `copy.text` instead of writing literal text.
+
+Do not concatenate or interpolate copy text. A text that needs a value is a parameterized key with placeholders such as `{count}`.
+
+Copy has no emoji or icon characters. An icon is an SVG component.
 
 ## Comments
 
@@ -74,9 +82,11 @@ An element has an `id` only when it is the skip link target `content`, or when a
 
 Represent interactive state with data attributes, such as `data-open` or `data-tone`, not an `is-` or `has-` class.
 
+Use the Astro `Image` component instead of `img`.
+
 An internal `href` starts with `/`. External links stay absolute. An internal `href` has no `#`, except the skip link `href="#content"`.
 
-A disabled control uses `cursor: not-allowed` and explains why it is disabled.
+A disabled control uses `cursor: not-allowed` and explains why it is disabled through `aria-describedby`.
 
 ## Style sheets
 
@@ -98,7 +108,7 @@ Custom properties in a style rule are alphabetical by name. Other properties in 
 
 ## Files
 
-Name files and folders in English. Components are PascalCase. Every other file is kebab-case.
+Name files and folders in English, except the Portuguese route files in `src/pages`. Components are PascalCase. Every other file is kebab-case.
 
 Tracked text files use LF and end with a newline.
 
@@ -134,41 +144,42 @@ Commit subjects follow Conventional Commits. The allowed types are listed in the
 
 <!-- sort:automated-checks -->
 
-| Check                                   | Rule                                                                                              |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `.oxlintrc.json`                        | Lint categories, plugins, magic numbers, nesting, file length, and the named identifier deny list |
-| `source/checks/abbreviation-rules.ts`   | Names are written in full                                                                         |
-| `source/checks/astro-format.ts`         | Astro markup has no blank line and its style blocks keep CSS spacing                              |
-| `source/checks/blank-line-rules.ts`     | Blank lines after imports, between functions, and never inside a function body                    |
-| `source/checks/boolean-prefix-rules.ts` | A boolean starts with `is`, `has`, `can`, or `should`                                             |
-| `source/checks/breakpoint-rules.ts`     | A media query uses a named `@custom-media` breakpoint                                             |
-| `source/checks/browser-test-rules.ts`   | Browser tests act like a person                                                                   |
-| `source/checks/class-rules.ts`          | State is a data attribute instead of an `is-` or `has-` class                                     |
-| `source/checks/commit-message.ts`       | A commit subject is a Conventional Commit                                                         |
-| `source/checks/commit-range.ts`         | Every commit since `origin/main` is a Conventional Commit                                         |
-| `source/checks/control-flow-rules.ts`   | Equality on one value is a `switch`, and exclusive tests use `else if`                            |
-| `source/checks/css-order-rules.ts`      | Custom properties are alphabetical, and other properties are alphabetical where safe              |
-| `source/checks/css-rules.ts`            | Selectors, `rem` lengths, color and font variables, borders, comments, and keyframes              |
-| `source/checks/css-spacing-rules.ts`    | One blank line between CSS rules, and the formatter leaves it alone                               |
-| `source/checks/css-variable-rules.ts`   | Every custom property in use is declared                                                          |
-| `source/checks/depth-rules.ts`          | Selectors and folders nest at most 3 levels                                                       |
-| `source/checks/file-extension-rules.ts` | Checks use the helpers in `file-kinds.ts` instead of raw extension tests                          |
-| `source/checks/filename-rules.ts`       | File names in `public` and `src` are English                                                      |
-| `source/checks/global-rules.ts`         | Astro `:global` escapes stay on `:root` and `[data-*]` state                                      |
-| `source/checks/hex-color-rules.ts`      | A hex color lives only in a style sheet                                                           |
-| `source/checks/href-rules.ts`           | Internal links are root relative and only the skip link uses a hash                               |
-| `source/checks/identifier-rules.ts`     | An `id` is the skip target or the target of a reference                                           |
-| `source/checks/import-rules.ts`         | Imports use `#` subpaths and do not form a cycle                                                  |
-| `source/checks/language-rules.ts`       | Code and docs are American English outside `source/copy.ts`                                       |
-| `source/checks/line-ending-rules.ts`    | Text files use LF and end with a newline                                                          |
-| `source/checks/markup-rules.ts`         | Markup has no comment, inline style, literal copy, blank line, or unsorted attribute              |
-| `source/checks/oxlint-rules.ts`         | Recommended lint settings stay on, and every disabled rule has a row in `lint-exceptions.md`      |
-| `source/checks/polarity-rules.ts`       | Names and classes are positive                                                                    |
-| `source/checks/quantity-rules.ts`       | A numeric constant names its concept and its unit                                                 |
-| `source/checks/sorted.ts`               | JSON keys, enum members, type fields, type aliases, lists, and marked Markdown lists are sorted   |
-| `source/checks/svg-rules.ts`            | A public SVG has one root and no comment                                                          |
-| `source/checks/typescript-rules.ts`     | Types, uppercase enums, no comments, no inline style, and no literal copy                         |
-| `source/checks/value-rules.ts`          | Absent values are `null`, object types are named, and `const` declarations stay together          |
-| `source/checks/workflow-rules.ts`       | Pull request workflows skip drafts and cancel older runs                                          |
+| Check                                   | Rule                                                                                                                      |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `.oxlintrc.json`                        | Lint categories, plugins, magic numbers, nesting, file length, and the named identifier deny list                         |
+| `source/checks/abbreviation-rules.ts`   | Names are written in full                                                                                                 |
+| `source/checks/astro-format.ts`         | Astro markup has no blank line and its style blocks keep CSS spacing                                                      |
+| `source/checks/blank-line-rules.ts`     | Blank lines after imports, between functions, and never inside a function body                                            |
+| `source/checks/boolean-prefix-rules.ts` | A boolean starts with `is`, `has`, `can`, or `should`                                                                     |
+| `source/checks/breakpoint-rules.ts`     | A media query uses a named `@custom-media` breakpoint                                                                     |
+| `source/checks/browser-test-rules.ts`   | Browser tests act like a person                                                                                           |
+| `source/checks/class-rules.ts`          | State is a data attribute instead of an `is-` or `has-` class                                                             |
+| `source/checks/commit-message.ts`       | A commit subject is a Conventional Commit                                                                                 |
+| `source/checks/commit-range.ts`         | Every commit since `origin/main` is a Conventional Commit                                                                 |
+| `source/checks/control-flow-rules.ts`   | Equality on one value is a `switch`, and exclusive tests use `else if`                                                    |
+| `source/checks/copy-rules.ts`           | Copy keys are English camelCase, used, free of icons, and never concatenated or interpolated                              |
+| `source/checks/css-order-rules.ts`      | Custom properties are alphabetical, and other properties are alphabetical where safe                                      |
+| `source/checks/css-rules.ts`            | Selectors, `rem` lengths, color and font variables, borders, comments, and keyframes                                      |
+| `source/checks/css-spacing-rules.ts`    | One blank line between CSS rules, and the formatter leaves it alone                                                       |
+| `source/checks/css-variable-rules.ts`   | Every custom property in use is declared                                                                                  |
+| `source/checks/depth-rules.ts`          | Selectors and folders nest at most 3 levels                                                                               |
+| `source/checks/file-extension-rules.ts` | Checks use the helpers in `file-kinds.ts` instead of raw extension tests                                                  |
+| `source/checks/filename-rules.ts`       | File names in `public` and `src` are English, except route files in `src/pages`                                           |
+| `source/checks/global-rules.ts`         | Astro `:global` escapes stay on `:root` and `[data-*]` state                                                              |
+| `source/checks/hex-color-rules.ts`      | A hex color lives only in a style sheet                                                                                   |
+| `source/checks/href-rules.ts`           | Internal links are root relative and only the skip link uses a hash                                                       |
+| `source/checks/identifier-rules.ts`     | An `id` is the skip target or the target of a reference                                                                   |
+| `source/checks/import-rules.ts`         | Imports use `#` subpaths and do not form a cycle                                                                          |
+| `source/checks/language-rules.ts`       | Code and docs are American English outside `source/copy.ts` and the route names                                           |
+| `source/checks/line-ending-rules.ts`    | Text files use LF and end with a newline                                                                                  |
+| `source/checks/markup-rules.ts`         | Markup has no comment, inline style, literal copy, blank line, unsorted attribute, `img`, or undescribed disabled control |
+| `source/checks/oxlint-rules.ts`         | Recommended lint settings stay on, and every disabled rule has a row in `lint-exceptions.md`                              |
+| `source/checks/polarity-rules.ts`       | Names and classes are positive                                                                                            |
+| `source/checks/quantity-rules.ts`       | A numeric constant names its concept and its unit                                                                         |
+| `source/checks/sorted.ts`               | JSON keys, enum members, type fields, type aliases, lists, and marked Markdown lists are sorted                           |
+| `source/checks/svg-rules.ts`            | A public SVG has one root and no comment                                                                                  |
+| `source/checks/typescript-rules.ts`     | Types, uppercase enums, no comments, no inline style, and no literal copy                                                 |
+| `source/checks/value-rules.ts`          | Absent values are `null`, object types are named, and `const` declarations stay together                                  |
+| `source/checks/workflow-rules.ts`       | Pull request workflows skip drafts and cancel older runs                                                                  |
 
 <!-- /sort:automated-checks -->

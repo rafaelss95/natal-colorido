@@ -52,11 +52,12 @@ test("markup has no comment, inline style, literal copy, or blank line", () => {
     "hero.astro uses an inline style",
     "hero.astro has visible text outside source/copy.ts",
     "hero.astro has a blank line inside html",
+    "hero.astro uses img instead of the Astro Image component",
   ]);
 });
 
 test("visible copy is found in attributes, expressions, and fragments", () => {
-  expect(markupProblems("a.astro", "<img alt='Snow'>\n")).toEqual([
+  expect(markupProblems("a.astro", "<Image alt='Snow' src={snow} />\n")).toEqual([
     "a.astro has visible text outside source/copy.ts",
   ]);
   expect(markupProblems("b.astro", "<p>{'Ho'}</p>\n")).toEqual([
@@ -167,4 +168,29 @@ test("astro formatting strips markup blank lines and spaces css rules", () => {
   expect(stripMarkupBlankLines("<p></p>\n\n<p></p>\n\n")).toBe("<p></p>\n<p></p>\n");
   expect(stripMarkupBlankLines("---\nconst a = 1;\n---\n")).toBe("---\nconst a = 1;\n---\n");
   expect(stripMarkupBlankLines("---\nconst open = 1;\n")).toBe("---\nconst open = 1;\n");
+});
+
+test("an astro page uses the Image component", () => {
+  expect(markupProblems("gift.astro", "<img alt={label} src={gift}>\n")).toEqual([
+    "gift.astro uses img instead of the Astro Image component",
+  ]);
+  expect(markupProblems("gift.html", "<img alt={label} src={gift}>\n")).toEqual([]);
+});
+
+test("a disabled control explains itself", () => {
+  expect(markupProblems("first.astro", "<button disabled>{label}</button>\n")).toEqual([
+    "first.astro has a disabled control without aria-describedby",
+  ]);
+  expect(markupProblems("second.astro", '<a aria-disabled="true" href="/">{label}</a>\n')).toEqual([
+    "second.astro has a disabled control without aria-describedby",
+  ]);
+  expect(markupProblems("third.astro", "<button disabled={isClosed}>{label}</button>\n")).toEqual([
+    "third.astro has a disabled control without aria-describedby",
+  ]);
+  const described = [
+    '<button aria-describedby="reason" disabled>{label}</button>',
+    '<button data-part="disabled-reason" title={hint}>{label}</button>',
+    "",
+  ].join("\n");
+  expect(markupProblems("fourth.astro", described)).toEqual([]);
 });

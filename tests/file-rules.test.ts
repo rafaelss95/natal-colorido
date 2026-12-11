@@ -52,20 +52,21 @@ test("a check uses the file kind helpers instead of a raw extension test", () =>
   expect(fileExtensionProblems("/repository/src/page.ts", extensionTest)).toEqual([]);
 });
 
-test("files and folders stay shallow and English", () => {
+test("files and folders stay shallow and English outside the routes", () => {
   const root = "/repository";
   const filePaths = [
     "/repository/src/components/cards/gift/Card.astro",
     "/repository/src/components/cards/gift/large/Card.astro",
     "/repository/vendor/a/b/c/d/e.ts",
     "/repository/src/pages/lista-de-presentes.astro",
+    "/repository/src/components/lista-de-presentes.astro",
     "/repository/public/gift-list.svg",
   ];
   expect(folderDepthProblems(root, filePaths)).toEqual([
     "src/components/cards/gift/large/Card.astro is nested more than 3 folders deep",
   ]);
   expect(filenameProblems(root, filePaths)).toEqual([
-    "src/pages/lista-de-presentes.astro must name the file in English",
+    "src/components/lista-de-presentes.astro must name the file in English",
   ]);
 });
 

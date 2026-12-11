@@ -13,6 +13,7 @@ import { breakpointProblems } from "#source/checks/breakpoint-rules.ts";
 import { browserTestProblems } from "#source/checks/browser-test-rules.ts";
 import { classProblems } from "#source/checks/class-rules.ts";
 import { controlFlowProblems } from "#source/checks/control-flow-rules.ts";
+import { copyProblems } from "#source/checks/copy-rules.ts";
 import {
   customPropertyOrderProblems,
   propertyOrderProblems,
@@ -53,6 +54,7 @@ export function checkSourceRules(root: string): ReadonlyArray<string> {
   const problems = [
     oxlintConfigurationProblems(root),
     importCycleProblems(root, sourceTexts),
+    copyProblems(root, sourceTexts),
     identifierProblems(sourceTexts),
     cssVariableProblems(sourceTexts),
     hexColorProblems(root, sourceTexts),
