@@ -33,14 +33,16 @@ export function copyProblems(
   }
   const definedKeys = new Set(keys);
   for (const [key, paths] of referencedKeys(root, consumers)) {
-    if (!definedKeys.has(key)) {
-      problems.push(`source/copy.ts is missing text key ${key} referenced in ${paths.join(", ")}`);
+    if (definedKeys.has(key)) {
+      continue;
     }
+    problems.push(`source/copy.ts is missing text key ${key} referenced in ${paths.join(", ")}`);
   }
   for (const [lineIndex, line] of copyFile.text.split("\n").entries()) {
-    if (iconCharacterPattern.test(line)) {
-      problems.push(`source/copy.ts contains an icon character on line ${String(lineIndex + 1)}`);
+    if (!iconCharacterPattern.test(line)) {
+      continue;
     }
+    problems.push(`source/copy.ts contains an icon character on line ${String(lineIndex + 1)}`);
   }
   return problems;
 }
@@ -67,9 +69,10 @@ function astroCompositionLineNumbers(text: string): ReadonlyArray<number> {
       lineNumbers.push(text.slice(0, templateOffset + start).split("\n").length);
     }
     for (const [key, child] of Object.entries(value)) {
-      if (key !== "parent") {
-        visit(child, isPlus);
+      if (key === "parent") {
+        continue;
       }
+      visit(child, isPlus);
     }
   };
   visit(parse(template).ast.body, false);
@@ -114,9 +117,10 @@ function copyTextKeys(text: string): ReadonlyArray<string> {
       return;
     }
     for (const property of textObject.properties) {
-      if (property.name != null) {
-        keys.push(propertyNameText(property.name));
+      if (property.name == null) {
+        continue;
       }
+      keys.push(propertyNameText(property.name));
     }
   };
   visit(source);

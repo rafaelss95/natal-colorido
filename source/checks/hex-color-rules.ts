@@ -16,11 +16,12 @@ export function hexColorProblems(
       continue;
     }
     for (const [lineIndex, line] of text.split("\n").entries()) {
-      if (hexColorPattern.test(line) && !isAllowedHexLine(path, line)) {
-        problems.push(
-          `${path}:${String(lineIndex + 1)} must not use a hex color literal, define a CSS custom property and read it with var()`,
-        );
+      if (!hexColorPattern.test(line) || isAllowedHexLine(path, line)) {
+        continue;
       }
+      problems.push(
+        `${path}:${String(lineIndex + 1)} must not use a hex color literal, define a CSS custom property and read it with var()`,
+      );
     }
   }
   return problems;

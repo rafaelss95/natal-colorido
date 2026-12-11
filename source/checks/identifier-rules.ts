@@ -28,9 +28,10 @@ function fileIdentifierProblems(
   const problems: string[] = [];
   if (isMarkupFile(file.filePath)) {
     for (const [, name = ""] of file.text.matchAll(/(?<![\w-])id="([^"]+)"/gu)) {
-      if (!allowed.has(name)) {
-        problems.push(`${file.filePath} gives ${name} an id`);
+      if (allowed.has(name)) {
+        continue;
       }
+      problems.push(`${file.filePath} gives ${name} an id`);
     }
   }
   if (file.text.includes(elementLookup)) {
@@ -39,9 +40,10 @@ function fileIdentifierProblems(
   for (const [, name = ""] of file.text.matchAll(
     /querySelector(?:All)?\(\s*[`'"]#([A-Za-z_][\w-]*)/gu,
   )) {
-    if (!allowed.has(name)) {
-      problems.push(`${file.filePath} selects #${name}`);
+    if (allowed.has(name)) {
+      continue;
     }
+    problems.push(`${file.filePath} selects #${name}`);
   }
   if (isCssFile(file.filePath)) {
     problems.push(...styleIdentifierProblems(file, allowed));
@@ -70,9 +72,10 @@ function styleIdentifierProblems(
 ): ReadonlyArray<string> {
   const problems: string[] = [];
   for (const [, name = ""] of file.text.matchAll(/(?:^|[^-\w#])#([A-Za-z_][\w-]*)/gu)) {
-    if (!allowed.has(name) && !hexColorPattern.test(name)) {
-      problems.push(`${file.filePath} selects #${name}`);
+    if (allowed.has(name) || hexColorPattern.test(name)) {
+      continue;
     }
+    problems.push(`${file.filePath} selects #${name}`);
   }
   return problems;
 }

@@ -17,7 +17,7 @@ This repository starts with the guardrails and conventions that every change fol
 - `npm run typecheck` runs the TypeScript compiler
 - `npm run check:sorted` checks JSON keys, enum members, type fields, type aliases, constant lists, `.gitignore`, and the marked lists in Markdown files
 - `npm run check:line-endings` checks that tracked text files use LF and end with a newline
-- `npm run check:source` checks TypeScript, markup, CSS, names, language, and the oxlint configuration
+- `npm run check:source` checks TypeScript, markup, CSS, names, language, visitor copy, dependency pins, and the oxlint configuration
 - `npm run check:dead-code` runs knip
 - `npm test` runs Vitest and fails under 90% coverage of `source`
 - `npm run check:commits` checks commit subjects since `origin/main`

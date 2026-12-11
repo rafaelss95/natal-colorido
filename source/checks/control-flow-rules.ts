@@ -52,16 +52,15 @@ function equalityChainName(
   let current: typescript.Statement | undefined = statement;
   while (current != null && typescript.isIfStatement(current)) {
     const name = comparedName(current.expression, source);
-    if (name == null || (names.length > 0 && names[0] !== name)) {
+    const [firstName = name] = names;
+    if (name == null || firstName !== name) {
       return null;
     }
     names.push(name);
     current = current.elseStatement;
   }
-  if (names.length < minimumChainLength) {
-    return null;
-  }
-  return names[0] ?? null;
+  const [comparedValue = null] = names;
+  return names.length < minimumChainLength ? null : comparedValue;
 }
 
 function exclusiveIfProblems(

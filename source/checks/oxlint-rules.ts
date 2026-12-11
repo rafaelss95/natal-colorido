@@ -67,9 +67,10 @@ function categoryProblems(categories: unknown): ReadonlyArray<string> {
   }
   const problems: string[] = [];
   for (const category of recommendedCategories) {
-    if (categories[category] !== "error") {
-      problems.push(`category ${category} is not error`);
+    if (categories[category] === "error") {
+      continue;
     }
+    problems.push(`category ${category} is not error`);
   }
   return problems;
 }
@@ -90,15 +91,17 @@ function disabledRuleProblems(
     }
   }
   for (const name of reasons.keys()) {
-    if (!disabledRules.has(name)) {
-      problems.push(`rule ${name} has a reason in ${LINT_EXCEPTIONS_PATH} but is not off`);
+    if (disabledRules.has(name)) {
+      continue;
     }
+    problems.push(`rule ${name} has a reason in ${LINT_EXCEPTIONS_PATH} but is not off`);
   }
   return problems;
 }
 
 function isOff(value: unknown): boolean {
-  return value === "off" || (Array.isArray(value) && value[0] === "off");
+  const [severity] = Array.isArray(value) ? (value as ReadonlyArray<unknown>) : [value];
+  return severity === "off";
 }
 
 function isRecord(value: unknown): value is JsonRecord {
@@ -125,18 +128,19 @@ function lintExceptionReasons(text: string): ReadonlyMap<string, string> {
 }
 
 function magicNumberProblems(rule: unknown): ReadonlyArray<string> {
-  if (!Array.isArray(rule) || rule[0] !== "error") {
+  const [severity, options] = Array.isArray(rule) ? (rule as ReadonlyArray<unknown>) : [];
+  if (severity !== "error") {
     return ["no-magic-numbers is not an error"];
   }
-  const [, options] = rule as ReadonlyArray<unknown>;
   if (!isRecord(options)) {
     return ["no-magic-numbers is missing its options"];
   }
   const problems: string[] = [];
   for (const [option, expected] of requiredMagicNumberOptions) {
-    if (options[option] !== expected) {
-      problems.push(`no-magic-numbers must set ${option} to ${String(expected)}`);
+    if (options[option] === expected) {
+      continue;
     }
+    problems.push(`no-magic-numbers must set ${option} to ${String(expected)}`);
   }
   if (!isSameNumberList(options["ignore"], ignoredMagicNumbers)) {
     problems.push(
@@ -145,12 +149,13 @@ function magicNumberProblems(rule: unknown): ReadonlyArray<string> {
   }
   for (const [option, value] of Object.entries(options)) {
     if (
-      option.startsWith("ignore") &&
-      !allowedMagicNumberIgnoreOptions.has(option) &&
-      value === true
+      !option.startsWith("ignore") ||
+      allowedMagicNumberIgnoreOptions.has(option) ||
+      value !== true
     ) {
-      problems.push(`no-magic-numbers enables ${option}`);
+      continue;
     }
+    problems.push(`no-magic-numbers enables ${option}`);
   }
   return problems;
 }
@@ -178,9 +183,10 @@ function pluginProblems(plugins: unknown): ReadonlyArray<string> {
   }
   const problems: string[] = [];
   for (const plugin of requiredPlugins) {
-    if (!plugins.includes(plugin)) {
-      problems.push(`plugin ${plugin} is off`);
+    if (plugins.includes(plugin)) {
+      continue;
     }
+    problems.push(`plugin ${plugin} is off`);
   }
   return problems;
 }

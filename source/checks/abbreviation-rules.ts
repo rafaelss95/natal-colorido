@@ -65,9 +65,10 @@ export function abbreviationProblems(filePath: string, text: string): ReadonlyAr
       continue;
     }
     for (const word of tokenWords(token)) {
-      if (forbiddenWords.has(word) && (word !== "init" || /^init(?:[A-Z]|$)/u.test(token))) {
-        words.add(word);
+      if (!forbiddenWords.has(word) || (word === "init" && !/^init(?:[A-Z]|$)/u.test(token))) {
+        continue;
       }
+      words.add(word);
     }
   }
   return Array.from(words, (word) => `${filePath} uses the abbreviation ${word}`);

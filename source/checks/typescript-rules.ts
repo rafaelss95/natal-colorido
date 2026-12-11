@@ -45,9 +45,10 @@ function enumMemberProblems(
 ): ReadonlyArray<string> {
   const problems: string[] = [];
   for (const member of declaration.members) {
-    if (typescript.isIdentifier(member.name) && !enumMemberPattern.test(member.name.text)) {
-      problems.push(`${filePath} uses a lowercase enum member ${member.name.text}`);
+    if (!typescript.isIdentifier(member.name) || enumMemberPattern.test(member.name.text)) {
+      continue;
     }
+    problems.push(`${filePath} uses a lowercase enum member ${member.name.text}`);
   }
   return problems;
 }

@@ -77,17 +77,18 @@ export function polarityScriptProblems(
 
 export function polarityStyleProblems(filePath: string, text: string): ReadonlyArray<string> {
   const problems = new Set<string>();
+  const names: string[] = [];
   for (const [, name = ""] of text.matchAll(/(?:^|[^-\w])\.(-?[_a-z][\w-]*)/giu)) {
-    if (isNegativeName(name)) {
-      problems.add(negativeNameMessage(filePath, name));
-    }
+    names.push(name);
   }
   for (const [, value = ""] of text.matchAll(/\bclass="([^"]*)"/gu)) {
-    for (const name of value.split(/\s+/u)) {
-      if (name.length > 0 && isNegativeName(name)) {
-        problems.add(negativeNameMessage(filePath, name));
-      }
+    names.push(...value.split(/\s+/u));
+  }
+  for (const name of names) {
+    if (name.length === 0 || !isNegativeName(name)) {
+      continue;
     }
+    problems.add(negativeNameMessage(filePath, name));
   }
   return [...problems];
 }
@@ -157,9 +158,10 @@ function nameSegments(name: string): ReadonlyArray<string> {
   const segments: string[] = [];
   const spaced = name.replaceAll(/([a-z])([A-Z])/gu, "$1 $2").toLowerCase();
   for (const segment of spaced.split(/[^a-z]+/u)) {
-    if (segment.length > 0) {
-      segments.push(segment);
+    if (segment.length === 0) {
+      continue;
     }
+    segments.push(segment);
   }
   return segments;
 }

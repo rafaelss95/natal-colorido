@@ -55,6 +55,7 @@ test("a site file is checked by every rule that applies to it", () => {
     `${join(root, "src/styles/main.css")} uses a raw width media query instead of a named @custom-media breakpoint`,
     `${join(root, "src/styles/main.css")} selector is nested 4 levels deep`,
     "CSS animation glow has no keyframes",
+    "styles animate without a prefers-reduced-motion: reduce rule",
   ]);
 });
 
@@ -77,9 +78,10 @@ function commitTypeList(readme: string): ReadonlyArray<string> {
   const end = readme.indexOf("<!-- /sort:commit-types -->");
   const items: string[] = [];
   for (const line of readme.slice(start, end).split("\n")) {
-    if (line.startsWith("- ")) {
-      items.push(line.slice(LIST_MARKER_LENGTH).trim());
+    if (!line.startsWith("- ")) {
+      continue;
     }
+    items.push(line.slice(LIST_MARKER_LENGTH).trim());
   }
   return items;
 }

@@ -13,6 +13,7 @@ import { breakpointProblems } from "#source/checks/breakpoint-rules.ts";
 import { browserTestProblems } from "#source/checks/browser-test-rules.ts";
 import { classProblems } from "#source/checks/class-rules.ts";
 import { controlFlowProblems } from "#source/checks/control-flow-rules.ts";
+import { conventionProblems } from "#source/checks/convention-rules.ts";
 import { copyProblems } from "#source/checks/copy-rules.ts";
 import {
   customPropertyOrderProblems,
@@ -38,7 +39,9 @@ import { identifierProblems } from "#source/checks/identifier-rules.ts";
 import { importCycleProblems, relativeImportProblems } from "#source/checks/import-rules.ts";
 import { languageProblems } from "#source/checks/language-rules.ts";
 import { markupProblems } from "#source/checks/markup-rules.ts";
+import { reducedMotionProblems } from "#source/checks/motion-rules.ts";
 import { oxlintConfigurationProblems } from "#source/checks/oxlint-rules.ts";
+import { packageProblems } from "#source/checks/package-rules.ts";
 import { polarityScriptProblems, polarityStyleProblems } from "#source/checks/polarity-rules.ts";
 import { quantityNameProblems } from "#source/checks/quantity-rules.ts";
 import { svgProblems } from "#source/checks/svg-rules.ts";
@@ -68,6 +71,7 @@ export function checkSourceRules(root: string): ReadonlyArray<string> {
   for (const name of missingKeyframeNames(styles.join("\n"))) {
     problems.push(`CSS animation ${name} has no keyframes`);
   }
+  problems.push(...reducedMotionProblems(styles));
   return problems;
 }
 
@@ -87,6 +91,7 @@ function fileProblems(root: string, { filePath, text }: SourceText): ReadonlyArr
     hrefProblems(filePath, text),
     languageProblems(filePath, text),
     markupProblems(filePath, text),
+    packageProblems(filePath, text),
     svgProblems(root, filePath, text),
     workflowProblems(filePath, text),
     isCssFile(filePath) || isMarkupFile(filePath) ? polarityStyleProblems(filePath, text) : [],
@@ -103,6 +108,7 @@ function scriptProblems(filePath: string, { kind, text }: ScriptSection): Readon
     booleanPrefixProblems(filePath, source),
     constGapProblems(filePath, text),
     controlFlowProblems(filePath, source),
+    conventionProblems(filePath, source),
     polarityScriptProblems(filePath, source),
     quantityNameProblems(filePath, source),
     typescriptProblems(filePath, source),

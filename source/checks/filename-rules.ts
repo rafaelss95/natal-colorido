@@ -1,8 +1,21 @@
-import { relativePath } from "#source/checks/file-kinds.ts";
+import { isAstroFile, relativePath } from "#source/checks/file-kinds.ts";
 
-const checkedRootNames = new Set<string>(["public", "src"]);
-const routeFolder = "src/pages/";
+const caseCheckedRootNames = new Set<string>([
+  "docs",
+  "public",
+  "scripts",
+  "source",
+  "src",
+  "tests",
+]);
+const componentFolders = ["src/components/", "src/layouts/"] as const;
+const extensionsPattern = /(?:\.[A-Za-z0-9]+)+$/u;
+const englishCheckedRootNames = new Set<string>(["public", "src"]);
+const kebabCasePattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
+const pascalCasePattern = /^[A-Z][A-Za-z0-9]*$/u;
 const portuguesePrepositionPattern = /[-_](?:da|das|de|do|dos|para)[-_.]/iu;
+const routeFolder = "src/pages/";
+const routeSegmentPattern = /^(?:\[(?:\.\.\.)?[a-z][a-zA-Z0-9]*\]|[a-z0-9]+(?:-[a-z0-9]+)*)$/u;
 
 export function filenameProblems(
   root: string,
@@ -13,13 +26,42 @@ export function filenameProblems(
     const path = relativePath(root, filePath);
     const segments = path.split("/");
     const [rootName = ""] = segments;
-    const baseName = segments.at(-1) ?? path;
-    if (path.startsWith(routeFolder) || !checkedRootNames.has(rootName)) {
+    if (!caseCheckedRootNames.has(rootName)) {
       continue;
     }
-    if (portuguesePrepositionPattern.test(baseName)) {
-      problems.push(`${path} must name the file in English`);
+    const caseProblem = caseProblemFor(path, segments);
+    if (caseProblem != null) {
+      problems.push(caseProblem);
     }
+    const baseName = segments.at(-1) ?? path;
+    if (
+      !englishCheckedRootNames.has(rootName) ||
+      path.startsWith(routeFolder) ||
+      !portuguesePrepositionPattern.test(baseName)
+    ) {
+      continue;
+    }
+    problems.push(`${path} must name the file in English`);
   }
   return problems;
+}
+
+function caseProblemFor(path: string, segments: ReadonlyArray<string>): string | null {
+  const names = segments.map((segment) =>
+    segment.startsWith(".") ? "" : segment.replace(extensionsPattern, ""),
+  );
+  const fileName = names.at(-1) ?? "";
+  const isComponent =
+    isAstroFile(path) && componentFolders.some((folder) => path.startsWith(folder));
+  const segmentPattern = path.startsWith(routeFolder) ? routeSegmentPattern : kebabCasePattern;
+  const filePattern = isComponent ? pascalCasePattern : segmentPattern;
+  if (fileName.length > 0 && !filePattern.test(fileName)) {
+    return isComponent
+      ? `${path} must name the component in PascalCase`
+      : `${path} must use kebab-case`;
+  }
+  const isFolderValid = names
+    .slice(1, -1)
+    .every((folderName) => folderName.length === 0 || segmentPattern.test(folderName));
+  return isFolderValid ? null : `${path} must use kebab-case folder names`;
 }

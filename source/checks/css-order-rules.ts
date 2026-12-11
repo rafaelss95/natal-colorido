@@ -99,10 +99,11 @@ function expandedLonghands(name: string): ReadonlySet<string> {
   const found = new Set<string>();
   const pending = [...(shorthandLonghands.get(name) ?? [])];
   for (let next = pending.pop(); next != null; next = pending.pop()) {
-    if (!found.has(next)) {
-      found.add(next);
-      pending.push(...(shorthandLonghands.get(next) ?? []));
+    if (found.has(next)) {
+      continue;
     }
+    found.add(next);
+    pending.push(...(shorthandLonghands.get(next) ?? []));
   }
   return found;
 }
@@ -115,9 +116,10 @@ function safelySortedPieces(pieces: ReadonlyArray<Piece>): ReadonlyArray<Piece> 
   const sorted = pieces.map((piece) => ({ ...piece }));
   const declarationIndexes: number[] = [];
   for (const [index, piece] of pieces.entries()) {
-    if (declarationName(piece.text).length > 0) {
-      declarationIndexes.push(index);
+    if (declarationName(piece.text).length === 0) {
+      continue;
     }
+    declarationIndexes.push(index);
   }
   const segments: number[][] = [];
   let segment: number[] = [];
@@ -190,9 +192,10 @@ function sortedBlock(text: string, start: number, end: number, isSafe: boolean):
   }
   const customTexts: string[] = [];
   for (const piece of pieces) {
-    if (piece.isCustom) {
-      customTexts.push(piece.text);
+    if (!piece.isCustom) {
+      continue;
     }
+    customTexts.push(piece.text);
   }
   customTexts.sort((one, other) => byName(customPropertyName(one), customPropertyName(other)));
   let customIndex = 0;

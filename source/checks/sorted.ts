@@ -15,7 +15,7 @@ import { parsedSource } from "#source/checks/syntax-tree.ts";
 const LIST_MARKER_LENGTH = 2;
 const minimumSortableCount = 2;
 const sortMarkerPattern = /<!-- sort:([a-z0-9-]+) -->/gu;
-const sortableLiteralPattern = /^[a-z0-9._-]+$/u;
+const sortableLiteralPattern = /^[a-z0-9.*/_-]+$/u;
 const sortedLiteralRootNames = new Set<string>(["scripts", "source", "src"]);
 const tableSeparatorPattern = /^\|\s*:?-{3,}/u;
 
@@ -25,9 +25,10 @@ export function checkSorted(root: string): ReadonlyArray<string> {
     problems.push(...fileProblems(root, filePath));
   }
   for (const requiredPath of [".gitignore", "README.md"]) {
-    if (!existsSync(join(root, requiredPath))) {
-      problems.push(`${join(root, requiredPath)} is missing`);
+    if (existsSync(join(root, requiredPath))) {
+      continue;
     }
+    problems.push(`${join(root, requiredPath)} is missing`);
   }
   return problems;
 }
@@ -239,9 +240,10 @@ function typeAliasPlacementProblems(
   }
   const names: string[] = [];
   for (const statement of trailing) {
-    if (typescript.isTypeAliasDeclaration(statement)) {
-      names.push(statement.name.text);
+    if (!typescript.isTypeAliasDeclaration(statement)) {
+      continue;
     }
+    names.push(statement.name.text);
   }
   if (!isSorted(names)) {
     problems.push(`${filePath} type aliases are not sorted: ${names.join(", ")}`);

@@ -9,6 +9,8 @@ import { hexColorProblems } from "#source/checks/hex-color-rules.ts";
 import { importCycleProblems, relativeImportProblems } from "#source/checks/import-rules.ts";
 import { languageProblems } from "#source/checks/language-rules.ts";
 import { lineEndingProblems } from "#source/checks/line-ending-rules.ts";
+import { reducedMotionProblems } from "#source/checks/motion-rules.ts";
+import { packageProblems } from "#source/checks/package-rules.ts";
 import { svgProblems } from "#source/checks/svg-rules.ts";
 import { workflowProblems } from "#source/checks/workflow-rules.ts";
 import { writeTree } from "#tests/temporary-files.ts";
@@ -66,8 +68,72 @@ test("files and folders stay shallow and English outside the routes", () => {
     "src/components/cards/gift/large/Card.astro is nested more than 3 folders deep",
   ]);
   expect(filenameProblems(root, filePaths)).toEqual([
+    "src/components/lista-de-presentes.astro must name the component in PascalCase",
     "src/components/lista-de-presentes.astro must name the file in English",
   ]);
+});
+
+test("components are PascalCase and every other file is kebab-case", () => {
+  const root = "/repository";
+  const filePaths = [
+    "/repository/src/components/GiftCard.astro",
+    "/repository/src/components/gift-card.astro",
+    "/repository/src/components/cards/GiftCard.astro",
+    "/repository/src/components/Cards/GiftCard.astro",
+    "/repository/src/layouts/Base.astro",
+    "/repository/src/pages/index.astro",
+    "/repository/src/pages/404.astro",
+    "/repository/src/pages/presentes/[slug].astro",
+    "/repository/src/pages/blog/[...caminho].astro",
+    "/repository/src/pages/Presentes.astro",
+    "/repository/src/scripts/snow-fall.ts",
+    "/repository/src/scripts/snowFall.ts",
+    "/repository/src/styles/GiftCard.css",
+    "/repository/public/open-graph.png",
+    "/repository/public/.well-known/security.txt",
+    "/repository/source/checks/file-kinds.ts",
+    "/repository/tests/file_rules.test.ts",
+    "/repository/.github/CODEOWNERS",
+    "/repository/README.md",
+  ];
+  expect(filenameProblems(root, filePaths)).toEqual([
+    "src/components/gift-card.astro must name the component in PascalCase",
+    "src/components/Cards/GiftCard.astro must use kebab-case folder names",
+    "src/pages/Presentes.astro must use kebab-case",
+    "src/scripts/snowFall.ts must use kebab-case",
+    "src/styles/GiftCard.css must use kebab-case",
+    "tests/file_rules.test.ts must use kebab-case",
+  ]);
+});
+
+test("dependencies are pinned to exact versions", () => {
+  const manifest = JSON.stringify({
+    dependencies: { astro: "7.4.14", "left-pad": "^1.3.0" },
+    devDependencies: { oxlint: "1.96.0", prerelease: "2.0.0-beta.1", vitest: "~5.1.2" },
+    optionalDependencies: { sharp: "latest" },
+    peerDependencies: { typescript: ">=5" },
+  });
+  expect(packageProblems("package.json", manifest)).toEqual([
+    "package.json must pin left-pad to an exact version",
+    "package.json must pin vitest to an exact version",
+    "package.json must pin sharp to an exact version",
+  ]);
+  expect(packageProblems("package.json", "{")).toEqual(["package.json is not valid JSON"]);
+  expect(packageProblems("package.json", "[]")).toEqual(["package.json is not valid JSON"]);
+  expect(packageProblems("tsconfig.json", manifest)).toEqual([]);
+});
+
+test("styles that animate respect reduced motion", () => {
+  const animated = ".snow { animation: fall 2s; }\n";
+  expect(reducedMotionProblems([animated])).toEqual([
+    "styles animate without a prefers-reduced-motion: reduce rule",
+  ]);
+  const reduced = "@media (prefers-reduced-motion: reduce) { .snow { animation: none; } }\n";
+  expect(reducedMotionProblems([animated, reduced])).toEqual([]);
+  expect(reducedMotionProblems([".snow { transition: none; animation-name: none; }\n"])).toEqual(
+    [],
+  );
+  expect(reducedMotionProblems([".card { content: 'transition: 1s'; }\n"])).toEqual([]);
 });
 
 test("a public svg is a single svg document", () => {

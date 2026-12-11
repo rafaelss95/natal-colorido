@@ -10,17 +10,19 @@ export function workflowProblems(filePath: string, text: string): ReadonlyArray<
   }
   const problems: string[] = [];
   for (const type of pullRequestTypes) {
-    if (!new RegExp(`^[ \\t]*-[ \\t]+${type}[ \\t]*$`, "mu").test(text)) {
-      problems.push(`${filePath} pull_request trigger is missing ${type}`);
+    if (new RegExp(`^[ \\t]*-[ \\t]+${type}[ \\t]*$`, "mu").test(text)) {
+      continue;
     }
+    problems.push(`${filePath} pull_request trigger is missing ${type}`);
   }
   if (!text.includes("cancel-in-progress: true")) {
     problems.push(`${filePath} does not cancel the older run`);
   }
   for (const [name, body] of jobBodies(text)) {
-    if (!body.includes(draftCondition)) {
-      problems.push(`${filePath} job ${name} runs on a draft pull request`);
+    if (body.includes(draftCondition)) {
+      continue;
     }
+    problems.push(`${filePath} job ${name} runs on a draft pull request`);
   }
   return problems;
 }

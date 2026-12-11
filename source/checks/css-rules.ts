@@ -182,9 +182,10 @@ function colorProblems(
 ): ReadonlyArray<string> {
   const problems: string[] = [];
   for (const { property, value } of declarations) {
-    if (colorPropertyNames.has(property) && !isVariableColor(property, value)) {
-      problems.push(`${filePath} ${property} must use a CSS variable`);
+    if (!colorPropertyNames.has(property) || isVariableColor(property, value)) {
+      continue;
     }
+    problems.push(`${filePath} ${property} must use a CSS variable`);
   }
   return problems;
 }
@@ -230,9 +231,10 @@ function fontProblems(
 ): ReadonlyArray<string> {
   const values = new Set<string>();
   for (const { property, value } of declarations) {
-    if (property === "font-family") {
-      values.add(value.toLowerCase());
+    if (property !== "font-family") {
+      continue;
     }
+    values.add(value.toLowerCase());
   }
   const problems: string[] = [];
   if (values.size > 1) {
@@ -391,9 +393,10 @@ function readPseudo(text: string, start: number): PseudoRead | null {
 function selectorProblems(filePath: string, text: string): ReadonlyArray<string> {
   const problems: string[] = [];
   for (const selector of collectSelectors(text)) {
-    if (!selector.includes(":global(") && !isClassBasedSelector(selector)) {
-      problems.push(`${filePath} selector is not a class: ${selector}`);
+    if (selector.includes(":global(") || isClassBasedSelector(selector)) {
+      continue;
     }
+    problems.push(`${filePath} selector is not a class: ${selector}`);
   }
   return problems;
 }
