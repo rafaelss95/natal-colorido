@@ -22,10 +22,12 @@ const titleId = `${dialogId}-title`;
   aria-label={formatCopyText(copy.text.zoomPageLabel, { title })}
   class="page-zoom"
   data-part="page-zoom"
+  title={copy.text.zoomHint}
   type="button"
 >
-  <span class="page-zoom-badge">
+  <span aria-hidden="true" class="page-zoom-hint">
     <Icon name={IconName.ZOOM_IN} size={IconSize.MEDIUM} />
+    {copy.text.zoomHint}
   </span>
 </button>
 <dialog
@@ -78,24 +80,34 @@ const titleId = `${dialogId}-title`;
     position: absolute;
   }
 
-  .page-zoom-badge {
+  .page-zoom-hint {
     align-items: center;
     background-color: var(--card-background);
     border-radius: 624.9375rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
+    box-shadow:
+      0 0 0 0.0625rem var(--line),
+      0 0.5rem 1rem -0.5rem rgb(0 0 0 / 0.3);
     color: var(--text);
     display: flex;
-    height: 2rem;
-    inset: auto 0.25rem 0.25rem auto;
-    justify-content: center;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    gap: 0.375rem;
+    inset: auto auto 0.5rem 50%;
+    opacity: 0;
+    padding: 0.375rem 0.75rem;
     position: absolute;
-    transition: background-color 0.15s var(--ease-standard);
-    width: 2rem;
+    transition: opacity 0.15s var(--ease-standard);
+    translate: -50% 0;
+    white-space: nowrap;
   }
 
-  .page-zoom:hover .page-zoom-badge {
+  .page-zoom:focus-visible .page-zoom-hint {
+    opacity: 1;
+  }
+
+  .page-zoom:hover .page-zoom-hint {
     @media (hover: hover) {
-      background-color: var(--pine-soft);
+      opacity: 1;
     }
   }
 

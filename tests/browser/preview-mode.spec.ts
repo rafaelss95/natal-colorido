@@ -5,10 +5,7 @@ test.use({ reducedMotion: "reduce" });
 
 test("color pages load only when the color mode is chosen", async ({ page }) => {
   await page.goto("/");
-  const firstPage = page
-    .locator('[data-part="book"]')
-    .getByRole("img", { exact: true, name: copy.text.pageCrispim })
-    .first();
+  const firstPage = page.locator('[data-part="sample-card"] img').first();
   await firstPage.scrollIntoViewIfNeeded();
   await expect
     .poll(() => firstPage.evaluate((image: HTMLImageElement) => image.complete))

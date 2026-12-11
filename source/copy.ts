@@ -52,55 +52,33 @@ export const copy = {
       "Baixe o desenho da Rubi, imprima e veja se a criança gosta. O livro completo tem {pageCount} páginas.",
     exitOfferTitle: "Leve uma página grátis para colorir",
     familyShareLabel: "Mandar no WhatsApp da família",
-    faqAccessAnswer:
-      "{period}. O PDF fica na sua área de compras da Kiwify, e você pode baixar de novo quando quiser.",
-    faqAccessQuestion: "Por quanto tempo posso baixar o arquivo?",
     faqAgeAnswer:
       "Para crianças de 2 a 8 anos. Tem páginas de formas grandes para os pequenos e cenas cheias de detalhes para os maiores.",
     faqAgeQuestion: "Para qual idade é?",
-    faqColorAnswer:
-      "Vêm só com o contorno, prontas para pintar. As versões coloridas que aparecem aqui são ideias de cores.",
-    faqColorQuestion: "As páginas já vêm pintadas?",
     faqContactLead: "Para pedir ajuda ou o cancelamento, escreva para",
-    faqDeliveryAnswer:
-      "Com o pagamento confirmado, o livro digital fica disponível para você baixar.",
-    faqDeliveryQuestion: "Como recebo o arquivo depois da compra?",
     faqEyebrow: "Dúvidas",
     faqFormatAnswer:
-      "É um arquivo PDF. Você baixa e escolhe como colorir: imprimindo em casa ou direto na tela.",
-    faqFormatQuestion: "Em que formato o livro chega?",
+      "É um PDF. Depois que o pagamento é confirmado, a Kiwify manda um e-mail com o botão de acesso, e o arquivo fica na sua área de compras, sem prazo para baixar de novo.",
+    faqFormatQuestion: "Como recebo o livro?",
     faqGiftAnswer: "Pode. Depois da compra, mande o PDF para a família que vai ganhar o presente.",
     faqGiftQuestion: "Posso dar de presente?",
     faqGuaranteeAnswer:
       "Você tem 7 dias para pedir o dinheiro de volta pela Kiwify, sem precisar explicar o motivo.",
-    faqGuaranteeQuestion: "E se eu não gostar?",
-    faqOrderAnswer:
-      "Não. Cada página é independente. A grade de dezembro é só uma ideia para pintar um desenho por dia.",
-    faqOrderQuestion: "Precisa pintar na ordem?",
-    faqPageCountAnswer: "São {count} páginas para colorir. Aqui no site você vê só algumas delas.",
-    faqPageCountQuestion: "Quantas páginas para colorir o livro tem?",
-    faqPaperAnswer:
-      "A folha sulfite A4 comum serve para lápis de cor e giz de cera. Para canetinha ou guache, use papel mais grosso, de 120 g ou mais, para a tinta não passar para o verso.",
-    faqPaperQuestion: "Qual papel é melhor?",
+    faqGuaranteeQuestion: "E se eu não gostar ou precisar de ajuda?",
+    faqPageCountAnswer:
+      "São {count} páginas, só com o contorno, prontas para pintar em qualquer ordem. As versões coloridas do site são ideias de cores.",
+    faqPageCountQuestion: "Quantas páginas tem e como elas vêm?",
     faqPaymentLead: ". Formas de pagamento:",
     faqPriceQuestion: "Quanto custa e como posso pagar?",
     faqPriceUntil: "até 24 de dezembro. A partir do dia 25,",
     faqPrintAnswer:
-      "Abra o arquivo no computador, tablet ou celular e use a opção de imprimir. Imprima quantas vezes quiser, para toda a família. Tamanho de impressão recomendado:",
-    faqPrintQuestion: "Como imprimo as páginas em casa?",
-    faqProgramAnswer:
-      "O arquivo abre nos leitores que já vêm na maioria dos computadores, tablets e celulares. Para colorir na tela, use um app de desenho ou anotação.",
-    faqProgramQuestion: "Que programa uso para abrir o arquivo?",
-    faqReprintAnswer:
-      "Pode. O PDF fica com você, sem prazo. Imprima cada página quantas vezes quiser para a criança, os irmãos e os primos pintarem.",
-    faqReprintQuestion: "Posso imprimir quantas vezes quiser?",
+      "Em folha A4, na impressora de casa. Imprima quantas vezes quiser e só as páginas que a criança escolher. Sulfite comum serve para lápis de cor e giz de cera. Para canetinha ou guache, use papel de 120 g ou mais.",
+    faqPrintQuestion: "Como imprimo as páginas?",
     faqScreenAnswer:
-      "Pode! Em um dispositivo compatível, abra o arquivo em um aplicativo que permita desenhar ou fazer anotações. Com uma caneta digital, a experiência fica ainda mais gostosa.",
-    faqScreenQuestion: "Posso colorir no tablet ou no celular?",
-    faqSomePagesAnswer: "Pode. Escolha as páginas que a criança quer pintar e imprima só essas.",
-    faqSomePagesQuestion: "Preciso imprimir todas as páginas?",
+      "Dá. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. Para só ver as páginas, o leitor de PDF do aparelho já basta.",
+    faqScreenQuestion: "Dá para pintar no tablet ou no celular?",
     faqTitle: "Tudo o que você precisa saber antes de comprar",
-    finalEyebrow: "Receba na hora e pinte hoje",
+    finalEyebrow: "Receba na hora e pinte ainda hoje",
     finalText: "Crispim, Rubi, Algodão e muito aconchego para colorir do seu jeito.",
     finalTitle: "Um Natal para colorir, no seu tempo",
     footerText:
@@ -109,6 +87,7 @@ export const copy = {
     forWhomTitle: "Para colorir em casa",
     freePageFileName: "natal-colorido-pagina-gratis.pdf",
     freePageLabel: "Baixar uma página grátis",
+    freePageTitle: "Página grátis",
     guaranteeNote: "Garantia de 7 dias: se não gostar, devolvemos seu dinheiro.",
     heroLead:
       "Crispim é o Papai Noel, Rubi é a rena e Algodão é o boneco de neve. Você baixa o livro, imprime em casa ou abre no tablet.",
@@ -129,7 +108,6 @@ export const copy = {
     navigationLabel: "Seções",
     navigationPages: "Páginas",
     navigationQuestions: "Dúvidas",
-    nextPage: "Próxima página",
     offerLabelLastDay: "Último dia da oferta",
     offerLabelLastDays: "Últimos dias da oferta",
     offerSubtitle:
@@ -145,14 +123,11 @@ export const copy = {
     paintedDayLabel: "Dia {day}, já pintado",
     paymentPix: "Pix",
     pendingAccess: "prazo de acesso",
-    pendingAccessDownload: "prazo de acesso ao download",
     pendingAgeRange: "faixa etária",
     pendingCheckout: "link de pagamento (checkout)",
-    pendingDelivery: "como o acesso ao download é entregue",
     pendingPageCount: "número de páginas",
     pendingPayment: "formas de pagamento",
     pendingPrefix: "A definir:",
-    pendingPrintSize: "tamanho de impressão",
     pendingSize: "tamanho",
     perkDownload: "Livro digital pronto para baixar",
     perkPrint: "Imprima quantas vezes quiser, para toda a família",
@@ -165,7 +140,6 @@ export const copy = {
     previewsText:
       "Crispim, Rubi, Algodão e cenas de Natal, em traço preto. O modo colorido mostra uma ideia do que a criança pode pintar.",
     previewsTitle: "O que a criança vai colorir",
-    previousPage: "Página anterior",
     price: "R$ 14,97",
     priceLabel: "Preço",
     priceNote: "até 24 de dezembro",
@@ -200,6 +174,9 @@ export const copy = {
     privacyVisitsTitle: "Contagem de visitas",
     sampleNote:
       "Você está vendo {sampleCount} das {pageCount} páginas, em tamanho reduzido. Abra uma página para ver maior.",
+    samplesMoreBuy: "Quero o livro",
+    samplesMoreCount: "+{count}",
+    samplesMoreText: "desenhos esperando no livro completo",
     scarcity: "R$ 14,97 até 24 de dezembro. A partir do dia 25, o preço é R$ 19,90.",
     scarcityLastDay: "Último dia: R$ 14,97 só até hoje. Amanhã o preço passa para R$ 19,90.",
     scarcityLastDays: "Últimos dias: R$ 14,97 só até 24 de dezembro. A partir do dia 25, R$ 19,90.",
@@ -228,6 +205,7 @@ export const copy = {
     untilDecember24: "Até o dia 24",
     viewSlide: "Ver {label}",
     zoomCloseLabel: "Fechar",
+    zoomHint: "Ver maior",
     zoomNote: "Amostra reduzida, com marca d'água. No livro, cada página vem limpa, em tamanho A4.",
     zoomPageLabel: "Ampliar {title}",
   },

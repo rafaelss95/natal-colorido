@@ -1,13 +1,18 @@
 ---
 import { Image } from "astro:assets";
-import { sampleImages } from "#assets/page-images.ts";
+import { pageImages, sampleImages } from "#assets/page-images.ts";
+import BuyButton from "#components/BuyButton.astro";
 import Icon from "#components/Icon.astro";
 import PageZoom from "#components/PageZoom.astro";
 import SectionHeading from "#components/SectionHeading.astro";
 import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
+import { ButtonVariant } from "#source/button-variant.ts";
+import { ButtonWidth } from "#source/button-width.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
-import { ebook, samplePages } from "#source/ebook.ts";
+import { PageImage, ebook, samplePages } from "#source/ebook.ts";
 import { IconName, IconSize } from "#source/icons.ts";
+
+const pageCount = ebook.pageCount ?? samplePages.length;
 ---
 <section class="section section-tint" id="paginas">
   <div class="container section-stack">
@@ -19,68 +24,6 @@ import { IconName, IconSize } from "#source/icons.ts";
       {copy.text.previewsText}
     </SectionHeading>
     <div class="preview-gallery" data-mode="line" data-part="preview-gallery">
-      <div class="book" data-part="book">
-        <button
-          aria-label={copy.text.previousPage}
-          class="book-turn"
-          data-part="book-previous"
-          title={copy.text.previousPage}
-          type="button"
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M15 6 9 12l6 6" />
-          </svg>
-        </button>
-        <div class="book-open">
-          {samplePages.map((page, index) => (
-            <figure class="book-sheet" data-part="book-sheet">
-              <div class="book-paper">
-                <div class="page-art">
-                  <Image
-                    alt={page.title}
-                    class="art page-photo"
-                    loading="lazy"
-                    quality={ART_IMAGE_QUALITY_PERCENT}
-                    src={sampleImages[page.image].line}
-                  />
-                  <div
-                    aria-hidden="true"
-                    class="page-overlay"
-                    data-part="preview-overlay"
-                  >
-                    <Image
-                      alt=""
-                      class="art page-photo"
-                      loading="lazy"
-                      quality={ART_IMAGE_QUALITY_PERCENT}
-                      src={sampleImages[page.image].color}
-                    />
-                  </div>
-                  <PageZoom
-                    color={sampleImages[page.image].color}
-                    line={sampleImages[page.image].line}
-                    name={page.image}
-                    title={page.title}
-                  />
-                </div>
-                <figcaption class="page-caption">{page.title}</figcaption>
-              </div>
-              <p class="book-count">{index + 1}</p>
-            </figure>
-          ))}
-        </div>
-        <button
-          aria-label={copy.text.nextPage}
-          class="book-turn"
-          data-part="book-next"
-          title={copy.text.nextPage}
-          type="button"
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="m9 6 6 6-6 6" />
-          </svg>
-        </button>
-      </div>
       <div class="preview-toolbar">
         <div
           aria-label={copy.text.previewModeLabel}
@@ -113,19 +56,79 @@ import { IconName, IconSize } from "#source/icons.ts";
             {copy.text.previewColorTab}
           </button>
         </div>
-        <a
-          class="free-page"
-          data-part="free-page"
-          download={copy.text.freePageFileName}
-          href="/free-page.pdf"
-        >
-          <Icon name={IconName.DOWNLOAD} size={IconSize.MEDIUM} />
-          {copy.text.freePageLabel}
-        </a>
       </div>
+      <ul class="sample-grid">
+        {samplePages.map((page) => (
+          <li class="sample-card" data-part="sample-card">
+            <div class="page-art">
+              <Image
+                alt=""
+                class="page-photo"
+                loading="lazy"
+                quality={ART_IMAGE_QUALITY_PERCENT}
+                src={sampleImages[page.image].line}
+              />
+              <div
+                aria-hidden="true"
+                class="page-overlay"
+                data-part="preview-overlay"
+              >
+                <Image
+                  alt=""
+                  class="page-photo"
+                  loading="lazy"
+                  quality={ART_IMAGE_QUALITY_PERCENT}
+                  src={sampleImages[page.image].color}
+                />
+              </div>
+              <PageZoom
+                color={sampleImages[page.image].color}
+                line={sampleImages[page.image].line}
+                name={page.image}
+                title={page.title}
+              />
+            </div>
+            <p class="page-caption">{page.title}</p>
+          </li>
+        ))}
+        <li class="sample-card sample-more">
+          <p class="sample-more-count">
+            {formatCopyText(copy.text.samplesMoreCount, {
+              count: pageCount - samplePages.length,
+            })}
+          </p>
+          <p class="sample-more-text">{copy.text.samplesMoreText}</p>
+          <BuyButton
+            label={copy.text.samplesMoreBuy}
+            variant={ButtonVariant.COMPACT}
+            width={ButtonWidth.FULL}
+          />
+        </li>
+        <li class="sample-card sample-free">
+          <div class="page-art">
+            <Image
+              alt=""
+              class="page-photo"
+              loading="lazy"
+              quality={ART_IMAGE_QUALITY_PERCENT}
+              src={pageImages[PageImage.RUBI].line}
+            />
+          </div>
+          <p class="sample-free-title">{copy.text.freePageTitle}</p>
+          <a
+            class="free-page"
+            data-part="free-page"
+            download={copy.text.freePageFileName}
+            href="/free-page.pdf"
+          >
+            <Icon name={IconName.DOWNLOAD} size={IconSize.MEDIUM} />
+            {copy.text.freePageLabel}
+          </a>
+        </li>
+      </ul>
       <p class="sample-note">
         {formatCopyText(copy.text.sampleNote, {
-          pageCount: ebook.pageCount ?? samplePages.length,
+          pageCount,
           sampleCount: samplePages.length,
         })}
       </p>
@@ -133,294 +136,9 @@ import { IconName, IconSize } from "#source/icons.ts";
   </div>
 </section>
 <script>
-  import "#scripts/book.ts";
   import "#scripts/preview-mode.ts";
 </script>
 <style>
-  .book {
-    align-items: center;
-    display: grid;
-    gap: 0.75rem;
-    grid-template-areas: "previous open next";
-    grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
-    justify-items: center;
-  }
-
-  .book .art,
-  .book .page-photo {
-    display: block;
-    margin-inline: auto;
-    max-height: 15rem;
-    max-width: 100%;
-    width: auto;
-
-    @media (--tablet-screen) {
-      max-height: 18.75rem;
-    }
-  }
-
-  .book .page-art {
-    align-items: center;
-    height: 15rem;
-
-    @media (--tablet-screen) {
-      height: 18.75rem;
-    }
-  }
-
-  .book-count {
-    color: var(--book-ink);
-    font-size: 0.875rem;
-    font-variant-numeric: tabular-nums;
-    font-weight: 600;
-    text-align: center;
-  }
-
-  .book-open {
-    background: var(--book-open-background);
-    border-radius: 1.15rem;
-    box-shadow: var(--book-open-shadow);
-    display: grid;
-    gap: 0;
-    grid-area: open;
-    grid-template-columns: 1fr;
-    min-height: 18.75rem;
-    padding: 1.15rem 1.2rem 1.6rem;
-    perspective: 112.5rem;
-    position: relative;
-    width: 100%;
-
-    @media (--tablet-screen) {
-      column-gap: 0;
-      grid-template-columns: 1fr 1fr;
-      min-height: 23.75rem;
-      padding-inline: 1.15rem;
-    }
-  }
-
-  .book-open::before {
-    @media (--tablet-screen) {
-      content: none;
-    }
-  }
-
-  .book-paper {
-    background: var(--book-paper-background);
-    box-shadow: var(--book-paper-shadow);
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.75rem 0.75rem 0.5rem;
-    position: relative;
-    width: 100%;
-
-    @media (--tablet-screen) {
-      padding-left: 0;
-      padding-right: 0;
-    }
-  }
-
-  .book-sheet {
-    display: none;
-    grid-column: 1;
-    grid-row: 1;
-    min-width: 0;
-    position: relative;
-  }
-
-  .book-sheet[data-left] .book-paper,
-  .book-sheet[data-under-left] .book-paper {
-    @media (--tablet-screen) {
-      border-radius: 0.35rem 0 0 0.35rem;
-      box-shadow: none;
-    }
-  }
-
-  .book-sheet[data-left] .book-paper::before,
-  .book-sheet[data-under-left] .book-paper::before {
-    @media (--tablet-screen) {
-      background: var(--book-under-shade);
-      bottom: 0;
-      content: "";
-      pointer-events: none;
-      position: absolute;
-      right: 0;
-      top: 0;
-      width: 0.0625rem;
-      z-index: 2;
-    }
-  }
-
-  .book-sheet[data-left],
-  .book-sheet[data-right] {
-    z-index: 2;
-  }
-
-  .book-sheet[data-left],
-  .book-sheet[data-right],
-  .book-sheet[data-under-left],
-  .book-sheet[data-under-right] {
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-    justify-content: flex-start;
-    padding-bottom: 0.35rem;
-    width: 100%;
-  }
-
-  .book-sheet[data-left],
-  .book-sheet[data-under-left] {
-    @media (--tablet-screen) {
-      grid-column: 1;
-    }
-  }
-
-  .book-sheet[data-right] .book-paper,
-  .book-sheet[data-under-right] .book-paper {
-    @media (--tablet-screen) {
-      border-radius: 0 0.35rem 0.35rem 0;
-      box-shadow: none;
-    }
-  }
-
-  .book-sheet[data-right] .book-paper::before,
-  .book-sheet[data-under-right] .book-paper::before {
-    @media (--tablet-screen) {
-      background: var(--book-under-shade);
-      bottom: 0;
-      content: "";
-      left: 0;
-      pointer-events: none;
-      position: absolute;
-      top: 0;
-      width: 0.0625rem;
-      z-index: 2;
-    }
-  }
-
-  .book-sheet[data-right],
-  .book-sheet[data-under-right] {
-    @media (--tablet-screen) {
-      grid-column: 2;
-      inset-inline-start: -0.0625rem;
-    }
-  }
-
-  .book-sheet[data-turn="leaving"] {
-    animation: leaf-fade 0.7s linear both;
-    z-index: 3;
-  }
-
-  .book-sheet[data-turn="next"] .book-count,
-  .book-sheet[data-turn="previous"] .book-count {
-    animation: leaf-fade 0.7s linear both;
-  }
-
-  .book-sheet[data-turn="next"] .book-paper {
-    animation-duration: 0.7s;
-    animation-fill-mode: both;
-    animation-name: leaf-next;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transform-origin: left center;
-
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-      transform: none;
-    }
-  }
-
-  .book-sheet[data-turn="next"] .book-paper::after {
-    animation: leaf-shade-in 0.7s linear both;
-    background: linear-gradient(90deg, var(--book-shade), transparent 58%);
-
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-      transform: none;
-    }
-  }
-
-  .book-sheet[data-turn="next"] .book-paper::after,
-  .book-sheet[data-turn="previous"] .book-paper::after {
-    content: "";
-    inset: 0;
-    pointer-events: none;
-    position: absolute;
-  }
-
-  .book-sheet[data-turn="next"],
-  .book-sheet[data-turn="previous"] {
-    z-index: 4;
-  }
-
-  .book-sheet[data-turn="next"],
-  .book-sheet[data-turn="previous"],
-  .book-sheet[data-turn="leaving"] {
-    will-change: transform, opacity;
-  }
-
-  .book-sheet[data-turn="previous"] .book-paper {
-    animation-duration: 0.7s;
-    animation-fill-mode: both;
-    animation-name: leaf-previous;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transform-origin: right center;
-
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-      transform: none;
-    }
-  }
-
-  .book-sheet[data-turn="previous"] .book-paper::after {
-    animation: leaf-shade-in 0.7s linear both;
-    background: linear-gradient(270deg, var(--book-shade), transparent 58%);
-
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-      transform: none;
-    }
-  }
-
-  .book-sheet[data-under-left] .book-count,
-  .book-sheet[data-under-right] .book-count {
-    visibility: hidden;
-  }
-
-  .book-sheet[data-under-left],
-  .book-sheet[data-under-right] {
-    z-index: 1;
-  }
-
-  .book-turn {
-    background: var(--card-background);
-    border-radius: 624.9375rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
-    color: var(--pine-ink);
-    display: grid;
-    height: 2.75rem;
-    padding: 0;
-    place-items: center;
-    width: 2.75rem;
-  }
-
-  .book-turn svg {
-    fill: none;
-    height: 1.15rem;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 2;
-    width: 1.15rem;
-  }
-
-  .book-turn[data-part="book-next"] {
-    grid-area: next;
-  }
-
-  .book-turn[data-part="book-previous"] {
-    grid-area: previous;
-  }
-
   .free-page {
     align-items: center;
     border-radius: 624.9375rem;
@@ -443,13 +161,10 @@ import { IconName, IconSize } from "#source/icons.ts";
   }
 
   .page-art {
+    aspect-ratio: 4 / 5;
     display: flex;
     justify-content: center;
     position: relative;
-  }
-
-  .page-art > .page-photo {
-    filter: var(--page-photo-filter);
   }
 
   .page-caption {
@@ -466,6 +181,15 @@ import { IconName, IconSize } from "#source/icons.ts";
     opacity: 0;
     position: absolute;
     transition: opacity 0.5s var(--ease-out);
+  }
+
+  .page-photo {
+    filter: var(--page-photo-filter);
+    height: 100%;
+    inset: 0;
+    object-fit: contain;
+    position: absolute;
+    width: 100%;
   }
 
   .preview-gallery {
@@ -544,44 +268,72 @@ import { IconName, IconSize } from "#source/icons.ts";
     gap: 0.65rem;
   }
 
+  .sample-card {
+    background-color: var(--book-paper-background);
+    border-radius: 1rem;
+    box-shadow:
+      0 0 0 0.0625rem var(--line),
+      0 0.75rem 1.5rem -1rem rgb(46 34 28 / 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .sample-free {
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sample-free .page-art {
+    width: 70%;
+  }
+
+  .sample-free-title {
+    color: var(--book-ink);
+    font-family: var(--font-festive);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .sample-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    @media (--laptop-screen) {
+      gap: 1.25rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .sample-more {
+    align-items: center;
+    background-color: var(--pine);
+    gap: 0.75rem;
+    justify-content: center;
+    padding: 1.25rem 1rem;
+    text-align: center;
+  }
+
+  .sample-more-count {
+    color: var(--snow);
+    font-family: var(--font-festive);
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .sample-more-text {
+    color: color-mix(in oklab, var(--snow) 85%, transparent);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
   .sample-note {
     color: var(--text-soft);
     font-size: 0.875rem;
     line-height: 1.5;
     text-align: center;
-  }
-
-  @keyframes leaf-fade {
-    to {
-      opacity: 0;
-    }
-  }
-
-  @keyframes leaf-next {
-    to {
-      opacity: 0;
-      transform: translateX(-6%) rotateY(-58deg);
-    }
-  }
-
-  @keyframes leaf-previous {
-    to {
-      opacity: 0;
-      transform: translateX(6%) rotateY(58deg);
-    }
-  }
-
-  @keyframes leaf-shade-in {
-    0% {
-      opacity: 0;
-    }
-
-    40% {
-      opacity: 0.7;
-    }
-
-    100% {
-      opacity: 0;
-    }
   }
 </style>

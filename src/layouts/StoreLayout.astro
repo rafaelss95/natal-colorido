@@ -188,10 +188,12 @@ const navigationItems = [
         <footer class="store-footer">
           <div class="container footer-inner">
             <Logo />
-            <p class="footer-text">{copy.text.footerText}</p>
-            <a class="footer-link" href="/privacy">
-              {copy.text.privacyLink}
-            </a>
+            <div class="footer-details">
+              <p class="footer-text">{copy.text.footerText}</p>
+              <a class="footer-link" href="/privacy">
+                {copy.text.privacyLink}
+              </a>
+            </div>
           </div>
         </footer>
       </div>
@@ -230,6 +232,17 @@ const navigationItems = [
   </body>
 </html>
 <style>
+  .footer-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    @media (--tablet-screen) {
+      align-items: flex-end;
+      text-align: right;
+    }
+  }
+
   .footer-inner {
     display: flex;
     flex-direction: column;

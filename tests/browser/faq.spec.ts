@@ -6,7 +6,7 @@ test.use({ reducedMotion: "reduce" });
 test("one question opens at a time", async ({ page }) => {
   await page.goto("/");
   const price = page.getByRole("button", { name: copy.text.faqPriceQuestion });
-  const delivery = page.getByRole("button", { name: copy.text.faqDeliveryQuestion });
+  const delivery = page.getByRole("button", { name: copy.text.faqPrintQuestion });
   await price.click();
   await expect(price).toHaveAttribute("aria-expanded", "true");
   await delivery.click();

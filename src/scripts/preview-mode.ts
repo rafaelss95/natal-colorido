@@ -1,4 +1,3 @@
-import { prepareBookImages } from "#scripts/book.ts";
 import { requiredElement } from "#scripts/elements.ts";
 
 const previewGallery = requiredElement<HTMLElement>('[data-part="preview-gallery"]');
@@ -21,7 +20,6 @@ function placePreviewPill(): void {
 
 function prepareColorPages(): void {
   previewGallery.toggleAttribute("data-color-ready", true);
-  prepareBookImages(true);
 }
 
 function setPreviewMode(mode: string): void {
@@ -35,9 +33,7 @@ function setPreviewMode(mode: string): void {
   placePreviewPill();
   if (mode === "color") {
     prepareColorPages();
-    return;
   }
-  prepareBookImages();
 }
 
 for (const tab of previewTabs) {

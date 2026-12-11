@@ -7,14 +7,9 @@ import { copy, formatCopyText } from "#source/copy.ts";
 import { ebook } from "#source/ebook.ts";
 import { PricePhase, offerPhases } from "#source/price-phase.ts";
 
-const accessAnswer =
-  ebook.accessPeriod == null
-    ? null
-    : formatCopyText(copy.text.faqAccessAnswer, { period: ebook.accessPeriod });
-const pageCountAnswer =
-  ebook.pageCount == null
-    ? null
-    : formatCopyText(copy.text.faqPageCountAnswer, { count: ebook.pageCount });
+const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
+  count: ebook.pageCount ?? 0,
+});
 ---
 <section class="section-end" id="duvidas">
   <div class="container faq-layout">
@@ -27,55 +22,17 @@ const pageCountAnswer =
       <FaqItem isOpen question={copy.text.faqFormatQuestion}>
         {copy.text.faqFormatAnswer}
       </FaqItem>
-      <FaqItem question={copy.text.faqDeliveryQuestion}>
-        {copy.text.faqDeliveryAnswer}{" "}
-        <ValueOrPending
-          label={copy.text.pendingDelivery}
-          value={ebook.deliveryMethod}
-        />
-      </FaqItem>
       <FaqItem question={copy.text.faqPrintQuestion}>
-        {copy.text.faqPrintAnswer}{" "}
-        <ValueOrPending
-          label={copy.text.pendingPrintSize}
-          value={ebook.printSize}
-        />
-      </FaqItem>
-      <FaqItem question={copy.text.faqReprintQuestion}>
-        {copy.text.faqReprintAnswer}
-      </FaqItem>
-      <FaqItem question={copy.text.faqSomePagesQuestion}>
-        {copy.text.faqSomePagesAnswer}
-      </FaqItem>
-      <FaqItem question={copy.text.faqPaperQuestion}>
-        {copy.text.faqPaperAnswer}
+        {copy.text.faqPrintAnswer}
       </FaqItem>
       <FaqItem question={copy.text.faqScreenQuestion}>
         {copy.text.faqScreenAnswer}
       </FaqItem>
-      <FaqItem question={copy.text.faqProgramQuestion}>
-        {copy.text.faqProgramAnswer}
-      </FaqItem>
       <FaqItem question={copy.text.faqPageCountQuestion}>
-        <ValueOrPending
-          label={copy.text.pendingPageCount}
-          value={pageCountAnswer}
-        />
-      </FaqItem>
-      <FaqItem question={copy.text.faqColorQuestion}>
-        {copy.text.faqColorAnswer}
-      </FaqItem>
-      <FaqItem question={copy.text.faqOrderQuestion}>
-        {copy.text.faqOrderAnswer}
+        {pageCountAnswer}
       </FaqItem>
       <FaqItem question={copy.text.faqAgeQuestion}>
         {copy.text.faqAgeAnswer}
-      </FaqItem>
-      <FaqItem question={copy.text.faqAccessQuestion}>
-        <ValueOrPending
-          label={copy.text.pendingAccessDownload}
-          value={accessAnswer}
-        />
       </FaqItem>
       <FaqItem question={copy.text.faqPriceQuestion}>
         <PhaseContent phases={offerPhases}>

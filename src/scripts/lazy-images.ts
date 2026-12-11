@@ -2,7 +2,6 @@ import { requiredElement } from "#scripts/elements.ts";
 
 const lazyImageSelector = 'img[loading="lazy"]';
 const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
-const book = document.querySelector('[data-part="book"]');
 const lazyImageSections = new Set<Element>();
 function loadSectionImages(section: Element): void {
   for (const image of section.querySelectorAll<HTMLImageElement>(lazyImageSelector)) {
@@ -28,7 +27,7 @@ const imageObserver = new IntersectionObserver(
 
 for (const image of document.querySelectorAll(lazyImageSelector)) {
   const section = image.closest("section");
-  if (section == null || (book != null && section.contains(book))) {
+  if (section == null) {
     continue;
   }
   lazyImageSections.add(section);
