@@ -171,16 +171,18 @@ const navigationItems = [
           <div class="header-actions">
             <button
               aria-label={copy.text.themeDarkLabel}
-              class="theme-toggle"
+              class="theme-toggle tooltip"
               data-part="theme-toggle"
-              title={copy.text.themeDarkTitle}
+              data-tooltip={copy.text.themeDarkTitle}
               type="button"
             >
-              <span class="theme-icon theme-icon-moon">
-                <Icon name={IconName.MOON} size={IconSize.LARGE} />
-              </span>
-              <span class="theme-icon theme-icon-sun">
-                <Icon name={IconName.SUN} size={IconSize.LARGE} />
+              <span class="theme-icons">
+                <span class="theme-icon theme-icon-moon">
+                  <Icon name={IconName.MOON} size={IconSize.LARGE} />
+                </span>
+                <span class="theme-icon theme-icon-sun">
+                  <Icon name={IconName.SUN} size={IconSize.LARGE} />
+                </span>
               </span>
             </button>
             <div class="header-buy">
@@ -431,7 +433,15 @@ const navigationItems = [
     }
   }
 
+  .theme-icons {
+    display: flex;
+    overflow: hidden;
+    padding: 0.25rem;
+  }
+
   .theme-toggle {
+    --tooltip-background: var(--text);
+    --tooltip-text: var(--background);
     align-items: center;
     border-radius: 0.75rem;
     box-shadow: 0 0 0 0.0625rem var(--line);
@@ -440,8 +450,6 @@ const navigationItems = [
     flex-shrink: 0;
     height: 2.5rem;
     justify-content: center;
-    overflow: hidden;
-    position: relative;
     transition:
       background-color 0.15s var(--ease-standard),
       color 0.15s var(--ease-standard);

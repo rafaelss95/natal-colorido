@@ -21,10 +21,10 @@ test("the copy button copies the link and says so in a tooltip", async ({ page }
   await page.goto("/");
   const copyButton = page.getByRole("button", { name: copy.text.shareCopyLabel });
   await copyButton.click();
-  await expect(copyButton).toHaveAttribute("data-copied", "");
+  await expect(copyButton).toHaveAttribute("data-tooltip-shown", "");
   await expect(page.getByText(copy.text.shareCopied, { exact: true })).toHaveCount(1);
   await expect(page.getByText(copy.text.shareLabel, { exact: true })).toBeVisible();
-  await expect(copyButton).not.toHaveAttribute("data-copied");
+  await expect(copyButton).not.toHaveAttribute("data-tooltip-shown");
 });
 
 test("the copy tooltip stays hidden after the copied message until the pointer leaves", async ({
@@ -34,12 +34,12 @@ test("the copy tooltip stays hidden after the copied message until the pointer l
   await page.goto("/");
   const copyButton = page.getByRole("button", { name: copy.text.shareCopyLabel });
   await copyButton.click();
-  await expect(copyButton).toHaveAttribute("data-copied", "");
+  await expect(copyButton).toHaveAttribute("data-tooltip-shown", "");
   await page.clock.fastForward(COPIED_DURATION_IN_MILLISECONDS);
-  await expect(copyButton).toHaveAttribute("data-dismissed", "");
+  await expect(copyButton).toHaveAttribute("data-tooltip-dismissed", "");
   await expect
     .poll(() => copyButton.evaluate((element) => getComputedStyle(element, "::after").opacity))
     .toBe("0");
   await page.mouse.move(0, 0);
-  await expect(copyButton).not.toHaveAttribute("data-dismissed");
+  await expect(copyButton).not.toHaveAttribute("data-tooltip-dismissed");
 });

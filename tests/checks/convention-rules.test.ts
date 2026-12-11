@@ -136,9 +136,13 @@ test("a switch has sorted cases and no default", () => {
 });
 
 test("names spell out maximum and minimum", () => {
-  const text = [`const ${limitName} = 1;`, "const maximumCount = 1;", "Math.max(1, 2);", ""].join(
-    "\n",
-  );
+  const text = [
+    `const ${limitName} = 1;`,
+    "const maximumCount = 1;",
+    "Math.max(1, 2);",
+    "const options = { maxDiffPixels: 1 };",
+    "",
+  ].join("\n");
   expect(problems("limits.ts", text)).toEqual([
     `limits.ts names ${limitName} with max instead of maximum or minimum`,
   ]);

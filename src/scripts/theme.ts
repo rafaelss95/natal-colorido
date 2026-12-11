@@ -17,7 +17,7 @@ function applyTheme(theme: Theme): void {
     "aria-label",
     isDark ? copy.text.themeLightLabel : copy.text.themeDarkLabel,
   );
-  themeToggle.setAttribute("title", isDark ? copy.text.themeLightTitle : copy.text.themeDarkTitle);
+  themeToggle.dataset.tooltip = isDark ? copy.text.themeLightTitle : copy.text.themeDarkTitle;
 }
 
 function currentTheme(): Theme {

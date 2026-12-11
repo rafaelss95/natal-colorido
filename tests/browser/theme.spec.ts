@@ -11,6 +11,17 @@ test("the theme toggle switches and remembers the theme", async ({ page }) => {
   await expect(page.getByRole("button", { name: copy.text.themeLightLabel })).toBeVisible();
 });
 
+test("the theme toggle tooltip names the theme it switches to", async ({ page }) => {
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: copy.text.themeDarkLabel });
+  await expect(toggle).toHaveAttribute("data-tooltip", copy.text.themeDarkTitle);
+  await toggle.click();
+  await expect(page.getByRole("button", { name: copy.text.themeLightLabel })).toHaveAttribute(
+    "data-tooltip",
+    copy.text.themeLightTitle,
+  );
+});
+
 test("a first visit follows the device theme", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");

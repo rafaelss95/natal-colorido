@@ -7,6 +7,7 @@ const comparatorParameterNames = ["one", "other"] as const;
 const identifierPattern = /^[A-Za-z_$][\w$]*$/u;
 const iterationMethodNames = new Set<string>(["filter", "flatMap", "map"]);
 const reduceMethodNames = new Set<string>(["reduce", "reduceRight"]);
+const thirdPartyOptionNames = new Set<string>(["maxDiffPixels"]);
 const wordPattern = /[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+/gu;
 
 export function conventionProblems(
@@ -198,7 +199,7 @@ function loopProblems(
 
 function nameProblems(filePath: string, node: typescript.Node): ReadonlyArray<string> {
   const name = declaredName(node);
-  if (name == null) {
+  if (name == null || thirdPartyOptionNames.has(name)) {
     return [];
   }
   for (const [word] of name.matchAll(wordPattern)) {
