@@ -68,28 +68,12 @@ const answerId = `faq-${index}-answer`;
 
   @media (hover: hover) {
     .faq-question:hover {
-      background-color: color-mix(in oklab, var(--natal-gold) 14%, transparent);
+      background-color: var(--faq-hover-background);
     }
   }
 
   .faq-item[data-open] {
-    background-color: color-mix(in oklab, var(--natal-gold) 30%, transparent);
-  }
-
-  :global([data-part="store"][data-theme="dark"]) .faq-question:hover {
-    background-color: color-mix(
-      in oklab,
-      var(--natal-snow) 14%,
-      var(--natal-card)
-    );
-  }
-
-  :global([data-part="store"][data-theme="dark"]) .faq-item[data-open] {
-    background-color: color-mix(
-      in oklab,
-      var(--natal-snow) 8%,
-      var(--natal-card)
-    );
+    background-color: var(--faq-open-background);
   }
 
   .faq-item[data-open] .faq-question:hover {

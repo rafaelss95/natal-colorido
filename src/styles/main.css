@@ -2,29 +2,13 @@
   --base-background: #fff;
   --base-text: #222;
   --base-text-inverse: #fff;
-  --book-count-dark: #f3eadf;
-  --book-open-background: #efe4d2;
-  --book-open-background-dark: #0f1c17;
-  --book-open-rim: #f7f1e6;
-  --book-open-rim-dark: #1a2e26;
-  --book-paper-background: #fff;
-  --book-paper-background-dark: #24382e;
   --book-shade: rgb(46 34 28 / 0.22);
-  --book-under-shade: rgb(46 34 28 / 0.3);
-  --book-under-shade-dark: rgb(0 0 0 / 0.6);
   --cover-star-gold: #e8b54d;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --font-festive: "Fraunces Variable", Georgia, "Times New Roman", serif;
   --font-sans: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --paper-ink: #2e221c;
   --paper-white: #ffffff;
-  --pending-background: #fffbeb;
-  --pending-background-dark: rgb(251 191 36 / 0.1);
-  --pending-border: #f59e0b;
-  --pending-border-dark: rgb(251 191 36 / 0.7);
-  --pending-text: #78350f;
-  --pending-text-dark: #fde68a;
   --scrollbar-thumb: #dddddd;
   --scrollbar-thumb-hover: #717171;
 }
@@ -142,6 +126,17 @@ svg {
 }
 
 .store {
+  --book-ink: #2e221c;
+  --book-open-background: #efe4d2;
+  --book-open-shadow:
+    0 0 0 0.0625rem rgb(46 34 28 / 0.16),
+    inset 0 0 0 0.4375rem #f7f1e6,
+    0 1.125rem 1.875rem -1.125rem rgb(46 34 28 / 0.45);
+  --book-paper-background: #fff;
+  --book-paper-shadow: 0 0 0 0.0625rem rgb(46 34 28 / 0.08);
+  --book-under-shade: rgb(46 34 28 / 0.3);
+  --faq-hover-background: color-mix(in oklab, var(--natal-gold) 14%, transparent);
+  --faq-open-background: color-mix(in oklab, var(--natal-gold) 30%, transparent);
   --natal-background: #fcf6ec;
   --natal-card: #ffffff;
   --natal-cranberry: #b3313e;
@@ -157,6 +152,10 @@ svg {
   --natal-snow: #fcf6ec;
   --natal-text: #2e221c;
   --natal-text-soft: #6b5a4f;
+  --page-photo-filter: none;
+  --pending-background: #fffbeb;
+  --pending-border: #f59e0b;
+  --pending-text: #78350f;
   background-color: var(--natal-background);
   color: var(--natal-text);
   color-scheme: light;
@@ -168,6 +167,17 @@ svg {
 }
 
 .store[data-theme="dark"] {
+  --book-ink: #f3eadf;
+  --book-open-background: #0f1c17;
+  --book-open-shadow:
+    0 0 0 0.0625rem rgb(243 234 223 / 0.1),
+    inset 0 0 0 0.4375rem #1a2e26,
+    0 1.125rem 1.875rem -1.125rem rgb(0 0 0 / 0.55);
+  --book-paper-background: #24382e;
+  --book-paper-shadow: 0 0 0 0.0625rem rgb(243 234 223 / 0.1);
+  --book-under-shade: rgb(0 0 0 / 0.6);
+  --faq-hover-background: color-mix(in oklab, var(--natal-snow) 14%, var(--natal-card));
+  --faq-open-background: color-mix(in oklab, var(--natal-snow) 8%, var(--natal-card));
   --natal-background: #101a16;
   --natal-card: #17241f;
   --natal-cranberry: #c73a4a;
@@ -183,6 +193,10 @@ svg {
   --natal-snow: #fcf6ec;
   --natal-text: #f3eadf;
   --natal-text-soft: #b9ad9f;
+  --page-photo-filter: brightness(0.8);
+  --pending-background: rgb(251 191 36 / 0.1);
+  --pending-border: rgb(251 191 36 / 0.7);
+  --pending-text: #fde68a;
   color-scheme: dark;
 }
 

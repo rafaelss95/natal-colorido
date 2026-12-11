@@ -140,8 +140,8 @@ import { previewPages } from "#source/ebook.ts";
     }
   }
 
-  :global([data-part="store"][data-theme="dark"]) .page-art > .page-photo {
-    filter: brightness(0.8);
+  .page-art > .page-photo {
+    filter: var(--page-photo-filter);
   }
 
   .page-overlay {
@@ -158,7 +158,7 @@ import { previewPages } from "#source/ebook.ts";
   }
 
   .page-caption {
-    color: var(--paper-ink);
+    color: var(--book-ink);
     font-size: 0.875rem;
     font-weight: 500;
     margin-top: 0.5rem;
@@ -239,10 +239,7 @@ import { previewPages } from "#source/ebook.ts";
   .book-open {
     background: var(--book-open-background);
     border-radius: 1.15rem;
-    box-shadow:
-      0 0 0 0.0625rem rgb(46 34 28 / 0.16),
-      inset 0 0 0 0.4375rem var(--book-open-rim),
-      0 1.125rem 1.875rem -1.125rem rgb(46 34 28 / 0.45);
+    box-shadow: var(--book-open-shadow);
     display: grid;
     gap: 0;
     grid-area: open;
@@ -299,28 +296,10 @@ import { previewPages } from "#source/ebook.ts";
 
   .book-paper {
     background: var(--book-paper-background);
-    box-shadow: 0 0 0 0.0625rem rgb(46 34 28 / 0.08);
+    box-shadow: var(--book-paper-shadow);
     padding: 0.75rem 0.75rem 0.5rem;
     position: relative;
     width: 100%;
-  }
-
-  :global([data-part="store"][data-theme="dark"]) .book-open {
-    background: var(--book-open-background-dark);
-    box-shadow:
-      0 0 0 0.0625rem rgb(243 234 223 / 0.1),
-      inset 0 0 0 0.4375rem var(--book-open-rim-dark),
-      0 1.125rem 1.875rem -1.125rem rgb(0 0 0 / 0.55);
-  }
-
-  :global([data-part="store"][data-theme="dark"]) .book-paper {
-    background: var(--book-paper-background-dark);
-    box-shadow: 0 0 0 0.0625rem rgb(243 234 223 / 0.1);
-  }
-
-  :global([data-part="store"][data-theme="dark"]) .page-caption,
-  :global([data-part="store"][data-theme="dark"]) .book-count {
-    color: var(--book-count-dark);
   }
 
   .book-sheet[data-turn="next"],
@@ -399,7 +378,7 @@ import { previewPages } from "#source/ebook.ts";
   }
 
   .book-count {
-    color: var(--paper-ink);
+    color: var(--book-ink);
     font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
     font-weight: 600;
@@ -472,24 +451,6 @@ import { previewPages } from "#source/ebook.ts";
       top: 0;
       width: 0.0625rem;
       z-index: 2;
-    }
-
-    :global([data-part="store"][data-theme="dark"])
-      .book-sheet[data-left]
-      .book-paper::before,
-    :global([data-part="store"][data-theme="dark"])
-      .book-sheet[data-under-left]
-      .book-paper::before {
-      background: var(--book-under-shade-dark);
-    }
-
-    :global([data-part="store"][data-theme="dark"])
-      .book-sheet[data-right]
-      .book-paper::before,
-    :global([data-part="store"][data-theme="dark"])
-      .book-sheet[data-under-right]
-      .book-paper::before {
-      background: var(--book-under-shade-dark);
     }
   }
 
