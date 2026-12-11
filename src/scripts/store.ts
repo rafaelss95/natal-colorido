@@ -1,3 +1,4 @@
+import { christmasClock } from "#source/christmas-clock.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
 
 enum BookTurn {
@@ -14,17 +15,10 @@ enum Theme {
 const ACTIVE_SECTION_OFFSET_IN_PIXELS = 96;
 const BOOK_INTERVAL_IN_MILLISECONDS = 4500;
 const BOTTOM_TOLERANCE_IN_PIXELS = 4;
-const CHRISTMAS_DAY_NUMBER = 25;
 const COUNTDOWN_INTERVAL_IN_MILLISECONDS = 1000;
-const DECEMBER_MONTH_NUMBER = 11;
 const HASH_SCROLL_DELAY_IN_MILLISECONDS = 50;
 const LEAF_FALLBACK_DELAY_IN_MILLISECONDS = 900;
-const MILLISECONDS_PER_DAY_COUNT = 86_400_000;
-const MILLISECONDS_PER_SECOND_COUNT = 1000;
 const NAVIGATION_BAR_GAP_IN_PIXELS = 4;
-const SECONDS_PER_DAY_COUNT = 86_400;
-const SECONDS_PER_HOUR_COUNT = 3600;
-const SECONDS_PER_MINUTE_COUNT = 60;
 const TWO_DIGIT_LENGTH = 2;
 const WIDE_BOOK_STEP_COUNT = 2;
 const bookSideAttributes = [
@@ -95,15 +89,6 @@ function clearBookRoles(): void {
   }
 }
 
-function countdownValues(totalSeconds: number): Readonly<Record<string, number>> {
-  return {
-    days: Math.floor(totalSeconds / SECONDS_PER_DAY_COUNT),
-    hours: Math.floor((totalSeconds % SECONDS_PER_DAY_COUNT) / SECONDS_PER_HOUR_COUNT),
-    minutes: Math.floor((totalSeconds % SECONDS_PER_HOUR_COUNT) / SECONDS_PER_MINUTE_COUNT),
-    seconds: totalSeconds % SECONDS_PER_MINUTE_COUNT,
-  };
-}
-
 function currentTheme(): Theme {
   return store.dataset["theme"] === Theme.DARK ? Theme.DARK : Theme.LIGHT;
 }
@@ -127,13 +112,6 @@ function markSheet(sheet: HTMLElement, side: string, turn: BookTurn | null): voi
   }
 }
 
-function nextChristmas(now: Date): Date {
-  const isAfterChristmas =
-    now.getMonth() === DECEMBER_MONTH_NUMBER && now.getDate() > CHRISTMAS_DAY_NUMBER;
-  const yearNumber = isAfterChristmas ? now.getFullYear() + 1 : now.getFullYear();
-  return new Date(yearNumber, DECEMBER_MONTH_NUMBER, CHRISTMAS_DAY_NUMBER);
-}
-
 function placePreviewPill(): void {
   const selected = previewTabs.find((tab) => tab.getAttribute("aria-selected") === "true");
   if (selected == null) {
@@ -146,25 +124,19 @@ function placePreviewPill(): void {
 }
 
 function renderCountdown(): void {
-  const now = new Date();
-  const isInSeason =
-    now.getMonth() === DECEMBER_MONTH_NUMBER && now.getDate() <= CHRISTMAS_DAY_NUMBER;
+  const clock = christmasClock(new Date());
   if (advent != null) {
-    advent.hidden = !isInSeason;
+    advent.hidden = !clock.isInSeason;
   }
-  if (!isInSeason || countdownTitle == null) {
+  if (!clock.isInSeason || countdownTitle == null) {
     return;
   }
-  const isChristmas = now.getDate() === CHRISTMAS_DAY_NUMBER;
-  const remainingInMilliseconds = Math.max(0, nextChristmas(now).getTime() - now.getTime());
-  const values = countdownValues(
-    Math.floor(remainingInMilliseconds / MILLISECONDS_PER_SECOND_COUNT),
-  );
+  const values: Readonly<Record<string, number>> = clock.remaining;
   setText(
     countdownTitle,
-    isChristmas ? copy.text.countdownChristmasTitle : copy.text.countdownComingTitle,
+    clock.isChristmas ? copy.text.countdownChristmasTitle : copy.text.countdownComingTitle,
   );
-  countdownUnits.hidden = isChristmas;
+  countdownUnits.hidden = clock.isChristmas;
   for (const digit of countdownDigits) {
     const value = values[digit.dataset["unit"] ?? ""] ?? 0;
     if (!setText(digit, String(value).padStart(TWO_DIGIT_LENGTH, "0"))) {
@@ -172,12 +144,11 @@ function renderCountdown(): void {
     }
     restartState(digit, "data-changing");
   }
-  const dayOfDecemberNumber = now.getMonth() === DECEMBER_MONTH_NUMBER ? now.getDate() : 0;
   for (const cell of dayCells) {
     const dayNumber = Number(cell.dataset["day"]);
-    cell.toggleAttribute("data-done", dayOfDecemberNumber > dayNumber);
-    cell.toggleAttribute("data-today", dayOfDecemberNumber === dayNumber);
-    if (dayOfDecemberNumber === dayNumber) {
+    cell.toggleAttribute("data-done", clock.dayOfDecemberNumber > dayNumber);
+    cell.toggleAttribute("data-today", clock.dayOfDecemberNumber === dayNumber);
+    if (clock.dayOfDecemberNumber === dayNumber) {
       cell.setAttribute("aria-current", "date");
     } else {
       cell.removeAttribute("aria-current");
@@ -186,14 +157,8 @@ function renderCountdown(): void {
 }
 
 function renderFinalEyebrow(): void {
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  let christmas = new Date(now.getFullYear(), DECEMBER_MONTH_NUMBER, CHRISTMAS_DAY_NUMBER);
-  if (today > christmas) {
-    christmas = new Date(now.getFullYear() + 1, DECEMBER_MONTH_NUMBER, CHRISTMAS_DAY_NUMBER);
-  }
-  const days = Math.round((christmas.getTime() - today.getTime()) / MILLISECONDS_PER_DAY_COUNT);
-  setText(finalEyebrowText, finalCountdownText(days));
+  const { daysUntilChristmasCount } = christmasClock(new Date());
+  setText(finalEyebrowText, finalCountdownText(daysUntilChristmasCount));
   finalEyebrow.toggleAttribute("data-pending", false);
 }
 
