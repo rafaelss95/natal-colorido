@@ -2,6 +2,7 @@
 import { sampleImages } from "#assets/page-images.ts";
 import BuyButton from "#components/BuyButton.astro";
 import CompareAtPrice from "#components/CompareAtPrice.astro";
+import DiscountSeal from "#components/DiscountSeal.astro";
 import EbookCover from "#components/EbookCover.astro";
 import Icon from "#components/Icon.astro";
 import Pending from "#components/Pending.astro";
@@ -128,6 +129,7 @@ type Slide = {
         <div class="price-main">
           <div>
             <Price size={PriceSize.OFFER} />
+            <DiscountSeal />
             <p class="price-note">
               <PhaseText texts={phaseTexts.priceNote} />
             </p>
@@ -473,6 +475,7 @@ type Slide = {
     flex-direction: column;
     gap: 1.5rem;
     padding: 1.25rem;
+    position: relative;
 
     @media (--tablet-screen) {
       padding: 1.5rem;

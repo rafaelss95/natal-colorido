@@ -44,6 +44,8 @@ export const copy = {
     detailPrice: "Preço",
     detailPrintSize: "Tamanho de impressão",
     digitalBookKicker: "Livro 100% digital",
+    discountOff: "OFF",
+    discountPercent: "{percent}%",
     ebookTitle: "Natal Colorido",
     exitOfferBookLabel: "Ver o livro completo",
     exitOfferCloseLabel: "Fechar",

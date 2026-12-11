@@ -9,7 +9,11 @@ export enum PricePhase {
 }
 
 const CENTS_PER_REAL_COUNT = 100;
+const PERCENT_COUNT = 100;
 const priceFormat = new Intl.NumberFormat("pt-BR", { currency: "BRL", style: "currency" });
+export const discountPercentNumber = Math.round(
+  (1 - ebook.offerPriceInCents / ebook.regularPriceInCents) * PERCENT_COUNT,
+);
 export const offerPhases = [PricePhase.LAST_DAY, PricePhase.LAST_DAYS, PricePhase.OFFER] as const;
 export const phaseTexts = {
   adventEyebrow: {
