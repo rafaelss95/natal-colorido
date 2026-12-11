@@ -44,6 +44,7 @@ import { oxlintConfigurationProblems } from "#source/checks/oxlint-rules.ts";
 import { packageProblems } from "#source/checks/package-rules.ts";
 import { polarityScriptProblems, polarityStyleProblems } from "#source/checks/polarity-rules.ts";
 import { quantityNameProblems } from "#source/checks/quantity-rules.ts";
+import { ruleOrderProblems } from "#source/checks/rule-order-rules.ts";
 import { svgProblems } from "#source/checks/svg-rules.ts";
 import { parsedSource, scriptTexts } from "#source/checks/syntax-tree.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
@@ -97,8 +98,6 @@ function fileProblems(root: string, { filePath, text }: SourceText): ReadonlyArr
     isCssFile(filePath) || isMarkupFile(filePath) ? polarityStyleProblems(filePath, text) : [],
     scriptTexts(filePath, text).flatMap((script) => scriptProblems(filePath, script)),
     styleTexts({ filePath, text }).flatMap((style) => styleProblems(filePath, style)),
-    isCssFile(filePath) ? customPropertyOrderProblems(filePath, text) : [],
-    isCssFile(filePath) ? propertyOrderProblems(filePath, text) : [],
   ].flat();
 }
 
@@ -122,6 +121,9 @@ function styleProblems(filePath: string, style: string): ReadonlyArray<string> {
     cssDepthProblems(filePath, style),
     cssProblems(filePath, style),
     cssSpacingProblems(filePath, style),
+    customPropertyOrderProblems(filePath, style),
+    propertyOrderProblems(filePath, style),
+    ruleOrderProblems(filePath, style),
   ].flat();
 }
 

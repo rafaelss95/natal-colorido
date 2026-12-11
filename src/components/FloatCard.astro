@@ -20,6 +20,11 @@ const { class: className, image, variant } = Astro.props;
   .float {
     animation: float 5s ease-in-out infinite;
     transform: rotate(var(--float-rotate, 0deg));
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+      transform: none;
+    }
   }
 
   .float-card {
@@ -55,13 +60,6 @@ const { class: className, image, variant } = Astro.props;
     50% {
       transform: translateY(-0.625rem)
         rotate(calc(var(--float-rotate, 0deg) + 1.5deg));
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .float {
-      animation: none;
-      transform: none;
     }
   }
 </style>

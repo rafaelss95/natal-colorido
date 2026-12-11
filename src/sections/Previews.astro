@@ -107,21 +107,14 @@ import { previewPages } from "#source/ebook.ts";
   </div>
 </section>
 <style>
-  .page-art {
-    display: flex;
-    justify-content: center;
-    position: relative;
-  }
-
-  .book .page-art {
+  .book {
     align-items: center;
-    height: 15rem;
-  }
-
-  @media (--tablet-screen) {
-    .book .page-art {
-      height: 18.75rem;
-    }
+    display: grid;
+    gap: 0.75rem;
+    grid-template-areas: "previous open next";
+    grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+    justify-items: center;
+    margin-top: 0.25rem;
   }
 
   .book .art,
@@ -131,113 +124,28 @@ import { previewPages } from "#source/ebook.ts";
     max-height: 15rem;
     max-width: 100%;
     width: auto;
-  }
 
-  @media (--tablet-screen) {
-    .book .art,
-    .book .page-photo {
+    @media (--tablet-screen) {
       max-height: 18.75rem;
     }
   }
 
-  .page-art > .page-photo {
-    filter: var(--page-photo-filter);
+  .book .page-art {
+    align-items: center;
+    height: 15rem;
+
+    @media (--tablet-screen) {
+      height: 18.75rem;
+    }
   }
 
-  .page-overlay {
-    display: flex;
-    inset: 0;
-    justify-content: center;
-    opacity: 0;
-    position: absolute;
-    transition: opacity 0.5s var(--ease-out);
-  }
-
-  .preview-gallery[data-mode="color"] .page-overlay {
-    opacity: 1;
-  }
-
-  .preview-gallery:not([data-color-ready]) .page-overlay {
-    display: none;
-  }
-
-  .page-caption {
+  .book-count {
     color: var(--book-ink);
     font-size: 0.875rem;
-    font-weight: 500;
-    margin-top: 0.5rem;
-    text-align: center;
-  }
-
-  .preview-toolbar {
-    align-items: center;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    margin-top: 1rem;
-  }
-
-  .preview-tabs {
-    background-color: var(--card-background);
-    border-radius: 624.9375rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
-    display: flex;
-    padding: 0.25rem;
-    position: relative;
-  }
-
-  .preview-pill {
-    background-color: var(--pine);
-    border-radius: 624.9375rem;
-    box-shadow:
-      0 0.0625rem 0.1875rem 0 rgb(0 0 0 / 0.1),
-      0 0.0625rem 0.125rem -0.0625rem rgb(0 0 0 / 0.1);
-    position: absolute;
-    transition:
-      left 0.35s var(--ease-out),
-      top 0.35s var(--ease-out),
-      width 0.35s var(--ease-out),
-      height 0.35s var(--ease-out);
-    z-index: 0;
-  }
-
-  .preview-tab {
-    border-radius: 624.9375rem;
-    color: var(--text-soft);
-    flex: 1 1 0%;
-    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
     font-weight: 600;
-    height: 2.5rem;
-    padding-inline: 1rem;
-    position: relative;
-    transition: color 0.15s var(--ease-standard);
-    z-index: 1;
-  }
-
-  @media (--tablet-screen) {
-    .preview-tab {
-      flex: none;
-    }
-  }
-
-  .preview-tab[aria-selected="true"] {
-    color: var(--snow);
-  }
-
-  @media (hover: hover) {
-    .preview-tab[aria-selected="false"]:hover {
-      color: var(--pine-ink);
-    }
-  }
-
-  .book {
-    align-items: center;
-    display: grid;
-    gap: 0.75rem;
-    grid-template-areas: "previous open next";
-    grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
-    justify-items: center;
-    margin-top: 0.25rem;
+    margin: 0.85rem 0 0.35rem;
+    text-align: center;
   }
 
   .book-open {
@@ -253,6 +161,32 @@ import { previewPages } from "#source/ebook.ts";
     perspective: 112.5rem;
     position: relative;
     width: 100%;
+
+    @media (--tablet-screen) {
+      column-gap: 0;
+      grid-template-columns: 1fr 1fr;
+      min-height: 23.75rem;
+      padding-inline: 1.15rem;
+    }
+  }
+
+  .book-open::before {
+    @media (--tablet-screen) {
+      content: none;
+    }
+  }
+
+  .book-paper {
+    background: var(--book-paper-background);
+    box-shadow: var(--book-paper-shadow);
+    padding: 0.75rem 0.75rem 0.5rem;
+    position: relative;
+    width: 100%;
+
+    @media (--tablet-screen) {
+      padding-left: 0;
+      padding-right: 0;
+    }
   }
 
   .book-sheet {
@@ -261,6 +195,34 @@ import { previewPages } from "#source/ebook.ts";
     grid-row: 1;
     min-width: 0;
     position: relative;
+  }
+
+  .book-sheet[data-left] .book-paper,
+  .book-sheet[data-under-left] .book-paper {
+    @media (--tablet-screen) {
+      border-radius: 0.35rem 0 0 0.35rem;
+      box-shadow: none;
+    }
+  }
+
+  .book-sheet[data-left] .book-paper::before,
+  .book-sheet[data-under-left] .book-paper::before {
+    @media (--tablet-screen) {
+      background: var(--book-under-shade);
+      bottom: 0;
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 0.0625rem;
+      z-index: 2;
+    }
+  }
+
+  .book-sheet[data-left],
+  .book-sheet[data-right] {
+    z-index: 2;
   }
 
   .book-sheet[data-left],
@@ -273,50 +235,48 @@ import { previewPages } from "#source/ebook.ts";
     width: 100%;
   }
 
-  .book-sheet[data-under-left],
-  .book-sheet[data-under-right] {
-    z-index: 1;
-  }
-
-  .book-sheet[data-under-left] .book-count,
-  .book-sheet[data-under-right] .book-count {
-    visibility: hidden;
-  }
-
   .book-sheet[data-left],
-  .book-sheet[data-right] {
-    z-index: 2;
+  .book-sheet[data-under-left] {
+    @media (--tablet-screen) {
+      grid-column: 1;
+      margin-right: -0.0625rem;
+    }
   }
 
-  .book-sheet[data-turn="next"],
-  .book-sheet[data-turn="previous"] {
-    z-index: 4;
+  .book-sheet[data-right] .book-paper,
+  .book-sheet[data-under-right] .book-paper {
+    @media (--tablet-screen) {
+      border-radius: 0 0.35rem 0.35rem 0;
+      box-shadow: none;
+    }
+  }
+
+  .book-sheet[data-right] .book-paper::before,
+  .book-sheet[data-under-right] .book-paper::before {
+    @media (--tablet-screen) {
+      background: var(--book-under-shade);
+      bottom: 0;
+      content: "";
+      left: 0;
+      pointer-events: none;
+      position: absolute;
+      top: 0;
+      width: 0.0625rem;
+      z-index: 2;
+    }
+  }
+
+  .book-sheet[data-right],
+  .book-sheet[data-under-right] {
+    @media (--tablet-screen) {
+      grid-column: 2;
+      margin-left: -0.0625rem;
+    }
   }
 
   .book-sheet[data-turn="leaving"] {
     animation: leaf-fade 0.7s linear both;
     z-index: 3;
-  }
-
-  .book-paper {
-    background: var(--book-paper-background);
-    box-shadow: var(--book-paper-shadow);
-    padding: 0.75rem 0.75rem 0.5rem;
-    position: relative;
-    width: 100%;
-  }
-
-  .book-sheet[data-turn="next"],
-  .book-sheet[data-turn="previous"],
-  .book-sheet[data-turn="leaving"] {
-    will-change: transform, opacity;
-  }
-
-  .book-sheet[data-turn="next"] .book-paper,
-  .book-sheet[data-turn="previous"] .book-paper {
-    animation-duration: 0.7s;
-    animation-fill-mode: both;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .book-sheet[data-turn="next"] .book-count,
@@ -325,30 +285,78 @@ import { previewPages } from "#source/ebook.ts";
   }
 
   .book-sheet[data-turn="next"] .book-paper {
+    animation-duration: 0.7s;
+    animation-fill-mode: both;
     animation-name: leaf-next;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     transform-origin: left center;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+      transform: none;
+    }
   }
 
-  .book-sheet[data-turn="previous"] .book-paper {
-    animation-name: leaf-previous;
-    transform-origin: right center;
+  .book-sheet[data-turn="next"] .book-paper::after {
+    animation: leaf-shade-in 0.7s linear both;
+    background: linear-gradient(90deg, var(--book-shade), transparent 58%);
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+      transform: none;
+    }
   }
 
   .book-sheet[data-turn="next"] .book-paper::after,
   .book-sheet[data-turn="previous"] .book-paper::after {
-    animation: leaf-shade-in 0.7s linear both;
     content: "";
     inset: 0;
     pointer-events: none;
     position: absolute;
   }
 
-  .book-sheet[data-turn="next"] .book-paper::after {
-    background: linear-gradient(90deg, var(--book-shade), transparent 58%);
+  .book-sheet[data-turn="next"],
+  .book-sheet[data-turn="previous"] {
+    z-index: 4;
+  }
+
+  .book-sheet[data-turn="next"],
+  .book-sheet[data-turn="previous"],
+  .book-sheet[data-turn="leaving"] {
+    will-change: transform, opacity;
+  }
+
+  .book-sheet[data-turn="previous"] .book-paper {
+    animation-duration: 0.7s;
+    animation-fill-mode: both;
+    animation-name: leaf-previous;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: right center;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+      transform: none;
+    }
   }
 
   .book-sheet[data-turn="previous"] .book-paper::after {
+    animation: leaf-shade-in 0.7s linear both;
     background: linear-gradient(270deg, var(--book-shade), transparent 58%);
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+      transform: none;
+    }
+  }
+
+  .book-sheet[data-under-left] .book-count,
+  .book-sheet[data-under-right] .book-count {
+    visibility: hidden;
+  }
+
+  .book-sheet[data-under-left],
+  .book-sheet[data-under-right] {
+    z-index: 1;
   }
 
   .book-turn {
@@ -373,103 +381,115 @@ import { previewPages } from "#source/ebook.ts";
     width: 1.15rem;
   }
 
-  .book-turn[data-part="book-previous"] {
-    grid-area: previous;
-  }
-
   .book-turn[data-part="book-next"] {
     grid-area: next;
   }
 
-  .book-count {
+  .book-turn[data-part="book-previous"] {
+    grid-area: previous;
+  }
+
+  .page-art {
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+
+  .page-art > .page-photo {
+    filter: var(--page-photo-filter);
+  }
+
+  .page-caption {
     color: var(--book-ink);
     font-size: 0.875rem;
-    font-variant-numeric: tabular-nums;
-    font-weight: 600;
-    margin: 0.85rem 0 0.35rem;
+    font-weight: 500;
+    margin-top: 0.5rem;
     text-align: center;
   }
 
-  @media (--tablet-screen) {
-    .book-open {
-      column-gap: 0;
-      grid-template-columns: 1fr 1fr;
-      min-height: 23.75rem;
-      padding-inline: 1.15rem;
-    }
+  .page-overlay {
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    opacity: 0;
+    position: absolute;
+    transition: opacity 0.5s var(--ease-out);
+  }
 
-    .book-open::before {
-      content: none;
-    }
+  .preview-gallery:not([data-color-ready]) .page-overlay {
+    display: none;
+  }
 
-    .book-paper {
-      padding-left: 0;
-      padding-right: 0;
-    }
+  .preview-gallery[data-mode="color"] .page-overlay {
+    opacity: 1;
+  }
 
-    .book-sheet[data-right],
-    .book-sheet[data-under-right] {
-      grid-column: 2;
-      margin-left: -0.0625rem;
-    }
+  .preview-pill {
+    background-color: var(--pine);
+    border-radius: 624.9375rem;
+    box-shadow:
+      0 0.0625rem 0.1875rem 0 rgb(0 0 0 / 0.1),
+      0 0.0625rem 0.125rem -0.0625rem rgb(0 0 0 / 0.1);
+    position: absolute;
+    transition:
+      left 0.35s var(--ease-out),
+      top 0.35s var(--ease-out),
+      width 0.35s var(--ease-out),
+      height 0.35s var(--ease-out);
+    z-index: 0;
 
-    .book-sheet[data-left],
-    .book-sheet[data-under-left] {
-      grid-column: 1;
-      margin-right: -0.0625rem;
-    }
-
-    .book-sheet[data-left] .book-paper,
-    .book-sheet[data-under-left] .book-paper {
-      border-radius: 0.35rem 0 0 0.35rem;
-      box-shadow: none;
-    }
-
-    .book-sheet[data-left] .book-paper::before,
-    .book-sheet[data-under-left] .book-paper::before {
-      background: var(--book-under-shade);
-      bottom: 0;
-      content: "";
-      pointer-events: none;
-      position: absolute;
-      right: 0;
-      top: 0;
-      width: 0.0625rem;
-      z-index: 2;
-    }
-
-    .book-sheet[data-right] .book-paper,
-    .book-sheet[data-under-right] .book-paper {
-      border-radius: 0 0.35rem 0.35rem 0;
-      box-shadow: none;
-    }
-
-    .book-sheet[data-right] .book-paper::before,
-    .book-sheet[data-under-right] .book-paper::before {
-      background: var(--book-under-shade);
-      bottom: 0;
-      content: "";
-      left: 0;
-      pointer-events: none;
-      position: absolute;
-      top: 0;
-      width: 0.0625rem;
-      z-index: 2;
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .preview-pill {
-      transition: none;
-    }
+  .preview-tab {
+    border-radius: 624.9375rem;
+    color: var(--text-soft);
+    flex: 1 1 0%;
+    font-size: 0.875rem;
+    font-weight: 600;
+    height: 2.5rem;
+    padding-inline: 1rem;
+    position: relative;
+    transition: color 0.15s var(--ease-standard);
+    z-index: 1;
 
-    .book-sheet[data-turn="next"] .book-paper,
-    .book-sheet[data-turn="previous"] .book-paper,
-    .book-sheet[data-fade-out],
-    .book-sheet[data-turn="next"] .book-paper::after,
-    .book-sheet[data-turn="previous"] .book-paper::after {
-      animation: none;
-      transform: none;
+    @media (--tablet-screen) {
+      flex: none;
+    }
+  }
+
+  .preview-tab[aria-selected="false"]:hover {
+    @media (hover: hover) {
+      color: var(--pine-ink);
+    }
+  }
+
+  .preview-tab[aria-selected="true"] {
+    color: var(--snow);
+  }
+
+  .preview-tabs {
+    background-color: var(--card-background);
+    border-radius: 624.9375rem;
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    display: flex;
+    padding: 0.25rem;
+    position: relative;
+  }
+
+  .preview-toolbar {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 1rem;
+  }
+
+  @keyframes leaf-fade {
+    to {
+      opacity: 0;
     }
   }
 
@@ -497,12 +517,6 @@ import { previewPages } from "#source/ebook.ts";
     }
 
     100% {
-      opacity: 0;
-    }
-  }
-
-  @keyframes leaf-fade {
-    to {
       opacity: 0;
     }
   }

@@ -1,6 +1,6 @@
-@import "#styles/tokens.css";
-@import "#styles/reset.css";
-@import "#styles/theme.css";
+@import "#styles/animations.css";
 @import "#styles/layout.css";
 @import "#styles/media.css";
-@import "#styles/animations.css";
+@import "#styles/reset.css";
+@import "#styles/theme.css";
+@import "#styles/tokens.css";

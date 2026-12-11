@@ -56,53 +56,12 @@ const steps = [
   </div>
 </section>
 <style>
-  .steps {
-    display: grid;
-    gap: 0.75rem;
-  }
-
-  @media (--tablet-screen) {
-    .steps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (--desktop-screen) {
-    .steps {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
   .step {
     background-color: var(--card-background);
     border-radius: 1rem;
     box-shadow: 0 0 0 0.0625rem var(--line);
     padding: 1.25rem;
     position: relative;
-  }
-
-  @media (hover: hover) {
-    .step[data-visible] {
-      transition:
-        opacity 0.6s var(--ease-out) var(--reveal-delay, 0s),
-        transform 0.25s var(--ease-standard),
-        box-shadow 0.25s var(--ease-standard);
-    }
-
-    .step[data-visible]:hover {
-      box-shadow:
-        0 0 0 0.0625rem var(--line),
-        0 1.125rem 1.875rem -1.125rem rgb(0 0 0 / 0.5);
-      transform: translateY(-0.375rem);
-    }
-
-    .step-icon {
-      transition: transform 0.25s var(--ease-standard);
-    }
-
-    .step:hover .step-icon {
-      transform: rotate(-8deg) scale(1.08);
-    }
   }
 
   .step-head {
@@ -120,6 +79,10 @@ const steps = [
     height: 2.75rem;
     justify-content: center;
     width: 2.75rem;
+
+    @media (hover: hover) {
+      transition: transform 0.25s var(--ease-standard);
+    }
   }
 
   .step-number {
@@ -129,6 +92,14 @@ const steps = [
     font-weight: 600;
   }
 
+  .step-text {
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+    line-height: 1.625;
+    margin-top: 0.25rem;
+    min-height: 2lh;
+  }
+
   .step-title {
     color: var(--text);
     font-size: 1.0625rem;
@@ -136,12 +107,10 @@ const steps = [
     margin-top: 1rem;
   }
 
-  .step-text {
-    color: var(--text-soft);
-    font-size: 0.9375rem;
-    line-height: 1.625;
-    margin-top: 0.25rem;
-    min-height: 2lh;
+  .step:hover .step-icon {
+    @media (hover: hover) {
+      transform: rotate(-8deg) scale(1.08);
+    }
   }
 
   .step:nth-child(1) {
@@ -158,5 +127,36 @@ const steps = [
 
   .step:nth-child(4) {
     --reveal-delay: 0.24s;
+  }
+
+  .step[data-visible] {
+    @media (hover: hover) {
+      transition:
+        opacity 0.6s var(--ease-out) var(--reveal-delay, 0s),
+        transform 0.25s var(--ease-standard),
+        box-shadow 0.25s var(--ease-standard);
+    }
+  }
+
+  .step[data-visible]:hover {
+    @media (hover: hover) {
+      box-shadow:
+        0 0 0 0.0625rem var(--line),
+        0 1.125rem 1.875rem -1.125rem rgb(0 0 0 / 0.5);
+      transform: translateY(-0.375rem);
+    }
+  }
+
+  .steps {
+    display: grid;
+    gap: 0.75rem;
+
+    @media (--tablet-screen) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--desktop-screen) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 </style>

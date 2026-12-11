@@ -44,12 +44,66 @@ const answerId = `faq-${index}-answer`;
   </div>
 </div>
 <style>
-  .faq-item:not(:last-child) {
-    border-bottom: 0.0625rem solid var(--line);
+  .faq-answer {
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+    line-height: 1.625;
+    padding: 0 1.25rem 1.25rem;
+  }
+
+  .faq-chevron {
+    color: var(--pine-ink);
+    flex-shrink: 0;
+    transition: transform 0.25s var(--ease-out);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .faq-clip {
+    min-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: opacity 0.2s ease;
   }
 
   .faq-heading {
     margin: 0;
+  }
+
+  .faq-item:not(:last-child) {
+    border-bottom: 0.0625rem solid var(--line);
+  }
+
+  .faq-item[data-open] {
+    background-color: var(--faq-open-background);
+  }
+
+  .faq-item[data-open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-item[data-open] .faq-clip {
+    opacity: 1;
+  }
+
+  .faq-item[data-open] .faq-panel {
+    grid-template-rows: 1fr;
+  }
+
+  .faq-item[data-open] .faq-question:hover {
+    background-color: transparent;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s var(--ease-out);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .faq-question {
@@ -66,62 +120,9 @@ const answerId = `faq-${index}-answer`;
     width: 100%;
   }
 
-  @media (hover: hover) {
-    .faq-question:hover {
+  .faq-question:hover {
+    @media (hover: hover) {
       background-color: var(--faq-hover-background);
-    }
-  }
-
-  .faq-item[data-open] {
-    background-color: var(--faq-open-background);
-  }
-
-  .faq-item[data-open] .faq-question:hover {
-    background-color: transparent;
-  }
-
-  .faq-chevron {
-    color: var(--pine-ink);
-    flex-shrink: 0;
-    transition: transform 0.25s var(--ease-out);
-  }
-
-  .faq-item[data-open] .faq-chevron {
-    transform: rotate(180deg);
-  }
-
-  .faq-panel {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.3s var(--ease-out);
-  }
-
-  .faq-item[data-open] .faq-panel {
-    grid-template-rows: 1fr;
-  }
-
-  .faq-clip {
-    min-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    transition: opacity 0.2s ease;
-  }
-
-  .faq-item[data-open] .faq-clip {
-    opacity: 1;
-  }
-
-  .faq-answer {
-    color: var(--text-soft);
-    font-size: 0.9375rem;
-    line-height: 1.625;
-    padding: 0 1.25rem 1.25rem;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .faq-chevron,
-    .faq-panel {
-      transition: none;
     }
   }
 </style>

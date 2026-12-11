@@ -54,6 +54,7 @@ test("a site file is checked by every rule that applies to it", () => {
     `${join(root, "src/scripts/menu.ts")} has a blank line between const declarations`,
     `${join(root, "src/styles/main.css")} uses a raw width media query instead of a named @custom-media breakpoint`,
     `${join(root, "src/styles/main.css")} selector is nested 4 levels deep`,
+    `${join(root, "src/styles/main.css")} has a top-level @media (max-width: 45rem), nest it in the rule it changes`,
     "CSS animation glow has no keyframes",
     "styles animate without a prefers-reduced-motion: reduce rule",
   ]);

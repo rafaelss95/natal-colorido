@@ -2,38 +2,32 @@
   margin-inline: auto;
   max-width: 72rem;
   padding-inline: 1rem;
-}
 
-@media (--tablet-screen) {
-  .container {
+  @media (--tablet-screen) {
     padding-inline: 1.5rem;
   }
 }
 
 .section {
   padding-block: 3.5rem;
-}
 
-@media (--tablet-screen) {
-  .section {
+  @media (--tablet-screen) {
     padding-block: 5rem;
-  }
-}
-
-.section-tint {
-  background-color: color-mix(in oklab, var(--card-background) 60%, transparent);
-}
-
-.section-end {
-  padding-bottom: 3.5rem;
-}
-
-@media (--tablet-screen) {
-  .section-end {
-    padding-bottom: 5rem;
   }
 }
 
 .section-body {
   margin-top: 2rem;
+}
+
+.section-end {
+  padding-bottom: 3.5rem;
+
+  @media (--tablet-screen) {
+    padding-bottom: 5rem;
+  }
+}
+
+.section-tint {
+  background-color: color-mix(in oklab, var(--card-background) 60%, transparent);
 }
