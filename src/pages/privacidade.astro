@@ -1,0 +1,11 @@
+---
+import StoreLayout from "#layouts/StoreLayout.astro";
+import PrivacyPolicy from "#sections/PrivacyPolicy.astro";
+import { copy } from "#source/copy.ts";
+---
+<StoreLayout
+  description={copy.text.privacyDescription}
+  title={copy.text.privacyPageTitle}
+>
+  <PrivacyPolicy />
+</StoreLayout>

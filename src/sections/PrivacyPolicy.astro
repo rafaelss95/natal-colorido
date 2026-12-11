@@ -1,0 +1,99 @@
+---
+import { copy } from "#source/copy.ts";
+import { ebook } from "#source/ebook.ts";
+
+const topics = [
+  { text: copy.text.privacyVisitsText, title: copy.text.privacyVisitsTitle },
+  { text: copy.text.privacyDeviceText, title: copy.text.privacyDeviceTitle },
+  {
+    text: copy.text.privacyPurchaseText,
+    title: copy.text.privacyPurchaseTitle,
+  },
+  { text: copy.text.privacyLinksText, title: copy.text.privacyLinksTitle },
+];
+---
+<section class="section">
+  <div class="container privacy">
+    <div class="privacy-heading">
+      <h1 class="privacy-title">{copy.text.privacyTitle}</h1>
+      <p class="privacy-text">{copy.text.privacyIntro}</p>
+    </div>
+    {topics.map((topic) => (
+      <div class="privacy-topic">
+        <h2 class="privacy-topic-title">{topic.title}</h2>
+        <p class="privacy-text">{topic.text}</p>
+      </div>
+    ))}
+    <div class="privacy-topic">
+      <h2 class="privacy-topic-title">{copy.text.privacyRightsTitle}</h2>
+      <p class="privacy-text">
+        {copy.text.privacyRightsLead}{" "}
+        <a class="privacy-link" href={`mailto:${ebook.supportEmail}`}>
+          {ebook.supportEmail}
+        </a>
+      </p>
+    </div>
+    <p class="privacy-updated">{copy.text.privacyUpdated}</p>
+    <a class="privacy-link" href="/">
+      {copy.text.privacyBackLabel}
+    </a>
+  </div>
+</section>
+<style>
+  .privacy {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 42rem;
+  }
+
+  .privacy-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .privacy-link {
+    color: var(--pine-ink);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
+    transition: color 0.15s var(--ease-standard);
+  }
+
+  .privacy-link:hover {
+    @media (hover: hover) {
+      color: var(--text);
+    }
+  }
+
+  .privacy-text {
+    color: var(--text-soft);
+    font-size: 1rem;
+    line-height: 1.625;
+  }
+
+  .privacy-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    font-size: 2.25rem;
+    line-height: 1.1;
+  }
+
+  .privacy-topic {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .privacy-topic-title {
+    color: var(--text);
+    font-size: 1.125rem;
+  }
+
+  .privacy-updated {
+    color: var(--text-soft);
+    font-size: 0.875rem;
+  }
+</style>
