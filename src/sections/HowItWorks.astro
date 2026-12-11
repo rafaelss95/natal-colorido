@@ -1,7 +1,9 @@
 ---
+import FeatureCard from "#components/FeatureCard.astro";
 import Icon from "#components/Icon.astro";
 import SectionHeading from "#components/SectionHeading.astro";
 import { copy, formatCopyText } from "#source/copy.ts";
+import { FeatureCardLayout } from "#source/feature-card-layout.ts";
 import { IconName, IconSize } from "#source/icons.ts";
 
 const steps = [
@@ -38,8 +40,13 @@ const steps = [
     <div class="section-body">
       <ol class="steps">
         {steps.map((step, index) => (
-          <li class="step reveal">
-            <div class="step-head">
+          <FeatureCard
+            class="step"
+            layout={FeatureCardLayout.COLUMN}
+            text={step.text}
+            title={step.title}
+          >
+            <div class="step-head" slot="visual">
               <span class="step-icon">
                 <Icon name={step.icon} size={IconSize.EXTRA_LARGE} />
               </span>
@@ -47,23 +54,13 @@ const steps = [
                 {formatCopyText(copy.text.stepLabel, { number: index + 1 })}
               </span>
             </div>
-            <p class="step-title">{step.title}</p>
-            <p class="step-text">{step.text}</p>
-          </li>
+          </FeatureCard>
         ))}
       </ol>
     </div>
   </div>
 </section>
 <style>
-  .step {
-    background-color: var(--card-background);
-    border-radius: 1rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
-    padding: 1.25rem;
-    position: relative;
-  }
-
   .step-head {
     align-items: center;
     display: flex;
@@ -92,41 +89,10 @@ const steps = [
     font-weight: 600;
   }
 
-  .step-text {
-    color: var(--text-soft);
-    font-size: 0.9375rem;
-    line-height: 1.625;
-    margin-top: 0.25rem;
-    min-height: 2lh;
-  }
-
-  .step-title {
-    color: var(--text);
-    font-size: 1.0625rem;
-    font-weight: 600;
-    margin-top: 1rem;
-  }
-
   .step:hover .step-icon {
     @media (hover: hover) {
       transform: rotate(-8deg) scale(1.08);
     }
-  }
-
-  .step:nth-child(1) {
-    --reveal-delay: 0s;
-  }
-
-  .step:nth-child(2) {
-    --reveal-delay: 0.08s;
-  }
-
-  .step:nth-child(3) {
-    --reveal-delay: 0.16s;
-  }
-
-  .step:nth-child(4) {
-    --reveal-delay: 0.24s;
   }
 
   .step[data-visible] {

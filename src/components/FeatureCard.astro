@@ -1,0 +1,75 @@
+---
+import type { FeatureCardLayout } from "#source/feature-card-layout.ts";
+
+type Props = {
+  class?: string;
+  layout: FeatureCardLayout;
+  text: string;
+  title: string;
+};
+
+const { class: className, layout, text, title } = Astro.props;
+---
+<li
+  class:list={["feature-card", "reveal", `feature-card-${layout}`, className]}
+>
+  <slot name="visual" />
+  <div>
+    <p class="feature-card-title">{title}</p>
+    <p class="feature-card-text">{text}</p>
+  </div>
+</li>
+<style>
+  .feature-card {
+    background-color: var(--card-background);
+    border-radius: 1rem;
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    padding: 1.25rem;
+  }
+
+  .feature-card-column {
+    position: relative;
+  }
+
+  .feature-card-column .feature-card-text {
+    min-height: 2lh;
+  }
+
+  .feature-card-column .feature-card-title {
+    margin-top: 1rem;
+  }
+
+  .feature-card-row {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .feature-card-text {
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+    line-height: 1.625;
+    margin-top: 0.25rem;
+  }
+
+  .feature-card-title {
+    color: var(--text);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .feature-card:nth-child(1) {
+    --reveal-delay: 0s;
+  }
+
+  .feature-card:nth-child(2) {
+    --reveal-delay: 0.08s;
+  }
+
+  .feature-card:nth-child(3) {
+    --reveal-delay: 0.16s;
+  }
+
+  .feature-card:nth-child(4) {
+    --reveal-delay: 0.24s;
+  }
+</style>

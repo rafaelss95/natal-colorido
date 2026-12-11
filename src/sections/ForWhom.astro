@@ -1,7 +1,9 @@
 ---
+import FeatureCard from "#components/FeatureCard.astro";
 import Icon from "#components/Icon.astro";
 import SectionHeading from "#components/SectionHeading.astro";
 import { copy } from "#source/copy.ts";
+import { FeatureCardLayout } from "#source/feature-card-layout.ts";
 import { IconName, IconSize } from "#source/icons.ts";
 
 const CHECK_STROKE_WIDTH_IN_PIXELS = 2.75;
@@ -21,34 +23,25 @@ const benefits = [
     <div class="section-body">
       <ul class="benefit-list">
         {benefits.map((benefit) => (
-          <li class="benefit reveal">
-            <span class="benefit-mark">
+          <FeatureCard
+            layout={FeatureCardLayout.ROW}
+            text={benefit.text}
+            title={benefit.title}
+          >
+            <span class="benefit-mark" slot="visual">
               <Icon
                 name={IconName.CHECK}
                 size={IconSize.MEDIUM}
                 strokeWidth={CHECK_STROKE_WIDTH_IN_PIXELS}
               />
             </span>
-            <div>
-              <p class="benefit-title">{benefit.title}</p>
-              <p class="benefit-text">{benefit.text}</p>
-            </div>
-          </li>
+          </FeatureCard>
         ))}
       </ul>
     </div>
   </div>
 </section>
 <style>
-  .benefit {
-    background-color: var(--card-background);
-    border-radius: 1rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
-    display: flex;
-    gap: 1rem;
-    padding: 1.25rem;
-  }
-
   .benefit-list {
     display: grid;
     gap: 0.75rem;
@@ -69,34 +62,5 @@ const benefits = [
     justify-content: center;
     margin-top: 0.125rem;
     width: 1.75rem;
-  }
-
-  .benefit-text {
-    color: var(--text-soft);
-    font-size: 0.9375rem;
-    line-height: 1.625;
-    margin-top: 0.25rem;
-  }
-
-  .benefit-title {
-    color: var(--text);
-    font-size: 1.0625rem;
-    font-weight: 600;
-  }
-
-  .benefit:nth-child(1) {
-    --reveal-delay: 0s;
-  }
-
-  .benefit:nth-child(2) {
-    --reveal-delay: 0.08s;
-  }
-
-  .benefit:nth-child(3) {
-    --reveal-delay: 0.16s;
-  }
-
-  .benefit:nth-child(4) {
-    --reveal-delay: 0.24s;
   }
 </style>

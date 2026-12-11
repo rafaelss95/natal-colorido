@@ -17,6 +17,11 @@ import { IconName, IconSize } from "#source/icons.ts";
 import { PriceSize } from "#source/price-size.ts";
 
 const OFFER_ART_SLIDE_COUNT = 4;
+const perks = [
+  { icon: IconName.DOWNLOAD, label: copy.text.perkDownload },
+  { icon: IconName.PRINTER, label: copy.text.perkPrint },
+  { icon: IconName.TABLET, label: copy.text.perkScreen },
+];
 const slides: ReadonlyArray<Slide> = [
   [{ image: null, label: copy.text.slideCover }],
   previewPages
@@ -107,30 +112,16 @@ type Slide = {
         </div>
         <Scarcity />
         <ul class="perks">
-          <li class="perk">
-            <Icon
-              class="perk-icon"
-              name={IconName.DOWNLOAD}
-              size={IconSize.EXTRA_LARGE}
-            />
-            {copy.text.perkDownload}
-          </li>
-          <li class="perk">
-            <Icon
-              class="perk-icon"
-              name={IconName.PRINTER}
-              size={IconSize.EXTRA_LARGE}
-            />
-            {copy.text.perkPrint}
-          </li>
-          <li class="perk">
-            <Icon
-              class="perk-icon"
-              name={IconName.TABLET}
-              size={IconSize.EXTRA_LARGE}
-            />
-            {copy.text.perkScreen}
-          </li>
+          {perks.map((perk) => (
+            <li class="perk">
+              <Icon
+                class="perk-icon"
+                name={perk.icon}
+                size={IconSize.EXTRA_LARGE}
+              />
+              {perk.label}
+            </li>
+          ))}
         </ul>
         <div class="buy-block">
           <BuyButton class="buy-wide" variant={ButtonVariant.FULL} />
