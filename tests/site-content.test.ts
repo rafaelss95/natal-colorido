@@ -25,6 +25,7 @@ test("the preview shows every page image once", () => {
   const images = previewPages.map(({ image }) => image);
   expect(images.toSorted()).toEqual(Object.values(PageImage).toSorted());
   expect(ebook.checkoutUrl?.startsWith("https://")).toBe(true);
+  expect(ebook.pageCount).toBe(previewPages.length);
 });
 
 test("every icon has markup and every size is a pixel count", () => {

@@ -1,5 +1,6 @@
 export const copy = {
   text: {
+    accessPeriod: "Sem prazo",
     adventDaysLabel: "Dias de dezembro até o Natal",
     adventText:
       "A grade marca os 24 dias. A criança pinta uma página e risca o dia. A oferta de R$ 14,97 segue até o dia 24.",
@@ -23,6 +24,8 @@ export const copy = {
     coverBadge: "Digital",
     coverKicker: "E-book para colorir",
     daysUnit: "dias",
+    deliveryMethod:
+      "A Kiwify envia um e-mail com o botão de acesso, e o PDF fica na sua área de compras.",
     detailAccess: "Acesso ao download",
     detailAgeRange: "Faixa etária",
     detailDelivery: "Como chega",
@@ -36,6 +39,8 @@ export const copy = {
     digitalBook: "Livro digital",
     digitalBookKicker: "Livro 100% digital",
     ebookTitle: "Natal Colorido",
+    faqAccessAnswer:
+      "{period}. O PDF fica na sua área de compras da Kiwify, e você pode baixar de novo quando quiser.",
     faqAccessQuestion: "Por quanto tempo posso baixar o arquivo?",
     faqDeliveryAnswer:
       "Com o pagamento confirmado, o livro digital fica disponível para você baixar.",
@@ -44,6 +49,7 @@ export const copy = {
     faqFormatAnswer:
       "É um arquivo PDF. Você baixa e escolhe como colorir: imprimindo em casa ou direto na tela.",
     faqFormatQuestion: "Em que formato o e-book chega?",
+    faqPageCountAnswer: "São {count} páginas para colorir, as mesmas do livro mostrado acima.",
     faqPageCountQuestion: "Quantas páginas para colorir o e-book tem?",
     faqPaymentLead: ". Formas de pagamento:",
     faqPriceQuestion: "Quanto custa e como posso pagar?",
@@ -126,6 +132,7 @@ export const copy = {
     price: "R$ 14,97",
     priceNote: "até 24 de dezembro",
     printAtHome: "Imprima em casa",
+    printSize: "A4",
     scarcity: "R$ 14,97 até 24 de dezembro. A partir do dia 25, o preço é R$ 19,90.",
     secondsUnit: "seg",
     slideColorExample: "Exemplo colorido (inspiração)",

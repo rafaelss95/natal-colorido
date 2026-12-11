@@ -15,15 +15,6 @@ export enum PageImage {
   WREATH = "wreath",
 }
 
-export const ebook: Ebook = {
-  accessPeriod: null,
-  checkoutUrl: "https://pay.kiwify.com.br/",
-  deliveryMethod: null,
-  pageCount: null,
-  paymentMethods: null,
-  printSize: null,
-};
-
 export const previewPages = [
   { image: PageImage.CRISPIM, title: copy.text.pageCrispim },
   { image: PageImage.SLEIGH, title: copy.text.pageSleigh },
@@ -38,6 +29,15 @@ export const previewPages = [
   { image: PageImage.ORNAMENT, title: copy.text.pageOrnament },
   { image: PageImage.TREE, title: copy.text.pageTree },
 ] as const satisfies ReadonlyArray<PreviewPage>;
+
+export const ebook: Ebook = {
+  accessPeriod: copy.text.accessPeriod,
+  checkoutUrl: "https://pay.kiwify.com.br/",
+  deliveryMethod: copy.text.deliveryMethod,
+  pageCount: previewPages.length,
+  paymentMethods: null,
+  printSize: copy.text.printSize,
+};
 
 export type Ebook = {
   accessPeriod: string | null;

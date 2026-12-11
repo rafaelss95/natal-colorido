@@ -2,8 +2,17 @@
 import FaqItem from "#components/FaqItem.astro";
 import SectionHeading from "#components/SectionHeading.astro";
 import ValueOrPending from "#components/ValueOrPending.astro";
-import { copy } from "#source/copy.ts";
+import { copy, formatCopyText } from "#source/copy.ts";
 import { ebook } from "#source/ebook.ts";
+
+const accessAnswer =
+  ebook.accessPeriod == null
+    ? null
+    : formatCopyText(copy.text.faqAccessAnswer, { period: ebook.accessPeriod });
+const pageCountAnswer =
+  ebook.pageCount == null
+    ? null
+    : formatCopyText(copy.text.faqPageCountAnswer, { count: ebook.pageCount });
 ---
 <section class="section-end" id="duvidas">
   <div class="container faq-layout">
@@ -35,13 +44,13 @@ import { ebook } from "#source/ebook.ts";
       <FaqItem index={5} question={copy.text.faqPageCountQuestion}>
         <ValueOrPending
           label={copy.text.pendingPageCount}
-          value={ebook.pageCount}
+          value={pageCountAnswer}
         />
       </FaqItem>
       <FaqItem index={6} question={copy.text.faqAccessQuestion}>
         <ValueOrPending
           label={copy.text.pendingAccessDownload}
-          value={ebook.accessPeriod}
+          value={accessAnswer}
         />
       </FaqItem>
       <FaqItem index={7} question={copy.text.faqPriceQuestion}>
