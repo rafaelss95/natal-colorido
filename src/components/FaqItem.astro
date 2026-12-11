@@ -13,7 +13,7 @@ const questionId = `faq-${index}-question`;
 const answerId = `faq-${index}-answer`;
 ---
 <div class="faq-item" data-open={isOpen ? "" : undefined} data-part="faq-item">
-  <h3 class="faq-heading">
+  <h3>
     <button
       aria-controls={answerId}
       aria-expanded={isOpen ? "true" : "false"}
@@ -68,9 +68,6 @@ const answerId = `faq-${index}-answer`;
     transition: opacity 0.2s ease;
   }
 
-  .faq-heading {
-  }
-
   .faq-item:not(:last-child) {
     border-bottom: 0.0625rem solid var(--line);
   }
@@ -89,6 +86,10 @@ const answerId = `faq-${index}-answer`;
 
   .faq-item[data-open] .faq-panel {
     grid-template-rows: 1fr;
+  }
+
+  .faq-item[data-open] .faq-question {
+    color: var(--pine-ink);
   }
 
   .faq-item[data-open] .faq-question:hover {

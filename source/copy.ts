@@ -38,7 +38,7 @@ export const copy = {
     digitalBook: "Livro digital",
     digitalBookKicker: "Livro 100% digital",
     ebookTitle: "Natal Colorido",
-    familyShareLabel: "Mandar para o grupo da família",
+    familyShareLabel: "Mandar no WhatsApp da família",
     faqAccessAnswer:
       "{period}. O PDF fica na sua área de compras da Kiwify, e você pode baixar de novo quando quiser.",
     faqAccessQuestion: "Por quanto tempo posso baixar o arquivo?",
