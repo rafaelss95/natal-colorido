@@ -74,7 +74,7 @@ const pills = [
           ))}
         </ul>
         <div class="final-buy">
-          <div class="tight-lines">
+          <div class="final-deal">
             <p class="final-price-label">{copy.text.christmasOfferLabel}</p>
             <Price size={PriceSize.FINAL} />
             <Scarcity isOnDarkBackground />
@@ -249,6 +249,10 @@ const pills = [
     flex-direction: column;
     gap: 1rem;
     margin-top: 2rem;
+  }
+
+  .final-deal {
+    line-height: 1.25;
   }
 
   @media (--tablet-screen) {

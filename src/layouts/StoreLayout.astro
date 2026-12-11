@@ -129,7 +129,7 @@ const navigationItems = [
       </div>
       <div class="mobile-bar">
         <div class="mobile-bar-inner">
-          <div class="tight-lines">
+          <div class="mobile-deal">
             <p class="mobile-label">{copy.text.untilDecember24}</p>
             <Price size={PriceSize.MOBILE} />
           </div>
@@ -143,6 +143,18 @@ const navigationItems = [
   </body>
 </html>
 <style>
+  .store {
+    background-color: var(--natal-background);
+    color: var(--natal-text);
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+    transition:
+      color 0.3s var(--ease-standard),
+      background-color 0.3s var(--ease-standard);
+  }
+
   .store-header {
     background-color: var(--natal-background);
     border-bottom: 0.0625rem solid var(--natal-line);
@@ -258,6 +270,10 @@ const navigationItems = [
     display: flex;
     gap: 0.75rem;
     justify-content: space-between;
+  }
+
+  .mobile-deal {
+    line-height: 1.25;
   }
 
   .mobile-label {

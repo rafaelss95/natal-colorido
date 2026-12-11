@@ -1,4 +1,5 @@
 ---
+import CompareAtPrice from "#components/CompareAtPrice.astro";
 import { copy } from "#source/copy.ts";
 import { PriceSize } from "#source/price-size.ts";
 
@@ -9,7 +10,7 @@ type Props = {
 const { size = PriceSize.HERO } = Astro.props;
 ---
 <span class:list={["deal", `deal-${size}`]}>
-  <s class="deal-was">{copy.text.compareAtPrice}</s>
+  <CompareAtPrice class="deal-was" />
   <span class="deal-now">{copy.text.price}</span>
 </span>
 <style>

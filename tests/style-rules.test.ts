@@ -109,6 +109,11 @@ test("css keeps one blank line between rules", () => {
   expect(cssSpacingProblems("style.css", kept)).toEqual([]);
   expect(normalizeCssSpacing(".one{}  .two{}")).toBe(".one{}\n\n.two{}");
   expect(normalizeCssSpacing(`${commentOpening} open`)).toBe(`${commentOpening} open`);
+  const imports = '@import "#styles/reset.css";\n@import "#styles/theme.css";\n\n.one {}\n';
+  expect(cssSpacingProblems("main.css", imports)).toEqual([]);
+  expect(normalizeCssSpacing('@import "a.css";\n\n@import "b.css";\n.one {}\n')).toBe(
+    '@import "a.css";\n@import "b.css";\n\n.one {}\n',
+  );
 });
 
 test("the formatter leaves css and astro blank lines alone", () => {

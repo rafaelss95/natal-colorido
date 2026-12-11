@@ -1,0 +1,39 @@
+.container {
+  margin-inline: auto;
+  max-width: 72rem;
+  padding-inline: 1rem;
+}
+
+@media (--tablet-screen) {
+  .container {
+    padding-inline: 1.5rem;
+  }
+}
+
+.section {
+  padding-block: 3.5rem;
+}
+
+@media (--tablet-screen) {
+  .section {
+    padding-block: 5rem;
+  }
+}
+
+.section-tint {
+  background-color: color-mix(in oklab, var(--natal-card) 60%, transparent);
+}
+
+.section-end {
+  padding-bottom: 3.5rem;
+}
+
+@media (--tablet-screen) {
+  .section-end {
+    padding-bottom: 5rem;
+  }
+}
+
+.section-body {
+  margin-top: 2rem;
+}

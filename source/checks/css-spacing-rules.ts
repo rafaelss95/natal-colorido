@@ -9,6 +9,7 @@ enum GapMode {
 
 enum NodeKind {
   AT_RULE = "at-rule",
+  AT_STATEMENT = "at-statement",
   COMMENT = "comment",
   DECLARATION = "declaration",
   RULE = "rule",
@@ -88,11 +89,14 @@ function gapMode(
   previousKind: NodeKind | null,
   kind: NodeKind,
 ): GapMode {
-  if (kind !== NodeKind.RULE && kind !== NodeKind.AT_RULE) {
+  if (kind === NodeKind.COMMENT || kind === NodeKind.DECLARATION) {
     return GapMode.KEEP;
   }
   if (!hasSeenChild) {
     return isNested ? GapMode.NONE : GapMode.KEEP;
+  }
+  if (kind === NodeKind.AT_STATEMENT && previousKind === NodeKind.AT_STATEMENT) {
+    return GapMode.NONE;
   }
   return previousKind === NodeKind.COMMENT ? GapMode.KEEP : GapMode.ONE;
 }
@@ -156,7 +160,7 @@ function readNode(text: string, index: number): ParsedNode {
   return {
     end: text.charAt(headerEnd) === ";" ? headerEnd + 1 : headerEnd,
     hasBlock: false,
-    kind: isAtRule ? NodeKind.AT_RULE : NodeKind.DECLARATION,
+    kind: isAtRule ? NodeKind.AT_STATEMENT : NodeKind.DECLARATION,
     start: index,
   };
 }

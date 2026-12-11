@@ -153,6 +153,7 @@ test("an id is the skip target or the target of a reference", () => {
     },
     { filePath: "links.ts", text: 'export const faqHref = "/#faq";\n' },
     { filePath: "style.css", text: "#menu { color: #fff; }\n#loose { color: #abcdef12; }\n" },
+    { filePath: "main.css", text: '@import "#styles/reset.css";\n' },
     { filePath: "notes.md", text: '<div id="ignored"></div>\n' },
   ];
   expect(identifierProblems(sourceTexts)).toEqual([

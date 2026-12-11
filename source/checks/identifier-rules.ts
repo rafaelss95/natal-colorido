@@ -1,4 +1,5 @@
 import type { SourceText } from "#source/checks/files.ts";
+import { blankedStrings } from "#source/checks/css-text.ts";
 import {
   isCssFile,
   isMarkupFile,
@@ -75,7 +76,9 @@ function styleIdentifierProblems(
   allowed: ReadonlySet<string>,
 ): ReadonlyArray<string> {
   const problems: string[] = [];
-  for (const [, name = ""] of file.text.matchAll(/(?:^|[^-\w#])#([A-Za-z_][\w-]*)/gu)) {
+  for (const [, name = ""] of blankedStrings(file.text).matchAll(
+    /(?:^|[^-\w#])#([A-Za-z_][\w-]*)/gu,
+  )) {
     if (allowed.has(name) || hexColorPattern.test(name)) {
       continue;
     }

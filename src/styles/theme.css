@@ -1,0 +1,67 @@
+.store {
+  --book-ink: #2e221c;
+  --book-open-background: #efe4d2;
+  --book-open-shadow:
+    0 0 0 0.0625rem rgb(46 34 28 / 0.16),
+    inset 0 0 0 0.4375rem #f7f1e6,
+    0 1.125rem 1.875rem -1.125rem rgb(46 34 28 / 0.45);
+  --book-paper-background: #fff;
+  --book-paper-shadow: 0 0 0 0.0625rem rgb(46 34 28 / 0.08);
+  --book-under-shade: rgb(46 34 28 / 0.3);
+  --faq-hover-background: color-mix(in oklab, var(--natal-gold) 14%, transparent);
+  --faq-open-background: color-mix(in oklab, var(--natal-gold) 30%, transparent);
+  --natal-background: #fcf6ec;
+  --natal-card: #ffffff;
+  --natal-cranberry: #b3313e;
+  --natal-cranberry-dark: #922431;
+  --natal-cranberry-ink: #922431;
+  --natal-cranberry-soft: #f8e4e3;
+  --natal-gold: #d9a23f;
+  --natal-line: #f1e4cf;
+  --natal-pine: #1f4a39;
+  --natal-pine-dark: #15362a;
+  --natal-pine-ink: #1f4a39;
+  --natal-pine-soft: #e3eee7;
+  --natal-snow: #fcf6ec;
+  --natal-text: #2e221c;
+  --natal-text-soft: #6b5a4f;
+  --page-photo-filter: none;
+  --pending-background: #fffbeb;
+  --pending-border: #f59e0b;
+  --pending-text: #78350f;
+  color-scheme: light;
+}
+
+.store[data-theme="dark"] {
+  --book-ink: #f3eadf;
+  --book-open-background: #0f1c17;
+  --book-open-shadow:
+    0 0 0 0.0625rem rgb(243 234 223 / 0.1),
+    inset 0 0 0 0.4375rem #1a2e26,
+    0 1.125rem 1.875rem -1.125rem rgb(0 0 0 / 0.55);
+  --book-paper-background: #24382e;
+  --book-paper-shadow: 0 0 0 0.0625rem rgb(243 234 223 / 0.1);
+  --book-under-shade: rgb(0 0 0 / 0.6);
+  --faq-hover-background: color-mix(in oklab, var(--natal-snow) 14%, var(--natal-card));
+  --faq-open-background: color-mix(in oklab, var(--natal-snow) 8%, var(--natal-card));
+  --natal-background: #101a16;
+  --natal-card: #17241f;
+  --natal-cranberry: #c73a4a;
+  --natal-cranberry-dark: #8f2331;
+  --natal-cranberry-ink: #f2a7ad;
+  --natal-cranberry-soft: #3a1d23;
+  --natal-gold: #e8b54d;
+  --natal-line: #24342d;
+  --natal-pine: #1d4a38;
+  --natal-pine-dark: #0b1612;
+  --natal-pine-ink: #a7d7bb;
+  --natal-pine-soft: #1f3a2f;
+  --natal-snow: #fcf6ec;
+  --natal-text: #f3eadf;
+  --natal-text-soft: #b9ad9f;
+  --page-photo-filter: brightness(0.8);
+  --pending-background: rgb(251 191 36 / 0.1);
+  --pending-border: rgb(251 191 36 / 0.7);
+  --pending-text: #fde68a;
+  color-scheme: dark;
+}
