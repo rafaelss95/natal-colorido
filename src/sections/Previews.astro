@@ -3,12 +3,14 @@ import { Image } from "astro:assets";
 import { sampleImages } from "#assets/page-images.ts";
 import BuyButton from "#components/BuyButton.astro";
 import PageZoom from "#components/PageZoom.astro";
+import PhaseText from "#components/PhaseText.astro";
 import SectionHeading from "#components/SectionHeading.astro";
 import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
 import { ButtonVariant } from "#source/button-variant.ts";
 import { ButtonWidth } from "#source/button-width.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
 import { ebook, samplePages } from "#source/ebook.ts";
+import { phaseTexts } from "#source/price-phase.ts";
 
 const pageCount = ebook.pageCount ?? samplePages.length;
 ---
@@ -90,12 +92,21 @@ const pageCount = ebook.pageCount ?? samplePages.length;
           </li>
         ))}
         <li class="sample-card sample-more">
-          <p class="sample-more-count">
-            {formatCopyText(copy.text.samplesMoreCount, {
-              count: pageCount - samplePages.length,
-            })}
-          </p>
-          <p class="sample-more-text">{copy.text.samplesMoreText}</p>
+          <div class="sample-more-body">
+            <p class="sample-more-count">
+              {formatCopyText(copy.text.samplesMoreCount, {
+                count: pageCount - samplePages.length,
+              })}
+            </p>
+            <p class="sample-more-text">{copy.text.samplesMoreText}</p>
+            <p class="sample-more-detail">{copy.text.samplesMoreDetail}</p>
+            <p class="sample-more-price">
+              {copy.text.samplesMorePriceLead}{" "}
+              <span class="nowrap">
+                <PhaseText texts={phaseTexts.price} />
+              </span>
+            </p>
+          </div>
           <BuyButton variant={ButtonVariant.COMPACT} width={ButtonWidth.FULL} />
         </li>
       </ul>
@@ -244,12 +255,19 @@ const pageCount = ebook.pageCount ?? samplePages.length;
   }
 
   .sample-more {
-    align-items: center;
     background-color: var(--pine);
     gap: 0.75rem;
-    justify-content: center;
-    padding: 1.25rem 1rem;
     text-align: center;
+  }
+
+  .sample-more-body {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: center;
+    padding-top: 0.5rem;
   }
 
   .sample-more-count {
@@ -258,6 +276,23 @@ const pageCount = ebook.pageCount ?? samplePages.length;
     font-size: 3rem;
     font-weight: 600;
     line-height: 1;
+  }
+
+  .sample-more-detail {
+    color: color-mix(in oklab, var(--snow) 75%, transparent);
+    display: none;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+
+    @media (--laptop-screen) {
+      display: block;
+    }
+  }
+
+  .sample-more-price {
+    color: var(--gold);
+    font-size: 0.9375rem;
+    font-weight: 700;
   }
 
   .sample-more-text {

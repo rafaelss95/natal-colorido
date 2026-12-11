@@ -121,7 +121,7 @@ export const copy = {
     paintOnScreen: "Pinte na tela",
     paintedDayLabel: "Dia {day}, já pintado",
     paymentMethods: "Pix, cartão de crédito ou boleto",
-    paymentNote: "Pague no Pix ou no cartão e receba o livro na hora.",
+    paymentNote: "O livro chega no seu e-mail assim que o pagamento é aprovado.",
     pendingAccess: "prazo de acesso",
     pendingAgeRange: "faixa etária",
     pendingCheckout: "link de pagamento (checkout)",
@@ -174,6 +174,8 @@ export const copy = {
     sampleNote:
       "Você está vendo {sampleCount} das {pageCount} páginas, em tamanho reduzido. Abra uma página para ver maior.",
     samplesMoreCount: "+{count}",
+    samplesMoreDetail: "Sem marca d'água, em A4, para imprimir quantas vezes quiser.",
+    samplesMorePriceLead: "Tudo por",
     samplesMoreText: "desenhos esperando no livro completo",
     scarcity: "R$ 14,97 até 24 de dezembro. A partir do dia 25, o preço é R$ 19,90.",
     scarcityLastDay: "Último dia: R$ 14,97 só até hoje. Amanhã o preço passa para R$ 19,90.",
