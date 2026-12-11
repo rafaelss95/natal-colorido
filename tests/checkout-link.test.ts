@@ -1,0 +1,20 @@
+import { expect, test } from "vitest";
+import { checkoutLink } from "#source/checkout-link.ts";
+
+const checkoutUrl = "https://checkout.example/winter-book";
+
+test("every checkout link says the buyer came from the site", () => {
+  expect(checkoutLink(checkoutUrl, "")).toBe("https://checkout.example/winter-book?src=site");
+});
+
+test("the campaign of the visit goes along to the checkout", () => {
+  expect(
+    checkoutLink(checkoutUrl, "?utm_source=newsletter&utm_campaign=winter&utm_medium=&page=2"),
+  ).toBe("https://checkout.example/winter-book?src=site&utm_campaign=winter&utm_source=newsletter");
+});
+
+test("the site source cannot be replaced by the visit", () => {
+  expect(checkoutLink(`${checkoutUrl}?src=old`, "?src=forum")).toBe(
+    "https://checkout.example/winter-book?src=site",
+  );
+});

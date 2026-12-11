@@ -1,5 +1,9 @@
 const MAXIMUM_DNS_LABEL_LENGTH = 63;
 
+export function isProductionBuild({ branch, productionBranch }: SiteAddress): boolean {
+  return branch === productionBranch;
+}
+
 export function siteUrl({ branch, productionBranch, workerHost }: SiteAddress): string {
   const productionUrl = `https://${workerHost}`;
   if (branch == null || branch === productionBranch) {
@@ -17,7 +21,7 @@ export function siteUrl({ branch, productionBranch, workerHost }: SiteAddress): 
   return `https://${[label, ...domainParts].join(".")}`;
 }
 
-type SiteAddress = {
+export type SiteAddress = {
   branch: string | null;
   productionBranch: string;
   workerHost: string;

@@ -5,6 +5,7 @@ import "@fontsource-variable/geist/index.css";
 import geistLatinUrl from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 import "#styles/main.css";
 import BuyButton from "#components/BuyButton.astro";
+import ExitOffer from "#components/ExitOffer.astro";
 import Icon from "#components/Icon.astro";
 import Logo from "#components/Logo.astro";
 import Price from "#components/Price.astro";
@@ -12,9 +13,19 @@ import { ButtonVariant } from "#source/button-variant.ts";
 import { copy } from "#source/copy.ts";
 import { IconName, IconSize } from "#source/icons.ts";
 import { PriceSize } from "#source/price-size.ts";
+import { siteAddress } from "#source/site-address.ts";
+import { isProductionBuild } from "#source/site-url.ts";
+import {
+  webAnalyticsBeacon,
+  webAnalyticsToken,
+} from "#source/web-analytics.ts";
 
 const SHARE_IMAGE_HEIGHT_IN_PIXELS = 630;
 const SHARE_IMAGE_WIDTH_IN_PIXELS = 1200;
+const analyticsBeacon = webAnalyticsBeacon(
+  webAnalyticsToken,
+  isProductionBuild(siteAddress),
+);
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const shareImageUrl = new URL("/share-image.jpg", Astro.site).href;
 const navigationItems = [
@@ -154,6 +165,7 @@ const navigationItems = [
           <BuyButton variant={ButtonVariant.COMPACT} />
         </div>
       </div>
+      <ExitOffer />
     </div>
     <script>
       import "#scripts/lazy-images.ts";
@@ -161,6 +173,14 @@ const navigationItems = [
       import "#scripts/reveal.ts";
       import "#scripts/theme.ts";
     </script>
+    {analyticsBeacon != null && (
+      <script
+        data-cf-beacon={analyticsBeacon}
+        defer
+        is:inline
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+      />
+    )}
   </body>
 </html>
 <style>

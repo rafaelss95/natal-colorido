@@ -2,13 +2,8 @@ import postcssGlobalData from "@csstools/postcss-global-data";
 import { defineConfig } from "astro/config";
 import postcssCustomMedia from "postcss-custom-media";
 import postcssNesting from "postcss-nesting";
+import { siteAddress } from "#source/site-address.ts";
 import { siteUrl } from "#source/site-url.ts";
-
-const siteAddress = {
-  branch: process.env["WORKERS_CI_BRANCH"] ?? null,
-  productionBranch: "main",
-  workerHost: "natal-colorido.espacocriativo.workers.dev",
-};
 
 export default defineConfig({
   build: { inlineStylesheets: "always" },

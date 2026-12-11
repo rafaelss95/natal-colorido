@@ -1,0 +1,229 @@
+---
+import { Image } from "astro:assets";
+import Icon from "#components/Icon.astro";
+import { pageImages } from "#assets/page-images.ts";
+import { copy, formatCopyText } from "#source/copy.ts";
+import { PageImage, ebook } from "#source/ebook.ts";
+import { IconName, IconSize } from "#source/icons.ts";
+
+const text = formatCopyText(copy.text.exitOfferText, {
+  pageCount: ebook.pageCount ?? 0,
+});
+---
+<dialog
+  aria-labelledby="exit-offer-title"
+  class="exit-offer"
+  data-part="exit-offer"
+>
+  <div class="exit-offer-body">
+    <div class="exit-offer-art">
+      <div class="exit-offer-paper">
+        <Image
+          alt=""
+          class="exit-offer-image"
+          loading="lazy"
+          src={pageImages[PageImage.RUBI].line}
+        />
+      </div>
+    </div>
+    <div class="exit-offer-content">
+      <div class="exit-offer-text">
+        <p class="exit-offer-eyebrow">{copy.text.exitOfferEyebrow}</p>
+        <h2 class="exit-offer-title" id="exit-offer-title">
+          {copy.text.exitOfferTitle}
+        </h2>
+        <p class="exit-offer-description">{text}</p>
+      </div>
+      <div class="exit-offer-actions">
+        <a
+          class="exit-offer-download"
+          data-part="free-page"
+          download={copy.text.freePageFileName}
+          href="/free-page.pdf"
+        >
+          <Icon name={IconName.DOWNLOAD} size={IconSize.MEDIUM} />
+          {copy.text.freePageLabel}
+        </a>
+        <a class="exit-offer-book" data-part="exit-offer-book" href="/#oferta">
+          {copy.text.exitOfferBookLabel}
+        </a>
+      </div>
+    </div>
+    <button
+      aria-label={copy.text.exitOfferCloseLabel}
+      autofocus
+      class="exit-offer-close"
+      data-part="exit-offer-close"
+      title={copy.text.exitOfferCloseLabel}
+      type="button"
+    >
+      <Icon name={IconName.CLOSE} size={IconSize.LARGE} />
+    </button>
+  </div>
+</dialog>
+<script>
+  import "#scripts/exit-offer.ts";
+</script>
+<style>
+  .exit-offer {
+    background-color: var(--card-background);
+    border-radius: 1.5rem;
+    box-shadow: 0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 0.35);
+    color: var(--text);
+    inset: 50% auto auto 50%;
+    max-width: calc(100% - 2rem);
+    overflow: hidden;
+    position: fixed;
+    translate: -50% -50%;
+    width: 44rem;
+  }
+
+  .exit-offer-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .exit-offer-art {
+    align-items: center;
+    background-color: var(--pine-soft);
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .exit-offer-body {
+    display: grid;
+    grid-template-columns: 15rem 1fr;
+    position: relative;
+  }
+
+  .exit-offer-book {
+    color: var(--text-soft);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
+    transition: color 0.15s var(--ease-standard);
+  }
+
+  .exit-offer-book:hover {
+    @media (hover: hover) {
+      color: var(--text);
+    }
+  }
+
+  .exit-offer-close {
+    align-items: center;
+    border-radius: 624.9375rem;
+    color: var(--text-soft);
+    display: flex;
+    height: 2.5rem;
+    inset: 0.75rem 0.75rem auto auto;
+    justify-content: center;
+    position: absolute;
+    transition:
+      background-color 0.15s var(--ease-standard),
+      color 0.15s var(--ease-standard);
+    width: 2.5rem;
+  }
+
+  .exit-offer-close:hover {
+    @media (hover: hover) {
+      background-color: var(--pine-soft);
+      color: var(--text);
+    }
+  }
+
+  .exit-offer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    justify-content: center;
+    padding: 2.5rem 2.5rem 2.25rem 2rem;
+  }
+
+  .exit-offer-description {
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+    line-height: 1.625;
+  }
+
+  .exit-offer-download {
+    align-items: center;
+    background-color: var(--pine);
+    border-radius: 624.9375rem;
+    color: var(--paper-white);
+    display: inline-flex;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    transition: background-color 0.15s var(--ease-standard);
+  }
+
+  .exit-offer-download:hover {
+    @media (hover: hover) {
+      background-color: var(--pine-dark);
+    }
+  }
+
+  .exit-offer-eyebrow {
+    color: var(--cranberry);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .exit-offer-image {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .exit-offer-paper {
+    background-color: var(--paper-white);
+    border-radius: 0.5rem;
+    box-shadow:
+      0 0 0 0.0625rem rgb(0 0 0 / 0.05),
+      0 1.25rem 1.5625rem -0.3125rem rgb(0 0 0 / 0.15);
+    padding: 0.5rem;
+    rotate: -3deg;
+  }
+
+  .exit-offer-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .exit-offer-title {
+    color: var(--text);
+    font-family: var(--font-festive);
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .exit-offer::backdrop {
+    background-color: color-mix(in oklab, var(--pine-dark) 70%, transparent);
+  }
+
+  .exit-offer[open] {
+    animation: exit-offer-in 0.25s var(--ease-out);
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  @keyframes exit-offer-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+</style>

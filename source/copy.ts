@@ -38,6 +38,12 @@ export const copy = {
     digitalBook: "Livro digital",
     digitalBookKicker: "Livro 100% digital",
     ebookTitle: "Natal Colorido",
+    exitOfferBookLabel: "Ver o livro completo",
+    exitOfferCloseLabel: "Fechar",
+    exitOfferEyebrow: "Antes de você ir",
+    exitOfferText:
+      "Baixe o desenho da Rubi, imprima e veja se a criança gosta. O livro completo tem {pageCount} páginas.",
+    exitOfferTitle: "Leve uma página grátis para colorir",
     familyShareLabel: "Mandar no WhatsApp da família",
     faqAccessAnswer:
       "{period}. O PDF fica na sua área de compras da Kiwify, e você pode baixar de novo quando quiser.",

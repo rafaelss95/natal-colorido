@@ -2,6 +2,7 @@
 import Icon from "#components/Icon.astro";
 import { ButtonVariant } from "#source/button-variant.ts";
 import { ButtonWidth } from "#source/button-width.ts";
+import { checkoutLink } from "#source/checkout-link.ts";
 import { copy } from "#source/copy.ts";
 import { ebook } from "#source/ebook.ts";
 import { IconName, IconSize } from "#source/icons.ts";
@@ -17,21 +18,33 @@ const {
   variant = ButtonVariant.FULL,
   width = ButtonWidth.CONTENT,
 } = Astro.props;
-const href = ebook.checkoutUrl ?? "/#oferta";
+const href =
+  ebook.checkoutUrl == null ? "/#oferta" : checkoutLink(ebook.checkoutUrl, "");
 ---
 {variant === ButtonVariant.COMPACT ? (
-  <a class:list={["buy-button", "buy-compact"]} href={href}>
+  <a
+    class:list={["buy-button", "buy-compact"]}
+    data-part="buy-button"
+    href={href}
+  >
     <Icon name={IconName.SHOPPING_BAG} size={IconSize.LARGE} />
     {label}
   </a>
 ) : (
-  <a class:list={["buy-button", "buy-full", `buy-width-${width}`]} href={href}>
+  <a
+    class:list={["buy-button", "buy-full", `buy-width-${width}`]}
+    data-part="buy-button"
+    href={href}
+  >
     <Icon name={IconName.SHOPPING_BAG} size={IconSize.EXTRA_LARGE} />
     <span class="buy-text">
       <span class="buy-title">{copy.text.buyFullTitle}</span>
     </span>
   </a>
 )}
+<script>
+  import "#scripts/checkout-links.ts";
+</script>
 <style>
   .buy-button {
     align-items: center;
