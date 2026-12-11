@@ -1,0 +1,8 @@
+*.log
+.DS_Store
+.astro/
+.env
+.wrangler/
+coverage/
+dist/
+node_modules/

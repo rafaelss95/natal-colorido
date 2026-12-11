@@ -1,0 +1,131 @@
+import { basename, extname } from "node:path";
+
+const abbreviationCheckedExtensions = new Set<string>([".astro", ".css", ".js", ".ts"]);
+const languageCheckedExtensions = new Set<string>([
+  ".astro",
+  ".css",
+  ".html",
+  ".js",
+  ".md",
+  ".mjs",
+  ".ts",
+  ".tsx",
+  ".yml",
+]);
+const lineEndingCheckedExtensions = new Set<string>([
+  ".astro",
+  ".css",
+  ".html",
+  ".js",
+  ".json",
+  ".md",
+  ".mjs",
+  ".svg",
+  ".ts",
+  ".tsx",
+  ".yaml",
+  ".yml",
+]);
+const markupExtensions = new Set<string>([".astro", ".html"]);
+const moduleImportExtensions = new Set<string>([
+  ".astro",
+  ".cjs",
+  ".css",
+  ".js",
+  ".mjs",
+  ".ts",
+  ".tsx",
+]);
+const scriptExtensions = new Set<string>([".js", ".mjs", ".ts", ".tsx"]);
+const scriptWithCommonModuleExtensions = new Set<string>([".cjs", ".js", ".mjs", ".ts", ".tsx"]);
+const typeScriptExtensions = new Set<string>([".ts", ".tsx"]);
+const workflowExtensions = new Set<string>([".yaml", ".yml"]);
+const browserTestPattern = /\.spec\.[jt]s$/u;
+
+export function isAbbreviationCheckedFile(filePath: string): boolean {
+  return abbreviationCheckedExtensions.has(extname(filePath));
+}
+
+export function isAstroFile(filePath: string): boolean {
+  return extname(filePath) === ".astro";
+}
+
+export function isBrowserTestFile(filePath: string): boolean {
+  return browserTestPattern.test(filePath);
+}
+
+export function isCopyFile(filePath: string): boolean {
+  return normalizedPath(filePath).endsWith("source/copy.ts");
+}
+
+export function isCssFile(filePath: string): boolean {
+  return extname(filePath) === ".css";
+}
+
+export function isJsonFile(filePath: string): boolean {
+  return extname(filePath) === ".json";
+}
+
+export function isLanguageCheckedFile(filePath: string): boolean {
+  return languageCheckedExtensions.has(extname(filePath));
+}
+
+export function isLineEndingCheckedFile(filePath: string): boolean {
+  return lineEndingCheckedExtensions.has(extname(filePath));
+}
+
+export function isMarkdownFile(filePath: string): boolean {
+  return extname(filePath) === ".md";
+}
+
+export function isMarkupFile(filePath: string): boolean {
+  return markupExtensions.has(extname(filePath));
+}
+
+export function isModuleImportFile(filePath: string): boolean {
+  return moduleImportExtensions.has(extname(filePath));
+}
+
+export function isOxfmtConfigurationFile(filePath: string): boolean {
+  return basename(filePath) === ".oxfmtrc.json";
+}
+
+export function isPackageJsonFile(filePath: string): boolean {
+  return basename(filePath) === "package.json";
+}
+
+export function isPackageLockFile(filePath: string): boolean {
+  return basename(filePath) === "package-lock.json";
+}
+
+export function isScriptFile(filePath: string): boolean {
+  return scriptExtensions.has(extname(filePath));
+}
+
+export function isScriptWithCommonModuleFile(filePath: string): boolean {
+  return scriptWithCommonModuleExtensions.has(extname(filePath));
+}
+
+export function isSvgFile(filePath: string): boolean {
+  return extname(filePath) === ".svg";
+}
+
+export function isTsxFile(filePath: string): boolean {
+  return extname(filePath) === ".tsx";
+}
+
+export function isTypeScriptSourceFile(filePath: string): boolean {
+  return typeScriptExtensions.has(extname(filePath));
+}
+
+export function isWorkflowFile(filePath: string): boolean {
+  return workflowExtensions.has(extname(filePath));
+}
+
+export function normalizedPath(filePath: string): string {
+  return filePath.replaceAll("\\", "/");
+}
+
+export function relativePath(root: string, filePath: string): string {
+  return normalizedPath(filePath.slice(root.length + 1));
+}

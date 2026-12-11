@@ -1,0 +1,174 @@
+# Coding standards
+
+These rules apply to every change in this repository.
+
+## Stack
+
+The site is an Astro app deployed on Cloudflare Workers. The Node version lives in `.node-version`.
+
+## Language
+
+Write code, file names, test titles, docs, commits, and logs in American English.
+
+Use `color`, not `colour`. Use `center`, not `centre`. Use `gray`, not `grey`. Use `-ize`, not `-ise`. Use `behavior`, not `behaviour`. Use `canceled`, not `cancelled`. Use `catalog`, not `catalogue`. Use `favorite`, not `favourite`. Use `license`, not `licence`.
+
+Text shown to visitors lives in `source/copy.ts` and may be Portuguese. Every other file stays in English.
+
+Do not abbreviate names. Write `configuration`, not `config`. Write `maximum` and `minimum`, not `max` and `min`. The allowed abbreviations are `alt`, `css`, `faq`, `href`, `html`, `id`, `json`, `og`, `src`, and `url`.
+
+Do not use an em dash in prose. Do not use a semicolon in prose. Do not use bold or capitals for emphasis in the middle of a sentence. Use a period or a comma and start a new sentence when you need a break.
+
+## Comments
+
+Do not write comments in code, style sheets, markup, or JSON configuration.
+
+`.oxlintrc.json` is plain JSON. The reason a lint rule is off lives in [lint-exceptions.md](lint-exceptions.md).
+
+## Imports
+
+Import a project file through a `#` subpath declared in `package.json`. Do not use a relative import. Modules do not import each other in a cycle.
+
+## TypeScript
+
+The TypeScript package is 5.9. The checks walk `createSourceFile` from that compiler.
+
+Use `type`, not `interface`. Name every object type with a `type` alias. Do not nest an object type inline.
+
+Use an `enum` for a fixed set of values. Do not use a union of literals. Enum members are uppercase.
+
+Declare type aliases at the end of the file, in alphabetical order, after classes and errors. Sort enum members, the fields of a `type` alias, and object keys.
+
+Use `switch` instead of a chain of `if` tests on one value. Sort its cases alphabetically and do not add a `default`. Sequential `if` tests that exclude each other on the same value use `else if`, after any leading guard that returns, throws, continues, or breaks.
+
+Do not nest a ternary.
+
+Skip the rest of a loop iteration with `if (...) { continue; }` instead of wrapping the whole loop body in an `if`.
+
+Write a literal list with `as const` instead of annotating it. A parameter is `ReadonlyArray<T>` unless the function changes it.
+
+Fuse a chain of array methods such as `filter` and `map` into one pass when the intermediate array is thrown away. Use a `for` loop with `push` when the fused callback would be hard to read. Use `flat()` instead of two or more spreads in one array.
+
+Read a match or a split with array destructuring instead of `match[1]` or `parts[0]`.
+
+Name things in full. A collection is plural. A number ends in `Count` or `Number`. A name is positive. Invert the condition instead of using a negative name. A boolean starts with `is`, `has`, `can`, or `should`. A comparator takes `(one, other)`. A `reduce` callback calls its first argument `accumulator`. A single generic is `<T>`.
+
+Do not expose a `public static readonly` field. Keep the constant private and expose it through a camelCase method with the same name.
+
+A numeric constant is named for what it measures. A duration names its time unit, such as `IN_MILLISECONDS` or `IN_SECONDS`. A size names its unit, such as `IN_REM`, `IN_PIXELS`, or `IN_PERCENT`. Two concepts that share a value still get two constants. A name such as `numberThree`, `three`, or `value3` fails the check.
+
+Compare with `.length === 0` instead of an empty string.
+
+A function returns `null` for an absent value. It does not return or assign `undefined`, and it compares with `== null` instead of `=== undefined`.
+
+A function, method, arrow, callback, and test body has no blank line inside it. A blank line between top level functions stays. Consecutive `const` declarations have no blank line between them. A blank line follows the import block.
+
+Keep nesting at most 3 levels. That covers JavaScript blocks, nested callbacks, CSS selectors, and folders below a root such as `src`.
+
+## Markup
+
+Do not leave a blank line inside HTML markup. Sort the attributes of each element alphabetically.
+
+Do not use an inline style.
+
+An element has an `id` only when it is the skip link target `content`, or when a `for`, `aria-controls`, `aria-labelledby`, `aria-describedby`, or `aria-errormessage` attribute points at it. Every other hook is `data-part`. Scripts find it with `querySelector`.
+
+Represent interactive state with data attributes, such as `data-open` or `data-tone`, not an `is-` or `has-` class.
+
+An internal `href` starts with `/`. External links stay absolute. An internal `href` has no `#`, except the skip link `href="#content"`.
+
+A disabled control uses `cursor: not-allowed` and explains why it is disabled.
+
+## Style sheets
+
+Style elements with classes or element selectors. Do not style an id selector.
+
+Use CSS custom properties for colors and the font. A hex color lives only in a style sheet. Use one font family throughout the site. Every custom property in use is declared.
+
+Use `rem` for lengths, including borders. Do not use `px` or `em`.
+
+Name breakpoints with `@custom-media` and use those names in `@media`. Do not write a raw width in a media query.
+
+Define `@keyframes` for every animation name. Choose animation behavior by interaction and respect `prefers-reduced-motion`.
+
+Do not use Astro `:global` escapes by default. Only `:root` and `[data-*]` state may cross into a component. Each new exception must name the runtime or component boundary that prevents a local selector. A shared visual style is not, by itself, a reason to add `:global`.
+
+CSS, including a `<style>` block, keeps one blank line between sibling rules and at-rules. The first rule in a block has none before it. Two blank lines in a row are not allowed. Oxfmt ignores `*.css` and `*.astro`. Astro files are formatted by Prettier through `scripts/format-astro.ts`, which then removes blank lines from the markup.
+
+Custom properties in a style rule are alphabetical by name. Other properties in the same rule are alphabetical only while that order leaves the computed style the same. A shorthand stays before the longhand that follows it, and a repeated property keeps its place.
+
+## Files
+
+Name files and folders in English. Components are PascalCase. Every other file is kebab-case.
+
+Tracked text files use LF and end with a newline.
+
+An SVG in `public` holds one `svg` root and no comment.
+
+## Sorting
+
+Sort JSON keys, enum members, `type` fields, type aliases, constant string lists in `scripts`, `source`, and `src`, `.gitignore` entries, and the lists between sort markers in Markdown files. `package-lock.json` is generated and is not sorted by hand.
+
+`npm run check:sorted` enforces that order. Oxfmt sorts imports.
+
+## Tests
+
+Use `test`, not `it`, for a test case. Vitest files end in `.test.ts`. Vitest fails when coverage of `source` is under 90%.
+
+Browser tests end in `.spec.ts` and use `getByRole`, `getByLabel`, and `getByText`. Drive the page with clicks, keys, dragging, and hover. Do not force a pointer action or dispatch a synthetic event. A test may read `getAnimations()`, `getComputedStyle()`, `scrollWidth`, `clientWidth`, or `getBoundingClientRect()` to check motion or layout. It may not use that read to click, dispatch an event, or change state.
+
+## Verification
+
+Run `npm run check` before handing off a change. For a reported UI regression, add a browser test that reproduces the behavior. After changing visible layout or interaction, inspect the affected page in a browser at the relevant viewport and theme. Check both themes when the changed styles are shared. Review the browser console and the final diff. If a browser check cannot run, report the blocker and do not claim visual verification.
+
+GitHub Actions skips a draft pull request. A workflow that listens to `pull_request` uses `opened`, `synchronize`, `reopened`, and `ready_for_review`. Each job checks `github.event.pull_request.draft == false`, so the run starts when the pull request leaves draft. A push to `main` still runs. Concurrency cancels the older run for that pull request.
+
+Oxlint sets `correctness`, `suspicious`, `perf`, `pedantic`, and `style` to error. The plugins are `eslint`, `typescript`, `unicorn`, `import`, `oxc`, `vitest`, and `jest`. `no-magic-numbers` ignores only `0`, `1`, and `-1`, array indexes, enum values, and the initializer of a named `const`. Every other number is a named constant. Files stay under 1000 lines.
+
+## Dependencies and commits
+
+Pin every direct dependency to an exact version in `package.json`. Commit `package-lock.json`.
+
+Commit subjects follow Conventional Commits. The allowed types are listed in the README.
+
+## Automated checks
+
+<!-- sort:automated-checks -->
+
+| Check                                   | Rule                                                                                              |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `.oxlintrc.json`                        | Lint categories, plugins, magic numbers, nesting, file length, and the named identifier deny list |
+| `source/checks/abbreviation-rules.ts`   | Names are written in full                                                                         |
+| `source/checks/astro-format.ts`         | Astro markup has no blank line and its style blocks keep CSS spacing                              |
+| `source/checks/blank-line-rules.ts`     | Blank lines after imports, between functions, and never inside a function body                    |
+| `source/checks/boolean-prefix-rules.ts` | A boolean starts with `is`, `has`, `can`, or `should`                                             |
+| `source/checks/breakpoint-rules.ts`     | A media query uses a named `@custom-media` breakpoint                                             |
+| `source/checks/browser-test-rules.ts`   | Browser tests act like a person                                                                   |
+| `source/checks/class-rules.ts`          | State is a data attribute instead of an `is-` or `has-` class                                     |
+| `source/checks/commit-message.ts`       | A commit subject is a Conventional Commit                                                         |
+| `source/checks/commit-range.ts`         | Every commit since `origin/main` is a Conventional Commit                                         |
+| `source/checks/control-flow-rules.ts`   | Equality on one value is a `switch`, and exclusive tests use `else if`                            |
+| `source/checks/css-order-rules.ts`      | Custom properties are alphabetical, and other properties are alphabetical where safe              |
+| `source/checks/css-rules.ts`            | Selectors, `rem` lengths, color and font variables, borders, comments, and keyframes              |
+| `source/checks/css-spacing-rules.ts`    | One blank line between CSS rules, and the formatter leaves it alone                               |
+| `source/checks/css-variable-rules.ts`   | Every custom property in use is declared                                                          |
+| `source/checks/depth-rules.ts`          | Selectors and folders nest at most 3 levels                                                       |
+| `source/checks/file-extension-rules.ts` | Checks use the helpers in `file-kinds.ts` instead of raw extension tests                          |
+| `source/checks/filename-rules.ts`       | File names in `public` and `src` are English                                                      |
+| `source/checks/global-rules.ts`         | Astro `:global` escapes stay on `:root` and `[data-*]` state                                      |
+| `source/checks/hex-color-rules.ts`      | A hex color lives only in a style sheet                                                           |
+| `source/checks/href-rules.ts`           | Internal links are root relative and only the skip link uses a hash                               |
+| `source/checks/identifier-rules.ts`     | An `id` is the skip target or the target of a reference                                           |
+| `source/checks/import-rules.ts`         | Imports use `#` subpaths and do not form a cycle                                                  |
+| `source/checks/language-rules.ts`       | Code and docs are American English outside `source/copy.ts`                                       |
+| `source/checks/line-ending-rules.ts`    | Text files use LF and end with a newline                                                          |
+| `source/checks/markup-rules.ts`         | Markup has no comment, inline style, literal copy, blank line, or unsorted attribute              |
+| `source/checks/oxlint-rules.ts`         | Recommended lint settings stay on, and every disabled rule has a row in `lint-exceptions.md`      |
+| `source/checks/polarity-rules.ts`       | Names and classes are positive                                                                    |
+| `source/checks/quantity-rules.ts`       | A numeric constant names its concept and its unit                                                 |
+| `source/checks/sorted.ts`               | JSON keys, enum members, type fields, type aliases, lists, and marked Markdown lists are sorted   |
+| `source/checks/svg-rules.ts`            | A public SVG has one root and no comment                                                          |
+| `source/checks/typescript-rules.ts`     | Types, uppercase enums, no comments, no inline style, and no literal copy                         |
+| `source/checks/value-rules.ts`          | Absent values are `null`, object types are named, and `const` declarations stay together          |
+| `source/checks/workflow-rules.ts`       | Pull request workflows skip drafts and cancel older runs                                          |
+
+<!-- /sort:automated-checks -->

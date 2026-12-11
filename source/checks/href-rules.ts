@@ -1,0 +1,37 @@
+import { isMarkupFile } from "#source/checks/file-kinds.ts";
+
+const externalPrefixes = ["http://", "https://", "mailto:", "tel:"] as const;
+const hrefPattern = /\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|\{[^}]*\})/iu;
+const skipLinkTarget = "#content";
+
+export function hrefProblems(filePath: string, text: string): ReadonlyArray<string> {
+  if (!isMarkupFile(filePath)) {
+    return [];
+  }
+  const problems: string[] = [];
+  for (const [, attributes = ""] of text.matchAll(/<a\b([^>]*?)>/giu)) {
+    const href = literalHref(attributes);
+    if (href == null || externalPrefixes.some((prefix) => href.startsWith(prefix))) {
+      continue;
+    }
+    if (href.includes("#")) {
+      if (href !== skipLinkTarget || !attributes.includes("skip-link")) {
+        problems.push(`${filePath} uses a hash href`);
+      }
+      continue;
+    }
+    if (!href.startsWith("/")) {
+      problems.push(`${filePath} uses a relative href`);
+    }
+  }
+  return problems;
+}
+
+function literalHref(attributes: string): string | null {
+  const match = hrefPattern.exec(` ${attributes}`);
+  if (match == null) {
+    return null;
+  }
+  const [, doubleQuoted, singleQuoted] = match;
+  return doubleQuoted ?? singleQuoted ?? null;
+}
