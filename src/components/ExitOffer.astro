@@ -168,29 +168,38 @@ const text = formatCopyText(copy.text.exitOfferText, {
 
   .exit-offer-download {
     align-items: center;
-    border-radius: 624.9375rem;
+    background-color: var(--pine);
+    border-radius: 1rem;
     color: var(--paper-white);
     display: inline-flex;
     font-size: 0.9375rem;
     font-weight: 600;
     gap: 0.5rem;
-    min-height: 2.75rem;
-    padding-inline: 1.25rem;
-    transition: background-color 0.15s var(--ease-standard);
+    min-height: 3.25rem;
+    padding-inline: 1.5rem;
+    transition:
+      transform 0.15s var(--ease-standard),
+      box-shadow 0.15s var(--ease-standard);
   }
 
-  .exit-offer-download:hover {
+  .exit-offer-download:active {
+    box-shadow: 0 0.1875rem 0 0 var(--pine-dark);
+    transform: translateY(0.1875rem);
+  }
+
+  .exit-offer-download:hover:not(:active) {
     @media (hover: hover) {
-      background-color: var(--pine-dark);
+      box-shadow: 0 0.5rem 0 0 var(--pine-dark);
+      transform: translateY(-0.125rem);
     }
 
     @media (hover: none) {
-      background-color: var(--pine);
+      box-shadow: 0 0.375rem 0 0 var(--pine-dark);
     }
   }
 
-  .exit-offer-download:not(:hover) {
-    background-color: var(--pine);
+  .exit-offer-download:not(:active, :hover) {
+    box-shadow: 0 0.375rem 0 0 var(--pine-dark);
   }
 
   .exit-offer-eyebrow {

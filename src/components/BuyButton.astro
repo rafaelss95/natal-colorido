@@ -136,8 +136,14 @@ const href =
     padding-inline: 1rem;
     transition:
       background-color 0.15s var(--ease-standard),
+      box-shadow 0.15s var(--ease-standard),
       transform 0.15s var(--ease-standard);
     white-space: nowrap;
+  }
+
+  .buy-compact:active {
+    box-shadow: 0 0 0 0 var(--cranberry-dark);
+    transform: translateY(0.1875rem);
   }
 
   .buy-compact:hover,
@@ -155,8 +161,17 @@ const href =
 
   .buy-compact:hover:not(:active) {
     @media (hover: hover) {
+      box-shadow: 0 0.3125rem 0 0 var(--cranberry-dark);
       transform: translateY(-0.125rem);
     }
+
+    @media (hover: none) {
+      box-shadow: 0 0.1875rem 0 0 var(--cranberry-dark);
+    }
+  }
+
+  .buy-compact:not(:active, :hover) {
+    box-shadow: 0 0.1875rem 0 0 var(--cranberry-dark);
   }
 
   .buy-full {

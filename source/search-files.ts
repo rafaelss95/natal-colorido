@@ -1,4 +1,4 @@
-export const sitePaths = ["/", "/privacidade"] as const;
+export const sitePaths = ["/", "/privacidade/"] as const;
 
 export function robotsText(origin: string, isIndexable: boolean): string {
   const rule = isIndexable ? "Allow: /" : "Disallow: /";
