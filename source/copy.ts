@@ -146,7 +146,7 @@ export const copy = {
     priceNoteLastDay: "só até hoje",
     priceNoteLastDays: "só até 24 de dezembro",
     pricePerPage: "Dá {price} por desenho.",
-    printPages: "Imprima as páginas",
+    printPages: "Imprima",
     printSize: "A4",
     privacyBackLabel: "Voltar para o livro",
     privacyDescription:
