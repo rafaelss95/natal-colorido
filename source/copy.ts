@@ -8,7 +8,7 @@ export const copy = {
     adventOfferLastDays: "A oferta de R$ 14,97 acaba no dia 24.",
     adventText: "A grade marca os 24 dias. A criança pinta uma página e risca o dia.",
     adventTitle: "Um desenho por dia",
-    ageRange: "Crianças de 3 a 8 anos",
+    ageRange: "Crianças de 2 a 8 anos",
     benefitHomeText: "A criança pinta. Você fica por perto, sem montar brinquedo nem sair de casa.",
     benefitHomeTitle: "Tarde ocupada em casa",
     benefitTableText: "Uma página por vez. Lápis na mão, nas férias ou na véspera.",
@@ -56,7 +56,7 @@ export const copy = {
       "{period}. O PDF fica na sua área de compras da Kiwify, e você pode baixar de novo quando quiser.",
     faqAccessQuestion: "Por quanto tempo posso baixar o arquivo?",
     faqAgeAnswer:
-      "Para crianças de 3 a 8 anos. Os traços são grossos e as áreas são grandes, do jeito que os pequenos conseguem pintar sozinhos.",
+      "Para crianças de 2 a 8 anos. Tem páginas de formas grandes para os pequenos e cenas cheias de detalhes para os maiores.",
     faqAgeQuestion: "Para qual idade é?",
     faqColorAnswer:
       "Vêm só com o contorno, prontas para pintar. As versões coloridas que aparecem aqui são ideias de cores.",

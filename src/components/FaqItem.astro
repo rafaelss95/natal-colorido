@@ -1,16 +1,16 @@
 ---
 import Icon from "#components/Icon.astro";
 import { IconName, IconSize } from "#source/icons.ts";
+import { slug } from "#source/slug.ts";
 
 type Props = {
-  index: number;
   isOpen?: boolean;
   question: string;
 };
 
-const { index, isOpen = false, question } = Astro.props;
-const questionId = `faq-${index}-question`;
-const answerId = `faq-${index}-answer`;
+const { isOpen = false, question } = Astro.props;
+const questionId = `faq-${slug(question)}-question`;
+const answerId = `faq-${slug(question)}-answer`;
 ---
 <div class="faq-item" data-open={isOpen ? "" : undefined} data-part="faq-item">
   <h3>

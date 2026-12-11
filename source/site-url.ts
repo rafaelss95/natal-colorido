@@ -1,3 +1,5 @@
+import { slug } from "#source/slug.ts";
+
 const MAXIMUM_DNS_LABEL_LENGTH = 63;
 
 export function isProductionBuild({ branch, productionBranch }: SiteAddress): boolean {
@@ -9,10 +11,7 @@ export function siteUrl({ branch, productionBranch, workerHost }: SiteAddress): 
   if (branch == null || branch === productionBranch) {
     return productionUrl;
   }
-  const previewName = branch
-    .toLowerCase()
-    .replaceAll(/[^a-z0-9]+/gu, "-")
-    .replaceAll(/^-+|-+$/gu, "");
+  const previewName = slug(branch);
   const [workerName = "", ...domainParts] = workerHost.split(".");
   const label = `${previewName}-${workerName}`;
   if (previewName.length === 0 || label.length > MAXIMUM_DNS_LABEL_LENGTH) {

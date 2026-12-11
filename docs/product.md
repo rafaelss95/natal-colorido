@@ -10,7 +10,7 @@ Sell the book before Christmas. Success is the share of site visits that end in 
 
 ## Audience
 
-Parents and relatives of children from 3 to 8 who want a cheap activity for the holidays that keeps the child away from the screen. Most visits are expected to come from links shared on WhatsApp and Instagram and to open on a phone, so the phone layout comes first.
+Parents and relatives of children from 2 to 8 who want a cheap activity for the holidays that keeps the child away from the screen. Most visits are expected to come from links shared on WhatsApp and Instagram and to open on a phone, so the phone layout comes first.
 
 ## Product
 

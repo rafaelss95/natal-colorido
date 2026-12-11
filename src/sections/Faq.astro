@@ -24,60 +24,60 @@ const pageCountAnswer =
       title={copy.text.faqTitle}
     />
     <div class="faq-list reveal">
-      <FaqItem index={0} isOpen question={copy.text.faqFormatQuestion}>
+      <FaqItem isOpen question={copy.text.faqFormatQuestion}>
         {copy.text.faqFormatAnswer}
       </FaqItem>
-      <FaqItem index={1} question={copy.text.faqDeliveryQuestion}>
+      <FaqItem question={copy.text.faqDeliveryQuestion}>
         {copy.text.faqDeliveryAnswer}{" "}
         <ValueOrPending
           label={copy.text.pendingDelivery}
           value={ebook.deliveryMethod}
         />
       </FaqItem>
-      <FaqItem index={2} question={copy.text.faqPrintQuestion}>
+      <FaqItem question={copy.text.faqPrintQuestion}>
         {copy.text.faqPrintAnswer}{" "}
         <ValueOrPending
           label={copy.text.pendingPrintSize}
           value={ebook.printSize}
         />
       </FaqItem>
-      <FaqItem index={3} question={copy.text.faqReprintQuestion}>
+      <FaqItem question={copy.text.faqReprintQuestion}>
         {copy.text.faqReprintAnswer}
       </FaqItem>
-      <FaqItem index={4} question={copy.text.faqSomePagesQuestion}>
+      <FaqItem question={copy.text.faqSomePagesQuestion}>
         {copy.text.faqSomePagesAnswer}
       </FaqItem>
-      <FaqItem index={5} question={copy.text.faqPaperQuestion}>
+      <FaqItem question={copy.text.faqPaperQuestion}>
         {copy.text.faqPaperAnswer}
       </FaqItem>
-      <FaqItem index={6} question={copy.text.faqScreenQuestion}>
+      <FaqItem question={copy.text.faqScreenQuestion}>
         {copy.text.faqScreenAnswer}
       </FaqItem>
-      <FaqItem index={7} question={copy.text.faqProgramQuestion}>
+      <FaqItem question={copy.text.faqProgramQuestion}>
         {copy.text.faqProgramAnswer}
       </FaqItem>
-      <FaqItem index={8} question={copy.text.faqPageCountQuestion}>
+      <FaqItem question={copy.text.faqPageCountQuestion}>
         <ValueOrPending
           label={copy.text.pendingPageCount}
           value={pageCountAnswer}
         />
       </FaqItem>
-      <FaqItem index={9} question={copy.text.faqColorQuestion}>
+      <FaqItem question={copy.text.faqColorQuestion}>
         {copy.text.faqColorAnswer}
       </FaqItem>
-      <FaqItem index={10} question={copy.text.faqOrderQuestion}>
+      <FaqItem question={copy.text.faqOrderQuestion}>
         {copy.text.faqOrderAnswer}
       </FaqItem>
-      <FaqItem index={11} question={copy.text.faqAgeQuestion}>
+      <FaqItem question={copy.text.faqAgeQuestion}>
         {copy.text.faqAgeAnswer}
       </FaqItem>
-      <FaqItem index={12} question={copy.text.faqAccessQuestion}>
+      <FaqItem question={copy.text.faqAccessQuestion}>
         <ValueOrPending
           label={copy.text.pendingAccessDownload}
           value={accessAnswer}
         />
       </FaqItem>
-      <FaqItem index={13} question={copy.text.faqPriceQuestion}>
+      <FaqItem question={copy.text.faqPriceQuestion}>
         <PhaseContent phases={offerPhases}>
           <span class="nowrap">{copy.text.price}</span>{" "}
           {copy.text.faqPriceUntil}{" "}
@@ -92,10 +92,10 @@ const pageCountAnswer =
           value={ebook.paymentMethods}
         />
       </FaqItem>
-      <FaqItem index={14} question={copy.text.faqGiftQuestion}>
+      <FaqItem question={copy.text.faqGiftQuestion}>
         {copy.text.faqGiftAnswer}
       </FaqItem>
-      <FaqItem index={15} question={copy.text.faqGuaranteeQuestion}>
+      <FaqItem question={copy.text.faqGuaranteeQuestion}>
         {copy.text.faqGuaranteeAnswer} {copy.text.faqContactLead}{" "}
         <a class="faq-link" href={`mailto:${ebook.supportEmail}`}>
           {ebook.supportEmail}
