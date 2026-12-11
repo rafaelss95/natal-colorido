@@ -67,7 +67,7 @@ export const copy = {
       "Você tem 7 dias para pedir o dinheiro de volta, sem precisar explicar o motivo.",
     faqGuaranteeQuestion: "E se eu não gostar ou precisar de ajuda?",
     faqPageCountAnswer:
-      "São {count} desenhos só com o contorno, prontos para pintar em qualquer ordem. O PDF também traz um calendário do Advento, um certificado de artista e todos os desenhos já pintados, como ideias de cores.",
+      "São {count} desenhos só com o contorno, prontos para pintar em qualquer ordem. O PDF também traz um calendário do Advento, um certificado de artista e todos os desenhos já pintados, como ideias de cores. De bônus, vem a versão pinte por número.",
     faqPageCountQuestion: "Quantas páginas tem e como elas vêm?",
     faqPaymentLead: ". Formas de pagamento:",
     faqPaymentTiming:
@@ -78,7 +78,7 @@ export const copy = {
       "Em qualquer impressora, em folha A4. Imprima quantas vezes quiser e só as páginas que a criança escolher. Sulfite comum serve para lápis de cor e giz de cera. Para canetinha ou guache, use papel de 120 g ou mais.",
     faqPrintQuestion: "Como imprimo as páginas?",
     faqScreenAnswer:
-      "Dá. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. Para só ver as páginas, o leitor de PDF do aparelho já basta.",
+      "Dá. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. No bônus pinte por número, a criança joga no navegador: escolhe uma cor e toca nas áreas com o mesmo número.",
     faqScreenQuestion: "Dá para pintar no tablet ou no celular?",
     faqTitle: "Tudo o que você precisa saber antes de comprar",
     finalEyebrow: "Receba na hora e pinte ainda hoje",
@@ -129,6 +129,7 @@ export const copy = {
     pendingPayment: "formas de pagamento",
     pendingPrefix: "A definir:",
     pendingSize: "tamanho",
+    perkBonus: "Bônus: pinte por número no papel e no tablet",
     perkDownload: "Livro digital pronto para baixar",
     perkPrint: "Imprima quantas vezes quiser, para toda a família",
     perkScreen: "Ou pinte na tela, em um dispositivo compatível",
