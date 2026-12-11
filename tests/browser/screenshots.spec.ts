@@ -14,7 +14,7 @@ test("every section keeps its look in the dark theme", async ({ page }) => {
 });
 
 async function compareSections(page: Page, colorScheme: ColorScheme): Promise<void> {
-  await page.emulateMedia({ colorScheme });
+  await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
   await page.clock.install({ time: SCREENSHOT_DAY_START });
   await page.clock.pauseAt(SCREENSHOT_DAY);
   await page.goto("/");

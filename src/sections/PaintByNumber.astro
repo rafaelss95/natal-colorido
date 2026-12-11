@@ -7,8 +7,8 @@ import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
 import { copy } from "#source/copy.ts";
 import { IconName, IconSize } from "#source/icons.ts";
 
-const VIDEO_HEIGHT_IN_PIXELS = 854;
-const VIDEO_WIDTH_IN_PIXELS = 480;
+const VIDEO_HEIGHT_IN_PIXELS = 800;
+const VIDEO_WIDTH_IN_PIXELS = 600;
 const poster = await getImage({
   format: "webp",
   quality: ART_IMAGE_QUALITY_PERCENT,
@@ -34,7 +34,7 @@ const points = [
       </SectionHeading>
     </div>
     <div class="paint-stage reveal">
-      <div class="paint-phone">
+      <div class="paint-tablet">
         <video
           aria-label={copy.text.paintByNumberVideoLabel}
           class="paint-video"
@@ -73,7 +73,7 @@ const points = [
 
     @media (--laptop-screen) {
       column-gap: 3.5rem;
-      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
       row-gap: 2rem;
     }
   }
@@ -81,20 +81,7 @@ const points = [
   .paint-heading {
     @media (--laptop-screen) {
       align-self: end;
-    }
-  }
-
-  .paint-phone {
-    aspect-ratio: 480 / 854;
-    background-color: var(--device-frame);
-    border-radius: 2rem;
-    box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.55);
-    padding: 0.5rem;
-    rotate: 3deg;
-    width: min(14rem, 62%);
-
-    @media (--laptop-screen) {
-      width: 15rem;
+      grid-column: 2;
     }
   }
 
@@ -128,6 +115,7 @@ const points = [
 
     @media (--laptop-screen) {
       align-self: start;
+      grid-column: 2;
       grid-template-columns: minmax(0, 1fr);
     }
   }
@@ -146,14 +134,28 @@ const points = [
     padding: 2rem 1rem;
 
     @media (--laptop-screen) {
-      grid-column: 2;
+      grid-column: 1;
       grid-row: 1 / span 2;
       padding: 2.5rem;
     }
   }
 
-  .paint-video {
+  .paint-tablet {
+    aspect-ratio: 3 / 4;
+    background-color: var(--device-frame);
     border-radius: 1.5rem;
+    box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.55);
+    padding: 0.625rem;
+    rotate: -2deg;
+    width: min(20rem, 88%);
+
+    @media (--laptop-screen) {
+      width: min(24rem, 90%);
+    }
+  }
+
+  .paint-video {
+    border-radius: 1rem;
     display: block;
     filter: var(--page-photo-filter);
     height: 100%;

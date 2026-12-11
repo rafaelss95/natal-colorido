@@ -98,15 +98,49 @@ const flowSteps = [
           <div class="final-buy">
             <BuyButton variant={ButtonVariant.FULL} width={ButtonWidth.FULL} />
           </div>
-          <a
-            class="family-share"
-            href={familyShareUrl.href}
-            rel="noopener"
-            target="_blank"
+          <div
+            class="share"
+            data-copied-text={copy.text.shareCopied}
+            data-instagram-text={copy.text.shareInstagramCopied}
+            data-part="share"
+            data-share-url={Astro.site?.href ?? ""}
           >
-            <WhatsAppIcon size={IconSize.LARGE} />
-            {copy.text.familyShareLabel}
-          </a>
+            <p
+              aria-live="polite"
+              class="share-status"
+              data-default-text={copy.text.shareLabel}
+              data-part="share-status"
+            >
+              {copy.text.shareLabel}
+            </p>
+            <div class="share-buttons">
+              <a
+                aria-label={copy.text.shareWhatsAppLabel}
+                class="share-button"
+                href={familyShareUrl.href}
+                rel="noopener"
+                target="_blank"
+              >
+                <WhatsAppIcon size={IconSize.LARGE} />
+              </a>
+              <button
+                aria-label={copy.text.shareInstagramLabel}
+                class="share-button"
+                data-part="share-instagram"
+                type="button"
+              >
+                <Icon name={IconName.INSTAGRAM} size={IconSize.LARGE} />
+              </button>
+              <button
+                aria-label={copy.text.shareCopyLabel}
+                class="share-button"
+                data-part="share-copy"
+                type="button"
+              >
+                <Icon name={IconName.LINK} size={IconSize.LARGE} />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
       <div aria-hidden="true" class="final-visual">
@@ -132,36 +166,10 @@ const flowSteps = [
     </div>
   </div>
 </section>
+<script>
+  import "#scripts/share.ts";
+</script>
 <style>
-  .family-share {
-    align-items: center;
-    align-self: stretch;
-    border-radius: 1rem;
-    box-shadow: 0 0 0 0.0625rem
-      color-mix(in oklab, var(--snow) 35%, transparent);
-    color: var(--snow);
-    display: inline-flex;
-    font-size: 0.875rem;
-    font-weight: 600;
-    gap: 0.5rem;
-    justify-content: center;
-    min-height: 2.75rem;
-    padding-inline: 1rem;
-    transition: background-color 0.15s var(--ease-standard);
-
-    @media (--tablet-screen) {
-      font-size: 0.9375rem;
-      grid-column: 1 / -1;
-      padding-inline: 1.25rem;
-    }
-  }
-
-  .family-share:hover {
-    @media (hover: hover) {
-      background-color: color-mix(in oklab, var(--snow) 10%, transparent);
-    }
-  }
-
   .final-actions {
     display: grid;
     gap: 1rem;
@@ -372,5 +380,47 @@ const flowSteps = [
     @media (--tablet-screen) {
       height: 20rem;
     }
+  }
+
+  .share {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    justify-content: center;
+
+    @media (--tablet-screen) {
+      grid-column: 2;
+    }
+  }
+
+  .share-button {
+    align-items: center;
+    border-radius: 624.9375rem;
+    box-shadow: 0 0 0 0.0625rem
+      color-mix(in oklab, var(--snow) 30%, transparent);
+    color: var(--snow);
+    display: flex;
+    height: 2.75rem;
+    justify-content: center;
+    transition: background-color 0.15s var(--ease-standard);
+    width: 2.75rem;
+  }
+
+  .share-button:hover {
+    @media (hover: hover) {
+      background-color: color-mix(in oklab, var(--snow) 12%, transparent);
+    }
+  }
+
+  .share-buttons {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .share-status {
+    color: color-mix(in oklab, var(--snow) 80%, transparent);
+    font-size: 0.875rem;
+    font-weight: 600;
   }
 </style>

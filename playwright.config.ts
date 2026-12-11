@@ -28,6 +28,16 @@ export default defineConfig({
         viewport: { height: 844, width: 390 },
       },
     },
+    {
+      grepInvert: /dark theme/u,
+      name: "tablet",
+      use: {
+        deviceScaleFactor: 1,
+        hasTouch: true,
+        isMobile: true,
+        viewport: { height: 1180, width: 820 },
+      },
+    },
   ],
   reporter: isContinuousIntegration ? [["github"], ["html", { open: "never" }]] : "list",
   snapshotPathTemplate: "tests/browser/screenshots/{projectName}/{arg}{ext}",
