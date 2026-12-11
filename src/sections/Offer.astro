@@ -1,13 +1,14 @@
 ---
-import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
 import { pageImages } from "#assets/page-images.ts";
 import BuyButton from "#components/BuyButton.astro";
 import CompareAtPrice from "#components/CompareAtPrice.astro";
 import EbookCover from "#components/EbookCover.astro";
 import Icon from "#components/Icon.astro";
 import Pending from "#components/Pending.astro";
+import PhaseContent from "#components/PhaseContent.astro";
+import PhaseText from "#components/PhaseText.astro";
 import Price from "#components/Price.astro";
+import PricePerPage from "#components/PricePerPage.astro";
 import Scarcity from "#components/Scarcity.astro";
 import TrustNotes from "#components/TrustNotes.astro";
 import ValueOrPending from "#components/ValueOrPending.astro";
@@ -16,7 +17,10 @@ import { ButtonWidth } from "#source/button-width.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
 import { PageImage, ebook, previewPages } from "#source/ebook.ts";
 import { IconName, IconSize } from "#source/icons.ts";
+import { offerPhases, phaseTexts } from "#source/price-phase.ts";
 import { PriceSize } from "#source/price-size.ts";
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 
 const OFFER_ART_SLIDE_COUNT = 4;
 const perks = [
@@ -119,6 +123,7 @@ type Slide = {
               </span>
             </div>
             <Scarcity />
+            <PricePerPage />
           </div>
           <ul class="perks">
             {perks.map((perk) => (
@@ -153,7 +158,10 @@ type Slide = {
         <div>
           <dt>{copy.text.detailPrice}</dt>
           <dd>
-            <CompareAtPrice /> {copy.text.price}
+            <PhaseContent phases={offerPhases}>
+              <CompareAtPrice />
+            </PhaseContent>{" "}
+            <PhaseText texts={phaseTexts.price} />
           </dd>
         </div>
         <div>
@@ -384,17 +392,11 @@ type Slide = {
     background-color: var(--paper-white);
     border-radius: 0.5rem;
     box-shadow: 0 0 0 0.0625rem var(--line);
-    flex-shrink: 0;
     overflow: hidden;
     padding: 0.25rem;
     transition:
       box-shadow 0.2s var(--ease-standard),
       transform 0.2s var(--ease-standard);
-    width: 4rem;
-
-    @media (--tablet-screen) {
-      width: 5rem;
-    }
   }
 
   .offer-thumb:hover {
@@ -415,20 +417,11 @@ type Slide = {
   }
 
   .offer-thumbs {
-    display: flex;
+    display: grid;
     gap: 0.5rem;
-    inset-inline-start: -1rem;
-    overflow-x: auto;
-    padding-bottom: 0.25rem;
-    padding-inline: 1rem;
-    position: relative;
-    width: calc(100% + 2rem);
-
-    @media (--tablet-screen) {
-      inset-inline-start: 0;
-      padding-inline: 0;
-      width: 100%;
-    }
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    padding: 0.25rem;
   }
 
   .offer-title {

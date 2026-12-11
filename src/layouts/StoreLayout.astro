@@ -8,10 +8,12 @@ import BuyButton from "#components/BuyButton.astro";
 import ExitOffer from "#components/ExitOffer.astro";
 import Icon from "#components/Icon.astro";
 import Logo from "#components/Logo.astro";
+import PhaseText from "#components/PhaseText.astro";
 import Price from "#components/Price.astro";
 import { ButtonVariant } from "#source/button-variant.ts";
 import { copy } from "#source/copy.ts";
 import { IconName, IconSize } from "#source/icons.ts";
+import { phaseTexts } from "#source/price-phase.ts";
 import { PriceSize } from "#source/price-size.ts";
 import { siteAddress } from "#source/site-address.ts";
 import { isProductionBuild } from "#source/site-url.ts";
@@ -108,6 +110,32 @@ const navigationItems = [
             : "light";
         })();
       </script>
+      <script is:inline>
+        (() => {
+          const DECEMBER_MONTH_NUMBER = 12;
+          const LAST_DAYS_START_DAY_NUMBER = 21;
+          const LAST_DAY_NUMBER = 24;
+          const parts = new Intl.DateTimeFormat("en-US", {
+            day: "numeric",
+            month: "numeric",
+            timeZone: "America/Sao_Paulo",
+          }).formatToParts(new Date());
+          const partNumber = (type) =>
+            Number(parts.find((part) => part.type === type)?.value);
+          const dayNumber = partNumber("day");
+          const isDecember = partNumber("month") === DECEMBER_MONTH_NUMBER;
+          let phase = "offer";
+          if (!isDecember || dayNumber > LAST_DAY_NUMBER) {
+            phase = "regular";
+          } else if (dayNumber === LAST_DAY_NUMBER) {
+            phase = "last-day";
+          } else if (dayNumber >= LAST_DAYS_START_DAY_NUMBER) {
+            phase = "last-days";
+          }
+          document.querySelector('[data-part="store"]').dataset.pricePhase =
+            phase;
+        })();
+      </script>
       <header class="store-header">
         <div class="container header-inner">
           <Logo />
@@ -159,7 +187,9 @@ const navigationItems = [
       <aside aria-label={copy.text.mobileBarLabel} class="mobile-bar">
         <div class="mobile-bar-inner">
           <div class="mobile-deal">
-            <p class="mobile-label">{copy.text.untilDecember24}</p>
+            <p class="mobile-label">
+              <PhaseText texts={phaseTexts.deadline} />
+            </p>
             <Price size={PriceSize.MOBILE} />
           </div>
           <BuyButton variant={ButtonVariant.COMPACT} />

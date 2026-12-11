@@ -34,18 +34,24 @@ export const ebook: Ebook = {
   accessPeriod: copy.text.accessPeriod,
   checkoutUrl: "https://pay.kiwify.com.br/",
   deliveryMethod: copy.text.deliveryMethod,
+  offerPriceInCents: 1497,
   pageCount: previewPages.length,
-  paymentMethods: null,
+  paymentMethods: copy.text.paymentPix,
   printSize: copy.text.printSize,
+  regularPriceInCents: 1990,
+  supportEmail: "rafaelsantana3095@gmail.com",
 };
 
 export type Ebook = {
   accessPeriod: string | null;
   checkoutUrl: string | null;
   deliveryMethod: string | null;
+  offerPriceInCents: number;
   pageCount: number | null;
   paymentMethods: string | null;
   printSize: string | null;
+  regularPriceInCents: number;
+  supportEmail: string;
 };
 
 export type PreviewPage = {

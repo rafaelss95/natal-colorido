@@ -4,7 +4,9 @@ import BuyButton from "#components/BuyButton.astro";
 import EbookCover from "#components/EbookCover.astro";
 import FloatCard from "#components/FloatCard.astro";
 import Icon from "#components/Icon.astro";
+import PhaseText from "#components/PhaseText.astro";
 import Price from "#components/Price.astro";
+import PricePerPage from "#components/PricePerPage.astro";
 import Scarcity from "#components/Scarcity.astro";
 import { ButtonVariant } from "#source/button-variant.ts";
 import { ButtonWidth } from "#source/button-width.ts";
@@ -12,6 +14,7 @@ import { copy } from "#source/copy.ts";
 import { PageImage } from "#source/ebook.ts";
 import { FloatCardVariant } from "#source/float-card-variant.ts";
 import { IconName, IconSize } from "#source/icons.ts";
+import { phaseTexts } from "#source/price-phase.ts";
 import { PriceSize } from "#source/price-size.ts";
 
 const SNOWFLAKE_COUNT = 22;
@@ -38,8 +41,11 @@ const snowflakes = Array.from(
       <div class="hero-buy">
         <div class="price-row">
           <Price size={PriceSize.HERO} />
-          <span class="price-note">{copy.text.priceNote}</span>
+          <span class="price-note">
+            <PhaseText texts={phaseTexts.priceNote} />
+          </span>
           <Scarcity />
+          <PricePerPage />
         </div>
         <div class="hero-actions">
           <BuyButton

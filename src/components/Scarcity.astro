@@ -1,5 +1,6 @@
 ---
-import { copy } from "#source/copy.ts";
+import PhaseText from "#components/PhaseText.astro";
+import { phaseTexts } from "#source/price-phase.ts";
 
 type Props = {
   isOnDarkBackground?: boolean;
@@ -8,7 +9,7 @@ type Props = {
 const { isOnDarkBackground = false } = Astro.props;
 ---
 <p class:list={["scarcity", { "scarcity-on-dark": isOnDarkBackground }]}>
-  {copy.text.scarcity}
+  <PhaseText texts={phaseTexts.scarcity} />
 </p>
 <style>
   .scarcity {

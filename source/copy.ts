@@ -2,8 +2,11 @@ export const copy = {
   text: {
     accessPeriod: "Sem prazo",
     adventDaysLabel: "Dias de dezembro até o Natal",
-    adventText:
-      "A grade marca os 24 dias. A criança pinta uma página e risca o dia. A oferta de R$ 14,97 segue até o dia 24.",
+    adventEyebrowRegular: "Boas festas",
+    adventOffer: "A oferta de R$ 14,97 segue até o dia 24.",
+    adventOfferLastDay: "Hoje é o último dia da oferta de R$ 14,97.",
+    adventOfferLastDays: "A oferta de R$ 14,97 acaba no dia 24.",
+    adventText: "A grade marca os 24 dias. A criança pinta uma página e risca o dia.",
     adventTitle: "Um desenho por dia",
     ageRange: "Crianças até 12 anos",
     benefitHomeText: "A criança pinta. Você fica por perto, sem montar brinquedo nem sair de casa.",
@@ -25,6 +28,8 @@ export const copy = {
     coverBadge: "Digital",
     coverKicker: "Livro para colorir",
     daysUnit: "dias",
+    deadlineLastDay: "Só até hoje",
+    deadlineLastDays: "Últimos dias",
     deliveryMethod:
       "A Kiwify envia um e-mail com o botão de acesso, e o PDF fica na sua área de compras.",
     detailAccess: "Acesso ao download",
@@ -50,6 +55,13 @@ export const copy = {
     faqAccessAnswer:
       "{period}. O PDF fica na sua área de compras da Kiwify, e você pode baixar de novo quando quiser.",
     faqAccessQuestion: "Por quanto tempo posso baixar o arquivo?",
+    faqAgeAnswer:
+      "Para crianças até 12 anos. Os pequenos pintam as formas grandes, e os maiores capricham nos detalhes.",
+    faqAgeQuestion: "Para qual idade é?",
+    faqColorAnswer:
+      "Vêm só com o contorno, prontas para pintar. As versões coloridas que aparecem aqui são ideias de cores.",
+    faqColorQuestion: "As páginas já vêm pintadas?",
+    faqContactLead: "Para pedir ajuda ou o cancelamento, escreva para",
     faqDeliveryAnswer:
       "Com o pagamento confirmado, o livro digital fica disponível para você baixar.",
     faqDeliveryQuestion: "Como recebo o arquivo depois da compra?",
@@ -57,11 +69,19 @@ export const copy = {
     faqFormatAnswer:
       "É um arquivo PDF. Você baixa e escolhe como colorir: imprimindo em casa ou direto na tela.",
     faqFormatQuestion: "Em que formato o livro chega?",
+    faqGiftAnswer: "Pode. Depois da compra, mande o PDF para a família que vai ganhar o presente.",
+    faqGiftQuestion: "Posso dar de presente?",
     faqGuaranteeAnswer:
       "Você tem 7 dias para pedir o dinheiro de volta pela Kiwify, sem precisar explicar o motivo.",
     faqGuaranteeQuestion: "E se eu não gostar?",
+    faqOrderAnswer:
+      "Não. Cada página é independente. A grade de dezembro é só uma ideia para pintar um desenho por dia.",
+    faqOrderQuestion: "Precisa pintar na ordem?",
     faqPageCountAnswer: "São {count} páginas para colorir, as mesmas do livro mostrado acima.",
     faqPageCountQuestion: "Quantas páginas para colorir o livro tem?",
+    faqPaperAnswer:
+      "A folha sulfite A4 comum serve para lápis de cor e giz de cera. Para canetinha ou guache, use papel mais grosso, de 120 g ou mais, para a tinta não passar para o verso.",
+    faqPaperQuestion: "Qual papel é melhor?",
     faqPaymentLead: ". Formas de pagamento:",
     faqPriceQuestion: "Quanto custa e como posso pagar?",
     faqPriceUntil: "até 24 de dezembro. A partir do dia 25,",
@@ -71,9 +91,14 @@ export const copy = {
     faqProgramAnswer:
       "O arquivo abre nos leitores que já vêm na maioria dos computadores, tablets e celulares. Para colorir na tela, use um app de desenho ou anotação.",
     faqProgramQuestion: "Que programa uso para abrir o arquivo?",
+    faqReprintAnswer:
+      "Pode. O PDF fica com você, sem prazo. Imprima cada página quantas vezes quiser para a criança, os irmãos e os primos pintarem.",
+    faqReprintQuestion: "Posso imprimir quantas vezes quiser?",
     faqScreenAnswer:
       "Pode! Em um dispositivo compatível, abra o arquivo em um aplicativo que permita desenhar ou fazer anotações. Com uma caneta digital, a experiência fica ainda mais gostosa.",
     faqScreenQuestion: "Posso colorir no tablet ou no celular?",
+    faqSomePagesAnswer: "Pode. Escolha as páginas que a criança quer pintar e imprima só essas.",
+    faqSomePagesQuestion: "Preciso imprimir todas as páginas?",
     faqTitle: "Tudo o que você precisa saber antes de comprar",
     finalEyebrow: "Receba na hora e pinte hoje",
     finalText: "Crispim, Rubi, Algodão e muito aconchego para colorir do seu jeito.",
@@ -105,6 +130,8 @@ export const copy = {
     navigationPages: "Páginas",
     navigationQuestions: "Dúvidas",
     nextPage: "Próxima página",
+    offerLabelLastDay: "Último dia da oferta",
+    offerLabelLastDays: "Últimos dias da oferta",
     offerSubtitle:
       "Livro de colorir com Crispim, a rena Rubi, o boneco Algodão e muito aconchego de Natal.",
     pageCocoa: "Caneca de chocolate quente",
@@ -122,6 +149,7 @@ export const copy = {
     pageWreath: "Guirlanda com laço",
     paintOnScreen: "Pinte na tela",
     paintedDayLabel: "Dia {day}, já pintado",
+    paymentPix: "Pix",
     pendingAccess: "prazo de acesso",
     pendingAccessDownload: "prazo de acesso ao download",
     pendingAgeRange: "faixa etária",
@@ -145,10 +173,18 @@ export const copy = {
     previewsTitle: "O que a criança vai colorir",
     previousPage: "Página anterior",
     price: "R$ 14,97",
+    priceLabel: "Preço",
     priceNote: "até 24 de dezembro",
+    priceNoteLastDay: "só até hoje",
+    priceNoteLastDays: "só até 24 de dezembro",
+    pricePerPage: "Dá {price} por desenho.",
     printAtHome: "Imprima em casa",
     printSize: "A4",
     scarcity: "R$ 14,97 até 24 de dezembro. A partir do dia 25, o preço é R$ 19,90.",
+    scarcityLastDay: "Último dia: R$ 14,97 só até hoje. Amanhã o preço passa para R$ 19,90.",
+    scarcityLastDays: "Últimos dias: R$ 14,97 só até 24 de dezembro. A partir do dia 25, R$ 19,90.",
+    scarcityRegular:
+      "Acesso sem prazo: imprima quantas vezes quiser, nas férias ou no próximo Natal.",
     secondsUnit: "seg",
     shareImageAlt:
       "Capa do livro Natal Colorido ao lado de páginas do Crispim e da Rubi para colorir",

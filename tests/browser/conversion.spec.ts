@@ -2,7 +2,10 @@ import { expect, test } from "@playwright/test";
 import { copy } from "#source/copy.ts";
 import { ebook } from "#source/ebook.ts";
 
+const OFFER_DAY = new Date("2026-12-15T12:00:00-03:00");
+
 test("the price and the buy button show before any scrolling", async ({ page }) => {
+  await page.clock.install({ time: OFFER_DAY });
   await page.goto("/");
   await expect(page.getByRole("link", { name: copy.text.buyFullTitle }).first()).toBeInViewport();
   await expect(page.getByText(copy.text.price).first()).toBeInViewport();

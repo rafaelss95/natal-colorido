@@ -1,0 +1,7 @@
+.store:not([data-price-phase]) [data-phases]:not([data-phases~="offer"]),
+.store[data-price-phase="last-day"] [data-phases]:not([data-phases~="last-day"]),
+.store[data-price-phase="last-days"] [data-phases]:not([data-phases~="last-days"]),
+.store[data-price-phase="offer"] [data-phases]:not([data-phases~="offer"]),
+.store[data-price-phase="regular"] [data-phases]:not([data-phases~="regular"]) {
+  display: none;
+}

@@ -32,7 +32,9 @@ const hasText = Astro.slots.has("default");
     {hasEyebrowSlot ? (
       <slot name="eyebrow" />
     ) : (
-      <p class="eyebrow">{eyebrow}</p>
+      <p class="eyebrow">
+        <slot name="eyebrow-text">{eyebrow}</slot>
+      </p>
     )}
     <h2 class="section-title" data-part={titlePart}>
       {title}

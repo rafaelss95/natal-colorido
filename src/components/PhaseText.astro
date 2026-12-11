@@ -1,0 +1,13 @@
+---
+import type { PhaseTexts } from "#source/price-phase.ts";
+import { phaseGroups } from "#source/price-phase.ts";
+
+type Props = {
+  texts: PhaseTexts;
+};
+
+const { texts } = Astro.props;
+---
+{phaseGroups(texts).map((group) => (
+  <span data-phases={group.phases.join(" ")}>{group.text}</span>
+))}

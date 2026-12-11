@@ -1,6 +1,8 @@
 ---
 import CompareAtPrice from "#components/CompareAtPrice.astro";
-import { copy } from "#source/copy.ts";
+import PhaseContent from "#components/PhaseContent.astro";
+import PhaseText from "#components/PhaseText.astro";
+import { offerPhases, phaseTexts } from "#source/price-phase.ts";
 import { PriceSize } from "#source/price-size.ts";
 
 type Props = {
@@ -10,8 +12,12 @@ type Props = {
 const { size = PriceSize.HERO } = Astro.props;
 ---
 <span class:list={["deal", `deal-${size}`]}>
-  <CompareAtPrice size={size} />
-  <span class="deal-now">{copy.text.price}</span>
+  <PhaseContent phases={offerPhases}>
+    <CompareAtPrice size={size} />
+  </PhaseContent>
+  <span class="deal-now">
+    <PhaseText texts={phaseTexts.price} />
+  </span>
 </span>
 <style>
   .deal {
