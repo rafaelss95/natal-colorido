@@ -62,7 +62,8 @@ export const copy = {
     faqFormatAnswer:
       "É um PDF. Depois que o pagamento é confirmado, você recebe um e-mail com o botão de acesso, e o arquivo fica na sua área de compras, sem prazo para baixar de novo.",
     faqFormatQuestion: "Como recebo o livro?",
-    faqGiftAnswer: "Pode. Depois da compra, mande o PDF para a família que vai ganhar o presente.",
+    faqGiftAnswer:
+      "Pode. Depois do pagamento, mande o PDF para a família que vai ganhar o presente.",
     faqGiftQuestion: "Posso dar de presente?",
     faqGuaranteeAnswer:
       "Você tem 7 dias para pedir o dinheiro de volta, sem precisar explicar o motivo.",
@@ -81,17 +82,17 @@ export const copy = {
     faqScreenAnswer:
       "Dá. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. No bônus pinte por número, a criança joga no navegador: escolhe uma cor e toca nas áreas com o mesmo número.",
     faqScreenQuestion: "Dá para pintar no tablet ou no celular?",
-    faqTitle: "Tudo o que você precisa saber antes de comprar",
+    faqTitle: "Tudo o que você precisa saber sobre o livro",
     finalEyebrow: "Receba na hora e pinte ainda hoje",
-    finalFlowBuy: "Compre",
     finalFlowDownload: "Baixe o PDF",
+    finalFlowGet: "Garanta",
     finalFlowLabel: "Do pedido ao desenho",
     finalFlowPaint: "Pinte",
     finalText: "Crispim, Rubi, Algodão e muito aconchego para colorir do seu jeito.",
     finalTitle: "Um Natal para colorir, no seu tempo",
     footerText:
       "Livro de colorir 100% digital: baixe, imprima ou pinte em um dispositivo compatível.",
-    forWhomEyebrow: "Para quem compra",
+    forWhomEyebrow: "Para a família",
     forWhomTitle: "Para colorir em casa",
     freePageFileName: "natal-colorido-pagina-gratis.pdf",
     freePageLabel: "Baixar uma página grátis",
@@ -109,7 +110,7 @@ export const copy = {
     metaDescription:
       "Natal Colorido: livro de colorir de Natal em PDF para imprimir. R$ 14,97 até 24 de dezembro. Preço cheio R$ 19,90.",
     minutesUnit: "min",
-    mobileBarLabel: "Comprar o livro",
+    mobileBarLabel: "Garantir o livro",
     navigationBook: "O livro",
     navigationHowItWorks: "Como funciona",
     navigationLabel: "Seções",
@@ -189,7 +190,7 @@ export const copy = {
     slideColorExample: "Exemplo colorido (inspiração)",
     slideCover: "Capa",
     stepChooseDetail: "Pix, cartão ou boleto",
-    stepChooseText: "Toque no botão de compra e pague como preferir.",
+    stepChooseText: 'Toque em "Quero meu livro digital" e pague como preferir.',
     stepChooseTitle: "Escolha o livro",
     stepDownloadDetail: "PDF com {count} desenhos",
     stepDownloadText: "O link chega no seu e-mail. Baixe no celular, no tablet ou no computador.",
