@@ -13,9 +13,13 @@ Node comes from `.node-version`. `npm ci` installs the pinned tools, and `pre-co
 
 ## Docs
 
-- [Product requirements](docs/product.md) say what the site sells, to whom, and how success is measured
+<!-- sort:docs -->
+
 - [Coding standards](docs/coding-standards.md) hold the rules every change follows, so read them before changing anything
-- [Testing](docs/testing.md) explains the checks, the browser tests, and the screenshots
-- [Deploy](docs/deploy.md) covers Workers Builds, Previews, and the share preview
 - [Conversion](docs/conversion.md) explains how visits and sales are linked
+- [Deploy](docs/deploy.md) covers Workers Builds, Previews, and the share preview
 - [Lint exceptions](docs/lint-exceptions.md) list each disabled lint rule and why
+- [Product requirements](docs/product.md) say what the site sells, to whom, and how success is measured
+- [Testing](docs/testing.md) explains the checks, the browser tests, and the screenshots
+
+<!-- /sort:docs -->
