@@ -6,7 +6,7 @@ enum Theme {
   LIGHT = "light",
 }
 
-const themeStorageKey = "theme";
+const themeStorageKey = "natal-colorido:theme";
 const store = requiredElement<HTMLElement>('[data-part="store"]');
 const themeToggle = requiredElement<HTMLButtonElement>('[data-part="theme-toggle"]');
 

@@ -58,18 +58,21 @@ const navigationItems = [
     <div class="store" data-part="store" data-theme="light">
       <script is:inline>
         (() => {
-          try {
-            const savedTheme = localStorage.getItem("theme");
-            const isDark =
-              savedTheme === "dark" ||
-              (savedTheme !== "light" &&
-                globalThis.matchMedia("(prefers-color-scheme: dark)").matches);
-            document.querySelector('[data-part="store"]').dataset.theme = isDark
-              ? "dark"
-              : "light";
-          } catch {
-            document.documentElement.dataset.themeFallback = "";
-          }
+          const savedTheme = (() => {
+            try {
+              return localStorage.getItem("natal-colorido:theme");
+            } catch {
+              return null;
+            }
+          })();
+          const prefersDark =
+            globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches ===
+            true;
+          const isDark =
+            savedTheme === "dark" || (savedTheme !== "light" && prefersDark);
+          document.querySelector('[data-part="store"]').dataset.theme = isDark
+            ? "dark"
+            : "light";
         })();
       </script>
       <header class="store-header">
