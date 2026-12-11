@@ -99,7 +99,7 @@ const snowflakes = Array.from(
 
   .snowflake {
     animation: snow-fall var(--duration) linear var(--delay) infinite;
-    background-color: color-mix(in oklab, var(--natal-snow) 80%, transparent);
+    background-color: color-mix(in oklab, var(--snow) 80%, transparent);
     border-radius: 624.9375rem;
     height: var(--size);
     left: var(--left);
@@ -113,7 +113,7 @@ const snowflakes = Array.from(
   }
 
   .hero-title {
-    color: var(--natal-pine-ink);
+    color: var(--pine-ink);
     font-family: var(--font-festive);
     font-size: 2.625rem;
     font-weight: 600;
@@ -129,11 +129,11 @@ const snowflakes = Array.from(
   }
 
   .hero-accent {
-    color: var(--natal-cranberry);
+    color: var(--cranberry);
   }
 
   .hero-lead {
-    color: var(--natal-text-soft);
+    color: var(--text-soft);
     font-size: 1.0625rem;
     line-height: 1.625;
     margin-top: 1rem;
@@ -155,7 +155,7 @@ const snowflakes = Array.from(
   }
 
   .price-note {
-    color: var(--natal-text-soft);
+    color: var(--text-soft);
     font-size: 0.875rem;
   }
 
@@ -177,8 +177,8 @@ const snowflakes = Array.from(
     align-items: center;
     border-radius: 1rem;
     box-shadow: 0 0 0 0.0625rem
-      color-mix(in oklab, var(--natal-pine-ink) 50%, transparent);
-    color: var(--natal-pine-ink);
+      color-mix(in oklab, var(--pine-ink) 50%, transparent);
+    color: var(--pine-ink);
     display: inline-flex;
     font-size: 0.9375rem;
     font-weight: 600;
@@ -253,7 +253,7 @@ const snowflakes = Array.from(
 
   @media (hover: hover) {
     .ghost-link:hover {
-      background-color: var(--natal-card);
+      background-color: var(--card-background);
     }
   }
 

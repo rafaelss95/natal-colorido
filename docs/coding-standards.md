@@ -92,6 +92,8 @@ A disabled control uses `cursor: not-allowed` and explains why it is disabled th
 
 A component keeps its own rules in its `<style>` block. Global styles live in `src/styles`, one concern per file: `reset.css` sets element defaults, `tokens.css` holds the design tokens, `theme.css` holds the light and dark colors, `layout.css` holds the container and section spacing, `media.css` sizes page art, and `animations.css` holds the shared reveal and fade animations. `main.css` only imports these files, in cascade order. `breakpoints.css` names the breakpoints. A color that changes with the theme is a token with its light value on `.store` and its dark value on `.store[data-theme="dark"]` in `theme.css`. Components use the token and do not add a dark theme rule.
 
+Name a token by its role or by the color it holds, as in `--background`, `--text-soft`, or `--pine-ink`. Do not prefix tokens with the project name. Delete a token nothing reads.
+
 Style elements with classes or element selectors. Do not style an id selector. A document wide pseudo-element such as `::selection` may stand alone. Structural pseudo-classes such as `:last-child` count as a selector anchor.
 
 Use CSS custom properties for colors and fonts. A hex color lives only in a style sheet. Every custom property in use is declared.

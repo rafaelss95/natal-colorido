@@ -232,9 +232,9 @@ type Slide = {
 
   .offer-stage {
     aspect-ratio: 4 / 5;
-    background-color: var(--natal-card);
+    background-color: var(--card-background);
     border-radius: 1.5rem;
-    box-shadow: 0 0 0 0.0625rem var(--natal-line);
+    box-shadow: 0 0 0 0.0625rem var(--line);
     overflow: hidden;
     position: relative;
   }
@@ -275,18 +275,18 @@ type Slide = {
   .offer-art {
     border-radius: 0.5rem;
     box-shadow:
-      0 0 0 0.0625rem color-mix(in oklab, var(--natal-text) 10%, transparent),
+      0 0 0 0.0625rem color-mix(in oklab, var(--text) 10%, transparent),
       0 0.625rem 1.875rem -0.875rem rgb(46 34 28 / 0.35);
     height: 100%;
     overflow: hidden;
   }
 
   .offer-label {
-    background-color: var(--natal-background);
+    background-color: var(--background);
     border-radius: 624.9375rem;
     bottom: 0.75rem;
-    box-shadow: 0 0 0 0.0625rem var(--natal-line);
-    color: var(--natal-text);
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    color: var(--text);
     font-size: 0.75rem;
     font-weight: 600;
     left: 0.75rem;
@@ -314,7 +314,7 @@ type Slide = {
   .offer-thumb {
     background-color: var(--paper-white);
     border-radius: 0.5rem;
-    box-shadow: 0 0 0 0.0625rem var(--natal-line);
+    box-shadow: 0 0 0 0.0625rem var(--line);
     flex-shrink: 0;
     overflow: hidden;
     padding: 0.25rem;
@@ -331,7 +331,7 @@ type Slide = {
   }
 
   .offer-thumb[data-active] {
-    box-shadow: 0 0 0 0.125rem var(--natal-pine);
+    box-shadow: 0 0 0 0.125rem var(--pine);
   }
 
   @media (hover: hover) {
@@ -341,15 +341,15 @@ type Slide = {
 
     .offer-thumb:not([data-active]):hover {
       box-shadow: 0 0 0 0.0625rem
-        color-mix(in oklab, var(--natal-pine) 40%, transparent);
+        color-mix(in oklab, var(--pine) 40%, transparent);
     }
   }
 
   .kicker {
     align-items: center;
-    background-color: var(--natal-pine-soft);
+    background-color: var(--pine-soft);
     border-radius: 624.9375rem;
-    color: var(--natal-pine-ink);
+    color: var(--pine-ink);
     display: inline-flex;
     font-size: 0.8125rem;
     font-weight: 600;
@@ -358,7 +358,7 @@ type Slide = {
   }
 
   .offer-title {
-    color: var(--natal-pine-ink);
+    color: var(--pine-ink);
     font-family: var(--font-festive);
     font-size: 2.25rem;
     font-weight: 600;
@@ -374,15 +374,15 @@ type Slide = {
   }
 
   .offer-subtitle {
-    color: var(--natal-text-soft);
+    color: var(--text-soft);
     font-size: 1.0625rem;
     margin-top: 0.5rem;
   }
 
   .price-card {
-    background-color: var(--natal-card);
+    background-color: var(--card-background);
     border-radius: 1.5rem;
-    box-shadow: 0 0 0 0.0625rem var(--natal-line);
+    box-shadow: 0 0 0 0.0625rem var(--line);
     margin-top: 1.5rem;
     padding: 1.25rem;
   }
@@ -402,7 +402,7 @@ type Slide = {
 
   .price-tag {
     align-items: center;
-    color: var(--natal-text-soft);
+    color: var(--text-soft);
     display: inline-flex;
     font-size: 0.8125rem;
     font-weight: 500;
@@ -418,14 +418,14 @@ type Slide = {
   }
 
   .perk {
-    color: var(--natal-text);
+    color: var(--text);
     display: flex;
     font-size: 0.9375rem;
     gap: 0.75rem;
   }
 
   .perk-icon {
-    color: var(--natal-cranberry);
+    color: var(--cranberry);
     flex-shrink: 0;
     margin-top: 0.125rem;
   }
@@ -441,9 +441,9 @@ type Slide = {
   }
 
   .details {
-    background-color: var(--natal-card);
+    background-color: var(--card-background);
     border-radius: 1.5rem;
-    box-shadow: 0 0 0 0.0625rem var(--natal-line);
+    box-shadow: 0 0 0 0.0625rem var(--line);
     margin-top: 1.5rem;
     padding-inline: 1.25rem;
   }
@@ -455,7 +455,7 @@ type Slide = {
   }
 
   .details > :not(:last-child) {
-    border-bottom: 0.0625rem solid var(--natal-line);
+    border-bottom: 0.0625rem solid var(--line);
   }
 
   .details > div {
@@ -467,12 +467,12 @@ type Slide = {
   }
 
   .details dt {
-    color: var(--natal-text-soft);
+    color: var(--text-soft);
     font-size: 0.875rem;
   }
 
   .details dd {
-    color: var(--natal-text);
+    color: var(--text);
     font-size: 0.875rem;
     font-weight: 600;
     text-align: right;

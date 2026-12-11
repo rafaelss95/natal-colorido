@@ -144,8 +144,8 @@ const navigationItems = [
 </html>
 <style>
   .store {
-    background-color: var(--natal-background);
-    color: var(--natal-text);
+    background-color: var(--background);
+    color: var(--text);
     display: flex;
     flex-direction: column;
     height: 100dvh;
@@ -156,8 +156,8 @@ const navigationItems = [
   }
 
   .store-header {
-    background-color: var(--natal-background);
-    border-bottom: 0.0625rem solid var(--natal-line);
+    background-color: var(--background);
+    border-bottom: 0.0625rem solid var(--line);
     flex-shrink: 0;
     position: relative;
     z-index: 30;
@@ -201,7 +201,7 @@ const navigationItems = [
   }
 
   .navigation-link {
-    color: var(--natal-text-soft);
+    color: var(--text-soft);
     font-size: 0.9375rem;
     font-weight: 500;
     position: relative;
@@ -209,11 +209,11 @@ const navigationItems = [
   }
 
   .navigation-link[aria-current="true"] {
-    color: var(--natal-pine-ink);
+    color: var(--pine-ink);
   }
 
   .navigation-bar {
-    background-color: var(--natal-cranberry);
+    background-color: var(--cranberry);
     border-radius: 624.9375rem;
     height: 0.125rem;
     position: absolute;
@@ -226,8 +226,8 @@ const navigationItems = [
   .theme-toggle {
     align-items: center;
     border-radius: 0.75rem;
-    box-shadow: 0 0 0 0.0625rem var(--natal-line);
-    color: var(--natal-pine-ink);
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    color: var(--pine-ink);
     display: flex;
     flex-shrink: 0;
     height: 2.5rem;
@@ -250,8 +250,8 @@ const navigationItems = [
   }
 
   .mobile-bar {
-    background-color: var(--natal-card);
-    border-top: 0.0625rem solid var(--natal-line);
+    background-color: var(--card-background);
+    border-top: 0.0625rem solid var(--line);
     box-shadow: 0 -0.5rem 1.5rem -0.75rem rgb(46 34 28 / 0.25);
     flex-shrink: 0;
     padding: 0.75rem 1rem;
@@ -277,7 +277,7 @@ const navigationItems = [
   }
 
   .mobile-label {
-    color: var(--natal-text-soft);
+    color: var(--text-soft);
     font-size: 0.75rem;
     font-weight: 500;
   }
@@ -293,8 +293,8 @@ const navigationItems = [
   }
 
   .store-footer {
-    background-color: color-mix(in oklab, var(--natal-line) 50%, transparent);
-    border-top: 0.0625rem solid var(--natal-line);
+    background-color: color-mix(in oklab, var(--line) 50%, transparent);
+    border-top: 0.0625rem solid var(--line);
     padding-block: 2.5rem;
   }
 
@@ -313,7 +313,7 @@ const navigationItems = [
   }
 
   .footer-text {
-    color: var(--natal-text-soft);
+    color: var(--text-soft);
     font-size: 0.875rem;
     line-height: 1.625;
     max-width: 28rem;
@@ -321,11 +321,11 @@ const navigationItems = [
 
   @media (hover: hover) {
     .navigation-link:hover {
-      color: var(--natal-pine-ink);
+      color: var(--pine-ink);
     }
 
     .theme-toggle:hover {
-      background-color: var(--natal-card);
+      background-color: var(--card-background);
     }
   }
 

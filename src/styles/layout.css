@@ -21,7 +21,7 @@
 }
 
 .section-tint {
-  background-color: color-mix(in oklab, var(--natal-card) 60%, transparent);
+  background-color: color-mix(in oklab, var(--card-background) 60%, transparent);
 }
 
 .section-end {
