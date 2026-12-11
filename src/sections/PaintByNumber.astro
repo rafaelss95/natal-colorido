@@ -1,0 +1,141 @@
+---
+import { getImage } from "astro:assets";
+import posterImage from "#assets/videos/paint-by-number-poster.jpg";
+import Icon from "#components/Icon.astro";
+import SectionHeading from "#components/SectionHeading.astro";
+import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
+import { copy } from "#source/copy.ts";
+import { IconName, IconSize } from "#source/icons.ts";
+
+const VIDEO_HEIGHT_IN_PIXELS = 854;
+const VIDEO_WIDTH_IN_PIXELS = 480;
+const poster = await getImage({
+  format: "webp",
+  quality: ART_IMAGE_QUALITY_PERCENT,
+  src: posterImage,
+  width: VIDEO_WIDTH_IN_PIXELS,
+});
+const points = [
+  { icon: IconName.PENCIL_LINE, label: copy.text.paintByNumberTap },
+  { icon: IconName.ZOOM_IN, label: copy.text.paintByNumberZoom },
+  { icon: IconName.SPARKLES, label: copy.text.paintByNumberFree },
+  { icon: IconName.PRINTER, label: copy.text.paintByNumberPaper },
+];
+---
+<section class="section">
+  <div class="container paint-grid">
+    <div class="paint-heading">
+      <SectionHeading
+        shouldReveal
+        eyebrow={copy.text.paintByNumberEyebrow}
+        title={copy.text.paintByNumberTitle}
+      >
+        {copy.text.paintByNumberText}
+      </SectionHeading>
+    </div>
+    <div class="paint-phone reveal">
+      <video
+        aria-label={copy.text.paintByNumberVideoLabel}
+        class="paint-video"
+        data-part="paint-video"
+        height={VIDEO_HEIGHT_IN_PIXELS}
+        loop
+        muted
+        playsinline
+        poster={poster.src}
+        preload="none"
+        width={VIDEO_WIDTH_IN_PIXELS}
+      >
+        <source src="/videos/paint-by-number.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <ul class="paint-points reveal">
+      {points.map((point) => (
+        <li class="paint-point">
+          <span class="paint-point-icon">
+            <Icon name={point.icon} size={IconSize.EXTRA_LARGE} />
+          </span>
+          {point.label}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<script>
+  import "#scripts/paint-video.ts";
+</script>
+<style>
+  .paint-grid {
+    align-items: center;
+    display: grid;
+    gap: 2rem;
+
+    @media (--laptop-screen) {
+      column-gap: 4rem;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+
+  .paint-heading {
+    @media (--laptop-screen) {
+      align-self: end;
+    }
+  }
+
+  .paint-phone {
+    aspect-ratio: 480 / 854;
+    background-color: var(--device-frame);
+    border-radius: 2rem;
+    box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.45);
+    justify-self: center;
+    padding: 0.5rem;
+    width: min(15rem, 70%);
+
+    @media (--laptop-screen) {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      width: 17rem;
+    }
+  }
+
+  .paint-point {
+    align-items: center;
+    color: var(--text);
+    display: flex;
+    font-size: 0.9375rem;
+    gap: 0.75rem;
+  }
+
+  .paint-point-icon {
+    align-items: center;
+    background-color: var(--pine-soft);
+    border-radius: 0.75rem;
+    color: var(--pine-ink);
+    display: flex;
+    flex-shrink: 0;
+    height: 2.5rem;
+    justify-content: center;
+    width: 2.5rem;
+  }
+
+  .paint-points {
+    display: grid;
+    gap: 0.75rem;
+
+    @media (--tablet-screen) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--laptop-screen) {
+      align-self: start;
+    }
+  }
+
+  .paint-video {
+    border-radius: 1.5rem;
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+</style>
