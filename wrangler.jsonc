@@ -6,5 +6,6 @@
   "compatibility_date": "2026-12-11",
   "name": "natal-colorido",
   "preview_urls": true,
+  "previews": {},
   "workers_dev": true,
 }
