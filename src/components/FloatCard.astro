@@ -12,7 +12,7 @@ const { image, variant } = Astro.props;
 ---
 <div class="float">
   <div class:list={["float-card", `float-card-${variant}`]}>
-    <Image alt="" class="art" loading="eager" src={image} />
+    <Image alt="" class="art" loading="lazy" src={image} />
   </div>
 </div>
 <style>

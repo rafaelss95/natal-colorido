@@ -6,6 +6,9 @@ const book = document.querySelector('[data-part="book"]');
 const lazyImageSections = new Set<Element>();
 function loadSectionImages(section: Element): void {
   for (const image of section.querySelectorAll<HTMLImageElement>(lazyImageSelector)) {
+    if (!image.checkVisibility()) {
+      continue;
+    }
     image.loading = "eager";
   }
 }

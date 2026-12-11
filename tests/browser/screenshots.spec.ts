@@ -37,7 +37,11 @@ async function waitForPageAssets(page: Page): Promise<void> {
       page.evaluate(
         () =>
           document.fonts.status === "loaded" &&
-          [...document.images].every((image) => !image.checkVisibility() || image.complete),
+          [...document.images].every((image) => {
+            const { bottom, top } = image.getBoundingClientRect();
+            const isOnScreen = bottom > 0 && top < window.innerHeight;
+            return !isOnScreen || !image.checkVisibility() || image.complete;
+          }),
       ),
     )
     .toBe(true);

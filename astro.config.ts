@@ -11,6 +11,7 @@ const siteAddress = {
 };
 
 export default defineConfig({
+  build: { inlineStylesheets: "always" },
   devToolbar: { enabled: false },
   output: "static",
   redirects: {

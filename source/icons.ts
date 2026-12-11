@@ -4,6 +4,7 @@ export enum IconName {
   CHEVRON_DOWN = "chevron-down",
   DOWNLOAD = "download",
   FILE_TEXT = "file-text",
+  LIGHTNING = "lightning",
   MESSAGE_CIRCLE = "message-circle",
   MOON = "moon",
   PENCIL_LINE = "pencil-line",
@@ -13,7 +14,6 @@ export enum IconName {
   SPARKLES = "sparkles",
   SUN = "sun",
   TABLET = "tablet",
-  ZAP = "zap",
 }
 
 export enum IconSize {
@@ -32,6 +32,8 @@ export const iconMarkup: Readonly<Record<IconName, string>> = {
     '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line>',
   [IconName.FILE_TEXT]:
     '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path>',
+  [IconName.LIGHTNING]:
+    '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path>',
   [IconName.MESSAGE_CIRCLE]: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>',
   [IconName.MOON]: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>',
   [IconName.PENCIL_LINE]:
@@ -48,6 +50,4 @@ export const iconMarkup: Readonly<Record<IconName, string>> = {
     '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>',
   [IconName.TABLET]:
     '<rect width="16" height="20" x="4" y="2" rx="2" ry="2"></rect><line x1="12" x2="12.01" y1="18" y2="18"></line>',
-  [IconName.ZAP]:
-    '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path>',
 };
