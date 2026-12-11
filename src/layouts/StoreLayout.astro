@@ -121,16 +121,12 @@ const navigationItems = [
               title={copy.text.themeDarkTitle}
               type="button"
             >
-              <Icon
-                class="theme-icon theme-icon-moon"
-                name={IconName.MOON}
-                size={IconSize.LARGE}
-              />
-              <Icon
-                class="theme-icon theme-icon-sun"
-                name={IconName.SUN}
-                size={IconSize.LARGE}
-              />
+              <span class="theme-icon theme-icon-moon">
+                <Icon name={IconName.MOON} size={IconSize.LARGE} />
+              </span>
+              <span class="theme-icon theme-icon-sun">
+                <Icon name={IconName.SUN} size={IconSize.LARGE} />
+              </span>
             </button>
             <div class="header-buy">
               <BuyButton variant={ButtonVariant.COMPACT} />

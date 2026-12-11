@@ -16,7 +16,11 @@ const pageCountAnswer =
 ---
 <section class="section-end" id="duvidas">
   <div class="container faq-layout">
-    <SectionHeading eyebrow={copy.text.faqEyebrow} title={copy.text.faqTitle} />
+    <SectionHeading
+      shouldReveal
+      eyebrow={copy.text.faqEyebrow}
+      title={copy.text.faqTitle}
+    />
     <div class="faq-list reveal">
       <FaqItem index={0} isOpen question={copy.text.faqFormatQuestion}>
         {copy.text.faqFormatAnswer}

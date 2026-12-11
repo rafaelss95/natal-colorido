@@ -4,14 +4,13 @@ import { Image } from "astro:assets";
 import type { FloatCardVariant } from "#source/float-card-variant.ts";
 
 type Props = {
-  class?: string;
   image: ImageMetadata;
   variant: FloatCardVariant;
 };
 
-const { class: className, image, variant } = Astro.props;
+const { image, variant } = Astro.props;
 ---
-<div class:list={["float", className]}>
+<div class="float">
   <div class:list={["float-card", `float-card-${variant}`]}>
     <Image alt="" class="art" loading="eager" src={image} />
   </div>

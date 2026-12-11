@@ -10,7 +10,7 @@ type Props = {
 const { size = PriceSize.HERO } = Astro.props;
 ---
 <span class:list={["deal", `deal-${size}`]}>
-  <CompareAtPrice class="deal-was" />
+  <CompareAtPrice size={size} />
   <span class="deal-now">{copy.text.price}</span>
 </span>
 <style>
@@ -25,25 +25,12 @@ const { size = PriceSize.HERO } = Astro.props;
     font-size: 2.125rem;
   }
 
-  .deal-final .deal-was {
-    color: color-mix(in oklab, var(--snow) 65%, transparent);
-    font-size: 1rem;
-  }
-
   .deal-hero .deal-now {
     font-size: 2.25rem;
   }
 
-  .deal-hero .deal-was {
-    font-size: 1.125rem;
-  }
-
   .deal-mobile .deal-now {
     font-size: 1.25rem;
-  }
-
-  .deal-mobile .deal-was {
-    font-size: 0.8125rem;
   }
 
   .deal-now {
@@ -55,9 +42,5 @@ const { size = PriceSize.HERO } = Astro.props;
 
   .deal-offer .deal-now {
     font-size: 2.5rem;
-  }
-
-  .deal-offer .deal-was {
-    font-size: 1.125rem;
   }
 </style>

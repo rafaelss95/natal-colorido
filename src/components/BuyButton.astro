@@ -1,35 +1,32 @@
 ---
 import Icon from "#components/Icon.astro";
 import { ButtonVariant } from "#source/button-variant.ts";
+import { ButtonWidth } from "#source/button-width.ts";
 import { copy } from "#source/copy.ts";
 import { ebook } from "#source/ebook.ts";
 import { IconName, IconSize } from "#source/icons.ts";
 
 type Props = {
-  class?: string;
   label?: string;
   variant?: ButtonVariant;
+  width?: ButtonWidth;
 };
 
 const {
-  class: className,
   label = copy.text.digitalBook,
   variant = ButtonVariant.FULL,
+  width = ButtonWidth.CONTENT,
 } = Astro.props;
 const href = ebook.checkoutUrl ?? "/#oferta";
 ---
 {variant === ButtonVariant.COMPACT ? (
-  <a class:list={["buy-button", "buy-compact", className]} href={href}>
-    <Icon class="buy-icon" name={IconName.SHOPPING_BAG} size={IconSize.LARGE} />
+  <a class:list={["buy-button", "buy-compact"]} href={href}>
+    <Icon name={IconName.SHOPPING_BAG} size={IconSize.LARGE} />
     {label}
   </a>
 ) : (
-  <a class:list={["buy-button", "buy-full", className]} href={href}>
-    <Icon
-      class="buy-icon"
-      name={IconName.SHOPPING_BAG}
-      size={IconSize.EXTRA_LARGE}
-    />
+  <a class:list={["buy-button", "buy-full", `buy-width-${width}`]} href={href}>
+    <Icon name={IconName.SHOPPING_BAG} size={IconSize.EXTRA_LARGE} />
     <span class="buy-text">
       <span class="buy-title">{copy.text.buyFullTitle}</span>
     </span>
@@ -111,10 +108,6 @@ const href = ebook.checkoutUrl ?? "/#oferta";
     }
   }
 
-  .buy-icon {
-    transition: transform 0.2s var(--ease-standard);
-  }
-
   .buy-text {
     align-items: flex-start;
     display: flex;
@@ -127,5 +120,17 @@ const href = ebook.checkoutUrl ?? "/#oferta";
     font-size: clamp(0.875rem, 4.2vw, 1.0625rem);
     font-weight: 600;
     white-space: nowrap;
+  }
+
+  .buy-width-full {
+    width: 100%;
+  }
+
+  .buy-width-full-on-phone {
+    width: 100%;
+
+    @media (--tablet-screen) {
+      width: max-content;
+    }
   }
 </style>

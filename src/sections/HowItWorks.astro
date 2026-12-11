@@ -30,34 +30,33 @@ const steps = [
 ];
 ---
 <section class="section" id="como-funciona">
-  <div class="container">
+  <div class="container section-stack">
     <SectionHeading
+      shouldReveal
       eyebrow={copy.text.howItWorksEyebrow}
       title={copy.text.howItWorksTitle}
     >
       {copy.text.howItWorksText}
     </SectionHeading>
-    <div class="section-body">
-      <ol class="steps">
-        {steps.map((step, index) => (
-          <FeatureCard
-            class="step"
-            layout={FeatureCardLayout.COLUMN}
-            text={step.text}
-            title={step.title}
-          >
-            <div class="step-head" slot="visual">
-              <span class="step-icon">
-                <Icon name={step.icon} size={IconSize.EXTRA_LARGE} />
-              </span>
-              <span class="step-number">
-                {formatCopyText(copy.text.stepLabel, { number: index + 1 })}
-              </span>
-            </div>
-          </FeatureCard>
-        ))}
-      </ol>
-    </div>
+    <ol class="steps">
+      {steps.map((step, index) => (
+        <FeatureCard
+          isHoverable
+          layout={FeatureCardLayout.COLUMN}
+          text={step.text}
+          title={step.title}
+        >
+          <div class="step-head" slot="visual">
+            <span class="step-icon">
+              <Icon name={step.icon} size={IconSize.EXTRA_LARGE} />
+            </span>
+            <span class="step-number">
+              {formatCopyText(copy.text.stepLabel, { number: index + 1 })}
+            </span>
+          </div>
+        </FeatureCard>
+      ))}
+    </ol>
   </div>
 </section>
 <style>
@@ -89,30 +88,6 @@ const steps = [
     font-weight: 600;
   }
 
-  .step:hover .step-icon {
-    @media (hover: hover) {
-      transform: rotate(-8deg) scale(1.08);
-    }
-  }
-
-  .step[data-visible] {
-    @media (hover: hover) {
-      transition:
-        opacity 0.6s var(--ease-out) var(--reveal-delay, 0s),
-        transform 0.25s var(--ease-standard),
-        box-shadow 0.25s var(--ease-standard);
-    }
-  }
-
-  .step[data-visible]:hover {
-    @media (hover: hover) {
-      box-shadow:
-        0 0 0 0.0625rem var(--line),
-        0 1.125rem 1.875rem -1.125rem rgb(0 0 0 / 0.5);
-      transform: translateY(-0.375rem);
-    }
-  }
-
   .steps {
     display: grid;
     gap: 0.75rem;
@@ -123,6 +98,12 @@ const steps = [
 
     @media (--desktop-screen) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  :global([data-part="feature-card"]:hover) .step-icon {
+    @media (hover: hover) {
+      transform: rotate(-8deg) scale(1.08);
     }
   }
 </style>

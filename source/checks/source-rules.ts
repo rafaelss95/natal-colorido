@@ -12,6 +12,7 @@ import { booleanPrefixProblems } from "#source/checks/boolean-prefix-rules.ts";
 import { breakpointProblems } from "#source/checks/breakpoint-rules.ts";
 import { browserTestProblems } from "#source/checks/browser-test-rules.ts";
 import { classProblems } from "#source/checks/class-rules.ts";
+import { componentPropProblems } from "#source/checks/component-prop-rules.ts";
 import { controlFlowProblems } from "#source/checks/control-flow-rules.ts";
 import { conventionProblems } from "#source/checks/convention-rules.ts";
 import { copyProblems } from "#source/checks/copy-rules.ts";
@@ -38,6 +39,7 @@ import { hrefProblems } from "#source/checks/href-rules.ts";
 import { identifierProblems } from "#source/checks/identifier-rules.ts";
 import { importCycleProblems, relativeImportProblems } from "#source/checks/import-rules.ts";
 import { languageProblems } from "#source/checks/language-rules.ts";
+import { marginProblems } from "#source/checks/margin-rules.ts";
 import { markupProblems } from "#source/checks/markup-rules.ts";
 import { reducedMotionProblems } from "#source/checks/motion-rules.ts";
 import { oxlintConfigurationProblems } from "#source/checks/oxlint-rules.ts";
@@ -89,6 +91,7 @@ function fileProblems(root: string, { filePath, text }: SourceText): ReadonlyArr
     formatterCssProblems(filePath, text),
     browserTestProblems(filePath, text),
     classProblems(filePath, text),
+    componentPropProblems(filePath, text),
     fileExtensionProblems(filePath, text),
     globalProblems(filePath, text),
     hrefProblems(filePath, text),
@@ -123,6 +126,7 @@ function styleProblems(filePath: string, style: string): ReadonlyArray<string> {
     cssDepthProblems(filePath, style),
     cssProblems(filePath, style),
     cssSpacingProblems(filePath, style),
+    marginProblems(filePath, style),
     customPropertyOrderProblems(filePath, style),
     propertyOrderProblems(filePath, style),
     ruleOrderProblems(filePath, style),

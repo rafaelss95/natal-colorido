@@ -1,17 +1,37 @@
 ---
 import { copy } from "#source/copy.ts";
+import type { PriceSize } from "#source/price-size.ts";
 
 type Props = {
-  class?: string;
+  size?: PriceSize;
 };
 
-const { class: className } = Astro.props;
+const { size } = Astro.props;
 ---
-<s class:list={["compare-at-price", className]}>{copy.text.compareAtPrice}</s>
+<s class:list={["compare-at-price", size && `compare-at-price-${size}`]}>
+  {copy.text.compareAtPrice}
+</s>
 <style>
   .compare-at-price {
     color: var(--text-soft);
     font-weight: 600;
     text-decoration: line-through;
+  }
+
+  .compare-at-price-final {
+    color: color-mix(in oklab, var(--snow) 65%, transparent);
+    font-size: 1rem;
+  }
+
+  .compare-at-price-hero {
+    font-size: 1.125rem;
+  }
+
+  .compare-at-price-mobile {
+    font-size: 0.8125rem;
+  }
+
+  .compare-at-price-offer {
+    font-size: 1.125rem;
   }
 </style>

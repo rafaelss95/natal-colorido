@@ -6,101 +6,100 @@ import { copy } from "#source/copy.ts";
 import { previewPages } from "#source/ebook.ts";
 ---
 <section class="section section-tint" id="paginas">
-  <div class="container">
+  <div class="container section-stack">
     <SectionHeading
+      shouldReveal
       eyebrow={copy.text.previewsEyebrow}
       title={copy.text.previewsTitle}
     >
       {copy.text.previewsText}
     </SectionHeading>
-    <div class="section-body">
-      <div class="preview-gallery" data-mode="line" data-part="preview-gallery">
-        <div class="book" data-part="book">
-          <button
-            aria-label={copy.text.previousPage}
-            class="book-turn"
-            data-part="book-previous"
-            title={copy.text.previousPage}
-            type="button"
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M15 6 9 12l6 6" />
-            </svg>
-          </button>
-          <div class="book-open">
-            {previewPages.map((page, index) => (
-              <figure class="book-sheet" data-part="book-sheet">
-                <div class="book-paper">
-                  <div class="page-art">
+    <div class="preview-gallery" data-mode="line" data-part="preview-gallery">
+      <div class="book" data-part="book">
+        <button
+          aria-label={copy.text.previousPage}
+          class="book-turn"
+          data-part="book-previous"
+          title={copy.text.previousPage}
+          type="button"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M15 6 9 12l6 6" />
+          </svg>
+        </button>
+        <div class="book-open">
+          {previewPages.map((page, index) => (
+            <figure class="book-sheet" data-part="book-sheet">
+              <div class="book-paper">
+                <div class="page-art">
+                  <Image
+                    alt={page.title}
+                    class="art page-photo"
+                    loading="lazy"
+                    src={pageImages[page.image].line}
+                  />
+                  <div
+                    aria-hidden="true"
+                    class="page-overlay"
+                    data-part="preview-overlay"
+                  >
                     <Image
-                      alt={page.title}
+                      alt=""
                       class="art page-photo"
                       loading="lazy"
-                      src={pageImages[page.image].line}
+                      src={pageImages[page.image].color}
                     />
-                    <div
-                      aria-hidden="true"
-                      class="page-overlay"
-                      data-part="preview-overlay"
-                    >
-                      <Image
-                        alt=""
-                        class="art page-photo"
-                        loading="lazy"
-                        src={pageImages[page.image].color}
-                      />
-                    </div>
                   </div>
-                  <figcaption class="page-caption">{page.title}</figcaption>
                 </div>
-                <p class="book-count">{index + 1}</p>
-              </figure>
-            ))}
-          </div>
+                <figcaption class="page-caption">{page.title}</figcaption>
+              </div>
+              <p class="book-count">{index + 1}</p>
+            </figure>
+          ))}
+        </div>
+        <button
+          aria-label={copy.text.nextPage}
+          class="book-turn"
+          data-part="book-next"
+          title={copy.text.nextPage}
+          type="button"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m9 6 6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+      <div class="preview-toolbar">
+        <div
+          aria-label={copy.text.previewModeLabel}
+          class="preview-tabs"
+          role="tablist"
+        >
+          <span
+            aria-hidden="true"
+            class="preview-pill"
+            data-part="preview-pill"
+          />
           <button
-            aria-label={copy.text.nextPage}
-            class="book-turn"
-            data-part="book-next"
-            title={copy.text.nextPage}
+            aria-selected="true"
+            class="preview-tab"
+            data-mode="line"
+            data-part="preview-tab"
+            role="tab"
             type="button"
           >
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="m9 6 6 6-6 6" />
-            </svg>
+            {copy.text.previewLineTab}
           </button>
-        </div>
-        <div class="preview-toolbar">
-          <div
-            aria-label={copy.text.previewModeLabel}
-            class="preview-tabs"
-            role="tablist"
+          <button
+            aria-selected="false"
+            class="preview-tab"
+            data-mode="color"
+            data-part="preview-tab"
+            role="tab"
+            type="button"
           >
-            <span
-              aria-hidden="true"
-              class="preview-pill"
-              data-part="preview-pill"
-            />
-            <button
-              aria-selected="true"
-              class="preview-tab"
-              data-mode="line"
-              data-part="preview-tab"
-              role="tab"
-              type="button"
-            >
-              {copy.text.previewLineTab}
-            </button>
-            <button
-              aria-selected="false"
-              class="preview-tab"
-              data-mode="color"
-              data-part="preview-tab"
-              role="tab"
-              type="button"
-            >
-              {copy.text.previewColorTab}
-            </button>
-          </div>
+            {copy.text.previewColorTab}
+          </button>
         </div>
       </div>
     </div>
@@ -118,7 +117,6 @@ import { previewPages } from "#source/ebook.ts";
     grid-template-areas: "previous open next";
     grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
     justify-items: center;
-    margin-top: 0.25rem;
   }
 
   .book .art,
@@ -148,7 +146,6 @@ import { previewPages } from "#source/ebook.ts";
     font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
     font-weight: 600;
-    margin-bottom: 0.35rem;
     text-align: center;
   }
 
@@ -183,6 +180,9 @@ import { previewPages } from "#source/ebook.ts";
   .book-paper {
     background: var(--book-paper-background);
     box-shadow: var(--book-paper-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
     padding: 0.75rem 0.75rem 0.5rem;
     position: relative;
     width: 100%;
@@ -237,6 +237,7 @@ import { previewPages } from "#source/ebook.ts";
     flex-direction: column;
     gap: 0.85rem;
     justify-content: flex-start;
+    padding-bottom: 0.35rem;
     width: 100%;
   }
 
@@ -244,7 +245,6 @@ import { previewPages } from "#source/ebook.ts";
   .book-sheet[data-under-left] {
     @media (--tablet-screen) {
       grid-column: 1;
-      margin-right: -0.0625rem;
     }
   }
 
@@ -275,7 +275,7 @@ import { previewPages } from "#source/ebook.ts";
   .book-sheet[data-under-right] {
     @media (--tablet-screen) {
       grid-column: 2;
-      margin-left: -0.0625rem;
+      inset-inline-start: -0.0625rem;
     }
   }
 
@@ -408,7 +408,6 @@ import { previewPages } from "#source/ebook.ts";
     color: var(--book-ink);
     font-size: 0.875rem;
     font-weight: 500;
-    margin-top: 0.5rem;
     text-align: center;
   }
 
@@ -419,6 +418,12 @@ import { previewPages } from "#source/ebook.ts";
     opacity: 0;
     position: absolute;
     transition: opacity 0.5s var(--ease-out);
+  }
+
+  .preview-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
   }
 
   .preview-gallery:not([data-color-ready]) .page-overlay {
@@ -489,7 +494,6 @@ import { previewPages } from "#source/ebook.ts";
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
-    margin-top: 1rem;
   }
 
   @keyframes leaf-fade {

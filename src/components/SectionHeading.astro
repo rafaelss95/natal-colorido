@@ -1,15 +1,43 @@
 ---
+import { HeadingSize } from "#source/heading-size.ts";
+
 type Props = {
-  eyebrow: string;
+  eyebrow?: string;
+  isOnDarkBackground?: boolean;
+  shouldReveal?: boolean;
+  size?: HeadingSize;
   title: string;
+  titlePart?: string;
 };
 
-const { eyebrow, title } = Astro.props;
+const {
+  eyebrow,
+  isOnDarkBackground = false,
+  shouldReveal = false,
+  size = HeadingSize.MEDIUM,
+  title,
+  titlePart,
+} = Astro.props;
+const hasEyebrowSlot = Astro.slots.has("eyebrow");
 const hasText = Astro.slots.has("default");
 ---
-<div class="section-heading reveal">
-  <p class="eyebrow">{eyebrow}</p>
-  <h2 class="section-title">{title}</h2>
+<div
+  class:list={[
+    "section-heading",
+    `section-heading-${size}`,
+    { "section-heading-on-dark": isOnDarkBackground, reveal: shouldReveal },
+  ]}
+>
+  <div class="heading-top">
+    {hasEyebrowSlot ? (
+      <slot name="eyebrow" />
+    ) : (
+      <p class="eyebrow">{eyebrow}</p>
+    )}
+    <h2 class="section-title" data-part={titlePart}>
+      {title}
+    </h2>
+  </div>
   {hasText && (
     <div class="section-text">
       <slot />
@@ -25,15 +53,67 @@ const hasText = Astro.slots.has("default");
     text-transform: uppercase;
   }
 
+  .heading-top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
   .section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .section-heading-extra-large .heading-top {
+    gap: 1rem;
+  }
+
+  .section-heading-extra-large .section-title {
+    font-size: 2.125rem;
+    line-height: 1.05;
+
+    @media (--tablet-screen) {
+      font-size: 3rem;
+    }
+  }
+
+  .section-heading-large .section-text {
+    @media (--tablet-screen) {
+      font-size: 1rem;
+    }
+  }
+
+  .section-heading-large .section-title {
+    font-size: 2rem;
+    line-height: 1.05;
+
+    @media (--tablet-screen) {
+      font-size: 2.625rem;
+    }
+  }
+
+  .section-heading-medium {
     max-width: 42rem;
+  }
+
+  .section-heading-on-dark .eyebrow {
+    color: color-mix(in oklab, var(--gold) 42%, var(--snow));
+  }
+
+  .section-heading-on-dark .section-text {
+    color: color-mix(in oklab, var(--snow) 80%, transparent);
+    max-width: 28rem;
+  }
+
+  .section-heading-on-dark .section-title {
+    color: var(--snow);
   }
 
   .section-text {
     color: var(--text-soft);
     font-size: 1rem;
     line-height: 1.625;
-    margin-top: 0.75rem;
 
     @media (--tablet-screen) {
       font-size: 1.0625rem;
@@ -47,7 +127,6 @@ const hasText = Astro.slots.has("default");
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.1;
-    margin-top: 0.5rem;
 
     @media (--tablet-screen) {
       font-size: 2.5rem;

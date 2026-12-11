@@ -5,15 +5,10 @@ import { copy } from "#source/copy.ts";
 import { PageImage } from "#source/ebook.ts";
 import { starPath } from "#source/star-path.ts";
 
-type Props = {
-  class?: string;
-};
-
 const LARGE_STAR_INNER_RADIUS_IN_PIXELS = 2.4;
 const LARGE_STAR_OUTER_RADIUS_IN_PIXELS = 6;
 const SMALL_STAR_INNER_RADIUS_IN_PIXELS = 1.6;
 const SMALL_STAR_OUTER_RADIUS_IN_PIXELS = 4;
-const { class: className } = Astro.props;
 const stars = [
   { centerX: 40, centerY: 150, isSmall: false },
   { centerX: 262, centerY: 124, isSmall: true },
@@ -23,7 +18,7 @@ const stars = [
   { centerX: 258, centerY: 78, isSmall: true },
 ];
 ---
-<div class:list={["ebook-cover", className]}>
+<div class="ebook-cover">
   <svg aria-hidden="true" class="cover-art" viewBox="0 0 300 400">
     {stars.map((star) => (
       <path
@@ -58,13 +53,15 @@ const stars = [
         src={pageImages[PageImage.CRISPIM].color}
       />
     </div>
-    <div class="cover-card cover-card-right">
-      <Image
-        alt=""
-        class="art"
-        loading="eager"
-        src={pageImages[PageImage.RUBI].line}
-      />
+    <div class="cover-card-drop">
+      <div class="cover-card cover-card-right">
+        <Image
+          alt=""
+          class="art"
+          loading="eager"
+          src={pageImages[PageImage.RUBI].line}
+        />
+      </div>
     </div>
   </div>
 </div>
@@ -96,12 +93,15 @@ const stars = [
     overflow: hidden;
   }
 
+  .cover-card-drop {
+    padding-top: 18%;
+  }
+
   .cover-card-left {
     transform: rotate(-3deg);
   }
 
   .cover-card-right {
-    margin-top: 18%;
     transform: rotate(3deg);
   }
 
@@ -139,10 +139,12 @@ const stars = [
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 0.95;
-    margin-top: 0.25rem;
   }
 
   .cover-top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
     left: 0;
     padding-inline: 8%;
     padding-top: 8%;

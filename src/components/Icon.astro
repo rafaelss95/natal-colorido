@@ -3,7 +3,6 @@ import { IconSize, iconMarkup } from "#source/icons.ts";
 import type { IconName } from "#source/icons.ts";
 
 type Props = {
-  class?: string;
   isGold?: boolean;
   label?: string;
   name: IconName;
@@ -13,7 +12,6 @@ type Props = {
 
 const DEFAULT_STROKE_WIDTH_IN_PIXELS = 2;
 const {
-  class: className,
   isGold = false,
   label,
   name,
@@ -24,7 +22,7 @@ const {
 <svg
   aria-hidden={label ? undefined : "true"}
   aria-label={label}
-  class:list={["icon", `icon-${size}`, { "icon-gold": isGold }, className]}
+  class:list={["icon", `icon-${size}`, { "icon-gold": isGold }]}
   fill="none"
   role={label ? "img" : undefined}
   set:html={iconMarkup[name]}
@@ -35,6 +33,10 @@ const {
   viewBox="0 0 24 24"
 />
 <style>
+  .icon {
+    flex-shrink: 0;
+  }
+
   .icon-12 {
     height: 0.75rem;
     width: 0.75rem;
