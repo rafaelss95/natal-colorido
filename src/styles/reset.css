@@ -32,7 +32,7 @@
 
 :focus-visible {
   border-radius: 0.25rem;
-  outline: 0.125rem solid var(--base-text);
+  outline: 0.125rem solid var(--text, var(--base-text));
   outline-offset: 0.125rem;
 }
 
