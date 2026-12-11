@@ -229,6 +229,7 @@ type Slide = {
 <style>
   .art-fill {
     height: 100%;
+    object-fit: cover;
   }
 
   .buy-block {
@@ -286,10 +287,6 @@ type Slide = {
   }
 
   .offer-art {
-    border-radius: 0.5rem;
-    box-shadow:
-      0 0 0 0.0625rem color-mix(in oklab, var(--text) 10%, transparent),
-      0 0.625rem 1.875rem -0.875rem rgb(46 34 28 / 0.35);
     height: 100%;
     overflow: hidden;
   }
@@ -350,15 +347,8 @@ type Slide = {
   }
 
   .offer-slide {
+    height: 100%;
     width: 100%;
-  }
-
-  .offer-slide.offer-slide-art {
-    aspect-ratio: 4 / 5;
-  }
-
-  .offer-slide.offer-slide-cover {
-    aspect-ratio: 3 / 4;
   }
 
   .offer-slide[data-entering] {
@@ -374,12 +364,7 @@ type Slide = {
     border-radius: 1.5rem;
     box-shadow: 0 0 0 0.0625rem var(--line);
     overflow: hidden;
-    padding: 1.25rem 1.25rem 3rem;
     position: relative;
-
-    @media (--tablet-screen) {
-      padding: 2rem 2rem 3.5rem;
-    }
   }
 
   .offer-stage-inner {
