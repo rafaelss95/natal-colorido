@@ -52,6 +52,11 @@ const benefits = [
     @media (--tablet-screen) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    @media (--laptop-screen) {
+      align-self: stretch;
+      grid-auto-rows: 1fr;
+    }
   }
 
   .benefit-mark {

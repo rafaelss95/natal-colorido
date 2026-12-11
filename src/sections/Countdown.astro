@@ -96,6 +96,10 @@ const days = Array.from(
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+
+    @media (--desktop-screen) {
+      justify-content: space-between;
+    }
   }
 
   .advent-days {
@@ -148,7 +152,6 @@ const days = Array.from(
     gap: 2rem;
 
     @media (--desktop-screen) {
-      align-items: center;
       grid-template-columns: 1fr 1.1fr;
     }
   }

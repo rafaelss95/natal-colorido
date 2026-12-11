@@ -94,6 +94,7 @@ html {
   background-color: var(--base-background);
   font-size: 1rem;
   line-height: 1.5;
+  overscroll-behavior: none;
   scroll-behavior: smooth;
   tab-size: 4;
   text-rendering: optimizeLegibility;

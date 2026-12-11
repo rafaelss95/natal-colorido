@@ -86,20 +86,17 @@ const flowSteps = [
           </ol>
         </div>
         <div class="final-actions">
+          <div class="final-deal">
+            <p class="final-price-label">
+              <PhaseText texts={phaseTexts.offerLabel} />
+            </p>
+            <Price size={PriceSize.FINAL} />
+            <p class="final-price-note">
+              <PhaseText texts={phaseTexts.priceNote} />
+            </p>
+          </div>
           <div class="final-buy">
-            <div class="final-deal">
-              <p class="final-price-label">
-                <PhaseText texts={phaseTexts.offerLabel} />
-              </p>
-              <Price size={PriceSize.FINAL} />
-              <p class="final-price-note">
-                <PhaseText texts={phaseTexts.priceNote} />
-              </p>
-            </div>
-            <BuyButton
-              variant={ButtonVariant.FULL}
-              width={ButtonWidth.FULL_ON_PHONE}
-            />
+            <BuyButton variant={ButtonVariant.FULL} width={ButtonWidth.FULL} />
           </div>
           <a
             class="family-share"
@@ -153,8 +150,8 @@ const flowSteps = [
     transition: background-color 0.15s var(--ease-standard);
 
     @media (--tablet-screen) {
-      align-self: flex-start;
       font-size: 0.9375rem;
+      grid-column: 1 / -1;
       padding-inline: 1.25rem;
     }
   }
@@ -166,9 +163,15 @@ const flowSteps = [
   }
 
   .final-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+    display: grid;
+    gap: 1rem;
+
+    @media (--tablet-screen) {
+      align-items: center;
+      column-gap: 1.5rem;
+      grid-template-columns: max-content minmax(0, 1fr);
+      row-gap: 1rem;
+    }
   }
 
   .final-background {
@@ -180,14 +183,8 @@ const flowSteps = [
   }
 
   .final-buy {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-
     @media (--tablet-screen) {
-      align-items: center;
-      flex-direction: row;
-      gap: 1.5rem;
+      grid-column: 2;
     }
   }
 
