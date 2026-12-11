@@ -53,7 +53,7 @@ type Slide = {
                   <Image
                     alt={slide.label}
                     class="art art-fill"
-                    loading="eager"
+                    loading="lazy"
                     src={slide.image}
                   />
                 </div>
@@ -80,7 +80,7 @@ type Slide = {
             type="button"
           >
             {slide.image ? (
-              <Image alt="" class="art" loading="eager" src={slide.image} />
+              <Image alt="" class="art" loading="lazy" src={slide.image} />
             ) : (
               <EbookCover />
             )}

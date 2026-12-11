@@ -35,7 +35,7 @@ import { previewPages } from "#source/ebook.ts";
                     <Image
                       alt={page.title}
                       class="art page-photo"
-                      loading="eager"
+                      loading="lazy"
                       src={pageImages[page.image].line}
                     />
                     <div
@@ -46,7 +46,7 @@ import { previewPages } from "#source/ebook.ts";
                       <Image
                         alt=""
                         class="art page-photo"
-                        loading="eager"
+                        loading="lazy"
                         src={pageImages[page.image].color}
                       />
                     </div>
@@ -155,6 +155,10 @@ import { previewPages } from "#source/ebook.ts";
 
   .preview-gallery[data-mode="color"] .page-overlay {
     opacity: 1;
+  }
+
+  .preview-gallery:not([data-color-ready]) .page-overlay {
+    display: none;
   }
 
   .page-caption {

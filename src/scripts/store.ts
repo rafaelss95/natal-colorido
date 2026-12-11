@@ -62,7 +62,17 @@ const dayCells = [...document.querySelectorAll<HTMLElement>('[data-part="day-cel
 const finalEyebrow = requiredElement<HTMLElement>('[data-part="final-eyebrow"]');
 const finalEyebrowText = requiredElement<HTMLElement>('[data-part="final-eyebrow-text"]');
 const revealElements = [...document.querySelectorAll<HTMLElement>(".reveal")];
+const lazyImageSelector = 'img[loading="lazy"]';
+const lazyImageSections = new Set<Element>();
+for (const image of document.querySelectorAll(lazyImageSelector)) {
+  const section = image.closest("section");
+  if (section == null || section.contains(book)) {
+    continue;
+  }
+  lazyImageSections.add(section);
+}
 let bookIndex = 0;
+let isBookNear = false;
 let isBookTurning = false;
 const timers: Timers = {};
 
@@ -105,6 +115,19 @@ function finalCountdownText(days: number): string {
   return formatCopyText(copy.text.finalCountdownMany, { days });
 }
 
+function loadImage(image: HTMLImageElement | null): void {
+  if (image == null) {
+    return;
+  }
+  image.loading = "eager";
+}
+
+function loadSectionImages(section: Element): void {
+  for (const image of section.querySelectorAll<HTMLImageElement>(lazyImageSelector)) {
+    image.loading = "eager";
+  }
+}
+
 function markSheet(sheet: HTMLElement, side: string, turn: BookTurn | null): void {
   sheet.toggleAttribute(side, true);
   if (turn != null) {
@@ -121,6 +144,31 @@ function placePreviewPill(): void {
   previewPill.style.top = `${String(selected.offsetTop)}px`;
   previewPill.style.width = `${String(selected.offsetWidth)}px`;
   previewPill.style.height = `${String(selected.offsetHeight)}px`;
+}
+
+function prepareColorPages(): void {
+  previewGallery.toggleAttribute("data-color-ready", true);
+  prepareBookImages(true);
+}
+
+function prepareBookImages(shouldIncludeColor = previewGallery.dataset["mode"] === "color"): void {
+  if (!isBookNear) {
+    return;
+  }
+  const { start, step } = spreadAt(bookIndex);
+  for (const offset of [-step, 0, step]) {
+    const spread = spreadAt(start + offset);
+    for (let index = spread.start; index < spread.start + spread.step; index += 1) {
+      const sheet = sheetAt(index);
+      loadImage(sheet?.querySelector<HTMLImageElement>(".page-art > img") ?? null);
+      if (!shouldIncludeColor) {
+        continue;
+      }
+      loadImage(
+        sheet?.querySelector<HTMLImageElement>('[data-part="preview-overlay"] img') ?? null,
+      );
+    }
+  }
 }
 
 function renderCountdown(): void {
@@ -215,6 +263,11 @@ function setPreviewMode(mode: string): void {
     overlay.setAttribute("aria-hidden", String(mode !== "color"));
   }
   placePreviewPill();
+  if (mode === "color") {
+    prepareColorPages();
+    return;
+  }
+  prepareBookImages();
 }
 
 function setText(element: HTMLElement, text: string): boolean {
@@ -233,6 +286,7 @@ function showBook(): void {
   const { start, step } = spreadAt(bookIndex);
   bookIndex = start;
   clearBookRoles();
+  prepareBookImages();
   const left = sheetAt(start);
   const right = sheetAt(start + step - 1);
   if (step === 1) {
@@ -403,6 +457,12 @@ for (const tab of previewTabs) {
   tab.addEventListener("click", () => {
     setPreviewMode(tab.dataset["mode"] ?? "line");
   });
+  if (tab.dataset["mode"] !== "color") {
+    continue;
+  }
+  for (const eventName of ["focus", "pointerenter"]) {
+    tab.addEventListener(eventName, prepareColorPages);
+  }
 }
 bookPreviousButton.addEventListener("click", () => {
   void turnBook(-1);
@@ -454,6 +514,27 @@ const revealObserver = new IntersectionObserver(
 );
 for (const element of revealElements) {
   revealObserver.observe(element);
+}
+const imageObserver = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) {
+        continue;
+      }
+      imageObserver.unobserve(entry.target);
+      if (entry.target === book) {
+        isBookNear = true;
+        prepareBookImages();
+        continue;
+      }
+      loadSectionImages(entry.target);
+    }
+  },
+  { root: scroller, rootMargin: "0px 0px 25% 0px" },
+);
+imageObserver.observe(book);
+for (const section of lazyImageSections) {
+  imageObserver.observe(section);
 }
 setPreviewMode(previewGallery.dataset["mode"] ?? "line");
 updateActiveSection();
