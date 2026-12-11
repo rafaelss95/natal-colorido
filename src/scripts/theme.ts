@@ -12,7 +12,7 @@ const themeToggle = requiredElement<HTMLButtonElement>('[data-part="theme-toggle
 
 function applyTheme(theme: Theme): void {
   const isDark = theme === Theme.DARK;
-  store.dataset["theme"] = theme;
+  store.dataset.theme = theme;
   themeToggle.setAttribute(
     "aria-label",
     isDark ? copy.text.themeLightLabel : copy.text.themeDarkLabel,
@@ -21,17 +21,17 @@ function applyTheme(theme: Theme): void {
 }
 
 function currentTheme(): Theme {
-  return store.dataset["theme"] === Theme.DARK ? Theme.DARK : Theme.LIGHT;
+  return store.dataset.theme === Theme.DARK ? Theme.DARK : Theme.LIGHT;
 }
 
 applyTheme(currentTheme());
 themeToggle.addEventListener("click", () => {
   const next = currentTheme() === Theme.DARK ? Theme.LIGHT : Theme.DARK;
-  themeToggle.dataset["switching"] = "";
+  themeToggle.dataset.switching = "";
   applyTheme(next);
   try {
     localStorage.setItem(themeStorageKey, next);
   } catch {
-    themeToggle.dataset["themeUnsaved"] = "";
+    themeToggle.dataset.themeUnsaved = "";
   }
 });

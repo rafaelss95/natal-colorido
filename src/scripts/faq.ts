@@ -11,7 +11,7 @@ function setFaqItem(item: HTMLElement, isOpen: boolean): void {
 
 for (const item of faqItems) {
   item.querySelector('[data-part="faq-button"]')?.addEventListener("click", () => {
-    const isOpen = item.dataset["open"] == null;
+    const isOpen = item.dataset.open == null;
     for (const other of faqItems) {
       setFaqItem(other, other === item && isOpen);
     }

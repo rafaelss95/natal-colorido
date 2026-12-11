@@ -29,7 +29,7 @@ let isBookNear = false;
 let isBookTurning = false;
 
 export function prepareBookImages(
-  shouldIncludeColor = previewGallery.dataset["mode"] === "color",
+  shouldIncludeColor = previewGallery.dataset.mode === "color",
 ): void {
   if (!isBookNear) {
     return;
@@ -59,7 +59,7 @@ function clearBookRoles(): void {
     for (const attribute of bookSideAttributes) {
       sheet.toggleAttribute(attribute, false);
     }
-    delete sheet.dataset["turn"];
+    delete sheet.dataset.turn;
   }
 }
 
@@ -73,7 +73,7 @@ function loadImage(image: HTMLImageElement | null): void {
 function markSheet(sheet: HTMLElement, side: string, turn: BookTurn | null): void {
   sheet.toggleAttribute(side, true);
   if (turn != null) {
-    sheet.dataset["turn"] = turn;
+    sheet.dataset.turn = turn;
   }
 }
 

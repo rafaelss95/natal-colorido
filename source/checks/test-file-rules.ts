@@ -9,7 +9,7 @@ export function testFileProblems(
   const paths = new Set(filePaths.map((filePath) => relativePath(root, filePath)));
   const problems: string[] = [];
   for (const path of paths) {
-    const modulePath = unitTestPattern.exec(path)?.groups?.["modulePath"];
+    const modulePath = unitTestPattern.exec(path)?.groups?.modulePath;
     if (modulePath == null || paths.has(`source/${modulePath}.ts`)) {
       continue;
     }

@@ -9,7 +9,7 @@ const navigationBar = requiredElement<HTMLElement>('[data-part="navigation-bar"]
 const navigationLinks = [
   ...document.querySelectorAll<HTMLAnchorElement>('[data-part="navigation-link"]'),
 ];
-const sectionIds = navigationLinks.map((link) => link.dataset["section"] ?? "");
+const sectionIds = navigationLinks.map((link) => link.dataset.section ?? "");
 const timers: NavigationTimers = {};
 
 function scrollToHash(): void {
@@ -45,7 +45,7 @@ function updateActiveSection(): void {
   }
   let activeLink: HTMLAnchorElement | null = null;
   for (const link of navigationLinks) {
-    if (link.dataset["section"] === current) {
+    if (link.dataset.section === current) {
       link.setAttribute("aria-current", "true");
       activeLink = link;
     } else {

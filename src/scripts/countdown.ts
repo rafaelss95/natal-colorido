@@ -27,14 +27,14 @@ function renderCountdown(): void {
   );
   countdownUnits.hidden = clock.isChristmas;
   for (const digit of countdownDigits) {
-    const value = values[digit.dataset["unit"] ?? ""] ?? 0;
+    const value = values[digit.dataset.unit ?? ""] ?? 0;
     if (!setText(digit, String(value).padStart(TWO_DIGIT_LENGTH, "0"))) {
       continue;
     }
     restartState(digit, "data-changing");
   }
   for (const cell of dayCells) {
-    const dayNumber = Number(cell.dataset["day"]);
+    const dayNumber = Number(cell.dataset.day);
     cell.toggleAttribute("data-done", clock.dayOfDecemberNumber > dayNumber);
     cell.toggleAttribute("data-today", clock.dayOfDecemberNumber === dayNumber);
     if (clock.dayOfDecemberNumber === dayNumber) {

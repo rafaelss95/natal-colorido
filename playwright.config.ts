@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
 const PREVIEW_PORT_NUMBER = 4321;
-const isContinuousIntegration = process.env["CI"] != null;
+const isContinuousIntegration = process.env.CI != null;
 
 export default defineConfig({
   expect: {

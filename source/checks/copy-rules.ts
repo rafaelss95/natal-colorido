@@ -65,7 +65,7 @@ function astroCompositionLineNumbers(text: string): ReadonlyArray<number> {
     const isPlus = type === "BinaryExpression" && stringProperty(value, "operator") === "+";
     const isTemplate = type === "TemplateLiteral";
     if ((isTemplate || (isPlus && !isInsidePlus)) && hasAstroCopyText(value)) {
-      const start = typeof value["start"] === "number" ? value["start"] : 0;
+      const start = typeof value.start === "number" ? value.start : 0;
       lineNumbers.push(text.slice(0, templateOffset + start).split("\n").length);
     }
     for (const [key, child] of Object.entries(value)) {
@@ -86,8 +86,8 @@ function astroMemberPath(value: unknown): string {
   if (stringProperty(value, "type") === "Identifier") {
     return stringProperty(value, "name");
   }
-  const property = stringProperty(value["property"], "name");
-  return `${astroMemberPath(value["object"])}.${property}`;
+  const property = stringProperty(value.property, "name");
+  return `${astroMemberPath(value.object)}.${property}`;
 }
 
 function compositionProblems(root: string, file: SourceText): ReadonlyArray<string> {
@@ -167,10 +167,10 @@ function isCopyConsumer(root: string, filePath: string): boolean {
 }
 
 function isEmbeddedBlock(value: AstroNode): boolean {
-  if (stringProperty(value, "type") !== "JSXElement" || !isAstroNode(value["openingElement"])) {
+  if (stringProperty(value, "type") !== "JSXElement" || !isAstroNode(value.openingElement)) {
     return false;
   }
-  const name = stringProperty(value["openingElement"]["name"], "name").toLowerCase();
+  const name = stringProperty(value.openingElement.name, "name").toLowerCase();
   return name === "script" || name === "style";
 }
 

@@ -17,7 +17,7 @@ function showOfferSlide(index: number): void {
   if (current == null) {
     return;
   }
-  offerLabel.textContent = current.dataset["label"] ?? "";
+  offerLabel.textContent = current.dataset.label ?? "";
   restartState(current, "data-entering");
 }
 

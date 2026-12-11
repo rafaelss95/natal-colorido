@@ -25,9 +25,9 @@ function prepareColorPages(): void {
 }
 
 function setPreviewMode(mode: string): void {
-  previewGallery.dataset["mode"] = mode;
+  previewGallery.dataset.mode = mode;
   for (const tab of previewTabs) {
-    tab.setAttribute("aria-selected", String(tab.dataset["mode"] === mode));
+    tab.setAttribute("aria-selected", String(tab.dataset.mode === mode));
   }
   for (const overlay of previewOverlays) {
     overlay.setAttribute("aria-hidden", String(mode !== "color"));
@@ -42,9 +42,9 @@ function setPreviewMode(mode: string): void {
 
 for (const tab of previewTabs) {
   tab.addEventListener("click", () => {
-    setPreviewMode(tab.dataset["mode"] ?? "line");
+    setPreviewMode(tab.dataset.mode ?? "line");
   });
-  if (tab.dataset["mode"] !== "color") {
+  if (tab.dataset.mode !== "color") {
     continue;
   }
   for (const eventName of ["focus", "pointerenter"]) {
@@ -52,6 +52,6 @@ for (const tab of previewTabs) {
   }
 }
 globalThis.addEventListener("resize", placePreviewPill);
-setPreviewMode(previewGallery.dataset["mode"] ?? "line");
+setPreviewMode(previewGallery.dataset.mode ?? "line");
 await document.fonts.ready;
 placePreviewPill();

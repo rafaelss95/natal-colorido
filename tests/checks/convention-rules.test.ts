@@ -147,3 +147,18 @@ test("names spell out maximum and minimum", () => {
 function problems(filePath: string, text: string): ReadonlyArray<string> {
   return conventionProblems(filePath, parsedSource(filePath, text));
 }
+
+test("a key that is a valid name is read with dot notation", () => {
+  const text = [
+    'const mode = gallery.dataset["mode"];',
+    'const branch = process.env["BRANCH"];',
+    'const label = labels["two words"];',
+    "const first = row[key];",
+    'type Mode = Gallery["mode"];',
+    "",
+  ].join("\n");
+  expect(problems("modes.ts", text)).toEqual([
+    'modes.ts reads gallery.dataset["mode"] at line 1, use dot notation',
+    'modes.ts reads process.env["BRANCH"] at line 2, use dot notation',
+  ]);
+});

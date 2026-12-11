@@ -47,16 +47,16 @@ export function oxlintConfigurationProblems(root: string): ReadonlyArray<string>
   if (configuration == null) {
     return [`${OXLINT_CONFIGURATION_PATH} is not plain JSON without comments`];
   }
-  const rules = recordOrEmpty(configuration["rules"]);
+  const rules = recordOrEmpty(configuration.rules);
   const exceptionsPath = join(root, LINT_EXCEPTIONS_PATH);
   const exceptionsText = existsSync(exceptionsPath) ? readFileSync(exceptionsPath, "utf8") : "";
   return [
-    categoryProblems(configuration["categories"]),
-    pluginProblems(configuration["plugins"]),
+    categoryProblems(configuration.categories),
+    pluginProblems(configuration.plugins),
     magicNumberProblems(rules["no-magic-numbers"]),
     maximumLineProblems(rules["max-lines"]),
     disabledRuleProblems(
-      [rules, overrideRules(configuration["overrides"])].flat(),
+      [rules, overrideRules(configuration.overrides)].flat(),
       lintExceptionReasons(exceptionsText),
     ),
   ]
@@ -145,7 +145,7 @@ function magicNumberProblems(rule: unknown): ReadonlyArray<string> {
     }
     problems.push(`no-magic-numbers must set ${option} to ${String(expected)}`);
   }
-  if (!isSameNumberList(options["ignore"], ignoredMagicNumbers)) {
+  if (!isSameNumberList(options.ignore, ignoredMagicNumbers)) {
     problems.push(
       `no-magic-numbers ignore list must be ${formatList(ignoredMagicNumbers.map(String))}`,
     );
@@ -165,7 +165,7 @@ function magicNumberProblems(rule: unknown): ReadonlyArray<string> {
 
 function maximumLineProblems(rule: unknown): ReadonlyArray<string> {
   const [severity, options] = Array.isArray(rule) ? (rule as ReadonlyArray<unknown>) : [];
-  if (severity !== "error" || !isRecord(options) || options["max"] !== maximumFileLineCount) {
+  if (severity !== "error" || !isRecord(options) || options.max !== maximumFileLineCount) {
     return [`max-lines must limit files to ${String(maximumFileLineCount)} lines`];
   }
   return [];
@@ -180,7 +180,7 @@ function overrideRules(overrides: unknown): ReadonlyArray<JsonRecord> {
     if (!isRecord(override)) {
       continue;
     }
-    ruleSets.push(recordOrEmpty(override["rules"]));
+    ruleSets.push(recordOrEmpty(override.rules));
   }
   return ruleSets;
 }

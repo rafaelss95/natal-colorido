@@ -4,6 +4,7 @@ const ABBREVIATED_LIMIT_WORDS = new Set<string>(["max", "min"]);
 const MINIMUM_SPREAD_COUNT = 2;
 const comparatorMethodNames = new Set<string>(["sort", "toSorted"]);
 const comparatorParameterNames = ["one", "other"] as const;
+const identifierPattern = /^[A-Za-z_$][\w$]*$/u;
 const iterationMethodNames = new Set<string>(["filter", "flatMap", "map"]);
 const reduceMethodNames = new Set<string>(["reduce", "reduceRight"]);
 const wordPattern = /[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+/gu;
@@ -286,6 +287,13 @@ function expressionShapeProblems(
     !isAssignmentTarget(node)
   ) {
     problems.push(`${filePath} reads ${node.getText(source)} at line ${line}, use destructuring`);
+  }
+  if (
+    typescript.isElementAccessExpression(node) &&
+    typescript.isStringLiteralLike(node.argumentExpression) &&
+    identifierPattern.test(node.argumentExpression.text)
+  ) {
+    problems.push(`${filePath} reads ${node.getText(source)} at line ${line}, use dot notation`);
   }
   if (
     typescript.isBinaryExpression(node) &&

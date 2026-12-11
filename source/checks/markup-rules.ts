@@ -122,7 +122,7 @@ function hasVisibleCopyNode(value: unknown): boolean {
       return isVisibleStringExpression(nodeProperty(value, "expression"));
     }
     case "JSXFragment": {
-      return hasVisibleCopyNode(value["children"]);
+      return hasVisibleCopyNode(value.children);
     }
     case "JSXText": {
       return letterPattern.test(stringProperty(value, "value"));
@@ -137,9 +137,7 @@ function hasVisibleElementCopy(element: AstroNode): boolean {
   if (name === "script" || name === "style") {
     return false;
   }
-  return (
-    hasVisibleAttribute(openingElement?.["attributes"]) || hasVisibleCopyNode(element["children"])
-  );
+  return hasVisibleAttribute(openingElement?.attributes) || hasVisibleCopyNode(element.children);
 }
 
 function isAstroNode(value: unknown): value is AstroNode {
@@ -158,7 +156,7 @@ function isVisibleStringExpression(value: unknown): boolean {
       return letterPattern.test(stringProperty(value, "value"));
     }
     case "TemplateLiteral": {
-      const quasis = value["quasis"];
+      const quasis = value.quasis;
       return (
         Array.isArray(quasis) &&
         quasis.some((quasi) =>
