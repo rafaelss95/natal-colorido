@@ -36,7 +36,7 @@
   outline-offset: 0.125rem;
 }
 
-:is(a[href], button, [role="tab"], label[for]):not(:disabled) {
+:where(a[href], button, [role="tab"], label[for]):where(:not(:disabled)) {
   cursor: pointer;
 }
 
