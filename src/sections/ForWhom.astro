@@ -1,4 +1,5 @@
 ---
+import ColoringScene from "#components/ColoringScene.astro";
 import FeatureCard from "#components/FeatureCard.astro";
 import Icon from "#components/Icon.astro";
 import SectionHeading from "#components/SectionHeading.astro";
@@ -21,23 +22,26 @@ const benefits = [
       eyebrow={copy.text.forWhomEyebrow}
       title={copy.text.forWhomTitle}
     />
-    <ul class="benefit-list">
-      {benefits.map((benefit) => (
-        <FeatureCard
-          layout={FeatureCardLayout.ROW}
-          text={benefit.text}
-          title={benefit.title}
-        >
-          <span class="benefit-mark" slot="visual">
-            <Icon
-              name={IconName.CHECK}
-              size={IconSize.MEDIUM}
-              strokeWidth={CHECK_STROKE_WIDTH_IN_PIXELS}
-            />
-          </span>
-        </FeatureCard>
-      ))}
-    </ul>
+    <div class="for-whom-body">
+      <ColoringScene />
+      <ul class="benefit-list">
+        {benefits.map((benefit) => (
+          <FeatureCard
+            layout={FeatureCardLayout.ROW}
+            text={benefit.text}
+            title={benefit.title}
+          >
+            <span class="benefit-mark" slot="visual">
+              <Icon
+                name={IconName.CHECK}
+                size={IconSize.MEDIUM}
+                strokeWidth={CHECK_STROKE_WIDTH_IN_PIXELS}
+              />
+            </span>
+          </FeatureCard>
+        ))}
+      </ul>
+    </div>
   </div>
 </section>
 <style>
@@ -61,5 +65,15 @@ const benefits = [
     justify-content: center;
     translate: 0 0.125rem;
     width: 1.75rem;
+  }
+
+  .for-whom-body {
+    align-items: center;
+    display: grid;
+    gap: 2rem;
+
+    @media (--laptop-screen) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
   }
 </style>

@@ -17,6 +17,8 @@ export const copy = {
     benefitTrioTitle: "Os três que a criança reconhece",
     buyFullTitle: "Quero meu livro digital",
     christmasOfferLabel: "Oferta de Natal",
+    coloringSceneLabel:
+      "Ilustração de uma página impressa sendo pintada com giz de cera, ao lado de um tablet com outra página colorida",
     compareAtPrice: "R$ 19,90",
     countdownChristmasTitle: "Feliz Natal!",
     countdownComingTitle: "O Natal está chegando",
