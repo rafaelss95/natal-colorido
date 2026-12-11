@@ -47,6 +47,7 @@ import { quantityNameProblems } from "#source/checks/quantity-rules.ts";
 import { ruleOrderProblems } from "#source/checks/rule-order-rules.ts";
 import { svgProblems } from "#source/checks/svg-rules.ts";
 import { parsedSource, scriptTexts } from "#source/checks/syntax-tree.ts";
+import { testFileProblems } from "#source/checks/test-file-rules.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
 import { constGapProblems, valueProblems } from "#source/checks/value-rules.ts";
 import { workflowProblems } from "#source/checks/workflow-rules.ts";
@@ -64,6 +65,7 @@ export function checkSourceRules(root: string): ReadonlyArray<string> {
     hexColorProblems(root, sourceTexts),
     folderDepthProblems(root, filePaths),
     filenameProblems(root, filePaths),
+    testFileProblems(root, filePaths),
   ].flat();
   for (const file of sourceTexts) {
     problems.push(...fileProblems(root, file));

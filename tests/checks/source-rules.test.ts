@@ -1,13 +1,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vitest";
-import { commitTypeTokens } from "#source/checks/commit-type.ts";
 import { checkSourceRules } from "#source/checks/source-rules.ts";
 import { repositoryRoot } from "#tests/repository-root.ts";
 import { writeTree } from "#tests/temporary-files.ts";
 
 const EM_DASH_CODE_POINT = 0x20_14;
-const LIST_MARKER_LENGTH = 2;
 const REPOSITORY_CHECK_TIMEOUT_IN_MILLISECONDS = 30_000;
 const writtenRulePaths = [
   ".github/pull_request_template.md",
@@ -60,11 +58,6 @@ test("a site file is checked by every rule that applies to it", () => {
   ]);
 });
 
-test("the readme lists every commit type", () => {
-  const readme = readFileSync(join(repositoryRoot(), "README.md"), "utf8");
-  expect(commitTypeList(readme)).toEqual(commitTypeTokens().toSorted());
-});
-
 test("the written rules keep prose free of an em dash or a semicolon", () => {
   for (const path of writtenRulePaths) {
     const prose = readFileSync(join(repositoryRoot(), path), "utf8").replaceAll(/`[^`]*`/gu, "");
@@ -73,16 +66,3 @@ test("the written rules keep prose free of an em dash or a semicolon", () => {
     expect(prose).not.toContain(["ch", "ore"].join(""));
   }
 });
-
-function commitTypeList(readme: string): ReadonlyArray<string> {
-  const start = readme.indexOf("<!-- sort:commit-types -->");
-  const end = readme.indexOf("<!-- /sort:commit-types -->");
-  const items: string[] = [];
-  for (const line of readme.slice(start, end).split("\n")) {
-    if (!line.startsWith("- ")) {
-      continue;
-    }
-    items.push(line.slice(LIST_MARKER_LENGTH).trim());
-  }
-  return items;
-}

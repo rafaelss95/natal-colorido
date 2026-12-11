@@ -1,0 +1,19 @@
+import { expect, test } from "vitest";
+import { packageProblems } from "#source/checks/package-rules.ts";
+
+test("dependencies are pinned to exact versions", () => {
+  const manifest = JSON.stringify({
+    dependencies: { astro: "7.4.14", "left-pad": "^1.3.0" },
+    devDependencies: { oxlint: "1.96.0", prerelease: "2.0.0-beta.1", vitest: "~5.1.2" },
+    optionalDependencies: { sharp: "latest" },
+    peerDependencies: { typescript: ">=5" },
+  });
+  expect(packageProblems("package.json", manifest)).toEqual([
+    "package.json must pin left-pad to an exact version",
+    "package.json must pin vitest to an exact version",
+    "package.json must pin sharp to an exact version",
+  ]);
+  expect(packageProblems("package.json", "{")).toEqual(["package.json is not valid JSON"]);
+  expect(packageProblems("package.json", "[]")).toEqual(["package.json is not valid JSON"]);
+  expect(packageProblems("tsconfig.json", manifest)).toEqual([]);
+});

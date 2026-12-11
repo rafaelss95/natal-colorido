@@ -1,6 +1,5 @@
 import { join } from "node:path";
 import { expect, test } from "vitest";
-import { listFiles } from "#source/checks/files.ts";
 import { checkSorted } from "#source/checks/sorted.ts";
 import { repositoryRoot } from "#tests/repository-root.ts";
 import { writeTree } from "#tests/temporary-files.ts";
@@ -10,21 +9,6 @@ const readme = "<!-- sort:names -->\n\n- alpha\n- beta\n\n<!-- /sort:names -->\n
 
 test("the repository is sorted", () => {
   expect(checkSorted(repositoryRoot())).toEqual([]);
-});
-
-test("files are listed outside generated folders", () => {
-  const root = writeTree({
-    "a.txt": "a",
-    "b.txt": "b",
-    "coverage/skipped.txt": "skipped",
-    "nested/c.txt": "c",
-    "node_modules/skipped.txt": "skipped",
-  });
-  expect(listFiles(root)).toEqual([
-    join(root, "a.txt"),
-    join(root, "b.txt"),
-    join(root, "nested", "c.txt"),
-  ]);
 });
 
 test("json keys are sorted at every level", () => {
