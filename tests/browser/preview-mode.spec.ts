@@ -1,11 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { copy } from "#source/copy.ts";
+import { PageImage } from "#source/ebook.ts";
 
-const colorPagesOutsideTheBook: ReadonlySet<string> = new Set([
-  "crispim-color",
-  "rubi-color",
-  "sleigh-color",
-]);
+const colorPagesOutsideTheBook: ReadonlySet<string> = new Set(
+  [PageImage.CRISPIM, PageImage.RUBI, PageImage.SLEIGH].map((image) => `${image}-color`),
+);
 
 test.use({ reducedMotion: "reduce" });
 

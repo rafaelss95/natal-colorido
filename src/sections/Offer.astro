@@ -9,6 +9,7 @@ import Icon from "#components/Icon.astro";
 import Pending from "#components/Pending.astro";
 import Price from "#components/Price.astro";
 import Scarcity from "#components/Scarcity.astro";
+import TrustNotes from "#components/TrustNotes.astro";
 import ValueOrPending from "#components/ValueOrPending.astro";
 import { ButtonVariant } from "#source/button-variant.ts";
 import { ButtonWidth } from "#source/button-width.ts";
@@ -132,6 +133,7 @@ type Slide = {
         </div>
         <div class="buy-block">
           <BuyButton variant={ButtonVariant.FULL} width={ButtonWidth.FULL} />
+          <TrustNotes />
           {!ebook.checkoutUrl && (
             <p class="pending-note">
               <Pending>{copy.text.pendingCheckout}</Pending>
@@ -483,6 +485,7 @@ type Slide = {
   .price-line {
     align-items: baseline;
     display: flex;
+    flex-wrap: wrap;
     gap: 0.75rem;
     justify-content: space-between;
   }

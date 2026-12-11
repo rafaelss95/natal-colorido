@@ -25,6 +25,11 @@ const stars = [
   { centerX: 560, centerY: 460, radius: 5 },
   { centerX: 40, centerY: 480, radius: 5 },
 ];
+const familyShareUrl = new URL("https://wa.me/");
+familyShareUrl.searchParams.set(
+  "text",
+  formatCopyText(copy.text.shareMessage, { url: Astro.site?.href ?? "" }),
+);
 const pills = [
   { icon: IconName.FILE_TEXT, label: copy.text.digitalBook },
   { icon: IconName.PRINTER, label: copy.text.printAtHome },
@@ -85,13 +90,24 @@ const pills = [
             ))}
           </ul>
         </div>
-        <div class="final-buy">
-          <div class="final-deal">
-            <p class="final-price-label">{copy.text.christmasOfferLabel}</p>
-            <Price size={PriceSize.FINAL} />
-            <Scarcity isOnDarkBackground />
+        <div class="final-actions">
+          <div class="final-buy">
+            <div class="final-deal">
+              <p class="final-price-label">{copy.text.christmasOfferLabel}</p>
+              <Price size={PriceSize.FINAL} />
+              <Scarcity isOnDarkBackground />
+            </div>
+            <BuyButton variant={ButtonVariant.FULL} />
           </div>
-          <BuyButton variant={ButtonVariant.FULL} />
+          <a
+            class="family-share"
+            href={familyShareUrl.href}
+            rel="noopener"
+            target="_blank"
+          >
+            <Icon name={IconName.MESSAGE_CIRCLE} size={IconSize.LARGE} />
+            {copy.text.familyShareLabel}
+          </a>
         </div>
       </div>
       <div aria-hidden="true" class="final-visual">
@@ -121,6 +137,34 @@ const pills = [
   import "#scripts/final-eyebrow.ts";
 </script>
 <style>
+  .family-share {
+    align-items: center;
+    align-self: flex-start;
+    border-radius: 624.9375rem;
+    box-shadow: 0 0 0 0.0625rem
+      color-mix(in oklab, var(--snow) 35%, transparent);
+    color: var(--snow);
+    display: inline-flex;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    transition: background-color 0.15s var(--ease-standard);
+  }
+
+  .family-share:hover {
+    @media (hover: hover) {
+      background-color: color-mix(in oklab, var(--snow) 10%, transparent);
+    }
+  }
+
+  .final-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
   .final-background {
     height: 100%;
     inset: 0;
