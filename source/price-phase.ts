@@ -48,12 +48,6 @@ export const phaseTexts = {
     [PricePhase.OFFER]: pricePerPageText(ebook.offerPriceInCents),
     [PricePhase.REGULAR]: pricePerPageText(ebook.regularPriceInCents),
   },
-  scarcity: {
-    [PricePhase.LAST_DAY]: copy.text.scarcityLastDay,
-    [PricePhase.LAST_DAYS]: copy.text.scarcityLastDays,
-    [PricePhase.OFFER]: copy.text.scarcity,
-    [PricePhase.REGULAR]: copy.text.scarcityRegular,
-  },
 } as const satisfies Readonly<Record<string, PhaseTexts>>;
 
 export function formattedPrice(priceInCents: number): string {

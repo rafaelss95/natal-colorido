@@ -9,7 +9,6 @@ import PhaseContent from "#components/PhaseContent.astro";
 import PhaseText from "#components/PhaseText.astro";
 import Price from "#components/Price.astro";
 import PricePerPage from "#components/PricePerPage.astro";
-import Scarcity from "#components/Scarcity.astro";
 import TrustNotes from "#components/TrustNotes.astro";
 import ValueOrPending from "#components/ValueOrPending.astro";
 import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
@@ -128,14 +127,10 @@ type Slide = {
       <div class="price-card">
         <div class="price-main">
           <div>
-            <div class="price-line">
-              <Price size={PriceSize.OFFER} />
-              <span class="price-tag">
-                <Icon isGold name={IconName.SPARKLES} size={IconSize.MEDIUM} />
-                {copy.text.digitalBook}
-              </span>
-            </div>
-            <Scarcity />
+            <Price size={PriceSize.OFFER} />
+            <p class="price-note">
+              <PhaseText texts={phaseTexts.priceNote} />
+            </p>
             <PricePerPage />
           </div>
           <ul class="perks">
@@ -353,8 +348,7 @@ type Slide = {
   }
 
   .offer-slide {
-    height: 100%;
-    max-width: 100%;
+    width: 100%;
   }
 
   .offer-slide.offer-slide-art {
@@ -374,26 +368,23 @@ type Slide = {
   }
 
   .offer-stage {
-    aspect-ratio: 4 / 5;
     background-color: var(--card-background);
     border-radius: 1.5rem;
     box-shadow: 0 0 0 0.0625rem var(--line);
     overflow: hidden;
+    padding: 1.25rem 1.25rem 3rem;
     position: relative;
+
+    @media (--tablet-screen) {
+      padding: 2rem 2rem 3.5rem;
+    }
   }
 
   .offer-stage-inner {
     align-items: center;
-    inset: 1.25rem;
-    position: absolute;
-    bottom: 3rem;
+    aspect-ratio: 3 / 4;
     display: flex;
     justify-content: center;
-
-    @media (--tablet-screen) {
-      inset: 2rem;
-      bottom: 3.5rem;
-    }
   }
 
   .offer-subtitle {
@@ -488,28 +479,15 @@ type Slide = {
     }
   }
 
-  .price-line {
-    align-items: baseline;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    justify-content: space-between;
-  }
-
   .price-main {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
   }
 
-  .price-tag {
-    align-items: center;
+  .price-note {
     color: var(--text-soft);
-    display: inline-flex;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    gap: 0.25rem;
-    white-space: nowrap;
+    font-size: 0.875rem;
   }
 
   @keyframes slide-in {

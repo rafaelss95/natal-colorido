@@ -43,7 +43,6 @@ export const copy = {
     detailPayment: "Formas de pagamento",
     detailPrice: "Preço",
     detailPrintSize: "Tamanho de impressão",
-    digitalBook: "Livro digital",
     digitalBookKicker: "Livro 100% digital",
     ebookTitle: "Natal Colorido",
     exitOfferBookLabel: "Ver o livro completo",
@@ -178,11 +177,6 @@ export const copy = {
     samplesMoreDetail: "Sem marca d'água, em A4, para imprimir quantas vezes quiser.",
     samplesMorePriceLead: "Tudo por",
     samplesMoreText: "desenhos esperando no livro completo",
-    scarcity: "R$ 14,97 até 24 de dezembro. A partir do dia 25, o preço é R$ 19,90.",
-    scarcityLastDay: "Último dia: R$ 14,97 só até hoje. Amanhã o preço passa para R$ 19,90.",
-    scarcityLastDays: "Últimos dias: R$ 14,97 só até 24 de dezembro. A partir do dia 25, R$ 19,90.",
-    scarcityRegular:
-      "Acesso sem prazo: imprima quantas vezes quiser, nas férias ou no próximo Natal.",
     secondsUnit: "seg",
     shareImageAlt:
       "Capa do livro Natal Colorido ao lado de páginas do Crispim e da Rubi para colorir",

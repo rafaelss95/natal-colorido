@@ -140,7 +140,6 @@ const snowflakes = Array.from(
 
   .hero-cover {
     margin-inline: auto;
-    max-width: 20rem;
     position: relative;
     width: 100%;
     z-index: 10;
@@ -234,9 +233,12 @@ const snowflakes = Array.from(
   .hero-visual {
     animation: visual-in 0.8s var(--ease-out) 0.15s both;
     margin-inline: auto;
-    max-width: 23.75rem;
     position: relative;
     width: 100%;
+
+    @media (--tablet-screen) {
+      max-width: 23.75rem;
+    }
 
     @media (--desktop-screen) {
       max-width: none;
