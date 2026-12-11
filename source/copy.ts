@@ -72,7 +72,7 @@ export const copy = {
     faqPriceQuestion: "Quanto custa e como posso pagar?",
     faqPriceUntil: "até 24 de dezembro. A partir do dia 25,",
     faqPrintAnswer:
-      "Em folha A4, na impressora de casa. Imprima quantas vezes quiser e só as páginas que a criança escolher. Sulfite comum serve para lápis de cor e giz de cera. Para canetinha ou guache, use papel de 120 g ou mais.",
+      "Em folha A4, na impressora de casa ou numa papelaria: é só levar o PDF no celular. Imprima quantas vezes quiser e só as páginas que a criança escolher. Sulfite comum serve para lápis de cor e giz de cera. Para canetinha ou guache, use papel de 120 g ou mais.",
     faqPrintQuestion: "Como imprimo as páginas?",
     faqScreenAnswer:
       "Dá. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. Para só ver as páginas, o leitor de PDF do aparelho já basta.",
@@ -82,7 +82,7 @@ export const copy = {
     finalText: "Crispim, Rubi, Algodão e muito aconchego para colorir do seu jeito.",
     finalTitle: "Um Natal para colorir, no seu tempo",
     footerText:
-      "Livro de colorir 100% digital: baixe, imprima em casa ou pinte em um dispositivo compatível.",
+      "Livro de colorir 100% digital: baixe, imprima em casa ou numa papelaria, ou pinte em um dispositivo compatível.",
     forWhomEyebrow: "Para quem compra",
     forWhomTitle: "Para colorir em casa",
     freePageFileName: "natal-colorido-pagina-gratis.pdf",
@@ -90,7 +90,7 @@ export const copy = {
     freePageTitle: "Página grátis",
     guaranteeNote: "Garantia de 7 dias: se não gostar, devolvemos seu dinheiro.",
     heroLead:
-      "Crispim é o Papai Noel, Rubi é a rena e Algodão é o boneco de neve. Você baixa o livro, imprime em casa ou abre no tablet.",
+      "Crispim é o Papai Noel, Rubi é a rena e Algodão é o boneco de neve. Você baixa o livro, imprime em casa ou na papelaria, ou abre no tablet.",
     heroSeeDrawings: "Ver os desenhos",
     heroTitle: "O Natal de Crispim, Rubi e Algodão para",
     heroTitleAccent: "colorir",
@@ -100,7 +100,7 @@ export const copy = {
       "Nada segue pelos Correios. O arquivo fica no seu celular, computador ou tablet.",
     howItWorksTitle: "Do livro digital até a folha",
     metaDescription:
-      "Natal Colorido: livro de colorir de Natal, um e-book em PDF para imprimir em casa. R$ 14,97 até 24 de dezembro. Preço cheio R$ 19,90.",
+      "Natal Colorido: livro de colorir de Natal em PDF para imprimir em casa ou na papelaria. R$ 14,97 até 24 de dezembro. Preço cheio R$ 19,90.",
     minutesUnit: "min",
     mobileBarLabel: "Comprar o livro",
     navigationBook: "O livro",
@@ -146,7 +146,7 @@ export const copy = {
     priceNoteLastDay: "só até hoje",
     priceNoteLastDays: "só até 24 de dezembro",
     pricePerPage: "Dá {price} por desenho.",
-    printAtHome: "Imprima em casa",
+    printAtHome: "Imprima onde quiser",
     printSize: "A4",
     privacyBackLabel: "Voltar para o livro",
     privacyDescription:
@@ -194,8 +194,9 @@ export const copy = {
     stepDownloadText: "O livro fica disponível para você baixar.",
     stepDownloadTitle: "Baixe o arquivo",
     stepLabel: "Passo {number}",
-    stepPrintText: "Imprima as páginas que a criança for pintar.",
-    stepPrintTitle: "Imprima em casa",
+    stepPrintText:
+      "Na impressora de casa ou numa papelaria, só as páginas que a criança for pintar.",
+    stepPrintTitle: "Imprima onde quiser",
     stepScreenText: "Pinte no tablet ou no celular, com a caneta.",
     stepScreenTitle: "Ou pinte na tela",
     themeDarkLabel: "Usar tema escuro",
