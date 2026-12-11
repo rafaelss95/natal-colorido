@@ -15,7 +15,6 @@ export const copy = {
     benefitTabletTitle: "No tablet",
     benefitTrioText: "Crispim, o Papai Noel. Rubi, a rena. Algodão, o boneco de neve.",
     benefitTrioTitle: "Os três que a criança reconhece",
-    buyDefaultLabel: "Quero o e-book",
     buyFullTitle: "Quero meu livro digital",
     christmasOfferLabel: "Oferta de Natal",
     compareAtPrice: "R$ 19,90",

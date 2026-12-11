@@ -38,7 +38,7 @@ const snowflakes = Array.from(
         <Scarcity />
       </div>
       <div class="hero-actions">
-        <BuyButton variant={ButtonVariant.FULL} />
+        <BuyButton class="hero-buy" variant={ButtonVariant.FULL} />
         <a class="ghost-link" href="/#paginas">
           {copy.text.heroSeeDrawings}
           <Icon name={IconName.ARROW_DOWN} size={IconSize.MEDIUM} />
@@ -61,6 +61,14 @@ const snowflakes = Array.from(
   </div>
 </section>
 <style>
+  .buy-full.hero-buy {
+    width: 100%;
+
+    @media (--tablet-screen) {
+      width: max-content;
+    }
+  }
+
   .ghost-link {
     align-items: center;
     border-radius: 1rem;
@@ -96,12 +104,13 @@ const snowflakes = Array.from(
   .hero-actions {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 1rem;
     margin-top: 1.25rem;
 
     @media (--tablet-screen) {
       align-items: center;
       flex-direction: row;
+      gap: 0.75rem;
     }
   }
 
