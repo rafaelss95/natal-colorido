@@ -21,6 +21,7 @@
   "include": [
     ".astro/types.d.ts",
     "astro.config.ts",
+    "playwright.config.ts",
     "scripts/**/*.ts",
     "source/**/*.ts",
     "src/**/*.ts",

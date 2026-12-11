@@ -4,6 +4,7 @@
     "@csstools/postcss-global-data": "4.0.0",
     "@fontsource-variable/fraunces": "5.3.1",
     "@fontsource-variable/geist": "5.3.1",
+    "@playwright/test": "1.66.0",
     "@types/node": "22.20.7",
     "@vitest/coverage-v8": "5.1.2",
     "astro": "7.5.0",
@@ -47,6 +48,8 @@
     "lint": "oxlint",
     "preview": "astro preview",
     "test": "vitest run --coverage",
+    "test:browser": "playwright test",
+    "test:browser:update": "playwright test --update-snapshots",
     "typecheck": "astro sync && tsc --noEmit"
   },
   "type": "module",

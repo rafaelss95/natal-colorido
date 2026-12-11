@@ -22,6 +22,12 @@ This repository starts with the guardrails and conventions that every change fol
 - `npm test` runs Vitest and fails under 90% coverage of `source`
 - `npm run check:commits` checks commit subjects since `origin/main`
 
+## Browser tests
+
+`npm run build` and then `npm run test:browser` open the built site in Chromium at 1440 by 900 and at 390 by 844. The tests click through the theme, the questions, the book, the color mode, and the offer, check the console, and compare every section with the screenshots in `tests/browser/screenshots`. The first run needs `npx playwright install chromium`. CI runs the same steps.
+
+When a visual change is intended, run `npm run test:browser:update` on Ubuntu 24.04, or run the Update screenshots workflow on the branch in GitHub Actions. The workflow commits the new screenshots. A commit made by the workflow does not start CI, so push again or rerun CI afterwards.
+
 ## Commit subjects
 
 <!-- sort:commit-types -->
