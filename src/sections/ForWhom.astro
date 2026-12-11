@@ -1,0 +1,47 @@
+---
+import Icon from "../components/Icon.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+
+const benefits = [
+  {
+    title: "Na mesa, com você",
+    text: "Uma página por vez. Lápis na mão, nas férias ou na véspera.",
+  },
+  {
+    title: "Tarde ocupada em casa",
+    text: "A criança pinta. Você fica por perto, sem montar brinquedo nem sair de casa.",
+  },
+  {
+    title: "No tablet",
+    text: "Abra o e-book num app de desenho e use a caneta. Também funciona no celular.",
+  },
+  {
+    title: "Os três que a criança reconhece",
+    text: "Crispim, o Papai Noel. Rubi, a rena. Algodão, o boneco de neve.",
+  },
+];
+---
+
+<section class="section-end">
+  <div class="container">
+    <SectionHeading eyebrow="Para quem compra" title="Para colorir em casa" />
+
+    <div class="section-body">
+      <ul class="benefit-list">
+        {
+          benefits.map((benefit, index) => (
+            <li class="benefit reveal reveal-item" style={`--reveal-delay: ${(index * 0.08).toFixed(2)}s`}>
+              <span class="benefit-mark">
+                <Icon name="check" size={16} strokeWidth={2.75} />
+              </span>
+              <div>
+                <p class="benefit-title">{benefit.title}</p>
+                <p class="benefit-text">{benefit.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

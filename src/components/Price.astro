@@ -1,0 +1,14 @@
+---
+import { ebook } from "../lib/ebook";
+
+type Props = {
+  size?: "hero" | "offer" | "final" | "mobile";
+};
+
+const { size = "hero" } = Astro.props;
+---
+
+<span class:list={["deal", `deal-${size}`]}>
+  <s class="deal-was">{ebook.compareAtLabel}</s>
+  <span class="deal-now">{ebook.priceLabel}</span>
+</span>

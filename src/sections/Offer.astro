@@ -1,0 +1,152 @@
+---
+import BuyButton from "../components/BuyButton.astro";
+import EbookCover from "../components/EbookCover.astro";
+import Icon from "../components/Icon.astro";
+import Price from "../components/Price.astro";
+import Pending from "../components/Pending.astro";
+import ValueOrPending from "../components/ValueOrPending.astro";
+import { ebook, previewPages } from "../lib/ebook";
+
+type Slide = {
+  label: string;
+  src?: string;
+  colored?: boolean;
+};
+
+const slides: Slide[] = [
+  { label: "Capa" },
+  ...previewPages.slice(0, 4).map((page) => ({ label: page.title, src: page.image })),
+  { label: "Exemplo colorido (inspiração)", src: "/pages/rubi-color.svg", colored: true },
+];
+---
+
+<section id="oferta" class="section section-tint">
+  <div class="container offer-grid">
+    <div class="offer-col reveal">
+      <div class="offer-stage">
+        <div class="offer-stage-inner">
+          {
+            slides.map((slide, index) => (
+              <div
+                class:list={["offer-slide", slide.src ? "is-art" : "is-cover"]}
+                data-offer-slide
+                data-label={slide.label}
+                hidden={index !== 0}
+              >
+                {slide.src ? (
+                  <div class="offer-art">
+                    <img class="art art-fill" src={slide.src} alt={slide.label} />
+                  </div>
+                ) : (
+                  <EbookCover />
+                )}
+              </div>
+            ))
+          }
+        </div>
+        <span class="offer-label" data-offer-label>Capa</span>
+      </div>
+
+      <div class="offer-thumbs">
+        {
+          slides.map((slide, index) => (
+            <button
+              class:list={["offer-thumb", { "is-active": index === 0 }]}
+              type="button"
+              aria-label={`Ver ${slide.label}`}
+              aria-pressed={index === 0 ? "true" : "false"}
+              data-offer-thumb
+            >
+              {slide.src ? (
+                <img class="art" src={slide.src} alt="" />
+              ) : (
+                <EbookCover class="thumb-cover" />
+              )}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="offer-col reveal" style="--reveal-delay: 0.1s">
+      <span class="kicker">
+        <Icon name="file-text" size={16} />
+        Livro 100% digital
+      </span>
+      <h2 class="offer-title">{ebook.title}</h2>
+      <p class="offer-subtitle">{ebook.subtitle}: Crispim, a rena Rubi, o boneco Algodão e muito aconchego para colorir.</p>
+
+      <div class="price-card">
+        <div class="price-line">
+          <Price size="offer" />
+          <span class="price-tag">
+            <Icon name="sparkles" size={16} class="gold-icon" />
+            Livro digital
+          </span>
+        </div>
+        <p class="scarcity">{ebook.scarcityLabel}</p>
+
+        <ul class="perks">
+          <li class="perk">
+            <Icon name="download" size={20} class="perk-icon" />
+            Livro digital pronto para baixar
+          </li>
+          <li class="perk">
+            <Icon name="printer" size={20} class="perk-icon" />
+            Imprima em casa as páginas favoritas
+          </li>
+          <li class="perk">
+            <Icon name="tablet" size={20} class="perk-icon" />
+            Ou pinte na tela, em um dispositivo compatível
+          </li>
+        </ul>
+
+        <div class="buy-block">
+          <BuyButton variant="full" class="buy-wide" />
+          {
+            !ebook.checkoutUrl && (
+              <p class="pending-note">
+                <Pending>link de pagamento (checkout)</Pending>
+              </p>
+            )
+          }
+        </div>
+      </div>
+
+      <dl class="details">
+        <div>
+          <dt>Formato</dt>
+          <dd>PDF</dd>
+        </div>
+        <div>
+          <dt>Como chega</dt>
+          <dd>Download do arquivo</dd>
+        </div>
+        <div>
+          <dt>Preço</dt>
+          <dd><s class="deal-was">{ebook.compareAtLabel}</s> {ebook.priceLabel}</dd>
+        </div>
+        <div>
+          <dt>Páginas para colorir</dt>
+          <dd><ValueOrPending value={ebook.pageCount} label="número de páginas" /></dd>
+        </div>
+        <div>
+          <dt>Faixa etária</dt>
+          <dd><ValueOrPending value={ebook.ageRange} label="faixa etária" /></dd>
+        </div>
+        <div>
+          <dt>Tamanho de impressão</dt>
+          <dd><ValueOrPending value={ebook.printSize} label="tamanho" /></dd>
+        </div>
+        <div>
+          <dt>Formas de pagamento</dt>
+          <dd><ValueOrPending value={ebook.paymentMethods} label="formas de pagamento" /></dd>
+        </div>
+        <div>
+          <dt>Acesso ao download</dt>
+          <dd><ValueOrPending value={ebook.accessPeriod} label="prazo de acesso" /></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

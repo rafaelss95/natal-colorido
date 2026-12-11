@@ -1,0 +1,48 @@
+---
+import FaqItem from "../components/FaqItem.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ValueOrPending from "../components/ValueOrPending.astro";
+import { ebook } from "../lib/ebook";
+---
+
+<section id="duvidas" class="section-end">
+  <div class="container faq-layout">
+    <SectionHeading eyebrow="Dúvidas" title="Tudo o que você precisa saber antes de comprar" />
+
+    <div class="faq-list reveal">
+      <FaqItem index={0} question="Em que formato o e-book chega?" open>
+        É um arquivo PDF. Você baixa e escolhe como colorir: imprimindo em casa ou direto na tela.
+      </FaqItem>
+      <FaqItem index={1} question="Como recebo o arquivo depois da compra?">
+        Com o pagamento confirmado, o livro digital fica disponível para você baixar. <ValueOrPending
+          value={ebook.deliveryMethod}
+          label="como o acesso ao download é entregue"
+        />
+      </FaqItem>
+      <FaqItem index={2} question="Como imprimo as páginas em casa?">
+        Abra o arquivo no computador, tablet ou celular e use a opção de imprimir na sua impressora. Você escolhe as páginas favoritas. Tamanho de impressão recomendado: <ValueOrPending
+          value={ebook.printSize}
+          label="tamanho de impressão"
+        />
+      </FaqItem>
+      <FaqItem index={3} question="Posso colorir no tablet ou no celular?">
+        Pode! Em um dispositivo compatível, abra o arquivo em um aplicativo que permita desenhar ou fazer anotações. Com uma caneta digital, a experiência fica ainda mais gostosa.
+      </FaqItem>
+      <FaqItem index={4} question="Que programa uso para abrir o arquivo?">
+        O arquivo abre nos leitores que já vêm na maioria dos computadores, tablets e celulares. Para colorir na tela, use um app de desenho ou anotação.
+      </FaqItem>
+      <FaqItem index={5} question="Quantas páginas para colorir o e-book tem?">
+        <ValueOrPending value={ebook.pageCount} label="número de páginas" />
+      </FaqItem>
+      <FaqItem index={6} question="Por quanto tempo posso baixar o arquivo?">
+        <ValueOrPending value={ebook.accessPeriod} label="prazo de acesso ao download" />
+      </FaqItem>
+      <FaqItem index={7} question="Quanto custa e como posso pagar?">
+        <span class="nowrap">{ebook.priceLabel}</span> até 24 de dezembro. A partir do dia 25, <span class="nowrap">{ebook.compareAtLabel}</span>. Formas de pagamento: <ValueOrPending
+          value={ebook.paymentMethods}
+          label="formas de pagamento"
+        />
+      </FaqItem>
+    </div>
+  </div>
+</section>

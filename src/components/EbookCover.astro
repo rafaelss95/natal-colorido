@@ -1,0 +1,47 @@
+---
+import { ebook } from "../lib/ebook";
+import { starPath } from "../lib/svg";
+
+type Props = {
+  class?: string;
+};
+
+const { class: className } = Astro.props;
+
+const stars = [
+  [40, 150],
+  [262, 124],
+  [150, 168],
+  [222, 196],
+  [86, 200],
+  [258, 78],
+];
+---
+
+<div class:list={["ebook-cover", className]}>
+  <svg class="cover-art" viewBox="0 0 300 400" aria-hidden="true">
+    {
+      stars.map(([x, y], index) => (
+        <path d={starPath(x, y, index % 2 ? 4 : 6, index % 2 ? 1.6 : 2.4)} fill="#e8b54d" opacity="0.9" />
+      ))
+    }
+    <path d="M0 330 Q150 300 300 330 V400 H0 Z" fill="#fcf6ec" opacity="0.12" />
+  </svg>
+
+  <div class="cover-top">
+    <div class="cover-top-row">
+      <p class="cover-kicker">E-book para colorir</p>
+      <span class="cover-badge">Digital</span>
+    </div>
+    <p class="cover-title">{ebook.title}</p>
+  </div>
+
+  <div class="cover-cards">
+    <div class="cover-card cover-card-left">
+      <img class="art" src="/pages/crispim-color.svg" alt="" />
+    </div>
+    <div class="cover-card cover-card-right">
+      <img class="art" src="/pages/rubi.svg" alt="" />
+    </div>
+  </div>
+</div>

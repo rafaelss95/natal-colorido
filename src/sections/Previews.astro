@@ -1,0 +1,50 @@
+---
+import SectionHeading from "../components/SectionHeading.astro";
+import { previewPages } from "../lib/ebook";
+---
+
+<section id="paginas" class="section section-tint">
+  <div class="container">
+    <SectionHeading eyebrow="As páginas" title="O que a criança vai colorir">
+      Crispim, Rubi, Algodão e cenas de Natal, em traço preto. O modo colorido mostra uma ideia do que a criança pode pintar.
+    </SectionHeading>
+
+    <div class="section-body">
+      <div class="preview-gallery" data-preview-gallery data-mode="line">
+        <div class="book" data-book>
+          <button class="book-turn" type="button" data-book-prev aria-label="Página anterior" title="Página anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"></path></svg>
+          </button>
+          <div class="book-open">
+            {
+              previewPages.map((page, index) => (
+                <figure class="book-sheet" data-book-sheet={index}>
+                  <div class="book-paper">
+                    <div class="page-art">
+                      <img class="art page-photo" src={page.image} alt={page.title} />
+                      <div class="page-overlay" aria-hidden="true" data-preview-overlay>
+                        <img class="art page-photo" src={page.colorImage} alt="" />
+                      </div>
+                    </div>
+                    <figcaption class="page-caption">{page.title}</figcaption>
+                  </div>
+                  <p class="book-count">{index + 1}</p>
+                </figure>
+              ))
+            }
+          </div>
+          <button class="book-turn" type="button" data-book-next aria-label="Próxima página" title="Próxima página">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+          </button>
+        </div>
+        <div class="preview-toolbar">
+          <div class="preview-tabs" role="tablist" aria-label="Modo de prévia">
+            <span class="preview-pill" data-preview-pill aria-hidden="true"></span>
+            <button class="preview-tab" type="button" role="tab" aria-selected="true" data-preview-tab="line">Preto e branco</button>
+            <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview-tab="color">Colorido (inspiração)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+---
+import Pending from "./Pending.astro";
+
+type Props = {
+  value: string | number | null;
+  label: string;
+};
+
+const { value, label } = Astro.props;
+---
+
+{value ? value : <Pending>{label}</Pending>}

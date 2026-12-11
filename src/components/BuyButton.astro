@@ -1,0 +1,29 @@
+---
+import Icon from "./Icon.astro";
+import { ebook } from "../lib/ebook";
+
+type Props = {
+  variant?: "compact" | "full";
+  label?: string;
+  class?: string;
+};
+
+const { variant = "full", label = "Quero o e-book", class: className } = Astro.props;
+const href = ebook.checkoutUrl ?? "#oferta";
+---
+
+{
+  variant === "compact" ? (
+    <a class:list={["buy-button", "buy-compact", className]} href={href}>
+      <Icon name="shopping-bag" size={18} class="buy-icon" />
+      {label}
+    </a>
+  ) : (
+    <a class:list={["buy-button", "buy-full", className]} href={href}>
+      <Icon name="shopping-bag" size={20} class="buy-icon" />
+      <span class="buy-text">
+        <span class="buy-title">Quero meu livro digital</span>
+      </span>
+    </a>
+  )
+}

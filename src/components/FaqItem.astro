@@ -1,0 +1,38 @@
+---
+import Icon from "./Icon.astro";
+
+type Props = {
+  index: number;
+  question: string;
+  open?: boolean;
+};
+
+const { index, question, open = false } = Astro.props;
+const questionId = `faq-${index}-question`;
+const answerId = `faq-${index}-answer`;
+---
+
+<div class:list={["faq-item", { "is-open": open }]} data-faq-item>
+  <h3 class="faq-heading">
+    <button
+      class="faq-question"
+      type="button"
+      id={questionId}
+      aria-expanded={open ? "true" : "false"}
+      aria-controls={answerId}
+      data-faq-button
+    >
+      <span>{question}</span>
+      <span class="faq-chevron">
+        <Icon name="chevron-down" size={20} />
+      </span>
+    </button>
+  </h3>
+  <div class="faq-panel" id={answerId} role="region" aria-labelledby={questionId} inert={!open} data-faq-panel>
+    <div class="faq-clip">
+      <div class="faq-answer">
+        <slot />
+      </div>
+    </div>
+  </div>
+</div>

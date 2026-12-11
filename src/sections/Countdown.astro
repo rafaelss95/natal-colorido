@@ -1,0 +1,59 @@
+---
+import Icon from "../components/Icon.astro";
+
+const units = [
+  { key: "days", label: "dias" },
+  { key: "hours", label: "horas" },
+  { key: "minutes", label: "min" },
+  { key: "seconds", label: "seg" },
+];
+
+const days = Array.from({ length: 24 }, (_, index) => index + 1);
+---
+
+<section class="section-end" data-advent>
+  <div class="container">
+    <div class="reveal">
+      <div class="advent-card">
+        <div class="advent-grid">
+          <div>
+            <p class="advent-eyebrow">Até o dia 24</p>
+            <p class="advent-title" data-countdown-title>Um desenho por dia</p>
+            <p class="advent-text">A grade marca os 24 dias. A criança pinta uma página e risca o dia. A oferta de R$ 14,97 segue até o dia 24.</p>
+            <div class="advent-units" data-countdown-units>
+              {
+                units.map((unit) => (
+                  <div class="advent-unit">
+                    <div class="advent-digits">
+                      <span class="advent-digit" data-countdown-digit={unit.key}>--</span>
+                    </div>
+                    <span class="advent-unit-label">{unit.label}</span>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <ol class="advent-days" aria-label="Dias de dezembro até o Natal">
+            {
+              days.map((day) => (
+                <li
+                  class="day reveal reveal-day"
+                  data-day-cell
+                  data-day={day}
+                  style={`--reveal-delay: ${((day - 1) * 0.025).toFixed(3)}s`}
+                >
+                  <span class="day-number">{day}</span>
+                  <span class="day-check">
+                    <Icon name="check" size={16} label={`Dia ${day}, já pintado`} />
+                  </span>
+                  <span class="day-pulse" aria-hidden="true"></span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

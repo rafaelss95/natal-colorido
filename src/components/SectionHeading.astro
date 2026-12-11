@@ -1,0 +1,21 @@
+---
+type Props = {
+  eyebrow: string;
+  title: string;
+};
+
+const { eyebrow, title } = Astro.props;
+const hasText = Astro.slots.has("default");
+---
+
+<div class="section-heading reveal">
+  <p class="eyebrow">{eyebrow}</p>
+  <h2 class="section-title">{title}</h2>
+  {
+    hasText && (
+      <div class="section-text">
+        <slot />
+      </div>
+    )
+  }
+</div>
