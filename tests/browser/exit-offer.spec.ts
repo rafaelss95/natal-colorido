@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { copy } from "#source/copy.ts";
+import { accessibilityViolations } from "#tests/browser/accessibility-steps.ts";
 import {
   SETTLED_VISIT_IN_MILLISECONDS,
   leaveThroughTop,
@@ -52,4 +53,12 @@ test("a visitor who already went to checkout is not interrupted", async ({ page 
   await page.clock.fastForward(SETTLED_VISIT_IN_MILLISECONDS);
   await leaveThroughTop(page);
   await expect(page.getByRole("dialog", { name: copy.text.exitOfferTitle })).toBeHidden();
+});
+
+test("the exit offer has no accessibility violations", async ({ page }) => {
+  await openPage(page);
+  await page.clock.fastForward(SETTLED_VISIT_IN_MILLISECONDS);
+  await leaveThroughTop(page);
+  await expect(page.getByRole("dialog", { name: copy.text.exitOfferTitle })).toBeVisible();
+  expect(await accessibilityViolations(page)).toEqual([]);
 });

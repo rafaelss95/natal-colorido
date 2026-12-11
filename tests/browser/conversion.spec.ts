@@ -1,0 +1,22 @@
+import { expect, test } from "@playwright/test";
+import { copy } from "#source/copy.ts";
+import { ebook } from "#source/ebook.ts";
+
+test("the price and the buy button show before any scrolling", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: copy.text.buyFullTitle }).first()).toBeInViewport();
+  await expect(page.getByText(copy.text.price).first()).toBeInViewport();
+});
+
+test("every buy button opens the same secure checkout", async ({ page }) => {
+  await page.goto("/");
+  const checkoutHost = new URL(ebook.checkoutUrl ?? "").host;
+  const links = await page.locator('[data-part="buy-button"]').all();
+  expect(links.length).toBeGreaterThan(0);
+  for (const link of links) {
+    const href = (await link.getAttribute("href")) ?? "";
+    const checkout = new URL(href);
+    expect(checkout.protocol).toBe("https:");
+    expect(checkout.host).toBe(checkoutHost);
+  }
+});

@@ -98,6 +98,7 @@ export const copy = {
     metaDescription:
       "Natal Colorido: livro de colorir de Natal, um e-book em PDF para imprimir em casa. R$ 14,97 até 24 de dezembro. Preço cheio R$ 19,90.",
     minutesUnit: "min",
+    mobileBarLabel: "Comprar o livro",
     navigationBook: "O livro",
     navigationHowItWorks: "Como funciona",
     navigationLabel: "Seções",

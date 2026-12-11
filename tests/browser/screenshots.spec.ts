@@ -1,10 +1,6 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
-
-enum ColorScheme {
-  DARK = "dark",
-  LIGHT = "light",
-}
+import { ColorScheme } from "#tests/browser/color-scheme.ts";
 
 const SCREENSHOT_DAY = new Date("2026-12-15T12:00:00-03:00");
 const SCREENSHOT_DAY_START = new Date("2026-12-15T11:59:59-03:00");

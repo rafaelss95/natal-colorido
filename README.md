@@ -24,7 +24,7 @@ This repository starts with the guardrails and conventions that every change fol
 
 ## Browser tests
 
-`npm run build` and then `npm run test:browser` open the built site in Chromium at 1440 by 900 and at 390 by 844. The tests click through the theme, the questions, the book, the color mode, and the offer, check the console, and compare every section with the screenshots in `tests/browser/screenshots`. The first run needs `npx playwright install chromium`. CI runs the same steps.
+`npm run build` and then `npm run test:browser` open the built site in Chromium at 1440 by 900 and at 390 by 844. The tests click through the theme, the questions, the book, the color mode, the offer, and the exit offer, check the console, and compare every section with the screenshots in `tests/browser/screenshots`. They also run axe on both themes, keep the first load within a request and byte budget on one origin, and check that the price and the buy button show before scrolling and lead to the checkout. The first run needs `npx playwright install chromium`. After the build, `npm run check:lighthouse` runs Lighthouse on the phone and desktop presets and fails under 100 for accessibility, best practices, and SEO or under 90 for performance. The performance score moves a few points between runs, so the byte budget is the steady guard. CI runs the same steps.
 
 When a visual change is intended, run `npm run test:browser:update` on Ubuntu 24.04, or run the Update screenshots workflow on the branch in GitHub Actions. The workflow commits the new screenshots. A commit made by the workflow does not start CI, so push again or rerun CI afterwards.
 
