@@ -11,39 +11,44 @@ import { phaseTexts } from "#source/price-phase.ts";
 
 type Props = {
   label?: string;
-  shouldShowPrice?: boolean;
   variant?: ButtonVariant;
   width?: ButtonWidth;
 };
 
 const {
   label = copy.text.buyShortTitle,
-  shouldShowPrice = false,
   variant = ButtonVariant.FULL,
   width = ButtonWidth.CONTENT,
 } = Astro.props;
 const href =
   ebook.checkoutUrl == null ? "/#oferta" : checkoutLink(ebook.checkoutUrl, "");
 ---
-{variant === ButtonVariant.COMPACT ? (
+{variant === ButtonVariant.BAR && (
+  <a class="buy-button buy-bar" data-part="buy-button" href={href}>
+    <span class="buy-text">
+      <span class="buy-title">{copy.text.buyFullTitle}</span>
+      <span class="buy-subtitle">
+        <PhaseText texts={phaseTexts.price} />
+      </span>
+    </span>
+    <span class="buy-arrow">
+      <Icon name={IconName.ARROW_RIGHT} size={IconSize.EXTRA_LARGE} />
+    </span>
+  </a>
+)}
+{variant === ButtonVariant.COMPACT && (
   <a
     class:list={["buy-button", "buy-compact", `buy-width-${width}`]}
     data-part="buy-button"
     href={href}
   >
-    <span class="buy-label">
-      {label}
-      {shouldShowPrice && (
-        <span class="buy-price">
-          <PhaseText texts={phaseTexts.price} />
-        </span>
-      )}
-    </span>
+    <span class="buy-label">{label}</span>
     <span class="buy-arrow">
       <Icon name={IconName.ARROW_RIGHT} size={IconSize.LARGE} />
     </span>
   </a>
-) : (
+)}
+{variant === ButtonVariant.FULL && (
   <a
     class:list={["buy-button", "buy-full", `buy-width-${width}`]}
     data-part="buy-button"
@@ -72,6 +77,11 @@ const href =
     }
   }
 
+  .buy-bar .buy-text {
+    align-items: center;
+    text-align: center;
+  }
+
   .buy-button {
     align-items: center;
     background-color: var(--cranberry);
@@ -84,6 +94,16 @@ const href =
     color: var(--paper-white);
     display: inline-flex;
     justify-content: center;
+  }
+
+  .buy-button.buy-bar {
+    border-radius: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 1fr auto 1fr;
+    min-height: 4rem;
+    padding: 0.625rem 1.25rem calc(0.625rem + env(safe-area-inset-bottom));
+    width: 100%;
   }
 
   .buy-button:hover .buy-arrow {
@@ -162,11 +182,10 @@ const href =
     grid-column: 2;
   }
 
-  .buy-price {
-    box-shadow: inset 0.0625rem 0 0 0
-      color-mix(in oklab, var(--paper-white) 45%, transparent);
+  .buy-subtitle {
+    color: color-mix(in oklab, var(--paper-white) 88%, transparent);
+    font-size: 0.875rem;
     font-weight: 700;
-    padding-left: 0.5rem;
   }
 
   .buy-text {
