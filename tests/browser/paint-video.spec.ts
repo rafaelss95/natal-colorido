@@ -22,19 +22,19 @@ test("the bonus video loads only once the visitor reaches it", async ({ page }) 
   await videoRequest;
 });
 
-test.describe("with reduced motion", () => {
-  test.use({ reducedMotion: "reduce" });
-  test("the bonus video waits for the visitor to press play", async ({ page }) => {
-    const videoRequests: Request[] = [];
-    page.on("request", (request) => {
-      if (isVideoRequest(request)) {
-        videoRequests.push(request);
-      }
-    });
-    await page.goto("/");
-    const video = page.getByLabel(copy.text.paintByNumberVideoLabel);
-    await video.scrollIntoViewIfNeeded();
-    await expect(video).toHaveAttribute("controls", "");
-    expect(videoRequests).toEqual([]);
+test("with reduced motion the bonus video waits for the visitor to press play", async ({
+  page,
+}) => {
+  const videoRequests: Request[] = [];
+  page.on("request", (request) => {
+    if (isVideoRequest(request)) {
+      videoRequests.push(request);
+    }
   });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const video = page.getByLabel(copy.text.paintByNumberVideoLabel);
+  await video.scrollIntoViewIfNeeded();
+  await expect(video).toHaveAttribute("controls", "");
+  expect(videoRequests).toEqual([]);
 });
