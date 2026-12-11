@@ -39,3 +39,66 @@ const benefits = [
     </div>
   </div>
 </section>
+<style>
+  .benefit-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  @media (--tablet-screen) {
+    .benefit-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .benefit {
+    background-color: var(--natal-card);
+    border-radius: 1rem;
+    box-shadow: 0 0 0 0.0625rem var(--natal-line);
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .benefit-mark {
+    align-items: center;
+    background-color: var(--natal-cranberry);
+    border-radius: 624.9375rem;
+    color: var(--natal-snow);
+    display: flex;
+    flex-shrink: 0;
+    height: 1.75rem;
+    justify-content: center;
+    margin-top: 0.125rem;
+    width: 1.75rem;
+  }
+
+  .benefit-title {
+    color: var(--natal-text);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .benefit-text {
+    color: var(--natal-text-soft);
+    font-size: 0.9375rem;
+    line-height: 1.625;
+    margin-top: 0.25rem;
+  }
+
+  .benefit:nth-child(1) {
+    --reveal-delay: 0s;
+  }
+
+  .benefit:nth-child(2) {
+    --reveal-delay: 0.08s;
+  }
+
+  .benefit:nth-child(3) {
+    --reveal-delay: 0.16s;
+  }
+
+  .benefit:nth-child(4) {
+    --reveal-delay: 0.24s;
+  }
+</style>

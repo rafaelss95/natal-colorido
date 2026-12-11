@@ -67,3 +67,350 @@ const days = Array.from(
     </div>
   </div>
 </section>
+<style>
+  .advent-card {
+    background-color: var(--natal-pine);
+    border-radius: 1.75rem;
+    color: var(--natal-snow);
+    overflow: hidden;
+    padding: 1.5rem;
+  }
+
+  @media (--tablet-screen) {
+    .advent-card {
+      padding: 2.5rem;
+    }
+  }
+
+  .advent-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (--desktop-screen) {
+    .advent-grid {
+      align-items: center;
+      grid-template-columns: 1fr 1.1fr;
+    }
+  }
+
+  .advent-eyebrow {
+    color: color-mix(in oklab, var(--natal-gold) 42%, var(--natal-snow));
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .advent-title {
+    font-family: var(--font-festive);
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin-top: 0.5rem;
+  }
+
+  @media (--tablet-screen) {
+    .advent-title {
+      font-size: 2.625rem;
+    }
+  }
+
+  .advent-text {
+    color: color-mix(in oklab, var(--natal-snow) 80%, transparent);
+    font-size: 1rem;
+    line-height: 1.625;
+    margin-top: 0.75rem;
+    max-width: 28rem;
+  }
+
+  .advent-units {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 1.5rem;
+    max-width: 28rem;
+  }
+
+  .advent-unit {
+    align-items: center;
+    background-color: color-mix(in oklab, var(--natal-snow) 10%, transparent);
+    border-radius: 1rem;
+    box-shadow: 0 0 0 0.0625rem
+      color-mix(in oklab, var(--natal-snow) 15%, transparent);
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem 0.5rem;
+  }
+
+  .advent-digits {
+    height: 2.5rem;
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+    width: 100%;
+  }
+
+  @media (--tablet-screen) {
+    .advent-digits {
+      height: 3rem;
+    }
+  }
+
+  .advent-digit {
+    font-family: var(--font-festive);
+    font-size: 2.125rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    inset: 0;
+    line-height: 2.5rem;
+    position: absolute;
+  }
+
+  @media (--tablet-screen) {
+    .advent-digit {
+      font-size: 2.5rem;
+      line-height: 3rem;
+    }
+  }
+
+  .advent-digit[data-changing] {
+    animation: digit-in 0.35s var(--ease-out);
+  }
+
+  .advent-unit-label {
+    color: color-mix(in oklab, var(--natal-snow) 70%, transparent);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+  }
+
+  .advent-days {
+    display: grid;
+    gap: 0.375rem;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  @media (--tablet-screen) {
+    .advent-days {
+      gap: 0.5rem;
+    }
+  }
+
+  .day {
+    align-items: center;
+    aspect-ratio: 1 / 1;
+    background-color: color-mix(in oklab, var(--natal-snow) 10%, transparent);
+    border-radius: 0.5rem;
+    box-shadow: 0 0 0 0.0625rem
+      color-mix(in oklab, var(--natal-snow) 20%, transparent);
+    color: var(--natal-snow);
+    display: flex;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    justify-content: center;
+    position: relative;
+  }
+
+  @media (--tablet-screen) {
+    .day {
+      border-radius: 0.75rem;
+      font-size: 1.0625rem;
+    }
+  }
+
+  .day[data-done] {
+    background-color: color-mix(
+      in oklab,
+      var(--natal-pine-dark) 60%,
+      transparent
+    );
+    box-shadow: none;
+    color: color-mix(in oklab, var(--natal-gold) 42%, var(--natal-snow));
+  }
+
+  .day[data-today] {
+    background-color: var(--natal-gold);
+    box-shadow: none;
+    color: var(--natal-pine-dark);
+  }
+
+  .day-check,
+  .day-pulse {
+    display: none;
+  }
+
+  .day[data-done] .day-check {
+    display: block;
+  }
+
+  .day[data-done] .day-number {
+    display: none;
+  }
+
+  .day[data-today] .day-pulse {
+    display: block;
+  }
+
+  .day-pulse {
+    animation: today-pulse 2s ease-in-out infinite;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 0 0.125rem var(--natal-snow);
+    inset: 0;
+    position: absolute;
+  }
+
+  @media (--tablet-screen) {
+    .day-pulse {
+      border-radius: 0.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-enhanced]) .reveal-day:not([data-visible]) {
+      transform: none;
+    }
+
+    .reveal-day {
+      transition-property: opacity;
+    }
+
+    .advent-digit[data-changing] {
+      animation-name: fade-in;
+    }
+
+    .day-pulse {
+      animation-name: today-pulse-soft;
+    }
+  }
+
+  .day:nth-child(1) {
+    --reveal-delay: 0s;
+  }
+
+  .day:nth-child(2) {
+    --reveal-delay: 0.025s;
+  }
+
+  .day:nth-child(3) {
+    --reveal-delay: 0.05s;
+  }
+
+  .day:nth-child(4) {
+    --reveal-delay: 0.075s;
+  }
+
+  .day:nth-child(5) {
+    --reveal-delay: 0.1s;
+  }
+
+  .day:nth-child(6) {
+    --reveal-delay: 0.125s;
+  }
+
+  .day:nth-child(7) {
+    --reveal-delay: 0.15s;
+  }
+
+  .day:nth-child(8) {
+    --reveal-delay: 0.175s;
+  }
+
+  .day:nth-child(9) {
+    --reveal-delay: 0.2s;
+  }
+
+  .day:nth-child(10) {
+    --reveal-delay: 0.225s;
+  }
+
+  .day:nth-child(11) {
+    --reveal-delay: 0.25s;
+  }
+
+  .day:nth-child(12) {
+    --reveal-delay: 0.275s;
+  }
+
+  .day:nth-child(13) {
+    --reveal-delay: 0.3s;
+  }
+
+  .day:nth-child(14) {
+    --reveal-delay: 0.325s;
+  }
+
+  .day:nth-child(15) {
+    --reveal-delay: 0.35s;
+  }
+
+  .day:nth-child(16) {
+    --reveal-delay: 0.375s;
+  }
+
+  .day:nth-child(17) {
+    --reveal-delay: 0.4s;
+  }
+
+  .day:nth-child(18) {
+    --reveal-delay: 0.425s;
+  }
+
+  .day:nth-child(19) {
+    --reveal-delay: 0.45s;
+  }
+
+  .day:nth-child(20) {
+    --reveal-delay: 0.475s;
+  }
+
+  .day:nth-child(21) {
+    --reveal-delay: 0.5s;
+  }
+
+  .day:nth-child(22) {
+    --reveal-delay: 0.525s;
+  }
+
+  .day:nth-child(23) {
+    --reveal-delay: 0.55s;
+  }
+
+  .day:nth-child(24) {
+    --reveal-delay: 0.575s;
+  }
+
+  @keyframes digit-in {
+    from {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+  }
+
+  @keyframes today-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.3;
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes today-pulse-soft {
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.3;
+    }
+  }
+</style>

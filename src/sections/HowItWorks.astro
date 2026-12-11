@@ -55,3 +55,108 @@ const steps = [
     </div>
   </div>
 </section>
+<style>
+  .steps {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  @media (--tablet-screen) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (--desktop-screen) {
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .step {
+    background-color: var(--natal-card);
+    border-radius: 1rem;
+    box-shadow: 0 0 0 0.0625rem var(--natal-line);
+    padding: 1.25rem;
+    position: relative;
+  }
+
+  @media (hover: hover) {
+    .step[data-visible] {
+      transition:
+        opacity 0.6s var(--ease-out) var(--reveal-delay, 0s),
+        transform 0.25s var(--ease-standard),
+        box-shadow 0.25s var(--ease-standard);
+    }
+
+    .step[data-visible]:hover {
+      box-shadow:
+        0 0 0 0.0625rem var(--natal-line),
+        0 1.125rem 1.875rem -1.125rem rgb(0 0 0 / 0.5);
+      transform: translateY(-0.375rem);
+    }
+
+    .step-icon {
+      transition: transform 0.25s var(--ease-standard);
+    }
+
+    .step:hover .step-icon {
+      transform: rotate(-8deg) scale(1.08);
+    }
+  }
+
+  .step-head {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .step-icon {
+    align-items: center;
+    background-color: var(--natal-pine-soft);
+    border-radius: 624.9375rem;
+    color: var(--natal-pine-ink);
+    display: flex;
+    height: 2.75rem;
+    justify-content: center;
+    width: 2.75rem;
+  }
+
+  .step-number {
+    color: var(--natal-gold);
+    font-family: var(--font-festive);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .step-title {
+    color: var(--natal-text);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    margin-top: 1rem;
+  }
+
+  .step-text {
+    color: var(--natal-text-soft);
+    font-size: 0.9375rem;
+    line-height: 1.625;
+    margin-top: 0.25rem;
+    min-height: 2lh;
+  }
+
+  .step:nth-child(1) {
+    --reveal-delay: 0s;
+  }
+
+  .step:nth-child(2) {
+    --reveal-delay: 0.08s;
+  }
+
+  .step:nth-child(3) {
+    --reveal-delay: 0.16s;
+  }
+
+  .step:nth-child(4) {
+    --reveal-delay: 0.24s;
+  }
+</style>

@@ -111,3 +111,231 @@ const pills = [
     </div>
   </div>
 </section>
+<style>
+  .scarcity-final {
+    color: color-mix(in oklab, var(--natal-snow) 75%, transparent);
+  }
+
+  .float-card-final {
+    box-shadow: 0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 0.25);
+  }
+
+  .float-card-ring {
+    box-shadow:
+      0 0 0 0.25rem color-mix(in oklab, var(--natal-gold) 60%, transparent),
+      0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 0.25);
+  }
+
+  .final-section {
+    padding: 0 1rem 4rem;
+  }
+
+  @media (--tablet-screen) {
+    .final-section {
+      padding: 0 1.5rem 5rem;
+    }
+  }
+
+  .final-card {
+    background-color: var(--natal-pine);
+    border-radius: 2rem;
+    color: var(--natal-snow);
+    margin-inline: auto;
+    max-width: 72rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .final-background {
+    height: 100%;
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    width: 100%;
+  }
+
+  .final-star {
+    fill: var(--natal-gold);
+    opacity: 0.85;
+  }
+
+  .final-glow {
+    fill: var(--paper-white);
+    opacity: 0.04;
+  }
+
+  .final-inner {
+    align-items: center;
+    display: grid;
+    gap: 2.5rem;
+    padding: 1.5rem;
+    position: relative;
+  }
+
+  @media (--tablet-screen) {
+    .final-inner {
+      padding: 2.5rem;
+    }
+  }
+
+  @media (--desktop-screen) {
+    .final-inner {
+      gap: 1.5rem;
+      grid-template-columns: 1.05fr 0.95fr;
+      padding: 3.5rem;
+    }
+  }
+
+  .final-eyebrow {
+    align-items: center;
+    background-color: color-mix(in oklab, var(--natal-snow) 10%, transparent);
+    border-radius: 624.9375rem;
+    box-shadow: 0 0 0 0.0625rem
+      color-mix(in oklab, var(--natal-snow) 15%, transparent);
+    color: color-mix(in oklab, var(--natal-gold) 42%, var(--natal-snow));
+    display: inline-flex;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    gap: 0.5rem;
+    padding: 0.375rem 0.75rem;
+  }
+
+  .final-dot {
+    animation: blink-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    background-color: var(--natal-gold);
+    border-radius: 624.9375rem;
+    height: 0.375rem;
+    width: 0.375rem;
+  }
+
+  .final-title {
+    color: var(--natal-snow);
+    font-family: var(--font-festive);
+    font-size: 2.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin-top: 1rem;
+  }
+
+  @media (--tablet-screen) {
+    .final-title {
+      font-size: 3rem;
+    }
+  }
+
+  .final-text {
+    color: color-mix(in oklab, var(--natal-snow) 80%, transparent);
+    font-size: 1rem;
+    line-height: 1.625;
+    margin-top: 0.75rem;
+    max-width: 28rem;
+  }
+
+  @media (--tablet-screen) {
+    .final-text {
+      font-size: 1.0625rem;
+    }
+  }
+
+  .final-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .final-pill .gold-icon {
+    color: color-mix(in oklab, var(--natal-gold) 42%, var(--natal-snow));
+  }
+
+  .final-pill {
+    align-items: center;
+    background-color: color-mix(in oklab, var(--natal-snow) 10%, transparent);
+    border-radius: 624.9375rem;
+    box-shadow: 0 0 0 0.0625rem
+      color-mix(in oklab, var(--natal-snow) 15%, transparent);
+    color: var(--natal-snow);
+    display: inline-flex;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+  }
+
+  .final-buy {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  @media (--tablet-screen) {
+    .final-buy {
+      align-items: center;
+      flex-direction: row;
+      gap: 1.5rem;
+    }
+  }
+
+  .final-price-label {
+    color: color-mix(in oklab, var(--natal-snow) 70%, transparent);
+    font-size: 0.8125rem;
+  }
+
+  .final-visual {
+    height: 15.625rem;
+    margin-inline: auto;
+    max-width: 26.25rem;
+    position: relative;
+    width: 100%;
+  }
+
+  @media (--tablet-screen) {
+    .final-visual {
+      height: 20rem;
+    }
+  }
+
+  .final-float {
+    position: absolute;
+  }
+
+  .final-float-left {
+    left: 2%;
+    top: 14%;
+    width: 42%;
+  }
+
+  .final-float-right {
+    right: 2%;
+    top: 14%;
+    width: 42%;
+  }
+
+  .final-float-center {
+    left: 50%;
+    top: 0;
+    translate: -50% 0;
+    width: 48%;
+    z-index: 10;
+  }
+
+  .final-float-left {
+    --float-rotate: -12deg;
+  }
+
+  .final-float-right {
+    --float-rotate: 12deg;
+  }
+
+  .final-float-center {
+    --float-rotate: 0deg;
+  }
+
+  @keyframes blink-soft {
+    50% {
+      opacity: 0.5;
+    }
+  }
+</style>

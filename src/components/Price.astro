@@ -12,3 +12,51 @@ const { size = PriceSize.HERO } = Astro.props;
   <s class="deal-was">{copy.text.compareAtPrice}</s>
   <span class="deal-now">{copy.text.price}</span>
 </span>
+<style>
+  .deal {
+    align-items: baseline;
+    display: inline-flex;
+    gap: 0.6rem;
+  }
+
+  .deal-now {
+    color: var(--natal-pine-ink);
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .deal-hero .deal-was {
+    font-size: 1.125rem;
+  }
+
+  .deal-hero .deal-now {
+    font-size: 2.25rem;
+  }
+
+  .deal-offer .deal-was {
+    font-size: 1.125rem;
+  }
+
+  .deal-offer .deal-now {
+    font-size: 2.5rem;
+  }
+
+  .deal-final .deal-was {
+    color: color-mix(in oklab, var(--natal-snow) 65%, transparent);
+    font-size: 1rem;
+  }
+
+  .deal-final .deal-now {
+    color: var(--natal-snow);
+    font-size: 2.125rem;
+  }
+
+  .deal-mobile .deal-was {
+    font-size: 0.8125rem;
+  }
+
+  .deal-mobile .deal-now {
+    font-size: 1.25rem;
+  }
+</style>

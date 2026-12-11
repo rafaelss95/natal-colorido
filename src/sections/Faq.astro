@@ -56,3 +56,27 @@ import { ebook } from "#source/ebook.ts";
     </div>
   </div>
 </section>
+<style>
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .faq-layout {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (--desktop-screen) {
+    .faq-layout {
+      gap: 3.5rem;
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+  }
+
+  .faq-list {
+    background-color: var(--natal-card);
+    border-radius: 1rem;
+    box-shadow: 0 0 0 0.0625rem var(--natal-line);
+    overflow: hidden;
+  }
+</style>

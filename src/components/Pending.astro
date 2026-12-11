@@ -4,8 +4,37 @@ import { copy } from "#source/copy.ts";
 import { IconName, IconSize } from "#source/icons.ts";
 ---
 <mark class="pending">
-  <Icon name={IconName.PENCIL_LINE} size={IconSize.EXTRA_SMALL} />
+  <Icon
+    class="pending-icon"
+    name={IconName.PENCIL_LINE}
+    size={IconSize.EXTRA_SMALL}
+  />
   <span>
     {copy.text.pendingPrefix} <slot />
   </span>
 </mark>
+<style>
+  .pending {
+    align-items: center;
+    background-color: var(--pending-background);
+    border: 0.0625rem dashed var(--pending-border);
+    border-radius: 0.375rem;
+    color: var(--pending-text);
+    display: inline-flex;
+    font-size: 85%;
+    font-weight: 500;
+    gap: 0.25rem;
+    padding: 0.125rem 0.375rem;
+    vertical-align: baseline;
+  }
+
+  .pending > .pending-icon {
+    flex-shrink: 0;
+  }
+
+  :global([data-part="store"][data-theme="dark"]) .pending {
+    background-color: var(--pending-background-dark);
+    border-color: var(--pending-border-dark);
+    color: var(--pending-text-dark);
+  }
+</style>

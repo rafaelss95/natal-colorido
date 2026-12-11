@@ -90,6 +90,8 @@ A disabled control uses `cursor: not-allowed` and explains why it is disabled th
 
 ## Style sheets
 
+A component keeps its own rules in its `<style>` block. `src/styles/main.css` holds the reset, the design tokens, and classes that several components share. `src/styles/breakpoints.css` names the breakpoints. A theme rule inside a component reaches the store root with `:global([data-part="store"][data-theme="dark"])`.
+
 Style elements with classes or element selectors. Do not style an id selector. A document wide pseudo-element such as `::selection` may stand alone. Structural pseudo-classes such as `:last-child` count as a selector anchor.
 
 Use CSS custom properties for colors and fonts. A hex color lives only in a style sheet. Every custom property in use is declared.

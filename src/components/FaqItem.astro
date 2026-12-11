@@ -43,3 +43,101 @@ const answerId = `faq-${index}-answer`;
     </div>
   </div>
 </div>
+<style>
+  .faq-item:not(:last-child) {
+    border-bottom: 0.0625rem solid var(--natal-line);
+  }
+
+  .faq-heading {
+    margin: 0;
+  }
+
+  .faq-question {
+    align-items: center;
+    color: var(--natal-text);
+    display: flex;
+    font-size: 1rem;
+    font-weight: 600;
+    gap: 1rem;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    text-align: left;
+    transition: background-color 0.15s var(--ease-standard);
+    width: 100%;
+  }
+
+  @media (hover: hover) {
+    .faq-question:hover {
+      background-color: color-mix(in oklab, var(--natal-gold) 14%, transparent);
+    }
+  }
+
+  .faq-item[data-open] {
+    background-color: color-mix(in oklab, var(--natal-gold) 30%, transparent);
+  }
+
+  :global([data-part="store"][data-theme="dark"]) .faq-question:hover {
+    background-color: color-mix(
+      in oklab,
+      var(--natal-snow) 14%,
+      var(--natal-card)
+    );
+  }
+
+  :global([data-part="store"][data-theme="dark"]) .faq-item[data-open] {
+    background-color: color-mix(
+      in oklab,
+      var(--natal-snow) 8%,
+      var(--natal-card)
+    );
+  }
+
+  .faq-item[data-open] .faq-question:hover {
+    background-color: transparent;
+  }
+
+  .faq-chevron {
+    color: var(--natal-pine-ink);
+    flex-shrink: 0;
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  .faq-item[data-open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s var(--ease-out);
+  }
+
+  .faq-item[data-open] .faq-panel {
+    grid-template-rows: 1fr;
+  }
+
+  .faq-clip {
+    min-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: opacity 0.2s ease;
+  }
+
+  .faq-item[data-open] .faq-clip {
+    opacity: 1;
+  }
+
+  .faq-answer {
+    color: var(--natal-text-soft);
+    font-size: 0.9375rem;
+    line-height: 1.625;
+    padding: 0 1.25rem 1.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-chevron,
+    .faq-panel {
+      transition: none;
+    }
+  }
+</style>
