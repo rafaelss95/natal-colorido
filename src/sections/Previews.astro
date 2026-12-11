@@ -1,47 +1,105 @@
 ---
-import SectionHeading from "../components/SectionHeading.astro";
-import { previewPages } from "../lib/ebook";
+import { Image } from "astro:assets";
+import { pageImages } from "#assets/page-images.ts";
+import SectionHeading from "#components/SectionHeading.astro";
+import { copy } from "#source/copy.ts";
+import { previewPages } from "#source/ebook.ts";
 ---
-
-<section id="paginas" class="section section-tint">
+<section class="section section-tint" id="paginas">
   <div class="container">
-    <SectionHeading eyebrow="As páginas" title="O que a criança vai colorir">
-      Crispim, Rubi, Algodão e cenas de Natal, em traço preto. O modo colorido mostra uma ideia do que a criança pode pintar.
+    <SectionHeading
+      eyebrow={copy.text.previewsEyebrow}
+      title={copy.text.previewsTitle}
+    >
+      {copy.text.previewsText}
     </SectionHeading>
-
     <div class="section-body">
-      <div class="preview-gallery" data-preview-gallery data-mode="line">
-        <div class="book" data-book>
-          <button class="book-turn" type="button" data-book-prev aria-label="Página anterior" title="Página anterior">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"></path></svg>
+      <div class="preview-gallery" data-mode="line" data-part="preview-gallery">
+        <div class="book" data-part="book">
+          <button
+            aria-label={copy.text.previousPage}
+            class="book-turn"
+            data-part="book-previous"
+            title={copy.text.previousPage}
+            type="button"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M15 6 9 12l6 6" />
+            </svg>
           </button>
           <div class="book-open">
-            {
-              previewPages.map((page, index) => (
-                <figure class="book-sheet" data-book-sheet={index}>
-                  <div class="book-paper">
-                    <div class="page-art">
-                      <img class="art page-photo" src={page.image} alt={page.title} />
-                      <div class="page-overlay" aria-hidden="true" data-preview-overlay>
-                        <img class="art page-photo" src={page.colorImage} alt="" />
-                      </div>
+            {previewPages.map((page, index) => (
+              <figure class="book-sheet" data-part="book-sheet">
+                <div class="book-paper">
+                  <div class="page-art">
+                    <Image
+                      alt={page.title}
+                      class="art page-photo"
+                      loading="eager"
+                      src={pageImages[page.image].line}
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="page-overlay"
+                      data-part="preview-overlay"
+                    >
+                      <Image
+                        alt=""
+                        class="art page-photo"
+                        loading="eager"
+                        src={pageImages[page.image].color}
+                      />
                     </div>
-                    <figcaption class="page-caption">{page.title}</figcaption>
                   </div>
-                  <p class="book-count">{index + 1}</p>
-                </figure>
-              ))
-            }
+                  <figcaption class="page-caption">{page.title}</figcaption>
+                </div>
+                <p class="book-count">{index + 1}</p>
+              </figure>
+            ))}
           </div>
-          <button class="book-turn" type="button" data-book-next aria-label="Próxima página" title="Próxima página">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+          <button
+            aria-label={copy.text.nextPage}
+            class="book-turn"
+            data-part="book-next"
+            title={copy.text.nextPage}
+            type="button"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m9 6 6 6-6 6" />
+            </svg>
           </button>
         </div>
         <div class="preview-toolbar">
-          <div class="preview-tabs" role="tablist" aria-label="Modo de prévia">
-            <span class="preview-pill" data-preview-pill aria-hidden="true"></span>
-            <button class="preview-tab" type="button" role="tab" aria-selected="true" data-preview-tab="line">Preto e branco</button>
-            <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview-tab="color">Colorido (inspiração)</button>
+          <div
+            aria-label={copy.text.previewModeLabel}
+            class="preview-tabs"
+            role="tablist"
+          >
+            <span
+              aria-hidden="true"
+              class="preview-pill"
+              data-part="preview-pill"
+            />
+            <button
+              aria-selected="true"
+              class="preview-tab"
+              data-mode="line"
+              data-part="preview-tab"
+              role="tab"
+              type="button"
+            >
+              {copy.text.previewLineTab}
+            </button>
+            <button
+              aria-selected="false"
+              class="preview-tab"
+              data-mode="color"
+              data-part="preview-tab"
+              role="tab"
+              type="button"
+            >
+              {copy.text.previewColorTab}
+            </button>
           </div>
         </div>
       </div>

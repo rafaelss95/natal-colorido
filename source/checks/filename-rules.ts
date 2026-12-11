@@ -8,7 +8,7 @@ const caseCheckedRootNames = new Set<string>([
   "src",
   "tests",
 ]);
-const componentFolders = ["src/components/", "src/layouts/"] as const;
+const componentFolders = ["src/components/", "src/layouts/", "src/sections/"] as const;
 const extensionsPattern = /(?:\.[A-Za-z0-9]+)+$/u;
 const englishCheckedRootNames = new Set<string>(["public", "src"]);
 const kebabCasePattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;

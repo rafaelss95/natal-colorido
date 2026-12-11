@@ -7,6 +7,7 @@ import {
 
 const elementLookup = ["getElement", "ById("].join("");
 const hexColorPattern = /^(?:[\da-f]{3}|[\da-f]{6}|[\da-f]{8})$/iu;
+const pageAnchorReferencePattern = /["'`]\/(?:[a-z0-9-]+\/)*#([a-z][a-z0-9-]*)["'`]/gu;
 const referencePattern =
   /\b(?:aria-controls|aria-describedby|aria-errormessage|aria-labelledby|for)="([^"]*)"/gu;
 const skipLinkTarget = "content";
@@ -60,6 +61,9 @@ function referencedIdentifiers(files: ReadonlyArray<SourceText>): ReadonlySet<st
       }
     }
     for (const [, name = ""] of file.text.matchAll(svgReferencePattern)) {
+      allowed.add(name);
+    }
+    for (const [, name = ""] of file.text.matchAll(pageAnchorReferencePattern)) {
       allowed.add(name);
     }
   }

@@ -2,6 +2,8 @@
 
 `.oxlintrc.json` is plain JSON without comments. Every rule set to `off` has a row in this table, and every row names a rule that is `off`. `npm run check:source` fails when the two drift apart.
 
+A rule turned off inside an `overrides` entry needs a row too, and its reason names the files the override covers.
+
 Remove the row in the same change that turns the rule back on.
 
 <!-- sort:lint-exceptions -->
@@ -20,6 +22,7 @@ Remove the row in the same change that turns the rule back on.
 | `jest/prefer-ending-with-an-expect`   | Vitest is the runner and a test may end by restoring a spy.                        |
 | `jest/prefer-expect-assertions`       | Vitest is the runner and the expects already in a test are its assertions.         |
 | `jest/prefer-strict-equal`            | The matcher is the one that describes the value the test cares about.              |
+| `jest/require-hook`                   | Browser code in `src` sets up the page at module top level. Tests keep the rule.   |
 | `jest/require-top-level-describe`     | A test file does not wrap every case in describe.                                  |
 | `max-statements`                      | `max-depth`, `max-lines`, and `max-lines-per-function` already bound a function.   |
 | `no-await-in-loop`                    | Files are formatted one after another so each write finishes before the next read. |
@@ -39,6 +42,7 @@ Remove the row in the same change that turns the rule back on.
 | `vitest/prefer-strict-equal`          | The matcher is the one that describes the value the test cares about.              |
 | `vitest/prefer-to-be-falsy`           | A boolean is compared with `toBe(false)` so the exact value is checked.            |
 | `vitest/prefer-to-be-truthy`          | A boolean is compared with `toBe(true)` so the exact value is checked.             |
+| `vitest/require-hook`                 | Browser code in `src` sets up the page at module top level. Tests keep the rule.   |
 | `vitest/require-top-level-describe`   | A test file does not wrap every case in describe.                                  |
 
 <!-- /sort:lint-exceptions -->

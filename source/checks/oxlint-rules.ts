@@ -47,7 +47,7 @@ export function oxlintConfigurationProblems(root: string): ReadonlyArray<string>
   if (configuration == null) {
     return [`${OXLINT_CONFIGURATION_PATH} is not plain JSON without comments`];
   }
-  const rules = isRecord(configuration["rules"]) ? configuration["rules"] : {};
+  const rules = recordOrEmpty(configuration["rules"]);
   const exceptionsPath = join(root, LINT_EXCEPTIONS_PATH);
   const exceptionsText = existsSync(exceptionsPath) ? readFileSync(exceptionsPath, "utf8") : "";
   return [
@@ -55,7 +55,10 @@ export function oxlintConfigurationProblems(root: string): ReadonlyArray<string>
     pluginProblems(configuration["plugins"]),
     magicNumberProblems(rules["no-magic-numbers"]),
     maximumLineProblems(rules["max-lines"]),
-    disabledRuleProblems(rules, lintExceptionReasons(exceptionsText)),
+    disabledRuleProblems(
+      [rules, overrideRules(configuration["overrides"])].flat(),
+      lintExceptionReasons(exceptionsText),
+    ),
   ]
     .flat()
     .map((problem) => `${OXLINT_CONFIGURATION_PATH} ${problem}`);
@@ -76,13 +79,13 @@ function categoryProblems(categories: unknown): ReadonlyArray<string> {
 }
 
 function disabledRuleProblems(
-  rules: JsonRecord,
+  ruleSets: ReadonlyArray<JsonRecord>,
   reasons: ReadonlyMap<string, string>,
 ): ReadonlyArray<string> {
   const problems: string[] = [];
   const disabledRules = new Set<string>();
-  for (const [name, value] of Object.entries(rules)) {
-    if (!isOff(value)) {
+  for (const [name, value] of ruleSets.flatMap((ruleSet) => Object.entries(ruleSet))) {
+    if (!isOff(value) || disabledRules.has(name)) {
       continue;
     }
     disabledRules.add(name);
@@ -168,6 +171,20 @@ function maximumLineProblems(rule: unknown): ReadonlyArray<string> {
   return [];
 }
 
+function overrideRules(overrides: unknown): ReadonlyArray<JsonRecord> {
+  if (!Array.isArray(overrides)) {
+    return [];
+  }
+  const ruleSets: JsonRecord[] = [];
+  for (const override of overrides as ReadonlyArray<unknown>) {
+    if (!isRecord(override)) {
+      continue;
+    }
+    ruleSets.push(recordOrEmpty(override["rules"]));
+  }
+  return ruleSets;
+}
+
 function parsedRecord(text: string): JsonRecord | null {
   try {
     const value: unknown = JSON.parse(text);
@@ -189,6 +206,10 @@ function pluginProblems(plugins: unknown): ReadonlyArray<string> {
     problems.push(`plugin ${plugin} is off`);
   }
   return problems;
+}
+
+function recordOrEmpty(value: unknown): JsonRecord {
+  return isRecord(value) ? value : {};
 }
 
 type JsonRecord = Record<string, unknown>;

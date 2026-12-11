@@ -1,6 +1,7 @@
 import { isMarkupFile } from "#source/checks/file-kinds.ts";
 
 const externalPrefixes = ["http://", "https://", "mailto:", "tel:"] as const;
+const pageAnchorPattern = /^\/(?:[a-z0-9-]+\/)*#[a-z][a-z0-9-]*$/u;
 const hrefPattern = /\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|\{[^}]*\})/iu;
 const skipLinkTarget = "#content";
 
@@ -12,6 +13,9 @@ export function hrefProblems(filePath: string, text: string): ReadonlyArray<stri
   for (const [, attributes = ""] of text.matchAll(/<a\b([^>]*?)>/giu)) {
     const href = literalHref(attributes);
     if (href == null || externalPrefixes.some((prefix) => href.startsWith(prefix))) {
+      continue;
+    }
+    if (pageAnchorPattern.test(href)) {
       continue;
     }
     if (href.includes("#")) {

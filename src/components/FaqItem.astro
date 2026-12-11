@@ -1,34 +1,41 @@
 ---
-import Icon from "./Icon.astro";
+import Icon from "#components/Icon.astro";
+import { IconName, IconSize } from "#source/icons.ts";
 
 type Props = {
   index: number;
+  isOpen?: boolean;
   question: string;
-  open?: boolean;
 };
 
-const { index, question, open = false } = Astro.props;
+const { index, isOpen = false, question } = Astro.props;
 const questionId = `faq-${index}-question`;
 const answerId = `faq-${index}-answer`;
 ---
-
-<div class:list={["faq-item", { "is-open": open }]} data-faq-item>
+<div class="faq-item" data-open={isOpen ? "" : undefined} data-part="faq-item">
   <h3 class="faq-heading">
     <button
-      class="faq-question"
-      type="button"
-      id={questionId}
-      aria-expanded={open ? "true" : "false"}
       aria-controls={answerId}
-      data-faq-button
+      aria-expanded={isOpen ? "true" : "false"}
+      class="faq-question"
+      data-part="faq-button"
+      id={questionId}
+      type="button"
     >
       <span>{question}</span>
       <span class="faq-chevron">
-        <Icon name="chevron-down" size={20} />
+        <Icon name={IconName.CHEVRON_DOWN} size={IconSize.EXTRA_LARGE} />
       </span>
     </button>
   </h3>
-  <div class="faq-panel" id={answerId} role="region" aria-labelledby={questionId} inert={!open} data-faq-panel>
+  <div
+    aria-labelledby={questionId}
+    class="faq-panel"
+    data-part="faq-panel"
+    id={answerId}
+    inert={!isOpen}
+    role="region"
+  >
     <div class="faq-clip">
       <div class="faq-answer">
         <slot />

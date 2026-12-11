@@ -1,56 +1,66 @@
 ---
-import Icon from "../components/Icon.astro";
+import Icon from "#components/Icon.astro";
+import { copy, formatCopyText } from "#source/copy.ts";
+import { IconName, IconSize } from "#source/icons.ts";
 
+const ADVENT_DAY_COUNT = 24;
 const units = [
-  { key: "days", label: "dias" },
-  { key: "hours", label: "horas" },
-  { key: "minutes", label: "min" },
-  { key: "seconds", label: "seg" },
+  { key: "days", label: copy.text.daysUnit },
+  { key: "hours", label: copy.text.hoursUnit },
+  { key: "minutes", label: copy.text.minutesUnit },
+  { key: "seconds", label: copy.text.secondsUnit },
 ];
-
-const days = Array.from({ length: 24 }, (_, index) => index + 1);
+const days = Array.from(
+  { length: ADVENT_DAY_COUNT },
+  (_value, index) => index + 1,
+);
 ---
-
-<section class="section-end" data-advent>
+<section class="section-end" data-part="advent">
   <div class="container">
     <div class="reveal">
       <div class="advent-card">
         <div class="advent-grid">
           <div>
-            <p class="advent-eyebrow">Até o dia 24</p>
-            <p class="advent-title" data-countdown-title>Um desenho por dia</p>
-            <p class="advent-text">A grade marca os 24 dias. A criança pinta uma página e risca o dia. A oferta de R$ 14,97 segue até o dia 24.</p>
-            <div class="advent-units" data-countdown-units>
-              {
-                units.map((unit) => (
-                  <div class="advent-unit">
-                    <div class="advent-digits">
-                      <span class="advent-digit" data-countdown-digit={unit.key}>--</span>
-                    </div>
-                    <span class="advent-unit-label">{unit.label}</span>
+            <p class="advent-eyebrow">{copy.text.untilDecember24}</p>
+            <p class="advent-title" data-part="countdown-title">
+              {copy.text.adventTitle}
+            </p>
+            <p class="advent-text">{copy.text.adventText}</p>
+            <div class="advent-units" data-part="countdown-units">
+              {units.map((unit) => (
+                <div class="advent-unit">
+                  <div class="advent-digits">
+                    <span
+                      class="advent-digit"
+                      data-part="countdown-digit"
+                      data-unit={unit.key}
+                    >
+                      --
+                    </span>
                   </div>
-                ))
-              }
+                  <span class="advent-unit-label">{unit.label}</span>
+                </div>
+              ))}
             </div>
           </div>
-
-          <ol class="advent-days" aria-label="Dias de dezembro até o Natal">
-            {
-              days.map((day) => (
-                <li
-                  class="day reveal reveal-day"
-                  data-day-cell
-                  data-day={day}
-                  style={`--reveal-delay: ${((day - 1) * 0.025).toFixed(3)}s`}
-                >
-                  <span class="day-number">{day}</span>
-                  <span class="day-check">
-                    <Icon name="check" size={16} label={`Dia ${day}, já pintado`} />
-                  </span>
-                  <span class="day-pulse" aria-hidden="true"></span>
-                </li>
-              ))
-            }
+          <ol aria-label={copy.text.adventDaysLabel} class="advent-days">
+            {days.map((day) => (
+              <li
+                class="day reveal reveal-day"
+                data-day={day}
+                data-part="day-cell"
+              >
+                <span class="day-number">{day}</span>
+                <span class="day-check">
+                  <Icon
+                    label={formatCopyText(copy.text.paintedDayLabel, { day })}
+                    name={IconName.CHECK}
+                    size={IconSize.MEDIUM}
+                  />
+                </span>
+                <span aria-hidden="true" class="day-pulse" />
+              </li>
+            ))}
           </ol>
         </div>
       </div>

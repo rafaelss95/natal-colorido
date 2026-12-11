@@ -1,53 +1,56 @@
 ---
-import Icon from "../components/Icon.astro";
-import SectionHeading from "../components/SectionHeading.astro";
+import Icon from "#components/Icon.astro";
+import SectionHeading from "#components/SectionHeading.astro";
+import { copy, formatCopyText } from "#source/copy.ts";
+import { IconName, IconSize } from "#source/icons.ts";
 
 const steps = [
   {
-    icon: "shopping-bag",
-    title: "Escolha o e-book",
-    text: "Um e-book de Natal, pronto para colorir.",
+    icon: IconName.SHOPPING_BAG,
+    text: copy.text.stepChooseText,
+    title: copy.text.stepChooseTitle,
   },
   {
-    icon: "download",
-    title: "Baixe o arquivo",
-    text: "O e-book fica disponível para você baixar.",
+    icon: IconName.DOWNLOAD,
+    text: copy.text.stepDownloadText,
+    title: copy.text.stepDownloadTitle,
   },
   {
-    icon: "printer",
-    title: "Imprima em casa",
-    text: "Imprima as páginas que a criança for pintar.",
+    icon: IconName.PRINTER,
+    text: copy.text.stepPrintText,
+    title: copy.text.stepPrintTitle,
   },
   {
-    icon: "tablet",
-    title: "Ou pinte na tela",
-    text: "Pinte no tablet ou no celular, com a caneta.",
+    icon: IconName.TABLET,
+    text: copy.text.stepScreenText,
+    title: copy.text.stepScreenTitle,
   },
 ];
 ---
-
-<section id="como-funciona" class="section">
+<section class="section" id="como-funciona">
   <div class="container">
-    <SectionHeading eyebrow="Como funciona" title="Do e-book até a folha">
-      Nada segue pelos Correios. O arquivo fica no seu celular, computador ou tablet.
+    <SectionHeading
+      eyebrow={copy.text.howItWorksEyebrow}
+      title={copy.text.howItWorksTitle}
+    >
+      {copy.text.howItWorksText}
     </SectionHeading>
-
     <div class="section-body">
       <ol class="steps">
-        {
-          steps.map((step, index) => (
-            <li class="step reveal reveal-item" style={`--reveal-delay: ${(index * 0.08).toFixed(2)}s`}>
-              <div class="step-head">
-                <span class="step-icon">
-                  <Icon name={step.icon} size={20} />
-                </span>
-                <span class="step-number">Passo {index + 1}</span>
-              </div>
-              <p class="step-title">{step.title}</p>
-              <p class="step-text">{step.text}</p>
-            </li>
-          ))
-        }
+        {steps.map((step, index) => (
+          <li class="step reveal reveal-item">
+            <div class="step-head">
+              <span class="step-icon">
+                <Icon name={step.icon} size={IconSize.EXTRA_LARGE} />
+              </span>
+              <span class="step-number">
+                {formatCopyText(copy.text.stepLabel, { number: index + 1 })}
+              </span>
+            </div>
+            <p class="step-title">{step.title}</p>
+            <p class="step-text">{step.text}</p>
+          </li>
+        ))}
       </ol>
     </div>
   </div>

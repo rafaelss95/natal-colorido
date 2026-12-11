@@ -1,14 +1,14 @@
 ---
-import { ebook } from "../lib/ebook";
+import { copy } from "#source/copy.ts";
+import { PriceSize } from "#source/price-size.ts";
 
 type Props = {
-  size?: "hero" | "offer" | "final" | "mobile";
+  size?: PriceSize;
 };
 
-const { size = "hero" } = Astro.props;
+const { size = PriceSize.HERO } = Astro.props;
 ---
-
 <span class:list={["deal", `deal-${size}`]}>
-  <s class="deal-was">{ebook.compareAtLabel}</s>
-  <span class="deal-now">{ebook.priceLabel}</span>
+  <s class="deal-was">{copy.text.compareAtPrice}</s>
+  <span class="deal-now">{copy.text.price}</span>
 </span>

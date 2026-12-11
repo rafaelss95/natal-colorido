@@ -78,23 +78,23 @@ Do not leave a blank line inside HTML markup. Sort the attributes of each elemen
 
 Do not use an inline style.
 
-An element has an `id` only when it is the skip link target `content`, or when a `for`, `aria-controls`, `aria-labelledby`, `aria-describedby`, or `aria-errormessage` attribute points at it. Every other hook is `data-part`. Scripts find it with `querySelector`.
+An element has an `id` only when it is the skip link target `content`, when a `for`, `aria-controls`, `aria-labelledby`, `aria-describedby`, or `aria-errormessage` attribute points at it, or when a page anchor such as `"/#oferta"` names it. Every other hook is `data-part`. Scripts find it with `querySelector`.
 
 Represent interactive state with data attributes, such as `data-open` or `data-tone`, not an `is-` or `has-` class.
 
 Use the Astro `Image` component instead of `img`.
 
-An internal `href` starts with `/`. External links stay absolute. An internal `href` has no `#`, except the skip link `href="#content"`.
+An internal `href` starts with `/`. External links stay absolute. A `#` in an internal `href` follows a page path, as in `/#oferta`. The skip link `href="#content"` is the only bare hash.
 
 A disabled control uses `cursor: not-allowed` and explains why it is disabled through `aria-describedby`.
 
 ## Style sheets
 
-Style elements with classes or element selectors. Do not style an id selector.
+Style elements with classes or element selectors. Do not style an id selector. A document wide pseudo-element such as `::selection` may stand alone. Structural pseudo-classes such as `:last-child` count as a selector anchor.
 
-Use CSS custom properties for colors and the font. A hex color lives only in a style sheet. Use one font family throughout the site. Every custom property in use is declared.
+Use CSS custom properties for colors and fonts. A hex color lives only in a style sheet. Every custom property in use is declared.
 
-Use `rem` for lengths, including borders. Do not use `px` or `em`.
+Use `rem` for lengths, including borders. Do not use `px`. Use `em` only for `letter-spacing`, where the spacing follows the font size.
 
 Name breakpoints with `@custom-media` and use those names in `@media`. Do not write a raw width in a media query.
 
@@ -108,7 +108,7 @@ Custom properties in a style rule are alphabetical by name. Other properties in 
 
 ## Files
 
-Name files and folders in English, except the Portuguese route files in `src/pages`. Components are PascalCase. Every other file is kebab-case.
+Name files and folders in English, except the Portuguese route files in `src/pages`. Components in `src/components`, `src/layouts`, and `src/sections` are PascalCase. Every other file is kebab-case.
 
 Tracked text files use LF and end with a newline. `.gitattributes` keeps Git from converting them.
 
@@ -168,7 +168,7 @@ Commit subjects follow Conventional Commits. The allowed types are listed in the
 | `source/checks/filename-rules.ts`       | Components are PascalCase, other files and folders are kebab-case, and file names in `public` and `src` are English except route files in `src/pages`                                                                                                                                                                                        |
 | `source/checks/global-rules.ts`         | Astro `:global` escapes stay on `:root` and `[data-*]` state                                                                                                                                                                                                                                                                                 |
 | `source/checks/hex-color-rules.ts`      | A hex color lives only in a style sheet                                                                                                                                                                                                                                                                                                      |
-| `source/checks/href-rules.ts`           | Internal links are root relative and only the skip link uses a hash                                                                                                                                                                                                                                                                          |
+| `source/checks/href-rules.ts`           | Internal links are root relative and a hash follows a page path or is the skip link                                                                                                                                                                                                                                                          |
 | `source/checks/identifier-rules.ts`     | An `id` is the skip target or the target of a reference                                                                                                                                                                                                                                                                                      |
 | `source/checks/import-rules.ts`         | Imports use `#` subpaths and do not form a cycle                                                                                                                                                                                                                                                                                             |
 | `source/checks/language-rules.ts`       | Code and docs are American English outside `source/copy.ts` and the route names                                                                                                                                                                                                                                                              |

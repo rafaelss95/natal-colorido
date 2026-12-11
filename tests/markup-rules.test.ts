@@ -92,11 +92,13 @@ test("html attributes are alphabetical", () => {
   ]);
 });
 
-test("an internal href is root relative and only the skip link uses a hash", () => {
+test("an internal href is root relative and a hash needs a page path or the skip link", () => {
   const text = [
     '<a class="skip-link" href="#content"></a>',
     '<a href="#gifts"></a>',
     '<a href="/#gifts"></a>',
+    '<a href="/natal/#gifts"></a>',
+    '<a href="/#"></a>',
     '<a href="gifts"></a>',
     '<a href="/gifts"></a>',
     '<a href="https://example.com/#top"></a>',
@@ -141,6 +143,7 @@ test("an id is the skip target or the target of a reference", () => {
         '<div id="loose"></div>',
         '<svg><use href="#star"></use><path fill="url(#glow)"></path><g id="star"></g><g id="glow"></g></svg>',
         '<button aria-controls="menu panel"></button><ul id="menu"></ul>',
+        '<a href="/#offer"></a><section id="offer"></section><section id="faq"></section>',
         "",
       ].join("\n"),
     },
@@ -148,6 +151,7 @@ test("an id is the skip target or the target of a reference", () => {
       filePath: "menu.ts",
       text: `${elementLookup};\n${hashSelector};\ndocument.querySelector('#menu');\n`,
     },
+    { filePath: "links.ts", text: 'export const faqHref = "/#faq";\n' },
     { filePath: "style.css", text: "#menu { color: #fff; }\n#loose { color: #abcdef12; }\n" },
     { filePath: "notes.md", text: '<div id="ignored"></div>\n' },
   ];

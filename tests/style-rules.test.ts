@@ -17,7 +17,7 @@ import { globalProblems } from "#source/checks/global-rules.ts";
 
 const commentOpening = ["/", "*"].join("");
 
-test("a style sheet uses rem, variables, and one font", () => {
+test("a style sheet uses rem and variables", () => {
   const style = [
     `.card { margin: 0.5rem; }`,
     `${commentOpening} note */`,
@@ -38,9 +38,15 @@ test("a style sheet uses rem, variables, and one font", () => {
     "style.css color must use a CSS variable",
     "style.css border-color must use a CSS variable",
     "style.css background must use a CSS variable",
-    "style.css uses more than one font",
     "style.css font-family must use a CSS variable",
     "style.css border must use rem and a CSS variable",
+  ]);
+  expect(cssProblems("type.css", ".kicker { letter-spacing: 0.16em; }\n")).toEqual([]);
+  expect(cssProblems("type.css", ".kicker { letter-spacing: 1px; }\n")).toEqual([
+    "type.css uses px or em instead of rem",
+  ]);
+  expect(cssProblems("type.css", "@media (min-width: 40em) { .a { gap: 1rem; } }\n")).toEqual([
+    "type.css uses px or em instead of rem",
   ]);
 });
 
@@ -63,6 +69,10 @@ test("a selector is a class, an element, or document state", () => {
     "@import 'base.css';",
     ".parent { & .child { gap: 1rem; } }",
     ".span { gap: 1rem }",
+    "::selection { gap: 1rem; }",
+    "::-webkit-scrollbar-thumb:hover { gap: 1rem; }",
+    ".card ::selection { gap: 1rem; }",
+    ".list > :not(:last-child), .row:nth-child(2) { gap: 1rem; }",
     "",
   ].join("\n");
   expect(cssProblems("selectors.css", style)).toEqual([
@@ -70,6 +80,7 @@ test("a selector is a class, an element, or document state", () => {
     "selectors.css selector is not a class: *",
     "selectors.css selector is not a class: .list :is(.item, li):not(#first)",
     "selectors.css selector is not a class: .broken:has(",
+    "selectors.css selector is not a class: .card ::selection",
   ]);
 });
 
@@ -192,6 +203,8 @@ test("selectors nest at most three levels", () => {
   ]);
   const media = "@media print { .a:is(.b .c, .d) > .e { gap: 1rem; } }\n";
   expect(cssDepthProblems("style.css", media)).toEqual([]);
+  const attribute = '.a[data-theme="dark mode"] .b .c { gap: 1rem; }\n';
+  expect(cssDepthProblems("style.css", attribute)).toEqual([]);
 });
 
 test("astro global escapes are limited to document and data state", () => {

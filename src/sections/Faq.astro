@@ -1,46 +1,56 @@
 ---
-import FaqItem from "../components/FaqItem.astro";
-import SectionHeading from "../components/SectionHeading.astro";
-import ValueOrPending from "../components/ValueOrPending.astro";
-import { ebook } from "../lib/ebook";
+import FaqItem from "#components/FaqItem.astro";
+import SectionHeading from "#components/SectionHeading.astro";
+import ValueOrPending from "#components/ValueOrPending.astro";
+import { copy } from "#source/copy.ts";
+import { ebook } from "#source/ebook.ts";
 ---
-
-<section id="duvidas" class="section-end">
+<section class="section-end" id="duvidas">
   <div class="container faq-layout">
-    <SectionHeading eyebrow="Dúvidas" title="Tudo o que você precisa saber antes de comprar" />
-
+    <SectionHeading eyebrow={copy.text.faqEyebrow} title={copy.text.faqTitle} />
     <div class="faq-list reveal">
-      <FaqItem index={0} question="Em que formato o e-book chega?" open>
-        É um arquivo PDF. Você baixa e escolhe como colorir: imprimindo em casa ou direto na tela.
+      <FaqItem index={0} isOpen question={copy.text.faqFormatQuestion}>
+        {copy.text.faqFormatAnswer}
       </FaqItem>
-      <FaqItem index={1} question="Como recebo o arquivo depois da compra?">
-        Com o pagamento confirmado, o livro digital fica disponível para você baixar. <ValueOrPending
+      <FaqItem index={1} question={copy.text.faqDeliveryQuestion}>
+        {copy.text.faqDeliveryAnswer}{" "}
+        <ValueOrPending
+          label={copy.text.pendingDelivery}
           value={ebook.deliveryMethod}
-          label="como o acesso ao download é entregue"
         />
       </FaqItem>
-      <FaqItem index={2} question="Como imprimo as páginas em casa?">
-        Abra o arquivo no computador, tablet ou celular e use a opção de imprimir na sua impressora. Você escolhe as páginas favoritas. Tamanho de impressão recomendado: <ValueOrPending
+      <FaqItem index={2} question={copy.text.faqPrintQuestion}>
+        {copy.text.faqPrintAnswer}{" "}
+        <ValueOrPending
+          label={copy.text.pendingPrintSize}
           value={ebook.printSize}
-          label="tamanho de impressão"
         />
       </FaqItem>
-      <FaqItem index={3} question="Posso colorir no tablet ou no celular?">
-        Pode! Em um dispositivo compatível, abra o arquivo em um aplicativo que permita desenhar ou fazer anotações. Com uma caneta digital, a experiência fica ainda mais gostosa.
+      <FaqItem index={3} question={copy.text.faqScreenQuestion}>
+        {copy.text.faqScreenAnswer}
       </FaqItem>
-      <FaqItem index={4} question="Que programa uso para abrir o arquivo?">
-        O arquivo abre nos leitores que já vêm na maioria dos computadores, tablets e celulares. Para colorir na tela, use um app de desenho ou anotação.
+      <FaqItem index={4} question={copy.text.faqProgramQuestion}>
+        {copy.text.faqProgramAnswer}
       </FaqItem>
-      <FaqItem index={5} question="Quantas páginas para colorir o e-book tem?">
-        <ValueOrPending value={ebook.pageCount} label="número de páginas" />
+      <FaqItem index={5} question={copy.text.faqPageCountQuestion}>
+        <ValueOrPending
+          label={copy.text.pendingPageCount}
+          value={ebook.pageCount}
+        />
       </FaqItem>
-      <FaqItem index={6} question="Por quanto tempo posso baixar o arquivo?">
-        <ValueOrPending value={ebook.accessPeriod} label="prazo de acesso ao download" />
+      <FaqItem index={6} question={copy.text.faqAccessQuestion}>
+        <ValueOrPending
+          label={copy.text.pendingAccessDownload}
+          value={ebook.accessPeriod}
+        />
       </FaqItem>
-      <FaqItem index={7} question="Quanto custa e como posso pagar?">
-        <span class="nowrap">{ebook.priceLabel}</span> até 24 de dezembro. A partir do dia 25, <span class="nowrap">{ebook.compareAtLabel}</span>. Formas de pagamento: <ValueOrPending
+      <FaqItem index={7} question={copy.text.faqPriceQuestion}>
+        <span class="nowrap">{copy.text.price}</span> {copy.text.faqPriceUntil}{" "}
+        <span class="nowrap">{copy.text.compareAtPrice}</span>
+        {copy.text.faqPaymentLead}{" "}
+        <ValueOrPending
+          label={copy.text.pendingPayment}
           value={ebook.paymentMethods}
-          label="formas de pagamento"
         />
       </FaqItem>
     </div>

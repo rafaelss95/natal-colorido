@@ -1,47 +1,70 @@
 ---
-import { ebook } from "../lib/ebook";
-import { starPath } from "../lib/svg";
+import { Image } from "astro:assets";
+import { pageImages } from "#assets/page-images.ts";
+import { copy } from "#source/copy.ts";
+import { PageImage } from "#source/ebook.ts";
+import { starPath } from "#source/star-path.ts";
 
 type Props = {
   class?: string;
 };
 
+const LARGE_STAR_INNER_RADIUS_IN_PIXELS = 2.4;
+const LARGE_STAR_OUTER_RADIUS_IN_PIXELS = 6;
+const SMALL_STAR_INNER_RADIUS_IN_PIXELS = 1.6;
+const SMALL_STAR_OUTER_RADIUS_IN_PIXELS = 4;
 const { class: className } = Astro.props;
-
 const stars = [
-  [40, 150],
-  [262, 124],
-  [150, 168],
-  [222, 196],
-  [86, 200],
-  [258, 78],
+  { centerX: 40, centerY: 150, isSmall: false },
+  { centerX: 262, centerY: 124, isSmall: true },
+  { centerX: 150, centerY: 168, isSmall: false },
+  { centerX: 222, centerY: 196, isSmall: true },
+  { centerX: 86, centerY: 200, isSmall: false },
+  { centerX: 258, centerY: 78, isSmall: true },
 ];
 ---
-
 <div class:list={["ebook-cover", className]}>
-  <svg class="cover-art" viewBox="0 0 300 400" aria-hidden="true">
-    {
-      stars.map(([x, y], index) => (
-        <path d={starPath(x, y, index % 2 ? 4 : 6, index % 2 ? 1.6 : 2.4)} fill="#e8b54d" opacity="0.9" />
-      ))
-    }
-    <path d="M0 330 Q150 300 300 330 V400 H0 Z" fill="#fcf6ec" opacity="0.12" />
+  <svg aria-hidden="true" class="cover-art" viewBox="0 0 300 400">
+    {stars.map((star) => (
+      <path
+        class="cover-star"
+        d={starPath(
+          star.centerX,
+          star.centerY,
+          star.isSmall
+            ? SMALL_STAR_OUTER_RADIUS_IN_PIXELS
+            : LARGE_STAR_OUTER_RADIUS_IN_PIXELS,
+          star.isSmall
+            ? SMALL_STAR_INNER_RADIUS_IN_PIXELS
+            : LARGE_STAR_INNER_RADIUS_IN_PIXELS,
+        )}
+      />
+    ))}
+    <path class="cover-snow" d="M0 330 Q150 300 300 330 V400 H0 Z" />
   </svg>
-
   <div class="cover-top">
     <div class="cover-top-row">
-      <p class="cover-kicker">E-book para colorir</p>
-      <span class="cover-badge">Digital</span>
+      <p class="cover-kicker">{copy.text.coverKicker}</p>
+      <span class="cover-badge">{copy.text.coverBadge}</span>
     </div>
-    <p class="cover-title">{ebook.title}</p>
+    <p class="cover-title">{copy.text.ebookTitle}</p>
   </div>
-
   <div class="cover-cards">
     <div class="cover-card cover-card-left">
-      <img class="art" src="/pages/crispim-color.svg" alt="" />
+      <Image
+        alt=""
+        class="art"
+        loading="eager"
+        src={pageImages[PageImage.CRISPIM].color}
+      />
     </div>
     <div class="cover-card cover-card-right">
-      <img class="art" src="/pages/rubi.svg" alt="" />
+      <Image
+        alt=""
+        class="art"
+        loading="eager"
+        src={pageImages[PageImage.RUBI].line}
+      />
     </div>
   </div>
 </div>

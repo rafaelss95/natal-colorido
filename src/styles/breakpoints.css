@@ -1,0 +1,5 @@
+@custom-media --tablet-screen (min-width: 40rem);
+
+@custom-media --laptop-screen (min-width: 48rem);
+
+@custom-media --desktop-screen (min-width: 64rem);

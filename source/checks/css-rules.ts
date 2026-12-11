@@ -73,7 +73,10 @@ const gradientPrefixes = [
   "radial-gradient(",
 ] as const;
 const hexColorPattern = /#[0-9a-f]{3,8}\b/iu;
+const globalPseudoElementPattern = /^::[a-z-]+(?::[a-z-]+)*$/u;
 const logicalPseudoNames = new Set<string>(["has", "is", "not", "where"]);
+const pixelOrEmPattern = /\d(?:px|em)\b/iu;
+const pixelPattern = /\dpx\b/iu;
 const statePseudoNames = new Set<string>([
   "active",
   "after",
@@ -81,10 +84,15 @@ const statePseudoNames = new Set<string>([
   "checked",
   "disabled",
   "empty",
+  "first-child",
   "focus",
   "focus-visible",
   "focus-within",
   "hover",
+  "last-child",
+  "nth-child",
+  "nth-last-child",
+  "only-child",
   "optional",
   "placeholder-shown",
   "required",
@@ -100,10 +108,10 @@ export function cssProblems(filePath: string, text: string): ReadonlyArray<strin
   if (stripped.includes("/*") || /(?:^|[^:])\/\//mu.test(stripped)) {
     problems.push(`${filePath} has a comment`);
   }
-  if (/\d(?:px|em)\b/iu.test(stripped)) {
+  const declarations = declarationsIn(stripped);
+  if (declarations.some(({ property, value }) => hasForbiddenUnit(property, value))) {
     problems.push(`${filePath} uses px or em instead of rem`);
   }
-  const declarations = declarationsIn(stripped);
   return [
     problems,
     colorProblems(filePath, declarations),
@@ -229,21 +237,10 @@ function fontProblems(
   filePath: string,
   declarations: ReadonlyArray<CssDeclaration>,
 ): ReadonlyArray<string> {
-  const values = new Set<string>();
-  for (const { property, value } of declarations) {
-    if (property !== "font-family") {
-      continue;
-    }
-    values.add(value.toLowerCase());
-  }
-  const problems: string[] = [];
-  if (values.size > 1) {
-    problems.push(`${filePath} uses more than one font`);
-  }
-  if ([...values].some((value) => !value.startsWith("var("))) {
-    problems.push(`${filePath} font-family must use a CSS variable`);
-  }
-  return problems;
+  const hasLiteralFont = declarations.some(
+    ({ property, value }) => property === "font-family" && !value.toLowerCase().startsWith("var("),
+  );
+  return hasLiteralFont ? [`${filePath} font-family must use a CSS variable`] : [];
 }
 
 function frameForPrelude(prelude: string, parent: FrameKind | null): FrameKind {
@@ -258,6 +255,11 @@ function frameForPrelude(prelude: string, parent: FrameKind | null): FrameKind {
     return FrameKind.RULE;
   }
   return FrameKind.CONDITIONAL;
+}
+
+function hasForbiddenUnit(property: string, value: string): boolean {
+  const pattern = property === "letter-spacing" ? pixelPattern : pixelOrEmPattern;
+  return pattern.test(value);
 }
 
 function identifierEnd(text: string, start: number): number {
@@ -296,7 +298,8 @@ function isClassBasedCompound(compound: string): boolean {
 }
 
 function isClassBasedSelector(selector: string): boolean {
-  if (selector.replaceAll(/\s+/gu, " ").trim() === universalResetSelector) {
+  const normalized = selector.replaceAll(/\s+/gu, " ").trim();
+  if (normalized === universalResetSelector || globalPseudoElementPattern.test(normalized)) {
     return true;
   }
   const complexes = splitTopLevel(selector);

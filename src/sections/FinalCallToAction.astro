@@ -1,0 +1,113 @@
+---
+import { Image } from "astro:assets";
+import { pageImages } from "#assets/page-images.ts";
+import BuyButton from "#components/BuyButton.astro";
+import Icon from "#components/Icon.astro";
+import Price from "#components/Price.astro";
+import { ButtonVariant } from "#source/button-variant.ts";
+import { copy, formatCopyText } from "#source/copy.ts";
+import { PageImage } from "#source/ebook.ts";
+import { IconName, IconSize } from "#source/icons.ts";
+import { PriceSize } from "#source/price-size.ts";
+import { starPath } from "#source/star-path.ts";
+
+const INNER_POINT_SCALE = 0.42;
+const stars = [
+  { centerX: 36, centerY: 300, radius: 7 },
+  { centerX: 420, centerY: 40, radius: 5 },
+  { centerX: 640, centerY: 90, radius: 6 },
+  { centerX: 1120, centerY: 60, radius: 8 },
+  { centerX: 980, centerY: 440, radius: 6 },
+  { centerX: 560, centerY: 460, radius: 5 },
+  { centerX: 40, centerY: 480, radius: 5 },
+];
+const pills = [
+  { icon: IconName.FILE_TEXT, label: copy.text.digitalBook },
+  { icon: IconName.PRINTER, label: copy.text.printAtHome },
+  { icon: IconName.TABLET, label: copy.text.paintOnScreen },
+];
+---
+<section class="final-section">
+  <div class="final-card reveal">
+    <svg
+      aria-hidden="true"
+      class="final-background"
+      preserveAspectRatio="xMidYMid slice"
+      viewBox="0 0 1200 500"
+    >
+      {stars.map((star) => (
+        <path
+          class="final-star"
+          d={starPath(
+            star.centerX,
+            star.centerY,
+            star.radius,
+            star.radius * INNER_POINT_SCALE,
+          )}
+        />
+      ))}
+      <circle class="final-glow" cx="1100" cy="520" r="260" />
+      <circle class="final-glow" cx="80" cy="-40" r="180" />
+    </svg>
+    <div class="final-inner">
+      <div>
+        <p class="final-eyebrow" data-part="final-eyebrow" data-pending>
+          <span aria-hidden="true" class="final-dot" />
+          <span data-part="final-eyebrow-text">
+            {formatCopyText(copy.text.finalCountdownMany, { days: "00" })}
+          </span>
+        </p>
+        <h2 class="final-title">{copy.text.finalTitle}</h2>
+        <p class="final-text">{copy.text.finalText}</p>
+        <ul class="final-pills">
+          {pills.map((pill) => (
+            <li class="final-pill">
+              <Icon class="gold-icon" name={pill.icon} size={IconSize.MEDIUM} />
+              {pill.label}
+            </li>
+          ))}
+        </ul>
+        <div class="final-buy">
+          <div class="tight-lines">
+            <p class="final-price-label">{copy.text.christmasOfferLabel}</p>
+            <Price size={PriceSize.FINAL} />
+            <p class="scarcity scarcity-final">{copy.text.scarcity}</p>
+          </div>
+          <BuyButton variant={ButtonVariant.FULL} />
+        </div>
+      </div>
+      <div aria-hidden="true" class="final-visual">
+        <div class="final-float final-float-left float">
+          <div class="float-card float-card-final">
+            <Image
+              alt=""
+              class="art"
+              loading="eager"
+              src={pageImages[PageImage.RUBI].line}
+            />
+          </div>
+        </div>
+        <div class="final-float final-float-right float">
+          <div class="float-card float-card-final">
+            <Image
+              alt=""
+              class="art"
+              loading="eager"
+              src={pageImages[PageImage.SLEIGH].color}
+            />
+          </div>
+        </div>
+        <div class="final-float final-float-center float">
+          <div class="float-card float-card-final float-card-ring">
+            <Image
+              alt=""
+              class="art"
+              loading="eager"
+              src={pageImages[PageImage.CRISPIM].color}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

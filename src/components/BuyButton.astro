@@ -1,29 +1,37 @@
 ---
-import Icon from "./Icon.astro";
-import { ebook } from "../lib/ebook";
+import Icon from "#components/Icon.astro";
+import { ButtonVariant } from "#source/button-variant.ts";
+import { copy } from "#source/copy.ts";
+import { ebook } from "#source/ebook.ts";
+import { IconName, IconSize } from "#source/icons.ts";
 
 type Props = {
-  variant?: "compact" | "full";
-  label?: string;
   class?: string;
+  label?: string;
+  variant?: ButtonVariant;
 };
 
-const { variant = "full", label = "Quero o e-book", class: className } = Astro.props;
-const href = ebook.checkoutUrl ?? "#oferta";
+const {
+  class: className,
+  label = copy.text.buyDefaultLabel,
+  variant = ButtonVariant.FULL,
+} = Astro.props;
+const href = ebook.checkoutUrl ?? "/#oferta";
 ---
-
-{
-  variant === "compact" ? (
-    <a class:list={["buy-button", "buy-compact", className]} href={href}>
-      <Icon name="shopping-bag" size={18} class="buy-icon" />
-      {label}
-    </a>
-  ) : (
-    <a class:list={["buy-button", "buy-full", className]} href={href}>
-      <Icon name="shopping-bag" size={20} class="buy-icon" />
-      <span class="buy-text">
-        <span class="buy-title">Quero meu livro digital</span>
-      </span>
-    </a>
-  )
-}
+{variant === ButtonVariant.COMPACT ? (
+  <a class:list={["buy-button", "buy-compact", className]} href={href}>
+    <Icon class="buy-icon" name={IconName.SHOPPING_BAG} size={IconSize.LARGE} />
+    {label}
+  </a>
+) : (
+  <a class:list={["buy-button", "buy-full", className]} href={href}>
+    <Icon
+      class="buy-icon"
+      name={IconName.SHOPPING_BAG}
+      size={IconSize.EXTRA_LARGE}
+    />
+    <span class="buy-text">
+      <span class="buy-title">{copy.text.buyFullTitle}</span>
+    </span>
+  </a>
+)}

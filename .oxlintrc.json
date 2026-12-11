@@ -8,6 +8,15 @@
     "suspicious": "error"
   },
   "ignorePatterns": ["**/.astro/**", "**/coverage/**", "**/dist/**", "**/node_modules/**"],
+  "overrides": [
+    {
+      "files": ["src/**"],
+      "rules": {
+        "jest/require-hook": "off",
+        "vitest/require-hook": "off"
+      }
+    }
+  ],
   "plugins": ["eslint", "import", "jest", "oxc", "typescript", "unicorn", "vitest"],
   "rules": {
     "curly": "error",
@@ -42,6 +51,12 @@
       "prev",
       "qty"
     ],
+    "id-length": [
+      "error",
+      {
+        "exceptions": ["T"]
+      }
+    ],
     "import/exports-last": "off",
     "import/group-exports": "off",
     "import/max-dependencies": "off",
@@ -56,7 +71,7 @@
     "import/no-unassigned-import": [
       "error",
       {
-        "allow": ["**/*.css"]
+        "allow": ["#scripts/*", "**/*.css"]
       }
     ],
     "import/prefer-default-export": "off",

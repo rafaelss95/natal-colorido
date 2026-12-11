@@ -68,13 +68,13 @@ export function folderDepthProblems(
 function compoundCount(selector: string): number {
   let count = 0;
   let buffer = "";
-  let parenthesisDepth = 0;
+  let bracketDepth = 0;
   for (const character of `${selector} `) {
-    if (character === "(") {
-      parenthesisDepth += 1;
-    } else if (character === ")" && parenthesisDepth > 0) {
-      parenthesisDepth -= 1;
-    } else if (parenthesisDepth === 0 && /[\s+>~]/u.test(character)) {
+    if (character === "(" || character === "[") {
+      bracketDepth += 1;
+    } else if ((character === ")" || character === "]") && bracketDepth > 0) {
+      bracketDepth -= 1;
+    } else if (bracketDepth === 0 && /[\s+>~]/u.test(character)) {
       count += buffer.trim().length > 0 ? 1 : 0;
       buffer = "";
       continue;

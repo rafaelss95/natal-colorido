@@ -119,6 +119,18 @@ test("every disabled rule has a reason and every reason names a disabled rule", 
   expect(problems(withRule("one-var", "error"))).toEqual([
     ".oxlintrc.json rule one-var has a reason in docs/lint-exceptions.md but is not off",
   ]);
+  const overridden = {
+    ...validConfiguration,
+    overrides: [
+      "ignored",
+      { files: ["src/**"] },
+      { files: ["src/**"], rules: { "one-var": "off", "require-await": ["off"] } },
+    ],
+  };
+  expect(problems(overridden)).toEqual([
+    ".oxlintrc.json rule require-await is off without a reason in docs/lint-exceptions.md",
+  ]);
+  expect(problems({ ...validConfiguration, overrides: {} })).toEqual([]);
   const root = writeTree({ ".oxlintrc.json": JSON.stringify(validConfiguration) });
   expect(oxlintConfigurationProblems(root)).toEqual([
     ".oxlintrc.json rule one-var is off without a reason in docs/lint-exceptions.md",

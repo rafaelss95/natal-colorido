@@ -1,60 +1,67 @@
 ---
-import BuyButton from "../components/BuyButton.astro";
-import Price from "../components/Price.astro";
-import EbookCover from "../components/EbookCover.astro";
-import Icon from "../components/Icon.astro";
-import { ebook } from "../lib/ebook";
+import { Image } from "astro:assets";
+import { pageImages } from "#assets/page-images.ts";
+import BuyButton from "#components/BuyButton.astro";
+import EbookCover from "#components/EbookCover.astro";
+import Icon from "#components/Icon.astro";
+import Price from "#components/Price.astro";
+import { ButtonVariant } from "#source/button-variant.ts";
+import { copy } from "#source/copy.ts";
+import { PageImage } from "#source/ebook.ts";
+import { IconName, IconSize } from "#source/icons.ts";
+import { PriceSize } from "#source/price-size.ts";
 
-const snowflakes = Array.from({ length: 22 }, (_, index) => ({
-  left: (index * 37) % 100,
-  size: 4 + ((index * 7) % 6),
-  duration: 9 + ((index * 5) % 8),
-  delay: -((index * 1.7) % 12),
-  drift: ((index % 5) - 2) * 14,
-}));
+const SNOWFLAKE_COUNT = 22;
+const snowflakes = Array.from(
+  { length: SNOWFLAKE_COUNT },
+  (_value, index) => index,
+);
 ---
-
 <section class="hero">
-  <div class="snowfall" aria-hidden="true">
-    {
-      snowflakes.map((flake) => (
-        <span
-          class="snowflake"
-          style={`--left: ${flake.left}%; --size: ${flake.size}px; --duration: ${flake.duration}s; --delay: ${flake.delay}s; --drift: ${flake.drift}px;`}
-        />
-      ))
-    }
+  <div aria-hidden="true" class="snowfall">
+    {snowflakes.map(() => (
+      <span class="snowflake" />
+    ))}
   </div>
-
   <div class="container hero-grid">
     <div class="hero-copy">
       <h1 class="hero-title">
-        O Natal de Crispim, Rubi e Algodão para <span class="hero-accent">colorir</span>
+        {copy.text.heroTitle}{" "}
+        <span class="hero-accent">{copy.text.heroTitleAccent}</span>
       </h1>
-      <p class="hero-lead">Crispim é o Papai Noel, Rubi é a rena e Algodão é o boneco de neve. Você baixa o e-book, imprime em casa ou abre no tablet.</p>
+      <p class="hero-lead">{copy.text.heroLead}</p>
       <div class="price-row">
-        <Price size="hero" />
-        <span class="price-note">até 24 de dezembro</span>
-        <p class="scarcity">{ebook.scarcityLabel}</p>
+        <Price size={PriceSize.HERO} />
+        <span class="price-note">{copy.text.priceNote}</span>
+        <p class="scarcity">{copy.text.scarcity}</p>
       </div>
       <div class="hero-actions">
-        <BuyButton variant="full" />
-        <a class="ghost-link" href="#paginas">
-          Ver os desenhos
-          <Icon name="arrow-down" size={16} />
+        <BuyButton variant={ButtonVariant.FULL} />
+        <a class="ghost-link" href="/#paginas">
+          {copy.text.heroSeeDrawings}
+          <Icon name={IconName.ARROW_DOWN} size={IconSize.MEDIUM} />
         </a>
       </div>
     </div>
-
     <div class="hero-visual">
-      <div class="hero-float hero-float-left float" style="--float-rotate: -7deg">
+      <div class="hero-float hero-float-left float">
         <div class="float-card float-card-hero">
-          <img class="art" src="/pages/rubi.svg" alt="" />
+          <Image
+            alt=""
+            class="art"
+            loading="eager"
+            src={pageImages[PageImage.RUBI].line}
+          />
         </div>
       </div>
-      <div class="hero-float hero-float-right float" style="--float-rotate: 6deg">
+      <div class="hero-float hero-float-right float">
         <div class="float-card float-card-hero">
-          <img class="art" src="/pages/treno-color.svg" alt="" />
+          <Image
+            alt=""
+            class="art"
+            loading="eager"
+            src={pageImages[PageImage.SLEIGH].color}
+          />
         </div>
       </div>
       <EbookCover class="hero-cover" />
