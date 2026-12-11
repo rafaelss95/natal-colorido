@@ -1,0 +1,270 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import typescript from "typescript";
+import {
+  isJsonFile,
+  isMarkdownFile,
+  isPackageLockFile,
+  isScriptFile,
+  isTypeScriptSourceFile,
+  relativePath,
+} from "#source/checks/file-kinds.ts";
+import { listFiles } from "#source/checks/files.ts";
+import { parsedSource } from "#source/checks/syntax-tree.ts";
+
+const LIST_MARKER_LENGTH = 2;
+const minimumSortableCount = 2;
+const sortMarkerPattern = /<!-- sort:([a-z0-9-]+) -->/gu;
+const sortableLiteralPattern = /^[a-z0-9.*/_-]+$/u;
+const sortedLiteralRootNames = new Set<string>(["scripts", "source", "src"]);
+const tableSeparatorPattern = /^\|\s*:?-{3,}/u;
+
+export function checkSorted(root: string): ReadonlyArray<string> {
+  const problems: string[] = [];
+  for (const filePath of listFiles(root)) {
+    problems.push(...fileProblems(root, filePath));
+  }
+  for (const requiredPath of [".gitignore", "README.md"]) {
+    if (existsSync(join(root, requiredPath))) {
+      continue;
+    }
+    problems.push(`${join(root, requiredPath)} is missing`);
+  }
+  return problems;
+}
+
+function enumMemberProblems(
+  filePath: string,
+  declaration: typescript.EnumDeclaration,
+): ReadonlyArray<string> {
+  const names = declaration.members.map((member) => propertyNameText(member.name));
+  if (isSorted(names)) {
+    return [];
+  }
+  return [`${filePath} ${declaration.name.text} members are not sorted: ${names.join(", ")}`];
+}
+
+function fileProblems(root: string, filePath: string): ReadonlyArray<string> {
+  const path = relativePath(root, filePath);
+  if (path === ".gitignore") {
+    return gitignoreProblems(readFileSync(filePath, "utf8"));
+  }
+  if (isJsonFile(filePath) && !isPackageLockFile(filePath)) {
+    return jsonFileProblems(filePath);
+  }
+  if (isMarkdownFile(filePath)) {
+    return markedListProblems(path, readFileSync(filePath, "utf8"));
+  }
+  if (!isScriptFile(filePath)) {
+    return [];
+  }
+  const source = parsedSource(filePath, readFileSync(filePath, "utf8"));
+  const [rootName = ""] = path.split("/");
+  return [
+    isTypeScriptSourceFile(filePath) ? structureProblems(filePath, source) : [],
+    sortedLiteralRootNames.has(rootName) ? literalListProblems(filePath, source) : [],
+  ].flat();
+}
+
+function gitignoreProblems(text: string): ReadonlyArray<string> {
+  const entries: string[] = [];
+  for (const line of text.split("\n")) {
+    const entry = line.trim();
+    if (entry.length > 0 && !entry.startsWith("#")) {
+      entries.push(entry);
+    }
+  }
+  return isSorted(entries) ? [] : [".gitignore entries are not sorted"];
+}
+
+function isSorted(values: ReadonlyArray<string>): boolean {
+  return values.every((value, index) => index === 0 || (values[index - 1] ?? "") <= value);
+}
+
+function jsonFileProblems(filePath: string): ReadonlyArray<string> {
+  try {
+    const value: unknown = JSON.parse(readFileSync(filePath, "utf8"));
+    return jsonKeyProblems(filePath, value, "$");
+  } catch {
+    return [`${filePath} is not valid JSON`];
+  }
+}
+
+function jsonKeyProblems(filePath: string, value: unknown, pointer: string): ReadonlyArray<string> {
+  if (Array.isArray(value)) {
+    return value.flatMap((item: unknown, index) =>
+      jsonKeyProblems(filePath, item, `${pointer}[${String(index)}]`),
+    );
+  }
+  if (typeof value !== "object" || value == null) {
+    return [];
+  }
+  const entries = Object.entries(value);
+  if (!isSorted(entries.map(([key]) => key))) {
+    return [`${filePath} ${pointer} keys are not sorted`];
+  }
+  return entries.flatMap(([key, child]: [string, unknown]) =>
+    jsonKeyProblems(filePath, child, `${pointer}.${key}`),
+  );
+}
+
+function literalListProblems(
+  filePath: string,
+  source: typescript.SourceFile,
+): ReadonlyArray<string> {
+  const problems: string[] = [];
+  const visit = (node: typescript.Node): void => {
+    if (
+      typescript.isVariableDeclaration(node) &&
+      typescript.isIdentifier(node.name) &&
+      typescript.isVariableDeclarationList(node.parent) &&
+      (node.parent.flags & typescript.NodeFlags.Const) !== 0 &&
+      node.initializer != null
+    ) {
+      const values = stringLiteralList(node.initializer);
+      const isSortable =
+        values.length >= minimumSortableCount &&
+        values.every((value) => sortableLiteralPattern.test(value) && !value.startsWith("--"));
+      if (isSortable && !isSorted(values)) {
+        problems.push(`${filePath} ${node.name.text} entries are not sorted: ${values.join(", ")}`);
+      }
+    }
+    typescript.forEachChild(node, visit);
+  };
+  visit(source);
+  return problems;
+}
+
+function markedListItems(body: string): ReadonlyArray<string> {
+  const items: string[] = [];
+  const lines = body.split("\n").map((line) => line.trim());
+  for (const [index, line] of lines.entries()) {
+    if (line.startsWith("- ")) {
+      items.push(line.slice(LIST_MARKER_LENGTH).trim());
+      continue;
+    }
+    const isHeader = tableSeparatorPattern.test(lines[index + 1] ?? "");
+    if (!line.startsWith("|") || isHeader || tableSeparatorPattern.test(line)) {
+      continue;
+    }
+    const [, firstCell = ""] = line.split("|");
+    items.push(firstCell.trim());
+  }
+  return items;
+}
+
+function markedListProblems(path: string, text: string): ReadonlyArray<string> {
+  const problems: string[] = [];
+  for (const match of text.matchAll(sortMarkerPattern)) {
+    const [marker, name = ""] = match;
+    const bodyStart = match.index + marker.length;
+    const bodyEnd = text.indexOf(`<!-- /sort:${name} -->`, bodyStart);
+    if (bodyEnd === -1) {
+      problems.push(`${path} is missing the ${name} sort end marker`);
+      continue;
+    }
+    const items = markedListItems(text.slice(bodyStart, bodyEnd));
+    if (!isSorted(items)) {
+      problems.push(`${path} ${name} is not sorted: ${items.join(", ")}`);
+    }
+  }
+  return problems;
+}
+
+function propertyNameText(name: typescript.PropertyName): string {
+  if (
+    typescript.isIdentifier(name) ||
+    typescript.isNumericLiteral(name) ||
+    typescript.isStringLiteral(name)
+  ) {
+    return name.text;
+  }
+  return name.getText();
+}
+
+function stringLiteralList(initializer: typescript.Expression): ReadonlyArray<string> {
+  let expression = initializer;
+  while (typescript.isAsExpression(expression) || typescript.isSatisfiesExpression(expression)) {
+    ({ expression } = expression);
+  }
+  if (
+    typescript.isNewExpression(expression) &&
+    typescript.isIdentifier(expression.expression) &&
+    expression.expression.text === "Set"
+  ) {
+    const [argument] = expression.arguments ?? [];
+    return argument == null ? [] : stringLiteralList(argument);
+  }
+  if (!typescript.isArrayLiteralExpression(expression)) {
+    return [];
+  }
+  const values: string[] = [];
+  for (const element of expression.elements) {
+    if (!typescript.isStringLiteral(element)) {
+      return [];
+    }
+    values.push(element.text);
+  }
+  return values;
+}
+
+function structureProblems(filePath: string, source: typescript.SourceFile): ReadonlyArray<string> {
+  const problems = [...typeAliasPlacementProblems(filePath, source.statements)];
+  const visit = (node: typescript.Node): void => {
+    if (typescript.isEnumDeclaration(node)) {
+      problems.push(...enumMemberProblems(filePath, node));
+    }
+    if (typescript.isTypeAliasDeclaration(node) && typescript.isTypeLiteralNode(node.type)) {
+      problems.push(...typeFieldProblems(filePath, node.name.text, node.type));
+    }
+    typescript.forEachChild(node, visit);
+  };
+  visit(source);
+  return problems;
+}
+
+function typeAliasPlacementProblems(
+  filePath: string,
+  statements: ReadonlyArray<typescript.Statement>,
+): ReadonlyArray<string> {
+  const firstTypeIndex = statements.findIndex((statement) =>
+    typescript.isTypeAliasDeclaration(statement),
+  );
+  if (firstTypeIndex === -1) {
+    return [];
+  }
+  const trailing = statements.slice(firstTypeIndex);
+  const problems: string[] = [];
+  if (!trailing.every((statement) => typescript.isTypeAliasDeclaration(statement))) {
+    problems.push(`${filePath} must declare type aliases at the end of the file`);
+  }
+  const names: string[] = [];
+  for (const statement of trailing) {
+    if (!typescript.isTypeAliasDeclaration(statement)) {
+      continue;
+    }
+    names.push(statement.name.text);
+  }
+  if (!isSorted(names)) {
+    problems.push(`${filePath} type aliases are not sorted: ${names.join(", ")}`);
+  }
+  return problems;
+}
+
+function typeFieldProblems(
+  filePath: string,
+  typeName: string,
+  node: typescript.TypeLiteralNode,
+): ReadonlyArray<string> {
+  const names: string[] = [];
+  for (const member of node.members) {
+    if (!typescript.isPropertySignature(member)) {
+      return [];
+    }
+    names.push(propertyNameText(member.name));
+  }
+  if (isSorted(names)) {
+    return [];
+  }
+  return [`${filePath} ${typeName} fields are not sorted: ${names.join(", ")}`];
+}
