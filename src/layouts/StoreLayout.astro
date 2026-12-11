@@ -8,14 +8,10 @@ import BuyButton from "#components/BuyButton.astro";
 import ExitOffer from "#components/ExitOffer.astro";
 import Icon from "#components/Icon.astro";
 import Logo from "#components/Logo.astro";
-import PhaseText from "#components/PhaseText.astro";
-import Price from "#components/Price.astro";
 import { ButtonVariant } from "#source/button-variant.ts";
 import { ButtonWidth } from "#source/button-width.ts";
 import { copy } from "#source/copy.ts";
 import { IconName, IconSize } from "#source/icons.ts";
-import { phaseTexts } from "#source/price-phase.ts";
-import { PriceSize } from "#source/price-size.ts";
 import { siteAddress } from "#source/site-address.ts";
 import { isProductionBuild } from "#source/site-url.ts";
 import {
@@ -198,20 +194,11 @@ const navigationItems = [
         </footer>
       </div>
       <aside aria-label={copy.text.mobileBarLabel} class="mobile-bar">
-        <div class="mobile-bar-inner">
-          <div class="mobile-deal">
-            <p class="mobile-label">
-              <PhaseText texts={phaseTexts.deadline} />
-            </p>
-            <Price size={PriceSize.MOBILE} />
-          </div>
-          <div class="mobile-buy">
-            <BuyButton
-              variant={ButtonVariant.COMPACT}
-              width={ButtonWidth.FULL}
-            />
-          </div>
-        </div>
+        <BuyButton
+          shouldShowPrice
+          variant={ButtonVariant.COMPACT}
+          width={ButtonWidth.FULL}
+        />
       </aside>
       <ExitOffer />
     </div>
@@ -310,28 +297,6 @@ const navigationItems = [
     @media (--tablet-screen) {
       display: none;
     }
-  }
-
-  .mobile-bar-inner {
-    align-items: center;
-    display: flex;
-    gap: 0.75rem;
-    justify-content: space-between;
-  }
-
-  .mobile-buy {
-    flex: 1;
-  }
-
-  .mobile-deal {
-    flex: 1;
-    line-height: 1.25;
-  }
-
-  .mobile-label {
-    color: var(--text-soft);
-    font-size: 0.75rem;
-    font-weight: 500;
   }
 
   .navigation-bar {

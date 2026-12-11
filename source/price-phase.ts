@@ -24,12 +24,6 @@ export const phaseTexts = {
     [PricePhase.OFFER]: copy.text.adventOffer,
     [PricePhase.REGULAR]: null,
   },
-  deadline: {
-    [PricePhase.LAST_DAY]: copy.text.deadlineLastDay,
-    [PricePhase.LAST_DAYS]: copy.text.deadlineLastDays,
-    [PricePhase.OFFER]: copy.text.untilDecember24,
-    [PricePhase.REGULAR]: copy.text.priceLabel,
-  },
   offerLabel: {
     [PricePhase.LAST_DAY]: copy.text.offerLabelLastDay,
     [PricePhase.LAST_DAYS]: copy.text.offerLabelLastDays,
