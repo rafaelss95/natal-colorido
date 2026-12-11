@@ -32,6 +32,8 @@ When a visual change is intended, run `npm run test:browser:update` on Ubuntu 24
 
 Cloudflare Workers Builds publishes the site with `wrangler.jsonc`, which serves the `dist` folder as static assets. The build command is `npm run build`. A push to `main` runs `npx wrangler deploy`. A push to any other branch runs `npx wrangler preview`, which creates a Preview and comments its URL on the pull request. Workers Builds uses the Wrangler version pinned in `package.json`, and `wrangler preview` needs 4.135.0 or later. No script in the repository calls Wrangler, so knip ignores it. Node comes from `.node-version`. After a build, `npx wrangler deploy --dry-run` checks the configuration without publishing.
 
+Links shared on WhatsApp, Instagram, and other apps show `public/share-image.jpg`, a 1200 by 630 capture of the hero without the header, price, and buttons. The share tags build absolute URLs from `site` in `astro.config.ts`, which is a placeholder until the production address is set.
+
 ## Commit subjects
 
 <!-- sort:commit-types -->

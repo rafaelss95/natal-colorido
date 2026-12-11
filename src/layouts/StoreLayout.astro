@@ -13,6 +13,10 @@ import { copy } from "#source/copy.ts";
 import { IconName, IconSize } from "#source/icons.ts";
 import { PriceSize } from "#source/price-size.ts";
 
+const SHARE_IMAGE_HEIGHT_IN_PIXELS = 630;
+const SHARE_IMAGE_WIDTH_IN_PIXELS = 1200;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const shareImageUrl = new URL("/share-image.jpg", Astro.site).href;
 const navigationItems = [
   { href: "/#paginas", label: copy.text.navigationPages, section: "paginas" },
   { href: "/#oferta", label: copy.text.navigationEbook, section: "oferta" },
@@ -34,6 +38,24 @@ const navigationItems = [
     <meta charset="UTF-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta content={copy.text.metaDescription} name="description" />
+    <meta content="website" property="og:type" />
+    <meta content="pt_BR" property="og:locale" />
+    <meta content={copy.text.ebookTitle} property="og:site_name" />
+    <meta content={copy.text.shareTitle} property="og:title" />
+    <meta content={copy.text.metaDescription} property="og:description" />
+    <meta content={pageUrl} property="og:url" />
+    <meta content={shareImageUrl} property="og:image" />
+    <meta content="image/jpeg" property="og:image:type" />
+    <meta
+      content={String(SHARE_IMAGE_WIDTH_IN_PIXELS)}
+      property="og:image:width"
+    />
+    <meta
+      content={String(SHARE_IMAGE_HEIGHT_IN_PIXELS)}
+      property="og:image:height"
+    />
+    <meta content={copy.text.shareImageAlt} property="og:image:alt" />
+    <meta content="summary_large_image" name="twitter:card" />
     <title>{copy.text.ebookTitle}</title>
     <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
     <link

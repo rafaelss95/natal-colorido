@@ -135,6 +135,9 @@ export const copy = {
     printSize: "A4",
     scarcity: "R$ 14,97 até 24 de dezembro. A partir do dia 25, o preço é R$ 19,90.",
     secondsUnit: "seg",
+    shareImageAlt:
+      "Capa do e-book Natal Colorido ao lado de páginas do Crispim e da Rubi para colorir",
+    shareTitle: "Natal Colorido, e-book para colorir",
     slideColorExample: "Exemplo colorido (inspiração)",
     slideCover: "Capa",
     stepChooseText: "Um e-book de Natal, pronto para colorir.",

@@ -11,6 +11,7 @@ export default defineConfig({
     "/natal/ebook": "/#oferta",
   },
   scopedStyleStrategy: "where",
+  site: "https://natal-colorido.example",
   vite: {
     css: {
       postcss: {
