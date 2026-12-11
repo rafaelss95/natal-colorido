@@ -15,8 +15,8 @@
   --cover-star-gold: #e8b54d;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --font-festive: Fraunces, Georgia, "Times New Roman", serif;
-  --font-sans: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-festive: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --paper-ink: #2e221c;
   --paper-white: #ffffff;
   --pending-background: #fffbeb;

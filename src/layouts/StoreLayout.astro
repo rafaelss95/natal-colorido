@@ -1,4 +1,8 @@
 ---
+import "@fontsource-variable/fraunces/opsz.css";
+import frauncesLatinUrl from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
+import "@fontsource-variable/geist/index.css";
+import geistLatinUrl from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 import "#styles/main.css";
 import BuyButton from "#components/BuyButton.astro";
 import Icon from "#components/Icon.astro";
@@ -31,16 +35,19 @@ const navigationItems = [
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta content={copy.text.metaDescription} name="description" />
     <title>{copy.text.ebookTitle}</title>
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
-    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&display=swap"
-      rel="stylesheet"
+      as="font"
+      crossorigin
+      href={frauncesLatinUrl}
+      rel="preload"
+      type="font/woff2"
     />
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
-      rel="stylesheet"
+      as="font"
+      crossorigin
+      href={geistLatinUrl}
+      rel="preload"
+      type="font/woff2"
     />
     <script is:inline>
       document.documentElement.dataset.enhanced = "";
