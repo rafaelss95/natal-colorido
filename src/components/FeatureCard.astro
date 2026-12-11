@@ -24,6 +24,7 @@ const { isHoverable = false, layout, text, title } = Astro.props;
     <p class="feature-card-title">{title}</p>
     <p class="feature-card-text">{text}</p>
   </div>
+  <slot name="detail" />
 </li>
 <style>
   .feature-card {
@@ -44,6 +45,10 @@ const { isHoverable = false, layout, text, title } = Astro.props;
     flex-direction: column;
     gap: 1rem;
     position: relative;
+  }
+
+  .feature-card-column .feature-card-body {
+    flex-grow: 1;
   }
 
   .feature-card-column .feature-card-text {
