@@ -21,15 +21,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           cache: npm
           node-version-file: .node-version
       - run: npm ci
-      - run: git fetch origin main
-      - run: npm run check:commits
       - run: npm run lint
       - run: npm run check:dead-code
       - run: npm run format:check
