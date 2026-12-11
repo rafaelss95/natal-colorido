@@ -1,8 +1,6 @@
 const MAXIMUM_DNS_LABEL_LENGTH = 63;
-const productionBranch = "main";
-const workerHost = "natal-colorido.espacocriativo.workers.dev";
 
-export function siteUrl(branch: string | null): string {
+export function siteUrl({ branch, productionBranch, workerHost }: SiteAddress): string {
   const productionUrl = `https://${workerHost}`;
   if (branch == null || branch === productionBranch) {
     return productionUrl;
@@ -18,3 +16,9 @@ export function siteUrl(branch: string | null): string {
   }
   return `https://${[label, ...domainParts].join(".")}`;
 }
+
+type SiteAddress = {
+  branch: string | null;
+  productionBranch: string;
+  workerHost: string;
+};

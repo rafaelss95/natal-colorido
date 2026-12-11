@@ -6,7 +6,7 @@ test("an internal href is root relative and a hash needs a page path or the skip
     '<a class="skip-link" href="#content"></a>',
     '<a href="#gifts"></a>',
     '<a href="/#gifts"></a>',
-    '<a href="/natal/#gifts"></a>',
+    '<a href="/loja/#gifts"></a>',
     '<a href="/#"></a>',
     '<a href="gifts"></a>',
     '<a href="/gifts"></a>',

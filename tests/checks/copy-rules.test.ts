@@ -5,7 +5,7 @@ import { copyProblems } from "#source/checks/copy-rules.ts";
 const root = "/repository";
 const copyText = [
   "export const copy = {",
-  "  pages: { home: { title: 'Natal Colorido' } },",
+  "  pages: { home: { title: 'Loja Exemplo' } },",
   "  text: {",
   "    giftHeading: 'Presentes',",
   "    lights_label: 'Luzes',",

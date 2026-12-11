@@ -4,6 +4,12 @@ import postcssCustomMedia from "postcss-custom-media";
 import postcssNesting from "postcss-nesting";
 import { siteUrl } from "#source/site-url.ts";
 
+const siteAddress = {
+  branch: process.env["WORKERS_CI_BRANCH"] ?? null,
+  productionBranch: "main",
+  workerHost: "natal-colorido.espacocriativo.workers.dev",
+};
+
 export default defineConfig({
   devToolbar: { enabled: false },
   output: "static",
@@ -12,7 +18,7 @@ export default defineConfig({
     "/natal/ebook": "/#oferta",
   },
   scopedStyleStrategy: "where",
-  site: siteUrl(process.env["WORKERS_CI_BRANCH"] ?? null),
+  site: siteUrl(siteAddress),
   vite: {
     css: {
       postcss: {
