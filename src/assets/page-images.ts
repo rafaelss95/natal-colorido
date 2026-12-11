@@ -27,10 +27,12 @@ import gingerbreadHouseColorSample from "#assets/samples/gingerbread-house-color
 import gingerbreadHouseLineSample from "#assets/samples/gingerbread-house.webp";
 import sleighColorSample from "#assets/samples/sleigh-color.webp";
 import sleighLineSample from "#assets/samples/sleigh.webp";
+import trainColorSample from "#assets/samples/train-color.webp";
 import treeFriendsColorSample from "#assets/samples/tree-friends-color.webp";
 import treeFriendsLineSample from "#assets/samples/tree-friends.webp";
 import { PageImage, SamplePage } from "#source/ebook.ts";
 
+export const colorExampleImage: ImageMetadata = trainColorSample;
 export const pageImages: Readonly<Record<PageImage, PageImageSet>> = {
   [PageImage.COCOA]: { color: cocoaColor, line: cocoaLine },
   [PageImage.CRISPIM]: { color: crispimColor, line: crispimLine },

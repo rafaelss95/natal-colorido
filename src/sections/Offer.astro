@@ -1,5 +1,5 @@
 ---
-import { sampleImages } from "#assets/page-images.ts";
+import { colorExampleImage, sampleImages } from "#assets/page-images.ts";
 import BuyButton from "#components/BuyButton.astro";
 import CompareAtPrice from "#components/CompareAtPrice.astro";
 import DiscountSeal from "#components/DiscountSeal.astro";
@@ -39,7 +39,7 @@ const slides: ReadonlyArray<Slide> = [
   })),
   [
     {
-      image: sampleImages[SamplePage.GINGERBREAD_HOUSE].color,
+      image: colorExampleImage,
       label: copy.text.slideColorExample,
     },
   ],

@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { pageImages } from "#assets/page-images.ts";
+import LogoMark from "#components/LogoMark.astro";
 import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
 import { copy } from "#source/copy.ts";
 import { PageImage } from "#source/ebook.ts";
@@ -11,9 +12,9 @@ const LARGE_STAR_OUTER_RADIUS_IN_PIXELS = 6;
 const SMALL_STAR_INNER_RADIUS_IN_PIXELS = 1.6;
 const SMALL_STAR_OUTER_RADIUS_IN_PIXELS = 4;
 const stars = [
-  { centerX: 40, centerY: 150, isSmall: false },
+  { centerX: 206, centerY: 98, isSmall: false },
   { centerX: 262, centerY: 124, isSmall: true },
-  { centerX: 150, centerY: 168, isSmall: false },
+  { centerX: 24, centerY: 196, isSmall: false },
   { centerX: 222, centerY: 196, isSmall: true },
   { centerX: 86, centerY: 200, isSmall: false },
   { centerX: 258, centerY: 78, isSmall: true },
@@ -43,7 +44,10 @@ const stars = [
       <p class="cover-kicker">{copy.text.coverKicker}</p>
       <span class="cover-badge">{copy.text.coverBadge}</span>
     </div>
-    <p class="cover-title">{copy.text.ebookTitle}</p>
+    <p class="cover-title">
+      <LogoMark />
+      {copy.text.ebookTitle}
+    </p>
     <p class="cover-lead">{copy.text.coverLead}</p>
   </div>
   <div class="cover-cards">
@@ -160,11 +164,13 @@ const stars = [
   }
 
   .cover-title {
+    --logo-font-size: clamp(0.5625rem, 13cqw, 2.75rem);
     font-family: var(--font-festive);
-    font-size: clamp(0.5625rem, 13cqw, 2.75rem);
+    font-size: var(--logo-font-size);
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 0.95;
+    position: relative;
   }
 
   .cover-top {
@@ -184,6 +190,7 @@ const stars = [
     display: flex;
     gap: 0.5rem;
     justify-content: space-between;
+    padding-bottom: 7cqw;
   }
 
   .ebook-cover {
