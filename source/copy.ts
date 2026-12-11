@@ -9,6 +9,9 @@ export const copy = {
     adventText: "A grade marca os 24 dias. A criança pinta uma página e risca o dia.",
     adventTitle: "Um desenho por dia",
     ageRange: "Crianças de 2 a 8 anos",
+    benefitCastText:
+      "Crispim, Rubi, Algodão e mais 16 amigos com nome, como o ursinho Mel e o pinguim Picolé.",
+    benefitCastTitle: "Uma turma com nome",
     benefitHomeText: "A criança pinta. Você fica por perto, sem montar brinquedo nem sair de casa.",
     benefitHomeTitle: "Tarde ocupada em casa",
     benefitTableText: "Uma página por vez. Lápis na mão, nas férias ou na véspera.",
@@ -16,8 +19,6 @@ export const copy = {
     benefitTabletText:
       "Abra o livro num app de desenho e use a caneta. Também funciona no celular.",
     benefitTabletTitle: "No tablet",
-    benefitTrioText: "Crispim, o Papai Noel. Rubi, a rena. Algodão, o boneco de neve.",
-    benefitTrioTitle: "Os três que a criança reconhece",
     buyFullTitle: "Quero meu livro digital",
     buyShortTitle: "Quero o livro",
     christmasOfferLabel: "Oferta de Natal",
@@ -119,8 +120,8 @@ export const copy = {
     offerLabelLastDay: "Último dia da oferta",
     offerLabelLastDays: "Últimos dias da oferta",
     offerSubtitle:
-      "Livro de colorir com Crispim, a rena Rubi, o boneco Algodão e muito aconchego de Natal.",
-    pageGingerbreadHouse: "Casinha de biscoito",
+      "Livro de colorir com Crispim, a rena Rubi, o boneco Algodão e mais 16 amigos de Natal.",
+    pageGingerbreadHouse: "A casinha do Gengibrinho",
     pageSleigh: "Crispim e Rubi no trenó",
     pageTitle: "Natal Colorido: livro de colorir de Natal em PDF",
     pageTreeFriends: "Rubi e Algodão na árvore",
