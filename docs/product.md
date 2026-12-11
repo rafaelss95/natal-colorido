@@ -15,23 +15,23 @@ Parents and relatives of children from 2 to 8 who want a cheap activity for the 
 ## Product
 
 - 12 coloring pages in one PDF, sized for A4 paper
-- The child colors on paper printed at home, or on a tablet or phone in a drawing app
+- The child colors on paper from any printer, or on a tablet or phone in a drawing app
 - Three recurring characters: Santa (Crispim), the reindeer (Rubi), and the snowman
 - R$ 14,97 until December 24, then R$ 19,90
 - Kiwify sends an email with the access button, and the PDF stays in the buyer area with no time limit
 - 7 day money back guarantee
-- Pix pays at once, so the book arrives right away
-- One page is free to download before buying
+- Pix, credit card, or boleto, as the checkout offers. Pix and card arrive right away, and a boleto takes up to 3 business days to clear
+- One page is free to download from the exit offer
 
 ## Page
 
 The sections run in this order.
 
 1. Hero with the title, the price, and the buy button
-2. Pages, a book that turns through six marked samples, with zoom, a switch between line art and colored pages, and the free page download
+2. Pages, a grid of three marked samples with zoom, a switch between line art and colored pages, and a card with the remaining page count and a buy button
 3. Advent grid, one drawing a day for the 24 days of December
 4. Who it is for
-5. Offer with the details, the price, the buy button, and the guarantee and Pix notes
+5. Offer with the details, the price, the buy button, and the guarantee and delivery notes
 6. How it works, from buying to coloring
 7. Questions about format, delivery, printing, tablets, apps, page count, access time, price, and the guarantee
 8. Final call with the countdown to Christmas, the buy button, and a link to share the site on WhatsApp
@@ -49,7 +49,8 @@ The sections run in this order.
 
 - Urgency comes only from the real December 24 deadline
 - No invented reviews, ratings, buyer counts, or photos of children
-- The guarantee and the Pix delivery are stated next to the buy button
+- The guarantee and the instant delivery are stated next to the buy button
+- Only the privacy page names Kiwify, since it says who handles the payment data
 
 ### Exit offer
 
@@ -74,8 +75,6 @@ The sections run in this order.
 ## Open items
 
 - The real Kiwify checkout link, since the site still points to a placeholder
-- The payment methods to list in the offer
-- Whether Pix is turned on in Kiwify
 - The order bump, Christmas cards to color, set up in the Kiwify checkout
 - Whether to collect leads with a free Kiwify product
 - When to merge to `main` and publish

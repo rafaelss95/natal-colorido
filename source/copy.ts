@@ -19,6 +19,7 @@ export const copy = {
     benefitTrioText: "Crispim, o Papai Noel. Rubi, a rena. Algodão, o boneco de neve.",
     benefitTrioTitle: "Os três que a criança reconhece",
     buyFullTitle: "Quero meu livro digital",
+    buyShortTitle: "Quero o livro",
     christmasOfferLabel: "Oferta de Natal",
     coloringSceneLabel:
       "Ilustração de uma página impressa sendo pintada com giz de cera, ao lado de um tablet com outra página colorida",
@@ -31,7 +32,7 @@ export const copy = {
     deadlineLastDay: "Só até hoje",
     deadlineLastDays: "Últimos dias",
     deliveryMethod:
-      "A Kiwify envia um e-mail com o botão de acesso, e o PDF fica na sua área de compras.",
+      "Você recebe um e-mail com o botão de acesso, e o PDF fica na sua área de compras.",
     detailAccess: "Acesso ao download",
     detailAgeRange: "Faixa etária",
     detailDelivery: "Como chega",
@@ -58,21 +59,23 @@ export const copy = {
     faqContactLead: "Para pedir ajuda ou o cancelamento, escreva para",
     faqEyebrow: "Dúvidas",
     faqFormatAnswer:
-      "É um PDF. Depois que o pagamento é confirmado, a Kiwify manda um e-mail com o botão de acesso, e o arquivo fica na sua área de compras, sem prazo para baixar de novo.",
+      "É um PDF. Depois que o pagamento é confirmado, você recebe um e-mail com o botão de acesso, e o arquivo fica na sua área de compras, sem prazo para baixar de novo.",
     faqFormatQuestion: "Como recebo o livro?",
     faqGiftAnswer: "Pode. Depois da compra, mande o PDF para a família que vai ganhar o presente.",
     faqGiftQuestion: "Posso dar de presente?",
     faqGuaranteeAnswer:
-      "Você tem 7 dias para pedir o dinheiro de volta pela Kiwify, sem precisar explicar o motivo.",
+      "Você tem 7 dias para pedir o dinheiro de volta, sem precisar explicar o motivo.",
     faqGuaranteeQuestion: "E se eu não gostar ou precisar de ajuda?",
     faqPageCountAnswer:
       "São {count} páginas, só com o contorno, prontas para pintar em qualquer ordem. As versões coloridas do site são ideias de cores.",
     faqPageCountQuestion: "Quantas páginas tem e como elas vêm?",
     faqPaymentLead: ". Formas de pagamento:",
+    faqPaymentTiming:
+      ". No Pix e no cartão, o livro chega na hora. No boleto, chega quando o pagamento compensar, em até 3 dias úteis.",
     faqPriceQuestion: "Quanto custa e como posso pagar?",
     faqPriceUntil: "até 24 de dezembro. A partir do dia 25,",
     faqPrintAnswer:
-      "Em folha A4, na impressora de casa ou numa papelaria: é só levar o PDF no celular. Imprima quantas vezes quiser e só as páginas que a criança escolher. Sulfite comum serve para lápis de cor e giz de cera. Para canetinha ou guache, use papel de 120 g ou mais.",
+      "Em qualquer impressora, em folha A4. Imprima quantas vezes quiser e só as páginas que a criança escolher. Sulfite comum serve para lápis de cor e giz de cera. Para canetinha ou guache, use papel de 120 g ou mais.",
     faqPrintQuestion: "Como imprimo as páginas?",
     faqScreenAnswer:
       "Dá. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. Para só ver as páginas, o leitor de PDF do aparelho já basta.",
@@ -82,15 +85,14 @@ export const copy = {
     finalText: "Crispim, Rubi, Algodão e muito aconchego para colorir do seu jeito.",
     finalTitle: "Um Natal para colorir, no seu tempo",
     footerText:
-      "Livro de colorir 100% digital: baixe, imprima em casa ou numa papelaria, ou pinte em um dispositivo compatível.",
+      "Livro de colorir 100% digital: baixe, imprima ou pinte em um dispositivo compatível.",
     forWhomEyebrow: "Para quem compra",
     forWhomTitle: "Para colorir em casa",
     freePageFileName: "natal-colorido-pagina-gratis.pdf",
     freePageLabel: "Baixar uma página grátis",
-    freePageTitle: "Página grátis",
     guaranteeNote: "Garantia de 7 dias: se não gostar, devolvemos seu dinheiro.",
     heroLead:
-      "Crispim é o Papai Noel, Rubi é a rena e Algodão é o boneco de neve. Você baixa o livro, imprime em casa ou na papelaria, ou abre no tablet.",
+      "Crispim é o Papai Noel, Rubi é a rena e Algodão é o boneco de neve. Você baixa o livro, imprime ou abre no tablet.",
     heroSeeDrawings: "Ver os desenhos",
     heroTitle: "O Natal de Crispim, Rubi e Algodão para",
     heroTitleAccent: "colorir",
@@ -100,7 +102,7 @@ export const copy = {
       "Nada segue pelos Correios. O arquivo fica no seu celular, computador ou tablet.",
     howItWorksTitle: "Do livro digital até a folha",
     metaDescription:
-      "Natal Colorido: livro de colorir de Natal em PDF para imprimir em casa ou na papelaria. R$ 14,97 até 24 de dezembro. Preço cheio R$ 19,90.",
+      "Natal Colorido: livro de colorir de Natal em PDF para imprimir. R$ 14,97 até 24 de dezembro. Preço cheio R$ 19,90.",
     minutesUnit: "min",
     mobileBarLabel: "Comprar o livro",
     navigationBook: "O livro",
@@ -112,16 +114,14 @@ export const copy = {
     offerLabelLastDays: "Últimos dias da oferta",
     offerSubtitle:
       "Livro de colorir com Crispim, a rena Rubi, o boneco Algodão e muito aconchego de Natal.",
-    pageCrispim: "Crispim, o Papai Noel",
-    pageElf: "Duende com bengala doce",
-    pageNativity: "Presépio",
     pageSleigh: "Crispim e Rubi no trenó",
     pageSnowman: "Algodão, o boneco de neve",
     pageTitle: "Natal Colorido: livro de colorir de Natal em PDF",
     pageTree: "Árvore com presentes",
     paintOnScreen: "Pinte na tela",
     paintedDayLabel: "Dia {day}, já pintado",
-    paymentPix: "Pix",
+    paymentMethods: "Pix, cartão de crédito ou boleto",
+    paymentNote: "Pague no Pix ou no cartão e receba o livro na hora.",
     pendingAccess: "prazo de acesso",
     pendingAgeRange: "faixa etária",
     pendingCheckout: "link de pagamento (checkout)",
@@ -132,7 +132,6 @@ export const copy = {
     perkDownload: "Livro digital pronto para baixar",
     perkPrint: "Imprima quantas vezes quiser, para toda a família",
     perkScreen: "Ou pinte na tela, em um dispositivo compatível",
-    pixNote: "Pague no Pix e receba o livro na hora.",
     previewColorTab: "Colorido (inspiração)",
     previewLineTab: "Preto e branco",
     previewModeLabel: "Modo de prévia",
@@ -146,7 +145,7 @@ export const copy = {
     priceNoteLastDay: "só até hoje",
     priceNoteLastDays: "só até 24 de dezembro",
     pricePerPage: "Dá {price} por desenho.",
-    printAtHome: "Imprima onde quiser",
+    printPages: "Imprima as páginas",
     printSize: "A4",
     privacyBackLabel: "Voltar para o livro",
     privacyDescription:
@@ -174,7 +173,6 @@ export const copy = {
     privacyVisitsTitle: "Contagem de visitas",
     sampleNote:
       "Você está vendo {sampleCount} das {pageCount} páginas, em tamanho reduzido. Abra uma página para ver maior.",
-    samplesMoreBuy: "Quero o livro",
     samplesMoreCount: "+{count}",
     samplesMoreText: "desenhos esperando no livro completo",
     scarcity: "R$ 14,97 até 24 de dezembro. A partir do dia 25, o preço é R$ 19,90.",
@@ -194,9 +192,8 @@ export const copy = {
     stepDownloadText: "O livro fica disponível para você baixar.",
     stepDownloadTitle: "Baixe o arquivo",
     stepLabel: "Passo {number}",
-    stepPrintText:
-      "Na impressora de casa ou numa papelaria, só as páginas que a criança for pintar.",
-    stepPrintTitle: "Imprima onde quiser",
+    stepPrintText: "Na impressora, só as páginas que a criança for pintar.",
+    stepPrintTitle: "Imprima as páginas",
     stepScreenText: "Pinte no tablet ou no celular, com a caneta.",
     stepScreenTitle: "Ou pinte na tela",
     themeDarkLabel: "Usar tema escuro",
