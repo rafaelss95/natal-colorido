@@ -1,5 +1,6 @@
 export enum IconName {
   ARROW_DOWN = "arrow-down",
+  ARROW_RIGHT = "arrow-right",
   CHECK = "check",
   CHEVRON_DOWN = "chevron-down",
   CLOSE = "close",
@@ -27,6 +28,7 @@ export enum IconSize {
 
 export const iconMarkup: Readonly<Record<IconName, string>> = {
   [IconName.ARROW_DOWN]: '<path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path>',
+  [IconName.ARROW_RIGHT]: '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>',
   [IconName.CHECK]: '<path d="M20 6 9 17l-5-5"></path>',
   [IconName.CHEVRON_DOWN]: '<path d="m6 9 6 6 6-6"></path>',
   [IconName.CLOSE]: '<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>',
