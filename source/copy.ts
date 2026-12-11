@@ -162,7 +162,7 @@ export const copy = {
     printSize: "A4",
     privacyBackLabel: "Voltar para o livro",
     privacyDescription:
-      "Como o Natal Colorido trata seus dados: contagem de visitas sem cookies, compra pela Kiwify e contato por e-mail.",
+      "Como o Natal Colorido trata seus dados: contagem de visitas sem cookies, compra pela Kirvano e contato por e-mail.",
     privacyDeviceText:
       "O navegador guarda o tema que você escolheu, claro ou escuro, e se o aviso de saída já apareceu. Essas informações não saem do seu aparelho.",
     privacyDeviceTitle: "O que fica no seu aparelho",
@@ -170,11 +170,11 @@ export const copy = {
       "Esta página explica quais dados o site do Natal Colorido usa e por quê. O site não tem cadastro nem formulário.",
     privacyLink: "Política de privacidade",
     privacyLinksText:
-      "Os botões de compra avisam à Kiwify que a pessoa veio do site e de qual campanha, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam.",
+      "Os botões de compra avisam à Kirvano que a pessoa veio do site e de qual campanha, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam.",
     privacyLinksTitle: "Origem das vendas",
     privacyPageTitle: "Política de privacidade | Natal Colorido",
     privacyPurchaseText:
-      "A compra acontece na Kiwify, que trata nome, e-mail e pagamento conforme a política de privacidade dela. A Kiwify nos repassa o nome e o e-mail de quem compra, para entregar o livro e dar suporte.",
+      "A compra acontece na Kirvano, que trata nome, e-mail e pagamento conforme a política de privacidade dela. A Kirvano nos repassa o nome e o e-mail de quem compra, para entregar o livro e dar suporte.",
     privacyPurchaseTitle: "Compra e entrega",
     privacyRightsLead:
       "Pela Lei Geral de Proteção de Dados, você pode pedir acesso, correção ou exclusão dos seus dados. Escreva para",

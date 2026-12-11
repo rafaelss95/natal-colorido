@@ -6,16 +6,20 @@ export function isProductionBuild({ branch, productionBranch }: SiteAddress): bo
   return branch === productionBranch;
 }
 
-export function siteUrl({ branch, productionBranch, workerHost }: SiteAddress): string {
-  const productionUrl = `https://${workerHost}`;
+export function productionUrl({ productionHost }: SiteAddress): string {
+  return `https://${productionHost}`;
+}
+
+export function siteUrl(address: SiteAddress): string {
+  const { branch, productionBranch, workerHost } = address;
   if (branch == null || branch === productionBranch) {
-    return productionUrl;
+    return productionUrl(address);
   }
   const previewName = slug(branch);
   const [workerName = "", ...domainParts] = workerHost.split(".");
   const label = `${previewName}-${workerName}`;
   if (previewName.length === 0 || label.length > MAXIMUM_DNS_LABEL_LENGTH) {
-    return productionUrl;
+    return productionUrl(address);
   }
   return `https://${[label, ...domainParts].join(".")}`;
 }
@@ -23,5 +27,6 @@ export function siteUrl({ branch, productionBranch, workerHost }: SiteAddress): 
 export type SiteAddress = {
   branch: string | null;
   productionBranch: string;
+  productionHost: string;
   workerHost: string;
 };

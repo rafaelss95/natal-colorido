@@ -1,6 +1,6 @@
 # Artwork
 
-The original book stays out of this repository. That covers the page artwork in full quality, the drawing and tracing sources, and the PDF that Kiwify delivers to buyers. The owner keeps them, so anyone who opens the repository or the site cannot rebuild the book.
+The original book stays out of this repository. That covers the page artwork in full quality, the drawing and tracing sources, and the PDF that Kirvano delivers to buyers. The owner keeps them, so anyone who opens the repository or the site cannot rebuild the book.
 
 The site ships only copies made from those originals.
 

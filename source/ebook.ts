@@ -30,7 +30,7 @@ export const samplePages = [
 
 export const ebook: Ebook = {
   accessPeriod: copy.text.accessPeriod,
-  checkoutUrl: "https://pay.kiwify.com.br/",
+  checkoutUrl: "https://pay.kirvano.com/",
   deliveryMethod: copy.text.deliveryMethod,
   offerPriceInCents: 1497,
   pageCount: BOOK_PAGE_COUNT,
