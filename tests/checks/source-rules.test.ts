@@ -12,7 +12,11 @@ const writtenRulePaths = [
   "AGENTS.md",
   "README.md",
   "docs/coding-standards.md",
+  "docs/conversion.md",
+  "docs/deploy.md",
   "docs/lint-exceptions.md",
+  "docs/product.md",
+  "docs/testing.md",
 ] as const;
 
 test(

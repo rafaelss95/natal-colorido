@@ -148,7 +148,22 @@ Oxlint sets `correctness`, `suspicious`, `perf`, `pedantic`, and `style` to erro
 
 Pin every direct dependency to an exact version in `package.json`. A range such as `^1.2.3` fails the check. Commit `package-lock.json`.
 
-Commit subjects follow Conventional Commits. The allowed types are listed in the README.
+Commit subjects follow Conventional Commits with one of these types.
+
+<!-- sort:commit-types -->
+
+- build
+- ci
+- docs
+- feat
+- fix
+- perf
+- refactor
+- revert
+- style
+- test
+
+<!-- /sort:commit-types -->
 
 ## Automated checks
 

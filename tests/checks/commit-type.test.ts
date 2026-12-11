@@ -16,18 +16,18 @@ test("a subject without an allowed type is rejected", () => {
   expect(isConventionalCommitSubject("Add the snow globe")).toBe(false);
 });
 
-test("the readme lists every commit type", () => {
-  const readme = readFileSync(join(repositoryRoot(), "README.md"), "utf8");
-  expect(commitTypeList(readme)).toEqual(commitTypeTokens().toSorted());
+test("the coding standards list every commit type", () => {
+  const standards = readFileSync(join(repositoryRoot(), "docs/coding-standards.md"), "utf8");
+  expect(commitTypeList(standards)).toEqual(commitTypeTokens().toSorted());
 });
 
 const LIST_MARKER_LENGTH = 2;
 
-function commitTypeList(readme: string): ReadonlyArray<string> {
-  const start = readme.indexOf("<!-- sort:commit-types -->");
-  const end = readme.indexOf("<!-- /sort:commit-types -->");
+function commitTypeList(text: string): ReadonlyArray<string> {
+  const start = text.indexOf("<!-- sort:commit-types -->");
+  const end = text.indexOf("<!-- /sort:commit-types -->");
   const items: string[] = [];
-  for (const line of readme.slice(start, end).split("\n")) {
+  for (const line of text.slice(start, end).split("\n")) {
     if (!line.startsWith("- ")) {
       continue;
     }
