@@ -1,13 +1,13 @@
 ---
 import Icon from "#components/Icon.astro";
-import PhaseText from "#components/PhaseText.astro";
+import Price from "#components/Price.astro";
 import { ButtonVariant } from "#source/button-variant.ts";
 import { ButtonWidth } from "#source/button-width.ts";
 import { checkoutLink } from "#source/checkout-link.ts";
 import { copy } from "#source/copy.ts";
 import { ebook } from "#source/ebook.ts";
 import { IconName, IconSize } from "#source/icons.ts";
-import { phaseTexts } from "#source/price-phase.ts";
+import { PriceSize } from "#source/price-size.ts";
 
 type Props = {
   label?: string;
@@ -28,7 +28,7 @@ const href =
     <span class="buy-text">
       <span class="buy-title">{copy.text.buyFullTitle}</span>
       <span class="buy-subtitle">
-        <PhaseText texts={phaseTexts.price} />
+        <Price size={PriceSize.BAR} />
       </span>
     </span>
     <span class="buy-arrow">

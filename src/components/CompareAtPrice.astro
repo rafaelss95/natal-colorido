@@ -19,6 +19,11 @@ const { size } = Astro.props;
     white-space: nowrap;
   }
 
+  .compare-at-price-bar {
+    color: color-mix(in oklab, var(--paper-white) 72%, transparent);
+    font-size: 0.8125rem;
+  }
+
   .compare-at-price-final {
     color: color-mix(in oklab, var(--snow) 65%, transparent);
     font-size: 1rem;
@@ -26,10 +31,6 @@ const { size } = Astro.props;
 
   .compare-at-price-hero {
     font-size: 1.125rem;
-  }
-
-  .compare-at-price-mobile {
-    font-size: 0.8125rem;
   }
 
   .compare-at-price-offer {
