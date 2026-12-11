@@ -1,0 +1,1 @@
+export const ART_IMAGE_QUALITY_PERCENT = 70;

@@ -11,6 +11,7 @@ import Logo from "#components/Logo.astro";
 import PhaseText from "#components/PhaseText.astro";
 import Price from "#components/Price.astro";
 import { ButtonVariant } from "#source/button-variant.ts";
+import { ButtonWidth } from "#source/button-width.ts";
 import { copy } from "#source/copy.ts";
 import { IconName, IconSize } from "#source/icons.ts";
 import { phaseTexts } from "#source/price-phase.ts";
@@ -192,7 +193,12 @@ const navigationItems = [
             </p>
             <Price size={PriceSize.MOBILE} />
           </div>
-          <BuyButton variant={ButtonVariant.COMPACT} />
+          <div class="mobile-buy">
+            <BuyButton
+              variant={ButtonVariant.COMPACT}
+              width={ButtonWidth.FULL}
+            />
+          </div>
         </div>
       </aside>
       <ExitOffer />
@@ -274,6 +280,11 @@ const navigationItems = [
     display: flex;
     gap: 0.75rem;
     justify-content: space-between;
+  }
+
+  .mobile-buy {
+    flex: 1;
+    max-width: 18rem;
   }
 
   .mobile-deal {

@@ -11,6 +11,7 @@ const writtenRulePaths = [
   ".github/pull_request_template.md",
   "AGENTS.md",
   "README.md",
+  "docs/artwork.md",
   "docs/coding-standards.md",
   "docs/conversion.md",
   "docs/deploy.md",

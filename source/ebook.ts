@@ -1,5 +1,14 @@
 import { copy } from "#source/copy.ts";
 
+export enum SamplePage {
+  CRISPIM = "crispim",
+  ELF = "elf",
+  NATIVITY = "nativity",
+  SLEIGH = "sleigh",
+  SNOWMAN = "snowman",
+  TREE = "tree",
+}
+
 export enum PageImage {
   COCOA = "cocoa",
   CRISPIM = "crispim",
@@ -15,27 +24,22 @@ export enum PageImage {
   WREATH = "wreath",
 }
 
-export const previewPages = [
-  { image: PageImage.CRISPIM, title: copy.text.pageCrispim },
-  { image: PageImage.SLEIGH, title: copy.text.pageSleigh },
-  { image: PageImage.RUBI, title: copy.text.pageRubi },
-  { image: PageImage.ELF, title: copy.text.pageElf },
-  { image: PageImage.DOWNHILL, title: copy.text.pageDownhill },
-  { image: PageImage.NATIVITY, title: copy.text.pageNativity },
-  { image: PageImage.SNOWMAN, title: copy.text.pageSnowman },
-  { image: PageImage.COCOA, title: copy.text.pageCocoa },
-  { image: PageImage.STOCKING, title: copy.text.pageStocking },
-  { image: PageImage.WREATH, title: copy.text.pageWreath },
-  { image: PageImage.ORNAMENT, title: copy.text.pageOrnament },
-  { image: PageImage.TREE, title: copy.text.pageTree },
-] as const satisfies ReadonlyArray<PreviewPage>;
+const BOOK_PAGE_COUNT = 12;
+export const samplePages = [
+  { image: SamplePage.CRISPIM, title: copy.text.pageCrispim },
+  { image: SamplePage.SLEIGH, title: copy.text.pageSleigh },
+  { image: SamplePage.ELF, title: copy.text.pageElf },
+  { image: SamplePage.NATIVITY, title: copy.text.pageNativity },
+  { image: SamplePage.SNOWMAN, title: copy.text.pageSnowman },
+  { image: SamplePage.TREE, title: copy.text.pageTree },
+] as const satisfies ReadonlyArray<SamplePageEntry>;
 
 export const ebook: Ebook = {
   accessPeriod: copy.text.accessPeriod,
   checkoutUrl: "https://pay.kiwify.com.br/",
   deliveryMethod: copy.text.deliveryMethod,
   offerPriceInCents: 1497,
-  pageCount: previewPages.length,
+  pageCount: BOOK_PAGE_COUNT,
   paymentMethods: copy.text.paymentPix,
   printSize: copy.text.printSize,
   regularPriceInCents: 1990,
@@ -54,7 +58,7 @@ export type Ebook = {
   supportEmail: string;
 };
 
-export type PreviewPage = {
-  image: PageImage;
+export type SamplePageEntry = {
+  image: SamplePage;
   title: string;
 };

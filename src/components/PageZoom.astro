@@ -1,0 +1,188 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import Icon from "#components/Icon.astro";
+import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
+import { copy, formatCopyText } from "#source/copy.ts";
+import { IconName, IconSize } from "#source/icons.ts";
+
+type Props = {
+  color: ImageMetadata;
+  line: ImageMetadata;
+  name: string;
+  title: string;
+};
+
+const { color, line, name, title } = Astro.props;
+const dialogId = `page-zoom-${name}`;
+const titleId = `${dialogId}-title`;
+---
+<button
+  aria-controls={dialogId}
+  aria-label={formatCopyText(copy.text.zoomPageLabel, { title })}
+  class="page-zoom"
+  data-part="page-zoom"
+  type="button"
+>
+  <span class="page-zoom-badge">
+    <Icon name={IconName.ZOOM_IN} size={IconSize.MEDIUM} />
+  </span>
+</button>
+<dialog
+  aria-labelledby={titleId}
+  class="zoom-dialog"
+  data-part="page-zoom-dialog"
+  id={dialogId}
+>
+  <div class="zoom-body">
+    <div class="zoom-header">
+      <h3 class="zoom-title" id={titleId}>
+        {title}
+      </h3>
+      <button
+        aria-label={copy.text.zoomCloseLabel}
+        class="zoom-close"
+        data-part="page-zoom-close"
+        title={copy.text.zoomCloseLabel}
+        type="button"
+      >
+        <Icon name={IconName.CLOSE} size={IconSize.LARGE} />
+      </button>
+    </div>
+    <div class="zoom-art">
+      <Image
+        alt={title}
+        class="zoom-image zoom-line"
+        loading="lazy"
+        quality={ART_IMAGE_QUALITY_PERCENT}
+        src={line}
+      />
+      <Image
+        alt={title}
+        class="zoom-image zoom-color"
+        loading="lazy"
+        quality={ART_IMAGE_QUALITY_PERCENT}
+        src={color}
+      />
+    </div>
+    <p class="zoom-note">{copy.text.zoomNote}</p>
+  </div>
+</dialog>
+<script>
+  import "#scripts/page-zoom.ts";
+</script>
+<style>
+  .page-zoom {
+    cursor: zoom-in;
+    inset: 0;
+    position: absolute;
+  }
+
+  .page-zoom-badge {
+    align-items: center;
+    background-color: var(--card-background);
+    border-radius: 624.9375rem;
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    color: var(--text);
+    display: flex;
+    height: 2rem;
+    inset: auto 0.25rem 0.25rem auto;
+    justify-content: center;
+    position: absolute;
+    transition: background-color 0.15s var(--ease-standard);
+    width: 2rem;
+  }
+
+  .page-zoom:hover .page-zoom-badge {
+    @media (hover: hover) {
+      background-color: var(--pine-soft);
+    }
+  }
+
+  .zoom-art {
+    display: flex;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .zoom-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: calc(100dvh - 2rem);
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .zoom-close {
+    align-items: center;
+    border-radius: 624.9375rem;
+    color: var(--text-soft);
+    display: flex;
+    flex-shrink: 0;
+    height: 2.5rem;
+    justify-content: center;
+    transition: background-color 0.15s var(--ease-standard);
+    width: 2.5rem;
+  }
+
+  .zoom-close:hover {
+    @media (hover: hover) {
+      background-color: var(--pine-soft);
+    }
+  }
+
+  .zoom-color {
+    display: none;
+  }
+
+  .zoom-dialog {
+    background-color: var(--card-background);
+    border-radius: 1.25rem;
+    box-shadow: 0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 0.35);
+    color: var(--text);
+    inset: 50% auto auto 50%;
+    max-width: calc(100% - 2rem);
+    position: fixed;
+    translate: -50% -50%;
+    width: 36rem;
+  }
+
+  .zoom-dialog::backdrop {
+    background-color: color-mix(in oklab, var(--pine-dark) 70%, transparent);
+  }
+
+  .zoom-header {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+
+  .zoom-image {
+    height: auto;
+    max-height: calc(100dvh - 10rem);
+    object-fit: contain;
+    width: 100%;
+  }
+
+  .zoom-note {
+    color: var(--text-soft);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .zoom-title {
+    color: var(--text);
+    font-family: var(--font-festive);
+    font-size: 1.25rem;
+  }
+
+  :global([data-mode="color"]) .zoom-color {
+    display: block;
+  }
+
+  :global([data-mode="color"]) .zoom-line {
+    display: none;
+  }
+</style>

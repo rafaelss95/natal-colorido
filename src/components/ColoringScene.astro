@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { pageImages } from "#assets/page-images.ts";
+import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
 import { copy } from "#source/copy.ts";
 import { PageImage } from "#source/ebook.ts";
 
@@ -13,13 +14,15 @@ const crayons = ["cranberry", "gold", "pine", "sky"] as const;
       alt=""
       class="scene-page"
       loading="lazy"
-      src={pageImages[PageImage.RUBI].line}
+      quality={ART_IMAGE_QUALITY_PERCENT}
+      src={pageImages[PageImage.DOWNHILL].line}
     />
     <Image
       alt=""
       class="scene-page scene-page-color"
       loading="lazy"
-      src={pageImages[PageImage.RUBI].color}
+      quality={ART_IMAGE_QUALITY_PERCENT}
+      src={pageImages[PageImage.DOWNHILL].color}
     />
   </div>
   <div class="scene-tablet">
@@ -28,7 +31,8 @@ const crayons = ["cranberry", "gold", "pine", "sky"] as const;
         alt=""
         class="scene-page"
         loading="lazy"
-        src={pageImages[PageImage.CRISPIM].color}
+        quality={ART_IMAGE_QUALITY_PERCENT}
+        src={pageImages[PageImage.STOCKING].color}
       />
     </div>
   </div>

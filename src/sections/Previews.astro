@@ -1,10 +1,12 @@
 ---
 import { Image } from "astro:assets";
-import { pageImages } from "#assets/page-images.ts";
+import { sampleImages } from "#assets/page-images.ts";
 import Icon from "#components/Icon.astro";
+import PageZoom from "#components/PageZoom.astro";
 import SectionHeading from "#components/SectionHeading.astro";
-import { copy } from "#source/copy.ts";
-import { previewPages } from "#source/ebook.ts";
+import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
+import { copy, formatCopyText } from "#source/copy.ts";
+import { ebook, samplePages } from "#source/ebook.ts";
 import { IconName, IconSize } from "#source/icons.ts";
 ---
 <section class="section section-tint" id="paginas">
@@ -30,7 +32,7 @@ import { IconName, IconSize } from "#source/icons.ts";
           </svg>
         </button>
         <div class="book-open">
-          {previewPages.map((page, index) => (
+          {samplePages.map((page, index) => (
             <figure class="book-sheet" data-part="book-sheet">
               <div class="book-paper">
                 <div class="page-art">
@@ -38,7 +40,8 @@ import { IconName, IconSize } from "#source/icons.ts";
                     alt={page.title}
                     class="art page-photo"
                     loading="lazy"
-                    src={pageImages[page.image].line}
+                    quality={ART_IMAGE_QUALITY_PERCENT}
+                    src={sampleImages[page.image].line}
                   />
                   <div
                     aria-hidden="true"
@@ -49,9 +52,16 @@ import { IconName, IconSize } from "#source/icons.ts";
                       alt=""
                       class="art page-photo"
                       loading="lazy"
-                      src={pageImages[page.image].color}
+                      quality={ART_IMAGE_QUALITY_PERCENT}
+                      src={sampleImages[page.image].color}
                     />
                   </div>
+                  <PageZoom
+                    color={sampleImages[page.image].color}
+                    line={sampleImages[page.image].line}
+                    name={page.image}
+                    title={page.title}
+                  />
                 </div>
                 <figcaption class="page-caption">{page.title}</figcaption>
               </div>
@@ -113,6 +123,12 @@ import { IconName, IconSize } from "#source/icons.ts";
           {copy.text.freePageLabel}
         </a>
       </div>
+      <p class="sample-note">
+        {formatCopyText(copy.text.sampleNote, {
+          pageCount: ebook.pageCount ?? samplePages.length,
+          sampleCount: samplePages.length,
+        })}
+      </p>
     </div>
   </div>
 </section>
@@ -526,6 +542,13 @@ import { IconName, IconSize } from "#source/icons.ts";
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
+  }
+
+  .sample-note {
+    color: var(--text-soft);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
   }
 
   @keyframes leaf-fade {

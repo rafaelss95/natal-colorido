@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import Icon from "#components/Icon.astro";
 import { pageImages } from "#assets/page-images.ts";
+import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
 import { PageImage, ebook } from "#source/ebook.ts";
 import { IconName, IconSize } from "#source/icons.ts";
@@ -22,6 +23,7 @@ const text = formatCopyText(copy.text.exitOfferText, {
           alt=""
           class="exit-offer-image"
           loading="lazy"
+          quality={ART_IMAGE_QUALITY_PERCENT}
           src={pageImages[PageImage.RUBI].line}
         />
       </div>

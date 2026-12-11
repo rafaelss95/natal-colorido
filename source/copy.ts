@@ -8,7 +8,7 @@ export const copy = {
     adventOfferLastDays: "A oferta de R$ 14,97 acaba no dia 24.",
     adventText: "A grade marca os 24 dias. A criança pinta uma página e risca o dia.",
     adventTitle: "Um desenho por dia",
-    ageRange: "Crianças até 12 anos",
+    ageRange: "Crianças de 3 a 8 anos",
     benefitHomeText: "A criança pinta. Você fica por perto, sem montar brinquedo nem sair de casa.",
     benefitHomeTitle: "Tarde ocupada em casa",
     benefitTableText: "Uma página por vez. Lápis na mão, nas férias ou na véspera.",
@@ -56,7 +56,7 @@ export const copy = {
       "{period}. O PDF fica na sua área de compras da Kiwify, e você pode baixar de novo quando quiser.",
     faqAccessQuestion: "Por quanto tempo posso baixar o arquivo?",
     faqAgeAnswer:
-      "Para crianças até 12 anos. Os pequenos pintam as formas grandes, e os maiores capricham nos detalhes.",
+      "Para crianças de 3 a 8 anos. Os traços são grossos e as áreas são grandes, do jeito que os pequenos conseguem pintar sozinhos.",
     faqAgeQuestion: "Para qual idade é?",
     faqColorAnswer:
       "Vêm só com o contorno, prontas para pintar. As versões coloridas que aparecem aqui são ideias de cores.",
@@ -77,7 +77,7 @@ export const copy = {
     faqOrderAnswer:
       "Não. Cada página é independente. A grade de dezembro é só uma ideia para pintar um desenho por dia.",
     faqOrderQuestion: "Precisa pintar na ordem?",
-    faqPageCountAnswer: "São {count} páginas para colorir, as mesmas do livro mostrado acima.",
+    faqPageCountAnswer: "São {count} páginas para colorir. Aqui no site você vê só algumas delas.",
     faqPageCountQuestion: "Quantas páginas para colorir o livro tem?",
     faqPaperAnswer:
       "A folha sulfite A4 comum serve para lápis de cor e giz de cera. Para canetinha ou guache, use papel mais grosso, de 120 g ou mais, para a tinta não passar para o verso.",
@@ -134,19 +134,13 @@ export const copy = {
     offerLabelLastDays: "Últimos dias da oferta",
     offerSubtitle:
       "Livro de colorir com Crispim, a rena Rubi, o boneco Algodão e muito aconchego de Natal.",
-    pageCocoa: "Caneca de chocolate quente",
     pageCrispim: "Crispim, o Papai Noel",
-    pageDownhill: "Rubi descendo a ladeira",
     pageElf: "Duende com bengala doce",
     pageNativity: "Presépio",
-    pageOrnament: "Bola de enfeite",
-    pageRubi: "Rubi, a rena",
     pageSleigh: "Crispim e Rubi no trenó",
     pageSnowman: "Algodão, o boneco de neve",
-    pageStocking: "Meia de Natal",
     pageTitle: "Natal Colorido: livro de colorir de Natal em PDF",
     pageTree: "Árvore com presentes",
-    pageWreath: "Guirlanda com laço",
     paintOnScreen: "Pinte na tela",
     paintedDayLabel: "Dia {day}, já pintado",
     paymentPix: "Pix",
@@ -180,6 +174,8 @@ export const copy = {
     pricePerPage: "Dá {price} por desenho.",
     printAtHome: "Imprima em casa",
     printSize: "A4",
+    sampleNote:
+      "Você está vendo {sampleCount} das {pageCount} páginas, em tamanho reduzido. Abra uma página para ver maior.",
     scarcity: "R$ 14,97 até 24 de dezembro. A partir do dia 25, o preço é R$ 19,90.",
     scarcityLastDay: "Último dia: R$ 14,97 só até hoje. Amanhã o preço passa para R$ 19,90.",
     scarcityLastDays: "Últimos dias: R$ 14,97 só até 24 de dezembro. A partir do dia 25, R$ 19,90.",
@@ -207,6 +203,9 @@ export const copy = {
     themeLightTitle: "Tema claro",
     untilDecember24: "Até o dia 24",
     viewSlide: "Ver {label}",
+    zoomCloseLabel: "Fechar",
+    zoomNote: "Amostra reduzida, com marca d'água. No livro, cada página vem limpa, em tamanho A4.",
+    zoomPageLabel: "Ampliar {title}",
   },
 } as const;
 

@@ -15,6 +15,7 @@ Node comes from `.node-version`. `npm ci` installs the pinned tools, and `pre-co
 
 <!-- sort:docs -->
 
+- [Artwork](docs/artwork.md) explains why the original book is not in the repository and which copies the site uses
 - [Coding standards](docs/coding-standards.md) hold the rules every change follows, so read them before changing anything
 - [Conversion](docs/conversion.md) explains how visits and sales are linked
 - [Deploy](docs/deploy.md) covers Workers Builds, Previews, and the share preview

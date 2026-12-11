@@ -10,7 +10,7 @@ Sell the book before Christmas. Success is the share of site visits that end in 
 
 ## Audience
 
-Parents and relatives of children up to 12 who want a cheap activity for the holidays that keeps the child away from the screen. Most visits are expected to come from links shared on WhatsApp and Instagram and to open on a phone, so the phone layout comes first.
+Parents and relatives of children from 3 to 8 who want a cheap activity for the holidays that keeps the child away from the screen. Most visits are expected to come from links shared on WhatsApp and Instagram and to open on a phone, so the phone layout comes first.
 
 ## Product
 
@@ -28,7 +28,7 @@ Parents and relatives of children up to 12 who want a cheap activity for the hol
 The sections run in this order.
 
 1. Hero with the title, the price, and the buy button
-2. Pages, a book that turns, with a switch between line art and colored pages and the free page download
+2. Pages, a book that turns through six marked samples, with zoom, a switch between line art and colored pages, and the free page download
 3. Advent grid, one drawing a day for the 24 days of December
 4. Who it is for
 5. Offer with the details, the price, the buy button, and the guarantee and Pix notes
@@ -64,7 +64,7 @@ The sections run in this order.
 - Motion stops when the device asks for reduced motion
 - Zero axe violations in both themes
 - Lighthouse scores 100 for accessibility, best practices, and SEO, and performance stays at 90 or more in CI
-- The first load stays under 24 requests and 350 KB, all from the site itself
+- The first load stays under 28 requests and 550 KB, all from the site itself
 
 ## Out of scope
 

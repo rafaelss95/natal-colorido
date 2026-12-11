@@ -1,9 +1,9 @@
 import { expect, test } from "vitest";
-import { PageImage, ebook, previewPages } from "#source/ebook.ts";
+import { SamplePage, ebook, samplePages } from "#source/ebook.ts";
 
-test("the preview shows every page image once", () => {
-  const images = previewPages.map(({ image }) => image);
-  expect(images.toSorted()).toEqual(Object.values(PageImage).toSorted());
+test("the samples show every sample page once and fewer pages than the book", () => {
+  const images = samplePages.map(({ image }) => image);
+  expect(images.toSorted()).toEqual(Object.values(SamplePage).toSorted());
+  expect(ebook.pageCount).toBeGreaterThan(samplePages.length);
   expect(ebook.checkoutUrl?.startsWith("https://")).toBe(true);
-  expect(ebook.pageCount).toBe(previewPages.length);
 });

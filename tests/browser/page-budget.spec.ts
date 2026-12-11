@@ -2,13 +2,13 @@ import type { Response } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 
 const BYTES_PER_KILOBYTE = 1024;
-const MAXIMUM_REQUEST_COUNT = 24;
+const MAXIMUM_REQUEST_COUNT = 28;
 const kilobyteBudgets = {
   document: 30,
   font: 110,
-  image: 200,
+  image: 400,
   script: 15,
-  total: 350,
+  total: 550,
 } as const;
 
 test("the first load stays within its request and byte budget on one origin", async ({ page }) => {

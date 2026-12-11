@@ -1,29 +1,41 @@
 import type { ImageMetadata } from "astro";
-import cocoaColor from "#assets/pages/cocoa-color.svg";
-import cocoaLine from "#assets/pages/cocoa.svg";
-import crispimColor from "#assets/pages/crispim-color.svg";
-import crispimLine from "#assets/pages/crispim.svg";
-import downhillColor from "#assets/pages/downhill-color.svg";
-import downhillLine from "#assets/pages/downhill.svg";
-import elfColor from "#assets/pages/elf-color.svg";
-import elfLine from "#assets/pages/elf.svg";
-import nativityColor from "#assets/pages/nativity-color.svg";
-import nativityLine from "#assets/pages/nativity.svg";
-import ornamentColor from "#assets/pages/ornament-color.svg";
-import ornamentLine from "#assets/pages/ornament.svg";
-import rubiColor from "#assets/pages/rubi-color.svg";
-import rubiLine from "#assets/pages/rubi.svg";
-import sleighColor from "#assets/pages/sleigh-color.svg";
-import sleighLine from "#assets/pages/sleigh.svg";
-import snowmanColor from "#assets/pages/snowman-color.svg";
-import snowmanLine from "#assets/pages/snowman.svg";
-import stockingColor from "#assets/pages/stocking-color.svg";
-import stockingLine from "#assets/pages/stocking.svg";
-import treeColor from "#assets/pages/tree-color.svg";
-import treeLine from "#assets/pages/tree.svg";
-import wreathColor from "#assets/pages/wreath-color.svg";
-import wreathLine from "#assets/pages/wreath.svg";
-import { PageImage } from "#source/ebook.ts";
+import cocoaColor from "#assets/pages/cocoa-color.webp";
+import cocoaLine from "#assets/pages/cocoa.webp";
+import crispimColor from "#assets/pages/crispim-color.webp";
+import crispimLine from "#assets/pages/crispim.webp";
+import downhillColor from "#assets/pages/downhill-color.webp";
+import downhillLine from "#assets/pages/downhill.webp";
+import elfColor from "#assets/pages/elf-color.webp";
+import elfLine from "#assets/pages/elf.webp";
+import nativityColor from "#assets/pages/nativity-color.webp";
+import nativityLine from "#assets/pages/nativity.webp";
+import ornamentColor from "#assets/pages/ornament-color.webp";
+import ornamentLine from "#assets/pages/ornament.webp";
+import rubiColor from "#assets/pages/rubi-color.webp";
+import rubiLine from "#assets/pages/rubi.webp";
+import sleighColor from "#assets/pages/sleigh-color.webp";
+import sleighLine from "#assets/pages/sleigh.webp";
+import snowmanColor from "#assets/pages/snowman-color.webp";
+import snowmanLine from "#assets/pages/snowman.webp";
+import stockingColor from "#assets/pages/stocking-color.webp";
+import stockingLine from "#assets/pages/stocking.webp";
+import treeColor from "#assets/pages/tree-color.webp";
+import treeLine from "#assets/pages/tree.webp";
+import wreathColor from "#assets/pages/wreath-color.webp";
+import wreathLine from "#assets/pages/wreath.webp";
+import crispimColorSample from "#assets/samples/crispim-color.webp";
+import crispimLineSample from "#assets/samples/crispim.webp";
+import elfColorSample from "#assets/samples/elf-color.webp";
+import elfLineSample from "#assets/samples/elf.webp";
+import nativityColorSample from "#assets/samples/nativity-color.webp";
+import nativityLineSample from "#assets/samples/nativity.webp";
+import sleighColorSample from "#assets/samples/sleigh-color.webp";
+import sleighLineSample from "#assets/samples/sleigh.webp";
+import snowmanColorSample from "#assets/samples/snowman-color.webp";
+import snowmanLineSample from "#assets/samples/snowman.webp";
+import treeColorSample from "#assets/samples/tree-color.webp";
+import treeLineSample from "#assets/samples/tree.webp";
+import { PageImage, SamplePage } from "#source/ebook.ts";
 
 export const pageImages: Readonly<Record<PageImage, PageImageSet>> = {
   [PageImage.COCOA]: { color: cocoaColor, line: cocoaLine },
@@ -38,6 +50,14 @@ export const pageImages: Readonly<Record<PageImage, PageImageSet>> = {
   [PageImage.STOCKING]: { color: stockingColor, line: stockingLine },
   [PageImage.TREE]: { color: treeColor, line: treeLine },
   [PageImage.WREATH]: { color: wreathColor, line: wreathLine },
+};
+export const sampleImages: Readonly<Record<SamplePage, PageImageSet>> = {
+  [SamplePage.CRISPIM]: { color: crispimColorSample, line: crispimLineSample },
+  [SamplePage.ELF]: { color: elfColorSample, line: elfLineSample },
+  [SamplePage.NATIVITY]: { color: nativityColorSample, line: nativityLineSample },
+  [SamplePage.SLEIGH]: { color: sleighColorSample, line: sleighLineSample },
+  [SamplePage.SNOWMAN]: { color: snowmanColorSample, line: snowmanLineSample },
+  [SamplePage.TREE]: { color: treeColorSample, line: treeLineSample },
 };
 
 export type PageImageSet = {
