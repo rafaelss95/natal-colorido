@@ -13,6 +13,7 @@ const extensionsPattern = /(?:\.[A-Za-z0-9]+)+$/u;
 const englishCheckedRootNames = new Set<string>(["public", "src"]);
 const kebabCasePattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const pascalCasePattern = /^[A-Z][A-Za-z0-9]*$/u;
+const platformFileNames = new Set<string>(["public/_headers"]);
 const portuguesePrepositionPattern = /[-_](?:da|das|de|do|dos|para)[-_.]/iu;
 const routeFolder = "src/pages/";
 const routeSegmentPattern = /^(?:\[(?:\.\.\.)?[a-z][a-zA-Z0-9]*\]|[a-z0-9]+(?:-[a-z0-9]+)*)$/u;
@@ -24,6 +25,9 @@ export function filenameProblems(
   const problems: string[] = [];
   for (const filePath of filePaths) {
     const path = relativePath(root, filePath);
+    if (platformFileNames.has(path)) {
+      continue;
+    }
     const segments = path.split("/");
     const [rootName = ""] = segments;
     if (!caseCheckedRootNames.has(rootName)) {

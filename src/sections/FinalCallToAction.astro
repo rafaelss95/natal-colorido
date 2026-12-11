@@ -100,23 +100,15 @@ const flowSteps = [
           </div>
           <div
             class="share"
-            data-copied-text={copy.text.shareCopied}
-            data-instagram-text={copy.text.shareInstagramCopied}
             data-part="share"
             data-share-url={Astro.site?.href ?? ""}
           >
-            <p
-              aria-live="polite"
-              class="share-status"
-              data-default-text={copy.text.shareLabel}
-              data-part="share-status"
-            >
-              {copy.text.shareLabel}
-            </p>
+            <p class="share-label">{copy.text.shareLabel}</p>
             <div class="share-buttons">
               <a
                 aria-label={copy.text.shareWhatsAppLabel}
                 class="share-button"
+                data-tooltip={copy.text.shareWhatsAppTooltip}
                 href={familyShareUrl.href}
                 rel="noopener"
                 target="_blank"
@@ -124,22 +116,21 @@ const flowSteps = [
                 <WhatsAppIcon size={IconSize.LARGE} />
               </a>
               <button
-                aria-label={copy.text.shareInstagramLabel}
-                class="share-button"
-                data-part="share-instagram"
-                type="button"
-              >
-                <Icon name={IconName.INSTAGRAM} size={IconSize.LARGE} />
-              </button>
-              <button
                 aria-label={copy.text.shareCopyLabel}
                 class="share-button"
+                data-copied-text={copy.text.shareCopied}
                 data-part="share-copy"
+                data-tooltip={copy.text.shareCopyLabel}
                 type="button"
               >
                 <Icon name={IconName.LINK} size={IconSize.LARGE} />
               </button>
             </div>
+            <span
+              aria-live="polite"
+              class="share-announcement"
+              data-part="share-announcement"
+            />
           </div>
         </div>
       </div>
@@ -387,11 +378,19 @@ const flowSteps = [
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1rem;
-    justify-content: center;
 
     @media (--tablet-screen) {
-      grid-column: 2;
+      grid-column: 1 / -1;
     }
+  }
+
+  .share-announcement {
+    clip-path: inset(50%);
+    height: 0.0625rem;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 0.0625rem;
   }
 
   .share-button {
@@ -403,8 +402,26 @@ const flowSteps = [
     display: flex;
     height: 2.75rem;
     justify-content: center;
+    position: relative;
     transition: background-color 0.15s var(--ease-standard);
     width: 2.75rem;
+  }
+
+  .share-button::after {
+    background-color: var(--snow);
+    border-radius: 0.5rem;
+    bottom: calc(100% + 0.5rem);
+    box-shadow: 0 0.5rem 1rem -0.5rem rgb(0 0 0 / 0.45);
+    color: var(--pine-dark);
+    font-size: 0.75rem;
+    font-weight: 600;
+    left: 50%;
+    padding: 0.3125rem 0.625rem;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity 0.15s var(--ease-standard);
+    translate: -50% 0;
+    white-space: nowrap;
   }
 
   .share-button:hover {
@@ -413,12 +430,24 @@ const flowSteps = [
     }
   }
 
+  .share-button:not(:hover, :focus-visible, [data-copied])::after {
+    opacity: 0;
+  }
+
+  .share-button:not([data-copied])::after {
+    content: attr(data-tooltip);
+  }
+
+  .share-button[data-copied]::after {
+    content: attr(data-copied-text);
+  }
+
   .share-buttons {
     display: flex;
     gap: 0.5rem;
   }
 
-  .share-status {
+  .share-label {
     color: color-mix(in oklab, var(--snow) 80%, transparent);
     font-size: 0.875rem;
     font-weight: 600;

@@ -1,46 +1,33 @@
 import { requiredElement, setText } from "#scripts/elements.ts";
 
-const STATUS_DURATION_IN_MILLISECONDS = 3000;
+const COPIED_DURATION_IN_MILLISECONDS = 2000;
 const share = requiredElement<HTMLElement>('[data-part="share"]');
-const status = requiredElement<HTMLElement>('[data-part="share-status"]');
+const copyButton = requiredElement<HTMLButtonElement>('[data-part="share-copy"]');
+const announcement = requiredElement<HTMLElement>('[data-part="share-announcement"]');
 const shareUrl = share.dataset.shareUrl ?? globalThis.location.origin;
-let statusCount = 0;
-function showStatus(text: string): void {
-  setText(status, text);
-  statusCount += 1;
-  const shownCount = statusCount;
+let copyCount = 0;
+function showCopied(text: string): void {
+  copyButton.toggleAttribute("data-copied", true);
+  setText(announcement, text);
+  copyCount += 1;
+  const shownCount = copyCount;
   globalThis.setTimeout(() => {
-    if (shownCount !== statusCount) {
+    if (shownCount !== copyCount) {
       return;
     }
-    setText(status, status.dataset.defaultText ?? "");
-  }, STATUS_DURATION_IN_MILLISECONDS);
+    copyButton.toggleAttribute("data-copied", false);
+    setText(announcement, "");
+  }, COPIED_DURATION_IN_MILLISECONDS);
 }
 
-function copyLink(text: string): void {
+copyButton.addEventListener("click", () => {
+  const copiedText = copyButton.dataset.copiedText ?? "";
   navigator.clipboard.writeText(shareUrl).then(
     () => {
-      showStatus(text);
+      showCopied(copiedText);
     },
     () => {
-      showStatus(shareUrl);
+      showCopied(shareUrl);
     },
   );
-}
-
-requiredElement<HTMLButtonElement>('[data-part="share-copy"]').addEventListener("click", () => {
-  copyLink(share.dataset.copiedText ?? "");
 });
-requiredElement<HTMLButtonElement>('[data-part="share-instagram"]').addEventListener(
-  "click",
-  () => {
-    const instagramText = share.dataset.instagramText ?? "";
-    if (!("share" in navigator)) {
-      copyLink(instagramText);
-      return;
-    }
-    navigator.share({ url: shareUrl }).catch(() => {
-      copyLink(instagramText);
-    });
-  },
-);

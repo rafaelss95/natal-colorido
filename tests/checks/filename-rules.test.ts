@@ -35,6 +35,7 @@ test("components are PascalCase and every other file is kebab-case", () => {
     "/repository/src/scripts/snow-fall.ts",
     "/repository/src/scripts/snowFall.ts",
     "/repository/src/styles/GiftCard.css",
+    "/repository/public/_headers",
     "/repository/public/open-graph.png",
     "/repository/public/.well-known/security.txt",
     "/repository/source/checks/file-kinds.ts",

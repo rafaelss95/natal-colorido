@@ -1,3 +1,4 @@
+import { christmasClock } from "#source/christmas-clock.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
 import { ebook } from "#source/ebook.ts";
 
@@ -9,6 +10,8 @@ export enum PricePhase {
 }
 
 const CENTS_PER_REAL_COUNT = 100;
+const LAST_DAY_NUMBER = 24;
+const LAST_DAYS_START_DAY_NUMBER = 21;
 const PERCENT_COUNT = 100;
 const priceFormat = new Intl.NumberFormat("pt-BR", { currency: "BRL", style: "currency" });
 export const discountPercentNumber = Math.round(
@@ -53,6 +56,20 @@ export const phaseTexts = {
     [PricePhase.REGULAR]: pricePerPageText(ebook.regularPriceInCents),
   },
 } as const satisfies Readonly<Record<string, PhaseTexts>>;
+
+export function pricePhaseOn(now: Date): PricePhase {
+  const { dayOfDecemberNumber } = christmasClock(now);
+  if (dayOfDecemberNumber === 0 || dayOfDecemberNumber > LAST_DAY_NUMBER) {
+    return PricePhase.REGULAR;
+  }
+  if (dayOfDecemberNumber === LAST_DAY_NUMBER) {
+    return PricePhase.LAST_DAY;
+  }
+  if (dayOfDecemberNumber >= LAST_DAYS_START_DAY_NUMBER) {
+    return PricePhase.LAST_DAYS;
+  }
+  return PricePhase.OFFER;
+}
 
 export function formattedPrice(priceInCents: number): string {
   return priceFormat.format(priceInCents / CENTS_PER_REAL_COUNT).replaceAll(" ", " ");

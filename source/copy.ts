@@ -129,7 +129,7 @@ export const copy = {
     paintByNumberPaper: "No papel também: todos os desenhos numerados em PDF",
     paintByNumberTap: "Toque na área e a cor do número aparece",
     paintByNumberText:
-      "Um joguinho para pintar no tablet ou no celular, com a mesma turma do livro.",
+      "Um joguinho para pintar no tablet ou no celular, com a mesma turma do livro. Ideal a partir de 4 anos.",
     paintByNumberTitle: "Pinte por número na tela",
     paintByNumberVideoLabel: "Vídeo do Mel, o ursinho, sendo pintado por número no tablet",
     paintByNumberZoom: "Aproxime para pintar as partes pequenas",
@@ -195,12 +195,12 @@ export const copy = {
     shareCopyLabel: "Copiar link",
     shareImageAlt:
       "Capa do livro Natal Colorido ao lado de páginas do Crispim e da Rubi para colorir",
-    shareInstagramCopied: "Link copiado. Cole no Instagram.",
-    shareInstagramLabel: "Compartilhar no Instagram",
     shareLabel: "Compartilhe com a família",
     shareMessage: "Achei este livro de colorir de Natal para as crianças: {url}",
     shareTitle: "Natal Colorido, livro de colorir digital",
     shareWhatsAppLabel: "Compartilhar no WhatsApp",
+    shareWhatsAppTooltip: "WhatsApp",
+    skipLink: "Pular para o conteúdo",
     slideColorExample: "Exemplo colorido (inspiração)",
     slideCover: "Capa",
     stepChooseDetail: "Pix, cartão ou boleto",

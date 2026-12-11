@@ -12,6 +12,7 @@ import { ButtonVariant } from "#source/button-variant.ts";
 import { ButtonWidth } from "#source/button-width.ts";
 import { copy } from "#source/copy.ts";
 import { IconName, IconSize } from "#source/icons.ts";
+import { pricePhaseOn } from "#source/price-phase.ts";
 import { siteAddress } from "#source/site-address.ts";
 import { isProductionBuild } from "#source/site-url.ts";
 import {
@@ -94,7 +95,12 @@ const navigationItems = [
     </script>
   </head>
   <body>
-    <div class="store" data-part="store" data-theme="light">
+    <div
+      class="store"
+      data-part="store"
+      data-price-phase={pricePhaseOn(new Date())}
+      data-theme="light"
+    >
       <script is:inline>
         (() => {
           const savedTheme = (() => {
@@ -140,6 +146,9 @@ const navigationItems = [
             phase;
         })();
       </script>
+      <a class="skip-link" href="#content">
+        {copy.text.skipLink}
+      </a>
       <header class="store-header">
         <div class="container header-inner">
           <Logo />
@@ -178,7 +187,7 @@ const navigationItems = [
         </div>
       </header>
       <div class="scroller" data-part="scroll-root">
-        <main>
+        <main id="content" tabindex="-1">
           <slot />
         </main>
         <footer class="store-footer">
@@ -197,6 +206,11 @@ const navigationItems = [
         <BuyButton variant={ButtonVariant.BAR} />
       </aside>
       <ExitOffer />
+      <script is:inline>
+        for (const span of document.querySelectorAll("[data-phase-text]")) {
+          span.textContent = span.dataset.phaseText;
+        }
+      </script>
     </div>
     <script>
       import "#scripts/lazy-images.ts";
@@ -311,6 +325,7 @@ const navigationItems = [
     color: var(--text-soft);
     font-size: 0.9375rem;
     font-weight: 500;
+    padding-block: 0.25rem;
     position: relative;
     transition: color 0.15s var(--ease-standard);
   }
@@ -333,6 +348,27 @@ const navigationItems = [
     overflow-y: auto;
     overscroll-behavior: none;
     scroll-behavior: smooth;
+  }
+
+  .skip-link {
+    background-color: var(--cranberry);
+    border-radius: 0.75rem;
+    color: var(--paper-white);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    left: 1rem;
+    padding: 0.75rem 1rem;
+    position: absolute;
+    top: 0.75rem;
+    z-index: 40;
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+    height: 0.0625rem;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 0.0625rem;
   }
 
   .store {

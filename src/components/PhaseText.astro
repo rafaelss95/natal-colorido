@@ -1,13 +1,18 @@
 ---
 import type { PhaseTexts } from "#source/price-phase.ts";
-import { phaseGroups } from "#source/price-phase.ts";
+import { phaseGroups, pricePhaseOn } from "#source/price-phase.ts";
 
 type Props = {
   texts: PhaseTexts;
 };
 
 const { texts } = Astro.props;
+const buildPhase = pricePhaseOn(new Date());
 ---
-{phaseGroups(texts).map((group) => (
-  <span data-phases={group.phases.join(" ")}>{group.text}</span>
-))}
+{phaseGroups(texts).map((group) =>
+  group.phases.includes(buildPhase) ? (
+    <span data-phases={group.phases.join(" ")}>{group.text}</span>
+  ) : (
+    <span data-phase-text={group.text} data-phases={group.phases.join(" ")} />
+  ),
+)}

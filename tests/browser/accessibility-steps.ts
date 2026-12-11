@@ -2,26 +2,69 @@ import type { Page } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect } from "@playwright/test";
 
+const HALF_RATIO = 0.5;
+const MAXIMUM_SCREEN_COUNT = 60;
+const SCREEN_STEP_RATIO = 0.8;
+const SCROLL_PAUSE_IN_MILLISECONDS = 80;
+const accessibilityTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] as const;
+const contrastRule = "color-contrast";
+
 export async function accessibilityViolations(page: Page): Promise<ReadonlyArray<string>> {
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  return violations.map(
-    ({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target.join(" ")).join(", ")}`,
-  );
+  const problems = new Set<string>();
+  await visitEveryScreen(page, async () => {
+    const { violations } = await new AxeBuilder({ page }).withRules([contrastRule]).analyze();
+    for (const { id, nodes } of violations) {
+      for (const { target } of nodes) {
+        problems.add(`${id}: ${target.join(" ")}`);
+      }
+    }
+  });
+  const { violations } = await new AxeBuilder({ page })
+    .withTags([...accessibilityTags])
+    .disableRules([contrastRule])
+    .analyze();
+  for (const { id, nodes } of violations) {
+    problems.add(`${id}: ${nodes.map(({ target }) => target.join(" ")).join(", ")}`);
+  }
+  return [...problems];
 }
 
-export async function revealWholePage(page: Page): Promise<void> {
-  const sections = page.locator("main > section");
-  const sectionCount = await sections.count();
-  for (let index = 0; index < sectionCount; index += 1) {
-    await sections.nth(index).scrollIntoViewIfNeeded();
+async function visitEveryScreen(page: Page, visit: () => Promise<void>): Promise<void> {
+  const viewport = page.viewportSize();
+  if (viewport == null) {
+    return;
   }
+  await page.mouse.move(viewport.width * HALF_RATIO, viewport.height * HALF_RATIO);
+  const footer = page.getByRole("contentinfo");
+  let previousFooterTop = Number.NaN;
+  for (let screen = 0; screen < MAXIMUM_SCREEN_COUNT; screen += 1) {
+    await waitForTransitions(page);
+    await visit();
+    const footerBox = await footer.boundingBox();
+    const footerTop = footerBox?.y ?? 0;
+    if (footerTop === previousFooterTop) {
+      return;
+    }
+    previousFooterTop = footerTop;
+    await page.mouse.wheel(0, viewport.height * SCREEN_STEP_RATIO);
+    await page.waitForTimeout(SCROLL_PAUSE_IN_MILLISECONDS);
+  }
+}
+
+async function waitForTransitions(page: Page): Promise<void> {
   await expect
     .poll(() =>
       page.evaluate(() =>
         document
           .getAnimations()
           .some(
-            (animation) => animation instanceof CSSTransition && animation.playState === "running",
+            (animation) =>
+              animation.playState === "running" &&
+              animation.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY &&
+              !(
+                animation.effect instanceof KeyframeEffect &&
+                animation.effect.target?.closest('[data-part="countdown-units"]') != null
+              ),
           ),
       ),
     )

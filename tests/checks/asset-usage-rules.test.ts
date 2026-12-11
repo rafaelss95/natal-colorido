@@ -20,6 +20,7 @@ test("an asset that no site code mentions is reported", () => {
   expect(
     assetUsageProblems(
       [
+        "public/_headers",
         "public/icon.svg",
         "public/old-banner.png",
         "src/assets/images.ts",

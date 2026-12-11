@@ -7,6 +7,7 @@ const assetFolders = [
 ] as const;
 const sourceFolders = ["source/", "src/"] as const;
 const checkFolder = "source/checks/";
+const platformFilePaths = new Set<string>(["public/_headers"]);
 const siteConfigPath = "astro.config.ts";
 
 export function isAssetUsageSource(filePath: string): boolean {
@@ -32,7 +33,7 @@ export function assetUsageProblems(
 }
 
 function assetReference(filePath: string): string | null {
-  if (isModuleImportFile(filePath)) {
+  if (isModuleImportFile(filePath) || platformFilePaths.has(filePath)) {
     return null;
   }
   for (const { path, referencePrefix } of assetFolders) {

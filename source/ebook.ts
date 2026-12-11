@@ -37,7 +37,7 @@ export const ebook: Ebook = {
   paymentMethods: copy.text.paymentMethods,
   printSize: copy.text.printSize,
   regularPriceInCents: 1990,
-  supportEmail: "rafaelsantana3095@gmail.com",
+  supportEmail: "contato@natalcolorido.com.br",
 };
 
 export type Ebook = {

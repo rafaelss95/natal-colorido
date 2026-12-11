@@ -15,15 +15,12 @@ test("the WhatsApp button opens WhatsApp with the message and the site address",
   expect(href.searchParams.get("text")).toMatch(/https:\/\/\S+\/$/u);
 });
 
-test("the copy button copies the link and says so", async ({ page }) => {
+test("the copy button copies the link and says so in a tooltip", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: copy.text.shareCopyLabel }).click();
-  await expect(page.getByText(copy.text.shareCopied, { exact: true })).toBeVisible();
+  const copyButton = page.getByRole("button", { name: copy.text.shareCopyLabel });
+  await copyButton.click();
+  await expect(copyButton).toHaveAttribute("data-copied", "");
+  await expect(page.getByText(copy.text.shareCopied, { exact: true })).toHaveCount(1);
   await expect(page.getByText(copy.text.shareLabel, { exact: true })).toBeVisible();
-});
-
-test("without a share sheet the Instagram button copies the link for pasting", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: copy.text.shareInstagramLabel }).click();
-  await expect(page.getByText(copy.text.shareInstagramCopied, { exact: true })).toBeVisible();
+  await expect(copyButton).not.toHaveAttribute("data-copied");
 });

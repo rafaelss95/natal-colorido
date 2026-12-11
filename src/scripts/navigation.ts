@@ -3,7 +3,6 @@ import { requiredElement } from "#scripts/elements.ts";
 const ACTIVE_SECTION_OFFSET_IN_PIXELS = 96;
 const BOTTOM_TOLERANCE_IN_PIXELS = 4;
 const HASH_SCROLL_DELAY_IN_MILLISECONDS = 50;
-const NAVIGATION_BAR_GAP_IN_PIXELS = 4;
 const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
 const navigationBar = requiredElement<HTMLElement>('[data-part="navigation-bar"]');
 const navigationLinks = [
@@ -58,7 +57,7 @@ function updateActiveSection(): void {
   }
   navigationBar.style.left = `${String(activeLink.offsetLeft)}px`;
   navigationBar.style.width = `${String(activeLink.offsetWidth)}px`;
-  navigationBar.style.top = `${String(activeLink.offsetTop + activeLink.offsetHeight + NAVIGATION_BAR_GAP_IN_PIXELS)}px`;
+  navigationBar.style.top = `${String(activeLink.offsetTop + activeLink.offsetHeight)}px`;
 }
 
 scroller.addEventListener("scroll", updateActiveSection, { passive: true });
