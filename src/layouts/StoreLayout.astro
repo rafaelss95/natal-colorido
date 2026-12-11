@@ -176,9 +176,9 @@ const navigationItems = [
     {analyticsBeacon != null && (
       <script
         data-cf-beacon={analyticsBeacon}
-        defer
         is:inline
         src="https://static.cloudflareinsights.com/beacon.min.js"
+        type="module"
       />
     )}
   </body>
