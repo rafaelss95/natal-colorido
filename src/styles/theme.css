@@ -12,7 +12,7 @@
   --card-background: #ffffff;
   --cranberry: #b3313e;
   --cranberry-dark: #922431;
-  --faq-hover-background: color-mix(in oklab, var(--gold) 14%, transparent);
+  --faq-hover-background: color-mix(in oklab, var(--pine-soft) 50%, var(--card-background));
   --faq-open-background: var(--pine-soft);
   --gold: #d9a23f;
   --line: #f1e4cf;
@@ -44,8 +44,6 @@
   --card-background: #17241f;
   --cranberry: #c73a4a;
   --cranberry-dark: #8f2331;
-  --faq-hover-background: color-mix(in oklab, var(--snow) 8%, var(--card-background));
-  --faq-open-background: var(--pine-soft);
   --gold: #e8b54d;
   --line: #24342d;
   --page-photo-filter: brightness(0.8);

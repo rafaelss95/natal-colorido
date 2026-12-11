@@ -6,6 +6,7 @@ import Icon from "#components/Icon.astro";
 import Price from "#components/Price.astro";
 import Scarcity from "#components/Scarcity.astro";
 import SectionHeading from "#components/SectionHeading.astro";
+import WhatsAppIcon from "#components/WhatsAppIcon.astro";
 import { ButtonVariant } from "#source/button-variant.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
 import { PageImage } from "#source/ebook.ts";
@@ -105,7 +106,7 @@ const pills = [
             rel="noopener"
             target="_blank"
           >
-            <Icon name={IconName.MESSAGE_CIRCLE} size={IconSize.LARGE} />
+            <WhatsAppIcon size={IconSize.LARGE} />
             {copy.text.familyShareLabel}
           </a>
         </div>
