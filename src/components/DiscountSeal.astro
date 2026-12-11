@@ -36,14 +36,17 @@ import { discountPercentNumber, offerPhases } from "#source/price-phase.ts";
     display: flex;
     flex-direction: column;
     font-weight: 800;
-    height: 4rem;
     justify-content: center;
     line-height: 1;
     position: absolute;
-    right: -0.5rem;
     rotate: 12deg;
-    top: -0.75rem;
-    width: 4rem;
+
+    @media (--phone-screen) {
+      height: 4rem;
+      right: -0.5rem;
+      top: -0.75rem;
+      width: 4rem;
+    }
 
     @media (--tablet-screen) {
       height: 4.5rem;

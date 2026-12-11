@@ -54,7 +54,6 @@ const topics = [
   }
 
   .privacy-link {
-    color: var(--pine-ink);
     font-weight: 600;
     overflow-wrap: anywhere;
     text-decoration: underline;
@@ -66,6 +65,14 @@ const topics = [
     @media (hover: hover) {
       color: var(--text);
     }
+
+    @media (hover: none) {
+      color: var(--pine-ink);
+    }
+  }
+
+  .privacy-link:not(:hover) {
+    color: var(--pine-ink);
   }
 
   .privacy-text {

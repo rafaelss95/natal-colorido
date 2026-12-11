@@ -20,6 +20,7 @@ import {
   customPropertyOrderProblems,
   propertyOrderProblems,
 } from "#source/checks/css-order-rules.ts";
+import { overrideProblems } from "#source/checks/css-override-rules.ts";
 import { cssProblems, missingKeyframeNames } from "#source/checks/css-rules.ts";
 import { cssSpacingProblems, formatterCssProblems } from "#source/checks/css-spacing-rules.ts";
 import { cssVariableProblems } from "#source/checks/css-variable-rules.ts";
@@ -127,6 +128,7 @@ function styleProblems(filePath: string, style: string): ReadonlyArray<string> {
     cssProblems(filePath, style),
     cssSpacingProblems(filePath, style),
     marginProblems(filePath, style),
+    overrideProblems(filePath, style),
     customPropertyOrderProblems(filePath, style),
     propertyOrderProblems(filePath, style),
     ruleOrderProblems(filePath, style),

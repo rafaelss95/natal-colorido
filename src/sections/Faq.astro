@@ -68,7 +68,10 @@ const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
 <style>
   .faq-layout {
     display: grid;
-    gap: 2rem;
+
+    @media (--below-desktop-screen) {
+      gap: 2rem;
+    }
 
     @media (--desktop-screen) {
       gap: 3.5rem;
@@ -77,7 +80,6 @@ const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
   }
 
   .faq-link {
-    color: var(--pine-ink);
     font-weight: 600;
     overflow-wrap: anywhere;
     text-decoration: underline;
@@ -89,6 +91,14 @@ const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
     @media (hover: hover) {
       color: var(--text);
     }
+
+    @media (hover: none) {
+      color: var(--pine-ink);
+    }
+  }
+
+  .faq-link:not(:hover) {
+    color: var(--pine-ink);
   }
 
   .faq-list {

@@ -236,7 +236,10 @@ type Slide = {
     background-color: var(--card-background);
     border-radius: 1.5rem;
     box-shadow: 0 0 0 0.0625rem var(--line);
-    padding-inline: 1.25rem;
+
+    @media (--phone-screen) {
+      padding-inline: 1.25rem;
+    }
 
     @media (--tablet-screen) {
       padding-inline: 1.5rem;
@@ -288,7 +291,10 @@ type Slide = {
 
   .offer-grid {
     display: grid;
-    gap: 2rem;
+
+    @media (--below-desktop-screen) {
+      gap: 2rem;
+    }
 
     @media (--desktop-screen) {
       gap: 3.5rem;
@@ -321,10 +327,12 @@ type Slide = {
   }
 
   .offer-slide[data-entering] {
-    animation: slide-in 0.3s var(--ease-out);
+    @media (prefers-reduced-motion: no-preference) {
+      animation: slide-in 0.3s var(--ease-out);
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      animation-name: fade-in;
+      animation: fade-in 0.3s var(--ease-out);
     }
   }
 
@@ -346,7 +354,6 @@ type Slide = {
   .offer-thumb {
     background-color: var(--paper-white);
     border-radius: 0.5rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
     overflow: hidden;
     padding: 0.25rem;
     transition:
@@ -365,6 +372,14 @@ type Slide = {
       box-shadow: 0 0 0 0.0625rem
         color-mix(in oklab, var(--pine) 40%, transparent);
     }
+
+    @media (hover: none) {
+      box-shadow: 0 0 0 0.0625rem var(--line);
+    }
+  }
+
+  .offer-thumb:not([data-active], :hover) {
+    box-shadow: 0 0 0 0.0625rem var(--line);
   }
 
   .offer-thumb[data-active] {
@@ -410,8 +425,11 @@ type Slide = {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    padding: 1.25rem;
     position: relative;
+
+    @media (--phone-screen) {
+      padding: 1.25rem;
+    }
 
     @media (--tablet-screen) {
       padding: 1.5rem;

@@ -1,35 +1,7 @@
 .store {
-  --background: #fcf6ec;
-  --book-ink: #2e221c;
-  --book-open-background: #efe4d2;
-  --book-open-shadow:
-    0 0 0 0.0625rem rgb(46 34 28 / 0.16),
-    inset 0 0 0 0.4375rem #f7f1e6,
-    0 1.125rem 1.875rem -1.125rem rgb(46 34 28 / 0.45);
-  --book-paper-background: #fff;
-  --book-paper-shadow: 0 0 0 0.0625rem rgb(46 34 28 / 0.08);
-  --book-under-shade: rgb(46 34 28 / 0.3);
-  --card-background: #ffffff;
-  --cranberry: #b3313e;
-  --cranberry-dark: #922431;
-  --cranberry-ink: #b3313e;
   --faq-hover-background: color-mix(in oklab, var(--pine-soft) 50%, var(--card-background));
   --faq-open-background: var(--pine-soft);
-  --gold: #d9a23f;
-  --gold-ink: #8a6417;
-  --line: #f1e4cf;
-  --page-photo-filter: none;
-  --pending-background: #fffbeb;
-  --pending-border: #f59e0b;
-  --pending-text: #78350f;
-  --pine: #1f4a39;
-  --pine-dark: #15362a;
-  --pine-ink: #1f4a39;
-  --pine-soft: #e3eee7;
   --snow: #fcf6ec;
-  --text: #2e221c;
-  --text-soft: #6b5a4f;
-  color-scheme: light;
 }
 
 .store[data-theme="dark"] {
@@ -58,8 +30,38 @@
   --pine-dark: #0b1612;
   --pine-ink: #a7d7bb;
   --pine-soft: #1f3a2f;
-  --snow: #fcf6ec;
   --text: #edf3ee;
   --text-soft: #b3c6ba;
   color-scheme: dark;
+}
+
+.store[data-theme="light"] {
+  --background: #fcf6ec;
+  --book-ink: #2e221c;
+  --book-open-background: #efe4d2;
+  --book-open-shadow:
+    0 0 0 0.0625rem rgb(46 34 28 / 0.16),
+    inset 0 0 0 0.4375rem #f7f1e6,
+    0 1.125rem 1.875rem -1.125rem rgb(46 34 28 / 0.45);
+  --book-paper-background: #fff;
+  --book-paper-shadow: 0 0 0 0.0625rem rgb(46 34 28 / 0.08);
+  --book-under-shade: rgb(46 34 28 / 0.3);
+  --card-background: #ffffff;
+  --cranberry: #b3313e;
+  --cranberry-dark: #922431;
+  --cranberry-ink: #b3313e;
+  --gold: #d9a23f;
+  --gold-ink: #8a6417;
+  --line: #f1e4cf;
+  --page-photo-filter: none;
+  --pending-background: #fffbeb;
+  --pending-border: #f59e0b;
+  --pending-text: #78350f;
+  --pine: #1f4a39;
+  --pine-dark: #15362a;
+  --pine-ink: #1f4a39;
+  --pine-soft: #e3eee7;
+  --text: #2e221c;
+  --text-soft: #6b5a4f;
+  color-scheme: light;
 }

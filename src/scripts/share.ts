@@ -6,7 +6,12 @@ const copyButton = requiredElement<HTMLButtonElement>('[data-part="share-copy"]'
 const announcement = requiredElement<HTMLElement>('[data-part="share-announcement"]');
 const shareUrl = share.dataset.shareUrl ?? globalThis.location.origin;
 let copyCount = 0;
+function restoreTooltip(): void {
+  copyButton.toggleAttribute("data-dismissed", false);
+}
+
 function showCopied(text: string): void {
+  copyButton.toggleAttribute("data-dismissed", false);
   copyButton.toggleAttribute("data-copied", true);
   setText(announcement, text);
   copyCount += 1;
@@ -15,11 +20,14 @@ function showCopied(text: string): void {
     if (shownCount !== copyCount) {
       return;
     }
+    copyButton.toggleAttribute("data-dismissed", copyButton.matches(":hover, :focus"));
     copyButton.toggleAttribute("data-copied", false);
     setText(announcement, "");
   }, COPIED_DURATION_IN_MILLISECONDS);
 }
 
+copyButton.addEventListener("blur", restoreTooltip);
+copyButton.addEventListener("pointerleave", restoreTooltip);
 copyButton.addEventListener("click", () => {
   const copiedText = copyButton.dataset.copiedText ?? "";
   navigator.clipboard.writeText(shareUrl).then(

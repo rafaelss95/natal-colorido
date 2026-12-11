@@ -57,6 +57,7 @@ test("a selector is a class, an element, or document state", () => {
     ".span { gap: 1rem }",
     "::selection { gap: 1rem; }",
     "::-webkit-scrollbar-thumb:hover { gap: 1rem; }",
+    "::-webkit-scrollbar-thumb:not(:hover) { gap: 1rem; }",
     ".card ::selection { gap: 1rem; }",
     ".list > :not(:last-child), .row:nth-child(2) { gap: 1rem; }",
     "",

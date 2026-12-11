@@ -73,7 +73,7 @@ const gradientPrefixes = [
   "radial-gradient(",
 ] as const;
 const hexColorPattern = /#[0-9a-f]{3,8}\b/iu;
-const globalPseudoElementPattern = /^::[a-z-]+(?::[a-z-]+)*$/u;
+const globalPseudoElementPattern = /^::[a-z-]+(?::[a-z-]+(?:\(:[a-z-]+\))?)*$/u;
 const logicalPseudoNames = new Set<string>(["has", "is", "not", "where"]);
 const pixelOrEmPattern = /\d(?:px|em)\b/iu;
 const pixelPattern = /\dpx\b/iu;

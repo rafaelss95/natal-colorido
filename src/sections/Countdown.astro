@@ -85,7 +85,10 @@ const days = Array.from(
     border-radius: 1.75rem;
     color: var(--snow);
     overflow: hidden;
-    padding: 1.5rem;
+
+    @media (--phone-screen) {
+      padding: 1.5rem;
+    }
 
     @media (--tablet-screen) {
       padding: 2.5rem;
@@ -104,8 +107,11 @@ const days = Array.from(
 
   .advent-days {
     display: grid;
-    gap: 0.375rem;
     grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    @media (--phone-screen) {
+      gap: 0.375rem;
+    }
 
     @media (--tablet-screen) {
       gap: 0.5rem;
@@ -114,12 +120,15 @@ const days = Array.from(
 
   .advent-digit {
     font-family: var(--font-festive);
-    font-size: 2.125rem;
     font-variant-numeric: tabular-nums;
     font-weight: 600;
     inset: 0;
-    line-height: 2.5rem;
     position: absolute;
+
+    @media (--phone-screen) {
+      font-size: 2.125rem;
+      line-height: 2.5rem;
+    }
 
     @media (--tablet-screen) {
       font-size: 2.5rem;
@@ -128,19 +137,24 @@ const days = Array.from(
   }
 
   .advent-digit[data-changing] {
-    animation: digit-in 0.35s var(--ease-out);
+    @media (prefers-reduced-motion: no-preference) {
+      animation: digit-in 0.35s var(--ease-out);
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      animation-name: fade-in;
+      animation: fade-in 0.35s var(--ease-out);
     }
   }
 
   .advent-digits {
-    height: 2.5rem;
     overflow: hidden;
     position: relative;
     text-align: center;
     width: 100%;
+
+    @media (--phone-screen) {
+      height: 2.5rem;
+    }
 
     @media (--tablet-screen) {
       height: 3rem;
@@ -186,16 +200,15 @@ const days = Array.from(
   .day {
     align-items: center;
     aspect-ratio: 1 / 1;
-    background-color: color-mix(in oklab, var(--snow) 10%, transparent);
-    border-radius: 0.5rem;
-    box-shadow: 0 0 0 0.0625rem
-      color-mix(in oklab, var(--snow) 20%, transparent);
-    color: var(--snow);
     display: flex;
-    font-size: 0.9375rem;
     font-weight: 600;
     justify-content: center;
     position: relative;
+
+    @media (--phone-screen) {
+      border-radius: 0.5rem;
+      font-size: 0.9375rem;
+    }
 
     @media (--tablet-screen) {
       border-radius: 0.75rem;
@@ -203,25 +216,41 @@ const days = Array.from(
     }
   }
 
-  .day-check,
   .day-pulse {
-    display: none;
-  }
-
-  .day-pulse {
-    animation: today-pulse 2s ease-in-out infinite;
-    border-radius: 0.5rem;
     box-shadow: 0 0 0 0.125rem var(--snow);
     inset: 0;
     position: absolute;
+
+    @media (--phone-screen) {
+      border-radius: 0.5rem;
+    }
 
     @media (--tablet-screen) {
       border-radius: 0.75rem;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      animation-name: today-pulse-soft;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: today-pulse 2s ease-in-out infinite;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: today-pulse-soft 2s ease-in-out infinite;
+    }
+  }
+
+  .day:not([data-done]) .day-check {
+    display: none;
+  }
+
+  .day:not([data-done], [data-today]) {
+    background-color: color-mix(in oklab, var(--snow) 10%, transparent);
+    box-shadow: 0 0 0 0.0625rem
+      color-mix(in oklab, var(--snow) 20%, transparent);
+    color: var(--snow);
+  }
+
+  .day:not([data-today]) .day-pulse {
+    display: none;
   }
 
   .day:nth-child(1) {

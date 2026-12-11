@@ -102,7 +102,6 @@ const text = formatCopyText(copy.text.exitOfferText, {
   }
 
   .exit-offer-book {
-    color: var(--text-soft);
     font-size: 0.875rem;
     font-weight: 600;
     text-decoration: underline;
@@ -114,12 +113,19 @@ const text = formatCopyText(copy.text.exitOfferText, {
     @media (hover: hover) {
       color: var(--text);
     }
+
+    @media (hover: none) {
+      color: var(--text-soft);
+    }
+  }
+
+  .exit-offer-book:not(:hover) {
+    color: var(--text-soft);
   }
 
   .exit-offer-close {
     align-items: center;
     border-radius: 624.9375rem;
-    color: var(--text-soft);
     display: flex;
     height: 2.5rem;
     inset: 0.75rem 0.75rem auto auto;
@@ -136,6 +142,14 @@ const text = formatCopyText(copy.text.exitOfferText, {
       background-color: var(--pine-soft);
       color: var(--text);
     }
+
+    @media (hover: none) {
+      color: var(--text-soft);
+    }
+  }
+
+  .exit-offer-close:not(:hover) {
+    color: var(--text-soft);
   }
 
   .exit-offer-content {
@@ -154,7 +168,6 @@ const text = formatCopyText(copy.text.exitOfferText, {
 
   .exit-offer-download {
     align-items: center;
-    background-color: var(--pine);
     border-radius: 624.9375rem;
     color: var(--paper-white);
     display: inline-flex;
@@ -170,6 +183,14 @@ const text = formatCopyText(copy.text.exitOfferText, {
     @media (hover: hover) {
       background-color: var(--pine-dark);
     }
+
+    @media (hover: none) {
+      background-color: var(--pine);
+    }
+  }
+
+  .exit-offer-download:not(:hover) {
+    background-color: var(--pine);
   }
 
   .exit-offer-eyebrow {
@@ -215,10 +236,8 @@ const text = formatCopyText(copy.text.exitOfferText, {
   }
 
   .exit-offer[open] {
-    animation: exit-offer-in 0.25s var(--ease-out);
-
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: exit-offer-in 0.25s var(--ease-out);
     }
   }
 

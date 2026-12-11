@@ -48,7 +48,6 @@ const hasText = Astro.slots.has("default");
 </div>
 <style>
   .eyebrow {
-    color: var(--cranberry-ink);
     font-size: 0.8125rem;
     font-weight: 600;
     letter-spacing: 0.16em;
@@ -58,7 +57,6 @@ const hasText = Astro.slots.has("default");
   .heading-top {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
   }
 
   .section-heading {
@@ -72,8 +70,11 @@ const hasText = Astro.slots.has("default");
   }
 
   .section-heading-extra-large .section-title {
-    font-size: 2.125rem;
     line-height: 1.05;
+
+    @media (--phone-screen) {
+      font-size: 2.125rem;
+    }
 
     @media (--tablet-screen) {
       font-size: 3rem;
@@ -81,14 +82,15 @@ const hasText = Astro.slots.has("default");
   }
 
   .section-heading-large .section-text {
-    @media (--tablet-screen) {
-      font-size: 1rem;
-    }
+    font-size: 1rem;
   }
 
   .section-heading-large .section-title {
-    font-size: 2rem;
     line-height: 1.05;
+
+    @media (--phone-screen) {
+      font-size: 2rem;
+    }
 
     @media (--tablet-screen) {
       font-size: 2.625rem;
@@ -97,6 +99,18 @@ const hasText = Astro.slots.has("default");
 
   .section-heading-medium {
     max-width: 42rem;
+  }
+
+  .section-heading-medium .section-title {
+    line-height: 1.1;
+
+    @media (--phone-screen) {
+      font-size: 1.875rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 2.5rem;
+    }
   }
 
   .section-heading-on-dark .eyebrow {
@@ -112,26 +126,39 @@ const hasText = Astro.slots.has("default");
     color: var(--snow);
   }
 
-  .section-text {
-    color: var(--text-soft);
-    font-size: 1rem;
-    line-height: 1.625;
+  .section-heading:not(.section-heading-extra-large) .heading-top {
+    gap: 0.5rem;
+  }
+
+  .section-heading:not(.section-heading-large) .section-text {
+    @media (--phone-screen) {
+      font-size: 1rem;
+    }
 
     @media (--tablet-screen) {
       font-size: 1.0625rem;
     }
   }
 
-  .section-title {
+  .section-heading:not(.section-heading-on-dark) .eyebrow {
+    color: var(--cranberry-ink);
+  }
+
+  .section-heading:not(.section-heading-on-dark) .section-text {
+    color: var(--text-soft);
+  }
+
+  .section-heading:not(.section-heading-on-dark) .section-title {
     color: var(--pine-ink);
+  }
+
+  .section-text {
+    line-height: 1.625;
+  }
+
+  .section-title {
     font-family: var(--font-festive);
-    font-size: 1.875rem;
     font-weight: 600;
     letter-spacing: -0.02em;
-    line-height: 1.1;
-
-    @media (--tablet-screen) {
-      font-size: 2.5rem;
-    }
   }
 </style>

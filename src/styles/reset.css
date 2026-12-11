@@ -13,12 +13,15 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-thumb);
   border-radius: 62.4375rem;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-thumb:not(:hover) {
+  background: var(--scrollbar-thumb);
 }
 
 ::-webkit-scrollbar-track {
@@ -31,7 +34,6 @@
 }
 
 :focus-visible {
-  border-radius: 0.25rem;
   outline: 0.125rem solid var(--text, var(--base-text));
   outline-offset: 0.125rem;
 }

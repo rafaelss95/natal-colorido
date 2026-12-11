@@ -242,8 +242,11 @@ const navigationItems = [
 
   .footer-inner {
     display: flex;
-    flex-direction: column;
     gap: 1rem;
+
+    @media (--phone-screen) {
+      flex-direction: column;
+    }
 
     @media (--tablet-screen) {
       align-items: center;
@@ -253,7 +256,6 @@ const navigationItems = [
   }
 
   .footer-link {
-    color: var(--text-soft);
     font-size: 0.875rem;
     text-decoration: underline;
     text-underline-offset: 0.1875rem;
@@ -264,6 +266,14 @@ const navigationItems = [
     @media (hover: hover) {
       color: var(--text);
     }
+
+    @media (hover: none) {
+      color: var(--text-soft);
+    }
+  }
+
+  .footer-link:not(:hover) {
+    color: var(--text-soft);
   }
 
   .footer-text {
@@ -280,7 +290,9 @@ const navigationItems = [
   }
 
   .header-buy {
-    display: none;
+    @media (--phone-screen) {
+      display: none;
+    }
 
     @media (--tablet-screen) {
       display: block;
@@ -311,18 +323,16 @@ const navigationItems = [
     border-radius: 624.9375rem;
     height: 0.125rem;
     position: absolute;
-    transition:
-      left 0.35s var(--ease-out),
-      width 0.35s var(--ease-out),
-      top 0.35s var(--ease-out);
 
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        left 0.35s var(--ease-out),
+        width 0.35s var(--ease-out),
+        top 0.35s var(--ease-out);
     }
   }
 
   .navigation-link {
-    color: var(--text-soft);
     font-size: 0.9375rem;
     font-weight: 500;
     padding-block: 0.25rem;
@@ -330,10 +340,18 @@ const navigationItems = [
     transition: color 0.15s var(--ease-standard);
   }
 
-  .navigation-link:hover {
+  .navigation-link:hover:not([aria-current="true"]) {
     @media (hover: hover) {
       color: var(--pine-ink);
     }
+
+    @media (hover: none) {
+      color: var(--text-soft);
+    }
+  }
+
+  .navigation-link:not(:hover, [aria-current="true"]) {
+    color: var(--text-soft);
   }
 
   .navigation-link[aria-current="true"] {
@@ -398,9 +416,12 @@ const navigationItems = [
 
   .store-navigation {
     align-items: center;
-    display: none;
     gap: 1.75rem;
     position: relative;
+
+    @media (--below-laptop-screen) {
+      display: none;
+    }
 
     @media (--laptop-screen) {
       display: flex;
@@ -431,10 +452,12 @@ const navigationItems = [
   }
 
   .theme-toggle[data-switching] .theme-icon {
-    animation: icon-in 0.22s var(--ease-out) both;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: icon-in 0.22s var(--ease-out) both;
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      animation-name: fade-in;
+      animation: fade-in 0.22s var(--ease-out) both;
     }
   }
 

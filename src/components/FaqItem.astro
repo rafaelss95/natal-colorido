@@ -54,22 +54,38 @@ const answerId = `faq-${slug(question)}-answer`;
   .faq-chevron {
     color: var(--pine-ink);
     flex-shrink: 0;
-    transition: transform 0.25s var(--ease-out);
 
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 0.25s var(--ease-out);
     }
   }
 
   .faq-clip {
     min-height: 0;
-    opacity: 0;
     overflow: hidden;
     transition: opacity 0.2s ease;
   }
 
   .faq-item:not(:last-child) {
     border-bottom: 0.0625rem solid var(--line);
+  }
+
+  .faq-item:not([data-open]) .faq-clip {
+    opacity: 0;
+  }
+
+  .faq-item:not([data-open]) .faq-panel {
+    grid-template-rows: 0fr;
+  }
+
+  .faq-item:not([data-open]) .faq-question {
+    color: var(--text);
+  }
+
+  .faq-item:not([data-open]) .faq-question:hover {
+    @media (hover: hover) {
+      background-color: var(--faq-hover-background);
+    }
   }
 
   .faq-item[data-open] {
@@ -92,23 +108,16 @@ const answerId = `faq-${slug(question)}-answer`;
     color: var(--pine-ink);
   }
 
-  .faq-item[data-open] .faq-question:hover {
-    background-color: transparent;
-  }
-
   .faq-panel {
     display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.3s var(--ease-out);
 
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
+    @media (prefers-reduced-motion: no-preference) {
+      transition: grid-template-rows 0.3s var(--ease-out);
     }
   }
 
   .faq-question {
     align-items: center;
-    color: var(--text);
     display: flex;
     font-size: 1rem;
     font-weight: 600;
@@ -118,11 +127,5 @@ const answerId = `faq-${slug(question)}-answer`;
     text-align: left;
     transition: background-color 0.15s var(--ease-standard);
     width: 100%;
-  }
-
-  .faq-question:hover {
-    @media (hover: hover) {
-      background-color: var(--faq-hover-background);
-    }
   }
 </style>

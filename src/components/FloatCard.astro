@@ -24,12 +24,9 @@ const { image, variant } = Astro.props;
 </div>
 <style>
   .float {
-    animation: float 5s ease-in-out infinite;
-    transform: rotate(var(--float-rotate, 0deg));
-
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-      transform: none;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: float 5s ease-in-out infinite;
+      transform: rotate(var(--float-rotate, 0deg));
     }
   }
 
