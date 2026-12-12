@@ -14,8 +14,8 @@ async function startRecording(): Promise<void> {
   const { default: posthog } = await import("posthog-js");
   posthog.init(projectKey, {
     api_host: apiHost,
-    cookieless_mode: "always",
     defaults: "2026-08-30",
+    persistence: "memory",
     person_profiles: "never",
   });
 }

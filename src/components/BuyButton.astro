@@ -124,7 +124,8 @@ const href = buyHref(ebook.checkoutUrl);
     width: 100%;
   }
 
-  .buy-button::after {
+  .buy-button::after,
+  .buy-shine::before {
     background-image: linear-gradient(
       105deg,
       transparent 30%,
@@ -285,7 +286,7 @@ const href = buyHref(ebook.checkoutUrl);
     }
   }
 
-  :global([data-visible]) .buy-shine:not(:hover)::after {
+  :global([data-visible]) .buy-shine::before {
     @media (prefers-reduced-motion: no-preference) {
       animation: buy-shine 1.2s var(--ease-standard) 0.6s 2;
     }
