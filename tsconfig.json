@@ -16,5 +16,16 @@
     "target": "es2024",
     "verbatimModuleSyntax": true
   },
-  "include": ["scripts/**/*.ts", "source/**/*.ts", "tests/**/*.ts", "vitest.config.ts"]
+  "exclude": ["dist", "node_modules"],
+  "extends": "astro/tsconfigs/strict",
+  "include": [
+    ".astro/types.d.ts",
+    "astro.config.ts",
+    "playwright.config.ts",
+    "scripts/**/*.ts",
+    "source/**/*.ts",
+    "src/**/*.ts",
+    "tests/**/*.ts",
+    "vitest.config.ts"
+  ]
 }

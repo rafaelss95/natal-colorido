@@ -1,0 +1,117 @@
+---
+import FaqItem from '#components/FaqItem.astro';
+import PhaseContent from '#components/PhaseContent.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import ValueOrPending from '#components/ValueOrPending.astro';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { ebook } from '#source/ebook.ts';
+import { PricePhase, offerPhases } from '#source/price-phase.ts';
+
+const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
+  count: ebook.pageCount ?? 0,
+});
+---
+<section class="section" id="duvidas">
+  <div class="container faq-layout">
+    <SectionHeading
+      shouldReveal
+      eyebrow={copy.text.navigationQuestions}
+      title={copy.text.faqTitle}
+    />
+    <div class="faq-list reveal">
+      <FaqItem isOpen question={copy.text.faqFormatQuestion}>
+        {copy.text.faqFormatAnswer}
+      </FaqItem>
+      <FaqItem question={copy.text.faqPriceQuestion}>
+        <PhaseContent phases={offerPhases}>
+          <span class="nowrap">{copy.text.price}</span>{' '}
+          {copy.text.faqPriceUntil}{' '}
+          <span class="nowrap">{copy.text.compareAtPrice}</span>
+        </PhaseContent>
+        <PhaseContent phases={[PricePhase.REGULAR]}>
+          <span class="nowrap">{copy.text.compareAtPrice}</span>
+        </PhaseContent>
+        {copy.text.faqPaymentLead}{' '}
+        <ValueOrPending
+          label={copy.text.pendingPayment}
+          value={ebook.paymentMethods}
+        />
+        {copy.text.faqPaymentTiming}
+      </FaqItem>
+      <FaqItem question={copy.text.faqPrintQuestion}>
+        {copy.text.faqPrintAnswer}
+      </FaqItem>
+      <FaqItem question={copy.text.faqScreenQuestion}>
+        {copy.text.faqScreenAnswer}
+      </FaqItem>
+      <FaqItem question={copy.text.faqBonusQuestion}>
+        {copy.text.faqBonusAnswer}
+      </FaqItem>
+      <FaqItem question={copy.text.faqPageCountQuestion}>
+        {pageCountAnswer}
+      </FaqItem>
+      <FaqItem question={copy.text.faqAgeQuestion}>
+        {copy.text.faqAgeAnswer}
+      </FaqItem>
+      <FaqItem question={copy.text.faqGiftQuestion}>
+        {copy.text.faqGiftAnswer}
+      </FaqItem>
+      <FaqItem question={copy.text.faqGuaranteeQuestion}>
+        {copy.text.faqGuaranteeAnswer} {copy.text.faqContactLead}{' '}
+        <a class="faq-link" href={`mailto:${ebook.supportEmail}`}>
+          {ebook.supportEmail}
+        </a>
+      </FaqItem>
+    </div>
+  </div>
+</section>
+<script>
+  import '#scripts/faq.ts';
+</script>
+<style>
+  .faq-layout {
+    display: grid;
+
+    @media (--below-desktop-screen) {
+      gap: 2rem;
+    }
+
+    @media (--desktop-screen) {
+      gap: 3.5rem;
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+  }
+
+  .faq-link {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
+    transition: color 0.15s var(--ease-standard);
+  }
+
+  .faq-link:hover {
+    @media (hover: hover) {
+      color: var(--text);
+    }
+
+    @media (hover: none) {
+      color: var(--pine-ink);
+    }
+  }
+
+  .faq-link:not(:hover) {
+    color: var(--pine-ink);
+  }
+
+  .faq-list {
+    background-color: var(--card-background);
+    border-radius: 1rem;
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    overflow: hidden;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+</style>

@@ -8,23 +8,15 @@
     "suspicious": "error"
   },
   "ignorePatterns": ["**/.astro/**", "**/coverage/**", "**/dist/**", "**/node_modules/**"],
+  "overrides": [
+    { "files": ["source/stylelint/lint.ts"], "rules": { "id-denylist": "off" } },
+    { "files": ["src/**"], "rules": { "jest/require-hook": "off", "vitest/require-hook": "off" } }
+  ],
   "plugins": ["eslint", "import", "jest", "oxc", "typescript", "unicorn", "vitest"],
   "rules": {
     "curly": "error",
-    "eqeqeq": [
-      "error",
-      "always",
-      {
-        "null": "ignore"
-      }
-    ],
-    "func-style": [
-      "error",
-      "declaration",
-      {
-        "allowArrowFunctions": true
-      }
-    ],
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "func-style": ["error", "declaration", { "allowArrowFunctions": true }],
     "id-denylist": [
       "error",
       "attrs",
@@ -42,6 +34,7 @@
       "prev",
       "qty"
     ],
+    "id-length": ["error", { "exceptions": ["T"] }],
     "import/exports-last": "off",
     "import/group-exports": "off",
     "import/max-dependencies": "off",
@@ -49,24 +42,11 @@
     "import/no-named-export": "off",
     "import/no-nodejs-modules": [
       "error",
-      {
-        "allow": ["node:child_process", "node:fs", "node:os", "node:path", "node:url"]
-      }
+      { "allow": ["node:child_process", "node:fs", "node:os", "node:path", "node:url"] }
     ],
-    "import/no-unassigned-import": [
-      "error",
-      {
-        "allow": ["**/*.css"]
-      }
-    ],
+    "import/no-unassigned-import": ["error", { "allow": ["#scripts/*", "**/*.css"] }],
     "import/prefer-default-export": "off",
-    "jest/consistent-test-it": [
-      "error",
-      {
-        "fn": "test",
-        "withinDescribe": "test"
-      }
-    ],
+    "jest/consistent-test-it": ["error", { "fn": "test", "withinDescribe": "test" }],
     "jest/max-expects": "off",
     "jest/no-hooks": "off",
     "jest/padding-around-all": "off",
@@ -76,28 +56,13 @@
     "jest/prefer-strict-equal": "off",
     "jest/require-top-level-describe": "off",
     "max-depth": ["error", 3],
-    "max-lines": [
-      "error",
-      {
-        "max": 1000
-      }
-    ],
+    "max-lines": ["error", { "max": 1000 }],
     "max-nested-callbacks": ["error", 3],
-    "max-params": [
-      "error",
-      {
-        "max": 4
-      }
-    ],
+    "max-params": ["error", { "max": 4 }],
     "max-statements": "off",
     "no-await-in-loop": "off",
     "no-continue": "off",
-    "no-duplicate-imports": [
-      "error",
-      {
-        "allowSeparateTypeImports": true
-      }
-    ],
+    "no-duplicate-imports": ["error", { "allowSeparateTypeImports": true }],
     "no-magic-numbers": [
       "error",
       {
@@ -114,32 +79,13 @@
     ],
     "no-nested-ternary": "error",
     "no-ternary": "off",
-    "no-use-before-define": [
-      "error",
-      {
-        "classes": false,
-        "functions": false,
-        "variables": true
-      }
-    ],
+    "no-use-before-define": ["error", { "classes": false, "functions": false, "variables": true }],
     "one-var": "off",
-    "prefer-destructuring": [
-      "error",
-      {
-        "array": true,
-        "object": false
-      }
-    ],
+    "prefer-destructuring": ["error", { "array": true, "object": false }],
     "prefer-named-capture-group": "off",
     "sort-imports": "off",
     "sort-keys": "error",
-    "typescript/array-type": [
-      "error",
-      {
-        "default": "array",
-        "readonly": "generic"
-      }
-    ],
+    "typescript/array-type": ["error", { "default": "array", "readonly": "generic" }],
     "typescript/consistent-type-definitions": ["error", "type"],
     "typescript/switch-exhaustiveness-check": [
       "error",
@@ -149,25 +95,11 @@
         "requireDefaultForNonUnion": false
       }
     ],
-    "unicorn/filename-case": [
-      "error",
-      {
-        "cases": {
-          "kebabCase": true,
-          "pascalCase": true
-        }
-      }
-    ],
+    "unicorn/filename-case": ["error", { "cases": { "kebabCase": true, "pascalCase": true } }],
     "unicorn/no-nested-ternary": "error",
     "unicorn/no-null": "off",
     "vitest/consistent-test-filename": "off",
-    "vitest/consistent-test-it": [
-      "error",
-      {
-        "fn": "test",
-        "withinDescribe": "test"
-      }
-    ],
+    "vitest/consistent-test-it": ["error", { "fn": "test", "withinDescribe": "test" }],
     "vitest/max-expects": "off",
     "vitest/no-hooks": "off",
     "vitest/no-importing-vitest-globals": "off",

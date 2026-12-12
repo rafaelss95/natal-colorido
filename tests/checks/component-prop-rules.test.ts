@@ -1,0 +1,38 @@
+import { expect, test } from 'vitest';
+import { componentPropProblems } from '#source/checks/component-prop-rules.ts';
+
+test('a component takes props that name the choice instead of a class', () => {
+  const button = [
+    '---',
+    'type Props = {',
+    '  class?: string;',
+    '  label: string;',
+    '};',
+    '---',
+    '<a class="button">{Astro.props.label}</a>',
+    '',
+  ].join('\n');
+  expect(componentPropProblems('Button.astro', button)).toEqual([
+    'Button.astro accepts a class prop, take a prop that names the choice instead',
+  ]);
+  const page = [
+    '---',
+    'import Button from "#components/Button.astro";',
+    '---',
+    '<div class="hero">',
+    '  <Button class="wide" label="Buy" />',
+    '  <Button',
+    '    class:list={["wide"]}',
+    '    label="Buy"',
+    '  />',
+    '  <Button isWide label="Buy" />',
+    '  <Image alt="" class="photo" src={photo} />',
+    '</div>',
+    '',
+  ].join('\n');
+  expect(componentPropProblems('Hero.astro', page)).toEqual([
+    'Hero.astro passes a class to Button, give it a prop instead',
+    'Hero.astro passes a class to Button, give it a prop instead',
+  ]);
+  expect(componentPropProblems('button.ts', button)).toEqual([]);
+});

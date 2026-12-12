@@ -1,0 +1,69 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { expect, test } from 'vitest';
+import { checkSourceRules } from '#source/checks/source-rules.ts';
+import { repositoryRoot } from '#tests/repository-root.ts';
+import { writeTree } from '#tests/temporary-files.ts';
+
+const EM_DASH_CODE_POINT = 0x20_14;
+const REPOSITORY_CHECK_TIMEOUT_IN_MILLISECONDS = 30_000;
+const writtenRulePaths = [
+  '.github/pull_request_template.md',
+  'AGENTS.md',
+  'README.md',
+  'docs/artwork.md',
+  'docs/coding-standards.md',
+  'docs/conversion.md',
+  'docs/deploy.md',
+  'docs/lint-exceptions.md',
+  'docs/product.md',
+  'docs/testing.md',
+] as const;
+
+test(
+  'the repository follows its own source rules',
+  () => {
+    expect(checkSourceRules(repositoryRoot())).toEqual([]);
+  },
+  REPOSITORY_CHECK_TIMEOUT_IN_MILLISECONDS,
+);
+
+test('a site file is checked by every rule that applies to it', () => {
+  const root = writeTree({
+    'package.json': '{ "scripts": {} }',
+    'src/components/Card.astro': [
+      '---',
+      ['import { copy } from "', '../copy.ts";'].join(''),
+      'const label = copy.text.label;',
+      '---',
+      "<div class='card' data-part='card'>{label}</div>",
+      '<style>',
+      '  .card { animation: glow 1s; color: var(--color-gold); }',
+      '  .card { gap: 1rem; }',
+      '</style>',
+      '',
+    ].join('\n'),
+    'src/scripts/menu.ts': 'const isOpen = true;\n\nconst count = 1;\n',
+    'src/styles/main.css':
+      ':root {\n  --color-gold: gold;\n}\n\n@media (max-width: 45rem) {\n  .a .b .c .d {}\n}\n',
+  });
+  expect(checkSourceRules(root)).toEqual([
+    '.oxlintrc.json is missing',
+    `${join(root, 'package.json')} does not check blank lines inside functions`,
+    `${join(root, 'package.json')} does not check Astro formatting`,
+    `${join(root, 'src/components/Card.astro')} uses a relative import ../copy.ts`,
+    `${join(root, 'src/components/Card.astro')} must keep a blank line after the import block`,
+    `${join(root, 'src/scripts/menu.ts')} has a blank line between const declarations`,
+    'CSS animation glow has no keyframes',
+    'styles animate without a prefers-reduced-motion: reduce rule',
+  ]);
+});
+
+test('the written rules keep prose free of an em dash or a semicolon', () => {
+  for (const path of writtenRulePaths) {
+    const prose = readFileSync(join(repositoryRoot(), path), 'utf8').replaceAll(/`[^`]*`/gu, '');
+    expect(prose).not.toContain(String.fromCodePoint(EM_DASH_CODE_POINT));
+    expect(prose).not.toContain(';');
+    expect(prose).not.toContain(['ch', 'ore'].join(''));
+  }
+});

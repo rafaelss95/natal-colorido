@@ -1,0 +1,65 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import {
+  ART_CARD_SIZES,
+  ART_CARD_WIDTHS_IN_PIXELS,
+  ART_IMAGE_QUALITY_PERCENT,
+} from '#source/art-image.ts';
+import type { FloatCardVariant } from '#source/float-card-variant.ts';
+
+type Props = { image: ImageMetadata; variant: FloatCardVariant };
+
+const { image, variant } = Astro.props;
+---
+<div aria-hidden="true" class="float">
+  <div class:list={['float-card', `float-card-${variant}`]}>
+    <Image
+      alt=""
+      class="art"
+      loading="lazy"
+      quality={ART_IMAGE_QUALITY_PERCENT}
+      sizes={ART_CARD_SIZES}
+      src={image}
+      widths={[...ART_CARD_WIDTHS_IN_PIXELS]}
+    />
+  </div>
+</div>
+<style>
+  .float {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: float 5s ease-in-out infinite;
+      transform: rotate(var(--float-rotate, 0deg));
+    }
+  }
+
+  .float-card {
+    background-color: var(--paper-white);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    padding: 0.375rem;
+  }
+
+  .float-card-final {
+    box-shadow: 0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 25%);
+  }
+
+  .float-card-hero {
+    box-shadow:
+      0 0 0 0.0625rem rgb(0 0 0 / 5%),
+      0 1.25rem 1.5625rem -0.3125rem rgb(0 0 0 / 10%),
+      0 0.5rem 0.625rem -0.375rem rgb(0 0 0 / 10%);
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--float-rotate, 0deg));
+    }
+
+    50% {
+      transform: translateY(-0.625rem)
+        rotate(calc(var(--float-rotate, 0deg) + 1.5deg));
+    }
+  }
+</style>

@@ -1,10 +1,10 @@
-import { writeFileSync } from "node:fs";
-import { stripBlankLinesInsideFunctions } from "#source/checks/blank-line-rules.ts";
-import { readSourceTexts } from "#source/checks/files.ts";
-import { reportProblems } from "#source/checks/report.ts";
+import { writeFileSync } from 'node:fs';
+import { stripBlankLinesInsideFunctions } from '#source/checks/blank-line-rules.ts';
+import { readSourceTexts } from '#source/checks/files.ts';
+import { reportProblems } from '#source/checks/report.ts';
 
 const root = process.cwd();
-const isCheckMode = process.argv.includes("--check");
+const isCheckMode = process.argv.includes('--check');
 const problems: string[] = [];
 for (const { filePath, text } of readSourceTexts(root)) {
   const stripped = stripBlankLinesInsideFunctions(filePath, text);

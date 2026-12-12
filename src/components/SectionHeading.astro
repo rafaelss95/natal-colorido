@@ -1,0 +1,186 @@
+---
+import { HeadingSize } from '#source/heading-size.ts';
+
+type Props = {
+  eyebrow?: string;
+  isInline?: boolean;
+  isOnDarkBackground?: boolean;
+  shouldReveal?: boolean;
+  size?: HeadingSize;
+  title: string;
+  titlePart?: string;
+};
+
+const {
+  eyebrow,
+  isInline = false,
+  isOnDarkBackground = false,
+  shouldReveal = false,
+  size = HeadingSize.MEDIUM,
+  title,
+  titlePart,
+} = Astro.props;
+const hasEyebrowSlot = Astro.slots.has('eyebrow');
+const hasText = Astro.slots.has('default');
+---
+<div
+  class:list={[
+    'section-heading',
+    `section-heading-${size}`,
+    {
+      'section-heading-inline': isInline,
+      'section-heading-on-dark': isOnDarkBackground,
+      reveal: shouldReveal,
+    },
+  ]}
+>
+  <div class="heading-top">
+    {hasEyebrowSlot ? (
+      <slot name="eyebrow" />
+    ) : (
+      <p class="eyebrow">
+        <slot name="eyebrow-text">{eyebrow}</slot>
+      </p>
+    )}
+    <h2 class="section-title" data-part={titlePart}>
+      {title}
+    </h2>
+  </div>
+  {hasText && (
+    <div class="section-text">
+      <slot />
+    </div>
+  )}
+</div>
+<style>
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .heading-top {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .section-heading-extra-large .heading-top {
+    gap: 1rem;
+  }
+
+  .section-heading-extra-large .section-title {
+    line-height: 1.05;
+
+    @media (--phone-screen) {
+      font-size: 2.125rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 3rem;
+    }
+  }
+
+  .section-heading-inline {
+    @media (--below-desktop-screen) {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (--desktop-screen) {
+      align-items: end;
+      column-gap: 3rem;
+      display: grid;
+      grid-template-columns: auto minmax(0, 36rem);
+      justify-content: space-between;
+    }
+  }
+
+  .section-heading-large .section-text {
+    font-size: 1rem;
+  }
+
+  .section-heading-large .section-title {
+    line-height: 1.05;
+
+    @media (--phone-screen) {
+      font-size: 2rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 2.625rem;
+    }
+  }
+
+  .section-heading-medium .section-title {
+    line-height: 1.1;
+
+    @media (--phone-screen) {
+      font-size: 1.875rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 2.5rem;
+    }
+  }
+
+  .section-heading-medium:not(.section-heading-inline) {
+    max-width: 42rem;
+  }
+
+  .section-heading-on-dark .eyebrow {
+    color: color-mix(in oklab, var(--gold) 42%, var(--snow));
+  }
+
+  .section-heading-on-dark .section-text {
+    color: color-mix(in oklab, var(--snow) 80%, transparent);
+    max-width: 28rem;
+  }
+
+  .section-heading-on-dark .section-title {
+    color: var(--snow);
+  }
+
+  .section-heading:not(.section-heading-extra-large) .heading-top {
+    gap: 0.5rem;
+  }
+
+  .section-heading:not(.section-heading-inline) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .section-heading:not(.section-heading-large) .section-text {
+    @media (--phone-screen) {
+      font-size: 1rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 1.0625rem;
+    }
+  }
+
+  .section-heading:not(.section-heading-on-dark) .eyebrow {
+    color: var(--cranberry-ink);
+  }
+
+  .section-heading:not(.section-heading-on-dark) .section-text {
+    color: var(--text-soft);
+  }
+
+  .section-heading:not(.section-heading-on-dark) .section-title {
+    color: var(--pine-ink);
+  }
+
+  .section-text {
+    line-height: 1.625;
+  }
+
+  .section-title {
+    font-family: var(--font-festive);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+</style>

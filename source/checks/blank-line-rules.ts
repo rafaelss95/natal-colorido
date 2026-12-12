@@ -1,7 +1,7 @@
-import typescript from "typescript";
-import type { ScriptSection } from "#source/checks/astro-sections.ts";
-import { isPackageJsonFile } from "#source/checks/file-kinds.ts";
-import { parsedSource, scriptTexts } from "#source/checks/syntax-tree.ts";
+import typescript from 'typescript';
+import type { ScriptSection } from '#source/checks/astro-sections.ts';
+import { isPackageJsonFile } from '#source/checks/file-kinds.ts';
+import { parsedSource, scriptTexts } from '#source/checks/syntax-tree.ts';
 
 export function blankLineAfterImportProblems(
   filePath: string,
@@ -33,7 +33,7 @@ export function formatterBlankLineProblems(filePath: string, text: string): Read
   if (!isPackageJsonFile(filePath)) {
     return [];
   }
-  if (text.includes("strip-function-blank-lines.ts") && text.includes("--check")) {
+  if (text.includes('strip-function-blank-lines.ts') && text.includes('--check')) {
     return [];
   }
   return [`${filePath} does not check blank lines inside functions`];
@@ -44,9 +44,9 @@ export function stripBlankLinesInsideFunctions(filePath: string, text: string): 
   for (const script of scriptTexts(filePath, text).toReversed()) {
     const blankLineIndexes = new Set(interiorBlankLineIndexes(script));
     const kept = script.text
-      .split("\n")
+      .split('\n')
       .filter((line, lineIndex) => line.trim().length > 0 || !blankLineIndexes.has(lineIndex));
-    stripped = `${stripped.slice(0, script.start)}${kept.join("\n")}${stripped.slice(script.end)}`;
+    stripped = `${stripped.slice(0, script.start)}${kept.join('\n')}${stripped.slice(script.end)}`;
   }
   return stripped;
 }
@@ -75,11 +75,11 @@ function hasBlankLineBetween(
   previous: typescript.Node,
   next: typescript.Node,
 ): boolean {
-  const lines = source.text.split("\n");
+  const lines = source.text.split('\n');
   const endLineIndex = source.getLineAndCharacterOfPosition(previous.end).line;
   const startLineIndex = source.getLineAndCharacterOfPosition(next.getStart(source)).line;
   for (let lineIndex = endLineIndex + 1; lineIndex < startLineIndex; lineIndex += 1) {
-    if ((lines[lineIndex] ?? "").trim().length === 0) {
+    if ((lines[lineIndex] ?? '').trim().length === 0) {
       return true;
     }
   }
@@ -93,7 +93,7 @@ function importGapProblems(filePath: string, script: ScriptSection): ReadonlyArr
     return [];
   }
   const endLineIndex = source.getLineAndCharacterOfPosition(lastImport.end).line;
-  const nextLine = script.text.split("\n")[endLineIndex + 1];
+  const nextLine = script.text.split('\n')[endLineIndex + 1];
   if (nextLine == null || nextLine.trim().length === 0) {
     return [];
   }
@@ -101,8 +101,8 @@ function importGapProblems(filePath: string, script: ScriptSection): ReadonlyArr
 }
 
 function interiorBlankLineIndexes(script: ScriptSection): ReadonlyArray<number> {
-  const source = parsedSource("snippet.ts", script.text, script.kind);
-  const lines = script.text.split("\n");
+  const source = parsedSource('snippet.ts', script.text, script.kind);
+  const lines = script.text.split('\n');
   const lineStarts = source.getLineStarts();
   const spans = literalSpans(source);
   const lineIndexes = new Set<number>();
@@ -112,7 +112,7 @@ function interiorBlankLineIndexes(script: ScriptSection): ReadonlyArray<number> 
       const startLineIndex = source.getLineAndCharacterOfPosition(body.getStart(source)).line;
       const endLineIndex = source.getLineAndCharacterOfPosition(body.getEnd() - 1).line;
       for (let lineIndex = startLineIndex + 1; lineIndex < endLineIndex; lineIndex += 1) {
-        const isBlank = (lines[lineIndex] ?? "").trim().length === 0;
+        const isBlank = (lines[lineIndex] ?? '').trim().length === 0;
         if (isBlank && !isInsideSpan(lineStarts[lineIndex] ?? 0, spans)) {
           lineIndexes.add(lineIndex);
         }
@@ -196,7 +196,7 @@ function functionGapProblems(
     }
     if (previous != null && !hasBlankLineBetween(source, previous, statement)) {
       problems.push(
-        `${filePath} must keep a blank line between ${previous.name?.text ?? "function"} and ${statement.name?.text ?? "function"}`,
+        `${filePath} must keep a blank line between ${previous.name?.text ?? 'function'} and ${statement.name?.text ?? 'function'}`,
       );
     }
     previous = statement;
@@ -224,7 +224,4 @@ function methodGapProblems(
   return problems;
 }
 
-type TextSpan = {
-  end: number;
-  start: number;
-};
+type TextSpan = { end: number; start: number };

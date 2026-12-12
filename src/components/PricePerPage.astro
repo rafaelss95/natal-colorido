@@ -1,0 +1,14 @@
+---
+import PhaseText from '#components/PhaseText.astro';
+import { phaseTexts } from '#source/price-phase.ts';
+---
+<span class="price-per-page">
+  <PhaseText texts={phaseTexts.pricePerPage} />
+</span>
+<style>
+  .price-per-page {
+    color: var(--pine-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+</style>

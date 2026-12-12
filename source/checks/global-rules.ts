@@ -1,7 +1,7 @@
-import { isAstroFile } from "#source/checks/file-kinds.ts";
+import { isAstroFile } from '#source/checks/file-kinds.ts';
 
-const approvedGlobalPrefixes = [":root", "[data-"] as const;
-const globalOpening = ":global(";
+const approvedGlobalPrefixes = [':root', '[data-'] as const;
+const globalOpening = ':global(';
 
 export function globalProblems(filePath: string, text: string): ReadonlyArray<string> {
   if (!isAstroFile(filePath)) {
@@ -13,7 +13,7 @@ export function globalProblems(filePath: string, text: string): ReadonlyArray<st
     start !== -1;
     start = text.indexOf(globalOpening, start + 1)
   ) {
-    const lineNumber = text.slice(0, start).split("\n").length;
+    const lineNumber = text.slice(0, start).split('\n').length;
     const selectorStart = start + globalOpening.length;
     const end = closingParenthesisIndex(text, selectorStart);
     if (end == null) {
@@ -32,11 +32,11 @@ function closingParenthesisIndex(text: string, start: number): number | null {
   let depth = 1;
   for (let index = start; index < text.length; index += 1) {
     switch (text.charAt(index)) {
-      case "(": {
+      case '(': {
         depth += 1;
         break;
       }
-      case ")": {
+      case ')': {
         depth -= 1;
         break;
       }

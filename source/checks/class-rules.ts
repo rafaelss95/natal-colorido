@@ -1,4 +1,4 @@
-import { isCssFile, isMarkupFile, isScriptFile } from "#source/checks/file-kinds.ts";
+import { isCssFile, isMarkupFile, isScriptFile } from '#source/checks/file-kinds.ts';
 
 const stateCallPattern =
   /classList\.(?:add|contains|remove|toggle)\(\s*["'`](?:has|is)-[a-z0-9-]+/u;
@@ -13,7 +13,7 @@ export function classProblems(filePath: string, text: string): ReadonlyArray<str
 }
 
 function hasClassAttributeState(text: string): boolean {
-  for (const [, value = ""] of text.matchAll(/class="([^"]*)"/gu)) {
+  for (const [, value = ''] of text.matchAll(/class="([^"]*)"/gu)) {
     if (value.split(/\s+/u).some((token) => stateTokenPattern.test(token))) {
       return true;
     }

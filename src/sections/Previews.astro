@@ -1,0 +1,333 @@
+---
+import { Image } from 'astro:assets';
+import { sampleImages } from '#assets/page-images.ts';
+import BuyButton from '#components/BuyButton.astro';
+import PageZoom from '#components/PageZoom.astro';
+import PaperCard from '#components/PaperCard.astro';
+import PhaseText from '#components/PhaseText.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import {
+  ART_IMAGE_QUALITY_PERCENT,
+  SAMPLE_PHOTO_SIZES,
+  SAMPLE_PHOTO_WIDTHS_IN_PIXELS,
+} from '#source/art-image.ts';
+import { ButtonVariant } from '#source/button-variant.ts';
+import { ButtonWidth } from '#source/button-width.ts';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { ebook, samplePages } from '#source/ebook.ts';
+import { phaseTexts } from '#source/price-phase.ts';
+
+const pageCount = ebook.pageCount ?? samplePages.length;
+---
+<section class="section section-tint" id="desenhos">
+  <div class="container section-stack">
+    <SectionHeading
+      shouldReveal
+      eyebrow={copy.text.navigationDrawings}
+      title={copy.text.previewsTitle}
+    >
+      {copy.text.previewsText}
+    </SectionHeading>
+    <div class="preview-gallery" data-mode="line" data-part="preview-gallery">
+      <div class="preview-toolbar">
+        <div
+          aria-label={copy.text.previewModeLabel}
+          class="preview-tabs"
+          role="tablist"
+        >
+          <span
+            aria-hidden="true"
+            class="preview-pill"
+            data-part="preview-pill"
+          />
+          <button
+            aria-selected="true"
+            class="preview-tab"
+            data-mode="line"
+            data-part="preview-tab"
+            role="tab"
+            type="button"
+          >
+            {copy.text.previewLineTab}
+          </button>
+          <button
+            aria-selected="false"
+            class="preview-tab"
+            data-mode="color"
+            data-part="preview-tab"
+            role="tab"
+            type="button"
+          >
+            {copy.text.previewColorTab}
+          </button>
+        </div>
+      </div>
+      <ul class="sample-grid">
+        {samplePages.map((page) => (
+          <li class="sample-item" data-part="sample-card">
+            <PaperCard caption={page.title}>
+              <div class="page-art">
+                <Image
+                  alt=""
+                  class="page-photo"
+                  loading="lazy"
+                  quality={ART_IMAGE_QUALITY_PERCENT}
+                  sizes={SAMPLE_PHOTO_SIZES}
+                  src={sampleImages[page.image].line}
+                  widths={[...SAMPLE_PHOTO_WIDTHS_IN_PIXELS]}
+                />
+                <div
+                  aria-hidden="true"
+                  class="page-overlay"
+                  data-part="preview-overlay"
+                >
+                  <Image
+                    alt=""
+                    class="page-photo"
+                    loading="lazy"
+                    quality={ART_IMAGE_QUALITY_PERCENT}
+                    sizes={SAMPLE_PHOTO_SIZES}
+                    src={sampleImages[page.image].color}
+                    widths={[...SAMPLE_PHOTO_WIDTHS_IN_PIXELS]}
+                  />
+                </div>
+                <PageZoom
+                  color={sampleImages[page.image].color}
+                  line={sampleImages[page.image].line}
+                  name={page.image}
+                  title={page.title}
+                />
+              </div>
+            </PaperCard>
+          </li>
+        ))}
+        <li class="sample-more">
+          <div class="sample-more-body">
+            <p class="sample-more-count">
+              {formatCopyText(copy.text.samplesMoreCount, {
+                count: pageCount - samplePages.length,
+              })}
+            </p>
+            <p class="sample-more-text">{copy.text.samplesMoreText}</p>
+            <p class="sample-more-detail">{copy.text.samplesMoreDetail}</p>
+            <p class="sample-more-price">
+              {copy.text.samplesMorePriceLead}{' '}
+              <span class="nowrap">
+                <PhaseText texts={phaseTexts.price} />
+              </span>
+            </p>
+          </div>
+          <BuyButton variant={ButtonVariant.COMPACT} width={ButtonWidth.FULL} />
+        </li>
+      </ul>
+      <p class="sample-note">
+        {formatCopyText(copy.text.sampleNote, {
+          pageCount,
+          sampleCount: samplePages.length,
+        })}
+      </p>
+    </div>
+  </div>
+</section>
+<script>
+  import '#scripts/preview-mode.ts';
+</script>
+<style>
+  .page-art {
+    aspect-ratio: 4 / 5;
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+
+  .page-overlay {
+    inset: 0;
+    justify-content: center;
+    position: absolute;
+    transition: opacity 0.5s var(--ease-out);
+  }
+
+  .page-photo {
+    filter: var(--page-photo-filter);
+    height: 100%;
+    inset: 0;
+    object-fit: contain;
+    position: absolute;
+    width: 100%;
+  }
+
+  .preview-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .preview-gallery:not([data-color-ready]) .page-overlay {
+    display: none;
+  }
+
+  .preview-gallery[data-color-ready] .page-overlay {
+    display: flex;
+  }
+
+  .preview-gallery[data-mode='color'] .page-overlay {
+    opacity: 1;
+  }
+
+  .preview-gallery[data-mode='line'] .page-overlay {
+    opacity: 0;
+  }
+
+  .preview-pill {
+    background-color: var(--pine);
+    border-radius: 624.9375rem;
+    box-shadow:
+      0 0.0625rem 0.1875rem 0 rgb(0 0 0 / 10%),
+      0 0.0625rem 0.125rem -0.0625rem rgb(0 0 0 / 10%);
+    position: absolute;
+    z-index: 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        left 0.35s var(--ease-out),
+        top 0.35s var(--ease-out),
+        width 0.35s var(--ease-out),
+        height 0.35s var(--ease-out);
+    }
+  }
+
+  .preview-tab {
+    border-radius: 624.9375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    height: 2.5rem;
+    padding-inline: 1rem;
+    position: relative;
+    transition: color 0.15s var(--ease-standard);
+    z-index: 1;
+
+    @media (--phone-screen) {
+      flex: 1 1 0%;
+    }
+
+    @media (--tablet-screen) {
+      flex: none;
+    }
+  }
+
+  .preview-tab[aria-selected='false']:hover {
+    @media (hover: hover) {
+      color: var(--pine-ink);
+    }
+
+    @media (hover: none) {
+      color: var(--text-soft);
+    }
+  }
+
+  .preview-tab[aria-selected='false']:not(:hover) {
+    color: var(--text-soft);
+  }
+
+  .preview-tab[aria-selected='true'] {
+    color: var(--snow);
+  }
+
+  .preview-tabs {
+    background-color: var(--card-background);
+    border-radius: 624.9375rem;
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    display: flex;
+    padding: 0.25rem;
+    position: relative;
+  }
+
+  .preview-toolbar {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .sample-grid {
+    display: grid;
+
+    @media (--below-laptop-screen) {
+      gap: 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--laptop-screen) {
+      gap: 1.25rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .sample-item {
+    display: grid;
+  }
+
+  .sample-more {
+    background-color: var(--pine);
+    border-radius: 1.25rem;
+    box-shadow:
+      0 0 0 0.0625rem var(--line),
+      0 0.75rem 1.5rem -1rem rgb(46 34 28 / 35%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    text-align: center;
+  }
+
+  .sample-more-body {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: center;
+    padding-top: 0.5rem;
+  }
+
+  .sample-more-count {
+    color: var(--snow);
+    font-family: var(--font-festive);
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .sample-more-detail {
+    color: color-mix(in oklab, var(--snow) 75%, transparent);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+
+    @media (--below-laptop-screen) {
+      display: none;
+    }
+
+    @media (--laptop-screen) {
+      display: block;
+    }
+  }
+
+  .sample-more-price {
+    color: color-mix(in oklab, var(--gold) 70%, var(--snow));
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .sample-more-text {
+    color: color-mix(in oklab, var(--snow) 85%, transparent);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .sample-note {
+    color: var(--text-soft);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+</style>

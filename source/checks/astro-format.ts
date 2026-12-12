@@ -1,5 +1,5 @@
-import { frontmatterSection } from "#source/checks/astro-sections.ts";
-import { normalizeCssSpacing } from "#source/checks/css-spacing-rules.ts";
+import { frontmatterSection } from '#source/checks/astro-sections.ts';
+import { normalizeCssSpacing } from '#source/checks/css-spacing-rules.ts';
 
 const FRONTMATTER_CLOSING_LENGTH = 4;
 const styleBlockPattern = /(<style\b[^>]*>[\s\S]*?<\/style>)/giu;
@@ -7,7 +7,7 @@ const styleBlockPattern = /(<style\b[^>]*>[\s\S]*?<\/style>)/giu;
 export function stripMarkupBlankLines(text: string): string {
   const frontmatter = frontmatterSection(text);
   if (frontmatter == null) {
-    return text.startsWith("---") ? text : `${strippedMarkup(text)}\n`;
+    return text.startsWith('---') ? text : `${strippedMarkup(text)}\n`;
   }
   const head = text.slice(0, frontmatter.end + FRONTMATTER_CLOSING_LENGTH);
   const markup = strippedMarkup(text.slice(frontmatter.end + FRONTMATTER_CLOSING_LENGTH));
@@ -15,8 +15,8 @@ export function stripMarkupBlankLines(text: string): string {
 }
 
 function normalizedStyleBlock(block: string): string {
-  const openingEnd = block.indexOf(">") + 1;
-  const closingStart = block.toLowerCase().lastIndexOf("</style>");
+  const openingEnd = block.indexOf('>') + 1;
+  const closingStart = block.toLowerCase().lastIndexOf('</style>');
   const css = block.slice(openingEnd, closingStart);
   return `${block.slice(0, openingEnd)}${normalizeCssSpacing(css)}${block.slice(closingStart)}`;
 }
@@ -28,12 +28,12 @@ function strippedMarkup(markup: string): string {
       segments.push(normalizedStyleBlock(segment));
       continue;
     }
-    const lines = segment.split("\n");
+    const lines = segment.split('\n');
     segments.push(
       lines
         .filter((line, index) => line.trim().length > 0 || index === lines.length - 1)
-        .join("\n"),
+        .join('\n'),
     );
   }
-  return segments.join("").replace(/\n+$/u, "");
+  return segments.join('').replace(/\n+$/u, '');
 }

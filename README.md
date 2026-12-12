@@ -1,40 +1,26 @@
 # Natal Colorido
 
-A Christmas site built with Astro and deployed on Cloudflare Workers.
+A one-page store for a printable Christmas coloring book for children. It is built with Astro, served by Cloudflare Workers, and sells through Cakto. The checkout link lives in `ebook.checkoutUrl` in `source/ebook.ts`, so changing platforms means changing that link and this sentence.
 
-This repository starts with the guardrails and conventions that every change follows. Read [docs/coding-standards.md](docs/coding-standards.md) before changing anything.
+## Start
 
-## Setup
+Node comes from `.node-version`. `npm ci` installs the pinned tools, and `pre-commit install --hook-type pre-commit --hook-type commit-msg` runs the checks before each commit.
 
-`npm ci` installs the pinned tools. `pre-commit install --hook-type pre-commit --hook-type commit-msg` runs the checks before each commit.
+- `npm run dev` serves the site while you work
+- `npm run check` runs every static check and the unit tests
+- `npm run build` and then `npm run test:browser` test the built site
+- `npm run check:lighthouse` scores the built site
 
-## Checks
+## Docs
 
-`npm run check` runs every command below.
+<!-- sort:docs -->
 
-- `npm run lint` runs oxlint with the correctness, suspicious, perf, pedantic, and style categories
-- `npm run format:check` runs oxfmt, the Astro formatter, and the blank line check for function bodies
-- `npm run typecheck` runs the TypeScript compiler
-- `npm run check:sorted` checks JSON keys, enum members, type fields, type aliases, constant lists, `.gitignore`, and the marked lists in Markdown files
-- `npm run check:line-endings` checks that tracked text files use LF and end with a newline
-- `npm run check:source` checks TypeScript, markup, CSS, names, language, visitor copy, dependency pins, and the oxlint configuration
-- `npm run check:dead-code` runs knip
-- `npm test` runs Vitest and fails under 90% coverage of `source`
-- `npm run check:commits` checks commit subjects since `origin/main`
+- [Artwork](docs/artwork.md) explains why the original book is not in the repository and which copies the site uses
+- [Coding standards](docs/coding-standards.md) hold the rules every change follows, so read them before changing anything
+- [Conversion](docs/conversion.md) explains how visits and sales are linked
+- [Deploy](docs/deploy.md) covers Workers Builds, Previews, and the share preview
+- [Lint exceptions](docs/lint-exceptions.md) list each disabled lint rule and why
+- [Product requirements](docs/product.md) say what the site sells, to whom, and how success is measured
+- [Testing](docs/testing.md) explains the checks, the browser tests, and the screenshots
 
-## Commit subjects
-
-<!-- sort:commit-types -->
-
-- build
-- ci
-- docs
-- feat
-- fix
-- perf
-- refactor
-- revert
-- style
-- test
-
-<!-- /sort:commit-types -->
+<!-- /sort:docs -->

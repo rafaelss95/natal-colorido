@@ -1,0 +1,32 @@
+.container {
+  margin-inline: auto;
+  max-width: 72rem;
+
+  @media (--phone-screen) {
+    padding-inline: 1rem;
+  }
+
+  @media (--tablet-screen) {
+    padding-inline: 1.5rem;
+  }
+}
+
+.section {
+  @media (--phone-screen) {
+    padding-block: 2rem;
+  }
+
+  @media (--tablet-screen) {
+    padding-block: 2.5rem;
+  }
+}
+
+.section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.section-tint {
+  background-color: color-mix(in oklab, var(--card-background) 60%, transparent);
+}

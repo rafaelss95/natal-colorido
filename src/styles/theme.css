@@ -1,0 +1,67 @@
+.store {
+  --faq-hover-background: color-mix(in oklab, var(--pine-soft) 50%, var(--card-background));
+  --faq-open-background: var(--pine-soft);
+  --snow: #fcf6ec;
+}
+
+.store[data-theme="dark"] {
+  --background: #101a16;
+  --book-ink: #f3eadf;
+  --book-open-background: #0f1c17;
+  --book-open-shadow:
+    0 0 0 0.0625rem rgb(243 234 223 / 10%),
+    inset 0 0 0 0.4375rem #1a2e26,
+    0 1.125rem 1.875rem -1.125rem rgb(0 0 0 / 55%);
+  --book-paper-background: #24382e;
+  --book-paper-shadow: 0 0 0 0.0625rem rgb(243 234 223 / 10%);
+  --book-under-shade: rgb(0 0 0 / 60%);
+  --card-background: #17241f;
+  --cranberry: #c73a4a;
+  --cranberry-dark: #8f2331;
+  --cranberry-ink: #ef7a86;
+  --gold: #e8b54d;
+  --gold-ink: #e8b54d;
+  --line: #24342d;
+  --page-photo-filter: brightness(0.8);
+  --pending-background: rgb(251 191 36 / 10%);
+  --pending-border: rgb(251 191 36 / 70%);
+  --pending-text: #fde68a;
+  --pine: #1d4a38;
+  --pine-dark: #0b1612;
+  --pine-ink: #a7d7bb;
+  --pine-soft: #1f3a2f;
+  --text: #edf3ee;
+  --text-soft: #b3c6ba;
+  color-scheme: dark;
+}
+
+.store[data-theme="light"] {
+  --background: #fcf6ec;
+  --book-ink: #2e221c;
+  --book-open-background: #efe4d2;
+  --book-open-shadow:
+    0 0 0 0.0625rem rgb(46 34 28 / 16%),
+    inset 0 0 0 0.4375rem #f7f1e6,
+    0 1.125rem 1.875rem -1.125rem rgb(46 34 28 / 45%);
+  --book-paper-background: #fff;
+  --book-paper-shadow: 0 0 0 0.0625rem rgb(46 34 28 / 8%);
+  --book-under-shade: rgb(46 34 28 / 30%);
+  --card-background: #fff;
+  --cranberry: #b3313e;
+  --cranberry-dark: #922431;
+  --cranberry-ink: #b3313e;
+  --gold: #d9a23f;
+  --gold-ink: #8a6417;
+  --line: #f1e4cf;
+  --page-photo-filter: none;
+  --pending-background: #fffbeb;
+  --pending-border: #f59e0b;
+  --pending-text: #78350f;
+  --pine: #1f4a39;
+  --pine-dark: #15362a;
+  --pine-ink: #1f4a39;
+  --pine-soft: #e3eee7;
+  --text: #2e221c;
+  --text-soft: #6b5a4f;
+  color-scheme: light;
+}

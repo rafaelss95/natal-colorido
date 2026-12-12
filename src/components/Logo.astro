@@ -1,0 +1,26 @@
+---
+import LogoMark from '#components/LogoMark.astro';
+import { copy } from '#source/copy.ts';
+---
+<a class="logo" data-part="logo" href="/">
+  <span class="logo-text">
+    <LogoMark />
+    {copy.text.ebookTitle}
+  </span>
+</a>
+<style>
+  .logo {
+    color: var(--pine-ink);
+    display: flex;
+  }
+
+  .logo-text {
+    --logo-font-size: 1.1875rem;
+    display: inline-block;
+    font-family: var(--font-festive);
+    font-size: var(--logo-font-size);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    position: relative;
+  }
+</style>

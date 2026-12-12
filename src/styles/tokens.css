@@ -1,0 +1,20 @@
+:root {
+  --base-background: #fff;
+  --base-text: #222;
+  --base-text-inverse: #fff;
+  --black: #000;
+  --book-shade: rgb(46 34 28 / 22%);
+  --cover-star-gold: #e8b54d;
+  --device-frame: #1f2421;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --font-festive: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --frost: #dfe6ee;
+  --page-cream: #fff4e0;
+  --paper-white: #fff;
+  --scrollbar-thumb: #ddd;
+  --scrollbar-thumb-hover: #717171;
+  --sky: #4f8fc9;
+  --whatsapp-green: #25d366;
+}

@@ -1,0 +1,25 @@
+.reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 0.6s var(--ease-out) var(--reveal-delay, 0s),
+      transform 0.6s var(--ease-out) var(--reveal-delay, 0s);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 0.6s var(--ease-out) var(--reveal-delay, 0s);
+  }
+}
+
+[data-enhanced] .reveal:not([data-visible]) {
+  opacity: 0;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

@@ -2,70 +2,71 @@ import {
   isAbbreviationCheckedFile,
   isCopyFile,
   normalizedPath,
-} from "#source/checks/file-kinds.ts";
+} from '#source/checks/file-kinds.ts';
 
 const addressPatterns = [
   /https?:\/\/\S+/gu,
   /\.(?:cjs|css|html|js|json|jsx|md|mjs|svg|ts|tsx)\b/gu,
   /<\/?(?:img|nav)\b/gu,
   /(["'`])(?:img|nav)\1/gu,
+  /\bposthog(?:-js\b|\.init\b)/gu,
 ] as const;
 const forbiddenWords = new Set<string>([
-  "act",
-  "bg",
-  "btn",
-  "cap",
-  "cb",
-  "cfg",
-  "cta",
-  "ctx",
-  "del",
-  "desc",
-  "el",
-  "err",
-  "evt",
-  "hl",
-  "idx",
-  "img",
-  "info",
-  "init",
-  "js",
-  "lg",
-  "md",
-  "msg",
-  "nav",
-  "num",
-  "obj",
-  "prev",
-  "qty",
-  "sm",
-  "str",
-  "tmp",
-  "val",
+  'act',
+  'bg',
+  'btn',
+  'cap',
+  'cb',
+  'cfg',
+  'cta',
+  'ctx',
+  'del',
+  'desc',
+  'el',
+  'err',
+  'evt',
+  'hl',
+  'idx',
+  'img',
+  'info',
+  'init',
+  'js',
+  'lg',
+  'md',
+  'msg',
+  'nav',
+  'num',
+  'obj',
+  'prev',
+  'qty',
+  'sm',
+  'str',
+  'tmp',
+  'val',
 ]);
 const hexPiecePattern = /^(?=.*\d)[0-9a-f]{3,8}$/iu;
-const htmlTagNames = new Set<string>(["img", "nav"]);
+const webStandardNames = new Set<string>(['img', 'img-src', 'nav']);
 const wordPattern = /[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+/gu;
 
 export function abbreviationProblems(filePath: string, text: string): ReadonlyArray<string> {
   if (
     !isAbbreviationCheckedFile(filePath) ||
     isCopyFile(filePath) ||
-    normalizedPath(filePath).endsWith("source/checks/abbreviation-rules.ts")
+    normalizedPath(filePath).endsWith('source/checks/abbreviation-rules.ts')
   ) {
     return [];
   }
   const words = new Set<string>();
   let scanned = text;
   for (const pattern of addressPatterns) {
-    scanned = scanned.replaceAll(pattern, " ");
+    scanned = scanned.replaceAll(pattern, ' ');
   }
   for (const [token] of scanned.matchAll(/[A-Za-z][\w-]*/gu)) {
-    if (htmlTagNames.has(token)) {
+    if (webStandardNames.has(token)) {
       continue;
     }
     for (const word of tokenWords(token)) {
-      if (!forbiddenWords.has(word) || (word === "init" && !/^init(?:[A-Z]|$)/u.test(token))) {
+      if (!forbiddenWords.has(word) || (word === 'init' && !/^init(?:[A-Z]|$)/u.test(token))) {
         continue;
       }
       words.add(word);

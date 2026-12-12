@@ -1,0 +1,581 @@
+---
+import { pageImages } from '#assets/page-images.ts';
+import BuyButton from '#components/BuyButton.astro';
+import EbookCover from '#components/EbookCover.astro';
+import FloatCard from '#components/FloatCard.astro';
+import ArrowDownIcon from '#components/icons/ArrowDownIcon.astro';
+import PhaseText from '#components/PhaseText.astro';
+import Price from '#components/Price.astro';
+import PricePerPage from '#components/PricePerPage.astro';
+import { ButtonVariant } from '#source/button-variant.ts';
+import { ButtonWidth } from '#source/button-width.ts';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { PageImage, ebook } from '#source/ebook.ts';
+import { FloatCardVariant } from '#source/float-card-variant.ts';
+import { IconSize } from '#source/icons.ts';
+import { phaseTexts } from '#source/price-phase.ts';
+import { PriceSize } from '#source/price-size.ts';
+
+const SNOWFLAKE_COUNT = 22;
+const snowflakes = Array.from(
+  { length: SNOWFLAKE_COUNT },
+  (_value, index) => index,
+);
+---
+<section class="hero">
+  <div aria-hidden="true" class="snowfall">
+    {snowflakes.map(() => (
+      <span class="snowflake" />
+    ))}
+  </div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-text">
+        <h1 class="hero-title">
+          {formatCopyText(copy.text.heroTitle, { count: ebook.pageCount ?? 0 })}{' '}
+          <span class="hero-accent">{copy.text.heroTitleAccent}</span>
+        </h1>
+        <p class="hero-lead">{copy.text.heroLead}</p>
+      </div>
+      <div class="hero-buy">
+        <div class="price-row">
+          <div class="price-line">
+            <Price size={PriceSize.HERO} />
+            <PricePerPage />
+          </div>
+          <span class="price-note">
+            <PhaseText texts={phaseTexts.priceNote} />
+          </span>
+        </div>
+        <div class="hero-actions" data-visible>
+          <BuyButton
+            hasShine
+            variant={ButtonVariant.FULL}
+            width={ButtonWidth.FULL_ON_PHONE}
+          />
+          <a class="ghost-link" href="/#desenhos">
+            {copy.text.heroSeeDrawings}
+            <ArrowDownIcon size={IconSize.MEDIUM} />
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-float hero-float-left">
+        <FloatCard
+          image={pageImages[PageImage.SNOWMAN].line}
+          variant={FloatCardVariant.HERO}
+        />
+      </div>
+      <div class="hero-float hero-float-right">
+        <FloatCard
+          image={pageImages[PageImage.COCOA].color}
+          variant={FloatCardVariant.HERO}
+        />
+      </div>
+      <div class="hero-cover">
+        <EbookCover />
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .ghost-link {
+    --ghost-edge: color-mix(in oklab, var(--pine-ink) 35%, transparent);
+    align-items: center;
+    background-color: var(--card-background);
+    border-radius: 1rem;
+    color: var(--pine-ink);
+    display: inline-flex;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    gap: 0.375rem;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding-inline: 1.25rem;
+    transition:
+      transform 0.15s var(--ease-standard),
+      box-shadow 0.15s var(--ease-standard);
+  }
+
+  .ghost-link:active {
+    box-shadow:
+      inset 0 0 0 0.125rem var(--ghost-edge),
+      0 0.1875rem 0 0 var(--ghost-edge);
+    transform: translateY(0.1875rem);
+  }
+
+  .ghost-link:hover:not(:active) {
+    @media (hover: hover) {
+      box-shadow:
+        inset 0 0 0 0.125rem var(--ghost-edge),
+        0 0.5rem 0 0 var(--ghost-edge);
+      transform: translateY(-0.125rem);
+    }
+
+    @media (hover: none) {
+      box-shadow:
+        inset 0 0 0 0.125rem var(--ghost-edge),
+        0 0.375rem 0 0 var(--ghost-edge);
+    }
+  }
+
+  .ghost-link:not(:active, :hover) {
+    box-shadow:
+      inset 0 0 0 0.125rem var(--ghost-edge),
+      0 0.375rem 0 0 var(--ghost-edge);
+  }
+
+  .hero {
+    min-height: 100cqh;
+    overflow: hidden;
+    position: relative;
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      align-content: center;
+      display: grid;
+    }
+  }
+
+  .hero-accent {
+    color: var(--cranberry-ink);
+  }
+
+  .hero-actions {
+    display: flex;
+
+    @media (--phone-screen) {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    @media (--tablet-screen) {
+      align-items: center;
+      flex-direction: row;
+      gap: 0.75rem;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      justify-content: center;
+    }
+  }
+
+  .hero-buy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise-in 0.7s var(--ease-out) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: fade-in 0.7s var(--ease-out) both;
+    }
+  }
+
+  .hero-cover {
+    margin-inline: auto;
+    position: relative;
+    width: 100%;
+    z-index: 10;
+
+    @media (--tablet-screen) {
+      max-width: 21.25rem;
+    }
+  }
+
+  .hero-float {
+    position: absolute;
+    z-index: 0;
+
+    @media (--phone-screen) {
+      display: none;
+    }
+
+    @media (--tablet-screen) {
+      display: block;
+    }
+  }
+
+  .hero-float-left {
+    --float-rotate: -7deg;
+    top: 1.5rem;
+    width: 38%;
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      left: -7.5rem;
+    }
+
+    @media (--desktop-screen) {
+      left: -3rem;
+    }
+  }
+
+  .hero-float-right {
+    --float-rotate: 6deg;
+    bottom: 1.5rem;
+    width: 36%;
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      right: -7.5rem;
+    }
+
+    @media (--desktop-screen) {
+      right: -2.5rem;
+    }
+  }
+
+  .hero-grid {
+    display: grid;
+    position: relative;
+
+    @media (--phone-screen) {
+      padding-top: 2rem;
+    }
+
+    @media (--below-desktop-screen) {
+      gap: 2.5rem;
+      padding-bottom: 3.5rem;
+    }
+
+    @media (--tablet-screen) {
+      padding-top: 3.5rem;
+    }
+
+    @media (--desktop-screen) {
+      align-items: center;
+      gap: 4rem;
+      grid-template-columns: 1.1fr 0.9fr;
+      padding-bottom: 5rem;
+    }
+  }
+
+  .hero-lead {
+    color: var(--text-soft);
+    line-height: 1.625;
+    max-width: 32rem;
+
+    @media (--phone-screen) {
+      font-size: 1.0625rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 1.125rem;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      margin-inline: auto;
+    }
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .hero-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+
+    @media (--phone-screen) {
+      font-size: 2.625rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 3.625rem;
+    }
+  }
+
+  .hero-visual {
+    margin-inline: auto;
+    position: relative;
+    width: 100%;
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      max-width: 23.75rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: visual-in 0.8s var(--ease-out) 0.15s both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: fade-in 0.8s var(--ease-out) 0.15s both;
+    }
+  }
+
+  .price-line {
+    align-items: baseline;
+    column-gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      justify-content: center;
+    }
+  }
+
+  .price-note {
+    color: var(--text-soft);
+    font-size: 0.875rem;
+  }
+
+  .price-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+
+    @media (--phone-screen) {
+      align-items: flex-start;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      align-items: center;
+    }
+
+    @media (--desktop-screen) {
+      align-items: flex-start;
+    }
+  }
+
+  .snowfall {
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .snowflake {
+    animation: snow-fall var(--duration) linear var(--delay) infinite;
+    background-color: color-mix(in oklab, var(--snow) 80%, transparent);
+    border-radius: 624.9375rem;
+    height: var(--size);
+    left: var(--left);
+    position: absolute;
+    top: 0;
+    width: var(--size);
+
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+  }
+
+  .snowflake:nth-child(1) {
+    --delay: 0s;
+    --drift: -1.75rem;
+    --duration: 9s;
+    --left: 0%;
+    --size: 0.25rem;
+  }
+
+  .snowflake:nth-child(2) {
+    --delay: -1.7s;
+    --drift: -0.875rem;
+    --duration: 14s;
+    --left: 37%;
+    --size: 0.3125rem;
+  }
+
+  .snowflake:nth-child(3) {
+    --delay: -3.4s;
+    --drift: 0rem;
+    --duration: 11s;
+    --left: 74%;
+    --size: 0.375rem;
+  }
+
+  .snowflake:nth-child(4) {
+    --delay: -5.1s;
+    --drift: 0.875rem;
+    --duration: 16s;
+    --left: 11%;
+    --size: 0.4375rem;
+  }
+
+  .snowflake:nth-child(5) {
+    --delay: -6.8s;
+    --drift: 1.75rem;
+    --duration: 13s;
+    --left: 48%;
+    --size: 0.5rem;
+  }
+
+  .snowflake:nth-child(6) {
+    --delay: -8.5s;
+    --drift: -1.75rem;
+    --duration: 10s;
+    --left: 85%;
+    --size: 0.5625rem;
+  }
+
+  .snowflake:nth-child(7) {
+    --delay: -10.2s;
+    --drift: -0.875rem;
+    --duration: 15s;
+    --left: 22%;
+    --size: 0.25rem;
+  }
+
+  .snowflake:nth-child(8) {
+    --delay: -11.9s;
+    --drift: 0rem;
+    --duration: 12s;
+    --left: 59%;
+    --size: 0.3125rem;
+  }
+
+  .snowflake:nth-child(9) {
+    --delay: -1.6s;
+    --drift: 0.875rem;
+    --duration: 9s;
+    --left: 96%;
+    --size: 0.375rem;
+  }
+
+  .snowflake:nth-child(10) {
+    --delay: -3.3s;
+    --drift: 1.75rem;
+    --duration: 14s;
+    --left: 33%;
+    --size: 0.4375rem;
+  }
+
+  .snowflake:nth-child(11) {
+    --delay: -5s;
+    --drift: -1.75rem;
+    --duration: 11s;
+    --left: 70%;
+    --size: 0.5rem;
+  }
+
+  .snowflake:nth-child(12) {
+    --delay: -6.7s;
+    --drift: -0.875rem;
+    --duration: 16s;
+    --left: 7%;
+    --size: 0.5625rem;
+  }
+
+  .snowflake:nth-child(13) {
+    --delay: -8.4s;
+    --drift: 0rem;
+    --duration: 13s;
+    --left: 44%;
+    --size: 0.25rem;
+  }
+
+  .snowflake:nth-child(14) {
+    --delay: -10.1s;
+    --drift: 0.875rem;
+    --duration: 10s;
+    --left: 81%;
+    --size: 0.3125rem;
+  }
+
+  .snowflake:nth-child(15) {
+    --delay: -11.8s;
+    --drift: 1.75rem;
+    --duration: 15s;
+    --left: 18%;
+    --size: 0.375rem;
+  }
+
+  .snowflake:nth-child(16) {
+    --delay: -1.5s;
+    --drift: -1.75rem;
+    --duration: 12s;
+    --left: 55%;
+    --size: 0.4375rem;
+  }
+
+  .snowflake:nth-child(17) {
+    --delay: -3.2s;
+    --drift: -0.875rem;
+    --duration: 9s;
+    --left: 92%;
+    --size: 0.5rem;
+  }
+
+  .snowflake:nth-child(18) {
+    --delay: -4.9s;
+    --drift: 0rem;
+    --duration: 14s;
+    --left: 29%;
+    --size: 0.5625rem;
+  }
+
+  .snowflake:nth-child(19) {
+    --delay: -6.6s;
+    --drift: 0.875rem;
+    --duration: 11s;
+    --left: 66%;
+    --size: 0.25rem;
+  }
+
+  .snowflake:nth-child(20) {
+    --delay: -8.3s;
+    --drift: 1.75rem;
+    --duration: 16s;
+    --left: 3%;
+    --size: 0.3125rem;
+  }
+
+  .snowflake:nth-child(21) {
+    --delay: -10s;
+    --drift: -1.75rem;
+    --duration: 13s;
+    --left: 40%;
+    --size: 0.375rem;
+  }
+
+  .snowflake:nth-child(22) {
+    --delay: -11.7s;
+    --drift: -0.875rem;
+    --duration: 10s;
+    --left: 77%;
+    --size: 0.4375rem;
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+  }
+
+  @keyframes snow-fall {
+    0% {
+      transform: translate(0, -1.25rem);
+    }
+
+    50% {
+      transform: translate(var(--drift), 23.125rem);
+    }
+
+    100% {
+      transform: translate(0, 47.5rem);
+    }
+  }
+
+  @keyframes visual-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.875rem) rotate(-2deg);
+    }
+  }
+</style>

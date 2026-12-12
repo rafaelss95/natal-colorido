@@ -1,0 +1,114 @@
+*,
+*::before,
+*::after {
+  border: 0 solid;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+::-webkit-scrollbar {
+  height: 0.5rem;
+  width: 0.5rem;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 62.4375rem;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-thumb:not(:hover) {
+  background: var(--scrollbar-thumb);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::selection {
+  background: var(--base-text);
+  color: var(--base-text-inverse);
+}
+
+:focus-visible {
+  outline: 0.125rem solid var(--text, var(--base-text));
+  outline-offset: 0.125rem;
+}
+
+:where(a[href], button, [role="tab"], label[for]):where(:not(:disabled)) {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+body {
+  background-color: var(--base-background);
+  color: var(--base-text);
+  font-family: var(--font-sans);
+  line-height: 1.4;
+  min-height: 100dvh;
+}
+
+button {
+  appearance: auto;
+}
+
+button,
+input,
+select,
+optgroup,
+textarea {
+  background-color: transparent;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  opacity: 1;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--base-text);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+html {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--base-background);
+  font-size: 1rem;
+  line-height: 1.5;
+  overscroll-behavior: none;
+  scroll-behavior: smooth;
+  tab-size: 4;
+  text-rendering: optimizelegibility;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+}
+
+svg {
+  display: block;
+  vertical-align: middle;
+}

@@ -3,75 +3,75 @@ import {
   isLanguageCheckedFile,
   isMarkdownFile,
   normalizedPath,
-} from "#source/checks/file-kinds.ts";
+} from '#source/checks/file-kinds.ts';
 
 const COMMENT_MARK_LENGTH = 2;
 const ESCAPED_PAIR_LENGTH = 2;
 const accentPattern = /[áàâãéêíóôõúç]/iu;
 const britishSpellings = new Set<string>([
-  "analyse",
-  "apologise",
-  "authorise",
-  "behaviour",
-  "behaviours",
-  "cancelled",
-  "cancelling",
-  "catalogue",
-  "catalogues",
-  "centre",
-  "centres",
-  "colour",
-  "colours",
-  "customise",
-  "emphasise",
-  "favourite",
-  "favourites",
-  "finalise",
-  "grey",
-  "greys",
-  "jewellery",
-  "labelled",
-  "licence",
-  "licences",
-  "maximise",
-  "minimise",
-  "organise",
-  "organised",
-  "organising",
-  "realise",
-  "realised",
-  "recognise",
-  "specialise",
-  "summarise",
-  "travelling",
+  'analyse',
+  'apologise',
+  'authorise',
+  'behaviour',
+  'behaviours',
+  'cancelled',
+  'cancelling',
+  'catalogue',
+  'catalogues',
+  'centre',
+  'centres',
+  'colour',
+  'colours',
+  'customise',
+  'emphasise',
+  'favourite',
+  'favourites',
+  'finalise',
+  'grey',
+  'greys',
+  'jewellery',
+  'labelled',
+  'licence',
+  'licences',
+  'maximise',
+  'minimise',
+  'organise',
+  'organised',
+  'organising',
+  'realise',
+  'realised',
+  'recognise',
+  'specialise',
+  'summarise',
+  'travelling',
 ]);
 const portugueseWords = new Set<string>([
-  "aniversario",
-  "arvore",
-  "baixar",
-  "botao",
-  "celular",
-  "comentario",
-  "computador",
-  "desfazer",
-  "duvida",
-  "enfeite",
-  "escreva",
-  "estrela",
-  "icone",
-  "limpar",
-  "miniatura",
-  "pagina",
-  "politica",
-  "posicao",
-  "presente",
-  "previa",
-  "quadro",
-  "revisao",
-  "rodape",
-  "titulo",
+  'aniversario',
+  'arvore',
+  'baixar',
+  'botao',
+  'celular',
+  'comentario',
+  'computador',
+  'desfazer',
+  'duvida',
+  'enfeite',
+  'escreva',
+  'estrela',
+  'icone',
+  'limpar',
+  'miniatura',
+  'pagina',
+  'politica',
+  'posicao',
+  'presente',
+  'previa',
+  'quadro',
+  'revisao',
+  'rodape',
+  'titulo',
 ]);
-const regularExpressionPrecedingCharacters = "([{,:;=?&|~!+-*%^";
+const regularExpressionPrecedingCharacters = '([{,:;=?&|~!+-*%^';
 
 export function languageProblems(filePath: string, text: string): ReadonlyArray<string> {
   if (!isLanguageCheckedFile(filePath) || isExempt(filePath)) {
@@ -94,25 +94,25 @@ export function languageProblems(filePath: string, text: string): ReadonlyArray<
 
 function canStartRegularExpression(result: string): boolean {
   const trimmed = result.trimEnd();
-  const previous = trimmed.at(-1) ?? "";
+  const previous = trimmed.at(-1) ?? '';
   return (
     previous.length === 0 ||
     regularExpressionPrecedingCharacters.includes(previous) ||
-    trimmed.endsWith("return") ||
-    trimmed.endsWith("case")
+    trimmed.endsWith('return') ||
+    trimmed.endsWith('case')
   );
 }
 
 function codeRegions(text: string): string {
-  return [codeWithoutStrings(text), testTitles(text)].flat().join("\n");
+  return [codeWithoutStrings(text), testTitles(text)].flat().join('\n');
 }
 
 function codeWithoutStrings(text: string): string {
-  let result = "";
+  let result = '';
   const stack: string[] = [];
   for (let index = 0; index < text.length; index += 1) {
     const character = text.charAt(index);
-    const quote = stack.at(-1) ?? "";
+    const quote = stack.at(-1) ?? '';
     const step =
       quote.length === 0 ? codeStep(text, index, result) : quotedStep(text, index, quote);
     result += step.output;
@@ -133,60 +133,60 @@ function codeWithoutStrings(text: string): string {
 function codeStep(text: string, index: number, result: string): ScanStep {
   const character = text.charAt(index);
   const next = text.charAt(index + 1);
-  if (character === "/" && next === "/") {
-    const end = text.indexOf("\n", index);
+  if (character === '/' && next === '/') {
+    const end = text.indexOf('\n', index);
     const commentEnd = end === -1 ? text.length : end;
     return scanStep({ index: commentEnd - 1, output: text.slice(index, commentEnd) });
   }
-  if (character === "/" && next === "*") {
-    const end = text.indexOf("*/", index + COMMENT_MARK_LENGTH);
+  if (character === '/' && next === '*') {
+    const end = text.indexOf('*/', index + COMMENT_MARK_LENGTH);
     const commentEnd = end === -1 ? text.length : end + COMMENT_MARK_LENGTH;
     return scanStep({ index: commentEnd - 1, output: text.slice(index, commentEnd) });
   }
-  if (character === "/" && canStartRegularExpression(result)) {
-    return scanStep({ index: regularExpressionEnd(text, index), output: " " });
+  if (character === '/' && canStartRegularExpression(result)) {
+    return scanStep({ index: regularExpressionEnd(text, index), output: ' ' });
   }
-  if (character === '"' || character === "'" || character === "`") {
-    return scanStep({ index, opening: character, output: " " });
+  if (character === '"' || character === "'" || character === '`') {
+    return scanStep({ index, opening: character, output: ' ' });
   }
   return scanStep({ index, isPassthrough: true });
 }
 
 function isExempt(filePath: string): boolean {
   const path = normalizedPath(filePath);
-  return isCopyFile(path) || path.endsWith("source/checks/language-rules.ts");
+  return isCopyFile(path) || path.endsWith('source/checks/language-rules.ts');
 }
 
 function listedWord(text: string, words: ReadonlySet<string>): string {
   for (const [token] of text.toLowerCase().matchAll(/[a-zà-ÿ]+/gu)) {
-    const plain = token.normalize("NFD").replaceAll(/\p{M}/gu, "");
+    const plain = token.normalize('NFD').replaceAll(/\p{M}/gu, '');
     if (words.has(plain)) {
       return token;
     }
   }
-  return "";
+  return '';
 }
 
 function markdownProse(text: string): string {
   return text
-    .replaceAll(/```[\s\S]*?```/gu, " ")
-    .replaceAll(/`[^`]*`/gu, " ")
-    .replaceAll(/https?:\/\/\S+/gu, " ")
-    .replaceAll(/\/[a-z0-9][a-z0-9-]*/gu, " ");
+    .replaceAll(/```[\s\S]*?```/gu, ' ')
+    .replaceAll(/`[^`]*`/gu, ' ')
+    .replaceAll(/https?:\/\/\S+/gu, ' ')
+    .replaceAll(/\/[a-z0-9][a-z0-9-]*/gu, ' ');
 }
 
 function quotedStep(text: string, index: number, quote: string): ScanStep {
   const character = text.charAt(index);
-  if (quote === "{") {
+  if (quote === '{') {
     return templateExpressionStep(character, index);
   }
-  if (quote === "`" && character === "$" && text.charAt(index + 1) === "{") {
-    return scanStep({ index: index + 1, opening: "{", output: "  " });
+  if (quote === '`' && character === '$' && text.charAt(index + 1) === '{') {
+    return scanStep({ index: index + 1, opening: '{', output: '  ' });
   }
-  if (character === "\\") {
-    return scanStep({ index: index + 1, output: "  " });
+  if (character === '\\') {
+    return scanStep({ index: index + 1, output: '  ' });
   }
-  return scanStep({ index, isClosing: character === quote, output: " " });
+  return scanStep({ index, isClosing: character === quote, output: ' ' });
 }
 
 function regularExpressionEnd(text: string, start: number): number {
@@ -194,15 +194,15 @@ function regularExpressionEnd(text: string, start: number): number {
   let isCharacterClass = false;
   while (index < text.length) {
     const character = text.charAt(index);
-    if (character === "\\") {
+    if (character === '\\') {
       index += ESCAPED_PAIR_LENGTH;
       continue;
     }
-    if (character === "\n" || (character === "/" && !isCharacterClass)) {
+    if (character === '\n' || (character === '/' && !isCharacterClass)) {
       return index;
     }
-    if (character === "[" || character === "]") {
-      isCharacterClass = character === "[";
+    if (character === '[' || character === ']') {
+      isCharacterClass = character === '[';
     }
     index += 1;
   }
@@ -210,27 +210,21 @@ function regularExpressionEnd(text: string, start: number): number {
 }
 
 function scanStep(partial: ScanStepInput): ScanStep {
-  return {
-    isClosing: false,
-    isPassthrough: false,
-    opening: "",
-    output: "",
-    ...partial,
-  };
+  return { isClosing: false, isPassthrough: false, opening: '', output: '', ...partial };
 }
 
 function templateExpressionStep(character: string, index: number): ScanStep {
   switch (character) {
     case '"':
     case "'":
-    case "`": {
-      return scanStep({ index, opening: character, output: " " });
+    case '`': {
+      return scanStep({ index, opening: character, output: ' ' });
     }
-    case "{": {
-      return scanStep({ index, isPassthrough: true, opening: "{" });
+    case '{': {
+      return scanStep({ index, isPassthrough: true, opening: '{' });
     }
-    case "}": {
-      return scanStep({ index, isClosing: true, output: " " });
+    case '}': {
+      return scanStep({ index, isClosing: true, output: ' ' });
     }
   }
   return scanStep({ index, isPassthrough: true });
@@ -241,7 +235,7 @@ function testTitles(text: string): ReadonlyArray<string> {
   for (const [, singleQuoted, doubleQuoted, backticked] of text.matchAll(
     /(?:describe|test(?:\.describe)?)\(\s*(?:'([^']*)'|"([^"]*)"|`([^`]*)`)/gu,
   )) {
-    titles.push(singleQuoted ?? doubleQuoted ?? backticked ?? "");
+    titles.push(singleQuoted ?? doubleQuoted ?? backticked ?? '');
   }
   return titles;
 }
@@ -254,4 +248,4 @@ type ScanStep = {
   output: string;
 };
 
-type ScanStepInput = Partial<ScanStep> & Pick<ScanStep, "index">;
+type ScanStepInput = Partial<ScanStep> & Pick<ScanStep, 'index'>;

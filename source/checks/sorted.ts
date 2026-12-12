@@ -1,6 +1,6 @@
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-import typescript from "typescript";
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import typescript from 'typescript';
 import {
   isJsonFile,
   isMarkdownFile,
@@ -8,15 +8,15 @@ import {
   isScriptFile,
   isTypeScriptSourceFile,
   relativePath,
-} from "#source/checks/file-kinds.ts";
-import { listFiles } from "#source/checks/files.ts";
-import { parsedSource } from "#source/checks/syntax-tree.ts";
+} from '#source/checks/file-kinds.ts';
+import { listFiles } from '#source/checks/files.ts';
+import { parsedSource } from '#source/checks/syntax-tree.ts';
 
 const LIST_MARKER_LENGTH = 2;
 const minimumSortableCount = 2;
 const sortMarkerPattern = /<!-- sort:([a-z0-9-]+) -->/gu;
 const sortableLiteralPattern = /^[a-z0-9.*/_-]+$/u;
-const sortedLiteralRootNames = new Set<string>(["scripts", "source", "src"]);
+const sortedLiteralRootNames = new Set<string>(['scripts', 'source', 'src']);
 const tableSeparatorPattern = /^\|\s*:?-{3,}/u;
 
 export function checkSorted(root: string): ReadonlyArray<string> {
@@ -24,7 +24,7 @@ export function checkSorted(root: string): ReadonlyArray<string> {
   for (const filePath of listFiles(root)) {
     problems.push(...fileProblems(root, filePath));
   }
-  for (const requiredPath of [".gitignore", "README.md"]) {
+  for (const requiredPath of ['.gitignore', 'README.md']) {
     if (existsSync(join(root, requiredPath))) {
       continue;
     }
@@ -41,25 +41,25 @@ function enumMemberProblems(
   if (isSorted(names)) {
     return [];
   }
-  return [`${filePath} ${declaration.name.text} members are not sorted: ${names.join(", ")}`];
+  return [`${filePath} ${declaration.name.text} members are not sorted: ${names.join(', ')}`];
 }
 
 function fileProblems(root: string, filePath: string): ReadonlyArray<string> {
   const path = relativePath(root, filePath);
-  if (path === ".gitignore") {
-    return gitignoreProblems(readFileSync(filePath, "utf8"));
+  if (path === '.gitignore') {
+    return gitignoreProblems(readFileSync(filePath, 'utf8'));
   }
   if (isJsonFile(filePath) && !isPackageLockFile(filePath)) {
     return jsonFileProblems(filePath);
   }
   if (isMarkdownFile(filePath)) {
-    return markedListProblems(path, readFileSync(filePath, "utf8"));
+    return markedListProblems(path, readFileSync(filePath, 'utf8'));
   }
   if (!isScriptFile(filePath)) {
     return [];
   }
-  const source = parsedSource(filePath, readFileSync(filePath, "utf8"));
-  const [rootName = ""] = path.split("/");
+  const source = parsedSource(filePath, readFileSync(filePath, 'utf8'));
+  const [rootName = ''] = path.split('/');
   return [
     isTypeScriptSourceFile(filePath) ? structureProblems(filePath, source) : [],
     sortedLiteralRootNames.has(rootName) ? literalListProblems(filePath, source) : [],
@@ -68,23 +68,23 @@ function fileProblems(root: string, filePath: string): ReadonlyArray<string> {
 
 function gitignoreProblems(text: string): ReadonlyArray<string> {
   const entries: string[] = [];
-  for (const line of text.split("\n")) {
+  for (const line of text.split('\n')) {
     const entry = line.trim();
-    if (entry.length > 0 && !entry.startsWith("#")) {
+    if (entry.length > 0 && !entry.startsWith('#')) {
       entries.push(entry);
     }
   }
-  return isSorted(entries) ? [] : [".gitignore entries are not sorted"];
+  return isSorted(entries) ? [] : ['.gitignore entries are not sorted'];
 }
 
 function isSorted(values: ReadonlyArray<string>): boolean {
-  return values.every((value, index) => index === 0 || (values[index - 1] ?? "") <= value);
+  return values.every((value, index) => index === 0 || (values[index - 1] ?? '') <= value);
 }
 
 function jsonFileProblems(filePath: string): ReadonlyArray<string> {
   try {
-    const value: unknown = JSON.parse(readFileSync(filePath, "utf8"));
-    return jsonKeyProblems(filePath, value, "$");
+    const value: unknown = JSON.parse(readFileSync(filePath, 'utf8'));
+    return jsonKeyProblems(filePath, value, '$');
   } catch {
     return [`${filePath} is not valid JSON`];
   }
@@ -96,7 +96,7 @@ function jsonKeyProblems(filePath: string, value: unknown, pointer: string): Rea
       jsonKeyProblems(filePath, item, `${pointer}[${String(index)}]`),
     );
   }
-  if (typeof value !== "object" || value == null) {
+  if (typeof value !== 'object' || value == null) {
     return [];
   }
   const entries = Object.entries(value);
@@ -124,9 +124,9 @@ function literalListProblems(
       const values = stringLiteralList(node.initializer);
       const isSortable =
         values.length >= minimumSortableCount &&
-        values.every((value) => sortableLiteralPattern.test(value) && !value.startsWith("--"));
+        values.every((value) => sortableLiteralPattern.test(value) && !value.startsWith('--'));
       if (isSortable && !isSorted(values)) {
-        problems.push(`${filePath} ${node.name.text} entries are not sorted: ${values.join(", ")}`);
+        problems.push(`${filePath} ${node.name.text} entries are not sorted: ${values.join(', ')}`);
       }
     }
     typescript.forEachChild(node, visit);
@@ -137,17 +137,17 @@ function literalListProblems(
 
 function markedListItems(body: string): ReadonlyArray<string> {
   const items: string[] = [];
-  const lines = body.split("\n").map((line) => line.trim());
+  const lines = body.split('\n').map((line) => line.trim());
   for (const [index, line] of lines.entries()) {
-    if (line.startsWith("- ")) {
+    if (line.startsWith('- ')) {
       items.push(line.slice(LIST_MARKER_LENGTH).trim());
       continue;
     }
-    const isHeader = tableSeparatorPattern.test(lines[index + 1] ?? "");
-    if (!line.startsWith("|") || isHeader || tableSeparatorPattern.test(line)) {
+    const isHeader = tableSeparatorPattern.test(lines[index + 1] ?? '');
+    if (!line.startsWith('|') || isHeader || tableSeparatorPattern.test(line)) {
       continue;
     }
-    const [, firstCell = ""] = line.split("|");
+    const [, firstCell = ''] = line.split('|');
     items.push(firstCell.trim());
   }
   return items;
@@ -156,7 +156,7 @@ function markedListItems(body: string): ReadonlyArray<string> {
 function markedListProblems(path: string, text: string): ReadonlyArray<string> {
   const problems: string[] = [];
   for (const match of text.matchAll(sortMarkerPattern)) {
-    const [marker, name = ""] = match;
+    const [marker, name = ''] = match;
     const bodyStart = match.index + marker.length;
     const bodyEnd = text.indexOf(`<!-- /sort:${name} -->`, bodyStart);
     if (bodyEnd === -1) {
@@ -165,7 +165,7 @@ function markedListProblems(path: string, text: string): ReadonlyArray<string> {
     }
     const items = markedListItems(text.slice(bodyStart, bodyEnd));
     if (!isSorted(items)) {
-      problems.push(`${path} ${name} is not sorted: ${items.join(", ")}`);
+      problems.push(`${path} ${name} is not sorted: ${items.join(', ')}`);
     }
   }
   return problems;
@@ -190,7 +190,7 @@ function stringLiteralList(initializer: typescript.Expression): ReadonlyArray<st
   if (
     typescript.isNewExpression(expression) &&
     typescript.isIdentifier(expression.expression) &&
-    expression.expression.text === "Set"
+    expression.expression.text === 'Set'
   ) {
     const [argument] = expression.arguments ?? [];
     return argument == null ? [] : stringLiteralList(argument);
@@ -246,7 +246,7 @@ function typeAliasPlacementProblems(
     names.push(statement.name.text);
   }
   if (!isSorted(names)) {
-    problems.push(`${filePath} type aliases are not sorted: ${names.join(", ")}`);
+    problems.push(`${filePath} type aliases are not sorted: ${names.join(', ')}`);
   }
   return problems;
 }
@@ -266,5 +266,5 @@ function typeFieldProblems(
   if (isSorted(names)) {
     return [];
   }
-  return [`${filePath} ${typeName} fields are not sorted: ${names.join(", ")}`];
+  return [`${filePath} ${typeName} fields are not sorted: ${names.join(', ')}`];
 }

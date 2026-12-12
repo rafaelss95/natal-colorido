@@ -1,0 +1,128 @@
+---
+import FeatureCard from '#components/FeatureCard.astro';
+import CheckIcon from '#components/icons/CheckIcon.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import { Image } from 'astro:assets';
+import tablePhoto from '#assets/photos/table-coloring.jpg';
+import { copy } from '#source/copy.ts';
+import { FeatureCardLayout } from '#source/feature-card-layout.ts';
+import { IconSize } from '#source/icons.ts';
+
+const CHECK_STROKE_WIDTH_IN_PIXELS = 2.75;
+const PHOTO_QUALITY_PERCENT = 70;
+const PHOTO_LARGE_WIDTH_IN_PIXELS = 1200;
+const PHOTO_MEDIUM_WIDTH_IN_PIXELS = 800;
+const PHOTO_SMALL_WIDTH_IN_PIXELS = 480;
+const PHOTO_MIDDLE_WIDTH_IN_PIXELS = 640;
+const photoWidthsInPixels = [
+  PHOTO_SMALL_WIDTH_IN_PIXELS,
+  PHOTO_MIDDLE_WIDTH_IN_PIXELS,
+  PHOTO_MEDIUM_WIDTH_IN_PIXELS,
+  PHOTO_LARGE_WIDTH_IN_PIXELS,
+] as const;
+const benefits = [
+  { text: copy.text.benefitTableText, title: copy.text.benefitTableTitle },
+  { text: copy.text.benefitHomeText, title: copy.text.benefitHomeTitle },
+  { text: copy.text.benefitTabletText, title: copy.text.benefitTabletTitle },
+  { text: copy.text.benefitCastText, title: copy.text.benefitCastTitle },
+];
+---
+<section class="section">
+  <div class="container section-stack">
+    <SectionHeading
+      shouldReveal
+      eyebrow={copy.text.forWhomEyebrow}
+      title={copy.text.forWhomTitle}
+    />
+    <div class="for-whom-body">
+      <div class="for-whom-scene">
+        <Image
+          alt={copy.text.familyPhotoLabel}
+          class="for-whom-photo"
+          loading="lazy"
+          quality={PHOTO_QUALITY_PERCENT}
+          sizes="(min-width: 64rem) 34rem, 100vw"
+          src={tablePhoto}
+          widths={[...photoWidthsInPixels]}
+        />
+      </div>
+      <ul class="benefit-list">
+        {benefits.map((benefit) => (
+          <FeatureCard
+            isHoverable
+            layout={FeatureCardLayout.ROW}
+            text={benefit.text}
+            title={benefit.title}
+          >
+            <span class="benefit-mark" slot="visual">
+              <CheckIcon
+                size={IconSize.MEDIUM}
+                strokeWidth={CHECK_STROKE_WIDTH_IN_PIXELS}
+              />
+            </span>
+          </FeatureCard>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .benefit-list {
+    display: grid;
+    gap: 0.75rem;
+
+    @media (--tablet-screen) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--desktop-screen) {
+      align-self: stretch;
+      grid-auto-rows: 1fr;
+    }
+  }
+
+  .benefit-mark {
+    align-items: center;
+    background-color: var(--cranberry);
+    border-radius: 624.9375rem;
+    color: var(--snow);
+    display: flex;
+    flex-shrink: 0;
+    height: 1.75rem;
+    justify-content: center;
+    translate: 0 0.125rem;
+    width: 1.75rem;
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transition: transform 0.25s var(--ease-standard);
+    }
+  }
+
+  .for-whom-body {
+    display: grid;
+    gap: 2rem;
+
+    @media (--desktop-screen) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+  }
+
+  .for-whom-photo {
+    aspect-ratio: 4 / 3;
+    border-radius: 1.5rem;
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .for-whom-scene {
+    display: grid;
+  }
+
+  :global([data-part='feature-card']:hover) .benefit-mark {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transform: rotate(-16deg) scale(1.2);
+    }
+  }
+</style>

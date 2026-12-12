@@ -1,0 +1,499 @@
+---
+import { offerExampleImages } from '#assets/page-images.ts';
+import BuyButton from '#components/BuyButton.astro';
+import CompareAtPrice from '#components/CompareAtPrice.astro';
+import DiscountSeal from '#components/DiscountSeal.astro';
+import EbookCover from '#components/EbookCover.astro';
+import GiftLink from '#components/GiftLink.astro';
+import AwardIcon from '#components/icons/AwardIcon.astro';
+import BookOpenIcon from '#components/icons/BookOpenIcon.astro';
+import CalendarIcon from '#components/icons/CalendarIcon.astro';
+import PaintBucketIcon from '#components/icons/PaintBucketIcon.astro';
+import PaletteIcon from '#components/icons/PaletteIcon.astro';
+import OfferCountdown from '#components/OfferCountdown.astro';
+import PaperCard from '#components/PaperCard.astro';
+import Pending from '#components/Pending.astro';
+import PhaseContent from '#components/PhaseContent.astro';
+import Price from '#components/Price.astro';
+import PricePerPage from '#components/PricePerPage.astro';
+import TrustNotes from '#components/TrustNotes.astro';
+import ValueOrPending from '#components/ValueOrPending.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import {
+  ART_IMAGE_QUALITY_PERCENT,
+  ART_THUMB_SIZES,
+  ART_THUMB_WIDTHS_IN_PIXELS,
+} from '#source/art-image.ts';
+import { ButtonVariant } from '#source/button-variant.ts';
+import { ButtonWidth } from '#source/button-width.ts';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { ebook, offerExamples } from '#source/ebook.ts';
+import { IconSize } from '#source/icons.ts';
+import type { IncludedItem } from '#source/included-tag.ts';
+import { IncludedTag } from '#source/included-tag.ts';
+import { PriceSize } from '#source/price-size.ts';
+import { Image } from 'astro:assets';
+
+const includedItems = [
+  {
+    icon: BookOpenIcon,
+    label: formatCopyText(copy.text.includedPages, {
+      count: ebook.pageCount ?? 0,
+    }),
+    tag: IncludedTag.INCLUDED,
+  },
+  {
+    icon: CalendarIcon,
+    label: copy.text.includedAdvent,
+    tag: IncludedTag.INCLUDED,
+  },
+  {
+    icon: AwardIcon,
+    label: copy.text.includedCertificate,
+    tag: IncludedTag.INCLUDED,
+  },
+  {
+    icon: PaletteIcon,
+    label: copy.text.includedColorIdeas,
+    tag: IncludedTag.INCLUDED,
+  },
+  {
+    icon: PaintBucketIcon,
+    label: copy.text.includedPaintByNumber,
+    tag: IncludedTag.BONUS,
+  },
+] as const satisfies ReadonlyArray<IncludedItem>;
+const tagLabels = {
+  [IncludedTag.BONUS]: copy.text.includedBonusTag,
+  [IncludedTag.INCLUDED]: copy.text.includedTag,
+} as const satisfies Readonly<Record<IncludedTag, string>>;
+const slides = [
+  { image: null, label: copy.text.slideCover },
+  ...offerExamples.map((example) => ({
+    image: offerExampleImages[example.image],
+    label: example.isColored
+      ? formatCopyText(copy.text.slideColorTitle, { title: example.title })
+      : example.title,
+  })),
+] as const;
+---
+<section class="section section-tint" id="oferta">
+  <div class="container offer-grid">
+    <div class="offer-heading">
+      <SectionHeading
+        isInline
+        shouldReveal
+        eyebrow={copy.text.navigationBook}
+        title={copy.text.ebookTitle}
+      >
+        {copy.text.offerSubtitle}
+      </SectionHeading>
+    </div>
+    <div class="offer-col offer-media reveal">
+      <div class="offer-stage">
+        <PaperCard
+          caption={copy.text.slideCover}
+          captionPart="offer-label"
+          part="offer-stage"
+        >
+          <div class="offer-stage-inner">
+            {slides.map((slide, index) => (
+              <div
+                class:list={[
+                  'offer-slide',
+                  slide.image ? 'offer-slide-art' : 'offer-slide-cover',
+                ]}
+                data-label={slide.label}
+                data-part="offer-slide"
+                hidden={index !== 0}
+              >
+                {slide.image ? (
+                  <div class="offer-art">
+                    <Image
+                      alt={slide.label}
+                      class="art art-fill"
+                      loading="lazy"
+                      quality={ART_IMAGE_QUALITY_PERCENT}
+                      src={slide.image}
+                    />
+                  </div>
+                ) : (
+                  <EbookCover />
+                )}
+              </div>
+            ))}
+          </div>
+        </PaperCard>
+      </div>
+      <div class="offer-thumbs">
+        {slides.map((slide, index) => (
+          <button
+            aria-label={formatCopyText(copy.text.viewSlide, {
+              label: slide.label,
+            })}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+            class="offer-thumb"
+            data-active={index === 0 ? '' : undefined}
+            data-part="offer-thumb"
+            type="button"
+          >
+            {slide.image ? (
+              <Image
+                alt=""
+                class="offer-thumb-art"
+                loading="lazy"
+                quality={ART_IMAGE_QUALITY_PERCENT}
+                sizes={ART_THUMB_SIZES}
+                src={slide.image}
+                widths={[...ART_THUMB_WIDTHS_IN_PIXELS]}
+              />
+            ) : (
+              <EbookCover />
+            )}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="offer-col offer-content reveal">
+      <div class="price-card">
+        <div class="price-main">
+          <div>
+            <div class="price-line">
+              <Price size={PriceSize.OFFER} />
+              <PricePerPage />
+            </div>
+            <DiscountSeal />
+          </div>
+        </div>
+        <div class="included">
+          <h3 class="included-title">{copy.text.includedTitle}</h3>
+          <ul class="included-list">
+            {includedItems.map((item) => (
+              <li class="included-item">
+                <span class="included-icon">
+                  <item.icon size={IconSize.LARGE} />
+                </span>
+                <span class="included-label">{item.label}</span>
+                <span class="included-tag" data-tag={item.tag}>
+                  {tagLabels[item.tag]}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <OfferCountdown />
+        <div class="buy-block">
+          <BuyButton
+            hasShine
+            variant={ButtonVariant.FULL}
+            width={ButtonWidth.FULL}
+          />
+          <GiftLink />
+          <TrustNotes />
+          {!ebook.checkoutUrl && (
+            <p class="pending-note">
+              <Pending>{copy.text.pendingCheckout}</Pending>
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import '#scripts/offer-gallery.ts';
+</script>
+<style>
+  .art-fill {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .buy-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .included {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .included-icon {
+    color: var(--cranberry);
+    display: flex;
+    flex-shrink: 0;
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transition: transform 0.25s var(--ease-standard);
+    }
+  }
+
+  .included-item {
+    align-items: center;
+    color: var(--text);
+    display: flex;
+    font-size: 0.9375rem;
+    gap: 0.75rem;
+    line-height: 1.35;
+    padding-block: 0.4375rem;
+  }
+
+  .included-item:hover .included-icon {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transform: rotate(-8deg) scale(1.12);
+    }
+  }
+
+  .included-item:not(:first-child) {
+    border-top: 0.0625rem solid var(--line);
+  }
+
+  .included-label {
+    flex-grow: 1;
+  }
+
+  .included-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .included-tag {
+    border-radius: 624.9375rem;
+    flex-shrink: 0;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.03125rem;
+    padding: 0.25rem 0.625rem;
+    text-transform: uppercase;
+  }
+
+  .included-tag[data-tag='bonus'] {
+    background-color: var(--gold);
+    color: color-mix(in oklab, var(--pine) 70%, var(--black));
+  }
+
+  .included-tag[data-tag='included'] {
+    background-color: var(--pine-soft);
+    color: var(--pine-ink);
+  }
+
+  .included-title {
+    color: var(--text-soft);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.125rem;
+    text-transform: uppercase;
+  }
+
+  .offer-art {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .offer-col {
+    min-width: 0;
+  }
+
+  .offer-col:nth-child(2) {
+    --reveal-delay: 0.1s;
+  }
+
+  .offer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .offer-grid {
+    display: grid;
+
+    @media (--below-desktop-screen) {
+      gap: 2rem;
+    }
+
+    @media (--desktop-screen) {
+      gap: 1.5rem 2.5rem;
+      grid-template-columns: minmax(0, 29rem) minmax(0, 1fr);
+    }
+  }
+
+  .offer-heading {
+    @media (--desktop-screen) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .offer-media {
+    @media (--below-desktop-screen) {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      margin-inline: auto;
+      max-width: 28rem;
+      width: 100%;
+    }
+
+    @media (--desktop-screen) {
+      display: grid;
+      gap: 0.5rem;
+      grid-template-columns: 3.5rem minmax(0, 1fr);
+    }
+  }
+
+  .offer-slide {
+    grid-area: 1 / 1;
+    height: 100%;
+    width: 100%;
+  }
+
+  .offer-slide-cover:not([hidden]) {
+    align-content: center;
+    display: grid;
+  }
+
+  .offer-slide[data-entering] {
+    animation: fade-in 0.25s var(--ease-out);
+    z-index: 1;
+  }
+
+  .offer-stage {
+    display: grid;
+
+    @media (--desktop-screen) {
+      grid-column: 2;
+    }
+  }
+
+  .offer-stage-inner {
+    border-radius: 0.875rem;
+    display: grid;
+    isolation: isolate;
+    overflow: hidden;
+
+    @media (--below-desktop-screen) {
+      aspect-ratio: 3 / 4;
+    }
+
+    @media (--desktop-screen) {
+      flex-grow: 1;
+      min-height: 0;
+    }
+  }
+
+  .offer-thumb {
+    background-color: var(--paper-white);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    padding: 0.25rem;
+    transition:
+      box-shadow 0.2s var(--ease-standard),
+      transform 0.2s var(--ease-standard);
+  }
+
+  .offer-thumb-art {
+    display: block;
+    width: 100%;
+
+    @media (--below-desktop-screen) {
+      height: auto;
+    }
+
+    @media (--desktop-screen) {
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .offer-thumb:hover {
+    @media (hover: hover) {
+      transform: translateY(-0.125rem);
+    }
+  }
+
+  .offer-thumb:not([data-active]):hover {
+    @media (hover: hover) {
+      box-shadow: 0 0 0 0.0625rem
+        color-mix(in oklab, var(--pine) 40%, transparent);
+    }
+
+    @media (hover: none) {
+      box-shadow: 0 0 0 0.0625rem var(--line);
+    }
+  }
+
+  .offer-thumb:not([data-active], :hover) {
+    box-shadow: 0 0 0 0.0625rem var(--line);
+  }
+
+  .offer-thumb[data-active] {
+    box-shadow: 0 0 0 0.125rem var(--pine);
+  }
+
+  .offer-thumbs {
+    display: grid;
+    padding: 0.25rem;
+
+    @media (--below-desktop-screen) {
+      gap: 0.5rem;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+    }
+
+    @media (--desktop-screen) {
+      align-self: stretch;
+      contain: size;
+      gap: 0.4375rem;
+      grid-auto-rows: minmax(0, 1fr);
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+
+  .pending-note {
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+
+  .price-card {
+    background-color: var(--card-background);
+    border-radius: 1.5rem;
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+    position: relative;
+
+    @media (--phone-screen) {
+      padding: 1.25rem;
+    }
+
+    @media (--tablet-screen) {
+      padding: 1.5rem;
+    }
+
+    @media (--desktop-screen) {
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+  }
+
+  .price-line {
+    align-items: baseline;
+    column-gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    padding-right: 3rem;
+  }
+
+  .price-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+</style>

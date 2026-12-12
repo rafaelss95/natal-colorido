@@ -1,0 +1,248 @@
+---
+import { getImage } from 'astro:assets';
+import posterImage from '#assets/videos/paint-by-number-poster.jpg';
+import BrushIcon from '#components/icons/BrushIcon.astro';
+import PauseIcon from '#components/icons/PauseIcon.astro';
+import PlayIcon from '#components/icons/PlayIcon.astro';
+import PointerIcon from '#components/icons/PointerIcon.astro';
+import PrinterIcon from '#components/icons/PrinterIcon.astro';
+import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image.ts';
+import { copy } from '#source/copy.ts';
+import { IconSize } from '#source/icons.ts';
+
+const VIDEO_HEIGHT_IN_PIXELS = 800;
+const VIDEO_WIDTH_IN_PIXELS = 600;
+const poster = await getImage({
+  format: 'webp',
+  quality: ART_IMAGE_QUALITY_PERCENT,
+  src: posterImage,
+  width: VIDEO_WIDTH_IN_PIXELS,
+});
+const points = [
+  { icon: PointerIcon, label: copy.text.paintByNumberTap },
+  { icon: ZoomInIcon, label: copy.text.paintByNumberZoom },
+  { icon: BrushIcon, label: copy.text.paintByNumberFree },
+  { icon: PrinterIcon, label: copy.text.paintByNumberPaper },
+];
+---
+<section class="section">
+  <div class="container paint-grid">
+    <div class="paint-heading">
+      <SectionHeading
+        shouldReveal
+        eyebrow={copy.text.paintByNumberEyebrow}
+        title={copy.text.paintByNumberTitle}
+      >
+        {copy.text.paintByNumberText}
+      </SectionHeading>
+    </div>
+    <div class="paint-stage reveal">
+      <div class="paint-tablet">
+        <video
+          aria-label={copy.text.paintByNumberVideoLabel}
+          class="paint-video"
+          data-part="paint-video"
+          height={VIDEO_HEIGHT_IN_PIXELS}
+          loop
+          muted
+          playsinline
+          poster={poster.src}
+          preload="none"
+          width={VIDEO_WIDTH_IN_PIXELS}
+        >
+          <source src="/videos/paint-by-number.mp4" type="video/mp4" />
+        </video>
+        <button
+          aria-label={copy.text.paintByNumberVideoPlay}
+          class="video-toggle tooltip"
+          data-part="paint-video-toggle"
+          data-tooltip={copy.text.paintByNumberVideoPlay}
+          type="button"
+        >
+          <span class="video-toggle-pause">
+            <PauseIcon size={IconSize.LARGE} />
+          </span>
+          <span class="video-toggle-play">
+            <PlayIcon size={IconSize.LARGE} />
+          </span>
+        </button>
+      </div>
+    </div>
+    <ul class="paint-points reveal">
+      {points.map((point) => (
+        <li class="paint-point">
+          <span class="paint-point-icon">
+            <point.icon size={IconSize.EXTRA_LARGE} />
+          </span>
+          {point.label}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<script>
+  import '#scripts/paint-video.ts';
+</script>
+<style>
+  .paint-grid {
+    display: grid;
+    row-gap: 2rem;
+
+    @media (--below-laptop-screen) {
+      column-gap: 2rem;
+    }
+
+    @media (--laptop-screen) {
+      column-gap: 3.5rem;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+  }
+
+  .paint-heading {
+    @media (--laptop-screen) {
+      align-self: end;
+      grid-column: 2;
+    }
+  }
+
+  .paint-point {
+    align-items: center;
+    color: var(--text);
+    display: flex;
+    font-size: 0.9375rem;
+    gap: 0.75rem;
+  }
+
+  .paint-point-icon {
+    align-items: center;
+    background-color: var(--pine-soft);
+    border-radius: 0.75rem;
+    color: var(--pine-ink);
+    display: flex;
+    flex-shrink: 0;
+    height: 2.5rem;
+    justify-content: center;
+    width: 2.5rem;
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transition: transform 0.25s var(--ease-standard);
+    }
+  }
+
+  .paint-point:hover .paint-point-icon {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transform: rotate(-8deg) scale(1.08);
+    }
+  }
+
+  .paint-points {
+    display: grid;
+    gap: 0.75rem;
+
+    @media (--tablet-screen) and (--below-laptop-screen) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--laptop-screen) {
+      align-self: start;
+      grid-column: 2;
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .paint-stage {
+    background-color: var(--book-open-background);
+    background-image: repeating-linear-gradient(
+      172deg,
+      transparent 0 2.5rem,
+      color-mix(in oklab, var(--book-ink) 5%, transparent) 2.5rem 2.625rem
+    );
+    border-radius: 1.5rem;
+    box-shadow: inset 0 0 0 0.0625rem var(--line);
+    display: grid;
+    justify-items: center;
+
+    @media (--below-laptop-screen) {
+      padding: 2rem 1rem;
+    }
+
+    @media (--laptop-screen) {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      padding: 2.5rem;
+    }
+  }
+
+  .paint-tablet {
+    --tooltip-background: var(--text);
+    --tooltip-text: var(--background);
+    aspect-ratio: 3 / 4;
+    background-color: var(--device-frame);
+    border-radius: 1.5rem;
+    box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 55%);
+    padding: 0.625rem;
+    position: relative;
+    rotate: -2deg;
+
+    @media (--below-laptop-screen) {
+      width: min(20rem, 88%);
+    }
+
+    @media (--laptop-screen) {
+      width: min(24rem, 90%);
+    }
+  }
+
+  .paint-video {
+    border-radius: 1rem;
+    cursor: pointer;
+    display: block;
+    filter: var(--page-photo-filter);
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .video-toggle {
+    align-items: center;
+    border-radius: 624.9375rem;
+    bottom: -0.75rem;
+    box-shadow:
+      0 0 0 0.0625rem var(--line),
+      0 0.75rem 1.5rem -0.75rem rgb(0 0 0 / 50%);
+    color: var(--text);
+    display: flex;
+    height: 2.75rem;
+    justify-content: center;
+    position: absolute;
+    right: -0.75rem;
+    transition: background-color 0.15s var(--ease-standard);
+    width: 2.75rem;
+  }
+
+  .video-toggle:hover {
+    @media (hover: hover) {
+      background-color: var(--pine-soft);
+    }
+
+    @media (hover: none) {
+      background-color: var(--card-background);
+    }
+  }
+
+  .video-toggle:not(:hover) {
+    background-color: var(--card-background);
+  }
+
+  .video-toggle:not([data-playing]) .video-toggle-pause,
+  .video-toggle[data-playing] .video-toggle-play {
+    display: none;
+  }
+
+  .video-toggle:not([data-playing]) .video-toggle-play,
+  .video-toggle[data-playing] .video-toggle-pause {
+    display: flex;
+  }
+</style>

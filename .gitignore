@@ -3,6 +3,9 @@
 .astro/
 .env
 .wrangler/
+blob-report/
 coverage/
 dist/
 node_modules/
+playwright-report/
+test-results/

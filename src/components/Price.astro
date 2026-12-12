@@ -1,0 +1,67 @@
+---
+import CompareAtPrice from '#components/CompareAtPrice.astro';
+import PhaseContent from '#components/PhaseContent.astro';
+import PhaseText from '#components/PhaseText.astro';
+import { offerPhases, phaseTexts } from '#source/price-phase.ts';
+import { PriceSize } from '#source/price-size.ts';
+
+type Props = { size?: PriceSize };
+
+const { size = PriceSize.HERO } = Astro.props;
+---
+<span class:list={['deal', `deal-${size}`]}>
+  <PhaseContent phases={offerPhases}>
+    <CompareAtPrice size={size} />
+  </PhaseContent>
+  <span class="deal-now">
+    <PhaseText texts={phaseTexts.price} />
+  </span>
+</span>
+<style>
+  .deal {
+    align-items: baseline;
+    display: inline-flex;
+  }
+
+  .deal-bar {
+    gap: 0.375rem;
+  }
+
+  .deal-bar .deal-now {
+    color: var(--paper-white);
+    font-size: 0.9375rem;
+  }
+
+  .deal-final .deal-now {
+    color: var(--gold);
+    font-size: 2.75rem;
+  }
+
+  .deal-hero .deal-now {
+    font-size: 2.75rem;
+  }
+
+  .deal-now {
+    font-family: var(--font-festive);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .deal-offer {
+    flex-wrap: wrap;
+  }
+
+  .deal-offer .deal-now {
+    font-size: 2.75rem;
+  }
+
+  .deal:not(.deal-bar) {
+    gap: 0.6rem;
+  }
+
+  .deal:not(.deal-bar, .deal-final) .deal-now {
+    color: var(--cranberry-ink);
+  }
+</style>

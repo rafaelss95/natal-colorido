@@ -1,0 +1,207 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import CloseIcon from '#components/icons/CloseIcon.astro';
+import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
+import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image.ts';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { IconSize } from '#source/icons.ts';
+
+type Props = {
+  color: ImageMetadata;
+  line: ImageMetadata;
+  name: string;
+  title: string;
+};
+
+const { color, line, name, title } = Astro.props;
+const dialogId = `page-zoom-${name}`;
+const titleId = `${dialogId}-title`;
+---
+<button
+  aria-controls={dialogId}
+  aria-label={formatCopyText(copy.text.zoomPageLabel, { title })}
+  class="page-zoom"
+  data-part="page-zoom"
+  type="button"
+>
+  <span aria-hidden="true" class="page-zoom-hint">
+    <ZoomInIcon size={IconSize.MEDIUM} />
+    {copy.text.zoomHint}
+  </span>
+</button>
+<dialog
+  aria-labelledby={titleId}
+  class="zoom-dialog"
+  data-part="page-zoom-dialog"
+  id={dialogId}
+>
+  <div class="zoom-body">
+    <div class="zoom-header">
+      <h3 class="zoom-title" id={titleId}>
+        {title}
+      </h3>
+      <button
+        aria-label={copy.text.zoomCloseLabel}
+        class="zoom-close"
+        data-part="page-zoom-close"
+        title={copy.text.zoomCloseLabel}
+        type="button"
+      >
+        <CloseIcon size={IconSize.LARGE} />
+      </button>
+    </div>
+    <div class="zoom-art">
+      <Image
+        alt={title}
+        class="zoom-image zoom-line"
+        loading="lazy"
+        quality={ART_IMAGE_QUALITY_PERCENT}
+        src={line}
+      />
+      <Image
+        alt={title}
+        class="zoom-image zoom-color"
+        loading="lazy"
+        quality={ART_IMAGE_QUALITY_PERCENT}
+        src={color}
+      />
+    </div>
+    <p class="zoom-note">{copy.text.zoomNote}</p>
+  </div>
+</dialog>
+<script>
+  import '#scripts/page-zoom.ts';
+</script>
+<style>
+  .page-zoom {
+    cursor: zoom-in;
+    inset: 0;
+    position: absolute;
+  }
+
+  .page-zoom-hint {
+    align-items: center;
+    background-color: var(--card-background);
+    border-radius: 624.9375rem;
+    box-shadow:
+      0 0 0 0.0625rem var(--line),
+      0 0.5rem 1rem -0.5rem rgb(0 0 0 / 30%);
+    color: var(--text);
+    display: flex;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    gap: 0.375rem;
+    inset: auto auto 0.5rem 50%;
+    padding: 0.375rem 0.75rem;
+    position: absolute;
+    transition: opacity 0.15s var(--ease-standard);
+    translate: -50% 0;
+    white-space: nowrap;
+  }
+
+  .page-zoom:focus-visible .page-zoom-hint {
+    opacity: 1;
+  }
+
+  .page-zoom:hover:not(:focus-visible) .page-zoom-hint {
+    @media (hover: hover) {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      opacity: 0;
+    }
+  }
+
+  .page-zoom:not(:focus-visible, :hover) .page-zoom-hint {
+    opacity: 0;
+  }
+
+  .zoom-art {
+    display: flex;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .zoom-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: calc(100dvh - 2rem);
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .zoom-close {
+    align-items: center;
+    border-radius: 624.9375rem;
+    color: var(--text-soft);
+    display: flex;
+    flex-shrink: 0;
+    height: 2.5rem;
+    justify-content: center;
+    transition: background-color 0.15s var(--ease-standard);
+    width: 2.5rem;
+  }
+
+  .zoom-close:hover {
+    @media (hover: hover) {
+      background-color: var(--pine-soft);
+    }
+  }
+
+  .zoom-dialog {
+    background-color: var(--card-background);
+    border-radius: 1.25rem;
+    box-shadow: 0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 35%);
+    color: var(--text);
+    inset: 50% auto auto 50%;
+    max-width: calc(100% - 2rem);
+    position: fixed;
+    translate: -50% -50%;
+    width: 36rem;
+  }
+
+  .zoom-dialog::backdrop {
+    background-color: color-mix(in oklab, var(--pine-dark) 70%, transparent);
+  }
+
+  .zoom-header {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+
+  .zoom-image {
+    height: auto;
+    max-height: calc(100dvh - 10rem);
+    object-fit: contain;
+    width: 100%;
+  }
+
+  .zoom-note {
+    color: var(--text-soft);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .zoom-title {
+    color: var(--text);
+    font-family: var(--font-festive);
+    font-size: 1.25rem;
+  }
+
+  :global([data-mode='color']) .zoom-color {
+    display: block;
+  }
+
+  :global([data-mode='color']) .zoom-line {
+    display: none;
+  }
+
+  :global([data-mode='line']) .zoom-color {
+    display: none;
+  }
+</style>

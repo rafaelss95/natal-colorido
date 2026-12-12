@@ -1,24 +1,24 @@
-import { isBrowserTestFile } from "#source/checks/file-kinds.ts";
+import { isBrowserTestFile } from '#source/checks/file-kinds.ts';
 
 const EVALUATE_SOURCE_WINDOW_LENGTH = 4000;
 const layoutActions = [
-  "classList",
-  "click(",
-  "dispatchEvent",
-  "setAttribute",
-  "setProperty",
+  'classList',
+  'click(',
+  'dispatchEvent',
+  'setAttribute',
+  'setProperty',
 ] as const;
 const layoutReads = [
-  "clientWidth",
-  "complete",
-  "getAnimations",
-  "getBBox",
-  "getBoundingClientRect",
-  "getComputedStyle",
-  "naturalWidth",
-  "querySelector",
-  "querySelectorAll",
-  "scrollWidth",
+  'clientWidth',
+  'complete',
+  'getAnimations',
+  'getBBox',
+  'getBoundingClientRect',
+  'getComputedStyle',
+  'naturalWidth',
+  'querySelector',
+  'querySelectorAll',
+  'scrollWidth',
 ] as const;
 
 export function browserTestProblems(filePath: string, text: string): ReadonlyArray<string> {
@@ -45,11 +45,11 @@ function braceBody(text: string, open: number): string {
   let depth = 0;
   for (let index = open; index < text.length; index += 1) {
     const character = text.charAt(index);
-    if (character === "{") {
+    if (character === '{') {
       depth += 1;
-    } else if (character === "}" && depth === 1) {
+    } else if (character === '}' && depth === 1) {
       return text.slice(open, index + 1);
-    } else if (character === "}") {
+    } else if (character === '}') {
       depth -= 1;
     }
   }
@@ -59,13 +59,13 @@ function braceBody(text: string, open: number): string {
 function evaluateSlice(text: string, start: number): string {
   const end = Math.min(text.length, start + EVALUATE_SOURCE_WINDOW_LENGTH);
   let depth = 0;
-  for (let index = text.indexOf("(", start); index !== -1 && index < end; index += 1) {
+  for (let index = text.indexOf('(', start); index !== -1 && index < end; index += 1) {
     const character = text.charAt(index);
-    if (character === "(") {
+    if (character === '(') {
       depth += 1;
-    } else if (character === ")" && depth === 1) {
+    } else if (character === ')' && depth === 1) {
       return text.slice(start, index + 1);
-    } else if (character === ")") {
+    } else if (character === ')') {
       depth -= 1;
     }
   }
@@ -94,9 +94,9 @@ function namedFunctionBody(text: string, slice: string): string {
   const [, name] =
     /\.evaluate(?:All)?\s*\(\s*(?:[A-Za-z_]\w*\.)?([A-Za-z_]\w*)\s*[,)]/u.exec(slice) ?? [];
   if (name == null) {
-    return "";
+    return '';
   }
   const start = text.indexOf(`function ${name}`);
-  const open = start === -1 ? -1 : text.indexOf("{", start);
-  return open === -1 ? "" : braceBody(text, open);
+  const open = start === -1 ? -1 : text.indexOf('{', start);
+  return open === -1 ? '' : braceBody(text, open);
 }

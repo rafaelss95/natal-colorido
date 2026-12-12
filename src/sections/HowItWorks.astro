@@ -1,0 +1,146 @@
+---
+import FeatureCard from '#components/FeatureCard.astro';
+import CheckIcon from '#components/icons/CheckIcon.astro';
+import CreditCardIcon from '#components/icons/CreditCardIcon.astro';
+import DownloadIcon from '#components/icons/DownloadIcon.astro';
+import FileTextIcon from '#components/icons/FileTextIcon.astro';
+import PrinterIcon from '#components/icons/PrinterIcon.astro';
+import ShoppingBagIcon from '#components/icons/ShoppingBagIcon.astro';
+import SparklesIcon from '#components/icons/SparklesIcon.astro';
+import TabletIcon from '#components/icons/TabletIcon.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { ebook } from '#source/ebook.ts';
+import { FeatureCardLayout } from '#source/feature-card-layout.ts';
+import { IconSize } from '#source/icons.ts';
+
+const pageCountDetail =
+  ebook.pageCount == null
+    ? copy.text.detailFormatValue
+    : formatCopyText(copy.text.stepDownloadDetail, { count: ebook.pageCount });
+const steps = [
+  {
+    detail: copy.text.stepChooseDetail,
+    detailIcon: CreditCardIcon,
+    icon: ShoppingBagIcon,
+    text: copy.text.stepChooseText,
+    title: copy.text.stepChooseTitle,
+  },
+  {
+    detail: pageCountDetail,
+    detailIcon: FileTextIcon,
+    icon: DownloadIcon,
+    text: copy.text.stepDownloadText,
+    title: copy.text.stepDownloadTitle,
+  },
+  {
+    detail: copy.text.stepPrintDetail,
+    detailIcon: CheckIcon,
+    icon: PrinterIcon,
+    text: copy.text.stepPrintText,
+    title: copy.text.stepPrintTitle,
+  },
+  {
+    detail: copy.text.stepScreenDetail,
+    detailIcon: SparklesIcon,
+    icon: TabletIcon,
+    text: copy.text.stepScreenText,
+    title: copy.text.stepScreenTitle,
+  },
+];
+---
+<section class="section" id="como-funciona">
+  <div class="container section-stack">
+    <SectionHeading
+      shouldReveal
+      eyebrow={copy.text.navigationHowItWorks}
+      title={copy.text.howItWorksTitle}
+    >
+      {copy.text.howItWorksText}
+    </SectionHeading>
+    <ol class="steps">
+      {steps.map((step, index) => (
+        <FeatureCard
+          isHoverable
+          layout={FeatureCardLayout.COLUMN}
+          text={step.text}
+          title={step.title}
+        >
+          <div class="step-head" slot="visual">
+            <span class="step-icon">
+              <step.icon size={IconSize.EXTRA_LARGE} />
+            </span>
+            <span class="step-number">
+              {formatCopyText(copy.text.stepLabel, { number: index + 1 })}
+            </span>
+          </div>
+          <span class="step-detail" slot="detail">
+            <step.detailIcon size={IconSize.SMALL} />
+            {step.detail}
+          </span>
+        </FeatureCard>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .step-detail {
+    align-items: center;
+    align-self: flex-start;
+    background-color: var(--pine-soft);
+    border-radius: 0.5rem;
+    color: var(--pine-ink);
+    display: inline-flex;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    gap: 0.375rem;
+    padding: 0.375rem 0.625rem;
+  }
+
+  .step-head {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .step-icon {
+    align-items: center;
+    background-color: var(--pine-soft);
+    border-radius: 624.9375rem;
+    color: var(--pine-ink);
+    display: flex;
+    height: 2.75rem;
+    justify-content: center;
+    width: 2.75rem;
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transition: transform 0.25s var(--ease-standard);
+    }
+  }
+
+  .step-number {
+    color: var(--gold-ink);
+    font-family: var(--font-festive);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .steps {
+    display: grid;
+    gap: 0.75rem;
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--desktop-screen) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  :global([data-part='feature-card']:hover) .step-icon {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transform: rotate(-8deg) scale(1.08);
+    }
+  }
+</style>

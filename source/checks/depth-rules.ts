@@ -1,31 +1,31 @@
-import { blankedStrings, withoutComments } from "#source/checks/css-text.ts";
-import { relativePath } from "#source/checks/file-kinds.ts";
+import { blankedStrings, withoutComments } from '#source/checks/css-text.ts';
+import { relativePath } from '#source/checks/file-kinds.ts';
 
 const ROOT_AND_FILE_SEGMENT_COUNT = 2;
 const checkedRootNames = new Set<string>([
-  ".github",
-  "docs",
-  "public",
-  "scripts",
-  "source",
-  "src",
-  "tests",
+  '.github',
+  'docs',
+  'public',
+  'scripts',
+  'source',
+  'src',
+  'tests',
 ]);
 const maximumDepth = 3;
 
 export function cssDepthProblems(filePath: string, style: string): ReadonlyArray<string> {
   const problems: string[] = [];
   const parentDepths: number[] = [];
-  let buffer = "";
+  let buffer = '';
   for (const character of withoutComments(blankedStrings(style))) {
     switch (character) {
-      case ";": {
-        buffer = "";
+      case ';': {
+        buffer = '';
         continue;
       }
-      case "{": {
+      case '{': {
         const selector = buffer.trim();
-        const ownDepth = selector.startsWith("@") ? 0 : deepestSelectorDepth(selector);
+        const ownDepth = selector.startsWith('@') ? 0 : deepestSelectorDepth(selector);
         const depth = parentDepths.reduce(
           (accumulator, parentDepth) => accumulator + parentDepth,
           ownDepth,
@@ -34,12 +34,12 @@ export function cssDepthProblems(filePath: string, style: string): ReadonlyArray
           problems.push(`${filePath} selector is nested ${String(depth)} levels deep`);
         }
         parentDepths.push(ownDepth);
-        buffer = "";
+        buffer = '';
         continue;
       }
-      case "}": {
+      case '}': {
         parentDepths.pop();
-        buffer = "";
+        buffer = '';
         continue;
       }
     }
@@ -55,8 +55,8 @@ export function folderDepthProblems(
   const problems: string[] = [];
   for (const filePath of filePaths) {
     const path = relativePath(root, filePath);
-    const segments = path.split("/");
-    const [rootName = ""] = segments;
+    const segments = path.split('/');
+    const [rootName = ''] = segments;
     const folderDepth = segments.length - ROOT_AND_FILE_SEGMENT_COUNT;
     if (checkedRootNames.has(rootName) && folderDepth > maximumDepth) {
       problems.push(`${path} is nested more than ${String(maximumDepth)} folders deep`);
@@ -67,16 +67,16 @@ export function folderDepthProblems(
 
 function compoundCount(selector: string): number {
   let count = 0;
-  let buffer = "";
-  let parenthesisDepth = 0;
+  let buffer = '';
+  let bracketDepth = 0;
   for (const character of `${selector} `) {
-    if (character === "(") {
-      parenthesisDepth += 1;
-    } else if (character === ")" && parenthesisDepth > 0) {
-      parenthesisDepth -= 1;
-    } else if (parenthesisDepth === 0 && /[\s+>~]/u.test(character)) {
+    if (character === '(' || character === '[') {
+      bracketDepth += 1;
+    } else if ((character === ')' || character === ']') && bracketDepth > 0) {
+      bracketDepth -= 1;
+    } else if (bracketDepth === 0 && /[\s+>~]/u.test(character)) {
       count += buffer.trim().length > 0 ? 1 : 0;
-      buffer = "";
+      buffer = '';
       continue;
     }
     buffer += character;
@@ -86,16 +86,16 @@ function compoundCount(selector: string): number {
 
 function deepestSelectorDepth(selector: string): number {
   let deepest = 0;
-  let buffer = "";
+  let buffer = '';
   let parenthesisDepth = 0;
   for (const character of `${selector},`) {
-    if (character === "(") {
+    if (character === '(') {
       parenthesisDepth += 1;
-    } else if (character === ")" && parenthesisDepth > 0) {
+    } else if (character === ')' && parenthesisDepth > 0) {
       parenthesisDepth -= 1;
-    } else if (character === "," && parenthesisDepth === 0) {
+    } else if (character === ',' && parenthesisDepth === 0) {
       deepest = Math.max(deepest, compoundCount(buffer));
-      buffer = "";
+      buffer = '';
       continue;
     }
     buffer += character;

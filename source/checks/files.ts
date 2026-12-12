@@ -1,15 +1,15 @@
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const skippedDirectoryNames = new Set<string>([
-  ".astro",
-  ".git",
-  ".wrangler",
-  "coverage",
-  "dist",
-  "node_modules",
-  "playwright-report",
-  "test-results",
+  '.astro',
+  '.git',
+  '.wrangler',
+  'coverage',
+  'dist',
+  'node_modules',
+  'playwright-report',
+  'test-results',
 ]);
 
 export function listFiles(root: string): ReadonlyArray<string> {
@@ -17,7 +17,7 @@ export function listFiles(root: string): ReadonlyArray<string> {
 }
 
 export function readSourceTexts(root: string): ReadonlyArray<SourceText> {
-  return listFiles(root).map((filePath) => ({ filePath, text: readFileSync(filePath, "utf8") }));
+  return listFiles(root).map((filePath) => ({ filePath, text: readFileSync(filePath, 'utf8') }));
 }
 
 function collectFilePaths(directory: string): string[] {
@@ -35,7 +35,4 @@ function collectFilePaths(directory: string): string[] {
   return filePaths;
 }
 
-export type SourceText = {
-  filePath: string;
-  text: string;
-};
+export type SourceText = { filePath: string; text: string };

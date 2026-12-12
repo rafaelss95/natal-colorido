@@ -1,0 +1,26 @@
+---
+import PencilLineIcon from '#components/icons/PencilLineIcon.astro';
+import { copy } from '#source/copy.ts';
+import { IconSize } from '#source/icons.ts';
+---
+<mark class="pending">
+  <PencilLineIcon size={IconSize.EXTRA_SMALL} />
+  <span>
+    {copy.text.pendingPrefix} <slot />
+  </span>
+</mark>
+<style>
+  .pending {
+    align-items: center;
+    background-color: var(--pending-background);
+    border: 0.0625rem dashed var(--pending-border);
+    border-radius: 0.375rem;
+    color: var(--pending-text);
+    display: inline-flex;
+    font-size: 85%;
+    font-weight: 500;
+    gap: 0.25rem;
+    padding: 0.125rem 0.375rem;
+    vertical-align: baseline;
+  }
+</style>
