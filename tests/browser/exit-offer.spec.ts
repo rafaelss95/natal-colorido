@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy.ts';
+import { ebook } from '#source/ebook.ts';
 import { accessibilityViolations } from '#tests/browser/accessibility-steps.ts';
 import {
   SETTLED_VISIT_IN_MILLISECONDS,
@@ -47,7 +48,10 @@ test('a visitor who just arrived is not interrupted', async ({ page }) => {
 
 test('a visitor who already went to checkout is not interrupted', async ({ page }) => {
   await openPage(page);
-  await page.route('https://pay.cakto.com.br/**', (route) => route.fulfill({ status: 204 }));
+  await page.route(
+    (url) => ebook.checkoutUrl != null && url.href.startsWith(ebook.checkoutUrl),
+    (route) => route.fulfill({ status: 204 }),
+  );
   await page.getByRole('link', { name: copy.text.buyShortTitle }).first().click();
   await expect(page.getByRole('main')).toBeVisible();
   await page.clock.fastForward(SETTLED_VISIT_IN_MILLISECONDS);

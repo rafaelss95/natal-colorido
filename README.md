@@ -1,6 +1,6 @@
 # Natal Colorido
 
-A one-page store for a printable Christmas coloring book for children. It is built with Astro, served by Cloudflare Workers, and sells through Cakto.
+A one-page store for a printable Christmas coloring book for children. It is built with Astro, served by Cloudflare Workers, and sells through Cakto. The checkout link lives in `ebook.checkoutUrl` in `source/ebook.ts`, so changing platforms means changing that link and this sentence.
 
 ## Start
 
