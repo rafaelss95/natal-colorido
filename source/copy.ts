@@ -17,7 +17,7 @@ export const copy = {
     christmasOfferLabel: 'Oferta de Natal',
     compareAtPrice: 'R$ 29,90',
     countdownLabel: 'A oferta acaba em',
-    coverBadge: 'Digital',
+    coverBadge: '+ pinte na tela',
     coverKicker: 'Livro para colorir',
     coverLead: 'Crispim, Rubi, Algodão e a turma toda',
     daysUnit: 'dias',
