@@ -27,6 +27,7 @@ const benefits = [
       <ul class="benefit-list">
         {benefits.map((benefit) => (
           <FeatureCard
+            isHoverable
             layout={FeatureCardLayout.ROW}
             text={benefit.text}
             title={benefit.title}
@@ -70,6 +71,10 @@ const benefits = [
     justify-content: center;
     translate: 0 0.125rem;
     width: 1.75rem;
+
+    @media (hover: hover) {
+      transition: transform 0.25s var(--ease-standard);
+    }
   }
 
   .for-whom-body {
@@ -79,6 +84,12 @@ const benefits = [
 
     @media (--desktop-screen) {
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+  }
+
+  :global([data-part="feature-card"]:hover) .benefit-mark {
+    @media (hover: hover) {
+      transform: rotate(-8deg) scale(1.12);
     }
   }
 </style>
