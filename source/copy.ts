@@ -17,8 +17,6 @@ export const copy = {
     buyFullTitle: "Quero meu livro digital",
     buyShortTitle: "Quero o livro",
     christmasOfferLabel: "Oferta de Natal",
-    coloringSceneLabel:
-      "Ilustração de uma página impressa sendo pintada com giz de cera, ao lado de um tablet com outra página colorida",
     compareAtPrice: "R$ 19,90",
     countdownLabel: "A oferta acaba em",
     coverBadge: "Digital",
@@ -47,6 +45,8 @@ export const copy = {
     exitOfferText:
       "Baixe o desenho da Rubi, imprima e veja se os pequenos gostam. O livro completo tem {pageCount} páginas.",
     exitOfferTitle: "Leve uma página grátis para colorir",
+    familyPhotoLabel:
+      "Duas páginas do Natal Colorido impressas sobre a mesa, uma com a Rubi já começando a ser pintada, e lápis de cor ao lado.",
     faqAgeAnswer:
       "De 2 a 8 anos. Os desenhos com uma estrela têm formas grandes para os pequenos, e os de duas estrelas trazem cenas cheias de detalhes para os maiores.",
     faqAgeQuestion: "Qual é a faixa etária indicada?",

@@ -1,13 +1,23 @@
 ---
-import ColoringScene from "#components/ColoringScene.astro";
 import FeatureCard from "#components/FeatureCard.astro";
 import Icon from "#components/Icon.astro";
 import SectionHeading from "#components/SectionHeading.astro";
+import { Image } from "astro:assets";
+import tablePhoto from "#assets/photos/table-coloring.jpg";
 import { copy } from "#source/copy.ts";
 import { FeatureCardLayout } from "#source/feature-card-layout.ts";
 import { IconName, IconSize } from "#source/icons.ts";
 
 const CHECK_STROKE_WIDTH_IN_PIXELS = 2.75;
+const PHOTO_QUALITY_PERCENT = 70;
+const PHOTO_LARGE_WIDTH_IN_PIXELS = 1200;
+const PHOTO_MEDIUM_WIDTH_IN_PIXELS = 800;
+const PHOTO_SMALL_WIDTH_IN_PIXELS = 480;
+const photoWidthsInPixels = [
+  PHOTO_SMALL_WIDTH_IN_PIXELS,
+  PHOTO_MEDIUM_WIDTH_IN_PIXELS,
+  PHOTO_LARGE_WIDTH_IN_PIXELS,
+] as const;
 const benefits = [
   { text: copy.text.benefitTableText, title: copy.text.benefitTableTitle },
   { text: copy.text.benefitHomeText, title: copy.text.benefitHomeTitle },
@@ -24,7 +34,15 @@ const benefits = [
     />
     <div class="for-whom-body">
       <div class="for-whom-scene">
-        <ColoringScene />
+        <Image
+          alt={copy.text.familyPhotoLabel}
+          class="for-whom-photo"
+          loading="lazy"
+          quality={PHOTO_QUALITY_PERCENT}
+          sizes="(min-width: 64rem) 34rem, 100vw"
+          src={tablePhoto}
+          widths={[...photoWidthsInPixels]}
+        />
       </div>
       <ul class="benefit-list">
         {benefits.map((benefit) => (
@@ -86,6 +104,15 @@ const benefits = [
     @media (--desktop-screen) {
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     }
+  }
+
+  .for-whom-photo {
+    aspect-ratio: 4 / 3;
+    border-radius: 1.5rem;
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
   }
 
   .for-whom-scene {
