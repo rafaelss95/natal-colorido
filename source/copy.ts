@@ -152,8 +152,8 @@ export const copy = {
     privacyDescription:
       'Como o Natal Colorido trata seus dados: contagem de visitas sem cookies, compra por uma plataforma de pagamento parceira e contato por e-mail.',
     privacyDeviceText:
-      'O navegador guarda o tema que você escolheu, claro ou escuro, e se o aviso de saída já apareceu. Essas informações não saem do seu aparelho.',
-    privacyDeviceTitle: 'O que fica no seu aparelho',
+      'O navegador guarda o tema que você escolheu, claro ou escuro, e se o aviso de saída já apareceu. Essas informações não saem do seu dispositivo.',
+    privacyDeviceTitle: 'O que fica no seu dispositivo',
     privacyIntro:
       'Esta página explica quais dados o site do Natal Colorido usa e por quê. O site não tem cadastro nem formulário.',
     privacyLink: 'Política de privacidade',
@@ -168,12 +168,12 @@ export const copy = {
       'Pela Lei Geral de Proteção de Dados, você pode pedir acesso, correção ou exclusão dos seus dados. Escreva para',
     privacyRightsTitle: 'Seus direitos',
     privacySessionText:
-      'Usamos uma ferramenta de análise que grava como as pessoas navegam pelo site, como cliques, rolagem e telas vistas, sem identificar ninguém. Os campos digitados ficam ocultos, nada fica guardado no seu aparelho e as gravações servem só para melhorar a página.',
+      'Usamos uma ferramenta de análise que grava como as pessoas navegam pelo site, como cliques, rolagem e telas vistas, sem identificar ninguém. Os campos digitados ficam ocultos, nada fica guardado no seu dispositivo e as gravações servem só para melhorar a página.',
     privacySessionTitle: 'Gravação da navegação',
     privacyTitle: 'Política de privacidade',
     privacyUpdated: 'Atualizada em 12 de dezembro de 2026.',
     privacyVisitsText:
-      'Usamos uma ferramenta de estatística que não usa cookies e não identifica ninguém. Ela mostra só números somados, como páginas vistas, país e tipo de aparelho.',
+      'Usamos uma ferramenta de estatística que não usa cookies e não identifica ninguém. Ela mostra só números somados, como páginas vistas, país e tipo de dispositivo.',
     privacyVisitsTitle: 'Contagem de visitas',
     sampleNote:
       'Você está vendo {sampleCount} das {pageCount} páginas, em tamanho reduzido. Abra uma página para ampliar. As cores do modo colorido são só ilustrativas.',
