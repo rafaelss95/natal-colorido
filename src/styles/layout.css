@@ -12,8 +12,6 @@
 }
 
 .section {
-  scroll-snap-align: start;
-
   @media (--phone-screen) {
     padding-block: 3.5rem;
   }
@@ -24,9 +22,6 @@
 }
 
 .section-end {
-  scroll-margin-top: 2rem;
-  scroll-snap-align: start;
-
   @media (--phone-screen) {
     padding-bottom: 3.5rem;
   }

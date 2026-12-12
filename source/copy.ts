@@ -58,14 +58,13 @@ export const copy = {
       "Baixe o desenho da Rubi, imprima e veja se os pequenos gostam. O livro completo tem {pageCount} páginas.",
     exitOfferTitle: "Leve uma página grátis para colorir",
     faqAgeAnswer:
-      "Para crianças de 2 a 8 anos. Tem páginas de formas grandes para os pequenos e cenas cheias de detalhes para os maiores.",
-    faqAgeQuestion: "Para qual idade é?",
+      "De 2 a 8 anos. Os desenhos com uma estrela têm formas grandes para os pequenos, e os de duas estrelas trazem cenas cheias de detalhes para os maiores.",
+    faqAgeQuestion: "Qual é a faixa etária indicada?",
     faqContactLead: "Para pedir ajuda ou o cancelamento, escreva para",
     faqFormatAnswer:
       "É um PDF. Depois que o pagamento é confirmado, você recebe um e-mail com o botão de acesso, e o arquivo fica na sua área de compras, sem prazo para baixar de novo.",
     faqFormatQuestion: "Como recebo o livro?",
-    faqGiftAnswer:
-      "Pode. Depois do pagamento, mande o PDF para a família que vai ganhar o presente.",
+    faqGiftAnswer: "Sim. Depois da compra, é só enviar o PDF para quem vai ganhar o presente.",
     faqGiftQuestion: "Posso dar de presente?",
     faqGuaranteeAnswer:
       "Você tem 7 dias para pedir o dinheiro de volta, sem precisar explicar o motivo.",
@@ -82,7 +81,7 @@ export const copy = {
       "Em qualquer impressora, em folha A4. Imprima quantas vezes quiser e só as páginas escolhidas. Sulfite comum serve para lápis de cor e giz de cera. Para canetinha ou guache, use papel de 120 g ou mais.",
     faqPrintQuestion: "Como imprimo as páginas?",
     faqScreenAnswer:
-      "Dá. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. No bônus pinte por número, o jogo abre no navegador: escolha uma cor e toque nas áreas com o mesmo número.",
+      "Sim. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. No bônus pinte por número, o jogo abre no navegador: escolha uma cor e toque nas áreas com o mesmo número.",
     faqScreenQuestion: "Dá para pintar no tablet ou no celular?",
     faqTitle: "Tudo o que você precisa saber sobre o livro",
     finalEyebrow: "Receba na hora e pinte ainda hoje",
@@ -127,6 +126,7 @@ export const copy = {
     pageSleigh: "Crispim e Rubi no trenó",
     pageSnowmanFamily: "Algodão e Floquinho",
     pageTitle: "Natal Colorido: livro de colorir de Natal em PDF",
+    pageTrain: "O trenzinho do Mel",
     pageTreeFriends: "Rubi e Algodão na árvore",
     paintByNumberEyebrow: "Bônus",
     paintByNumberFree: "Ou pinte livre, com as cores que quiser",
@@ -189,7 +189,7 @@ export const copy = {
       "Usamos o Cloudflare Web Analytics para contar visitas. Ele não usa cookies e não identifica ninguém: mostra só números somados, como páginas vistas, país e tipo de aparelho.",
     privacyVisitsTitle: "Contagem de visitas",
     sampleNote:
-      "Você está vendo {sampleCount} das {pageCount} páginas, em tamanho reduzido. Abra uma página para ver maior.",
+      "Você está vendo {sampleCount} das {pageCount} páginas, em tamanho reduzido. Abra uma página para ampliar. As cores do modo colorido são só ilustrativas.",
     samplesMoreCount: "+{count}",
     samplesMoreDetail: "Sem marca d'água, em A4, para imprimir quantas vezes quiser.",
     samplesMorePriceLead: "Tudo por",
@@ -205,7 +205,7 @@ export const copy = {
     shareWhatsAppLabel: "Compartilhar no WhatsApp",
     shareWhatsAppTooltip: "WhatsApp",
     skipLink: "Pular para o conteúdo",
-    slideColorExample: "Exemplo colorido (inspiração)",
+    slideColorTitle: "{title} (cores ilustrativas)",
     slideCover: "Capa",
     stepChooseDetail: "Pix, cartão ou boleto",
     stepChooseText: 'Toque em "Quero meu livro digital", preencha os dados e finalize o pedido.',

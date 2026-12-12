@@ -10,7 +10,10 @@ export enum OfferExample {
   COOKIES = "cookies",
   FOX_FOREST = "fox-forest",
   POLAR_BEAR = "polar-bear",
+  SLEIGH = "sleigh",
   SNOWMAN_FAMILY = "snowman-family",
+  TRAIN = "train",
+  TREE_FRIENDS = "tree-friends",
 }
 
 export enum PageImage {
@@ -30,10 +33,13 @@ export enum PageImage {
 
 const BOOK_PAGE_COUNT = 48;
 export const offerExamples = [
-  { image: OfferExample.SNOWMAN_FAMILY, title: copy.text.pageSnowmanFamily },
-  { image: OfferExample.COOKIES, title: copy.text.pageCookies },
-  { image: OfferExample.POLAR_BEAR, title: copy.text.pagePolarBear },
-  { image: OfferExample.FOX_FOREST, title: copy.text.pageFoxForest },
+  { image: OfferExample.SLEIGH, isColored: false, title: copy.text.pageSleigh },
+  { image: OfferExample.COOKIES, isColored: true, title: copy.text.pageCookies },
+  { image: OfferExample.TREE_FRIENDS, isColored: false, title: copy.text.pageTreeFriends },
+  { image: OfferExample.POLAR_BEAR, isColored: true, title: copy.text.pagePolarBear },
+  { image: OfferExample.SNOWMAN_FAMILY, isColored: false, title: copy.text.pageSnowmanFamily },
+  { image: OfferExample.TRAIN, isColored: true, title: copy.text.pageTrain },
+  { image: OfferExample.FOX_FOREST, isColored: false, title: copy.text.pageFoxForest },
 ] as const satisfies ReadonlyArray<OfferExampleEntry>;
 export const samplePages = [
   { image: SamplePage.SLEIGH, title: copy.text.pageSleigh },
@@ -67,6 +73,7 @@ export type Ebook = {
 
 export type OfferExampleEntry = {
   image: OfferExample;
+  isColored: boolean;
   title: string;
 };
 

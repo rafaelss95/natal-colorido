@@ -43,3 +43,12 @@ test("the copy tooltip stays hidden after the copied message until the pointer l
   await page.mouse.move(0, 0);
   await expect(copyButton).not.toHaveAttribute("data-tooltip-dismissed");
 });
+
+test("pointing at another button hides the copied message", async ({ page }) => {
+  await page.goto("/");
+  const copyButton = page.getByRole("button", { name: copy.text.shareCopyLabel });
+  await copyButton.click();
+  await expect(copyButton).toHaveAttribute("data-tooltip-shown", "");
+  await page.getByRole("link", { name: copy.text.shareWhatsAppLabel }).hover();
+  await expect(copyButton).not.toHaveAttribute("data-tooltip-shown");
+});

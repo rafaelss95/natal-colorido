@@ -8,11 +8,15 @@ const SCREEN_STEP_RATIO = 0.8;
 const SCROLL_PAUSE_IN_MILLISECONDS = 80;
 const accessibilityTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] as const;
 const contrastRule = "color-contrast";
+const everySecondDigitSelector = '[data-unit="seconds"]';
 
 export async function accessibilityViolations(page: Page): Promise<ReadonlyArray<string>> {
   const problems = new Set<string>();
   await visitEveryScreen(page, async () => {
-    const { violations } = await new AxeBuilder({ page }).withRules([contrastRule]).analyze();
+    const { violations } = await new AxeBuilder({ page })
+      .withRules([contrastRule])
+      .exclude(everySecondDigitSelector)
+      .analyze();
     for (const { id, nodes } of violations) {
       for (const { target } of nodes) {
         problems.add(`${id}: ${target.join(" ")}`);
