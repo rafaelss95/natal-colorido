@@ -6,7 +6,7 @@ import { screenAccessibilityViolations } from '#tests/browser/accessibility-step
 import { ColorScheme } from '#tests/browser/color-scheme.ts';
 import { paintNextPart, paintWholeDrawing } from '#tests/browser/game-steps.ts';
 
-const THUMBNAIL_HEIGHT_RATIO = 1.25;
+const THUMBNAIL_SHAPE_RATIO = 1.25;
 const simpleDrawingCount = gameDrawings.filter(({ level }) => level === DrawingLevel.SIMPLE).length;
 
 test.use({ reducedMotion: 'reduce' });
@@ -154,5 +154,5 @@ test('the drawing thumbnails keep their shape', async ({ page }) => {
   const thumbnail = page.locator('[data-part="game-item"] img').first();
   await expect
     .poll(() => thumbnail.evaluate((image) => image.clientHeight / image.clientWidth))
-    .toBeCloseTo(THUMBNAIL_HEIGHT_RATIO, 1);
+    .toBeCloseTo(THUMBNAIL_SHAPE_RATIO, 1);
 });
