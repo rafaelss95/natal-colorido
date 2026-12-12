@@ -111,7 +111,7 @@ function drawSled(drawing: Drawing): void {
     fur: Color.WHITE,
     furShade: Color.SNOW_SHADE,
     muzzle: Color.WHITE,
-    scarf: Color.BLUE,
+    scarf: Color.RED,
     size: 0.72,
   });
   santaHat(drawing, { brimY: -196, centerX: 4, tilt: -6, width: 120 });

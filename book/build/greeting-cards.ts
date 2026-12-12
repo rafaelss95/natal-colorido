@@ -4,16 +4,23 @@ import type { PageCrop } from '#build/page-crop';
 import { linePoseUrl } from '#build/crispim-mail-assets';
 import { nameLinesHtml, pageGroups } from '#build/crispim-mail-page';
 import { escapeHtml } from '#build/html-text';
+import { levelStarsHtml } from '#build/level-stars';
 import { pageCropHtml } from '#build/page-crop';
 import { bookCopy } from '#source/copy';
+import { DrawingLevel } from '#source/game-drawings';
 
 enum CardCharacter {
   ALGODAO = 'algodao',
+  BIRDS = 'birds',
   BUNNIES = 'bunnies',
   CRISPIM = 'crispim',
   ELF = 'elf',
-  GINGERBREAD = 'gingerbread',
+  FOX = 'fox',
+  KITTEN = 'kitten',
+  LITTLE_SNOWMAN = 'little-snowman',
+  OWLS = 'owls',
   PENGUIN = 'penguin',
+  POLAR_BEAR = 'polar-bear',
   RUBI = 'rubi',
   TEDDY = 'teddy',
 }
@@ -21,123 +28,149 @@ enum CardCharacter {
 const PAGE_CARD_COUNT = 4;
 const elfPage = { height: 1317, width: 1003 } as const;
 const scenePage = { height: 900, width: 720 } as const;
-const friendCrops = {
-  bunnySnowmanBunny: {
-    bottom: 829,
-    drawingId: 'bunny-snowman',
-    left: 117,
-    page: scenePage,
-    right: 237,
-    top: 627,
-  },
-  candyLandGingerbread: {
-    bottom: 776,
-    drawingId: 'candy-land',
-    left: 455,
-    page: scenePage,
-    right: 585,
-    top: 645,
-  },
-  cardinalsBunny: {
-    bottom: 887,
-    drawingId: 'cardinals',
-    left: 228,
-    page: scenePage,
-    right: 302,
-    top: 758,
-  },
+const pageCrops = {
+  cardinals: { bottom: 633, drawingId: 'cardinals', left: 0, page: scenePage, right: 720, top: 10 },
   elf: { bottom: 1160, drawingId: 'elf', left: 100, page: elfPage, right: 880, top: 130 },
-  penguin: { bottom: 812, drawingId: 'penguin', left: 0, page: scenePage, right: 720, top: 212 },
-  polarBearBunnies: {
-    bottom: 877,
-    drawingId: 'polar-bear',
-    left: 82,
+  fireplace: {
+    bottom: 900,
+    drawingId: 'fireplace',
+    left: 0,
     page: scenePage,
-    right: 271,
-    top: 708,
+    right: 720,
+    top: 175,
+  },
+  foxForest: {
+    bottom: 900,
+    drawingId: 'fox-forest',
+    left: 0,
+    page: scenePage,
+    right: 720,
+    top: 185,
+  },
+  igloo: { bottom: 900, drawingId: 'igloo', left: 0, page: scenePage, right: 720, top: 352 },
+  owlMoon: { bottom: 900, drawingId: 'owl-moon', left: 0, page: scenePage, right: 720, top: 40 },
+  reindeerForest: {
+    bottom: 900,
+    drawingId: 'reindeer-forest',
+    left: 0,
+    page: scenePage,
+    right: 720,
+    top: 170,
+  },
+  santaLetters: {
+    bottom: 900,
+    drawingId: 'santa-letters',
+    left: 0,
+    page: scenePage,
+    right: 720,
+    top: 150,
+  },
+  snowmanFamily: {
+    bottom: 900,
+    drawingId: 'snowman-family',
+    left: 0,
+    page: scenePage,
+    right: 720,
+    top: 85,
   },
   teddy: { bottom: 822, drawingId: 'teddy', left: 172, page: scenePage, right: 720, top: 108 },
 } as const;
 const greetingCards = [
   {
-    art: linePoseArt('rubi-01'),
-    character: CardCharacter.RUBI,
+    art: pageCropArt(pageCrops.fireplace),
+    characters: [CardCharacter.KITTEN],
     greeting: bookCopy.text.crispimMailGreetingMerryChristmas,
+    level: DrawingLevel.DETAILED,
   },
   {
     art: linePoseArt('crispim-07'),
-    character: CardCharacter.CRISPIM,
+    characters: [CardCharacter.CRISPIM],
     greeting: bookCopy.text.crispimMailGreetingHoHoHo,
+    level: DrawingLevel.SIMPLE,
   },
   {
-    art: linePoseArt('algodao-04'),
-    character: CardCharacter.ALGODAO,
-    greeting: bookCopy.text.crispimMailGreetingJoy,
-  },
-  {
-    art: pageCropArt(friendCrops.teddy),
-    character: CardCharacter.TEDDY,
-    greeting: bookCopy.text.crispimMailGreetingHug,
-  },
-  {
-    art: pageCropArt(friendCrops.elf),
-    character: CardCharacter.ELF,
-    greeting: bookCopy.text.crispimMailGreetingGlad,
-  },
-  {
-    art: linePoseArt('rubi-04'),
-    character: CardCharacter.RUBI,
-    greeting: bookCopy.text.crispimMailGreetingHappyHolidays,
-  },
-  {
-    art: linePoseArt('crispim-08'),
-    character: CardCharacter.CRISPIM,
-    greeting: bookCopy.text.crispimMailGreetingGift,
-  },
-  {
-    art: pageCropArt(friendCrops.polarBearBunnies),
-    character: CardCharacter.BUNNIES,
-    greeting: bookCopy.text.crispimMailGreetingTogether,
-  },
-  {
-    art: pageCropArt(friendCrops.candyLandGingerbread),
-    character: CardCharacter.GINGERBREAD,
-    greeting: bookCopy.text.crispimMailGreetingSweet,
-  },
-  {
-    art: linePoseArt('algodao-02'),
-    character: CardCharacter.ALGODAO,
-    greeting: bookCopy.text.crispimMailGreetingLight,
-  },
-  {
-    art: pageCropArt(friendCrops.bunnySnowmanBunny),
-    character: CardCharacter.BUNNIES,
+    art: linePoseArt('rubi-01'),
+    characters: [CardCharacter.RUBI],
     greeting: bookCopy.text.crispimMailGreetingLove,
+    level: DrawingLevel.SIMPLE,
+  },
+  {
+    art: pageCropArt(pageCrops.snowmanFamily),
+    characters: [CardCharacter.ALGODAO, CardCharacter.LITTLE_SNOWMAN],
+    greeting: bookCopy.text.crispimMailGreetingTogether,
+    level: DrawingLevel.DETAILED,
+  },
+  {
+    art: pageCropArt(pageCrops.elf),
+    characters: [CardCharacter.ELF],
+    greeting: bookCopy.text.crispimMailGreetingGlad,
+    level: DrawingLevel.SIMPLE,
+  },
+  {
+    art: pageCropArt(pageCrops.santaLetters),
+    characters: [CardCharacter.CRISPIM],
+    greeting: bookCopy.text.crispimMailGreetingLetter,
+    level: DrawingLevel.DETAILED,
+  },
+  {
+    art: pageCropArt(pageCrops.igloo),
+    characters: [CardCharacter.PENGUIN, CardCharacter.POLAR_BEAR],
+    greeting: bookCopy.text.crispimMailGreetingHug,
+    level: DrawingLevel.DETAILED,
+  },
+  {
+    art: pageCropArt(pageCrops.teddy),
+    characters: [CardCharacter.TEDDY],
+    greeting: bookCopy.text.crispimMailGreetingGift,
+    level: DrawingLevel.SIMPLE,
+  },
+  {
+    art: pageCropArt(pageCrops.reindeerForest),
+    characters: [CardCharacter.RUBI, CardCharacter.BUNNIES],
+    greeting: bookCopy.text.crispimMailGreetingShine,
+    level: DrawingLevel.DETAILED,
+  },
+  {
+    art: linePoseArt('algodao-09'),
+    characters: [CardCharacter.ALGODAO],
+    greeting: bookCopy.text.crispimMailGreetingSweet,
+    level: DrawingLevel.SIMPLE,
   },
   {
     art: linePoseArt('crispim-09'),
-    character: CardCharacter.CRISPIM,
+    characters: [CardCharacter.CRISPIM],
     greeting: bookCopy.text.crispimMailGreetingMagic,
+    level: DrawingLevel.SIMPLE,
   },
   {
-    art: linePoseArt('algodao-05'),
-    character: CardCharacter.ALGODAO,
-    greeting: bookCopy.text.crispimMailGreetingShine,
+    art: pageCropArt(pageCrops.cardinals),
+    characters: [CardCharacter.BIRDS],
+    greeting: bookCopy.text.crispimMailGreetingHappyHolidays,
+    level: DrawingLevel.DETAILED,
   },
   {
-    art: pageCropArt(friendCrops.cardinalsBunny),
-    character: CardCharacter.BUNNIES,
-    greeting: bookCopy.text.crispimMailGreetingKiss,
+    art: pageCropArt(pageCrops.owlMoon),
+    characters: [CardCharacter.OWLS, CardCharacter.BUNNIES],
+    greeting: bookCopy.text.crispimMailGreetingLight,
+    level: DrawingLevel.DETAILED,
+  },
+  {
+    art: linePoseArt('algodao-04'),
+    characters: [CardCharacter.ALGODAO],
+    greeting: bookCopy.text.crispimMailGreetingJoy,
+    level: DrawingLevel.SIMPLE,
   },
   {
     art: linePoseArt('rubi-07'),
-    character: CardCharacter.RUBI,
+    characters: [CardCharacter.RUBI],
     greeting: bookCopy.text.crispimMailGreetingDreams,
+    level: DrawingLevel.SIMPLE,
   },
   {
-    art: pageCropArt(friendCrops.penguin),
-    character: CardCharacter.PENGUIN,
+    art: pageCropArt(pageCrops.foxForest),
+    characters: [CardCharacter.FOX],
     greeting: bookCopy.text.crispimMailGreetingNewYear,
+    level: DrawingLevel.DETAILED,
   },
 ] as const;
 export const greetingCardCount = greetingCards.length;
@@ -151,9 +184,9 @@ export function greetingCardPages(assets: CrispimMailAssets): ReadonlyArray<KitP
 
 function greetingCardHtml(
   assets: CrispimMailAssets,
-  { art, character, greeting }: GreetingCard,
+  { art, characters, greeting, level }: GreetingCard,
 ): string {
-  return `<div class="greeting-card" data-character="${character}"><div class="greeting-frame"><p class="greeting-text">${escapeHtml(greeting)}</p><div class="greeting-art">${art(assets)}</div>${nameLinesHtml()}</div></div>`;
+  return `<div class="greeting-card" data-characters="${characters.join(' ')}" data-level="${level}"><div class="greeting-frame"><p class="greeting-text">${escapeHtml(greeting)}</p><div class="greeting-art">${art(assets)}</div>${nameLinesHtml()}${levelStarsHtml(level, 'card-level')}</div></div>`;
 }
 
 function linePoseArt(pose: string): CardArt {
@@ -166,4 +199,9 @@ function pageCropArt(crop: PageCrop): CardArt {
 
 type CardArt = (assets: CrispimMailAssets) => string;
 
-type GreetingCard = { art: CardArt; character: CardCharacter; greeting: string };
+type GreetingCard = {
+  art: CardArt;
+  characters: ReadonlyArray<CardCharacter>;
+  greeting: string;
+  level: DrawingLevel;
+};

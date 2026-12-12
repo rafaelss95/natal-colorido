@@ -5,6 +5,13 @@ const hiddenArea = 'M10 10L20 10L20 20Z';
 const originalText =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450"><path d="M0 0L5 5"/></svg>';
 const original = { color: originalText, line: originalText } as const;
+const paintedText =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450"><path d="M0 0L9 9" fill="#ff0000"/><path d="M1 1L2 2" fill="#000000"/></svg>';
+const recolor = {
+  areas: [{ fill: '#ffffff', path: 'M0 0H10V10H0Z' }],
+  ink: /<path d="[^"]*" fill="#000000"\/>/gu,
+  inkArea: 'M0 0H12V12H0Z',
+} as const;
 const nestedOriginal =
   '<svg x="0.00" y="0.00" width="720.00" height="900.00" viewBox="0 0 360 450"><path d="M0 0L5 5"/></svg>';
 
@@ -15,7 +22,7 @@ test('the two layers name their sprites apart so both can share one page', () =>
 
 test('a hidden area clips that part of the original out of both versions', () => {
   const { behind, front } = enrichedLayers();
-  const page = enrichedPage({ behind, front, hiddenArea, original });
+  const page = enrichedPage({ behind, front, hiddenArea, original, recolor: null });
   for (const text of [page.color, page.line]) {
     expect(text).toContain(
       `<clipPath id="hidden-area"><path clip-rule="evenodd" d="M0 0H720V900H0Z${hiddenArea}"/></clipPath>`,
@@ -26,9 +33,22 @@ test('a hidden area clips that part of the original out of both versions', () =>
 
 test('without a hidden area the original is nested whole and the file ends with one newline', () => {
   const { behind, front } = enrichedLayers();
-  const page = enrichedPage({ behind, front, hiddenArea: null, original });
+  const page = enrichedPage({ behind, front, hiddenArea: null, original, recolor: null });
   expect(page.line).not.toContain('hidden-area');
   expect(page.line).toContain(nestedOriginal);
   expect(page.line.endsWith('</svg>\n')).toBe(true);
   expect(page.color.endsWith('</svg>\n')).toBe(true);
+});
+
+test('a recolor paints over the colored original and draws its ink again on top', () => {
+  const { behind, front } = enrichedLayers();
+  const painted = { color: paintedText, line: originalText } as const;
+  const page = enrichedPage({ behind, front, hiddenArea: null, original: painted, recolor });
+  const ink =
+    '<svg x="0.00" y="0.00" width="720.00" height="900.00" viewBox="0 0 360 450"><path d="M1 1L2 2" fill="#000000"/></svg>';
+  expect(page.color).toContain(
+    `<defs><clipPath id="recolor-ink"><path d="M0 0H12V12H0Z"/></clipPath></defs><path d="M0 0H10V10H0Z" fill="#ffffff"/><g clip-path="url(#recolor-ink)">${ink}</g>`,
+  );
+  expect(page.line).not.toContain('recolor-ink');
+  expect(page.line).toContain(nestedOriginal);
 });

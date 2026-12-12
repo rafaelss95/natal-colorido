@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { BookAssets } from '#build/book-assets';
@@ -10,10 +10,12 @@ import { printDocuments } from '#build/pdf-printer';
 import { writeSolvedImage, writeThumbnails } from '#build/print-images';
 import { writeSiteImages } from '#build/site-images';
 import { creamBackground, grayscale, renderPage, whiteBackground } from '#build/svg-raster';
-import { gameDrawings } from '#source/game-drawings';
+import { NUMBERED_BOOK_PATH, gameDrawings } from '#source/game-drawings';
+import { GeneratedOutput, saveRepositoryDigest } from '#source/generated-inputs';
 
 const MILLISECONDS_IN_SECOND = 1000;
 const bookFolder = join(import.meta.dirname, '..');
+const repositoryFolder = join(bookFolder, '..');
 const artFolder = join(bookFolder, 'art');
 const outputFolder = join(bookFolder, 'out');
 const gameFolder = join(outputFolder, 'game');
@@ -66,9 +68,22 @@ async function buildBook(): Promise<void> {
     logStep('books', startedAt);
     await writeSiteImages(artFolder, pagesFolder, samplesFolder);
     logStep('site images', startedAt);
+    installSiteFiles();
+    saveRepositoryDigest(repositoryFolder, GeneratedOutput.BOOK);
   } finally {
     rmSync(workFolder, { force: true, recursive: true });
   }
+}
+
+function installSiteFiles(): void {
+  const assetsFolder = join(repositoryFolder, 'src', 'assets');
+  cpSync(gameFolder, join(assetsFolder, 'game'), { recursive: true });
+  cpSync(pagesFolder, join(assetsFolder, 'pages'), { recursive: true });
+  cpSync(samplesFolder, join(assetsFolder, 'samples'), { recursive: true });
+  cpSync(
+    join(outputFolder, 'pinte-por-numero.pdf'),
+    join(repositoryFolder, 'public', NUMBERED_BOOK_PATH),
+  );
 }
 
 function logStep(step: string, startedAt: number): void {

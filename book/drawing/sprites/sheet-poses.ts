@@ -1,6 +1,6 @@
 import { SpriteName } from '#drawing/sprites/sprite';
 
-enum SheetColor {
+export enum SheetColor {
   ANTLER = '#8f5729',
   BELL = '#ffdb5f',
   BIRD = '#4a90d9',
@@ -228,7 +228,7 @@ export const sheetPoses = [
     regions: [
       { color: SheetColor.BODY, labels: [2, 5, 15, 1, 7, 9, 14] },
       { color: SheetColor.ANTLER, labels: [4, 3] },
-      { color: SheetColor.TAN, labels: [6, 26, 25] },
+      { color: SheetColor.TAN, labels: [6, 26, 25, 27] },
       { color: SheetColor.NOSE, labels: [16] },
       { color: SheetColor.RED, labels: [8, 24] },
       { color: SheetColor.BELL, labels: [17, 19, 21, 18] },

@@ -718,8 +718,8 @@ const freePaints = [
     }
 
     @media (--card-layout) {
-      left: var(--fit-left);
-      width: var(--fit-width);
+      left: calc(var(--fit-left) - var(--rail-width));
+      width: calc(var(--rail-width) + var(--fit-width));
     }
 
     @media (--phone-screen) {
@@ -771,9 +771,9 @@ const freePaints = [
     }
 
     @media (--card-layout) {
-      --swatch-font-size: 0.9375rem;
-      height: 2.625rem;
-      width: 2.625rem;
+      --swatch-font-size: calc(var(--swatch-dot-size, 2.625rem) * 0.36);
+      height: var(--swatch-dot-size, 2.625rem);
+      width: var(--swatch-dot-size, 2.625rem);
     }
   }
 
@@ -905,7 +905,7 @@ const freePaints = [
       display: grid;
       gap: 0.125rem 0.25rem;
       grid-auto-flow: column;
-      grid-template-rows: repeat(auto-fill, 3.25rem);
+      grid-template-rows: repeat(var(--swatch-row-count, 1), auto);
       height: 100%;
       padding: 0.625rem 0.5rem;
       place-content: start center;

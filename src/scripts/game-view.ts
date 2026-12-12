@@ -20,13 +20,19 @@ const PAGE_RATIO_NUMBER = 1.25;
 const PANNING_DISTANCE_IN_PIXELS = 10;
 const SNAP_SCALE_NUMBER = 1.01;
 const SHEET_PADDING_IN_PIXELS = 16;
+const MAXIMUM_SWATCH_DOT_IN_PIXELS = 42;
+const MINIMUM_SWATCH_DOT_IN_PIXELS = 32;
+const SWATCH_RAIL_PADDING_IN_PIXELS = 20;
+const SWATCH_ROOM_IN_PIXELS = 12;
 const SIDE_SPACE_IN_PIXELS = 200;
 const TITLE_GAP_IN_PIXELS = 8;
-const TITLE_SPACE_IN_PIXELS = 36;
+const TITLE_SPACE_IN_PIXELS = BAR_SPACE_IN_PIXELS;
 const WHEEL_ZOOM_FACTOR_NUMBER = 1.15;
 const reducedMotionPreference = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 const painting = requiredElement<HTMLElement>('[data-part="game-painting"]');
 const rail = requiredElement<HTMLElement>('[data-part="game-panel"]');
+const numberSwatches = requiredElement<HTMLElement>('[data-part="game-number-swatches"]');
+const freeSwatches = requiredElement<HTMLElement>('[data-part="game-free-swatches"]');
 const stage = requiredElement<HTMLElement>('[data-part="game-stage"]');
 const sheet = requiredElement<HTMLElement>('[data-part="game-sheet"]');
 const title = requiredElement<HTMLElement>('[data-part="game-title"]');
@@ -49,6 +55,9 @@ export function fitSheet(): void {
   let railWidth = rail.offsetWidth * cardRatio;
   for (let passCount = 0; passCount < MAXIMUM_FIT_PASS_COUNT; passCount += 1) {
     placeSheet(cardRatio, railWidth);
+    if (isCardLayout) {
+      sizeSwatches(fitted.height);
+    }
     const measuredWidth = rail.offsetWidth * cardRatio;
     if (measuredWidth === railWidth) {
       break;
@@ -100,6 +109,23 @@ function placeSheet(cardRatio: number, railWidth: number): void {
   painting.style.setProperty('--rail-width', pixels(railWidth));
   painting.style.setProperty('--toolbar-height', pixels(toolbarHeight));
   stage.style.setProperty('--sheet-gap', pixels(height - fitted.top - sheetHeight));
+}
+
+function sizeSwatches(railHeight: number): void {
+  const room = railHeight - SWATCH_RAIL_PADDING_IN_PIXELS;
+  const numberCount = Math.max(1, numberSwatches.children.length);
+  const dotSize = Math.min(
+    MAXIMUM_SWATCH_DOT_IN_PIXELS,
+    Math.max(MINIMUM_SWATCH_DOT_IN_PIXELS, room / numberCount - SWATCH_ROOM_IN_PIXELS),
+  );
+  const rowCount = Math.max(1, Math.floor(room / (dotSize + SWATCH_ROOM_IN_PIXELS)));
+  for (const swatches of [numberSwatches, freeSwatches]) {
+    const swatchCount = swatches.children.length;
+    const columnCount = Math.max(1, Math.ceil(swatchCount / rowCount));
+    const balancedRowCount = Math.ceil(swatchCount / columnCount);
+    swatches.style.setProperty('--swatch-row-count', String(balancedRowCount));
+  }
+  painting.style.setProperty('--swatch-dot-size', pixels(dotSize));
 }
 
 function layoutRatio(name: string, fallback: number): number {

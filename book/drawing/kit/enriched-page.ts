@@ -15,6 +15,7 @@ const FRONT_PREFIX = 'f';
 const BEHIND_SPRITE_PREFIX = 'behind-sprite';
 const FRONT_SPRITE_PREFIX = 'front-sprite';
 const HIDDEN_AREA_IDENTIFIER = 'hidden-area';
+const RECOLOR_INK_IDENTIFIER = 'recolor-ink';
 const viewBoxPattern = /viewBox="(?<values>[^"]+)"/u;
 const originalBackgrounds = [
   /<rect x="0" y="0" width="[^"]+" height="[^"]+" fill="#ffffff" stroke="none"\/>/su,
@@ -33,17 +34,18 @@ export function enrichedPage(parts: EnrichedPageParts): PageText {
 }
 
 function composeVersion(
-  { behind, front, hiddenArea, original }: EnrichedPageParts,
+  { behind, front, hiddenArea, original, recolor }: EnrichedPageParts,
   version: Version,
 ): string {
   const background = version === Version.COLOR ? Color.CREAM : Color.WHITE;
   const originalText = version === Version.COLOR ? original.color : original.line;
+  const recolored = version === Version.COLOR ? recoloredOriginal(original.color, recolor) : '';
   const size = `width="${String(PAGE_WIDTH_IN_PIXELS)}" height="${String(PAGE_HEIGHT_IN_PIXELS)}"`;
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" ${size} viewBox="0 0 ${String(PAGE_WIDTH_IN_PIXELS)} ${String(PAGE_HEIGHT_IN_PIXELS)}">`,
     `<rect ${size} fill="${background}"/>`,
     renderBody(behind, version, BEHIND_PREFIX),
-    withoutHiddenArea(nestedOriginal(originalText), hiddenArea),
+    withoutHiddenArea(`${nestedOriginal(originalText)}${recolored}`, hiddenArea),
     renderBody(front, version, FRONT_PREFIX),
     '</svg>\n',
   ].join('');
@@ -73,6 +75,18 @@ function nestedOriginal(text: string): string {
   return `<svg ${placement.join(' ')} viewBox="${viewBox}">${inner}</svg>`;
 }
 
+function recoloredOriginal(original: string, recolor: OriginalRecolor | null): string {
+  if (recolor == null) {
+    return '';
+  }
+  const openTagEnd = original.indexOf('>', original.indexOf('<svg')) + 1;
+  const inkElements = original.match(recolor.ink) ?? [];
+  const ink = nestedOriginal(`${original.slice(0, openTagEnd)}${inkElements.join('')}</svg>`);
+  const paints = recolor.areas.map(({ fill, path }) => `<path d="${path}" fill="${fill}"/>`);
+  const clip = `<clipPath id="${RECOLOR_INK_IDENTIFIER}"><path d="${recolor.inkArea}"/></clipPath>`;
+  return `<defs>${clip}</defs>${paints.join('')}<g clip-path="url(#${RECOLOR_INK_IDENTIFIER})">${ink}</g>`;
+}
+
 function withoutHiddenArea(nested: string, hiddenArea: string | null): string {
   if (hiddenArea == null) {
     return nested;
@@ -89,4 +103,9 @@ export type EnrichedPageParts = {
   front: Drawing;
   hiddenArea: string | null;
   original: PageText;
+  recolor: OriginalRecolor | null;
 };
+
+type OriginalRecolor = { areas: ReadonlyArray<RecolorArea>; ink: RegExp; inkArea: string };
+
+type RecolorArea = { fill: string; path: string };

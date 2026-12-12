@@ -32,6 +32,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run check:sorted
       - run: npm run check:line-endings
+      - run: npm run check:generated
       - run: npm run check:source
       - run: npm test
       - run: npx playwright install --with-deps chromium

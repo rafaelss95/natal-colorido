@@ -6,6 +6,7 @@ import { escapeHtml } from '#build/html-text';
 import { bookCopy, formatCopyText } from '#source/copy';
 
 const INTRO_CARD_COUNT = 4;
+const LEVEL_STAR_COUNT = 3;
 const assets = {
   artFolder: '/book/art',
   colorPoseFolder: '/work/poses',
@@ -35,4 +36,12 @@ test('explains printing, cutting, and using the kit in four cards beside the cha
   for (const name of introPoses) {
     expect(html).toContain(`src="file:///work/poses/${name}.svg"`);
   }
+});
+
+test('tells the two card levels apart with the stars of the book', () => {
+  const html = crispimMailIntroSheet(assets);
+  expect(html).toContain('<ul class="levels">');
+  expect(html.match(/class="level-star"/gu)).toHaveLength(LEVEL_STAR_COUNT);
+  expect(html).toContain(escapeHtml(bookCopy.text.bookHowToLevelSimple));
+  expect(html).toContain(escapeHtml(bookCopy.text.bookHowToLevelDetailed));
 });

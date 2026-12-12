@@ -1,8 +1,10 @@
+import { join } from 'node:path';
 import { bookPaths } from '#drawing/book-paths';
 import { scriptArguments } from '#drawing/kit/command-line';
 import { savePage } from '#drawing/kit/save-drawing';
 import { bookPages } from '#drawing/pages';
 import { ensureSprites, loadSprite } from '#drawing/sprites/sprite-store';
+import { GeneratedOutput, saveRepositoryDigest } from '#source/generated-inputs';
 
 const requestedNames = new Set(scriptArguments());
 const pages = bookPages.filter(({ name }) => requestedNames.size === 0 || requestedNames.has(name));
@@ -20,4 +22,7 @@ for (const page of pages) {
     page.render((name) => loadSprite(name)),
   );
   process.stdout.write(`${page.name}\n`);
+}
+if (requestedNames.size === 0) {
+  saveRepositoryDigest(join(bookPaths.book, '..'), GeneratedOutput.DRAWING);
 }

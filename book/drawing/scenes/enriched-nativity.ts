@@ -34,5 +34,5 @@ export function drawEnrichedNativity(original: PageText): PageText {
   }
   moon(front, { centerX: 96, centerY: 80, radius: 38 });
   skySprinkle(front, skyPoints, 307);
-  return enrichedPage({ behind, front, hiddenArea: null, original });
+  return enrichedPage({ behind, front, hiddenArea: null, original, recolor: null });
 }
