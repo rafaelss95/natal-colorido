@@ -27,9 +27,11 @@ import cookiesLineSample from "#assets/samples/cookies.webp";
 import foxForestLineSample from "#assets/samples/fox-forest.webp";
 import gingerbreadHouseColorSample from "#assets/samples/gingerbread-house-color.webp";
 import gingerbreadHouseLineSample from "#assets/samples/gingerbread-house.webp";
+import nutcrackerLineSample from "#assets/samples/nutcracker.webp";
 import polarBearLineSample from "#assets/samples/polar-bear.webp";
 import sleighColorSample from "#assets/samples/sleigh-color.webp";
 import sleighLineSample from "#assets/samples/sleigh.webp";
+import snowGlobeLineSample from "#assets/samples/snow-globe.webp";
 import snowmanFamilyLineSample from "#assets/samples/snowman-family.webp";
 import trainColorSample from "#assets/samples/train-color.webp";
 import treeFriendsColorSample from "#assets/samples/tree-friends-color.webp";
@@ -40,10 +42,10 @@ export const offerExampleImages: Readonly<Record<OfferExample, ImageMetadata>> =
   [OfferExample.COOKIES]: cookiesLineSample,
   [OfferExample.FOX_FOREST]: foxForestLineSample,
   [OfferExample.POLAR_BEAR]: polarBearLineSample,
-  [OfferExample.SLEIGH]: sleighLineSample,
+  [OfferExample.SNOW_GLOBE]: snowGlobeLineSample,
   [OfferExample.SNOWMAN_FAMILY]: snowmanFamilyLineSample,
   [OfferExample.TRAIN]: trainColorSample,
-  [OfferExample.TREE_FRIENDS]: treeFriendsLineSample,
+  [OfferExample.NUTCRACKER]: nutcrackerLineSample,
 };
 export const pageImages: Readonly<Record<PageImage, PageImageSet>> = {
   [PageImage.COCOA]: { color: cocoaColor, line: cocoaLine },

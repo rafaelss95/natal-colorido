@@ -9,11 +9,11 @@ export enum SamplePage {
 export enum OfferExample {
   COOKIES = "cookies",
   FOX_FOREST = "fox-forest",
+  NUTCRACKER = "nutcracker",
   POLAR_BEAR = "polar-bear",
-  SLEIGH = "sleigh",
   SNOWMAN_FAMILY = "snowman-family",
+  SNOW_GLOBE = "snow-globe",
   TRAIN = "train",
-  TREE_FRIENDS = "tree-friends",
 }
 
 export enum PageImage {
@@ -33,9 +33,9 @@ export enum PageImage {
 
 const BOOK_PAGE_COUNT = 48;
 export const offerExamples = [
-  { image: OfferExample.SLEIGH, isColored: false, title: copy.text.pageSleigh },
+  { image: OfferExample.NUTCRACKER, isColored: false, title: copy.text.pageNutcracker },
   { image: OfferExample.COOKIES, isColored: false, title: copy.text.pageCookies },
-  { image: OfferExample.TREE_FRIENDS, isColored: false, title: copy.text.pageTreeFriends },
+  { image: OfferExample.SNOW_GLOBE, isColored: false, title: copy.text.pageSnowGlobe },
   { image: OfferExample.POLAR_BEAR, isColored: false, title: copy.text.pagePolarBear },
   { image: OfferExample.SNOWMAN_FAMILY, isColored: false, title: copy.text.pageSnowmanFamily },
   { image: OfferExample.FOX_FOREST, isColored: false, title: copy.text.pageFoxForest },

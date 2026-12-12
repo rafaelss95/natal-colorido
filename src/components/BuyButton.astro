@@ -10,12 +10,14 @@ import { IconName, IconSize } from "#source/icons.ts";
 import { PriceSize } from "#source/price-size.ts";
 
 type Props = {
+  hasShine?: boolean;
   label?: string;
   variant?: ButtonVariant;
   width?: ButtonWidth;
 };
 
 const {
+  hasShine = false,
   label = copy.text.buyShortTitle,
   variant = ButtonVariant.FULL,
   width = ButtonWidth.CONTENT,
@@ -50,7 +52,12 @@ const href =
 )}
 {variant === ButtonVariant.FULL && (
   <a
-    class:list={["buy-button", "buy-full", `buy-width-${width}`]}
+    class:list={[
+      "buy-button",
+      "buy-full",
+      `buy-width-${width}`,
+      { "buy-shine": hasShine },
+    ]}
     data-part="buy-button"
     href={href}
   >
@@ -213,6 +220,25 @@ const href =
     grid-column: 2;
   }
 
+  .buy-shine {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .buy-shine::after {
+    background-image: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.32) 50%,
+      transparent 70%
+    );
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    translate: -100% 0;
+  }
+
   .buy-subtitle {
     color: color-mix(in oklab, var(--paper-white) 88%, transparent);
     font-size: 0.875rem;
@@ -254,6 +280,18 @@ const href =
     @media (--tablet-screen) {
       display: inline-flex;
       width: max-content;
+    }
+  }
+
+  :global([data-visible]) .buy-shine::after {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: buy-shine 1.2s var(--ease-standard) 0.6s 2;
+    }
+  }
+
+  @keyframes buy-shine {
+    to {
+      translate: 100% 0;
     }
   }
 </style>

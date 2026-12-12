@@ -6,6 +6,7 @@ import DiscountSeal from "#components/DiscountSeal.astro";
 import EbookCover from "#components/EbookCover.astro";
 import FaqItem from "#components/FaqItem.astro";
 import Icon from "#components/Icon.astro";
+import OfferCountdown from "#components/OfferCountdown.astro";
 import Pending from "#components/Pending.astro";
 import PhaseContent from "#components/PhaseContent.astro";
 import PhaseText from "#components/PhaseText.astro";
@@ -20,16 +21,46 @@ import { ButtonWidth } from "#source/button-width.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
 import { ebook, offerExamples } from "#source/ebook.ts";
 import { IconName, IconSize } from "#source/icons.ts";
+import type { IncludedItem } from "#source/included-tag.ts";
+import { IncludedTag } from "#source/included-tag.ts";
 import { offerPhases, phaseTexts } from "#source/price-phase.ts";
 import { PriceSize } from "#source/price-size.ts";
 import { Image } from "astro:assets";
 
-const perks = [
-  { icon: IconName.DOWNLOAD, label: copy.text.perkDownload },
-  { icon: IconName.PRINTER, label: copy.text.perkPrint },
-  { icon: IconName.TABLET, label: copy.text.perkScreen },
-  { icon: IconName.GIFT, label: copy.text.perkBonus },
-];
+const THUMB_WIDTH_IN_PIXELS = 160;
+const includedItems = [
+  {
+    icon: IconName.BOOK_OPEN,
+    label: formatCopyText(copy.text.includedPages, {
+      count: ebook.pageCount ?? 0,
+    }),
+    tag: null,
+  },
+  {
+    icon: IconName.CALENDAR,
+    label: copy.text.includedAdvent,
+    tag: IncludedTag.INCLUDED,
+  },
+  {
+    icon: IconName.AWARD,
+    label: copy.text.includedCertificate,
+    tag: IncludedTag.INCLUDED,
+  },
+  {
+    icon: IconName.PALETTE,
+    label: copy.text.includedColorIdeas,
+    tag: IncludedTag.INCLUDED,
+  },
+  {
+    icon: IconName.GIFT,
+    label: copy.text.includedPaintByNumber,
+    tag: IncludedTag.BONUS,
+  },
+] as const satisfies ReadonlyArray<IncludedItem>;
+const tagLabels = {
+  [IncludedTag.BONUS]: copy.text.includedBonusTag,
+  [IncludedTag.INCLUDED]: copy.text.includedTag,
+} as const satisfies Readonly<Record<IncludedTag, string>>;
 const slides = [
   { image: null, label: copy.text.slideCover },
   ...offerExamples.map((example) => ({
@@ -43,7 +74,7 @@ const slides = [
 <section class="section section-tint" id="oferta">
   <div class="container offer-grid">
     <div class="offer-col offer-media reveal">
-      <div class="offer-stage">
+      <div class="offer-stage" data-part="offer-stage">
         <div class="offer-stage-inner">
           {slides.map((slide, index) => (
             <div
@@ -94,6 +125,7 @@ const slides = [
                 loading="lazy"
                 quality={ART_IMAGE_QUALITY_PERCENT}
                 src={slide.image}
+                width={THUMB_WIDTH_IN_PIXELS}
               />
             ) : (
               <EbookCover />
@@ -121,19 +153,32 @@ const slides = [
               <PhaseText texts={phaseTexts.priceNote} />
             </p>
           </div>
-          <ul class="perks">
-            {perks.map((perk) => (
-              <li class="perk">
-                <span class="perk-icon">
-                  <Icon name={perk.icon} size={IconSize.EXTRA_LARGE} />
+        </div>
+        <div class="included">
+          <h3 class="included-title">{copy.text.includedTitle}</h3>
+          <ul class="included-list">
+            {includedItems.map((item) => (
+              <li class="included-item">
+                <span class="included-icon">
+                  <Icon name={item.icon} size={IconSize.LARGE} />
                 </span>
-                {perk.label}
+                <span class="included-label">{item.label}</span>
+                {item.tag != null && (
+                  <span class="included-tag" data-tag={item.tag}>
+                    {tagLabels[item.tag]}
+                  </span>
+                )}
               </li>
             ))}
           </ul>
         </div>
+        <OfferCountdown />
         <div class="buy-block">
-          <BuyButton variant={ButtonVariant.FULL} width={ButtonWidth.FULL} />
+          <BuyButton
+            hasShine
+            variant={ButtonVariant.FULL}
+            width={ButtonWidth.FULL}
+          />
           <TrustNotes />
           {!ebook.checkoutUrl && (
             <p class="pending-note">
@@ -264,6 +309,69 @@ const slides = [
     overflow: hidden;
   }
 
+  .included {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .included-icon {
+    color: var(--cranberry);
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .included-item {
+    align-items: center;
+    color: var(--text);
+    display: flex;
+    font-size: 0.9375rem;
+    gap: 0.75rem;
+    line-height: 1.35;
+    padding-block: 0.5rem;
+  }
+
+  .included-item:not(:first-child) {
+    border-top: 0.0625rem solid var(--line);
+  }
+
+  .included-label {
+    flex-grow: 1;
+  }
+
+  .included-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .included-tag {
+    border-radius: 624.9375rem;
+    flex-shrink: 0;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.03125rem;
+    padding: 0.25rem 0.625rem;
+    text-transform: uppercase;
+  }
+
+  .included-tag[data-tag="bonus"] {
+    background-color: var(--gold);
+    color: color-mix(in oklab, var(--pine) 70%, black);
+  }
+
+  .included-tag[data-tag="included"] {
+    background-color: var(--pine-soft);
+    color: var(--pine-ink);
+  }
+
+  .included-title {
+    color: var(--text-soft);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.125rem;
+    text-transform: uppercase;
+  }
+
   .offer-art {
     height: 100%;
     overflow: hidden;
@@ -342,12 +450,14 @@ const slides = [
   }
 
   .offer-slide {
+    grid-area: 1 / 1;
     height: 100%;
     width: 100%;
   }
 
   .offer-slide[data-entering] {
-    animation: fade-in 0.3s var(--ease-out);
+    animation: fade-in 0.25s var(--ease-out);
+    z-index: 1;
   }
 
   .offer-stage {
@@ -363,10 +473,8 @@ const slides = [
   }
 
   .offer-stage-inner {
-    align-items: center;
     aspect-ratio: 3 / 4;
-    display: flex;
-    justify-content: center;
+    display: grid;
   }
 
   .offer-thumb {
@@ -441,34 +549,6 @@ const slides = [
   .pending-note {
     font-size: 0.8125rem;
     text-align: center;
-  }
-
-  .perk {
-    color: var(--text);
-    display: flex;
-    font-size: 0.9375rem;
-    gap: 0.75rem;
-  }
-
-  .perk-icon {
-    color: var(--cranberry);
-    flex-shrink: 0;
-    padding-top: 0.125rem;
-  }
-
-  .perks {
-    row-gap: 0.75rem;
-
-    @media (--below-desktop-screen) {
-      display: flex;
-      flex-direction: column;
-    }
-
-    @media (--desktop-screen) {
-      column-gap: 1.25rem;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 
   .price-card {

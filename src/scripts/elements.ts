@@ -6,12 +6,6 @@ export function requiredElement<T extends Element>(selector: string): T {
   return element;
 }
 
-export function restartState(element: HTMLElement, attribute: string): void {
-  element.toggleAttribute(attribute, false);
-  element.getBoundingClientRect();
-  element.toggleAttribute(attribute, true);
-}
-
 export function setText(element: HTMLElement, text: string): boolean {
   if (element.textContent === text) {
     return false;

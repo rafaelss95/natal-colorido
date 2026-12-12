@@ -1,0 +1,100 @@
+---
+import Icon from "#components/Icon.astro";
+import PhaseContent from "#components/PhaseContent.astro";
+import { copy } from "#source/copy.ts";
+import { IconName, IconSize } from "#source/icons.ts";
+import { offerPhases } from "#source/price-phase.ts";
+
+const units = [
+  { key: "days", label: copy.text.daysUnit },
+  { key: "hours", label: copy.text.hoursUnit },
+  { key: "minutes", label: copy.text.minutesUnit },
+  { key: "seconds", label: copy.text.secondsUnit },
+] as const;
+---
+<PhaseContent phases={offerPhases}>
+  <span class="countdown" data-part="countdown">
+    <span class="countdown-label">
+      <Icon name={IconName.TIMER} size={IconSize.MEDIUM} />
+      {copy.text.countdownLabel}
+    </span>
+    <span class="countdown-units">
+      {units.map((unit) => (
+        <span class="countdown-unit">
+          <span
+            class="countdown-digit"
+            data-part="countdown-digit"
+            data-unit={unit.key}
+          >
+            --
+          </span>
+          <span class="countdown-unit-label">{unit.label}</span>
+        </span>
+      ))}
+    </span>
+  </span>
+</PhaseContent>
+<script>
+  import "#scripts/countdown.ts";
+</script>
+<style>
+  .countdown {
+    align-items: center;
+    background-color: color-mix(
+      in oklab,
+      var(--cranberry) 8%,
+      var(--card-background)
+    );
+    border-radius: 1rem;
+    box-shadow: inset 0 0 0 0.0625rem
+      color-mix(in oklab, var(--cranberry) 25%, transparent);
+    column-gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    row-gap: 0.5rem;
+  }
+
+  .countdown-digit {
+    color: var(--cranberry-ink);
+    font-family: var(--font-festive);
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .countdown-label {
+    align-items: center;
+    color: var(--text);
+    display: flex;
+    font-size: 0.875rem;
+    font-weight: 600;
+    gap: 0.5rem;
+  }
+
+  .countdown-unit {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 2.75rem;
+  }
+
+  .countdown-unit-label {
+    color: var(--text-soft);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.03125rem;
+    text-transform: uppercase;
+  }
+
+  .countdown-units {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .countdown:not([hidden]) {
+    display: flex;
+  }
+</style>

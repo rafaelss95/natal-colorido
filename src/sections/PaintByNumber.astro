@@ -22,7 +22,7 @@ const points = [
   { icon: IconName.PRINTER, label: copy.text.paintByNumberPaper },
 ];
 ---
-<section class="section">
+<section class="section-end">
   <div class="container paint-grid">
     <div class="paint-heading">
       <SectionHeading
@@ -49,6 +49,20 @@ const points = [
         >
           <source src="/videos/paint-by-number.mp4" type="video/mp4" />
         </video>
+        <button
+          aria-label={copy.text.paintByNumberVideoPlay}
+          class="video-toggle tooltip"
+          data-part="paint-video-toggle"
+          data-tooltip={copy.text.paintByNumberVideoPlay}
+          type="button"
+        >
+          <span class="video-toggle-pause">
+            <Icon name={IconName.PAUSE} size={IconSize.LARGE} />
+          </span>
+          <span class="video-toggle-play">
+            <Icon name={IconName.PLAY} size={IconSize.LARGE} />
+          </span>
+        </button>
       </div>
     </div>
     <ul class="paint-points reveal">
@@ -147,11 +161,14 @@ const points = [
   }
 
   .paint-tablet {
+    --tooltip-background: var(--text);
+    --tooltip-text: var(--background);
     aspect-ratio: 3 / 4;
     background-color: var(--device-frame);
     border-radius: 1.5rem;
     box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.55);
     padding: 0.625rem;
+    position: relative;
     rotate: -2deg;
 
     @media (--below-laptop-screen) {
@@ -165,10 +182,52 @@ const points = [
 
   .paint-video {
     border-radius: 1rem;
+    cursor: pointer;
     display: block;
     filter: var(--page-photo-filter);
     height: 100%;
     object-fit: cover;
     width: 100%;
+  }
+
+  .video-toggle {
+    align-items: center;
+    border-radius: 624.9375rem;
+    bottom: -0.75rem;
+    box-shadow:
+      0 0 0 0.0625rem var(--line),
+      0 0.75rem 1.5rem -0.75rem rgb(0 0 0 / 0.5);
+    color: var(--text);
+    display: flex;
+    height: 2.75rem;
+    justify-content: center;
+    position: absolute;
+    right: -0.75rem;
+    transition: background-color 0.15s var(--ease-standard);
+    width: 2.75rem;
+  }
+
+  .video-toggle:hover {
+    @media (hover: hover) {
+      background-color: var(--pine-soft);
+    }
+
+    @media (hover: none) {
+      background-color: var(--card-background);
+    }
+  }
+
+  .video-toggle:not(:hover) {
+    background-color: var(--card-background);
+  }
+
+  .video-toggle:not([data-playing]) .video-toggle-pause,
+  .video-toggle[data-playing] .video-toggle-play {
+    display: none;
+  }
+
+  .video-toggle:not([data-playing]) .video-toggle-play,
+  .video-toggle[data-playing] .video-toggle-pause {
+    display: flex;
   }
 </style>

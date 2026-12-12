@@ -35,6 +35,17 @@ test("with reduced motion the bonus video waits for the visitor to press play", 
   await page.goto("/");
   const video = page.getByLabel(copy.text.paintByNumberVideoLabel);
   await video.scrollIntoViewIfNeeded();
-  await expect(video).toHaveAttribute("controls", "");
+  await expect(page.getByRole("button", { name: copy.text.paintByNumberVideoPlay })).toBeVisible();
   expect(videoRequests).toEqual([]);
+});
+
+test("the visitor can pause and resume the bonus video", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel(copy.text.paintByNumberVideoLabel).scrollIntoViewIfNeeded();
+  const pause = page.getByRole("button", { name: copy.text.paintByNumberVideoPause });
+  await pause.click();
+  const play = page.getByRole("button", { name: copy.text.paintByNumberVideoPlay });
+  await expect(play).toBeVisible();
+  await play.click();
+  await expect(pause).toBeVisible();
 });

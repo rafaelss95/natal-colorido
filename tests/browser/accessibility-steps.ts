@@ -64,11 +64,7 @@ async function waitForTransitions(page: Page): Promise<void> {
           .some(
             (animation) =>
               animation.playState === "running" &&
-              animation.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY &&
-              !(
-                animation.effect instanceof KeyframeEffect &&
-                animation.effect.target?.closest('[data-part="countdown-units"]') != null
-              ),
+              animation.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY,
           ),
       ),
     )

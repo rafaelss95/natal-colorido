@@ -19,18 +19,6 @@ export const discountPercentNumber = Math.round(
 );
 export const offerPhases = [PricePhase.LAST_DAY, PricePhase.LAST_DAYS, PricePhase.OFFER] as const;
 export const phaseTexts = {
-  adventEyebrow: {
-    [PricePhase.LAST_DAY]: copy.text.deadlineLastDay,
-    [PricePhase.LAST_DAYS]: copy.text.deadlineLastDays,
-    [PricePhase.OFFER]: copy.text.untilDecember24,
-    [PricePhase.REGULAR]: copy.text.adventEyebrowRegular,
-  },
-  adventOffer: {
-    [PricePhase.LAST_DAY]: copy.text.adventOfferLastDay,
-    [PricePhase.LAST_DAYS]: copy.text.adventOfferLastDays,
-    [PricePhase.OFFER]: copy.text.adventOffer,
-    [PricePhase.REGULAR]: null,
-  },
   offerLabel: {
     [PricePhase.LAST_DAY]: copy.text.offerLabelLastDay,
     [PricePhase.LAST_DAYS]: copy.text.offerLabelLastDays,

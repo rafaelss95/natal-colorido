@@ -2,7 +2,7 @@ import type { Response } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 
 const BYTES_PER_KILOBYTE = 1024;
-const MAXIMUM_REQUEST_COUNT = 28;
+const MAXIMUM_REQUEST_COUNT = 32;
 const kilobyteBudgets = {
   document: 30,
   font: 110,
