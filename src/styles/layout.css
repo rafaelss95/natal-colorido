@@ -21,6 +21,20 @@
   }
 }
 
+.section-compact {
+  @media (--phone-screen) {
+    padding-block: 3.5rem;
+  }
+
+  @media (--tablet-screen) and (--below-desktop-screen) {
+    padding-block: 5rem;
+  }
+
+  @media (--desktop-screen) {
+    padding-block: 2.5rem;
+  }
+}
+
 .section-end {
   @media (--phone-screen) {
     padding-bottom: 3.5rem;

@@ -42,8 +42,10 @@ const canonicalUrl = new URL(Astro.url.pathname, productionUrl(siteAddress))
   .href;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const shareImageUrl = new URL("/share-image.jpg", Astro.site).href;
-const footerFineText = formatCopyText(copy.text.footerFine, {
+const footerPaymentText = formatCopyText(copy.text.footerPayment, {
   methods: copy.text.paymentMethods,
+});
+const footerSignatureText = formatCopyText(copy.text.footerSignature, {
   year: new Date().getFullYear(),
 });
 const navigationItems = [
@@ -224,7 +226,10 @@ const navigationItems = [
                 </a>
               </nav>
             </div>
-            <p class="footer-fine">{footerFineText}</p>
+            <div class="footer-row">
+              <p class="footer-fine">{footerPaymentText}</p>
+              <p class="footer-fine">{footerSignatureText}</p>
+            </div>
           </div>
         </footer>
       </div>

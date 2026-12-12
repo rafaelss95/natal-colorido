@@ -8,6 +8,10 @@ const campaignParameterNames = [
   "utm_term",
 ] as const;
 
+export function buyHref(checkoutUrl: string | null): string {
+  return checkoutUrl == null ? "/#oferta" : checkoutLink(checkoutUrl, "");
+}
+
 export function checkoutLink(checkoutUrl: string, visitSearch: string): string {
   const link = new URL(checkoutUrl);
   const visitParameters = new URLSearchParams(visitSearch);

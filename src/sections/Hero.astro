@@ -9,8 +9,8 @@ import Price from "#components/Price.astro";
 import PricePerPage from "#components/PricePerPage.astro";
 import { ButtonVariant } from "#source/button-variant.ts";
 import { ButtonWidth } from "#source/button-width.ts";
-import { copy } from "#source/copy.ts";
-import { PageImage } from "#source/ebook.ts";
+import { copy, formatCopyText } from "#source/copy.ts";
+import { PageImage, ebook } from "#source/ebook.ts";
 import { FloatCardVariant } from "#source/float-card-variant.ts";
 import { IconName, IconSize } from "#source/icons.ts";
 import { phaseTexts } from "#source/price-phase.ts";
@@ -32,7 +32,7 @@ const snowflakes = Array.from(
     <div class="hero-copy">
       <div class="hero-text">
         <h1 class="hero-title">
-          {copy.text.heroTitle}{" "}
+          {formatCopyText(copy.text.heroTitle, { count: ebook.pageCount ?? 0 })}{" "}
           <span class="hero-accent">{copy.text.heroTitleAccent}</span>
         </h1>
         <p class="hero-lead">{copy.text.heroLead}</p>

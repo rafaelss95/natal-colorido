@@ -4,7 +4,7 @@ import BuyButton from "#components/BuyButton.astro";
 import CompareAtPrice from "#components/CompareAtPrice.astro";
 import DiscountSeal from "#components/DiscountSeal.astro";
 import EbookCover from "#components/EbookCover.astro";
-import FaqItem from "#components/FaqItem.astro";
+import GiftLink from "#components/GiftLink.astro";
 import Icon from "#components/Icon.astro";
 import OfferCountdown from "#components/OfferCountdown.astro";
 import Pending from "#components/Pending.astro";
@@ -71,10 +71,11 @@ const slides = [
   })),
 ] as const;
 ---
-<section class="section section-tint" id="oferta">
+<section class="section-compact section-tint" id="oferta">
   <div class="container offer-grid">
     <div class="offer-heading">
       <SectionHeading
+        isInline
         shouldReveal
         eyebrow={copy.text.navigationBook}
         title={copy.text.ebookTitle}
@@ -150,11 +151,11 @@ const slides = [
             <div class="price-line">
               <Price size={PriceSize.OFFER} />
               <PricePerPage />
+              <span class="price-note">
+                <PhaseText texts={phaseTexts.priceNote} />
+              </span>
             </div>
             <DiscountSeal />
-            <p class="price-note">
-              <PhaseText texts={phaseTexts.priceNote} />
-            </p>
           </div>
         </div>
         <div class="included">
@@ -180,6 +181,7 @@ const slides = [
             variant={ButtonVariant.FULL}
             width={ButtonWidth.FULL}
           />
+          <GiftLink />
           <TrustNotes />
           {!ebook.checkoutUrl && (
             <p class="pending-note">
@@ -216,6 +218,10 @@ const slides = [
     color: var(--cranberry);
     display: flex;
     flex-shrink: 0;
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transition: transform 0.25s var(--ease-standard);
+    }
   }
 
   .included-item {
@@ -225,7 +231,13 @@ const slides = [
     font-size: 0.9375rem;
     gap: 0.75rem;
     line-height: 1.35;
-    padding-block: 0.5rem;
+    padding-block: 0.4375rem;
+  }
+
+  .included-item:hover .included-icon {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transform: rotate(-8deg) scale(1.12);
+    }
   }
 
   .included-item:not(:first-child) {
@@ -303,8 +315,9 @@ const slides = [
     }
 
     @media (--desktop-screen) {
-      gap: 2.5rem;
-      grid-template-columns: 1fr 1fr;
+      column-gap: 2.5rem;
+      grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+      row-gap: 1.5rem;
     }
   }
 
@@ -450,7 +463,7 @@ const slides = [
     box-shadow: 0 0 0 0.0625rem var(--line);
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.125rem;
     position: relative;
 
     @media (--phone-screen) {

@@ -3,7 +3,7 @@ import Icon from "#components/Icon.astro";
 import Price from "#components/Price.astro";
 import { ButtonVariant } from "#source/button-variant.ts";
 import { ButtonWidth } from "#source/button-width.ts";
-import { checkoutLink } from "#source/checkout-link.ts";
+import { buyHref } from "#source/checkout-link.ts";
 import { copy } from "#source/copy.ts";
 import { ebook } from "#source/ebook.ts";
 import { IconName, IconSize } from "#source/icons.ts";
@@ -22,8 +22,7 @@ const {
   variant = ButtonVariant.FULL,
   width = ButtonWidth.CONTENT,
 } = Astro.props;
-const href =
-  ebook.checkoutUrl == null ? "/#oferta" : checkoutLink(ebook.checkoutUrl, "");
+const href = buyHref(ebook.checkoutUrl);
 ---
 {variant === ButtonVariant.BAR && (
   <a class="buy-button buy-bar" data-part="buy-button" href={href}>
@@ -111,6 +110,8 @@ const href =
     align-items: center;
     color: var(--paper-white);
     justify-content: center;
+    overflow: hidden;
+    position: relative;
   }
 
   .buy-button.buy-bar {
@@ -123,9 +124,29 @@ const href =
     width: 100%;
   }
 
+  .buy-button::after {
+    background-image: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.32) 50%,
+      transparent 70%
+    );
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    translate: -100% 0;
+  }
+
   .buy-button:hover .buy-arrow {
     @media (hover: hover) {
       transform: translateX(0.1875rem);
+    }
+  }
+
+  .buy-button:hover::after {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      animation: buy-shine 0.9s var(--ease-standard);
     }
   }
 
@@ -220,25 +241,6 @@ const href =
     grid-column: 2;
   }
 
-  .buy-shine {
-    overflow: hidden;
-    position: relative;
-  }
-
-  .buy-shine::after {
-    background-image: linear-gradient(
-      105deg,
-      transparent 30%,
-      rgb(255 255 255 / 0.32) 50%,
-      transparent 70%
-    );
-    content: "";
-    inset: 0;
-    pointer-events: none;
-    position: absolute;
-    translate: -100% 0;
-  }
-
   .buy-subtitle {
     color: color-mix(in oklab, var(--paper-white) 88%, transparent);
     font-size: 0.875rem;
@@ -283,7 +285,7 @@ const href =
     }
   }
 
-  :global([data-visible]) .buy-shine::after {
+  :global([data-visible]) .buy-shine:not(:hover)::after {
     @media (prefers-reduced-motion: no-preference) {
       animation: buy-shine 1.2s var(--ease-standard) 0.6s 2;
     }

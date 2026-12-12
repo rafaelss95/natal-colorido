@@ -3,6 +3,7 @@ import { HeadingSize } from "#source/heading-size.ts";
 
 type Props = {
   eyebrow?: string;
+  isInline?: boolean;
   isOnDarkBackground?: boolean;
   shouldReveal?: boolean;
   size?: HeadingSize;
@@ -12,6 +13,7 @@ type Props = {
 
 const {
   eyebrow,
+  isInline = false,
   isOnDarkBackground = false,
   shouldReveal = false,
   size = HeadingSize.MEDIUM,
@@ -25,7 +27,11 @@ const hasText = Astro.slots.has("default");
   class:list={[
     "section-heading",
     `section-heading-${size}`,
-    { "section-heading-on-dark": isOnDarkBackground, reveal: shouldReveal },
+    {
+      "section-heading-inline": isInline,
+      "section-heading-on-dark": isOnDarkBackground,
+      reveal: shouldReveal,
+    },
   ]}
 >
   <div class="heading-top">
@@ -59,12 +65,6 @@ const hasText = Astro.slots.has("default");
     flex-direction: column;
   }
 
-  .section-heading {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
   .section-heading-extra-large .heading-top {
     gap: 1rem;
   }
@@ -78,6 +78,22 @@ const hasText = Astro.slots.has("default");
 
     @media (--tablet-screen) {
       font-size: 3rem;
+    }
+  }
+
+  .section-heading-inline {
+    @media (--below-desktop-screen) {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (--desktop-screen) {
+      align-items: end;
+      column-gap: 3rem;
+      display: grid;
+      grid-template-columns: auto minmax(0, 36rem);
+      justify-content: space-between;
     }
   }
 
@@ -97,10 +113,6 @@ const hasText = Astro.slots.has("default");
     }
   }
 
-  .section-heading-medium {
-    max-width: 42rem;
-  }
-
   .section-heading-medium .section-title {
     line-height: 1.1;
 
@@ -111,6 +123,10 @@ const hasText = Astro.slots.has("default");
     @media (--tablet-screen) {
       font-size: 2.5rem;
     }
+  }
+
+  .section-heading-medium:not(.section-heading-inline) {
+    max-width: 42rem;
   }
 
   .section-heading-on-dark .eyebrow {
@@ -128,6 +144,12 @@ const hasText = Astro.slots.has("default");
 
   .section-heading:not(.section-heading-extra-large) .heading-top {
     gap: 0.5rem;
+  }
+
+  .section-heading:not(.section-heading-inline) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
   }
 
   .section-heading:not(.section-heading-large) .section-text {

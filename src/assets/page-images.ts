@@ -31,7 +31,6 @@ import nutcrackerLineSample from "#assets/samples/nutcracker.webp";
 import polarBearLineSample from "#assets/samples/polar-bear.webp";
 import sleighColorSample from "#assets/samples/sleigh-color.webp";
 import sleighLineSample from "#assets/samples/sleigh.webp";
-import snowGlobeLineSample from "#assets/samples/snow-globe.webp";
 import snowmanFamilyLineSample from "#assets/samples/snowman-family.webp";
 import trainColorSample from "#assets/samples/train-color.webp";
 import treeFriendsColorSample from "#assets/samples/tree-friends-color.webp";
@@ -42,7 +41,6 @@ export const offerExampleImages: Readonly<Record<OfferExample, ImageMetadata>> =
   [OfferExample.COOKIES]: cookiesLineSample,
   [OfferExample.FOX_FOREST]: foxForestLineSample,
   [OfferExample.POLAR_BEAR]: polarBearLineSample,
-  [OfferExample.SNOW_GLOBE]: snowGlobeLineSample,
   [OfferExample.SNOWMAN_FAMILY]: snowmanFamilyLineSample,
   [OfferExample.TRAIN]: trainColorSample,
   [OfferExample.NUTCRACKER]: nutcrackerLineSample,
