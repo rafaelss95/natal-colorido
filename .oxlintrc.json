@@ -10,6 +10,12 @@
   "ignorePatterns": ["**/.astro/**", "**/coverage/**", "**/dist/**", "**/node_modules/**"],
   "overrides": [
     {
+      "files": ["source/stylelint/lint.ts"],
+      "rules": {
+        "id-denylist": "off"
+      }
+    },
+    {
       "files": ["src/**"],
       "rules": {
         "jest/require-hook": "off",

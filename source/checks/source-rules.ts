@@ -9,22 +9,16 @@ import {
   formatterBlankLineProblems,
 } from "#source/checks/blank-line-rules.ts";
 import { booleanPrefixProblems } from "#source/checks/boolean-prefix-rules.ts";
-import { breakpointProblems } from "#source/checks/breakpoint-rules.ts";
 import { browserTestProblems } from "#source/checks/browser-test-rules.ts";
 import { classProblems } from "#source/checks/class-rules.ts";
 import { componentPropProblems } from "#source/checks/component-prop-rules.ts";
 import { controlFlowProblems } from "#source/checks/control-flow-rules.ts";
 import { conventionProblems } from "#source/checks/convention-rules.ts";
 import { copyProblems } from "#source/checks/copy-rules.ts";
-import {
-  customPropertyOrderProblems,
-  propertyOrderProblems,
-} from "#source/checks/css-order-rules.ts";
-import { overrideProblems } from "#source/checks/css-override-rules.ts";
-import { cssProblems, missingKeyframeNames } from "#source/checks/css-rules.ts";
-import { cssSpacingProblems, formatterCssProblems } from "#source/checks/css-spacing-rules.ts";
+import { missingKeyframeNames } from "#source/checks/css-rules.ts";
+import { formatterCssProblems } from "#source/checks/css-spacing-rules.ts";
 import { cssVariableProblems } from "#source/checks/css-variable-rules.ts";
-import { cssDepthProblems, folderDepthProblems } from "#source/checks/depth-rules.ts";
+import { folderDepthProblems } from "#source/checks/depth-rules.ts";
 import { fileExtensionProblems } from "#source/checks/file-extension-rules.ts";
 import {
   isAstroFile,
@@ -34,20 +28,17 @@ import {
 } from "#source/checks/file-kinds.ts";
 import { filenameProblems } from "#source/checks/filename-rules.ts";
 import { readSourceTexts } from "#source/checks/files.ts";
-import { globalProblems } from "#source/checks/global-rules.ts";
 import { hexColorProblems } from "#source/checks/hex-color-rules.ts";
 import { hrefProblems } from "#source/checks/href-rules.ts";
 import { identifierProblems } from "#source/checks/identifier-rules.ts";
 import { importCycleProblems, relativeImportProblems } from "#source/checks/import-rules.ts";
 import { languageProblems } from "#source/checks/language-rules.ts";
-import { marginProblems } from "#source/checks/margin-rules.ts";
 import { markupProblems } from "#source/checks/markup-rules.ts";
 import { reducedMotionProblems } from "#source/checks/motion-rules.ts";
 import { oxlintConfigurationProblems } from "#source/checks/oxlint-rules.ts";
 import { packageProblems } from "#source/checks/package-rules.ts";
 import { polarityScriptProblems, polarityStyleProblems } from "#source/checks/polarity-rules.ts";
 import { quantityNameProblems } from "#source/checks/quantity-rules.ts";
-import { ruleOrderProblems } from "#source/checks/rule-order-rules.ts";
 import { svgProblems } from "#source/checks/svg-rules.ts";
 import { parsedSource, scriptTexts } from "#source/checks/syntax-tree.ts";
 import { testFileProblems } from "#source/checks/test-file-rules.ts";
@@ -94,7 +85,6 @@ function fileProblems(root: string, { filePath, text }: SourceText): ReadonlyArr
     classProblems(filePath, text),
     componentPropProblems(filePath, text),
     fileExtensionProblems(filePath, text),
-    globalProblems(filePath, text),
     hrefProblems(filePath, text),
     languageProblems(filePath, text),
     markupProblems(filePath, text),
@@ -103,7 +93,6 @@ function fileProblems(root: string, { filePath, text }: SourceText): ReadonlyArr
     workflowProblems(filePath, text),
     isCssFile(filePath) || isMarkupFile(filePath) ? polarityStyleProblems(filePath, text) : [],
     scriptTexts(filePath, text).flatMap((script) => scriptProblems(filePath, script)),
-    styleTexts({ filePath, text }).flatMap((style) => styleProblems(filePath, style)),
   ].flat();
 }
 
@@ -118,20 +107,6 @@ function scriptProblems(filePath: string, { kind, text }: ScriptSection): Readon
     quantityNameProblems(filePath, source),
     typescriptProblems(filePath, source),
     valueProblems(filePath, source),
-  ].flat();
-}
-
-function styleProblems(filePath: string, style: string): ReadonlyArray<string> {
-  return [
-    breakpointProblems(filePath, style),
-    cssDepthProblems(filePath, style),
-    cssProblems(filePath, style),
-    cssSpacingProblems(filePath, style),
-    marginProblems(filePath, style),
-    overrideProblems(filePath, style),
-    customPropertyOrderProblems(filePath, style),
-    propertyOrderProblems(filePath, style),
-    ruleOrderProblems(filePath, style),
   ].flat();
 }
 

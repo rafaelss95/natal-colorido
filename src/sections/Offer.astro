@@ -273,7 +273,7 @@ const slides = [
 
   .included-tag[data-tag="bonus"] {
     background-color: var(--gold);
-    color: color-mix(in oklab, var(--pine) 70%, black);
+    color: color-mix(in oklab, var(--pine) 70%, var(--black));
   }
 
   .included-tag[data-tag="included"] {
@@ -316,9 +316,8 @@ const slides = [
     }
 
     @media (--desktop-screen) {
-      column-gap: 2.5rem;
+      gap: 1.5rem 2.5rem;
       grid-template-columns: minmax(0, 29rem) minmax(0, 1fr);
-      row-gap: 1.5rem;
     }
   }
 

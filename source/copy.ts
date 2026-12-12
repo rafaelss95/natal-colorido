@@ -85,7 +85,7 @@ export const copy = {
     footerPayment: "Pagamento seguro por {methods}. Garantia de 7 dias.",
     footerQuestionsLink: "Dúvidas",
     footerSignature: "Natal Colorido, {year}",
-    footerText: "Livro de colorir de Natal, 100% digital.",
+    footerText: "Livro de colorir 100% digital. Baixe, imprima e pinte.",
     forWhomEyebrow: "Para a família",
     forWhomTitle: "Férias em casa, com lápis na mão",
     freePageFileName: "natal-colorido-pagina-gratis.pdf",
@@ -100,7 +100,7 @@ export const copy = {
     hoursUnit: "horas",
     howItWorksText:
       "Nada segue pelos Correios. O arquivo fica no seu celular, computador ou tablet.",
-    howItWorksTitle: "Pronto para pintar em poucos minutos",
+    howItWorksTitle: "Compre, baixe, imprima e pinte",
     includedAdvent: "Calendário do Advento",
     includedBonusTag: "Bônus",
     includedCertificate: "Certificado de artista",

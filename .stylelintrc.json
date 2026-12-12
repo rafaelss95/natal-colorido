@@ -1,0 +1,50 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "overrides": [
+    {
+      "customSyntax": "postcss-html",
+      "files": ["**/*.astro"]
+    },
+    {
+      "files": ["src/styles/reset.css"],
+      "rules": {
+        "declaration-no-important": null
+      }
+    }
+  ],
+  "reportDescriptionlessDisables": true,
+  "reportInvalidScopeDisables": true,
+  "reportNeedlessDisables": true,
+  "rules": {
+    "color-named": "never",
+    "custom-property-empty-line-before": "never",
+    "declaration-empty-line-before": "never",
+    "declaration-no-important": true,
+    "declaration-property-value-no-unknown": true,
+    "font-weight-notation": "numeric",
+    "import-notation": "string",
+    "max-nesting-depth": [3, { "ignore": ["blockless-at-rules"] }],
+    "no-descending-specificity": null,
+    "number-max-precision": 5,
+    "property-no-vendor-prefix": [true, { "ignoreProperties": ["-webkit-text-size-adjust"] }],
+    "selector-max-compound-selectors": 3,
+    "selector-max-id": 0,
+    "selector-no-qualifying-type": [true, { "ignore": ["attribute"] }],
+    "selector-pseudo-class-no-unknown": [true, { "ignorePseudoClasses": ["global"] }],
+    "unit-allowed-list": [
+      "%",
+      "cqh",
+      "cqw",
+      "deg",
+      "dvh",
+      "em",
+      "fr",
+      "lh",
+      "ms",
+      "rem",
+      "s",
+      "vw"
+    ],
+    "value-keyword-case": ["lower", { "ignoreProperties": ["/^--font-/"] }]
+  }
+}
