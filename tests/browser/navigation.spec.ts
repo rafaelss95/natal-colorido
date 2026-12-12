@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy.ts';
 
+const LAPTOP_WIDTH_IN_PIXELS = 768;
 const SCROLL_DISTANCE_IN_PIXELS = 4000;
 
 test.use({ reducedMotion: 'reduce' });
@@ -25,4 +26,12 @@ test('the logo clears the section from the address', async ({ page }) => {
   await page.getByRole('link', { name: copy.text.ebookTitle }).click();
   await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
   await expect(page).toHaveURL(/\/$/u);
+});
+
+test('the menu button shows only where the header has no sections', async ({ page, viewport }) => {
+  await page.goto('/');
+  const isWide = (viewport?.width ?? 0) >= LAPTOP_WIDTH_IN_PIXELS;
+  await expect(page.getByRole('button', { name: copy.text.menuButtonLabel })).toBeVisible({
+    visible: !isWide,
+  });
 });

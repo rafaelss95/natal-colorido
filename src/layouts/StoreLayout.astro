@@ -6,6 +6,8 @@ import geistLatinUrl from '@fontsource-variable/geist/files/geist-latin-wght-nor
 import '#styles/main.css';
 import BuyButton from '#components/BuyButton.astro';
 import ExitOffer from '#components/ExitOffer.astro';
+import CloseIcon from '#components/icons/CloseIcon.astro';
+import MenuIcon from '#components/icons/MenuIcon.astro';
 import MoonIcon from '#components/icons/MoonIcon.astro';
 import SunIcon from '#components/icons/SunIcon.astro';
 import Logo from '#components/Logo.astro';
@@ -177,9 +179,43 @@ const navigationItems = [
             <div class="header-buy">
               <BuyButton variant={ButtonVariant.COMPACT} />
             </div>
+            <button
+              aria-controls="mobile-menu"
+              aria-expanded="false"
+              aria-label={copy.text.menuButtonLabel}
+              class="menu-button"
+              data-part="menu-button"
+              popovertarget="mobile-menu"
+              type="button"
+            >
+              <span class="menu-icon-open">
+                <MenuIcon size={IconSize.LARGE} />
+              </span>
+              <span class="menu-icon-close">
+                <CloseIcon size={IconSize.LARGE} />
+              </span>
+            </button>
           </div>
         </div>
       </header>
+      <nav
+        aria-label={copy.text.navigationLabel}
+        class="mobile-menu"
+        data-part="mobile-menu"
+        id="mobile-menu"
+        popover
+      >
+        {navigationItems.map((item) => (
+          <a
+            class="mobile-menu-link"
+            data-part="mobile-menu-link"
+            data-section={item.section}
+            href={item.href}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
       <div class="scroller" data-part="scroll-root">
         <main id="content" tabindex="-1">
           <slot />
@@ -218,6 +254,7 @@ const navigationItems = [
     )}
     <script>
       import '#scripts/lazy-images.ts';
+      import '#scripts/mobile-menu.ts';
       import '#scripts/navigation.ts';
       import '#scripts/reveal.ts';
       import '#scripts/session-replay.ts';
@@ -321,6 +358,48 @@ const navigationItems = [
     justify-content: space-between;
   }
 
+  .menu-button {
+    align-items: center;
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    color: var(--pine-ink);
+    flex-shrink: 0;
+    height: 2.5rem;
+    justify-content: center;
+    transition: background-color 0.15s var(--ease-standard);
+    width: 2.5rem;
+
+    @media (--below-laptop-screen) {
+      display: flex;
+    }
+
+    @media (--laptop-screen) {
+      display: none;
+    }
+  }
+
+  .menu-button[aria-expanded='false'] .menu-icon-close,
+  .menu-button[aria-expanded='true'] .menu-icon-open {
+    display: none;
+  }
+
+  .menu-button[aria-expanded='false']:hover {
+    @media (hover: hover) {
+      background-color: var(--card-background);
+    }
+  }
+
+  .menu-button[aria-expanded='true'] {
+    background-color: var(--pine-soft);
+  }
+
+  .menu-icon-close,
+  .menu-icon-open {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: icon-in 0.22s var(--ease-out) both;
+    }
+  }
+
   .mobile-bar {
     box-shadow: 0 -0.5rem 1.5rem -0.75rem rgb(46 34 28 / 25%);
     flex-shrink: 0;
@@ -329,6 +408,66 @@ const navigationItems = [
 
     @media (--tablet-screen) {
       display: none;
+    }
+  }
+
+  .mobile-menu {
+    background-color: var(--background);
+    border-color: var(--line);
+    border-style: solid;
+    border-width: 0 0 0.0625rem;
+    box-shadow: 0 1.5rem 2rem -1.5rem rgb(46 34 28 / 35%);
+    color: var(--text);
+    flex-direction: column;
+    gap: 0.25rem;
+    inset: 4.0625rem 0 auto;
+    padding: 0.5rem 1rem 1rem;
+    width: 100%;
+  }
+
+  .mobile-menu-link {
+    align-items: center;
+    border-radius: 0.75rem;
+    display: flex;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    min-height: 3rem;
+    padding-inline: 1rem;
+    transition:
+      background-color 0.15s var(--ease-standard),
+      color 0.15s var(--ease-standard);
+  }
+
+  .mobile-menu-link:hover:not([aria-current='true']) {
+    @media (hover: hover) {
+      background-color: var(--card-background);
+      color: var(--pine-ink);
+    }
+
+    @media (hover: none) {
+      color: var(--text);
+    }
+  }
+
+  .mobile-menu-link:not(:hover, [aria-current='true']) {
+    color: var(--text);
+  }
+
+  .mobile-menu-link[aria-current='true'] {
+    background-color: var(--pine-soft);
+    color: var(--pine-ink);
+  }
+
+  .mobile-menu::backdrop {
+    background-color: color-mix(in oklab, var(--pine-dark) 30%, transparent);
+    inset: 4.0625rem 0 0;
+  }
+
+  .mobile-menu:popover-open {
+    display: flex;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: menu-in 0.25s var(--ease-out);
     }
   }
 
@@ -502,6 +641,13 @@ const navigationItems = [
     from {
       opacity: 0;
       transform: translateY(0.875rem) rotate(-40deg);
+    }
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      translate: 0 -0.75rem;
     }
   }
 </style>

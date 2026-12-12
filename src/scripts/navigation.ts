@@ -6,6 +6,9 @@ const HASH_SCROLL_DELAY_IN_MILLISECONDS = 50;
 const logoLink = requiredElement<HTMLAnchorElement>('[data-part="logo"]');
 const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
 const navigationBar = requiredElement<HTMLElement>('[data-part="navigation-bar"]');
+const mobileLinks = [
+  ...document.querySelectorAll<HTMLAnchorElement>('[data-part="mobile-menu-link"]'),
+];
 const navigationLinks = [
   ...document.querySelectorAll<HTMLAnchorElement>('[data-part="navigation-link"]'),
 ];
@@ -63,6 +66,13 @@ function updateActiveSection(): void {
     if (link.dataset.section === current) {
       link.setAttribute('aria-current', 'true');
       activeLink = link;
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  }
+  for (const link of mobileLinks) {
+    if (link.dataset.section === current) {
+      link.setAttribute('aria-current', 'true');
     } else {
       link.removeAttribute('aria-current');
     }

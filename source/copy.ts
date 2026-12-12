@@ -97,6 +97,7 @@ export const copy = {
     includedPaintByNumber: 'Pinte por número no papel e no tablet',
     includedTag: 'Incluso',
     includedTitle: 'O que vem no livro',
+    menuButtonLabel: 'Menu',
     metaDescription:
       'Natal Colorido: livro de colorir de Natal em PDF para imprimir em casa ou pintar no tablet, com Crispim, Rubi, Algodão e a turma toda.',
     minutesUnit: 'min',
