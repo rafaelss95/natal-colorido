@@ -2,12 +2,12 @@ import { blankedStrings, withoutComments } from "#source/checks/css-text.ts";
 
 const declarationPattern = /(?:^|[;{\s])(margin(?:-[a-z]+)*)\s*:\s*([^;}]+)/gu;
 const resetFileSuffix = "src/styles/reset.css";
+const scrollbarTrackRulePattern = /[^{};]*::-webkit-scrollbar-track\s*\{[^{}]*\}/gu;
 
 export function marginProblems(filePath: string, style: string): ReadonlyArray<string> {
   const problems: string[] = [];
-  for (const [, name = "", value = ""] of withoutComments(blankedStrings(style)).matchAll(
-    declarationPattern,
-  )) {
+  const text = withoutComments(blankedStrings(style)).replaceAll(scrollbarTrackRulePattern, "");
+  for (const [, name = "", value = ""] of text.matchAll(declarationPattern)) {
     if (isAllowedMargin(filePath, name, value.trim())) {
       continue;
     }

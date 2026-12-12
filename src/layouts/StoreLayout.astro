@@ -197,13 +197,10 @@ const navigationItems = [
         </main>
         <footer class="store-footer">
           <div class="container footer-inner">
-            <Logo />
-            <div class="footer-details">
-              <p class="footer-text">{copy.text.footerText}</p>
-              <a class="footer-link" href="/privacidade/">
-                {copy.text.privacyLink}
-              </a>
-            </div>
+            <p class="footer-text">{copy.text.footerText}</p>
+            <a class="footer-link" href="/privacidade/">
+              {copy.text.privacyLink}
+            </a>
           </div>
         </footer>
       </div>
@@ -234,28 +231,20 @@ const navigationItems = [
   </body>
 </html>
 <style>
-  .footer-details {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-
-    @media (--tablet-screen) {
-      align-items: flex-end;
-      text-align: right;
-    }
-  }
-
   .footer-inner {
     display: flex;
-    gap: 1rem;
+    height: 100%;
 
     @media (--phone-screen) {
       flex-direction: column;
+      gap: 0.5rem;
+      justify-content: center;
     }
 
     @media (--tablet-screen) {
       align-items: center;
       flex-direction: row;
+      gap: 1rem;
       justify-content: space-between;
     }
   }
@@ -285,7 +274,6 @@ const navigationItems = [
     color: var(--text-soft);
     font-size: 0.875rem;
     line-height: 1.625;
-    max-width: 28rem;
   }
 
   .header-actions {
@@ -371,6 +359,22 @@ const navigationItems = [
     overflow-y: auto;
     overscroll-behavior: none;
     scroll-behavior: smooth;
+
+    @media (--phone-screen) {
+      --footer-height: 7rem;
+    }
+
+    @media (--tablet-screen) {
+      --footer-height: 4.5rem;
+    }
+
+    @media (--desktop-screen) {
+      scroll-snap-type: y proximity;
+    }
+  }
+
+  .scroller::-webkit-scrollbar-track {
+    margin-bottom: var(--footer-height);
   }
 
   .skip-link {
@@ -408,7 +412,7 @@ const navigationItems = [
 
   .store-footer {
     border-top: 0.0625rem solid var(--line);
-    padding-block: 2.5rem;
+    height: var(--footer-height);
   }
 
   .store-header {

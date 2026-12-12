@@ -2,9 +2,9 @@
 import PhaseText from "#components/PhaseText.astro";
 import { phaseTexts } from "#source/price-phase.ts";
 ---
-<p class="price-per-page">
+<span class="price-per-page">
   <PhaseText texts={phaseTexts.pricePerPage} />
-</p>
+</span>
 <style>
   .price-per-page {
     color: var(--pine-ink);

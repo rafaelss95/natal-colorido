@@ -6,6 +6,13 @@ export enum SamplePage {
   TREE_FRIENDS = "tree-friends",
 }
 
+export enum OfferExample {
+  COOKIES = "cookies",
+  FOX_FOREST = "fox-forest",
+  POLAR_BEAR = "polar-bear",
+  SNOWMAN_FAMILY = "snowman-family",
+}
+
 export enum PageImage {
   COCOA = "cocoa",
   CRISPIM = "crispim",
@@ -22,6 +29,12 @@ export enum PageImage {
 }
 
 const BOOK_PAGE_COUNT = 48;
+export const offerExamples = [
+  { image: OfferExample.SNOWMAN_FAMILY, title: copy.text.pageSnowmanFamily },
+  { image: OfferExample.COOKIES, title: copy.text.pageCookies },
+  { image: OfferExample.POLAR_BEAR, title: copy.text.pagePolarBear },
+  { image: OfferExample.FOX_FOREST, title: copy.text.pageFoxForest },
+] as const satisfies ReadonlyArray<OfferExampleEntry>;
 export const samplePages = [
   { image: SamplePage.SLEIGH, title: copy.text.pageSleigh },
   { image: SamplePage.GINGERBREAD_HOUSE, title: copy.text.pageGingerbreadHouse },
@@ -50,6 +63,11 @@ export type Ebook = {
   printSize: string | null;
   regularPriceInCents: number;
   supportEmail: string;
+};
+
+export type OfferExampleEntry = {
+  image: OfferExample;
+  title: string;
 };
 
 export type SamplePageEntry = {

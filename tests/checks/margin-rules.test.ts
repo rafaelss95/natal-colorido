@@ -1,6 +1,12 @@
 import { expect, test } from "vitest";
 import { marginProblems } from "#source/checks/margin-rules.ts";
 
+test("a scrollbar track may use a margin to end before the footer", () => {
+  expect(
+    marginProblems("layout.css", ".scroller::-webkit-scrollbar-track { margin-bottom: 4rem; }"),
+  ).toEqual([]);
+});
+
 test("margins only center a block, and the reset clears them", () => {
   const style = [
     ".card { margin-top: 1rem; gap: 1rem; }",

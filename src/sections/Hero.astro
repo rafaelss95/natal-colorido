@@ -39,11 +39,13 @@ const snowflakes = Array.from(
       </div>
       <div class="hero-buy">
         <div class="price-row">
-          <Price size={PriceSize.HERO} />
+          <div class="price-line">
+            <Price size={PriceSize.HERO} />
+            <PricePerPage />
+          </div>
           <span class="price-note">
             <PhaseText texts={phaseTexts.priceNote} />
           </span>
-          <PricePerPage />
         </div>
         <div class="hero-actions">
           <BuyButton
@@ -127,6 +129,7 @@ const snowflakes = Array.from(
     min-height: 100cqh;
     overflow: hidden;
     position: relative;
+    scroll-snap-align: start;
 
     @media (--tablet-screen) and (--below-desktop-screen) {
       align-content: center;
@@ -313,6 +316,17 @@ const snowflakes = Array.from(
 
     @media (prefers-reduced-motion: reduce) {
       animation: fade-in 0.8s var(--ease-out) 0.15s both;
+    }
+  }
+
+  .price-line {
+    align-items: baseline;
+    column-gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      justify-content: center;
     }
   }
 

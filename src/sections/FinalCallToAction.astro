@@ -39,119 +39,124 @@ const flowSteps = [
 ];
 ---
 <section class="final-section">
-  <div class="final-card reveal">
-    <svg
-      aria-hidden="true"
-      class="final-background"
-      preserveAspectRatio="xMidYMid slice"
-      viewBox="0 0 1200 500"
-    >
-      {stars.map((star) => (
-        <path
-          class="final-star"
-          d={starPath(
-            star.centerX,
-            star.centerY,
-            star.radius,
-            star.radius * INNER_POINT_SCALE,
-          )}
-        />
-      ))}
-      <circle class="final-glow" cx="1100" cy="520" r="260" />
-      <circle class="final-glow" cx="80" cy="-40" r="180" />
-    </svg>
-    <div class="final-inner">
-      <div class="final-copy">
-        <div class="final-intro">
-          <SectionHeading
-            isOnDarkBackground
-            size={HeadingSize.EXTRA_LARGE}
-            title={copy.text.finalTitle}
-          >
-            <p class="final-eyebrow" slot="eyebrow">
-              <span aria-hidden="true" class="final-dot" />
-              {copy.text.finalEyebrow}
-            </p>
-            {copy.text.finalText}
-          </SectionHeading>
-          <ol aria-label={copy.text.finalFlowLabel} class="final-flow">
-            {flowSteps.map((step) => (
-              <li class="final-flow-step">
-                <span class="final-flow-icon">
-                  <Icon name={step.icon} size={IconSize.MEDIUM} />
-                </span>
-                {step.label}
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div class="final-actions">
-          <div class="final-deal">
-            <p class="final-price-label">
-              <PhaseText texts={phaseTexts.offerLabel} />
-            </p>
-            <Price size={PriceSize.FINAL} />
-            <p class="final-price-note">
-              <PhaseText texts={phaseTexts.priceNote} />
-            </p>
+  <div class="container">
+    <div class="final-card reveal">
+      <svg
+        aria-hidden="true"
+        class="final-background"
+        preserveAspectRatio="xMidYMid slice"
+        viewBox="0 0 1200 500"
+      >
+        {stars.map((star) => (
+          <path
+            class="final-star"
+            d={starPath(
+              star.centerX,
+              star.centerY,
+              star.radius,
+              star.radius * INNER_POINT_SCALE,
+            )}
+          />
+        ))}
+        <circle class="final-glow" cx="1100" cy="520" r="260" />
+        <circle class="final-glow" cx="80" cy="-40" r="180" />
+      </svg>
+      <div class="final-inner">
+        <div class="final-copy">
+          <div class="final-intro">
+            <SectionHeading
+              isOnDarkBackground
+              size={HeadingSize.EXTRA_LARGE}
+              title={copy.text.finalTitle}
+            >
+              <p class="final-eyebrow" slot="eyebrow">
+                <span aria-hidden="true" class="final-dot" />
+                {copy.text.finalEyebrow}
+              </p>
+              {copy.text.finalText}
+            </SectionHeading>
+            <ol aria-label={copy.text.finalFlowLabel} class="final-flow">
+              {flowSteps.map((step) => (
+                <li class="final-flow-step">
+                  <span class="final-flow-icon">
+                    <Icon name={step.icon} size={IconSize.MEDIUM} />
+                  </span>
+                  {step.label}
+                </li>
+              ))}
+            </ol>
           </div>
-          <div class="final-buy">
-            <BuyButton variant={ButtonVariant.FULL} width={ButtonWidth.FULL} />
-          </div>
-          <div
-            class="share"
-            data-part="share"
-            data-share-url={Astro.site?.href ?? ""}
-          >
-            <p class="share-label">{copy.text.shareLabel}</p>
-            <div class="share-buttons">
-              <a
-                aria-label={copy.text.shareWhatsAppLabel}
-                class="share-button tooltip"
-                data-tooltip={copy.text.shareWhatsAppTooltip}
-                href={familyShareUrl.href}
-                rel="noopener"
-                target="_blank"
-              >
-                <WhatsAppIcon size={IconSize.LARGE} />
-              </a>
-              <button
-                aria-label={copy.text.shareCopyLabel}
-                class="share-button tooltip"
-                data-part="share-copy"
-                data-tooltip={copy.text.shareCopyLabel}
-                data-tooltip-feedback={copy.text.shareCopied}
-                type="button"
-              >
-                <Icon name={IconName.LINK} size={IconSize.LARGE} />
-              </button>
+          <div class="final-actions">
+            <div class="final-deal">
+              <p class="final-price-label">
+                <PhaseText texts={phaseTexts.offerLabel} />
+              </p>
+              <Price size={PriceSize.FINAL} />
+              <p class="final-price-note">
+                <PhaseText texts={phaseTexts.priceNote} />
+              </p>
             </div>
-            <span
-              aria-live="polite"
-              class="share-announcement"
-              data-part="share-announcement"
+            <div class="final-buy">
+              <BuyButton
+                variant={ButtonVariant.FULL}
+                width={ButtonWidth.FULL}
+              />
+            </div>
+            <div
+              class="share"
+              data-part="share"
+              data-share-url={Astro.site?.href ?? ""}
+            >
+              <p class="share-label">{copy.text.shareLabel}</p>
+              <div class="share-buttons">
+                <a
+                  aria-label={copy.text.shareWhatsAppLabel}
+                  class="share-button tooltip"
+                  data-tooltip={copy.text.shareWhatsAppTooltip}
+                  href={familyShareUrl.href}
+                  rel="noopener"
+                  target="_blank"
+                >
+                  <WhatsAppIcon size={IconSize.LARGE} />
+                </a>
+                <button
+                  aria-label={copy.text.shareCopyLabel}
+                  class="share-button tooltip"
+                  data-part="share-copy"
+                  data-tooltip={copy.text.shareCopyLabel}
+                  data-tooltip-feedback={copy.text.shareCopied}
+                  type="button"
+                >
+                  <Icon name={IconName.LINK} size={IconSize.LARGE} />
+                </button>
+              </div>
+              <span
+                aria-live="polite"
+                class="share-announcement"
+                data-part="share-announcement"
+              />
+            </div>
+          </div>
+        </div>
+        <div aria-hidden="true" class="final-visual">
+          <div class="final-float final-float-left">
+            <FloatCard
+              image={pageImages[PageImage.WREATH].line}
+              variant={FloatCardVariant.FINAL}
             />
           </div>
-        </div>
-      </div>
-      <div aria-hidden="true" class="final-visual">
-        <div class="final-float final-float-left">
-          <FloatCard
-            image={pageImages[PageImage.WREATH].line}
-            variant={FloatCardVariant.FINAL}
-          />
-        </div>
-        <div class="final-float final-float-right">
-          <FloatCard
-            image={pageImages[PageImage.ORNAMENT].color}
-            variant={FloatCardVariant.FINAL}
-          />
-        </div>
-        <div class="final-float final-float-center">
-          <FloatCard
-            image={pageImages[PageImage.TREE].color}
-            variant={FloatCardVariant.FINAL}
-          />
+          <div class="final-float final-float-right">
+            <FloatCard
+              image={pageImages[PageImage.ORNAMENT].color}
+              variant={FloatCardVariant.FINAL}
+            />
+          </div>
+          <div class="final-float final-float-center">
+            <FloatCard
+              image={pageImages[PageImage.TREE].color}
+              variant={FloatCardVariant.FINAL}
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -194,8 +199,6 @@ const flowSteps = [
     background-color: var(--pine);
     border-radius: 2rem;
     color: var(--snow);
-    margin-inline: auto;
-    max-width: 72rem;
     overflow: hidden;
     position: relative;
   }
@@ -367,12 +370,15 @@ const flowSteps = [
   }
 
   .final-section {
+    scroll-margin-top: 2rem;
+    scroll-snap-align: start;
+
     @media (--phone-screen) {
-      padding: 0 1rem 4rem;
+      padding-bottom: 4rem;
     }
 
     @media (--tablet-screen) {
-      padding: 0 1.5rem 5rem;
+      padding-bottom: 5rem;
     }
   }
 

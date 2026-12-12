@@ -1,9 +1,14 @@
 ---
-import { colorExampleImage, sampleImages } from "#assets/page-images.ts";
+import {
+  colorExampleImage,
+  offerExampleImages,
+  sampleImages,
+} from "#assets/page-images.ts";
 import BuyButton from "#components/BuyButton.astro";
 import CompareAtPrice from "#components/CompareAtPrice.astro";
 import DiscountSeal from "#components/DiscountSeal.astro";
 import EbookCover from "#components/EbookCover.astro";
+import FaqItem from "#components/FaqItem.astro";
 import Icon from "#components/Icon.astro";
 import Pending from "#components/Pending.astro";
 import PhaseContent from "#components/PhaseContent.astro";
@@ -17,7 +22,12 @@ import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
 import { ButtonVariant } from "#source/button-variant.ts";
 import { ButtonWidth } from "#source/button-width.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
-import { SamplePage, ebook, samplePages } from "#source/ebook.ts";
+import {
+  SamplePage,
+  ebook,
+  offerExamples,
+  samplePages,
+} from "#source/ebook.ts";
 import { IconName, IconSize } from "#source/icons.ts";
 import { offerPhases, phaseTexts } from "#source/price-phase.ts";
 import { PriceSize } from "#source/price-size.ts";
@@ -36,6 +46,10 @@ const slides: ReadonlyArray<Slide> = [
   offerSamples.map((sample) => ({
     image: sampleImages[sample].line,
     label: samplePages.find((page) => page.image === sample)?.title ?? "",
+  })),
+  offerExamples.map((example) => ({
+    image: offerExampleImages[example.image],
+    label: example.title,
   })),
   [
     {
@@ -100,7 +114,7 @@ type Slide = {
             {slide.image ? (
               <Image
                 alt=""
-                class="art"
+                class="offer-thumb-art"
                 loading="lazy"
                 quality={ART_IMAGE_QUALITY_PERCENT}
                 src={slide.image}
@@ -122,12 +136,14 @@ type Slide = {
       <div class="price-card">
         <div class="price-main">
           <div>
-            <Price size={PriceSize.OFFER} />
+            <div class="price-line">
+              <Price size={PriceSize.OFFER} />
+              <PricePerPage />
+            </div>
             <DiscountSeal />
             <p class="price-note">
               <PhaseText texts={phaseTexts.priceNote} />
             </p>
-            <PricePerPage />
           </div>
           <ul class="perks">
             {perks.map((perk) => (
@@ -150,78 +166,74 @@ type Slide = {
           )}
         </div>
       </div>
-      <details class="details-panel">
-        <summary class="details-summary">
-          {copy.text.detailsSummary}
-          <span class="details-chevron">
-            <Icon name={IconName.CHEVRON_DOWN} size={IconSize.MEDIUM} />
-          </span>
-        </summary>
-        <dl class="details">
-          <div>
-            <dt>{copy.text.detailFormat}</dt>
-            <dd>{copy.text.detailFormatValue}</dd>
-          </div>
-          <div>
-            <dt>{copy.text.detailDelivery}</dt>
-            <dd>{copy.text.detailDeliveryValue}</dd>
-          </div>
-          <div>
-            <dt>{copy.text.detailPrice}</dt>
-            <dd>
-              <PhaseContent phases={offerPhases}>
-                <CompareAtPrice />
-              </PhaseContent>{" "}
-              <PhaseText texts={phaseTexts.price} />
-            </dd>
-          </div>
-          <div>
-            <dt>{copy.text.detailPageCount}</dt>
-            <dd>
-              <ValueOrPending
-                label={copy.text.pendingPageCount}
-                value={ebook.pageCount}
-              />
-            </dd>
-          </div>
-          <div>
-            <dt>{copy.text.detailAgeRange}</dt>
-            <dd>
-              <ValueOrPending
-                label={copy.text.pendingAgeRange}
-                value={copy.text.ageRange}
-              />
-            </dd>
-          </div>
-          <div>
-            <dt>{copy.text.detailPrintSize}</dt>
-            <dd>
-              <ValueOrPending
-                label={copy.text.pendingSize}
-                value={ebook.printSize}
-              />
-            </dd>
-          </div>
-          <div>
-            <dt>{copy.text.detailPayment}</dt>
-            <dd>
-              <ValueOrPending
-                label={copy.text.pendingPayment}
-                value={ebook.paymentMethods}
-              />
-            </dd>
-          </div>
-          <div>
-            <dt>{copy.text.detailAccess}</dt>
-            <dd>
-              <ValueOrPending
-                label={copy.text.pendingAccess}
-                value={ebook.accessPeriod}
-              />
-            </dd>
-          </div>
-        </dl>
-      </details>
+      <div class="details-panel">
+        <FaqItem question={copy.text.detailsSummary}>
+          <dl class="details">
+            <div>
+              <dt>{copy.text.detailFormat}</dt>
+              <dd>{copy.text.detailFormatValue}</dd>
+            </div>
+            <div>
+              <dt>{copy.text.detailDelivery}</dt>
+              <dd>{copy.text.detailDeliveryValue}</dd>
+            </div>
+            <div>
+              <dt>{copy.text.detailPrice}</dt>
+              <dd>
+                <PhaseContent phases={offerPhases}>
+                  <CompareAtPrice />
+                </PhaseContent>{" "}
+                <PhaseText texts={phaseTexts.price} />
+              </dd>
+            </div>
+            <div>
+              <dt>{copy.text.detailPageCount}</dt>
+              <dd>
+                <ValueOrPending
+                  label={copy.text.pendingPageCount}
+                  value={ebook.pageCount}
+                />
+              </dd>
+            </div>
+            <div>
+              <dt>{copy.text.detailAgeRange}</dt>
+              <dd>
+                <ValueOrPending
+                  label={copy.text.pendingAgeRange}
+                  value={copy.text.ageRange}
+                />
+              </dd>
+            </div>
+            <div>
+              <dt>{copy.text.detailPrintSize}</dt>
+              <dd>
+                <ValueOrPending
+                  label={copy.text.pendingSize}
+                  value={ebook.printSize}
+                />
+              </dd>
+            </div>
+            <div>
+              <dt>{copy.text.detailPayment}</dt>
+              <dd>
+                <ValueOrPending
+                  label={copy.text.pendingPayment}
+                  value={ebook.paymentMethods}
+                />
+              </dd>
+            </div>
+            <div>
+              <dt>{copy.text.detailAccess}</dt>
+              <dd>
+                <ValueOrPending
+                  label={copy.text.pendingAccess}
+                  value={ebook.accessPeriod}
+                />
+              </dd>
+            </div>
+          </dl>
+        </FaqItem>
+      </div>
     </div>
   </div>
 </section>
@@ -241,13 +253,8 @@ type Slide = {
   }
 
   .details {
-    @media (--phone-screen) {
-      padding-inline: 1.25rem;
-    }
-
-    @media (--tablet-screen) {
-      padding-inline: 1.5rem;
-    }
+    display: flex;
+    flex-direction: column;
   }
 
   .details > :not(:last-child) {
@@ -274,43 +281,11 @@ type Slide = {
     font-size: 0.875rem;
   }
 
-  .details-chevron {
-    color: var(--pine-ink);
-    display: flex;
-  }
-
   .details-panel {
     background-color: var(--card-background);
     border-radius: 1.5rem;
     box-shadow: 0 0 0 0.0625rem var(--line);
     overflow: hidden;
-  }
-
-  .details-panel[open] .details-chevron {
-    rotate: 180deg;
-  }
-
-  .details-summary {
-    align-items: center;
-    color: var(--text);
-    cursor: pointer;
-    display: flex;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    justify-content: space-between;
-    list-style: none;
-
-    @media (--phone-screen) {
-      padding: 1rem 1.25rem;
-    }
-
-    @media (--tablet-screen) {
-      padding: 1rem 1.5rem;
-    }
-  }
-
-  .details-summary::-webkit-details-marker {
-    display: none;
   }
 
   .offer-art {
@@ -433,6 +408,20 @@ type Slide = {
       transform 0.2s var(--ease-standard);
   }
 
+  .offer-thumb-art {
+    display: block;
+    width: 100%;
+
+    @media (--below-desktop-screen) {
+      height: auto;
+    }
+
+    @media (--desktop-screen) {
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
   .offer-thumb:hover {
     @media (hover: hover) {
       transform: translateY(-0.125rem);
@@ -460,15 +449,19 @@ type Slide = {
 
   .offer-thumbs {
     display: grid;
-    gap: 0.5rem;
     padding: 0.25rem;
 
     @media (--below-desktop-screen) {
+      gap: 0.5rem;
       grid-auto-columns: minmax(0, 1fr);
       grid-auto-flow: column;
     }
 
     @media (--desktop-screen) {
+      align-self: stretch;
+      contain: size;
+      gap: 0.4375rem;
+      grid-auto-rows: minmax(0, 1fr);
       grid-column: 1;
       grid-row: 1;
     }
@@ -528,6 +521,13 @@ type Slide = {
       flex-grow: 1;
       justify-content: space-between;
     }
+  }
+
+  .price-line {
+    align-items: baseline;
+    column-gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
   }
 
   .price-main {
