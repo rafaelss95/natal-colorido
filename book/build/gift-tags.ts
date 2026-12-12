@@ -29,7 +29,7 @@ const friendDrawingIds = [
   'gingerbread-house',
 ] as const;
 export const tagPoses = [
-  SpriteName.CRISPIM_01,
+  SpriteName.CRISPIM_02,
   SpriteName.RUBI_02,
   SpriteName.ALGODAO_01,
   SpriteName.CRISPIM_03,

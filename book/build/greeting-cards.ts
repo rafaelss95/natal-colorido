@@ -9,10 +9,10 @@ const PAGE_CARD_COUNT = 4;
 const greetingCards = [
   { greeting: bookCopy.text.giftKitGreetingMerryChristmas, pose: 'crispim-07' },
   { greeting: bookCopy.text.giftKitGreetingHappyHolidays, pose: 'rubi-04' },
+  { greeting: bookCopy.text.giftKitGreetingHug, pose: 'rubi-01' },
   { greeting: bookCopy.text.giftKitGreetingJoy, pose: 'algodao-04' },
-  { greeting: bookCopy.text.giftKitGreetingHug, pose: 'crispim-05' },
-  { greeting: bookCopy.text.giftKitGreetingSweet, pose: 'rubi-08' },
-  { greeting: bookCopy.text.giftKitGreetingGift, pose: 'crispim-06' },
+  { greeting: bookCopy.text.giftKitGreetingGift, pose: 'crispim-08' },
+  { greeting: bookCopy.text.giftKitGreetingSweet, pose: 'algodao-09' },
   { greeting: bookCopy.text.giftKitGreetingShine, pose: 'algodao-05' },
   { greeting: bookCopy.text.giftKitGreetingDreams, pose: 'rubi-07' },
 ] as const;
