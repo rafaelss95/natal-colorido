@@ -42,6 +42,10 @@
   cursor: pointer;
 }
 
+:where(button, input, select, textarea):where(:disabled) {
+  cursor: not-allowed;
+}
+
 [hidden] {
   display: none !important;
 }

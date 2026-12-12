@@ -22,7 +22,6 @@ Parents and relatives of children from 2 to 8 who want a cheap activity for the 
 - The checkout platform sends an email that leads the buyer to the book
 - 7 day money back guarantee
 - Pix or credit card, as the checkout offers, and both deliver right away
-- One page is free to download from the exit offer
 
 ## Page
 
@@ -52,13 +51,6 @@ The sections run in this order.
 - No invented reviews, ratings, buyer counts, or photos of children
 - The guarantee and the instant delivery are stated next to the buy button
 - No page names the payment platform, and the privacy page calls it a partner platform
-
-### Exit offer
-
-- Only on a computer with a mouse, never on phones
-- Only after five seconds on the page, when the mouse leaves through the top
-- Once per visitor, and never after a click on buy or on the free page
-- It offers the free page and a link back to the offer
 
 ### Quality
 

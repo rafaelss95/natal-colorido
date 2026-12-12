@@ -2,40 +2,62 @@ import { requiredElement } from '#scripts/elements.ts';
 
 const HALF_RATIO = 0.5;
 const TIP_GAP_IN_PIXELS = 8;
-const swatchSelector = '[data-part="game-swatch"], [data-part="game-free-swatch"]';
 const palette = requiredElement<HTMLElement>('[data-part="game-palette"]');
 const tip = requiredElement<HTMLElement>('[data-part="game-swatch-tip"]');
+const swatchSelector = '[data-part="game-swatch"], [data-part="game-free-swatch"]';
+const targetSelectors: Readonly<Record<string, string | undefined>> = {
+  all: `${swatchSelector}, [data-part="game-peek-button"], [data-part="game-restart-open"]`,
+  swatches: swatchSelector,
+};
 
 function hideTip(): void {
   delete tip.dataset.shown;
 }
 
-function showTip(swatch: HTMLElement): void {
-  const label = swatch.getAttribute('aria-label');
-  if (label == null) {
+function pixels(value: number): string {
+  return `${String(value)}px`;
+}
+
+function shownText(target: HTMLElement): string {
+  for (const text of target.querySelectorAll('.tool-text')) {
+    if (text.getClientRects().length > 0) {
+      return text.textContent.trim();
+    }
+  }
+  return '';
+}
+
+function showTip(target: HTMLElement): void {
+  const label = target.getAttribute('aria-label') ?? shownText(target);
+  if (label.length === 0) {
     hideTip();
     return;
   }
-  const paletteBox = palette.getBoundingClientRect();
-  const swatchBox = swatch.getBoundingClientRect();
-  const left = swatchBox.left + swatchBox.width * HALF_RATIO - paletteBox.left;
-  const top = swatchBox.top - paletteBox.top - TIP_GAP_IN_PIXELS;
+  const box = target.getBoundingClientRect();
   tip.textContent = label;
-  tip.style.setProperty('--tip-left', `${String(left)}px`);
-  tip.style.setProperty('--tip-top', `${String(top)}px`);
+  tip.style.setProperty('--tip-center-x', pixels(box.left + box.width * HALF_RATIO));
+  tip.style.setProperty('--tip-end-x', pixels(box.right + TIP_GAP_IN_PIXELS));
+  tip.style.setProperty('--tip-middle-y', pixels(box.top + box.height * HALF_RATIO));
+  tip.style.setProperty('--tip-top-y', pixels(box.top - TIP_GAP_IN_PIXELS));
   tip.dataset.shown = '';
+}
+
+function tipTarget(element: Element): HTMLElement | null {
+  const targets = getComputedStyle(palette).getPropertyValue('--tip-targets').trim();
+  const selector = targetSelectors[targets];
+  return selector == null ? null : element.closest<HTMLElement>(selector);
 }
 
 palette.addEventListener('pointerover', (event) => {
   if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) {
     return;
   }
-  const swatch = event.target.closest<HTMLElement>(swatchSelector);
-  if (swatch == null) {
+  const target = tipTarget(event.target);
+  if (target == null) {
     hideTip();
     return;
   }
-  showTip(swatch);
+  showTip(target);
 });
 palette.addEventListener('pointerleave', hideTip);
 palette.addEventListener('scroll', hideTip, { capture: true, passive: true });

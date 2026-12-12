@@ -74,12 +74,6 @@ export const copy = {
     drawingWorkshop: 'A oficina do Crispim',
     drawingWreath: 'Guirlanda',
     ebookTitle: 'Natal Colorido',
-    exitOfferBookLabel: 'Ver o livro completo',
-    exitOfferCloseLabel: 'Fechar',
-    exitOfferEyebrow: 'Antes de você ir',
-    exitOfferText:
-      'Baixe o desenho da Rubi, imprima e veja se os pequenos gostam. O livro completo tem {pageCount} páginas.',
-    exitOfferTitle: 'Leve uma página grátis para pintar',
     familyPhotoLabel:
       'Duas páginas do Natal Colorido impressas sobre a mesa, uma com a Rubi já começando a ser pintada, e lápis de cor ao lado.',
     faqAgeAnswer:
@@ -125,8 +119,6 @@ export const copy = {
     footerText: 'Livro de colorir 100% digital. Baixe, imprima e pinte.',
     forWhomEyebrow: 'Para a família',
     forWhomTitle: 'Férias em casa, com lápis na mão',
-    freePageFileName: 'natal-colorido-pagina-gratis.pdf',
-    freePageLabel: 'Baixar uma página grátis',
     gameBackLabel: 'Voltar para os desenhos',
     gameBackText: 'Desenhos',
     gameBadgeContinue: 'Continuar',
@@ -182,6 +174,8 @@ export const copy = {
     gamePaintRed: 'Vermelho',
     gamePaintSkin: 'Pele',
     gamePaintYellow: 'Amarelo',
+    gamePanelCollapse: 'Recolher painel',
+    gamePanelExpand: 'Expandir painel',
     gamePeek: 'Espiar',
     gamePeekBack: 'Voltar a pintar',
     gameRestart: 'Recomeçar',
@@ -263,11 +257,11 @@ export const copy = {
     pendingCheckout: 'link de pagamento (checkout)',
     pendingPayment: 'formas de pagamento',
     pendingPrefix: 'A definir:',
-    previewColorTab: 'Pintado',
+    previewColorTab: 'Colorido (inspiração)',
     previewLineTab: 'Preto e branco',
     previewModeLabel: 'Modo de prévia',
     previewsText:
-      'Crispim, Rubi, Algodão e cenas de Natal, em traço preto. O modo pintado mostra uma ideia de como pode ficar.',
+      'Crispim, Rubi, Algodão e cenas de Natal, em traço preto. O modo colorido mostra uma ideia de como pode ficar.',
     previewsTitle: 'O que os pequenos vão pintar',
     price: 'R$ 14,97',
     priceLabel: 'Preço',
@@ -303,7 +297,7 @@ export const copy = {
       'Usamos uma ferramenta de estatística que não usa cookies e não identifica ninguém. Ela mostra só números somados, como páginas vistas, país e tipo de dispositivo.',
     privacyVisitsTitle: 'Contagem de visitas',
     sampleNote:
-      'Você está vendo {sampleCount} das {pageCount} páginas, em tamanho reduzido. Abra uma página para ampliar. As cores do modo pintado são só ilustrativas.',
+      'Você está vendo {sampleCount} das {pageCount} páginas, em tamanho reduzido. Abra uma página para ampliar. As cores do modo colorido são só ilustrativas.',
     samplesMoreCount: '+{count}',
     samplesMoreDetail: 'Páginas limpas em A4, para imprimir quantas vezes quiser.',
     samplesMorePriceLead: 'Tudo por',

@@ -35,9 +35,10 @@ let gesture: Gesture | null = null;
 export function fitSheet(): void {
   const width = stage.clientWidth;
   const height = stage.clientHeight;
+  const controlsSpace = CONTROLS_SPACE_IN_PIXELS * zoomRoomRatio();
   const room = (top: number): number =>
     Math.min(
-      height - top - CONTROLS_SPACE_IN_PIXELS - TITLE_SPACE_IN_PIXELS,
+      height - top - controlsSpace - TITLE_SPACE_IN_PIXELS,
       (width - SHEET_PADDING_IN_PIXELS - SHEET_PADDING_IN_PIXELS) * PAGE_RATIO_NUMBER,
     );
   let top = SHEET_PADDING_IN_PIXELS * HALF_NUMBER;
@@ -49,12 +50,18 @@ export function fitSheet(): void {
   const sheetWidth = sheetHeight / PAGE_RATIO_NUMBER;
   sheet.style.width = `${String(sheetWidth)}px`;
   sheet.style.height = `${String(sheetHeight)}px`;
-  const free = height - top - CONTROLS_SPACE_IN_PIXELS - TITLE_SPACE_IN_PIXELS - sheetHeight;
+  const free = height - top - controlsSpace - TITLE_SPACE_IN_PIXELS - sheetHeight;
   view.scale = 1;
   view.left = (width - sheetWidth) * HALF_NUMBER;
   view.top = top + Math.max(0, free * HALF_NUMBER);
   title.style.top = `${String(view.top + sheetHeight + TITLE_GAP_IN_PIXELS)}px`;
+  stage.style.setProperty('--sheet-gap', `${String(height - view.top - sheetHeight)}px`);
   applyView();
+}
+
+function zoomRoomRatio(): number {
+  const text = getComputedStyle(stage).getPropertyValue('--zoom-room-ratio').trim();
+  return text.length === 0 ? 1 : Number(text);
 }
 
 function glideSheet(): void {

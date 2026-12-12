@@ -201,17 +201,19 @@ const pageCount = ebook.pageCount ?? samplePages.length;
     font-size: 0.875rem;
     font-weight: 600;
     height: 2.5rem;
-    padding-inline: 1rem;
     position: relative;
     transition: color 0.15s var(--ease-standard);
+    white-space: nowrap;
     z-index: 1;
 
     @media (--phone-screen) {
       flex: 1 1 0%;
+      padding-inline: 0.5rem;
     }
 
     @media (--tablet-screen) {
       flex: none;
+      padding-inline: 1rem;
     }
   }
 
@@ -240,6 +242,10 @@ const pageCount = ebook.pageCount ?? samplePages.length;
     display: flex;
     padding: 0.25rem;
     position: relative;
+
+    @media (--phone-screen) {
+      align-self: stretch;
+    }
   }
 
   .preview-toolbar {

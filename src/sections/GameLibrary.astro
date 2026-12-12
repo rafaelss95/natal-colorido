@@ -93,6 +93,7 @@ import { IconSize } from '#source/icons.ts';
                 <Image
                   alt=""
                   class="drawing-image"
+                  data-part="game-thumb"
                   loading="lazy"
                   quality={ART_IMAGE_QUALITY_PERCENT}
                   src={files.thumb}
@@ -356,7 +357,7 @@ import { IconSize } from '#source/icons.ts';
 
   .library-book:hover {
     @media (hover: hover) {
-      background-color: color-mix(in oklab, var(--pine-ink) 12%, transparent);
+      background-color: var(--hover-background);
     }
   }
 

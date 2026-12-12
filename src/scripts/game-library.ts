@@ -41,7 +41,9 @@ export function showLibrary(): void {
   for (const item of items) {
     const progress = book[item.dataset.id ?? ''];
     const ratio = progress?.paintedRatio ?? 0;
-    const drawingState = stateOfRatio(ratio);
+    const paintedUrl = progress?.thumbnailUrl ?? null;
+    const drawingState = stateOfProgress(ratio, paintedUrl != null);
+    showThumbnail(item, paintedUrl);
     item.dataset.state = drawingState;
     item.hidden = currentFilter !== ALL_FILTER && item.dataset.level !== currentFilter;
     item
@@ -123,11 +125,20 @@ function setFilter(next: string): void {
   revealItems();
 }
 
-function stateOfRatio(ratio: number): DrawingState {
+function showThumbnail(item: HTMLElement, paintedUrl: string | null): void {
+  const image = item.querySelector<HTMLImageElement>('[data-part="game-thumb"]');
+  if (image == null) {
+    return;
+  }
+  image.dataset.blankSource ??= image.getAttribute('src') ?? '';
+  image.src = paintedUrl ?? image.dataset.blankSource;
+}
+
+function stateOfProgress(ratio: number, isPainted: boolean): DrawingState {
   if (ratio >= 1) {
     return DrawingState.DONE;
   }
-  return ratio > 0 ? DrawingState.GOING : DrawingState.NEW;
+  return ratio > 0 || isPainted ? DrawingState.GOING : DrawingState.NEW;
 }
 
 for (const button of filterButtons) {

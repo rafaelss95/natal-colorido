@@ -1,6 +1,7 @@
 import { requiredElement } from '#scripts/elements.ts';
 import { hideLibrary, scrollLibraryToTop, showLibrary } from '#scripts/game-library.ts';
 import { closePlayer, openDrawing, showLoadError } from '#scripts/game-player.ts';
+import '#scripts/game-panel.ts';
 import '#scripts/game-swatch-tip.ts';
 
 const logoLink = requiredElement<HTMLAnchorElement>('[data-part="logo"]');

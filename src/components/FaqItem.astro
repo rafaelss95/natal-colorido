@@ -81,12 +81,12 @@ const answerId = `faq-${slug(question)}-answer`;
 
   .faq-item:not([data-open]) .faq-question:hover {
     @media (hover: hover) {
-      background-color: var(--faq-hover-background);
+      background-color: var(--hover-background);
     }
   }
 
   .faq-item[data-open] {
-    background-color: var(--faq-open-background);
+    background-color: var(--selected-background);
   }
 
   .faq-item[data-open] .faq-chevron {

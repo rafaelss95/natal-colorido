@@ -1,4 +1,13 @@
+const panelStorageKey = 'natal-colorido:painel';
 const progressStorageKey = 'natal-colorido:jogo';
+
+export function loadIsPanelCollapsed(): boolean {
+  try {
+    return localStorage.getItem(panelStorageKey) === 'collapsed';
+  } catch {
+    return false;
+  }
+}
 
 export function loadProgress(): ProgressBook {
   try {
@@ -18,12 +27,25 @@ export function saveDrawingProgress(id: string, progress: DrawingProgress): bool
   }
 }
 
+export function saveIsPanelCollapsed(isCollapsed: boolean): void {
+  try {
+    if (isCollapsed) {
+      localStorage.setItem(panelStorageKey, 'collapsed');
+      return;
+    }
+    localStorage.removeItem(panelStorageKey);
+  } catch {
+    // The choice simply stays for this visit when storage is unavailable.
+  }
+}
+
 export type DrawingProgress = {
   freeColors: ReadonlyArray<RegionColor>;
   lastPaintedAt: number;
   numberColors: ReadonlyArray<RegionColor>;
   paintedRatio: number;
   spentInMilliseconds: number;
+  thumbnailUrl: string | null;
 };
 
 export type ProgressBook = Readonly<Record<string, DrawingProgress | undefined>>;

@@ -35,6 +35,9 @@ const LABEL_SCALE_NUMBER = 0.85;
 const MILLISECONDS_PER_MINUTE_COUNT = 60_000;
 const SWATCH_ENTRANCE_IN_MILLISECONDS = 900;
 const TAP_REACH_IN_PIXELS = 14;
+const THUMBNAIL_HEIGHT_IN_PIXELS = 300;
+const THUMBNAIL_QUALITY_RATIO = 0.8;
+const THUMBNAIL_WIDTH_IN_PIXELS = 240;
 const TAP_REACH_MINIMUM_IN_PIXELS = 4;
 const TOAST_DURATION_IN_MILLISECONDS = 1600;
 const mousePointerQuery = globalThis.matchMedia('(hover: hover) and (pointer: fine)');
@@ -370,14 +373,29 @@ function persist(drawing: PlayerDrawing): void {
   const painted = [...drawing.numberColors.keys()].filter(
     (region) => drawing.data.regions[region - 1]?.label != null,
   ).length;
+  const paintedRatio = Math.min(1, painted / Math.max(1, labeled));
   const progress: DrawingProgress = {
     freeColors: [...drawing.freeColors],
     lastPaintedAt: now,
     numberColors: [...drawing.numberColors],
-    paintedRatio: Math.min(1, painted / Math.max(1, labeled)),
+    paintedRatio,
     spentInMilliseconds: drawing.spentInMilliseconds,
+    thumbnailUrl: paintedRatio > 0 || drawing.freeColors.size > 0 ? thumbnailUrl() : null,
   };
   saveDrawingProgress(drawing.id, progress);
+}
+
+function thumbnailUrl(): string | null {
+  const canvas = document.createElement('canvas');
+  canvas.width = THUMBNAIL_WIDTH_IN_PIXELS;
+  canvas.height = THUMBNAIL_HEIGHT_IN_PIXELS;
+  const context = canvas.getContext('2d');
+  if (context == null) {
+    return null;
+  }
+  context.drawImage(paintCanvas, 0, 0, canvas.width, canvas.height);
+  context.drawImage(inkCanvas, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL('image/jpeg', THUMBNAIL_QUALITY_RATIO);
 }
 
 function pointerVerbText(clickText: string, touchText: string): string {
@@ -450,8 +468,12 @@ function renderSwatches(): void {
     swatch.setAttribute('aria-pressed', String(entry.number === state.selectedNumber));
     swatch.toggleAttribute('data-done', isColorDone(drawing, entry.number));
     const number = swatch.querySelector('.swatch-number');
+    const name = swatch.querySelector('.swatch-name');
     if (number != null) {
       number.textContent = String(shownNumber);
+    }
+    if (name != null) {
+      name.textContent = entry.name;
     }
     swatches.push(swatch);
   }

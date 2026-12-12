@@ -62,6 +62,7 @@ test('a started drawing is saved and moves to the front', async ({ page }) => {
   await expect(village).toHaveAttribute('data-state', 'going');
   await expect(village.getByText(copy.text.gameBadgeContinue)).toBeVisible();
   await expect(village).toHaveCSS('order', '0');
+  await expect(village.locator('img')).toHaveAttribute('src', /^data:image\/jpeg/u);
 });
 
 test('peeking stays on until the visitor goes back to painting', async ({ page }) => {
