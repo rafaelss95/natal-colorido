@@ -35,10 +35,10 @@ const benefits = [
       title={copy.text.forWhomTitle}
     />
     <div class="for-whom-body">
-      <div class="for-whom-scene">
+      <div class="for-whom-scene hover-lift">
         <Image
           alt={copy.text.familyPhotoLabel}
-          class="for-whom-photo"
+          class="for-whom-photo hover-zoom"
           loading="lazy"
           quality={PHOTO_QUALITY_PERCENT}
           sizes="(min-width: 64rem) 34rem, 100vw"
@@ -49,12 +49,11 @@ const benefits = [
       <ul class="benefit-list">
         {benefits.map((benefit) => (
           <FeatureCard
-            isHoverable
             layout={FeatureCardLayout.ROW}
             text={benefit.text}
             title={benefit.title}
           >
-            <span class="benefit-mark" slot="visual">
+            <span class="benefit-mark hover-tilt" slot="visual">
               <CheckIcon
                 size={IconSize.MEDIUM}
                 strokeWidth={CHECK_STROKE_WIDTH_IN_PIXELS}
@@ -92,10 +91,6 @@ const benefits = [
     justify-content: center;
     translate: 0 0.125rem;
     width: 1.75rem;
-
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      transition: transform 0.25s var(--ease-standard);
-    }
   }
 
   .for-whom-body {
@@ -109,20 +104,16 @@ const benefits = [
 
   .for-whom-photo {
     aspect-ratio: 4 / 3;
-    border-radius: 1.5rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
     height: 100%;
     object-fit: cover;
     width: 100%;
   }
 
   .for-whom-scene {
+    --card-shadow: 0 0 0 0.0625rem var(--line);
+    border-radius: 1.5rem;
     display: grid;
-  }
-
-  :global([data-part='feature-card']:hover) .benefit-mark {
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      transform: rotate(-16deg) scale(1.2);
-    }
+    isolation: isolate;
+    overflow: hidden;
   }
 </style>

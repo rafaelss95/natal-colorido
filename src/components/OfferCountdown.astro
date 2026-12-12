@@ -13,9 +13,9 @@ const units = [
 ] as const;
 ---
 <PhaseContent phases={offerPhases}>
-  <span class="countdown" data-part="countdown">
+  <span class="countdown hover-group" data-part="countdown">
     <span class="countdown-label">
-      <span class="countdown-icon">
+      <span class="countdown-icon hover-tilt">
         <TimerIcon size={IconSize.MEDIUM} />
       </span>
       {copy.text.countdownLabel}
@@ -67,10 +67,6 @@ const units = [
 
   .countdown-icon {
     display: flex;
-
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      transition: transform 0.25s var(--ease-standard);
-    }
   }
 
   .countdown-label {
@@ -101,12 +97,6 @@ const units = [
   .countdown-units {
     display: flex;
     gap: 0.25rem;
-  }
-
-  .countdown:hover .countdown-icon {
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      transform: rotate(-8deg) scale(1.12);
-    }
   }
 
   .countdown:not([hidden]) {

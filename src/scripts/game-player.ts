@@ -1,5 +1,7 @@
 import type { RegionIndex, RgbColor } from '#scripts/game-canvas.ts';
 import type { DrawingProgress } from '#scripts/game-storage.ts';
+import type { DrawingData } from '#source/drawing-data.ts';
+import { loadGameData } from '#assets/game-data.ts';
 import { requiredElement } from '#scripts/elements.ts';
 import {
   SHEET_HEIGHT_IN_PIXELS,
@@ -21,7 +23,9 @@ import {
 } from '#scripts/game-effects.ts';
 import { loadProgress, saveDrawingProgress } from '#scripts/game-storage.ts';
 import { fitSheet, onSheetTap } from '#scripts/game-view.ts';
+import { colorNameText } from '#source/color-name.ts';
 import { copy, formatCopyText } from '#source/copy.ts';
+import { shownColorNumbers } from '#source/drawing-data.ts';
 
 enum PaintMode {
   FREE = 'free',
@@ -56,7 +60,6 @@ const freeSwatchButtons = [
   ...freeSwatches.querySelectorAll<HTMLButtonElement>('[data-part="game-free-swatch"]'),
 ];
 const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-part="game-mode"]')];
-const modes = requiredElement<HTMLElement>('[data-part="game-modes"]');
 const peekButton = requiredElement<HTMLButtonElement>('[data-part="game-peek-button"]');
 const doneDialog = requiredElement<HTMLDialogElement>('[data-part="game-done"]');
 const doneSummary = requiredElement<HTMLElement>('[data-part="game-done-summary"]');
@@ -90,12 +93,7 @@ export async function openDrawing(id: string): Promise<boolean> {
   const card = document.querySelector<HTMLButtonElement>(
     `[data-part="game-drawing"][data-id="${CSS.escape(id)}"]`,
   );
-  const {
-    data: dataUrl = '',
-    ink: inkUrl = '',
-    map: mapUrl = '',
-    title: drawingTitle = '',
-  } = card?.dataset ?? {};
+  const { ink: inkUrl = '', map: mapUrl = '', title: drawingTitle = '' } = card?.dataset ?? {};
   if (card == null || paintContext == null) {
     return false;
   }
@@ -104,7 +102,7 @@ export async function openDrawing(id: string): Promise<boolean> {
   loading.hidden = false;
   sheet.style.visibility = 'hidden';
   fitSheet();
-  const drawing = await loadDrawing(id, { data: dataUrl, ink: inkUrl, map: mapUrl }, paintContext);
+  const drawing = await loadDrawing(id, { ink: inkUrl, map: mapUrl }, paintContext);
   state.drawing = drawing;
   setPeeking(false);
   fillLeftovers(drawing);
@@ -124,10 +122,7 @@ async function loadDrawing(
   urls: DrawingUrls,
   context: CanvasRenderingContext2D,
 ): Promise<PlayerDrawing> {
-  const [data, mapPixels] = await Promise.all([
-    fetch(urls.data).then(async (response) => (await response.json()) as DrawingData),
-    imagePixels(urls.map),
-  ]);
+  const [data, mapPixels] = await Promise.all([loadGameData(id), imagePixels(urls.map)]);
   await drawInk(urls.ink);
   const saved = loadProgress()[id];
   const drawing: PlayerDrawing = {
@@ -139,18 +134,10 @@ async function loadDrawing(
     image: context.createImageData(SHEET_WIDTH_IN_PIXELS, SHEET_HEIGHT_IN_PIXELS),
     numberColors: new Map(saved?.numberColors),
     regions: regionIndex(mapPixels, data.regions.length),
-    shownNumbers: new Map(),
+    shownNumbers: shownColorNumbers(data.palette, data.regions),
     since: Date.now(),
     spentInMilliseconds: saved?.spentInMilliseconds ?? 0,
   };
-  let shownCount = 0;
-  for (const entry of data.palette) {
-    if (!data.regions.some((region) => region.label != null && region.number === entry.number)) {
-      continue;
-    }
-    shownCount += 1;
-    drawing.shownNumbers.set(entry.number, shownCount);
-  }
   return drawing;
 }
 
@@ -464,7 +451,10 @@ function renderSwatches(): void {
     swatch.style.setProperty('--entry-index', String(swatches.length));
     swatch.setAttribute(
       'aria-label',
-      formatCopyText(copy.text.gameColorNameLabel, { name: entry.name, number: shownNumber }),
+      formatCopyText(copy.text.gameColorNameLabel, {
+        name: colorNameText(entry.name),
+        number: shownNumber,
+      }),
     );
     swatch.setAttribute('aria-pressed', String(entry.number === state.selectedNumber));
     swatch.toggleAttribute('data-done', isColorDone(drawing, entry.number));
@@ -486,20 +476,10 @@ function setMode(next: PaintMode): void {
   for (const button of modeButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === next));
   }
-  placeModeThumb();
   drawAll();
   renderSwatches();
   fitSheet();
   refreshSheet();
-}
-
-function placeModeThumb(): void {
-  const pressed = modeButtons.find((button) => button.getAttribute('aria-pressed') === 'true');
-  if (pressed == null) {
-    return;
-  }
-  modes.style.setProperty('--thumb-left', `${String(pressed.offsetLeft)}px`);
-  modes.style.setProperty('--thumb-width', `${String(pressed.offsetWidth)}px`);
 }
 
 function setPeeking(isPeeking: boolean): void {
@@ -734,13 +714,8 @@ fullscreenButton.addEventListener('click', () => {
   request.catch(() => null);
 });
 document.addEventListener('fullscreenchange', updateFullscreen);
-new ResizeObserver(placeModeThumb).observe(modes);
 
-type DrawingData = { palette: ReadonlyArray<PaletteEntry>; regions: ReadonlyArray<RegionData> };
-
-type DrawingUrls = { data: string; ink: string; map: string };
-
-type PaletteEntry = { color: string; name: string; number: number };
+type DrawingUrls = { ink: string; map: string };
 
 type PlayerDrawing = {
   animating: Set<number>;
@@ -751,7 +726,7 @@ type PlayerDrawing = {
   image: ImageData;
   numberColors: Map<number, number>;
   regions: RegionIndex;
-  shownNumbers: Map<number, number>;
+  shownNumbers: ReadonlyMap<number, number>;
   since: number;
   spentInMilliseconds: number;
 };
@@ -765,9 +740,5 @@ type PlayerState = {
 };
 
 type PlayerTimers = { toast: ReturnType<typeof globalThis.setTimeout> | null };
-
-type RegionData = { label: RegionLabel | null; number: number };
-
-type RegionLabel = { column: number; row: number; size: number };
 
 type SheetPoint = { column: number; reach: number; row: number };

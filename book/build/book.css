@@ -169,7 +169,7 @@
 .cover-card {
   background: var(--white);
   border-radius: 3mm;
-  box-shadow: 0 2mm 5mm rgb(0 0 0 / 0.35);
+  box-shadow: 0 1.5mm 0 rgb(0 0 0 / 0.25);
   position: absolute;
 }
 

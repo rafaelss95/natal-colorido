@@ -5,8 +5,12 @@ import { copy } from '#source/copy.ts';
 import { ebook } from '#source/ebook.ts';
 import { IconSize } from '#source/icons.ts';
 ---
-<a class="gift-link" data-part="buy-button" href={buyHref(ebook.checkoutUrl)}>
-  <span class="gift-icon">
+<a
+  class="gift-link hover-group"
+  data-part="buy-button"
+  href={buyHref(ebook.checkoutUrl)}
+>
+  <span class="gift-icon hover-tilt">
     <GiftIcon size={IconSize.MEDIUM} />
   </span>
   {copy.text.giftLinkLabel}
@@ -14,10 +18,6 @@ import { IconSize } from '#source/icons.ts';
 <style>
   .gift-icon {
     display: flex;
-
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      transition: transform 0.25s var(--ease-standard);
-    }
   }
 
   .gift-link {
@@ -39,12 +39,6 @@ import { IconSize } from '#source/icons.ts';
 
     @media (hover: none) {
       color: var(--pine-ink);
-    }
-  }
-
-  .gift-link:hover .gift-icon {
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      transform: rotate(-8deg) scale(1.12);
     }
   }
 

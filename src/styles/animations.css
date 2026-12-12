@@ -1,4 +1,79 @@
-.reveal {
+.hover-group:hover .hover-tilt {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    rotate: -8deg;
+    scale: 1.12;
+  }
+}
+
+.hover-lift.reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      box-shadow 0.25s var(--ease-standard),
+      opacity 0.6s var(--ease-out) var(--reveal-delay, 0s),
+      transform 0.6s var(--ease-out) var(--reveal-delay, 0s),
+      translate 0.25s var(--ease-standard);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition:
+      box-shadow 0.25s var(--ease-standard),
+      opacity 0.6s var(--ease-out) var(--reveal-delay, 0s);
+  }
+}
+
+.hover-lift:hover {
+  @media (hover: hover) {
+    box-shadow:
+      var(--card-shadow, 0 0 transparent),
+      0 1.125rem 1.875rem -1.125rem rgb(0 0 0 / 50%);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    translate: 0 -0.375rem;
+  }
+
+  @media (hover: none) {
+    box-shadow: var(--card-shadow, 0 0 transparent);
+  }
+}
+
+.hover-lift:hover .hover-zoom {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    scale: 1.04;
+  }
+}
+
+.hover-lift:not(.reveal) {
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      box-shadow 0.25s var(--ease-standard),
+      translate 0.25s var(--ease-standard);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: box-shadow 0.25s var(--ease-standard);
+  }
+}
+
+.hover-lift:not(:hover) {
+  box-shadow: var(--card-shadow, 0 0 transparent);
+}
+
+.hover-tilt {
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      rotate 0.25s var(--ease-standard),
+      scale 0.25s var(--ease-standard);
+  }
+}
+
+.hover-zoom {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: scale 0.45s var(--ease-out);
+  }
+}
+
+.reveal:not(.hover-lift) {
   @media (prefers-reduced-motion: no-preference) {
     transition:
       opacity 0.6s var(--ease-out) var(--reveal-delay, 0s),

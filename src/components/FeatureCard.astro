@@ -1,21 +1,17 @@
 ---
 import type { FeatureCardLayout } from '#source/feature-card-layout.ts';
 
-type Props = {
-  isHoverable?: boolean;
-  layout: FeatureCardLayout;
-  text: string;
-  title: string;
-};
+type Props = { layout: FeatureCardLayout; text: string; title: string };
 
-const { isHoverable = false, layout, text, title } = Astro.props;
+const { layout, text, title } = Astro.props;
 ---
 <li
   class:list={[
     'feature-card',
-    'reveal',
     `feature-card-${layout}`,
-    { 'feature-card-hoverable': isHoverable },
+    'hover-group',
+    'hover-lift',
+    'reveal',
   ]}
   data-part="feature-card"
 >
@@ -28,9 +24,9 @@ const { isHoverable = false, layout, text, title } = Astro.props;
 </li>
 <style>
   .feature-card {
+    --card-shadow: 0 0 0 0.0625rem var(--line);
     background-color: var(--card-background);
     border-radius: 1rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
     padding: 1.25rem;
   }
 
@@ -53,24 +49,6 @@ const { isHoverable = false, layout, text, title } = Astro.props;
 
   .feature-card-column .feature-card-text {
     min-height: 2lh;
-  }
-
-  .feature-card-hoverable[data-visible] {
-    @media (hover: hover) {
-      transition:
-        opacity 0.6s var(--ease-out) var(--reveal-delay, 0s),
-        transform 0.25s var(--ease-standard),
-        box-shadow 0.25s var(--ease-standard);
-    }
-  }
-
-  .feature-card-hoverable[data-visible]:hover {
-    @media (hover: hover) {
-      box-shadow:
-        0 0 0 0.0625rem var(--line),
-        0 1.125rem 1.875rem -1.125rem rgb(0 0 0 / 50%);
-      transform: translateY(-0.375rem);
-    }
   }
 
   .feature-card-row {

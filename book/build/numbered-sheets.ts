@@ -3,10 +3,11 @@ import type { DrawingAnalysis } from '#build/drawing-analysis.ts';
 import { artUrl, colorVariant, solvedUrl, thumbnailUrl } from '#build/book-assets.ts';
 import { pagedGrid, pageFooterHtml } from '#build/book-sheets.ts';
 import { copyHtml, escapeHtml } from '#build/html-text.ts';
-import { legendNumbers } from '#build/legend-numbers.ts';
 import { logoHtml } from '#build/logo.ts';
 import { coverStarsSvg, drawingViewBox } from '#build/shared-sheets.ts';
+import { colorNameText } from '#source/color-name.ts';
 import { bookCopy } from '#source/copy.ts';
+import { shownColorNumbers } from '#source/drawing-data.ts';
 import { gameDrawings } from '#source/game-library.ts';
 
 const ANSWERS_PAGE_DRAWING_COUNT = 12;
@@ -92,7 +93,7 @@ export function numberedPageSheets(
 }
 
 function labelsSvg({ palette, regions }: DrawingAnalysis): string {
-  const shownNumbers = legendNumbers(palette, regions);
+  const shownNumbers = shownColorNumbers(palette, regions);
   const labels: string[] = [];
   for (const { label, number } of regions) {
     const shownNumber = shownNumbers.get(number);
@@ -108,7 +109,7 @@ function labelsSvg({ palette, regions }: DrawingAnalysis): string {
 }
 
 function legendHtml({ palette, regions }: DrawingAnalysis): string {
-  const shownNumbers = legendNumbers(palette, regions);
+  const shownNumbers = shownColorNumbers(palette, regions);
   const items: string[] = [];
   for (const { color, name, number } of palette) {
     const shownNumber = shownNumbers.get(number);
@@ -116,7 +117,7 @@ function legendHtml({ palette, regions }: DrawingAnalysis): string {
       continue;
     }
     items.push(
-      `<div class="legend-item"><div class="legend-dot" data-color="${color.replace(hexPrefixPattern, '')}"><span>${String(shownNumber)}</span></div><p class="legend-name">${escapeHtml(name)}</p></div>`,
+      `<div class="legend-item"><div class="legend-dot" data-color="${color.replace(hexPrefixPattern, '')}"><span>${String(shownNumber)}</span></div><p class="legend-name">${escapeHtml(colorNameText(name))}</p></div>`,
     );
   }
   return items.join('');

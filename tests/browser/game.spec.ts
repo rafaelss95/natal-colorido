@@ -5,6 +5,7 @@ import { DrawingLevel, GAME_PATH, gameDrawings } from '#source/game-library.ts';
 import { screenAccessibilityViolations } from '#tests/browser/accessibility-steps.ts';
 import { ColorScheme } from '#tests/browser/color-scheme.ts';
 import { paintNextPart, paintWholeDrawing } from '#tests/browser/game-steps.ts';
+import { securityViolations } from '#tests/browser/security-steps.ts';
 
 const THUMBNAIL_SHAPE_RATIO = 1.25;
 const simpleDrawingCount = gameDrawings.filter(({ level }) => level === DrawingLevel.SIMPLE).length;
@@ -93,12 +94,19 @@ test('the free mode offers every paint and an eraser', async ({ page }) => {
   await expect(page.getByRole('button', { name: copy.text.gamePeek })).toBeHidden();
 });
 
-test('icon buttons on the stage carry tooltips', async ({ page }) => {
+test('icon buttons on the stage carry tooltips that explain a disabled button', async ({
+  page,
+}) => {
   await page.goto(`${GAME_PATH}#rubi`);
   await expect(page.getByRole('button', { name: copy.text.gameZoomIn })).toHaveAttribute(
     'data-tooltip',
     copy.text.gameZoomIn,
   );
+  await expect(page.getByRole('button', { name: copy.text.gameZoomOut })).toHaveAttribute(
+    'data-tooltip',
+    copy.text.gameZoomFitHint,
+  );
+  await page.getByRole('button', { name: copy.text.gameZoomIn }).click();
   await expect(page.getByRole('button', { name: copy.text.gameZoomOut })).toHaveAttribute(
     'data-tooltip',
     copy.text.gameZoomOut,
@@ -120,12 +128,7 @@ test('the library and a drawing pass the accessibility checks in the dark theme'
 });
 
 test('the game runs within its content security policy', async ({ page }) => {
-  const violations: string[] = [];
-  page.on('console', (message) => {
-    if (message.text().includes('Content Security Policy')) {
-      violations.push(message.text());
-    }
-  });
+  const violations = securityViolations(page);
   await page.goto(GAME_PATH);
   await page.getByRole('button', { name: copy.text.drawingRubi }).click();
   await expect(page.getByRole('heading', { name: copy.text.drawingRubi })).toBeVisible();

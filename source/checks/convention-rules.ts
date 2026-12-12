@@ -1,4 +1,5 @@
 import typescript from 'typescript';
+import { isExit } from '#source/checks/syntax-tree.ts';
 
 const ABBREVIATED_LIMIT_WORDS = new Set<string>(['max', 'min']);
 const MINIMUM_SPREAD_COUNT = 2;
@@ -135,18 +136,6 @@ function isEqualityOperator(kind: typescript.SyntaxKind): boolean {
     kind === typescript.SyntaxKind.EqualsEqualsToken ||
     kind === typescript.SyntaxKind.ExclamationEqualsEqualsToken ||
     kind === typescript.SyntaxKind.ExclamationEqualsToken
-  );
-}
-
-function isExit(statement: typescript.Statement): boolean {
-  if (typescript.isBlock(statement)) {
-    return statement.statements.length > 0 && statement.statements.every((entry) => isExit(entry));
-  }
-  return (
-    typescript.isBreakStatement(statement) ||
-    typescript.isContinueStatement(statement) ||
-    typescript.isReturnStatement(statement) ||
-    typescript.isThrowStatement(statement)
   );
 }
 

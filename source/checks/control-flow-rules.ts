@@ -1,4 +1,5 @@
 import typescript from 'typescript';
+import { isExit } from '#source/checks/syntax-tree.ts';
 
 const minimumChainLength = 2;
 
@@ -112,18 +113,6 @@ function ifStatementProblems(
 
 function isComparableLiteral(expression: typescript.Expression): boolean {
   return typescript.isStringLiteral(expression) || typescript.isNumericLiteral(expression);
-}
-
-function isExit(statement: typescript.Statement): boolean {
-  if (typescript.isBlock(statement)) {
-    return statement.statements.every((entry) => isExit(entry));
-  }
-  return (
-    typescript.isBreakStatement(statement) ||
-    typescript.isContinueStatement(statement) ||
-    typescript.isReturnStatement(statement) ||
-    typescript.isThrowStatement(statement)
-  );
 }
 
 function isGuard(statement: typescript.Statement): boolean {

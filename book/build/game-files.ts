@@ -3,10 +3,8 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 import type { DrawingAnalysis } from '#build/drawing-analysis.ts';
 import type { RasterImage } from '#build/raster-image.ts';
-import { labeledColorCount } from '#build/drawing-analysis.ts';
-import { gameDataJson } from '#build/game-data.ts';
+import { gameDataModule } from '#build/game-data.ts';
 import { rasterSharp, writePng } from '#build/image-files.ts';
-import { formatJson } from '#build/json-text.ts';
 import { createRasterImage } from '#build/raster-image.ts';
 import { regionMapImage } from '#build/region-map.ts';
 import { grayscale, renderPage, whiteBackground } from '#build/svg-raster.ts';
@@ -26,16 +24,6 @@ const THUMBNAIL_WEBP_QUALITY = 78;
 const inkFrame = { height: 1350, width: 1080 } as const;
 const thumbnailFrame = { height: 300, width: 240 } as const;
 
-export function writeColorCounts(
-  analyses: ReadonlyMap<string, DrawingAnalysis>,
-  gameFolder: string,
-): void {
-  const counts = Object.fromEntries(
-    Array.from(analyses, ([drawingId, analysis]) => [drawingId, labeledColorCount(analysis)]),
-  );
-  writeFileSync(join(gameFolder, 'color-counts.json'), formatJson(counts));
-}
-
 export async function writeGameFiles({
   analysis,
   artFolder,
@@ -43,7 +31,7 @@ export async function writeGameFiles({
   gameFolder,
   thumbnailPath,
 }: GameFileSources): Promise<void> {
-  writeFileSync(join(gameFolder, `${drawingId}.json`), formatJson(gameDataJson(analysis)));
+  writeFileSync(join(gameFolder, `${drawingId}.ts`), gameDataModule(analysis));
   await writePng(
     regionMapImage(analysis.identifiers, analysis.size),
     join(gameFolder, `${drawingId}-map.png`),

@@ -18,7 +18,7 @@ const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
       eyebrow={copy.text.navigationQuestions}
       title={copy.text.faqTitle}
     />
-    <div class="faq-list reveal">
+    <div class="faq-list hover-lift reveal">
       <FaqItem isOpen question={copy.text.faqFormatQuestion}>
         {copy.text.faqFormatAnswer}
       </FaqItem>
@@ -105,9 +105,9 @@ const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
   }
 
   .faq-list {
+    --card-shadow: 0 0 0 0.0625rem var(--line);
     background-color: var(--card-background);
     border-radius: 1rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
     overflow: hidden;
   }
 

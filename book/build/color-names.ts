@@ -1,49 +1,44 @@
 import type { RgbColor } from '#build/rgb-color.ts';
 import { labDistance } from '#build/lab-color.ts';
 import { parseHexColor } from '#build/rgb-color.ts';
-import { bookCopy } from '#source/copy.ts';
+import { ColorName } from '#source/color-name.ts';
 
 const namedColors = [
-  { hex: '#f7c42a', name: bookCopy.text.bookColorYellow },
-  { hex: '#fde27a', name: bookCopy.text.bookColorLightYellow },
-  { hex: '#3d8fd6', name: bookCopy.text.bookColorBlue },
-  { hex: '#a9d3ee', name: bookCopy.text.bookColorLightBlue },
-  { hex: '#2c3e6b', name: bookCopy.text.bookColorDarkBlue },
-  { hex: '#e8c497', name: bookCopy.text.bookColorBeige },
-  { hex: '#aab4c0', name: bookCopy.text.bookColorGray },
-  { hex: '#e4e9ef', name: bookCopy.text.bookColorLightGray },
-  { hex: '#5b6573', name: bookCopy.text.bookColorDarkGray },
-  { hex: '#f6e2c2', name: bookCopy.text.bookColorCream },
-  { hex: '#df9d0b', name: bookCopy.text.bookColorGold },
-  { hex: '#f6891f', name: bookCopy.text.bookColorOrange },
-  { hex: '#d4b3ff', name: bookCopy.text.bookColorLilac },
-  { hex: '#8a5428', name: bookCopy.text.bookColorBrown },
-  { hex: '#b67a43', name: bookCopy.text.bookColorLightBrown },
-  { hex: '#5b3417', name: bookCopy.text.bookColorDarkBrown },
-  { hex: '#f6cfaa', name: bookCopy.text.bookColorPeach },
-  { hex: '#2d3540', name: bookCopy.text.bookColorBlack },
-  { hex: '#f59aaa', name: bookCopy.text.bookColorPink },
-  { hex: '#fde3ec', name: bookCopy.text.bookColorLightPink },
-  { hex: '#8e5cc9', name: bookCopy.text.bookColorPurple },
-  { hex: '#2bb3a3', name: bookCopy.text.bookColorTurquoise },
-  { hex: '#36a13c', name: bookCopy.text.bookColorGreen },
-  { hex: '#5cc05a', name: bookCopy.text.bookColorLightGreen },
-  { hex: '#1f5c3d', name: bookCopy.text.bookColorDarkGreen },
-  { hex: '#7be0b8', name: bookCopy.text.bookColorMint },
-  { hex: '#e3262d', name: bookCopy.text.bookColorRed },
-  { hex: '#9c3f2c', name: bookCopy.text.bookColorDarkRed },
+  { hex: '#f7c42a', name: ColorName.YELLOW },
+  { hex: '#fde27a', name: ColorName.LIGHT_YELLOW },
+  { hex: '#3d8fd6', name: ColorName.BLUE },
+  { hex: '#a9d3ee', name: ColorName.LIGHT_BLUE },
+  { hex: '#2c3e6b', name: ColorName.DARK_BLUE },
+  { hex: '#e8c497', name: ColorName.BEIGE },
+  { hex: '#aab4c0', name: ColorName.GRAY },
+  { hex: '#e4e9ef', name: ColorName.LIGHT_GRAY },
+  { hex: '#5b6573', name: ColorName.DARK_GRAY },
+  { hex: '#f6e2c2', name: ColorName.CREAM },
+  { hex: '#df9d0b', name: ColorName.GOLD },
+  { hex: '#f6891f', name: ColorName.ORANGE },
+  { hex: '#d4b3ff', name: ColorName.LILAC },
+  { hex: '#8a5428', name: ColorName.BROWN },
+  { hex: '#b67a43', name: ColorName.LIGHT_BROWN },
+  { hex: '#5b3417', name: ColorName.DARK_BROWN },
+  { hex: '#f6cfaa', name: ColorName.PEACH },
+  { hex: '#2d3540', name: ColorName.BLACK },
+  { hex: '#f59aaa', name: ColorName.PINK },
+  { hex: '#fde3ec', name: ColorName.LIGHT_PINK },
+  { hex: '#8e5cc9', name: ColorName.PURPLE },
+  { hex: '#2bb3a3', name: ColorName.TURQUOISE },
+  { hex: '#36a13c', name: ColorName.GREEN },
+  { hex: '#5cc05a', name: ColorName.LIGHT_GREEN },
+  { hex: '#1f5c3d', name: ColorName.DARK_GREEN },
+  { hex: '#7be0b8', name: ColorName.MINT },
+  { hex: '#e3262d', name: ColorName.RED },
+  { hex: '#9c3f2c', name: ColorName.DARK_RED },
 ] as const;
 const namedColorValues = namedColors.map(({ hex, name }) => ({ color: parseHexColor(hex), name }));
 
-export function nearestColorName(color: RgbColor): string {
-  let nearestName = '';
-  let nearestDistance = Infinity;
-  for (const { color: candidate, name } of namedColorValues) {
-    const distance = labDistance(color, candidate);
-    if (distance < nearestDistance) {
-      nearestDistance = distance;
-      nearestName = name;
-    }
-  }
-  return nearestName;
+export function nearestColorName(color: RgbColor): ColorName {
+  return namedColorValues.reduce((accumulator, candidate) =>
+    labDistance(color, candidate.color) < labDistance(color, accumulator.color)
+      ? candidate
+      : accumulator,
+  ).name;
 }

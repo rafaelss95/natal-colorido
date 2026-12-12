@@ -13,6 +13,10 @@ const breakpointRanges = new Map<string, WidthRange>([
   ['--tablet-screen', { maximum: OPEN_RANGE_END, minimum: 40 }],
 ]);
 const excludedAtRuleNames = new Set<string>(['font-face', 'keyframes']);
+const layoutContexts = new Map<string, LayoutContext>([
+  ['--card-layout', { range: { maximum: OPEN_RANGE_END, minimum: 48 }, value: 'card' }],
+  ['--stacked-layout', { range: { maximum: OPEN_RANGE_END, minimum: 0 }, value: 'stacked' }],
+]);
 const fullRange: WidthRange = { maximum: OPEN_RANGE_END, minimum: 0 };
 const shorthandPrefixes = [
   ['animation-', 'animation'],
@@ -122,7 +126,11 @@ function mediaContext(conditions: ReadonlyArray<string>): MediaContext {
   for (const condition of conditions) {
     for (const part of condition.split(/\band\b/u)) {
       const text = part.trim().replaceAll(/^\(+|\)+$/gu, '');
-      const breakpoint = breakpointRanges.get(text);
+      const layout = layoutContexts.get(text);
+      const breakpoint = layout?.range ?? breakpointRanges.get(text);
+      if (layout != null) {
+        features.set('layout', layout.value);
+      }
       if (breakpoint != null) {
         range = {
           maximum: Math.min(range.maximum, breakpoint.maximum),
@@ -234,6 +242,8 @@ function styledDeclarations(root: Container): ReadonlyArray<StyledDeclaration> {
   });
   return declarations;
 }
+
+type LayoutContext = { range: WidthRange; value: string };
 
 type MediaContext = { features: ReadonlyMap<string, string>; range: WidthRange };
 

@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 
 const POSTER_FILE_NAME = 'paint-by-number-poster.jpg';
 
-export function artUrl({ artFolder }: BookAssets, name: string): string {
+export function artUrl({ artFolder }: Pick<BookAssets, 'artFolder'>, name: string): string {
   return pathToFileURL(join(artFolder, `${name}.svg`)).href;
 }
 

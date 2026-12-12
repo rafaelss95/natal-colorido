@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { gameFiles } from '#assets/game-files.ts';
 import BuyButton from '#components/BuyButton.astro';
 import CloseIcon from '#components/icons/CloseIcon.astro';
+import OfferCountdown from '#components/OfferCountdown.astro';
 import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image.ts';
 import { ButtonVariant } from '#source/button-variant.ts';
 import { copy, formatCopyText } from '#source/copy.ts';
@@ -49,11 +50,12 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
         </h2>
         <p class="exit-offer-description">{copy.text.exitOfferText}</p>
       </div>
+      <OfferCountdown />
       <div class="exit-offer-actions">
-        <BuyButton variant={ButtonVariant.COMPACT} />
-        <a class="exit-offer-book" data-part="exit-offer-book" href="/#oferta">
+        <a class="exit-offer-book" data-part="exit-offer-book" href="/#livro">
           {copy.text.exitOfferBookLabel}
         </a>
+        <BuyButton variant={ButtonVariant.COMPACT} />
       </div>
     </div>
     <button
@@ -90,6 +92,7 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
+    justify-content: space-between;
   }
 
   .exit-offer-art {
@@ -218,7 +221,7 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
   }
 
   .exit-offer::backdrop {
-    background-color: color-mix(in oklab, var(--pine-dark) 70%, transparent);
+    background-color: var(--backdrop);
   }
 
   .exit-offer[open] {

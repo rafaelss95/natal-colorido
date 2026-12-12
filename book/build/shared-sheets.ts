@@ -144,11 +144,15 @@ export function adventSheet(assets: BookAssets): string {
 export function castSheet(assets: BookAssets): string {
   const members = castMembers.map(
     ({ drawingId, name, role }) =>
-      `<div class="cast-member"><div class="cast-portrait" data-portrait="${drawingId}"><img alt="" src="${artUrl(assets, colorVariant(drawingId))}"></div><p class="cast-name">${escapeHtml(name)}</p><p class="cast-role">${escapeHtml(role)}</p></div>`,
+      `<div class="cast-member">${castPortraitHtml(assets, drawingId)}<p class="cast-name">${escapeHtml(name)}</p><p class="cast-role">${escapeHtml(role)}</p></div>`,
   );
   const bookCastTitleHtml = escapeHtml(bookCopy.text.bookCastTitle);
   const bookCastIntroHtml = escapeHtml(bookCopy.text.bookCastIntro);
   return `<section class="sheet text-sheet"><h2 class="page-heading">${bookCastTitleHtml}</h2><p class="intro-small">${bookCastIntroHtml}</p><div class="cast-grid">${members.join('')}</div></section>`;
+}
+
+export function castPortraitHtml(assets: Pick<BookAssets, 'artFolder'>, drawingId: string): string {
+  return `<div class="cast-portrait" data-portrait="${drawingId}"><img alt="" src="${artUrl(assets, colorVariant(drawingId))}"></div>`;
 }
 
 export function castStyles(): string {
@@ -178,11 +182,7 @@ export function closingSheet(assets: BookAssets): string {
 }
 
 export function coverStarsSvg(stars: ReadonlyArray<CoverStar>): string {
-  const shapes = stars.map(
-    ({ column, radius, row }) =>
-      `<path class="cover-star" d="${starPath(column, row, radius, radius * COVER_STAR_INNER_RATIO)}"/>`,
-  );
-  return `<svg class="cover-stars" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg">${shapes.join('')}<ellipse class="cover-hill" cx="105" cy="330" rx="190" ry="90"/></svg>`;
+  return `<svg class="cover-stars" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg">${starShapesSvg(stars, 'cover-star')}<ellipse class="cover-hill" cx="105" cy="330" rx="190" ry="90"/></svg>`;
 }
 
 export function indexSheets(assets: BookAssets): string {
@@ -208,6 +208,15 @@ export function ownerSheet(assets: BookAssets): string {
     artUrl(assets, 'bonus-owner'),
     ownerTexts.map((text) => overlayText(text)),
   );
+}
+
+export function starShapesSvg(stars: ReadonlyArray<CoverStar>, className: string): string {
+  return stars
+    .map(
+      ({ column, radius, row }) =>
+        `<path class="${className}" d="${starPath(column, row, radius, radius * COVER_STAR_INNER_RATIO)}"/>`,
+    )
+    .join('');
 }
 
 function bonusSheet(artSource: string, texts: ReadonlyArray<string>): string {

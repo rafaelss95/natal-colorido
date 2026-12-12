@@ -5,7 +5,7 @@ import type { BookAssets } from '#build/book-assets.ts';
 import type { DrawingAnalysis } from '#build/drawing-analysis.ts';
 import { bookDocument, numberedBookDocument } from '#build/book-document.ts';
 import { analyzeDrawing } from '#build/drawing-analysis.ts';
-import { writeColorCounts, writeGameFiles } from '#build/game-files.ts';
+import { writeGameFiles } from '#build/game-files.ts';
 import { printDocuments } from '#build/pdf-printer.ts';
 import { writeSolvedImage, writeThumbnails } from '#build/print-images.ts';
 import { writeSiteImages } from '#build/site-images.ts';
@@ -44,7 +44,6 @@ async function analyzeDrawings(assets: BookAssets): Promise<ReadonlyMap<string, 
     });
     await writeSolvedImage(analysis, line, join(assets.solvedFolder, `${id}.jpg`));
   }
-  writeColorCounts(analyses, gameFolder);
   return analyses;
 }
 

@@ -1,16 +1,18 @@
-import { requiredElement, setText } from '#scripts/elements.ts';
+import { setText } from '#scripts/elements.ts';
 import { christmasClock } from '#source/christmas-clock.ts';
 
 const COUNTDOWN_INTERVAL_IN_MILLISECONDS = 1000;
 const TWO_DIGIT_LENGTH = 2;
-const countdown = requiredElement<HTMLElement>('[data-part="countdown"]');
+const countdowns = [...document.querySelectorAll<HTMLElement>('[data-part="countdown"]')];
 const countdownDigits = [
   ...document.querySelectorAll<HTMLElement>('[data-part="countdown-digit"]'),
 ];
 
 function renderCountdown(): void {
   const clock = christmasClock(new Date());
-  countdown.hidden = !clock.isInSeason || clock.isChristmas;
+  for (const countdown of countdowns) {
+    countdown.hidden = !clock.isInSeason || clock.isChristmas;
+  }
   const values: Readonly<Record<string, number>> = clock.remaining;
   for (const digit of countdownDigits) {
     const value = values[digit.dataset.unit ?? ''] ?? 0;

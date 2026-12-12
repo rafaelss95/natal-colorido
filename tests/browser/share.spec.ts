@@ -1,9 +1,17 @@
+import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy.ts';
 
 const COPIED_DURATION_IN_MILLISECONDS = 2000;
 
 test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
+
+async function copyLink(page: Page): Promise<Locator> {
+  const copyButton = page.getByRole('button', { name: copy.text.shareCopyLabel });
+  await copyButton.click();
+  await expect(copyButton).toHaveAttribute('data-tooltip-shown', '');
+  return copyButton;
+}
 
 test('the WhatsApp button opens WhatsApp with the message and the site address', async ({
   page,
@@ -19,9 +27,7 @@ test('the WhatsApp button opens WhatsApp with the message and the site address',
 
 test('the copy button copies the link and says so in a tooltip', async ({ page }) => {
   await page.goto('/');
-  const copyButton = page.getByRole('button', { name: copy.text.shareCopyLabel });
-  await copyButton.click();
-  await expect(copyButton).toHaveAttribute('data-tooltip-shown', '');
+  const copyButton = await copyLink(page);
   await expect(page.getByText(copy.text.shareCopied, { exact: true })).toHaveCount(1);
   await expect(page.getByText(copy.text.shareLabel, { exact: true })).toBeVisible();
   await expect(copyButton).not.toHaveAttribute('data-tooltip-shown');
@@ -32,9 +38,7 @@ test('the copy tooltip stays hidden after the copied message until the pointer l
 }) => {
   await page.clock.install();
   await page.goto('/');
-  const copyButton = page.getByRole('button', { name: copy.text.shareCopyLabel });
-  await copyButton.click();
-  await expect(copyButton).toHaveAttribute('data-tooltip-shown', '');
+  const copyButton = await copyLink(page);
   await page.clock.fastForward(COPIED_DURATION_IN_MILLISECONDS);
   await expect(copyButton).toHaveAttribute('data-tooltip-dismissed', '');
   await expect
@@ -46,9 +50,7 @@ test('the copy tooltip stays hidden after the copied message until the pointer l
 
 test('pointing at another button hides the copied message', async ({ page }) => {
   await page.goto('/');
-  const copyButton = page.getByRole('button', { name: copy.text.shareCopyLabel });
-  await copyButton.click();
-  await expect(copyButton).toHaveAttribute('data-tooltip-shown', '');
+  const copyButton = await copyLink(page);
   await page.getByRole('link', { name: copy.text.shareWhatsAppLabel }).hover();
   await expect(copyButton).not.toHaveAttribute('data-tooltip-shown');
 });

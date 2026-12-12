@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { gameFiles } from '#assets/game-files.ts';
+import SiteFooter from '#components/SiteFooter.astro';
 import ArrowRightIcon from '#components/icons/ArrowRightIcon.astro';
 import CheckIcon from '#components/icons/CheckIcon.astro';
 import DownloadIcon from '#components/icons/DownloadIcon.astro';
@@ -86,7 +87,6 @@ import { IconSize } from '#source/icons.ts';
           >
             <button
               class="drawing"
-              data-data={files.data}
               data-id={drawing.id}
               data-ink={files.ink}
               data-map={files.map}
@@ -120,7 +120,7 @@ import { IconSize } from '#source/icons.ts';
                   )}
                 </span>
                 {formatCopyText(copy.text.gameColorCount, {
-                  count: drawing.colorCount,
+                  count: files.colorCount,
                 })}
               </span>
               <span class="drawing-progress">
@@ -155,6 +155,7 @@ import { IconSize } from '#source/icons.ts';
       </li>
     </ul>
   </div>
+  <SiteFooter />
 </section>
 <style>
   .badge {

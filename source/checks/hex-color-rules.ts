@@ -3,6 +3,7 @@ import { isAstroFile, isTypeScriptSourceFile, relativePath } from '#source/check
 
 const allowedHexLinePatterns = [/name="theme-color"/u, /type="color"/u] as const;
 const checkedRootNames = new Set<string>(['source', 'src']);
+const drawingDataFolder = 'src/assets/game/';
 const hexColorPattern = /#[0-9a-f]{3,8}\b/iu;
 
 export function hexColorProblems(
@@ -33,5 +34,8 @@ function isAllowedHexLine(path: string, line: string): boolean {
 
 function isHexCheckedFile(path: string): boolean {
   const [rootName = ''] = path.split('/');
-  return checkedRootNames.has(rootName) && (isTypeScriptSourceFile(path) || isAstroFile(path));
+  if (!checkedRootNames.has(rootName) || path.startsWith(drawingDataFolder)) {
+    return false;
+  }
+  return isTypeScriptSourceFile(path) || isAstroFile(path);
 }

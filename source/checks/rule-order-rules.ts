@@ -1,6 +1,5 @@
-import { matchingBrace, readUntilBraceOrSemicolon } from '#source/checks/css-text.ts';
+import { matchingBrace, readUntilBraceOrSemicolon, skipGap } from '#source/checks/css-text.ts';
 
-const COMMENT_MARK_LENGTH = 2;
 const conditionalAtRulePattern = /^@(?:container|media|supports)\b/u;
 const digitsPattern = /^\d+$/u;
 
@@ -82,22 +81,6 @@ function naturalOrder(one: string, other: string): number {
     return oneChunk < otherChunk ? -1 : 1;
   }
   return oneChunks.length === otherChunks.length ? 0 : -1;
-}
-
-function skipGap(text: string, index: number, end: number): number {
-  let cursor = index;
-  while (cursor < end) {
-    if (/\s/u.test(text.charAt(cursor))) {
-      cursor += 1;
-      continue;
-    }
-    if (!text.startsWith('/*', cursor)) {
-      break;
-    }
-    const commentEnd = text.indexOf('*/', cursor + COMMENT_MARK_LENGTH);
-    cursor = commentEnd === -1 ? end : commentEnd + COMMENT_MARK_LENGTH;
-  }
-  return cursor;
 }
 
 function statementProblems(

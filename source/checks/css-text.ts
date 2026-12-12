@@ -67,6 +67,22 @@ export function readUntilBraceOrSemicolon(text: string, index: number, end: numb
   return end;
 }
 
+export function skipGap(text: string, index: number, end: number): number {
+  let cursor = index;
+  while (cursor < end) {
+    if (/\s/u.test(text.charAt(cursor))) {
+      cursor += 1;
+      continue;
+    }
+    if (!text.startsWith('/*', cursor)) {
+      break;
+    }
+    const commentEnd = text.indexOf('*/', cursor + COMMENT_MARK_LENGTH);
+    cursor = commentEnd === -1 ? end : commentEnd + COMMENT_MARK_LENGTH;
+  }
+  return cursor;
+}
+
 export function withoutComments(text: string): string {
   return text.replaceAll(/\/\*[\s\S]*?\*\//gu, ' ');
 }

@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { buildPalette } from '#build/palette.ts';
-import { bookCopy } from '#source/copy.ts';
+import { ColorName } from '#source/color-name.ts';
 
 const BLACK_INDEX = 11;
 const DARK_BLUE_INDEX = 7;
@@ -24,7 +24,7 @@ const distinctColors = [
   { blue: 192, green: 180, red: 170 },
 ] as const;
 
-test('groups close colors, orders them by hue and names them in Portuguese', () => {
+test('groups close colors, orders them by hue and names each one', () => {
   const palette = buildPalette([
     { area: 40, color: darkerRed, isBlank: false },
     { area: 90, color: red, isBlank: false },
@@ -32,8 +32,8 @@ test('groups close colors, orders them by hue and names them in Portuguese', () 
     { area: 500, color: white, isBlank: true },
   ]);
   expect(palette.entries).toEqual([
-    { color: '#3d8fd6', name: bookCopy.text.bookColorBlue, number: 1 },
-    { color: '#e3262d', name: bookCopy.text.bookColorRed, number: 2 },
+    { color: '#3d8fd6', name: ColorName.BLUE, number: 1 },
+    { color: '#e3262d', name: ColorName.RED, number: 2 },
   ]);
   expect(palette.regionNumbers.map((number) => ({ number }))).toEqual([
     { number: 2 },
@@ -48,18 +48,18 @@ test('merges the closest pair into the larger color until twelve colors remain',
     distinctColors.map((color, index) => ({ area: index + 1, color, isBlank: false })),
   );
   expect(palette.entries).toEqual([
-    { color: '#8a5428', name: bookCopy.text.bookColorBrown, number: 1 },
-    { color: '#f6891f', name: bookCopy.text.bookColorOrange, number: 2 },
-    { color: '#f7c42a', name: bookCopy.text.bookColorYellow, number: 3 },
-    { color: '#36a13c', name: bookCopy.text.bookColorGreen, number: 4 },
-    { color: '#1f5c3d', name: bookCopy.text.bookColorDarkGreen, number: 5 },
-    { color: '#2bb3a3', name: bookCopy.text.bookColorTurquoise, number: 6 },
-    { color: '#3d8fd6', name: bookCopy.text.bookColorBlue, number: 7 },
-    { color: '#2d3540', name: bookCopy.text.bookColorBlack, number: 8 },
-    { color: '#8e5cc9', name: bookCopy.text.bookColorPurple, number: 9 },
-    { color: '#f59aaa', name: bookCopy.text.bookColorPink, number: 10 },
-    { color: '#e3262d', name: bookCopy.text.bookColorRed, number: 11 },
-    { color: '#aab4c0', name: bookCopy.text.bookColorGray, number: 12 },
+    { color: '#8a5428', name: ColorName.BROWN, number: 1 },
+    { color: '#f6891f', name: ColorName.ORANGE, number: 2 },
+    { color: '#f7c42a', name: ColorName.YELLOW, number: 3 },
+    { color: '#36a13c', name: ColorName.GREEN, number: 4 },
+    { color: '#1f5c3d', name: ColorName.DARK_GREEN, number: 5 },
+    { color: '#2bb3a3', name: ColorName.TURQUOISE, number: 6 },
+    { color: '#3d8fd6', name: ColorName.BLUE, number: 7 },
+    { color: '#2d3540', name: ColorName.BLACK, number: 8 },
+    { color: '#8e5cc9', name: ColorName.PURPLE, number: 9 },
+    { color: '#f59aaa', name: ColorName.PINK, number: 10 },
+    { color: '#e3262d', name: ColorName.RED, number: 11 },
+    { color: '#aab4c0', name: ColorName.GRAY, number: 12 },
   ]);
   expect({ number: palette.regionNumbers[DARK_BLUE_INDEX] }).toEqual({
     number: palette.regionNumbers[BLACK_INDEX],
@@ -70,7 +70,5 @@ test('rounds a mean channel half to even when it writes the hex color', () => {
   const palette = buildPalette([
     { area: 1, color: { blue: 44.5, green: 38.5, red: 226.5 }, isBlank: false },
   ]);
-  expect(palette.entries).toEqual([
-    { color: '#e2262c', name: bookCopy.text.bookColorRed, number: 1 },
-  ]);
+  expect(palette.entries).toEqual([{ color: '#e2262c', name: ColorName.RED, number: 1 }]);
 });

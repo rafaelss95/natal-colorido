@@ -14,15 +14,17 @@ const { image, variant } = Astro.props;
 ---
 <div aria-hidden="true" class="float">
   <div class:list={['float-card', `float-card-${variant}`]}>
-    <Image
-      alt=""
-      class="art"
-      loading="lazy"
-      quality={ART_IMAGE_QUALITY_PERCENT}
-      sizes={ART_CARD_SIZES}
-      src={image}
-      widths={[...ART_CARD_WIDTHS_IN_PIXELS]}
-    />
+    <div class="float-frame">
+      <Image
+        alt=""
+        class="art hover-zoom"
+        loading="lazy"
+        quality={ART_IMAGE_QUALITY_PERCENT}
+        sizes={ART_CARD_SIZES}
+        src={image}
+        widths={[...ART_CARD_WIDTHS_IN_PIXELS]}
+      />
+    </div>
   </div>
 </div>
 <style>
@@ -49,6 +51,10 @@ const { image, variant } = Astro.props;
       0 0 0 0.0625rem rgb(0 0 0 / 5%),
       0 1.25rem 1.5625rem -0.3125rem rgb(0 0 0 / 10%),
       0 0.5rem 0.625rem -0.375rem rgb(0 0 0 / 10%);
+  }
+
+  .float-frame {
+    overflow: hidden;
   }
 
   @keyframes float {

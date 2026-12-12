@@ -30,3 +30,13 @@
 .section-tint {
   background-color: color-mix(in oklab, var(--card-background) 60%, transparent);
 }
+
+:root {
+  @media (--phone-screen) {
+    --footer-height: 9.5rem;
+  }
+
+  @media (--tablet-screen) {
+    --footer-height: 6rem;
+  }
+}

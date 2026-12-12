@@ -1,4 +1,5 @@
 import { requiredElement } from '#scripts/elements.ts';
+import { copy } from '#source/copy.ts';
 
 enum GestureKind {
   PAN = 'pan',
@@ -67,8 +68,10 @@ function placeSheet(cardRatio: number, railWidth: number): void {
   const width = stage.clientWidth;
   const height = stage.clientHeight;
   const toolbarHeight = CARD_TOOLBAR_HEIGHT_IN_PIXELS * cardRatio;
+  const barRatio = layoutRatio('--bar-room-ratio', 1);
   const bottomSpace =
-    CONTROLS_SPACE_IN_PIXELS * layoutRatio('--zoom-room-ratio', 1) + TITLE_SPACE_IN_PIXELS;
+    CONTROLS_SPACE_IN_PIXELS * layoutRatio('--zoom-room-ratio', 1) +
+    (barRatio > 0 ? TITLE_SPACE_IN_PIXELS : SHEET_PADDING_IN_PIXELS * HALF_NUMBER);
   const room = (top: number): number =>
     Math.min(
       height - top - toolbarHeight - bottomSpace,
@@ -77,7 +80,7 @@ function placeSheet(cardRatio: number, railWidth: number): void {
   let top = SHEET_PADDING_IN_PIXELS * HALF_NUMBER;
   let sheetHeight = room(top);
   const sideSpace = (width - railWidth - sheetHeight / PAGE_RATIO_NUMBER) * HALF_NUMBER;
-  if (cardRatio > 0 || sideSpace < SIDE_SPACE_IN_PIXELS) {
+  if (barRatio > 0 && (cardRatio > 0 || sideSpace < SIDE_SPACE_IN_PIXELS)) {
     top = BAR_SPACE_IN_PIXELS;
     sheetHeight = room(top);
   }
@@ -140,9 +143,14 @@ function applyView(): void {
   const frameLeft = isCardLayout ? fitted.left : 0;
   const frameTop = isCardLayout ? fitted.top : 0;
   sheet.style.transform = `translate(${pixels(view.left - frameLeft)}, ${pixels(view.top - frameTop)}) scale(${String(view.scale)})`;
-  fitButton.disabled = view.scale <= 1;
-  zoomOutButton.disabled = view.scale <= 1;
+  showZoomedOutState(fitButton, copy.text.gameZoomFit);
+  showZoomedOutState(zoomOutButton, copy.text.gameZoomOut);
   title.toggleAttribute('data-away', view.scale > 1);
+}
+
+function showZoomedOutState(button: HTMLButtonElement, label: string): void {
+  button.disabled = view.scale <= 1;
+  button.dataset.tooltip = button.disabled ? copy.text.gameZoomFitHint : label;
 }
 
 function sheetCenter(): Point {

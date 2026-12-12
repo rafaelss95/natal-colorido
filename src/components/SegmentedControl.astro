@@ -1,0 +1,163 @@
+---
+import type { SegmentedControlMode } from '#source/segmented-control.ts';
+import {
+  SegmentedControlRole,
+  SegmentedControlSize,
+  SegmentedControlWidth,
+} from '#source/segmented-control.ts';
+
+type Props = {
+  label: string;
+  modes: ReadonlyArray<SegmentedControlMode>;
+  role: SegmentedControlRole;
+  segmentPart: string;
+  selectedMode: string;
+  size: SegmentedControlSize;
+  width: SegmentedControlWidth;
+};
+
+const { label, modes, role, segmentPart, selectedMode, size, width } =
+  Astro.props;
+const isTablist = role === SegmentedControlRole.TABLIST;
+---
+<div
+  aria-label={label}
+  class:list={['segmented', `segmented-${size}`, `segmented-${width}`]}
+  data-part="segmented-control"
+  role={role}
+>
+  <span
+    aria-hidden="true"
+    class="segmented-pill"
+    data-part="segmented-pill"
+  ></span>
+  {modes.map(({ hint, label: modeLabel, mode }) => (
+    <button
+      aria-pressed={isTablist ? null : String(mode === selectedMode)}
+      aria-selected={isTablist ? String(mode === selectedMode) : null}
+      class:list={[
+        'segment',
+        { tooltip: hint != null, 'tooltip-end': hint != null },
+      ]}
+      data-mode={mode}
+      data-part={segmentPart}
+      data-tooltip={hint ?? null}
+      role={isTablist ? 'tab' : null}
+      type="button"
+    >
+      {modeLabel}
+    </button>
+  ))}
+</div>
+<script>
+  import '#scripts/segmented-control.ts';
+</script>
+<style>
+  .segment {
+    --tooltip-background: var(--text);
+    --tooltip-text: var(--background);
+    border-radius: 624.9375rem;
+    font-weight: 600;
+    position: relative;
+    transition: color 0.15s var(--ease-standard);
+    white-space: nowrap;
+    z-index: 1;
+  }
+
+  .segment:is([aria-pressed='false'], [aria-selected='false']):hover {
+    @media (hover: hover) {
+      color: var(--pine-ink);
+    }
+
+    @media (hover: none) {
+      color: var(--text-soft);
+    }
+  }
+
+  .segment:is([aria-pressed='false'], [aria-selected='false']):not(:hover) {
+    color: var(--text-soft);
+  }
+
+  .segment:is([aria-pressed='true'], [aria-selected='true']) {
+    color: var(--snow);
+  }
+
+  .segmented {
+    background-color: var(--card-background);
+    border-radius: 624.9375rem;
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    display: flex;
+    padding: 0.25rem;
+    position: relative;
+  }
+
+  .segmented-content .segment {
+    flex: none;
+  }
+
+  .segmented-full-on-phone {
+    @media (--phone-screen) {
+      width: 100%;
+    }
+  }
+
+  .segmented-full-on-phone .segment {
+    @media (--phone-screen) {
+      flex: 1 1 0%;
+    }
+
+    @media (--tablet-screen) {
+      flex: none;
+    }
+  }
+
+  .segmented-large .segment {
+    font-size: 0.875rem;
+    height: 2.5rem;
+
+    @media (--phone-screen) {
+      padding-inline: 0.5rem;
+    }
+
+    @media (--tablet-screen) {
+      padding-inline: 1rem;
+    }
+  }
+
+  .segmented-medium .segment {
+    height: 2rem;
+
+    @media (--phone-screen) {
+      font-size: 0.8125rem;
+      padding-inline: 0.75rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 0.875rem;
+      padding-inline: 0.875rem;
+    }
+  }
+
+  .segmented-pill {
+    background-color: var(--pine);
+    border-radius: 624.9375rem;
+    bottom: 0.25rem;
+    box-shadow:
+      0 0.0625rem 0.1875rem 0 rgb(0 0 0 / 10%),
+      0 0.0625rem 0.125rem -0.0625rem rgb(0 0 0 / 10%);
+    left: 0;
+    position: absolute;
+    top: 0.25rem;
+    translate: var(--pill-left, 0) 0;
+    width: var(--pill-width, 0);
+    z-index: 0;
+  }
+
+  .segmented-pill[data-placed] {
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        translate 0.35s var(--ease-out),
+        width 0.35s var(--ease-out);
+    }
+  }
+</style>

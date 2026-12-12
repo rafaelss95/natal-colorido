@@ -148,11 +148,11 @@ export function pageFooterHtml({ level, number, title }: PageFooter): string {
   return `<div class="page-footer"><p class="page-meta">${levelStarsHtml(level, 'level-stars')} ${escapeHtml(levelName(level))}</p><p class="page-title">${escapeHtml(title)}</p><span class="page-number">${String(number)}</span></div>`;
 }
 
-function bulletListHtml(items: ReadonlyArray<string>): string {
+export function bulletListHtml(items: ReadonlyArray<string>): string {
   return `<ul class="bullets">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
 }
 
-function howToCardHtml(title: string, content: string): string {
+export function howToCardHtml(title: string, content: string): string {
   return `<div class="how-card"><h3>${escapeHtml(title)}</h3>${content}</div>`;
 }
 

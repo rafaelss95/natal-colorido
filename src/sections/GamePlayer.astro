@@ -9,27 +9,34 @@ import RotateCcwIcon from '#components/icons/RotateCcwIcon.astro';
 import ShrinkIcon from '#components/icons/ShrinkIcon.astro';
 import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
 import ZoomOutIcon from '#components/icons/ZoomOutIcon.astro';
+import SegmentedControl from '#components/SegmentedControl.astro';
+import { ColorName, capitalizedColorNameText } from '#source/color-name.ts';
 import { copy } from '#source/copy.ts';
 import { IconSize } from '#source/icons.ts';
+import {
+  SegmentedControlRole,
+  SegmentedControlSize,
+  SegmentedControlWidth,
+} from '#source/segmented-control.ts';
 
 const freePaints = [
-  { name: copy.text.gamePaintRed, paint: 'red' },
-  { name: copy.text.gamePaintOrange, paint: 'orange' },
-  { name: copy.text.gamePaintYellow, paint: 'yellow' },
-  { name: copy.text.gamePaintLightYellow, paint: 'light-yellow' },
-  { name: copy.text.gamePaintLightGreen, paint: 'light-green' },
-  { name: copy.text.gamePaintGreen, paint: 'green' },
-  { name: copy.text.gamePaintDarkGreen, paint: 'dark-green' },
-  { name: copy.text.gamePaintLightBlue, paint: 'light-blue' },
-  { name: copy.text.gamePaintBlue, paint: 'blue' },
-  { name: copy.text.gamePaintNavy, paint: 'navy' },
-  { name: copy.text.gamePaintPurple, paint: 'purple' },
-  { name: copy.text.gamePaintPink, paint: 'pink' },
-  { name: copy.text.gamePaintBrown, paint: 'brown' },
-  { name: copy.text.gamePaintBeige, paint: 'beige' },
-  { name: copy.text.gamePaintPeach, paint: 'peach' },
-  { name: copy.text.gamePaintGray, paint: 'gray' },
-  { name: copy.text.gamePaintBlack, paint: 'black' },
+  { color: ColorName.RED, savedNumber: 0 },
+  { color: ColorName.ORANGE, savedNumber: 1 },
+  { color: ColorName.LIGHT_YELLOW, savedNumber: 3 },
+  { color: ColorName.YELLOW, savedNumber: 2 },
+  { color: ColorName.LIGHT_GREEN, savedNumber: 4 },
+  { color: ColorName.GREEN, savedNumber: 5 },
+  { color: ColorName.DARK_GREEN, savedNumber: 6 },
+  { color: ColorName.LIGHT_BLUE, savedNumber: 7 },
+  { color: ColorName.BLUE, savedNumber: 8 },
+  { color: ColorName.NAVY, savedNumber: 9 },
+  { color: ColorName.PURPLE, savedNumber: 10 },
+  { color: ColorName.PINK, savedNumber: 11 },
+  { color: ColorName.PEACH, savedNumber: 14 },
+  { color: ColorName.BEIGE, savedNumber: 13 },
+  { color: ColorName.BROWN, savedNumber: 12 },
+  { color: ColorName.GRAY, savedNumber: 15 },
+  { color: ColorName.BLACK, savedNumber: 16 },
 ] as const;
 ---
 <section
@@ -81,32 +88,27 @@ const freePaints = [
         <ArrowLeftIcon size={IconSize.EXTRA_LARGE} />
         <span class="back-text">{copy.text.gameBackText}</span>
       </button>
-      <div
-        aria-label={copy.text.gameModesLabel}
-        class="modes"
-        data-part="game-modes"
-        role="group"
-      >
-        <button
-          aria-pressed="true"
-          class="mode tooltip tooltip-end"
-          data-mode="number"
-          data-part="game-mode"
-          data-tooltip={copy.text.gameModeNumberHint}
-          type="button"
-        >
-          {copy.text.gameModeNumber}
-        </button>
-        <button
-          aria-pressed="false"
-          class="mode tooltip tooltip-end"
-          data-mode="free"
-          data-part="game-mode"
-          data-tooltip={copy.text.gameModeFreeHint}
-          type="button"
-        >
-          {copy.text.gameModeFree}
-        </button>
+      <div class="modes">
+        <SegmentedControl
+          label={copy.text.gameModesLabel}
+          modes={[
+            {
+              hint: copy.text.gameModeNumberHint,
+              label: copy.text.gameModeNumber,
+              mode: 'number',
+            },
+            {
+              hint: copy.text.gameModeFreeHint,
+              label: copy.text.gameModeFree,
+              mode: 'free',
+            },
+          ]}
+          role={SegmentedControlRole.GROUP}
+          segmentPart="game-mode"
+          selectedMode="number"
+          size={SegmentedControlSize.MEDIUM}
+          width={SegmentedControlWidth.CONTENT}
+        />
       </div>
     </div>
     <h2 class="stage-title" data-part="game-title"></h2>
@@ -119,7 +121,7 @@ const freePaints = [
         aria-label={copy.text.gameZoomOut}
         class="zoom-button tooltip tooltip-above"
         data-part="game-zoom-out"
-        data-tooltip={copy.text.gameZoomOut}
+        data-tooltip={copy.text.gameZoomFitHint}
         disabled
         type="button"
       >
@@ -139,7 +141,7 @@ const freePaints = [
         aria-label={copy.text.gameZoomFit}
         class="zoom-button tooltip tooltip-above"
         data-part="game-zoom-fit"
-        data-tooltip={copy.text.gameZoomFit}
+        data-tooltip={copy.text.gameZoomFitHint}
         disabled
         type="button"
       >
@@ -184,13 +186,13 @@ const freePaints = [
             <EraserIcon size={IconSize.EXTRA_LARGE} />
           </span>
         </button>
-        {freePaints.map(({ name, paint }, index) => (
+        {freePaints.map(({ color, savedNumber }) => (
           <button
-            aria-label={name}
-            aria-pressed={String(index === 0)}
+            aria-label={capitalizedColorNameText(color)}
+            aria-pressed={String(savedNumber === 0)}
             class="swatch"
-            data-free={String(index)}
-            data-paint={paint}
+            data-free={String(savedNumber)}
+            data-paint={color}
             data-part="game-free-swatch"
             type="button"
           >
@@ -342,15 +344,11 @@ const freePaints = [
   }
 
   .card {
-    @media (--below-laptop-screen) {
+    @media (--stacked-layout) {
       display: none;
     }
 
-    @media (--laptop-screen) and (orientation: portrait) {
-      display: none;
-    }
-
-    @media (--laptop-screen) and (orientation: landscape) {
+    @media (--card-layout) {
       background-color: var(--card-background);
       background-image: linear-gradient(var(--line), var(--line));
       background-position: 0 calc(var(--toolbar-height) - 0.0625rem);
@@ -375,7 +373,7 @@ const freePaints = [
     line-height: 1.3;
     min-height: 2.75rem;
 
-    @media (--below-laptop-screen) {
+    @media (--stacked-layout) {
       align-items: center;
       background-color: var(--card-background);
       border-top: 0.0625rem solid var(--line);
@@ -386,18 +384,7 @@ const freePaints = [
       white-space: nowrap;
     }
 
-    @media (--laptop-screen) and (orientation: portrait) {
-      align-items: center;
-      background-color: var(--card-background);
-      border-top: 0.0625rem solid var(--line);
-      display: flex;
-      justify-content: center;
-      padding-top: 0.75rem;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    @media (--laptop-screen) and (orientation: landscape) {
+    @media (--card-layout) {
       align-items: center;
       display: flex;
       justify-content: center;
@@ -562,7 +549,7 @@ const freePaints = [
   }
 
   .game-dialog::backdrop {
-    background-color: color-mix(in oklab, var(--pine-dark) 60%, transparent);
+    background-color: var(--backdrop);
   }
 
   .game-dialog[open] {
@@ -573,75 +560,9 @@ const freePaints = [
     }
   }
 
-  .mode {
-    --tooltip-background: var(--text);
-    --tooltip-text: var(--background);
-    border-radius: 0.5625rem;
-    font-weight: 600;
-    min-height: 2.125rem;
-    position: relative;
-    transition:
-      background-color 0.2s var(--ease-standard),
-      color 0.2s var(--ease-standard);
-    white-space: nowrap;
-    z-index: 1;
-
-    @media (--phone-screen) {
-      font-size: 0.8125rem;
-      padding-inline: 0.625rem;
-    }
-
-    @media (--tablet-screen) {
-      font-size: 0.875rem;
-      padding-inline: 0.75rem;
-    }
-  }
-
-  .mode[aria-pressed='false'] {
-    color: var(--text-soft);
-  }
-
-  .mode[aria-pressed='false']:hover {
-    @media (hover: hover) {
-      background-color: color-mix(
-        in oklab,
-        var(--card-background) 45%,
-        transparent
-      );
-    }
-  }
-
-  .mode[aria-pressed='true'] {
-    color: var(--pine-ink);
-  }
-
   .modes {
-    background-color: var(--line);
-    border-radius: 0.75rem;
-    display: flex;
     flex: none;
-    padding: 0.1875rem;
     pointer-events: auto;
-    position: relative;
-  }
-
-  .modes::before {
-    background-color: var(--card-background);
-    border-radius: 0.5625rem;
-    bottom: 0.1875rem;
-    box-shadow: 0 0.125rem 0.375rem -0.1875rem rgb(0 0 0 / 35%);
-    content: '';
-    left: 0;
-    position: absolute;
-    top: 0.1875rem;
-    translate: var(--thumb-left, 0) 0;
-    width: var(--thumb-width, 0);
-
-    @media (prefers-reduced-motion: no-preference) {
-      transition:
-        translate 0.3s var(--ease-spring),
-        width 0.3s var(--ease-spring);
-    }
   }
 
   .palette {
@@ -657,7 +578,7 @@ const freePaints = [
       padding-top: 0.375rem;
     }
 
-    @media (--tablet-screen) and (--below-laptop-screen) {
+    @media (--tablet-screen) and (--stacked-layout) {
       align-items: center;
       gap: 0.75rem;
       padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
@@ -665,15 +586,7 @@ const freePaints = [
       padding-top: 0.375rem;
     }
 
-    @media (--laptop-screen) and (orientation: portrait) {
-      align-items: center;
-      gap: 0.75rem;
-      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
-      padding-inline: max(1.5rem, calc((100% - 69rem) / 2));
-      padding-top: 0.375rem;
-    }
-
-    @media (--laptop-screen) and (orientation: landscape) {
+    @media (--card-layout) {
       border-bottom-left-radius: 1.125rem;
       border-right: 0.0625rem solid var(--line);
       height: 100%;
@@ -683,7 +596,7 @@ const freePaints = [
   .panel {
     flex: none;
 
-    @media (--laptop-screen) and (orientation: landscape) {
+    @media (--card-layout) {
       height: var(--fit-height);
       position: absolute;
       right: calc(100% - var(--fit-left));
@@ -695,7 +608,18 @@ const freePaints = [
     background-color: var(--background);
   }
 
-  .player:fullscreen .back {
+  .player:fullscreen .coach {
+    @media (--card-layout) {
+      visibility: hidden;
+    }
+  }
+
+  .player:fullscreen .stage {
+    --bar-room-ratio: 0;
+  }
+
+  .player:fullscreen .stage-bar,
+  .player:fullscreen .stage-title {
     visibility: hidden;
   }
 
@@ -704,15 +628,11 @@ const freePaints = [
     flex: 1;
     min-height: 0;
 
-    @media (--below-laptop-screen) {
+    @media (--stacked-layout) {
       flex-direction: column;
     }
 
-    @media (--laptop-screen) and (orientation: portrait) {
-      flex-direction: column;
-    }
-
-    @media (--laptop-screen) and (orientation: landscape) {
+    @media (--card-layout) {
       position: relative;
     }
 
@@ -744,27 +664,18 @@ const freePaints = [
     top: 0;
     transform-origin: 0 0;
 
-    @media (--below-laptop-screen) {
-      border-radius: 0.875rem;
-      box-shadow: 0 0.625rem 1.875rem -0.75rem rgb(0 0 0 / 40%);
-    }
-
-    @media (--laptop-screen) and (orientation: portrait) {
+    @media (--stacked-layout) {
       border-radius: 0.875rem;
       box-shadow: 0 0.625rem 1.875rem -0.75rem rgb(0 0 0 / 40%);
     }
   }
 
   .sheet-frame {
-    @media (--below-laptop-screen) {
+    @media (--stacked-layout) {
       display: contents;
     }
 
-    @media (--laptop-screen) and (orientation: portrait) {
-      display: contents;
-    }
-
-    @media (--laptop-screen) and (orientation: landscape) {
+    @media (--card-layout) {
       border-bottom-right-radius: 1.125rem;
       height: var(--fit-height);
       left: var(--fit-left);
@@ -849,15 +760,11 @@ const freePaints = [
       --zoom-room-ratio: 0;
     }
 
-    @media (--tablet-screen) and (--below-laptop-screen) {
+    @media (--tablet-screen) and (--stacked-layout) {
       --zoom-room-ratio: 1;
     }
 
-    @media (--laptop-screen) and (orientation: portrait) {
-      --zoom-room-ratio: 1;
-    }
-
-    @media (--laptop-screen) and (orientation: landscape) {
+    @media (--card-layout) {
       --card-layout-ratio: 1;
       --zoom-room-ratio: 0;
     }
@@ -906,17 +813,12 @@ const freePaints = [
     transition: opacity 0.25s var(--ease-standard);
     white-space: nowrap;
 
-    @media (--below-laptop-screen) {
+    @media (--stacked-layout) {
       left: 1rem;
       right: 1rem;
     }
 
-    @media (--laptop-screen) and (orientation: portrait) {
-      left: 1rem;
-      right: 1rem;
-    }
-
-    @media (--laptop-screen) and (orientation: landscape) {
+    @media (--card-layout) {
       left: var(--fit-left);
       width: var(--fit-width);
     }
@@ -946,7 +848,7 @@ const freePaints = [
       opacity 0.3s var(--ease-standard),
       transform 0.15s var(--ease-standard);
 
-    @media (--laptop-screen) and (orientation: landscape) {
+    @media (--card-layout) {
       padding: 0.3125rem;
     }
   }
@@ -956,9 +858,6 @@ const freePaints = [
     background-color: var(--swatch-color);
     border: 0.1875rem solid;
     border-radius: 50%;
-    box-shadow:
-      0 0 0 0.0625rem var(--swatch-ring),
-      inset 0 0 0 0.09375rem rgb(0 0 0 / 18%);
     display: flex;
     flex: none;
     font-size: var(--swatch-font-size);
@@ -966,19 +865,13 @@ const freePaints = [
     justify-content: center;
     transition: border-color 0.15s var(--ease-standard);
 
-    @media (--below-laptop-screen) {
+    @media (--stacked-layout) {
       --swatch-font-size: 1.0625rem;
       height: 3.375rem;
       width: 3.375rem;
     }
 
-    @media (--laptop-screen) and (orientation: portrait) {
-      --swatch-font-size: 1.0625rem;
-      height: 3.375rem;
-      width: 3.375rem;
-    }
-
-    @media (--laptop-screen) and (orientation: landscape) {
+    @media (--card-layout) {
       --swatch-font-size: 0.9375rem;
       height: 2.625rem;
       width: 2.625rem;
@@ -990,6 +883,7 @@ const freePaints = [
   }
 
   .swatch-eraser .swatch-dot {
+    box-shadow: 0 0 0 0.0625rem var(--swatch-ring);
     color: var(--base-text);
   }
 
@@ -1039,34 +933,32 @@ const freePaints = [
     translate: -100% -50%;
   }
 
+  .swatch:not(.swatch-eraser) .swatch-dot {
+    box-shadow:
+      0 0 0 0.0625rem var(--swatch-ring),
+      inset 0 0 0 0.09375rem rgb(0 0 0 / 18%);
+  }
+
   .swatch[aria-pressed='false'] .swatch-dot {
     border-color: transparent;
   }
 
   .swatch[aria-pressed='false']:hover {
-    @media (--below-laptop-screen) and (hover: hover) {
+    @media (--stacked-layout) and (hover: hover) {
       transform: translateY(-0.125rem);
     }
 
-    @media (--laptop-screen) and (orientation: portrait) and (hover: hover) {
-      transform: translateY(-0.125rem);
-    }
-
-    @media (--laptop-screen) and (orientation: landscape) and (hover: hover) {
+    @media (--card-layout) and (hover: hover) {
       background-color: var(--hover-background);
     }
   }
 
   .swatch[aria-pressed='true'] {
-    @media (--below-laptop-screen) {
+    @media (--stacked-layout) {
       transform: translateY(-0.25rem) scale(1.06);
     }
 
-    @media (--laptop-screen) and (orientation: portrait) {
-      transform: translateY(-0.25rem) scale(1.06);
-    }
-
-    @media (--laptop-screen) and (orientation: landscape) {
+    @media (--card-layout) {
       background-color: var(--selected-background);
     }
   }
@@ -1097,7 +989,7 @@ const freePaints = [
   .swatches {
     --tip-shown: 1;
 
-    @media (--below-laptop-screen) {
+    @media (--stacked-layout) {
       --tip-side: above;
       display: flex;
       flex: 1;
@@ -1109,19 +1001,7 @@ const freePaints = [
       scrollbar-width: none;
     }
 
-    @media (--laptop-screen) and (orientation: portrait) {
-      --tip-side: above;
-      display: flex;
-      flex: 1;
-      gap: 0.625rem;
-      min-width: 0;
-      overflow-x: auto;
-      padding: 0.5rem 0.25rem 0.25rem;
-      scroll-snap-type: x proximity;
-      scrollbar-width: none;
-    }
-
-    @media (--laptop-screen) and (orientation: landscape) {
+    @media (--card-layout) {
       --tip-side: start;
       display: grid;
       gap: 0.125rem 0.25rem;
@@ -1162,19 +1042,13 @@ const freePaints = [
       width: 2.75rem;
     }
 
-    @media (--tablet-screen) and (--below-laptop-screen) {
+    @media (--tablet-screen) and (--stacked-layout) {
       border-width: 0.0625rem;
       min-height: 2.75rem;
       padding-inline: 0.875rem;
     }
 
-    @media (--laptop-screen) and (orientation: portrait) {
-      border-width: 0.0625rem;
-      min-height: 2.75rem;
-      padding-inline: 0.875rem;
-    }
-
-    @media (--laptop-screen) and (orientation: landscape) {
+    @media (--card-layout) {
       border-width: 0;
       height: 2.375rem;
       width: 3rem;
@@ -1223,7 +1097,7 @@ const freePaints = [
       width: 0.0625rem;
     }
 
-    @media (--laptop-screen) and (orientation: landscape) {
+    @media (--card-layout) {
       clip-path: inset(50%);
       height: 0.0625rem;
       overflow: hidden;
@@ -1248,19 +1122,13 @@ const freePaints = [
       gap: 0.5rem;
     }
 
-    @media (--tablet-screen) and (--below-laptop-screen) {
+    @media (--tablet-screen) and (--stacked-layout) {
       --tip-shown: 0;
       --tip-side: above;
       gap: 0.5rem;
     }
 
-    @media (--laptop-screen) and (orientation: portrait) {
-      --tip-shown: 0;
-      --tip-side: above;
-      gap: 0.5rem;
-    }
-
-    @media (--laptop-screen) and (orientation: landscape) {
+    @media (--card-layout) {
       --tip-shown: 1;
       --tip-side: below;
       align-items: center;
@@ -1288,7 +1156,7 @@ const freePaints = [
       right: 1.5rem;
     }
 
-    @media (--tablet-screen) and (--below-laptop-screen) {
+    @media (--tablet-screen) and (--stacked-layout) {
       background-color: var(--card-background);
       border: 0.0625rem solid var(--line);
       border-radius: 624.9375rem;
@@ -1299,18 +1167,7 @@ const freePaints = [
       translate: -50% 0;
     }
 
-    @media (--laptop-screen) and (orientation: portrait) {
-      background-color: var(--card-background);
-      border: 0.0625rem solid var(--line);
-      border-radius: 624.9375rem;
-      bottom: 0.625rem;
-      box-shadow: 0 0.25rem 0.75rem -0.375rem rgb(0 0 0 / 35%);
-      left: 50%;
-      padding: 0.1875rem;
-      translate: -50% 0;
-    }
-
-    @media (--laptop-screen) and (orientation: landscape) {
+    @media (--card-layout) {
       align-items: center;
       height: var(--toolbar-height);
       left: calc(var(--fit-left) - var(--rail-width));

@@ -6,6 +6,7 @@ import PageZoom from '#components/PageZoom.astro';
 import PaperCard from '#components/PaperCard.astro';
 import PhaseText from '#components/PhaseText.astro';
 import SectionHeading from '#components/SectionHeading.astro';
+import SegmentedControl from '#components/SegmentedControl.astro';
 import {
   ART_IMAGE_QUALITY_PERCENT,
   SAMPLE_PHOTO_SIZES,
@@ -16,8 +17,17 @@ import { ButtonWidth } from '#source/button-width.ts';
 import { copy, formatCopyText } from '#source/copy.ts';
 import { ebook, samplePages } from '#source/ebook.ts';
 import { phaseTexts } from '#source/price-phase.ts';
+import {
+  SegmentedControlRole,
+  SegmentedControlSize,
+  SegmentedControlWidth,
+} from '#source/segmented-control.ts';
 
 const pageCount = ebook.pageCount ?? samplePages.length;
+const previewModes = [
+  { label: copy.text.previewLineTab, mode: 'line' },
+  { label: copy.text.previewColorTab, mode: 'color' },
+] as const;
 ---
 <section class="section section-tint" id="desenhos">
   <div class="container section-stack">
@@ -30,66 +40,46 @@ const pageCount = ebook.pageCount ?? samplePages.length;
     </SectionHeading>
     <div class="preview-gallery" data-mode="line" data-part="preview-gallery">
       <div class="preview-toolbar">
-        <div
-          aria-label={copy.text.previewModeLabel}
-          class="preview-tabs"
-          role="tablist"
-        >
-          <span
-            aria-hidden="true"
-            class="preview-pill"
-            data-part="preview-pill"
-          />
-          <button
-            aria-selected="true"
-            class="preview-tab"
-            data-mode="line"
-            data-part="preview-tab"
-            role="tab"
-            type="button"
-          >
-            {copy.text.previewLineTab}
-          </button>
-          <button
-            aria-selected="false"
-            class="preview-tab"
-            data-mode="color"
-            data-part="preview-tab"
-            role="tab"
-            type="button"
-          >
-            {copy.text.previewColorTab}
-          </button>
-        </div>
+        <SegmentedControl
+          label={copy.text.previewModeLabel}
+          modes={previewModes}
+          role={SegmentedControlRole.TABLIST}
+          segmentPart="preview-tab"
+          selectedMode="line"
+          size={SegmentedControlSize.LARGE}
+          width={SegmentedControlWidth.FULL_ON_PHONE}
+        />
       </div>
       <ul class="sample-grid">
         {samplePages.map((page) => (
           <li class="sample-item" data-part="sample-card">
             <PaperCard caption={page.title}>
               <div class="page-art">
-                <Image
-                  alt=""
-                  class="page-photo"
-                  loading="lazy"
-                  quality={ART_IMAGE_QUALITY_PERCENT}
-                  sizes={SAMPLE_PHOTO_SIZES}
-                  src={sampleImages[page.image].line}
-                  widths={[...SAMPLE_PHOTO_WIDTHS_IN_PIXELS]}
-                />
-                <div
-                  aria-hidden="true"
-                  class="page-overlay"
-                  data-part="preview-overlay"
-                >
+                <div class="page-frame">
                   <Image
                     alt=""
-                    class="page-photo"
+                    class="hover-zoom page-photo"
                     loading="lazy"
                     quality={ART_IMAGE_QUALITY_PERCENT}
                     sizes={SAMPLE_PHOTO_SIZES}
-                    src={sampleImages[page.image].color}
+                    src={sampleImages[page.image].line}
                     widths={[...SAMPLE_PHOTO_WIDTHS_IN_PIXELS]}
                   />
+                  <div
+                    aria-hidden="true"
+                    class="page-overlay"
+                    data-part="preview-overlay"
+                  >
+                    <Image
+                      alt=""
+                      class="hover-zoom page-photo"
+                      loading="lazy"
+                      quality={ART_IMAGE_QUALITY_PERCENT}
+                      sizes={SAMPLE_PHOTO_SIZES}
+                      src={sampleImages[page.image].color}
+                      widths={[...SAMPLE_PHOTO_WIDTHS_IN_PIXELS]}
+                    />
+                  </div>
                 </div>
                 <PageZoom
                   color={sampleImages[page.image].color}
@@ -101,7 +91,7 @@ const pageCount = ebook.pageCount ?? samplePages.length;
             </PaperCard>
           </li>
         ))}
-        <li class="sample-more">
+        <li class="hover-lift sample-more">
           <div class="sample-more-body">
             <p class="sample-more-count">
               {formatCopyText(copy.text.samplesMoreCount, {
@@ -138,6 +128,12 @@ const pageCount = ebook.pageCount ?? samplePages.length;
     display: flex;
     justify-content: center;
     position: relative;
+  }
+
+  .page-frame {
+    inset: 0;
+    overflow: hidden;
+    position: absolute;
   }
 
   .page-overlay {
@@ -178,76 +174,6 @@ const pageCount = ebook.pageCount ?? samplePages.length;
     opacity: 0;
   }
 
-  .preview-pill {
-    background-color: var(--pine);
-    border-radius: 624.9375rem;
-    box-shadow:
-      0 0.0625rem 0.1875rem 0 rgb(0 0 0 / 10%),
-      0 0.0625rem 0.125rem -0.0625rem rgb(0 0 0 / 10%);
-    position: absolute;
-    z-index: 0;
-
-    @media (prefers-reduced-motion: no-preference) {
-      transition:
-        left 0.35s var(--ease-out),
-        top 0.35s var(--ease-out),
-        width 0.35s var(--ease-out),
-        height 0.35s var(--ease-out);
-    }
-  }
-
-  .preview-tab {
-    border-radius: 624.9375rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    height: 2.5rem;
-    position: relative;
-    transition: color 0.15s var(--ease-standard);
-    white-space: nowrap;
-    z-index: 1;
-
-    @media (--phone-screen) {
-      flex: 1 1 0%;
-      padding-inline: 0.5rem;
-    }
-
-    @media (--tablet-screen) {
-      flex: none;
-      padding-inline: 1rem;
-    }
-  }
-
-  .preview-tab[aria-selected='false']:hover {
-    @media (hover: hover) {
-      color: var(--pine-ink);
-    }
-
-    @media (hover: none) {
-      color: var(--text-soft);
-    }
-  }
-
-  .preview-tab[aria-selected='false']:not(:hover) {
-    color: var(--text-soft);
-  }
-
-  .preview-tab[aria-selected='true'] {
-    color: var(--snow);
-  }
-
-  .preview-tabs {
-    background-color: var(--card-background);
-    border-radius: 624.9375rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
-    display: flex;
-    padding: 0.25rem;
-    position: relative;
-
-    @media (--phone-screen) {
-      align-self: stretch;
-    }
-  }
-
   .preview-toolbar {
     align-items: center;
     display: flex;
@@ -274,11 +200,10 @@ const pageCount = ebook.pageCount ?? samplePages.length;
   }
 
   .sample-more {
+    --card-shadow:
+      0 0 0 0.0625rem var(--line), 0 0.75rem 1.5rem -1rem rgb(46 34 28 / 35%);
     background-color: var(--pine);
     border-radius: 1.25rem;
-    box-shadow:
-      0 0 0 0.0625rem var(--line),
-      0 0.75rem 1.5rem -1rem rgb(46 34 28 / 35%);
     display: flex;
     flex-direction: column;
     gap: 0.75rem;

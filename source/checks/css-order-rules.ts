@@ -1,6 +1,5 @@
-import { matchingBrace, readUntilBraceOrSemicolon } from '#source/checks/css-text.ts';
+import { matchingBrace, readUntilBraceOrSemicolon, skipGap } from '#source/checks/css-text.ts';
 
-const COMMENT_MARK_LENGTH = 2;
 const maximumOrderPassCount = 8;
 const shorthandLonghands = new Map<string, ReadonlyArray<string>>([
   ['animation', ['animation-delay', 'animation-name', 'animation-play-state']],
@@ -146,22 +145,6 @@ function safelySortedPieces(pieces: ReadonlyArray<Piece>): ReadonlyArray<Piece> 
     }
   }
   return sorted;
-}
-
-function skipGap(text: string, index: number, end: number): number {
-  let cursor = index;
-  while (cursor < end) {
-    if (/\s/u.test(text.charAt(cursor))) {
-      cursor += 1;
-      continue;
-    }
-    if (!text.startsWith('/*', cursor)) {
-      break;
-    }
-    const commentEnd = text.indexOf('*/', cursor + COMMENT_MARK_LENGTH);
-    cursor = commentEnd === -1 ? end : commentEnd + COMMENT_MARK_LENGTH;
-  }
-  return cursor;
 }
 
 function sortedBlock(text: string, start: number, end: number, isSafe: boolean): string {

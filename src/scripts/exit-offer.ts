@@ -1,36 +1,47 @@
 const EXIT_OFFER_DELAY_IN_MILLISECONDS = 5000;
+const TOP_EDGE_IN_PIXELS = 10;
+let exitOffer: HTMLDialogElement | null = null;
 
-export function startExitOffer(storage: ExitOfferStorage): void {
-  const exitOffer = document.querySelector<HTMLDialogElement>('[data-part="exit-offer"]');
-  const exitOfferClose = exitOffer?.querySelector<HTMLButtonElement>(
-    '[data-part="exit-offer-close"]',
-  );
-  if (exitOffer == null || exitOfferClose == null) {
+export function showExitOffer(): void {
+  if (exitOffer == null || exitOffer.open) {
     return;
   }
+  exitOffer.showModal();
+  exitOffer.focus();
+}
+
+export function startExitOffer(storage: ExitOfferStorage): void {
+  if (exitOffer != null) {
+    return;
+  }
+  const dialog = document.querySelector<HTMLDialogElement>('[data-part="exit-offer"]');
+  const closeButton = dialog?.querySelector<HTMLButtonElement>('[data-part="exit-offer-close"]');
+  if (dialog == null || closeButton == null) {
+    return;
+  }
+  exitOffer = dialog;
   const closeExitOffer = (): void => {
-    if (exitOffer.open) {
-      exitOffer.close();
+    if (dialog.open) {
+      dialog.close();
     }
   };
   document.addEventListener('mouseout', (event) => {
-    const isLeavingThroughTop = event.relatedTarget == null && event.clientY <= 0;
+    const isLeavingThroughTop = event.relatedTarget == null && event.clientY <= TOP_EDGE_IN_PIXELS;
     const hasStayedLongEnough = performance.now() >= EXIT_OFFER_DELAY_IN_MILLISECONDS;
     if (storage.hasSeen() || !isLeavingThroughTop || !hasStayedLongEnough) {
       return;
     }
     storage.saveSeen();
-    exitOffer.showModal();
-    exitOffer.focus();
+    showExitOffer();
   });
-  exitOffer.addEventListener('click', (event) => {
+  dialog.addEventListener('click', (event) => {
     const isLink = event.target instanceof Element && event.target.closest('a') != null;
-    if (isLink || event.target === exitOffer) {
+    if (isLink || event.target === dialog) {
       closeExitOffer();
     }
   });
-  exitOfferClose.addEventListener('click', closeExitOffer);
-  exitOffer.dataset.ready = '';
+  closeButton.addEventListener('click', closeExitOffer);
+  dialog.dataset.ready = '';
 }
 
 type ExitOfferStorage = { hasSeen: () => boolean; saveSeen: () => boolean };

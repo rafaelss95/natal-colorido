@@ -38,7 +38,7 @@ test('the exit offer leads back to the offer and closes', async ({ page }) => {
   await expect(offer.getByRole('link', { name: copy.text.buyShortTitle })).toBeVisible();
   await offer.getByRole('link', { name: copy.text.exitOfferBookLabel }).click();
   await expect(offer).toBeHidden();
-  await expect(page).toHaveURL(/#oferta$/u);
+  await expect(page).toHaveURL(/#livro$/u);
 });
 
 test('a visitor who just arrived is not interrupted', async ({ page }) => {
@@ -66,4 +66,17 @@ test('the exit offer has no accessibility violations', async ({ page }) => {
   await leaveThroughTop(page);
   await expect(page.getByRole('dialog', { name: offerTitle })).toBeVisible();
   expect(await accessibilityViolations(page)).toEqual([]);
+});
+
+test('a preview address opens the exit offer at once without marking it as seen', async ({
+  page,
+}) => {
+  await page.goto('/?mostrar=oferta-de-saida');
+  const offer = page.getByRole('dialog', { name: offerTitle });
+  await expect(offer).toBeVisible();
+  await offer.getByRole('button', { name: copy.text.exitOfferCloseLabel }).click();
+  await openPage(page);
+  await settleVisit(page);
+  await leaveThroughTop(page);
+  await expect(offer).toBeVisible();
 });

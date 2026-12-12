@@ -1,27 +1,18 @@
 ---
-import '@fontsource-variable/fraunces/opsz.css';
-import frauncesLatinUrl from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
-import '@fontsource-variable/geist/index.css';
-import geistLatinUrl from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
-import '#styles/main.css';
 import BuyButton from '#components/BuyButton.astro';
 import ExitOffer from '#components/ExitOffer.astro';
-import Logo from '#components/Logo.astro';
+import SiteFooter from '#components/SiteFooter.astro';
+import SiteHeader from '#components/SiteHeader.astro';
 import ThemeToggle from '#components/ThemeToggle.astro';
+import BaseLayout from '#layouts/BaseLayout.astro';
 import { ButtonVariant } from '#source/button-variant.ts';
-import { ButtonWidth } from '#source/button-width.ts';
-import { copy, formatCopyText } from '#source/copy.ts';
-import { GAME_PATH } from '#source/game-library.ts';
+import { copy } from '#source/copy.ts';
 import { inlineScripts, scriptHash } from '#source/inline-scripts.ts';
 import { pricePhaseOn } from '#source/price-phase.ts';
 import { sessionReplay, sessionReplayOptions } from '#source/session-replay.ts';
 import { siteAddress } from '#source/site-address.ts';
 import { isProductionBuild, productionUrl } from '#source/site-url.ts';
 import { productStructuredData } from '#source/structured-data.ts';
-import {
-  webAnalyticsBeacon,
-  webAnalyticsToken,
-} from '#source/web-analytics.ts';
 
 type Props = { description?: string; hasProductData?: boolean; title?: string };
 
@@ -33,7 +24,6 @@ const {
   title = copy.text.pageTitle,
 } = Astro.props;
 const isProduction = isProductionBuild(siteAddress);
-const analyticsBeacon = webAnalyticsBeacon(webAnalyticsToken, isProduction);
 const replayOptions = sessionReplayOptions(sessionReplay, isProduction);
 const canonicalUrl = new URL(Astro.url.pathname, productionUrl(siteAddress))
   .href;
@@ -52,12 +42,6 @@ const productData = hasProductData
       pageUrl: canonicalUrl,
     })
   : null;
-const footerPaymentText = formatCopyText(copy.text.footerPayment, {
-  methods: copy.text.paymentMethods,
-});
-const footerSignatureText = formatCopyText(copy.text.footerSignature, {
-  year: new Date().getFullYear(),
-});
 const navigationItems = [
   {
     href: '/#desenhos',
@@ -69,7 +53,7 @@ const navigationItems = [
     label: copy.text.navigationHowItWorks,
     section: 'como-funciona',
   },
-  { href: '/#oferta', label: copy.text.navigationBook, section: 'oferta' },
+  { href: '/#livro', label: copy.text.navigationBook, section: 'livro' },
   {
     href: '/#duvidas',
     label: copy.text.navigationQuestions,
@@ -77,12 +61,12 @@ const navigationItems = [
   },
 ];
 ---
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <meta content={description} name="description" />
+<BaseLayout
+  description={description}
+  pricePhase={pricePhaseOn(new Date())}
+  title={title}
+>
+  <Fragment slot="head">
     <meta content="website" property="og:type" />
     <meta content="pt_BR" property="og:locale" />
     <meta content={copy.text.ebookTitle} property="og:site_name" />
@@ -101,215 +85,92 @@ const navigationItems = [
     />
     <meta content={copy.text.shareImageAlt} property="og:image:alt" />
     <meta content="summary_large_image" name="twitter:card" />
-    <title>{title}</title>
     <link href={canonicalUrl} rel="canonical" />
     {productData && (
       <script is:inline set:html={productData} type="application/ld+json" />
     )}
-    <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
-    <link
-      as="font"
-      crossorigin
-      href={frauncesLatinUrl}
-      rel="preload"
-      type="font/woff2"
-    />
-    <link
-      as="font"
-      crossorigin
-      href={geistLatinUrl}
-      rel="preload"
-      type="font/woff2"
-    />
     <script is:inline set:html={inlineScripts.enhancement} />
-  </head>
-  <body>
-    <div
-      class="store"
-      data-part="store"
-      data-price-phase={pricePhaseOn(new Date())}
-      data-theme="light"
-    >
-      <script is:inline set:html={inlineScripts.theme} />
-      <script is:inline set:html={inlineScripts.pricePhase} />
-      <a class="skip-link" href="#content">
-        {copy.text.skipLink}
-      </a>
-      <header class="store-header">
-        <div class="container header-inner">
-          <Logo />
-          <nav aria-label={copy.text.navigationLabel} class="store-navigation">
-            {navigationItems.map((item) => (
-              <a
-                class="navigation-link"
-                data-part="navigation-link"
-                data-section={item.section}
-                href={item.href}
-              >
-                {item.label}
-              </a>
-            ))}
-            <span class="navigation-bar" data-part="navigation-bar" hidden />
-          </nav>
-          <div class="header-actions">
-            <ThemeToggle />
-            <div class="header-buy">
-              <BuyButton variant={ButtonVariant.COMPACT} />
-            </div>
-            <button
-              aria-controls="mobile-menu"
-              aria-expanded="false"
-              aria-label={copy.text.menuButtonLabel}
-              class="menu-button"
-              data-part="menu-button"
-              popovertarget="mobile-menu"
-              type="button"
-            ></button>
-          </div>
-        </div>
-      </header>
-      <nav
-        aria-label={copy.text.navigationLabel}
-        class="mobile-menu"
-        data-part="mobile-menu"
-        id="mobile-menu"
-        popover
-      >
-        {navigationItems.map((item) => (
-          <a
-            class="mobile-menu-link"
-            data-part="mobile-menu-link"
-            data-section={item.section}
-            href={item.href}
-          >
-            {item.label}
-          </a>
-        ))}
-      </nav>
-      <div class="scroller" data-part="scroll-root">
-        <main id="content" tabindex="-1">
-          <slot />
-        </main>
-        <footer class="store-footer">
-          <div class="container footer-inner">
-            <div class="footer-row">
-              <p class="footer-text">{copy.text.footerText}</p>
-              <nav
-                aria-label={copy.text.footerNavigationLabel}
-                class="footer-links"
-              >
-                {!isProduction && (
-                  <a class="footer-link" data-part="game-link" href={GAME_PATH}>
-                    {copy.text.footerGameLink}
-                  </a>
-                )}
-                <a class="footer-link" href="/#duvidas">
-                  {copy.text.footerQuestionsLink}
-                </a>
-                <a class="footer-link" href="/privacidade/">
-                  {copy.text.privacyLink}
-                </a>
-              </nav>
-            </div>
-            <div class="footer-row">
-              <p class="footer-fine">{footerPaymentText}</p>
-              <p class="footer-fine">{footerSignatureText}</p>
-            </div>
-          </div>
-        </footer>
+  </Fragment>
+  <script is:inline set:html={inlineScripts.pricePhase} />
+  <a class="skip-link" href="#content">
+    {copy.text.skipLink}
+  </a>
+  <SiteHeader logoHref="/">
+    <nav aria-label={copy.text.navigationLabel} class="store-navigation">
+      {navigationItems.map((item) => (
+        <a
+          class="navigation-link"
+          data-part="navigation-link"
+          data-section={item.section}
+          href={item.href}
+        >
+          {item.label}
+        </a>
+      ))}
+      <span class="navigation-bar" data-part="navigation-bar" hidden />
+    </nav>
+    <div class="header-actions">
+      <ThemeToggle />
+      <div class="header-buy">
+        <BuyButton variant={ButtonVariant.COMPACT} />
       </div>
-      <aside aria-label={copy.text.mobileBarLabel} class="mobile-bar">
-        <BuyButton variant={ButtonVariant.BAR} />
-      </aside>
-      <ExitOffer />
-      <script is:inline set:html={inlineScripts.phaseTexts} />
+      <button
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label={copy.text.menuButtonLabel}
+        class="menu-button"
+        data-part="menu-button"
+        popovertarget="mobile-menu"
+        type="button"
+      ></button>
     </div>
-    {replayOptions != null && (
-      <div data-options={replayOptions} data-part="session-replay" hidden />
-    )}
-    <script>
-      import '#scripts/lazy-images.ts';
-      import '#scripts/mobile-menu.ts';
-      import '#scripts/navigation.ts';
-      import '#scripts/press.ts';
-      import '#scripts/reveal.ts';
-      import '#scripts/session-replay.ts';
-      import '#scripts/theme.ts';
-    </script>
-    {analyticsBeacon != null && (
-      <script
-        data-cf-beacon={analyticsBeacon}
-        is:inline
-        src="https://static.cloudflareinsights.com/beacon.min.js"
-        type="module"
-      />
-    )}
-  </body>
-</html>
+  </SiteHeader>
+  <nav
+    aria-label={copy.text.navigationLabel}
+    class="mobile-menu"
+    data-part="mobile-menu"
+    id="mobile-menu"
+    popover
+  >
+    {navigationItems.map((item) => (
+      <a
+        class="mobile-menu-link"
+        data-part="mobile-menu-link"
+        data-section={item.section}
+        href={item.href}
+      >
+        {item.label}
+      </a>
+    ))}
+  </nav>
+  <div class="scroller" data-part="scroll-root">
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter hasExitOffer />
+  </div>
+  <aside aria-label={copy.text.mobileBarLabel} class="mobile-bar">
+    <BuyButton variant={ButtonVariant.BAR} />
+  </aside>
+  <ExitOffer />
+  <script is:inline set:html={inlineScripts.phaseTexts} />
+  {replayOptions != null && (
+    <div
+      data-options={replayOptions}
+      data-part="session-replay"
+      hidden
+      slot="after"
+    />
+  )}
+</BaseLayout>
+<script>
+  import '#scripts/lazy-images.ts';
+  import '#scripts/mobile-menu.ts';
+  import '#scripts/navigation.ts';
+  import '#scripts/reveal.ts';
+  import '#scripts/session-replay.ts';
+</script>
 <style>
-  .footer-fine {
-    color: var(--text-soft);
-    font-size: 0.75rem;
-    line-height: 1.5;
-  }
-
-  .footer-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    height: 100%;
-    justify-content: center;
-  }
-
-  .footer-link {
-    font-size: 0.875rem;
-    text-decoration: underline;
-    text-underline-offset: 0.1875rem;
-    transition: color 0.15s var(--ease-standard);
-  }
-
-  .footer-link:hover {
-    @media (hover: hover) {
-      color: var(--text);
-    }
-
-    @media (hover: none) {
-      color: var(--text-soft);
-    }
-  }
-
-  .footer-link:not(:hover) {
-    color: var(--text-soft);
-  }
-
-  .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-  }
-
-  .footer-row {
-    display: flex;
-
-    @media (--phone-screen) {
-      flex-direction: column;
-      gap: 0.375rem;
-    }
-
-    @media (--tablet-screen) {
-      align-items: center;
-      flex-direction: row;
-      gap: 1rem;
-      justify-content: space-between;
-    }
-  }
-
-  .footer-text {
-    color: var(--text-soft);
-    font-size: 0.875rem;
-    line-height: 1.625;
-  }
-
   .header-actions {
     align-items: center;
     display: flex;
@@ -324,14 +185,6 @@ const navigationItems = [
     @media (--tablet-screen) {
       display: block;
     }
-  }
-
-  .header-inner {
-    align-items: center;
-    display: flex;
-    gap: 0.75rem;
-    height: 4rem;
-    justify-content: space-between;
   }
 
   .menu-button {
@@ -516,14 +369,6 @@ const navigationItems = [
     overflow-y: auto;
     overscroll-behavior: none;
     scroll-behavior: smooth;
-
-    @media (--phone-screen) {
-      --footer-height: 9.5rem;
-    }
-
-    @media (--tablet-screen) {
-      --footer-height: 6rem;
-    }
   }
 
   .scroller::-webkit-scrollbar-track {
@@ -549,31 +394,6 @@ const navigationItems = [
     overflow: hidden;
     white-space: nowrap;
     width: 0.0625rem;
-  }
-
-  .store {
-    background-color: var(--background);
-    color: var(--text);
-    display: flex;
-    flex-direction: column;
-    height: 100dvh;
-    overflow: hidden;
-    transition:
-      color 0.3s var(--ease-standard),
-      background-color 0.3s var(--ease-standard);
-  }
-
-  .store-footer {
-    border-top: 0.0625rem solid var(--line);
-    height: var(--footer-height);
-  }
-
-  .store-header {
-    background-color: var(--background);
-    border-bottom: 0.0625rem solid var(--line);
-    flex-shrink: 0;
-    position: relative;
-    z-index: 30;
   }
 
   .store-navigation {

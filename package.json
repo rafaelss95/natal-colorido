@@ -51,10 +51,11 @@
   "name": "natal-colorido",
   "private": true,
   "scripts": {
-    "book": "npm run book:draw && npm run book:build",
+    "book": "npm run book:draw && npm run book:build && npm run book:gift",
     "book:build": "tsx book/build/build-book.ts",
     "book:compare": "tsx book/drawing/compare-art.ts",
     "book:draw": "tsx book/drawing/draw-book.ts",
+    "book:gift": "tsx book/build/build-gift-kit.ts",
     "book:sprites": "tsx book/drawing/build-sprites.ts",
     "build": "astro build",
     "check": "npm run lint && npm run lint:styles && npm run format:check && npm run typecheck && npm run check:sorted && npm run check:line-endings && npm run check:source && npm run check:dead-code && npm run test",

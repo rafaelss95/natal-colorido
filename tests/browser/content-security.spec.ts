@@ -1,13 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy.ts';
+import { securityViolations } from '#tests/browser/security-steps.ts';
 
 test('the page runs within its content security policy', async ({ page }) => {
-  const violations: string[] = [];
-  page.on('console', (message) => {
-    if (message.text().includes('Content Security Policy')) {
-      violations.push(message.text());
-    }
-  });
+  const violations = securityViolations(page);
   await page.goto('/');
   await page.getByRole('button', { name: copy.text.faqPriceQuestion }).click();
   await page.locator('footer').scrollIntoViewIfNeeded();

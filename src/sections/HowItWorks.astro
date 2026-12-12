@@ -61,13 +61,12 @@ const steps = [
     <ol class="steps">
       {steps.map((step, index) => (
         <FeatureCard
-          isHoverable
           layout={FeatureCardLayout.COLUMN}
           text={step.text}
           title={step.title}
         >
           <div class="step-head" slot="visual">
-            <span class="step-icon">
+            <span class="hover-tilt step-icon">
               <step.icon size={IconSize.EXTRA_LARGE} />
             </span>
             <span class="step-number">
@@ -112,10 +111,6 @@ const steps = [
     height: 2.75rem;
     justify-content: center;
     width: 2.75rem;
-
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      transition: transform 0.25s var(--ease-standard);
-    }
   }
 
   .step-number {
@@ -135,12 +130,6 @@ const steps = [
 
     @media (--desktop-screen) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  :global([data-part='feature-card']:hover) .step-icon {
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      transform: rotate(-8deg) scale(1.08);
     }
   }
 </style>

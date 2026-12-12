@@ -1,4 +1,5 @@
 import type { RgbColor } from '#build/rgb-color.ts';
+import type { PaletteColor } from '#source/drawing-data.ts';
 import { nearestColorName } from '#build/color-names.ts';
 import { hsvColor } from '#build/hsv-color.ts';
 import { labDistance } from '#build/lab-color.ts';
@@ -78,8 +79,6 @@ function mergeClosestClusters(clusters: ColorCluster[]): void {
 
 type ColorCluster = { area: number; color: RgbColor; memberIndexes: number[] };
 
-type Palette = { entries: ReadonlyArray<PaletteEntry>; regionNumbers: ReadonlyArray<number> };
-
-export type PaletteEntry = { color: string; name: string; number: number };
+type Palette = { entries: ReadonlyArray<PaletteColor>; regionNumbers: ReadonlyArray<number> };
 
 type PaletteRegion = { area: number; color: RgbColor; isBlank: boolean };

@@ -1,7 +1,7 @@
 import type { GridSize } from '#build/connected-components.ts';
 import type { RegionLabel } from '#build/label-placement.ts';
-import type { PaletteEntry } from '#build/palette.ts';
 import type { RasterImage } from '#build/raster-image.ts';
+import type { PaletteColor } from '#source/drawing-data.ts';
 import { placeLabel } from '#build/label-placement.ts';
 import { buildPalette } from '#build/palette.ts';
 import { regionIdentifiers } from '#build/region-map.ts';
@@ -30,22 +30,11 @@ export function analyzeDrawing(line: RasterImage, color: RasterImage): DrawingAn
   return { identifiers, palette: palette.entries, regions, size: segmentation.size };
 }
 
-export function labeledColorCount({ palette, regions }: DrawingAnalysis): number {
-  const labeledNumbers = new Set<number>();
-  for (const { label, number } of regions) {
-    if (label == null || number === 0) {
-      continue;
-    }
-    labeledNumbers.add(number);
-  }
-  return palette.filter(({ number }) => labeledNumbers.has(number)).length;
-}
-
-export type AnalyzedRegion = { label: RegionLabel | null; number: number };
+type AnalyzedRegion = { label: RegionLabel | null; number: number };
 
 export type DrawingAnalysis = {
   identifiers: Int32Array;
-  palette: ReadonlyArray<PaletteEntry>;
+  palette: ReadonlyArray<PaletteColor>;
   regions: ReadonlyArray<AnalyzedRegion>;
   size: GridSize;
 };

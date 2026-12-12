@@ -11,7 +11,7 @@ const visitParameterNames = [
 ] as const;
 
 export function buyHref(checkoutUrl: string | null): string {
-  return checkoutUrl == null ? '/#oferta' : checkoutLink(checkoutUrl, '');
+  return checkoutUrl == null ? '/#livro' : checkoutLink(checkoutUrl, '');
 }
 
 export function checkoutLink(checkoutUrl: string, visitSearch: string): string {
