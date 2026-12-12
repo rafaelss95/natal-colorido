@@ -1,4 +1,4 @@
-import type { ColorName } from '#source/color-name.ts';
+import type { ColorName } from '#source/color-name';
 
 export function shownColorNumbers(
   palette: ReadonlyArray<PaletteColor>,

@@ -1,4 +1,4 @@
-import { requiredElement } from '#scripts/elements.ts';
+import { requiredElement } from '#scripts/elements';
 
 const ACTIVE_SECTION_OFFSET_IN_PIXELS = 96;
 const BOTTOM_TOLERANCE_IN_PIXELS = 4;

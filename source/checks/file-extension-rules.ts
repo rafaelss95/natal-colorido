@@ -1,4 +1,4 @@
-import { normalizedPath } from '#source/checks/file-kinds.ts';
+import { normalizedPath } from '#source/checks/file-kinds';
 
 const exemptPathEndings = [
   'source/checks/file-extension-rules.ts',

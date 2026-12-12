@@ -1,13 +1,13 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { itemAt } from '#drawing/kit/list.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, ellipse, star } from '#drawing/kit/path.ts';
-import { Version } from '#drawing/kit/version.ts';
-import { stringLights, wreath } from '#drawing/parts/decorations.ts';
-import { gingerbread } from '#drawing/parts/gingerbread.ts';
-import { rectangle, rightShade } from '#drawing/parts/shapes.ts';
-import { windowNight } from '#drawing/parts/toys.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { itemAt } from '#drawing/kit/list';
+import { circle, ellipse, star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { Version } from '#drawing/kit/version';
+import { stringLights, wreath } from '#drawing/parts/decorations';
+import { gingerbread } from '#drawing/parts/gingerbread';
+import { rectangle, rightShade } from '#drawing/parts/shapes';
+import { windowNight } from '#drawing/parts/toys';
 
 enum BakeryColor {
   CLOTH = '#f0f4f7',

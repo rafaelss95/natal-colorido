@@ -1,8 +1,8 @@
-import { bookPaths } from '#drawing/book-paths.ts';
-import { scriptArguments } from '#drawing/kit/command-line.ts';
-import { savePage } from '#drawing/kit/save-drawing.ts';
-import { bookPages } from '#drawing/pages.ts';
-import { ensureSprites, loadSprite } from '#drawing/sprites/sprite-store.ts';
+import { bookPaths } from '#drawing/book-paths';
+import { scriptArguments } from '#drawing/kit/command-line';
+import { savePage } from '#drawing/kit/save-drawing';
+import { bookPages } from '#drawing/pages';
+import { ensureSprites, loadSprite } from '#drawing/sprites/sprite-store';
 
 const requestedNames = new Set(scriptArguments());
 const pages = bookPages.filter(({ name }) => requestedNames.size === 0 || requestedNames.has(name));

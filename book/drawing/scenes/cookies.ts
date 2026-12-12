@@ -1,6 +1,5 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
 import {
   circle,
   ellipse,
@@ -10,10 +9,11 @@ import {
   roundedPolygon,
   scallopsAlong,
   star,
-} from '#drawing/kit/path.ts';
-import { Version } from '#drawing/kit/version.ts';
-import { cornerBox } from '#drawing/parts/shapes.ts';
-import { sparkleStar } from '#drawing/parts/sky.ts';
+} from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { Version } from '#drawing/kit/version';
+import { cornerBox } from '#drawing/parts/shapes';
+import { sparkleStar } from '#drawing/parts/sky';
 
 enum KitchenColor {
   CHIP = '#5b3417',

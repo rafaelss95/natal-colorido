@@ -1,8 +1,8 @@
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
-import { styleFilePatterns, stylelintConfiguration } from '#source/stylelint/configuration.ts';
-import { lintStyleCode } from '#source/stylelint/lint.ts';
-import { repositoryRoot } from '#tests/repository-root.ts';
+import { styleFilePatterns, stylelintConfiguration } from '#source/stylelint/configuration';
+import { lintStyleCode } from '#source/stylelint/lint';
+import { repositoryRoot } from '#tests/repository-root';
 
 async function ruleNames(code: string, fileName: string): Promise<ReadonlyArray<string>> {
   const {

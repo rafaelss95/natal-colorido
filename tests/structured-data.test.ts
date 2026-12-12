@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { copy } from '#source/copy.ts';
-import { productStructuredData } from '#source/structured-data.ts';
+import { copy } from '#source/copy';
+import { productStructuredData } from '#source/structured-data';
 
 const RETURN_WINDOW_DAYS_COUNT = 7;
 const page = {

@@ -1,4 +1,4 @@
-import { matchingBrace, readUntilBraceOrSemicolon, skipGap } from '#source/checks/css-text.ts';
+import { matchingBrace, readUntilBraceOrSemicolon, skipGap } from '#source/checks/css-text';
 
 const conditionalAtRulePattern = /^@(?:container|media|supports)\b/u;
 const digitsPattern = /^\d+$/u;

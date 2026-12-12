@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { componentPropProblems } from '#source/checks/component-prop-rules.ts';
+import { componentPropProblems } from '#source/checks/component-prop-rules';
 
 test('a component takes props that name the choice instead of a class', () => {
   const button = [

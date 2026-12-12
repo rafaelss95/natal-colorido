@@ -1,11 +1,11 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Sprite, SpriteName } from '#drawing/sprites/sprite.ts';
-import { bookPaths } from '#drawing/book-paths.ts';
-import { pageSpriteSources } from '#drawing/sprites/page-sprite-sources.ts';
-import { buildPageSprite } from '#drawing/sprites/page-sprites.ts';
-import { sheetPoses } from '#drawing/sprites/sheet-poses.ts';
-import { buildSheetSprite } from '#drawing/sprites/sheet-sprites.ts';
+import type { Sprite, SpriteName } from '#drawing/sprites/sprite';
+import { bookPaths } from '#drawing/book-paths';
+import { pageSpriteSources } from '#drawing/sprites/page-sprite-sources';
+import { buildPageSprite } from '#drawing/sprites/page-sprites';
+import { sheetPoses } from '#drawing/sprites/sheet-poses';
+import { buildSheetSprite } from '#drawing/sprites/sheet-sprites';
 
 const SHEET_FOLDER = 'sheet';
 export const spriteNames = [

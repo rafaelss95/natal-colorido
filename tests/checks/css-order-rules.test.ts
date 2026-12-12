@@ -3,7 +3,7 @@ import {
   customPropertyOrderProblems,
   propertyOrderProblems,
   sortStyleOrder,
-} from '#source/checks/css-order-rules.ts';
+} from '#source/checks/css-order-rules';
 
 const commentOpening = ['/', '*'].join('');
 

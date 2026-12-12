@@ -1,4 +1,4 @@
-import { isAstroFile } from '#source/checks/file-kinds.ts';
+import { isAstroFile } from '#source/checks/file-kinds';
 
 const classPassPattern = /<([A-Z][A-Za-z0-9]*)\b[^>]*?\sclass(?::list)?=/gsu;
 const elementComponents = new Set<string>(['Image', 'Picture']);

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { escapeHtml } from '#build/html-text.ts';
+import { escapeHtml } from '#build/html-text';
 
 const logoMarkSvg = readFileSync(join(import.meta.dirname, 'logo-mark.svg'), 'utf8').trim();
 

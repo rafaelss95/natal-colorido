@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { isSessionReplayActive, sessionReplayOptions } from '#source/session-replay.ts';
+import { isSessionReplayActive, sessionReplayOptions } from '#source/session-replay';
 
 const replay = { apiHost: 'https://replay.example', projectKey: 'winter-key' } as const;
 

@@ -2,9 +2,9 @@ import postcssGlobalData from '@csstools/postcss-global-data';
 import { defineConfig } from 'astro/config';
 import postcssCustomMedia from 'postcss-custom-media';
 import postcssNesting from 'postcss-nesting';
-import { contentSecurityDirectives, scriptSources } from '#source/content-security.ts';
-import { siteAddress } from '#source/site-address.ts';
-import { siteUrl } from '#source/site-url.ts';
+import { contentSecurityDirectives, scriptSources } from '#source/content-security';
+import { siteAddress } from '#source/site-address';
+import { siteUrl } from '#source/site-url';
 
 export default defineConfig({
   build: { inlineStylesheets: 'always' },

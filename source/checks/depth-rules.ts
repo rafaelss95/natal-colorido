@@ -1,5 +1,5 @@
-import { blankedStrings, withoutComments } from '#source/checks/css-text.ts';
-import { relativePath } from '#source/checks/file-kinds.ts';
+import { blankedStrings, withoutComments } from '#source/checks/css-text';
+import { relativePath } from '#source/checks/file-kinds';
 
 const ROOT_AND_FILE_SEGMENT_COUNT = 2;
 const checkedRootNames = new Set<string>([

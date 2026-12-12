@@ -1,4 +1,4 @@
-import type { SessionReplay } from '#source/session-replay.ts';
+import type { SessionReplay } from '#source/session-replay';
 
 const IDLE_FALLBACK_DELAY_IN_MILLISECONDS = 2000;
 const optionsText = document.querySelector<HTMLElement>('[data-part="session-replay"]')?.dataset

@@ -1,4 +1,4 @@
-import type { GrayImage } from '#drawing/sprites/raster.ts';
+import type { GrayImage } from '#drawing/sprites/raster';
 
 const KERNEL_HALVES = 2;
 

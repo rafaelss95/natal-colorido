@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { workflowProblems } from '#source/checks/workflow-rules.ts';
+import { workflowProblems } from '#source/checks/workflow-rules';
 
 test('a pull request workflow skips drafts and cancels older runs', () => {
   const valid = [

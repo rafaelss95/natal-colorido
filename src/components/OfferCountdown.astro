@@ -1,9 +1,9 @@
 ---
 import TimerIcon from '#components/icons/TimerIcon.astro';
 import PhaseContent from '#components/PhaseContent.astro';
-import { copy } from '#source/copy.ts';
-import { IconSize } from '#source/icons.ts';
-import { offerPhases } from '#source/price-phase.ts';
+import { copy } from '#source/copy';
+import { IconSize } from '#source/icons';
+import { offerPhases } from '#source/price-phase';
 
 const units = [
   { key: 'days', label: copy.text.daysUnit },
@@ -37,7 +37,7 @@ const units = [
   </span>
 </PhaseContent>
 <script>
-  import '#scripts/countdown.ts';
+  import '#scripts/countdown';
 </script>
 <style>
   .countdown {

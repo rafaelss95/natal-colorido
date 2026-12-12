@@ -1,5 +1,5 @@
-import { matchingBrace, readUntilBraceOrSemicolon } from '#source/checks/css-text.ts';
-import { isOxfmtConfigurationFile, isPackageJsonFile } from '#source/checks/file-kinds.ts';
+import { matchingBrace, readUntilBraceOrSemicolon } from '#source/checks/css-text';
+import { isOxfmtConfigurationFile, isPackageJsonFile } from '#source/checks/file-kinds';
 
 enum GapMode {
   KEEP = 'keep',

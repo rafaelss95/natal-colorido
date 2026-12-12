@@ -1,7 +1,7 @@
 import { writeFileSync } from 'node:fs';
-import { stripBlankLinesInsideFunctions } from '#source/checks/blank-line-rules.ts';
-import { readSourceTexts } from '#source/checks/files.ts';
-import { reportProblems } from '#source/checks/report.ts';
+import { stripBlankLinesInsideFunctions } from '#source/checks/blank-line-rules';
+import { readSourceTexts } from '#source/checks/files';
+import { reportProblems } from '#source/checks/report';
 
 const root = process.cwd();
 const isCheckMode = process.argv.includes('--check');

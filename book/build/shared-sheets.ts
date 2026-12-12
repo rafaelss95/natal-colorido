@@ -1,13 +1,13 @@
-import type { BookAssets } from '#build/book-assets.ts';
-import { artUrl, colorVariant, thumbnailUrl } from '#build/book-assets.ts';
-import { castMembers, portraitPlacement } from '#build/cast.ts';
-import { copyHtml, escapeHtml, strongHtml } from '#build/html-text.ts';
-import { levelStarsHtml } from '#build/level-stars.ts';
-import { logoHtml } from '#build/logo.ts';
-import { bookCopy } from '#source/copy.ts';
-import { ebook } from '#source/ebook.ts';
-import { gameDrawings } from '#source/game-library.ts';
-import { starPath } from '#source/star-path.ts';
+import type { BookAssets } from '#build/book-assets';
+import { artUrl, colorVariant, thumbnailUrl } from '#build/book-assets';
+import { castMembers, portraitPlacement } from '#build/cast';
+import { copyHtml, escapeHtml, strongHtml } from '#build/html-text';
+import { levelStarsHtml } from '#build/level-stars';
+import { logoHtml } from '#build/logo';
+import { bookCopy } from '#source/copy';
+import { ebook } from '#source/ebook';
+import { gameDrawings } from '#source/game-drawings';
+import { starPath } from '#source/star-path';
 
 const ADVENT_CELL_HEIGHT_IN_PIXELS = 118;
 const ADVENT_COLUMN_COUNT = 4;

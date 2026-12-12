@@ -27,3 +27,5 @@ export const SAMPLE_PHOTO_WIDTHS_IN_PIXELS = [
   SAMPLE_PHOTO_MEDIUM_WIDTH_IN_PIXELS,
   SAMPLE_PHOTO_LARGE_WIDTH_IN_PIXELS,
 ] as const;
+
+export type ImageSizing = { sizes: string; widths: ReadonlyArray<number> };

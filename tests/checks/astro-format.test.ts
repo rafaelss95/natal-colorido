@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { stripMarkupBlankLines } from '#source/checks/astro-format.ts';
+import { stripMarkupBlankLines } from '#source/checks/astro-format';
 
 test('astro formatting strips markup blank lines and spaces css rules', () => {
   const text =

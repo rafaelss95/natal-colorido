@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { htmlDocument, styleSheet } from '#build/html-document.ts';
+import { htmlDocument, styleSheet } from '#build/html-document';
 
 const FONT_COUNT = 2;
 

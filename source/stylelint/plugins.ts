@@ -2,18 +2,15 @@ import type { Root } from 'postcss';
 import type { Plugin, PostcssResult, Rule } from 'stylelint';
 import { relative } from 'node:path';
 import stylelint from 'stylelint';
-import { breakpointProblems } from '#source/checks/breakpoint-rules.ts';
-import {
-  customPropertyOrderProblems,
-  propertyOrderProblems,
-} from '#source/checks/css-order-rules.ts';
-import { overrideProblems } from '#source/checks/css-override-rules.ts';
-import { cssProblems } from '#source/checks/css-rules.ts';
-import { cssSpacingProblems } from '#source/checks/css-spacing-rules.ts';
-import { cssDepthProblems } from '#source/checks/depth-rules.ts';
-import { globalProblems } from '#source/checks/global-rules.ts';
-import { marginProblems } from '#source/checks/margin-rules.ts';
-import { ruleOrderProblems } from '#source/checks/rule-order-rules.ts';
+import { breakpointProblems } from '#source/checks/breakpoint-rules';
+import { customPropertyOrderProblems, propertyOrderProblems } from '#source/checks/css-order-rules';
+import { overrideProblems } from '#source/checks/css-override-rules';
+import { cssProblems } from '#source/checks/css-rules';
+import { cssSpacingProblems } from '#source/checks/css-spacing-rules';
+import { cssDepthProblems } from '#source/checks/depth-rules';
+import { globalProblems } from '#source/checks/global-rules';
+import { marginProblems } from '#source/checks/margin-rules';
+import { ruleOrderProblems } from '#source/checks/rule-order-rules';
 
 const PLUGIN_NAMESPACE = 'natal-colorido';
 const PROBLEM_END_COLUMN_NUMBER = 2;

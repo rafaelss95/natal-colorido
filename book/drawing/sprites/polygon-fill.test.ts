@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { maskRows, pointsFromText } from '#drawing/sprites/mask-fixture.ts';
-import { fillPolygon } from '#drawing/sprites/polygon-fill.ts';
+import { maskRows, pointsFromText } from '#drawing/sprites/mask-fixture';
+import { fillPolygon } from '#drawing/sprites/polygon-fill';
 
 const CANVAS_SIZE_IN_PIXELS = 10;
 

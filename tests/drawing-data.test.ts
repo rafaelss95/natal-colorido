@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { ColorName } from '#source/color-name.ts';
-import { shownColorNumbers } from '#source/drawing-data.ts';
+import { ColorName } from '#source/color-name';
+import { shownColorNumbers } from '#source/drawing-data';
 
 const label = { column: 4, row: 4, size: 10 } as const;
 const palette = [

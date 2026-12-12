@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { identifierProblems } from '#source/checks/identifier-rules.ts';
+import { identifierProblems } from '#source/checks/identifier-rules';
 
 const elementLookup = ['document.getElement', "ById('hero')"].join('');
 const hashSelector = ["querySelector('", "#hero')"].join('');

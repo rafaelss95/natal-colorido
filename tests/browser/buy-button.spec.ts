@@ -1,6 +1,6 @@
 import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy.ts';
+import { copy } from '#source/copy';
 
 const ENTRANCE_WAIT_IN_MILLISECONDS = 8000;
 

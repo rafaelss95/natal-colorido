@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { hsvColor } from '#build/hsv-color.ts';
+import { hsvColor } from '#build/hsv-color';
 
 test('converts colors to eight bit HSV exactly like OpenCV', () => {
   expect(hsvColor({ blue: 45, green: 38, red: 227 })).toEqual({

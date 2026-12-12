@@ -1,11 +1,11 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { ellipse, ellipsePoints, fixed, scallopsAlong, circle } from '#drawing/kit/path.ts';
-import { cheek, cuteEye } from '#drawing/parts/face.ts';
-import { pine } from '#drawing/parts/landscape.ts';
-import { cornerBox } from '#drawing/parts/shapes.ts';
-import { snowflake } from '#drawing/parts/sky.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { ellipse, ellipsePoints, fixed, scallopsAlong, circle } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { cheek, cuteEye } from '#drawing/parts/face';
+import { pine } from '#drawing/parts/landscape';
+import { cornerBox } from '#drawing/parts/shapes';
+import { snowflake } from '#drawing/parts/sky';
 
 enum PenguinColor {
   BOOT = '#8a5aa8',

@@ -1,7 +1,7 @@
 import typescript from 'typescript';
-import type { ScriptSection } from '#source/checks/astro-sections.ts';
-import { frontmatterSection, scriptSections } from '#source/checks/astro-sections.ts';
-import { isAstroFile, isScriptFile, isTsxFile } from '#source/checks/file-kinds.ts';
+import type { ScriptSection } from '#source/checks/astro-sections';
+import { frontmatterSection, scriptSections } from '#source/checks/astro-sections';
+import { isAstroFile, isScriptFile, isTsxFile } from '#source/checks/file-kinds';
 
 export function isExit(statement: typescript.Statement): boolean {
   if (typescript.isBlock(statement)) {

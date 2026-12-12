@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { abbreviationProblems } from '#source/checks/abbreviation-rules.ts';
+import { abbreviationProblems } from '#source/checks/abbreviation-rules';
 
 const abbreviatedButton = ['b', 'tn'].join('');
 const abbreviatedStart = ['in', 'it'].join('');

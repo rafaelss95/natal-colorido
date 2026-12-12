@@ -8,13 +8,13 @@ import PointerIcon from '#components/icons/PointerIcon.astro';
 import PrinterIcon from '#components/icons/PrinterIcon.astro';
 import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image.ts';
-import { copy } from '#source/copy.ts';
-import { IconSize } from '#source/icons.ts';
+import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
+import { copy } from '#source/copy';
+import { IconSize } from '#source/icons';
 
 const POSTER_WIDTH_IN_PIXELS = 500;
-const VIDEO_HEIGHT_IN_PIXELS = 800;
-const VIDEO_WIDTH_IN_PIXELS = 600;
+const VIDEO_HEIGHT_IN_PIXELS = 960;
+const VIDEO_WIDTH_IN_PIXELS = 720;
 const poster = await getImage({
   format: 'webp',
   quality: ART_IMAGE_QUALITY_PERCENT,
@@ -92,7 +92,7 @@ const points = [
   </div>
 </section>
 <script>
-  import '#scripts/paint-video.ts';
+  import '#scripts/paint-video';
 </script>
 <style>
   .paint-grid {
@@ -160,11 +160,11 @@ const points = [
 
   .paint-stage {
     --card-shadow: inset 0 0 0 0.0625rem var(--line);
-    background-color: var(--book-open-background);
+    background-color: var(--stage-background);
     background-image: repeating-linear-gradient(
       172deg,
       transparent 0 2.5rem,
-      color-mix(in oklab, var(--book-ink) 5%, transparent) 2.5rem 2.625rem
+      color-mix(in oklab, var(--snow) 6%, transparent) 2.5rem 2.625rem
     );
     border-radius: 1.5rem;
     display: grid;

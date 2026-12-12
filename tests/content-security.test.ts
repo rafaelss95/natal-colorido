@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { contentSecurityDirectives, scriptSources } from '#source/content-security.ts';
+import { contentSecurityDirectives, scriptSources } from '#source/content-security';
 
 test('the policy keeps everything on the site and lets only the analytics hosts in', () => {
   expect(contentSecurityDirectives).toContain("default-src 'self'");

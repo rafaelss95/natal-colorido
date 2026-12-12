@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { parsedSource } from '#source/checks/syntax-tree.ts';
-import { constGapProblems, valueProblems } from '#source/checks/value-rules.ts';
+import { parsedSource } from '#source/checks/syntax-tree';
+import { constGapProblems, valueProblems } from '#source/checks/value-rules';
 
 test('absent values are null and object types are named', () => {
   const source = parsedSource(

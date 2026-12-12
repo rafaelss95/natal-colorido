@@ -1,15 +1,15 @@
-import type { SpriteSource } from '#drawing/sprites/sprite.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { ellipsePoints, scallopsAlong, star } from '#drawing/kit/path.ts';
-import { Version } from '#drawing/kit/version.ts';
-import { bird, bunny } from '#drawing/parts/animals.ts';
-import { character } from '#drawing/parts/character.ts';
-import { ground, house, lampPost, pine } from '#drawing/parts/landscape.ts';
-import { rectangle, rightShade } from '#drawing/parts/shapes.ts';
-import { cloud, skySprinkle, snowflake } from '#drawing/parts/sky.ts';
-import { SpriteName } from '#drawing/sprites/sprite.ts';
+import type { SpriteSource } from '#drawing/sprites/sprite';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { ellipsePoints, scallopsAlong, star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { Version } from '#drawing/kit/version';
+import { bird, bunny } from '#drawing/parts/animals';
+import { character } from '#drawing/parts/character';
+import { ground, house, lampPost, pine } from '#drawing/parts/landscape';
+import { rectangle, rightShade } from '#drawing/parts/shapes';
+import { cloud, skySprinkle, snowflake } from '#drawing/parts/sky';
+import { SpriteName } from '#drawing/sprites/sprite';
 
 enum LaundryColor {
   MINT = '#cfe7c4',

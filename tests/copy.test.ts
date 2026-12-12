@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { copy, formatCopyText } from '#source/copy.ts';
+import { copy, formatCopyText } from '#source/copy';
 
 const DAY_COUNT = 3;
 

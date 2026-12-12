@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { overrideProblems } from '#source/checks/css-override-rules.ts';
+import { overrideProblems } from '#source/checks/css-override-rules';
 
 test('a declaration may not override another one on the same element', () => {
   expect(

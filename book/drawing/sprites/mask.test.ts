@@ -1,5 +1,4 @@
 import { expect, test } from 'vitest';
-import { maskFromRows, maskRows } from '#drawing/sprites/mask-fixture.ts';
 import {
   belowThreshold,
   bounds,
@@ -8,7 +7,8 @@ import {
   ellipseKernel,
   interior,
   inverse,
-} from '#drawing/sprites/mask.ts';
+} from '#drawing/sprites/mask';
+import { maskFromRows, maskRows } from '#drawing/sprites/mask-fixture';
 
 const KERNEL_SIZE_IN_PIXELS = 5;
 const DARK_LIMIT = 128;

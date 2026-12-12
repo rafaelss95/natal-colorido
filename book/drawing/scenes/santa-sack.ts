@@ -1,16 +1,16 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { itemAt } from '#drawing/kit/list.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, star } from '#drawing/kit/path.ts';
-import { candyCane, stringLights } from '#drawing/parts/decorations.ts';
-import { GiftPattern, wrappedGift } from '#drawing/parts/gifts.ts';
-import { palette } from '#drawing/parts/palette.ts';
-import { teddy } from '#drawing/parts/pets.ts';
-import { santaHat } from '#drawing/parts/santa-hat.ts';
-import { disc, rectangle, rightShade } from '#drawing/parts/shapes.ts';
-import { sparkleStar } from '#drawing/parts/sky.ts';
-import { ball } from '#drawing/parts/toys.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { itemAt } from '#drawing/kit/list';
+import { circle, star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { candyCane, stringLights } from '#drawing/parts/decorations';
+import { GiftPattern, wrappedGift } from '#drawing/parts/gifts';
+import { palette } from '#drawing/parts/palette';
+import { teddy } from '#drawing/parts/pets';
+import { santaHat } from '#drawing/parts/santa-hat';
+import { disc, rectangle, rightShade } from '#drawing/parts/shapes';
+import { sparkleStar } from '#drawing/parts/sky';
+import { ball } from '#drawing/parts/toys';
 
 enum SackColor {
   BURLAP = '#c9a27a',

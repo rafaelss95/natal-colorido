@@ -1,6 +1,6 @@
-import type { SpriteName } from '#drawing/sprites/sprite.ts';
-import { scriptArguments } from '#drawing/kit/command-line.ts';
-import { buildSprite, spriteNames } from '#drawing/sprites/sprite-store.ts';
+import type { SpriteName } from '#drawing/sprites/sprite';
+import { scriptArguments } from '#drawing/kit/command-line';
+import { buildSprite, spriteNames } from '#drawing/sprites/sprite-store';
 
 const requestedNames = scriptArguments();
 const names: ReadonlyArray<string> = requestedNames.length === 0 ? spriteNames : requestedNames;

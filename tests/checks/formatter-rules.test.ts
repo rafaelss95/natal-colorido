@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { formatterOptionProblems } from '#source/checks/formatter-rules.ts';
+import { formatterOptionProblems } from '#source/checks/formatter-rules';
 
 const settledOptions = '{ "objectWrap": "collapse", "singleQuote": true }';
 

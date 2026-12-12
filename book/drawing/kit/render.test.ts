@@ -1,9 +1,9 @@
 import { expect, test } from 'vitest';
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { circle } from '#drawing/kit/path.ts';
-import { renderBody, renderDrawing } from '#drawing/kit/render.ts';
-import { Version } from '#drawing/kit/version.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { circle } from '#drawing/kit/path';
+import { renderBody, renderDrawing } from '#drawing/kit/render';
+import { Version } from '#drawing/kit/version';
 
 const PAGE_SIZE_IN_PIXELS = 100;
 const BALL_RADIUS_IN_PIXELS = 10;

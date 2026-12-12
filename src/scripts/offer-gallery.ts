@@ -1,4 +1,4 @@
-import { requiredElement } from '#scripts/elements.ts';
+import { requiredElement } from '#scripts/elements';
 
 const offerSlides = [...document.querySelectorAll<HTMLElement>('[data-part="offer-slide"]')];
 const offerThumbs = [...document.querySelectorAll<HTMLButtonElement>('[data-part="offer-thumb"]')];

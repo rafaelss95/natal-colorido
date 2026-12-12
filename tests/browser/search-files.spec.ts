@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { siteAddress } from '#source/site-address.ts';
-import { productionUrl } from '#source/site-url.ts';
+import { siteAddress } from '#source/site-address';
+import { productionUrl } from '#source/site-url';
 
 const origin = productionUrl(siteAddress);
 

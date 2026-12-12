@@ -1,5 +1,5 @@
-import type { RasterImage } from '#build/raster-image.ts';
-import { createRasterImage } from '#build/raster-image.ts';
+import type { RasterImage } from '#build/raster-image';
+import { createRasterImage } from '#build/raster-image';
 
 const CHANNEL_MAXIMUM = 255;
 const LANCZOS_LOBE_COUNT = 3;

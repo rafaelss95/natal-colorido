@@ -1,5 +1,5 @@
 ---
-import { offerExampleImages } from '#assets/page-images.ts';
+import { offerExampleImages } from '#assets/page-images';
 import BuyButton from '#components/BuyButton.astro';
 import CompareAtPrice from '#components/CompareAtPrice.astro';
 import DiscountSeal from '#components/DiscountSeal.astro';
@@ -23,15 +23,15 @@ import {
   ART_IMAGE_QUALITY_PERCENT,
   ART_THUMB_SIZES,
   ART_THUMB_WIDTHS_IN_PIXELS,
-} from '#source/art-image.ts';
-import { ButtonVariant } from '#source/button-variant.ts';
-import { ButtonWidth } from '#source/button-width.ts';
-import { copy, formatCopyText } from '#source/copy.ts';
-import { ebook, offerExamples } from '#source/ebook.ts';
-import { IconSize } from '#source/icons.ts';
-import type { IncludedItem } from '#source/included-tag.ts';
-import { IncludedTag } from '#source/included-tag.ts';
-import { PriceSize } from '#source/price-size.ts';
+} from '#source/art-image';
+import { ButtonVariant } from '#source/button-variant';
+import { ButtonWidth } from '#source/button-width';
+import { copy, formatCopyText } from '#source/copy';
+import { ebook, offerExamples } from '#source/ebook';
+import { IconSize } from '#source/icons';
+import type { IncludedItem } from '#source/included-tag';
+import { IncludedTag } from '#source/included-tag';
+import { PriceSize } from '#source/price-size';
 import { Image } from 'astro:assets';
 
 const includedItems = [
@@ -92,6 +92,7 @@ const slides = [
     <div class="offer-col offer-media reveal">
       <div class="offer-stage">
         <PaperCard
+          isFullBleed
           caption={copy.text.slideCover}
           captionPart="offer-label"
           part="offer-stage"
@@ -112,14 +113,14 @@ const slides = [
                   <div class="offer-art">
                     <Image
                       alt={slide.label}
-                      class="art art-fill"
+                      class="offer-art-image"
                       loading="lazy"
                       quality={ART_IMAGE_QUALITY_PERCENT}
                       src={slide.image}
                     />
                   </div>
                 ) : (
-                  <EbookCover />
+                  <EbookCover isFlush />
                 )}
               </div>
             ))}
@@ -202,14 +203,9 @@ const slides = [
   </div>
 </section>
 <script>
-  import '#scripts/offer-gallery.ts';
+  import '#scripts/offer-gallery';
 </script>
 <style>
-  .art-fill {
-    height: 100%;
-    object-fit: cover;
-  }
-
   .buy-block {
     display: flex;
     flex-direction: column;
@@ -284,6 +280,13 @@ const slides = [
     overflow: hidden;
   }
 
+  .offer-art-image {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
   .offer-col {
     min-width: 0;
   }
@@ -307,7 +310,7 @@ const slides = [
 
     @media (--desktop-screen) {
       gap: 1.5rem 2.5rem;
-      grid-template-columns: minmax(0, 29rem) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
     }
   }
 
@@ -343,6 +346,10 @@ const slides = [
     width: 100%;
   }
 
+  .offer-slide-cover {
+    background-color: var(--pine);
+  }
+
   .offer-slide-cover:not([hidden]) {
     align-content: center;
     display: grid;
@@ -362,7 +369,6 @@ const slides = [
   }
 
   .offer-stage-inner {
-    border-radius: 0.875rem;
     display: grid;
     isolation: isolate;
     overflow: hidden;

@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { castMembers, portraitPlacement } from '#build/cast.ts';
-import { bookCopy } from '#source/copy.ts';
+import { castMembers, portraitPlacement } from '#build/cast';
+import { bookCopy } from '#source/copy';
 
 test('places each portrait so the character center lands in the circle', () => {
   expect(

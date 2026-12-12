@@ -1,5 +1,5 @@
-import type { Drawing, Shade } from '#drawing/kit/drawing.ts';
-import { circle, fixed, roundedPolygon } from '#drawing/kit/path.ts';
+import type { Drawing, Shade } from '#drawing/kit/drawing';
+import { circle, fixed, roundedPolygon } from '#drawing/kit/path';
 
 export function box(drawing: Drawing, options: BoxOptions): void {
   drawing.shape(rectangle(options, options.amount ?? 0.08), {

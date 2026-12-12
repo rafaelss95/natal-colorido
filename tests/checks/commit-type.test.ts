@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
-import { commitTypeTokens, isConventionalCommitSubject } from '#source/checks/commit-type.ts';
-import { repositoryRoot } from '#tests/repository-root.ts';
+import { commitTypeTokens, isConventionalCommitSubject } from '#source/checks/commit-type';
+import { repositoryRoot } from '#tests/repository-root';
 
 test('a conventional subject is accepted', () => {
   expect(isConventionalCommitSubject('feat: add the snow globe')).toBe(true);

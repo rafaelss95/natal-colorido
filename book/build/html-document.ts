@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { escapeHtml } from '#build/html-text.ts';
+import { escapeHtml } from '#build/html-text';
 
 const fontFiles = [
   {

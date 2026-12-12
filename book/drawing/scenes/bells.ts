@@ -1,10 +1,10 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { ellipse, lens, star } from '#drawing/kit/path.ts';
-import { bell, candle, stringLights } from '#drawing/parts/decorations.ts';
-import { holly } from '#drawing/parts/holly.ts';
-import { skySprinkle } from '#drawing/parts/sky.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { ellipse, lens, star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { bell, candle, stringLights } from '#drawing/parts/decorations';
+import { holly } from '#drawing/parts/holly';
+import { skySprinkle } from '#drawing/parts/sky';
 
 const notes = [
   { left: 100, size: 1, top: 330 },

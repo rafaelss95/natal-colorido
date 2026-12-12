@@ -1,8 +1,8 @@
-import type { Drawing } from '#drawing/kit/drawing.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, ellipse, lens } from '#drawing/kit/path.ts';
-import { cheek, cuteEye, smile } from '#drawing/parts/face.ts';
+import type { Drawing } from '#drawing/kit/drawing';
+import { Color } from '#drawing/kit/color';
+import { circle, ellipse, lens } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { cheek, cuteEye, smile } from '#drawing/parts/face';
 
 const bunnyEars = [
   { angle: -12, centerX: -22 },

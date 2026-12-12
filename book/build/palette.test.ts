@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { buildPalette } from '#build/palette.ts';
-import { ColorName } from '#source/color-name.ts';
+import { buildPalette } from '#build/palette';
+import { ColorName } from '#source/color-name';
 
 const BLACK_INDEX = 11;
 const DARK_BLUE_INDEX = 7;

@@ -1,16 +1,16 @@
-import type { SpriteSource } from '#drawing/sprites/sprite.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, fixed } from '#drawing/kit/path.ts';
-import { bunny } from '#drawing/parts/animals.ts';
-import { character } from '#drawing/parts/character.ts';
-import { pine } from '#drawing/parts/landscape.ts';
-import { teddy } from '#drawing/parts/pets.ts';
-import { santaHat } from '#drawing/parts/santa-hat.ts';
-import { rectangle, rightShade } from '#drawing/parts/shapes.ts';
-import { cloud, skySprinkle, snowflake } from '#drawing/parts/sky.ts';
-import { SpriteName } from '#drawing/sprites/sprite.ts';
+import type { SpriteSource } from '#drawing/sprites/sprite';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { circle, fixed } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { bunny } from '#drawing/parts/animals';
+import { character } from '#drawing/parts/character';
+import { pine } from '#drawing/parts/landscape';
+import { teddy } from '#drawing/parts/pets';
+import { santaHat } from '#drawing/parts/santa-hat';
+import { rectangle, rightShade } from '#drawing/parts/shapes';
+import { cloud, skySprinkle, snowflake } from '#drawing/parts/sky';
+import { SpriteName } from '#drawing/sprites/sprite';
 
 const slopeTrees = [60, 160, 240] as const;
 const snowballs = [

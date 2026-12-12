@@ -1,4 +1,4 @@
-import { SpriteName } from '#drawing/sprites/sprite.ts';
+import { SpriteName } from '#drawing/sprites/sprite';
 
 enum SheetColor {
   ANTLER = '#8f5729',
@@ -249,6 +249,20 @@ export const sheetPoses = [
       { color: SheetColor.HOOF, labels: [13, 11, 12, 14] },
     ],
     source: 'rubi-02.svg',
+  },
+  {
+    background: [],
+    name: SpriteName.RUBI_04,
+    regions: [
+      { color: SheetColor.BODY, labels: [2, 1, 12, 5, 7, 9, 8] },
+      { color: SheetColor.ANTLER, labels: [4, 3] },
+      { color: SheetColor.TAN, labels: [6, 23, 24, 27] },
+      { color: SheetColor.NOSE, labels: [16] },
+      { color: SheetColor.RED, labels: [10] },
+      { color: SheetColor.BELL, labels: [18, 19, 20, 22, 25, 26, 30] },
+      { color: SheetColor.HOOF, labels: [13, 15, 11, 14] },
+    ],
+    source: 'rubi-04.svg',
   },
   {
     background: [],

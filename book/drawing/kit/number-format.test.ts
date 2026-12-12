@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { formatFixed, roundToDigits } from '#drawing/kit/number-format.ts';
+import { formatFixed, roundToDigits } from '#drawing/kit/number-format';
 
 const formatCases = [
   { digitCount: 1, expected: '0.2', value: 0.25 },

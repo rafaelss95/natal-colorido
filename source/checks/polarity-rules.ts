@@ -1,5 +1,5 @@
 import typescript from 'typescript';
-import { isCopyFile } from '#source/checks/file-kinds.ts';
+import { isCopyFile } from '#source/checks/file-kinds';
 
 const allowedNames = new Set<string>([
   'disabled',

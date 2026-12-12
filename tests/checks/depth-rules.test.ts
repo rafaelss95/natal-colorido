@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { cssDepthProblems, folderDepthProblems } from '#source/checks/depth-rules.ts';
+import { cssDepthProblems, folderDepthProblems } from '#source/checks/depth-rules';
 
 test('folders stay at most three levels deep', () => {
   const root = '/repository';

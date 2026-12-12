@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { starPath } from '#source/star-path.ts';
+import { starPath } from '#source/star-path';
 
 const STAR_CENTER = 10;
 const STAR_INNER_RADIUS_IN_PIXELS = 4;

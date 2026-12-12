@@ -1,5 +1,5 @@
-import type { SourceText } from '#source/checks/files.ts';
-import { isAstroFile, isTypeScriptSourceFile, relativePath } from '#source/checks/file-kinds.ts';
+import type { SourceText } from '#source/checks/files';
+import { isAstroFile, isTypeScriptSourceFile, relativePath } from '#source/checks/file-kinds';
 
 const allowedHexLinePatterns = [/name="theme-color"/u, /type="color"/u] as const;
 const checkedRootNames = new Set<string>(['source', 'src']);

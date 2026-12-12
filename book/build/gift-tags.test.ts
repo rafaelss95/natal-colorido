@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { giftTagCount, giftTagPages, tagOutlinePath, tagPoses } from '#build/gift-tags.ts';
-import { bookCopy } from '#source/copy.ts';
+import { giftTagCount, giftTagPages, tagOutlinePath, tagPoses } from '#build/gift-tags';
+import { bookCopy } from '#source/copy';
 
 const FRAME_OFFSET_IN_PIXELS = 10;
 const TAG_PAGE_COUNT = 2;
@@ -31,7 +31,7 @@ test('fills one page with the main characters and one with their friends', () =>
   expect(poseTags).toContain(`src="file:///work/poses/${firstPose}.svg"`);
   expect(friendTags?.match(/class="cast-portrait"/gu)).toHaveLength(giftTagCount - tagPoses.length);
   expect(friendTags).toContain('src="file:///book/art/teddy-color.svg"');
-  expect(pages.every(({ title }) => title === bookCopy.text.giftKitTagsPageTitle)).toBe(true);
+  expect(pages.every(({ title }) => title === bookCopy.text.crispimMailTagsPageTitle)).toBe(true);
 });
 
 test('gives every tag a different character', () => {

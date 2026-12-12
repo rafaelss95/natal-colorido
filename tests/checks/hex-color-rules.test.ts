@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { hexColorProblems } from '#source/checks/hex-color-rules.ts';
+import { hexColorProblems } from '#source/checks/hex-color-rules';
 
 test('a hex color lives in a style sheet or in the generated drawing data', () => {
   const root = '/repository';

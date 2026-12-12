@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { frontmatterSection, scriptSections, templateText } from '#source/checks/astro-sections.ts';
+import { frontmatterSection, scriptSections, templateText } from '#source/checks/astro-sections';
 
 test('astro sections split frontmatter, scripts, and template', () => {
   const text =

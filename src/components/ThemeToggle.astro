@@ -1,8 +1,8 @@
 ---
 import MoonIcon from '#components/icons/MoonIcon.astro';
 import SunIcon from '#components/icons/SunIcon.astro';
-import { copy } from '#source/copy.ts';
-import { IconSize } from '#source/icons.ts';
+import { copy } from '#source/copy';
+import { IconSize } from '#source/icons';
 ---
 <button
   aria-label={copy.text.themeDarkLabel}
@@ -38,6 +38,7 @@ import { IconSize } from '#source/icons.ts';
     flex-shrink: 0;
     height: 2.5rem;
     justify-content: center;
+    position: relative;
     transition:
       background-color 0.15s var(--ease-standard),
       color 0.15s var(--ease-standard);

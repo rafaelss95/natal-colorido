@@ -1,12 +1,12 @@
-import type { Drawing } from '#drawing/kit/drawing.ts';
-import type { Point } from '#drawing/kit/path.ts';
-import type { CircleSpot } from '#drawing/parts/shapes.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { cycleItem, itemAt, pairs } from '#drawing/kit/list.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, fixed, lens, radiansToDegrees } from '#drawing/kit/path.ts';
-import { PythonRandom } from '#drawing/kit/python-random.ts';
-import { disc, rectangle, rightShade } from '#drawing/parts/shapes.ts';
+import type { Drawing } from '#drawing/kit/drawing';
+import type { Point } from '#drawing/kit/path';
+import type { CircleSpot } from '#drawing/parts/shapes';
+import { Color } from '#drawing/kit/color';
+import { cycleItem, itemAt, pairs } from '#drawing/kit/list';
+import { circle, fixed, lens, radiansToDegrees } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { PythonRandom } from '#drawing/kit/python-random';
+import { disc, rectangle, rightShade } from '#drawing/parts/shapes';
 
 const lightColors = [
   { fill: Color.RED, shade: Color.RED_SHADE },

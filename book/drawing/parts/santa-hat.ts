@@ -1,7 +1,7 @@
-import type { Drawing } from '#drawing/kit/drawing.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { circle, ellipsePoints, scallopsAlong } from '#drawing/kit/path.ts';
-import { rectangle, rightShade } from '#drawing/parts/shapes.ts';
+import type { Drawing } from '#drawing/kit/drawing';
+import { Color } from '#drawing/kit/color';
+import { circle, ellipsePoints, scallopsAlong } from '#drawing/kit/path';
+import { rectangle, rightShade } from '#drawing/parts/shapes';
 
 const brim = { height: 34, left: -82, top: -18, width: 164 } as const;
 

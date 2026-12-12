@@ -1,4 +1,4 @@
-import { bookCopy } from '#source/copy.ts';
+import { bookCopy } from '#source/copy';
 
 const HALF_RATIO = 0.5;
 const PAGE_ASPECT_RATIO = 1.25;

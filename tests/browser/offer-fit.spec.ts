@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy.ts';
+import { copy } from '#source/copy';
 
 const LAPTOP_HEIGHT_IN_PIXELS = 760;
 const LAPTOP_WIDTH_IN_PIXELS = 1440;

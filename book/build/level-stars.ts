@@ -1,6 +1,6 @@
-import { bookCopy } from '#source/copy.ts';
-import { DrawingLevel } from '#source/game-library.ts';
-import { starPath } from '#source/star-path.ts';
+import { bookCopy } from '#source/copy';
+import { DrawingLevel } from '#source/game-drawings';
+import { starPath } from '#source/star-path';
 
 const DETAILED_STAR_COUNT = 2;
 const SIMPLE_STAR_COUNT = 1;

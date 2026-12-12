@@ -1,6 +1,6 @@
 import type { LinterResult } from 'stylelint';
 import stylelint from 'stylelint';
-import { styleFilePatterns, stylelintConfiguration } from '#source/stylelint/configuration.ts';
+import { styleFilePatterns, stylelintConfiguration } from '#source/stylelint/configuration';
 
 export function lintStyleCode(root: string, code: string, filePath: string): Promise<LinterResult> {
   return stylelint.lint({

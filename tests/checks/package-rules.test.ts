@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { packageProblems } from '#source/checks/package-rules.ts';
+import { packageProblems } from '#source/checks/package-rules';
 
 test('dependencies are pinned to exact versions', () => {
   const manifest = JSON.stringify({

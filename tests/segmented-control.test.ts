@@ -3,7 +3,7 @@ import {
   SegmentedControlRole,
   SegmentedControlSize,
   SegmentedControlWidth,
-} from '#source/segmented-control.ts';
+} from '#source/segmented-control';
 
 test('a segmented control is a group of toggles or a tab list', () => {
   expect(Object.values(SegmentedControlRole)).toEqual(['group', 'tablist']);

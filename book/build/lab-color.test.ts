@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { labColor, labDistance } from '#build/lab-color.ts';
+import { labColor, labDistance } from '#build/lab-color';
 
 const ROUNDED_DIGIT_COUNT = 6;
 const red = { blue: 45, green: 38, red: 227 } as const;

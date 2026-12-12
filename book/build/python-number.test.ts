@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { roundHalfToEven, roundToTenths } from '#build/python-number.ts';
+import { roundHalfToEven, roundToTenths } from '#build/python-number';
 
 test('rounds halves to the even neighbor like Python', () => {
   const values = ['0.5', '1.5', '2.5', '2.4', '2.6'] as const;

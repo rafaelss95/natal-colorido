@@ -1,5 +1,5 @@
-import { requiredElement } from '#scripts/elements.ts';
-import { copy } from '#source/copy.ts';
+import { requiredElement } from '#scripts/elements';
+import { copy } from '#source/copy';
 
 enum GestureKind {
   PAN = 'pan',
@@ -25,7 +25,7 @@ const TITLE_GAP_IN_PIXELS = 8;
 const TITLE_SPACE_IN_PIXELS = 36;
 const WHEEL_ZOOM_FACTOR_NUMBER = 1.15;
 const reducedMotionPreference = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
-const player = requiredElement<HTMLElement>('[data-part="game-player"]');
+const painting = requiredElement<HTMLElement>('[data-part="game-painting"]');
 const rail = requiredElement<HTMLElement>('[data-part="game-panel"]');
 const stage = requiredElement<HTMLElement>('[data-part="game-stage"]');
 const sheet = requiredElement<HTMLElement>('[data-part="game-sheet"]');
@@ -93,12 +93,12 @@ function placeSheet(cardRatio: number, railWidth: number): void {
   sheet.style.width = pixels(sheetWidth);
   sheet.style.height = pixels(sheetHeight);
   title.style.top = pixels(fitted.top + sheetHeight + TITLE_GAP_IN_PIXELS);
-  player.style.setProperty('--fit-height', pixels(fitted.height));
-  player.style.setProperty('--fit-left', pixels(fitted.left));
-  player.style.setProperty('--fit-top', pixels(fitted.top));
-  player.style.setProperty('--fit-width', pixels(fitted.width));
-  player.style.setProperty('--rail-width', pixels(railWidth));
-  player.style.setProperty('--toolbar-height', pixels(toolbarHeight));
+  painting.style.setProperty('--fit-height', pixels(fitted.height));
+  painting.style.setProperty('--fit-left', pixels(fitted.left));
+  painting.style.setProperty('--fit-top', pixels(fitted.top));
+  painting.style.setProperty('--fit-width', pixels(fitted.width));
+  painting.style.setProperty('--rail-width', pixels(railWidth));
+  painting.style.setProperty('--toolbar-height', pixels(toolbarHeight));
   stage.style.setProperty('--sheet-gap', pixels(height - fitted.top - sheetHeight));
 }
 

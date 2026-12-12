@@ -1,5 +1,5 @@
-import type { PixelPoint } from '#drawing/sprites/contours.ts';
-import type { Mask } from '#drawing/sprites/mask.ts';
+import type { PixelPoint } from '#drawing/sprites/contours';
+import type { Mask } from '#drawing/sprites/mask';
 
 const FILLED_CELL = '1';
 

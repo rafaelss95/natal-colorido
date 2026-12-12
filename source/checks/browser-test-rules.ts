@@ -1,4 +1,4 @@
-import { isBrowserTestFile } from '#source/checks/file-kinds.ts';
+import { isBrowserTestFile } from '#source/checks/file-kinds';
 
 const EVALUATE_SOURCE_WINDOW_LENGTH = 4000;
 const layoutActions = [

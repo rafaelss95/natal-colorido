@@ -5,11 +5,11 @@ import type {
   PaintItem,
   ShapeItem,
   TubeItem,
-} from '#drawing/kit/drawing.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { DrawingItemKind } from '#drawing/kit/drawing.ts';
-import { roundToDigits } from '#drawing/kit/number-format.ts';
-import { Version } from '#drawing/kit/version.ts';
+} from '#drawing/kit/drawing';
+import { Color } from '#drawing/kit/color';
+import { DrawingItemKind } from '#drawing/kit/drawing';
+import { roundToDigits } from '#drawing/kit/number-format';
+import { Version } from '#drawing/kit/version';
 
 const COLOR_STROKE_WIDTH_IN_PIXELS = 7;
 const LINE_STROKE_WIDTH_IN_PIXELS = 6;

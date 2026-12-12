@@ -1,7 +1,7 @@
 import typescript from 'typescript';
 import { expect, test } from 'vitest';
-import { parsedSource } from '#source/checks/syntax-tree.ts';
-import { typescriptProblems } from '#source/checks/typescript-rules.ts';
+import { parsedSource } from '#source/checks/syntax-tree';
+import { typescriptProblems } from '#source/checks/typescript-rules';
 
 test('typescript uses types, enums, and no comments', () => {
   const source = parsedSource(

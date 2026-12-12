@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { qrCodeSvg } from '#build/qr-code.ts';
+import { qrCodeSvg } from '#build/qr-code';
 
 test('draws a version four code for the game link with one path', () => {
   const svg = qrCodeSvg('https://natalcolorido.com.br/jogo/ks58zsgarhndfkrw/');

@@ -1,8 +1,8 @@
-import type { DrawingAnalysis } from '#build/drawing-analysis.ts';
-import type { RasterImage } from '#build/raster-image.ts';
-import { createRasterImage } from '#build/raster-image.ts';
-import { parseHexColor } from '#build/rgb-color.ts';
-import { whiteBackground } from '#build/svg-raster.ts';
+import type { DrawingAnalysis } from '#build/drawing-analysis';
+import type { RasterImage } from '#build/raster-image';
+import { createRasterImage } from '#build/raster-image';
+import { parseHexColor } from '#build/rgb-color';
+import { whiteBackground } from '#build/svg-raster';
 
 const BLUE_CHANNEL_INDEX = 2;
 const CHANNEL_MAXIMUM = 255;

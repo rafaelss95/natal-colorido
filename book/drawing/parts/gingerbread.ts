@@ -1,8 +1,8 @@
-import type { Drawing } from '#drawing/kit/drawing.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { cycleItem } from '#drawing/kit/list.ts';
-import { circle } from '#drawing/kit/path.ts';
-import { cuteEye, smile } from '#drawing/parts/face.ts';
+import type { Drawing } from '#drawing/kit/drawing';
+import { Color } from '#drawing/kit/color';
+import { cycleItem } from '#drawing/kit/list';
+import { circle } from '#drawing/kit/path';
+import { cuteEye, smile } from '#drawing/parts/face';
 
 const buttonColors = [Color.RED, Color.GREEN, Color.GOLD] as const;
 

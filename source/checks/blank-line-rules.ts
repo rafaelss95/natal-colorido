@@ -1,7 +1,7 @@
 import typescript from 'typescript';
-import type { ScriptSection } from '#source/checks/astro-sections.ts';
-import { isPackageJsonFile } from '#source/checks/file-kinds.ts';
-import { parsedSource, scriptTexts } from '#source/checks/syntax-tree.ts';
+import type { ScriptSection } from '#source/checks/astro-sections';
+import { isPackageJsonFile } from '#source/checks/file-kinds';
+import { parsedSource, scriptTexts } from '#source/checks/syntax-tree';
 
 export function blankLineAfterImportProblems(
   filePath: string,

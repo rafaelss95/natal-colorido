@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
-import { copy } from '#source/copy.ts';
-import { videoCaptionText } from '#source/video-caption.ts';
+import { copy } from '#source/copy';
+import { videoCaptionText } from '#source/video-caption';
 
 const VIDEO_LENGTH_IN_SECONDS = 13;
 export const GET: APIRoute = () =>

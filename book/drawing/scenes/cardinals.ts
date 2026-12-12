@@ -1,11 +1,11 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { bird, bunny } from '#drawing/parts/animals.ts';
-import { bell } from '#drawing/parts/decorations.ts';
-import { holly } from '#drawing/parts/holly.ts';
-import { ground, house, pine } from '#drawing/parts/landscape.ts';
-import { moon, skySprinkle, snowflake } from '#drawing/parts/sky.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { svgPath } from '#drawing/kit/path-text';
+import { bird, bunny } from '#drawing/parts/animals';
+import { bell } from '#drawing/parts/decorations';
+import { holly } from '#drawing/parts/holly';
+import { ground, house, pine } from '#drawing/parts/landscape';
+import { moon, skySprinkle, snowflake } from '#drawing/parts/sky';
 
 enum CardinalsColor {
   WALL = '#f6c9a6',

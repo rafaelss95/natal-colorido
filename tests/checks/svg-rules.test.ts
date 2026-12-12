@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { svgProblems } from '#source/checks/svg-rules.ts';
+import { svgProblems } from '#source/checks/svg-rules';
 
 test('a public svg is a single svg document', () => {
   expect(svgProblems('/repository', '/repository/public/star.svg', '<svg></svg>\n')).toEqual([]);

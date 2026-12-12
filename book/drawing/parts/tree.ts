@@ -1,13 +1,13 @@
-import type { Drawing } from '#drawing/kit/drawing.ts';
-import type { Point } from '#drawing/kit/path.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { cycleItem, pairs } from '#drawing/kit/list.ts';
-import { fixed, polygon, star } from '#drawing/kit/path.ts';
-import { PythonRandom } from '#drawing/kit/python-random.ts';
-import { stringLights } from '#drawing/parts/decorations.ts';
-import { OrnamentPattern, ornament } from '#drawing/parts/ornament.ts';
-import { palette } from '#drawing/parts/palette.ts';
-import { rectangle, rightShade } from '#drawing/parts/shapes.ts';
+import type { Drawing } from '#drawing/kit/drawing';
+import type { Point } from '#drawing/kit/path';
+import { Color } from '#drawing/kit/color';
+import { cycleItem, pairs } from '#drawing/kit/list';
+import { fixed, polygon, star } from '#drawing/kit/path';
+import { PythonRandom } from '#drawing/kit/python-random';
+import { stringLights } from '#drawing/parts/decorations';
+import { OrnamentPattern, ornament } from '#drawing/parts/ornament';
+import { palette } from '#drawing/parts/palette';
+import { rectangle, rightShade } from '#drawing/parts/shapes';
 
 const ornamentPatterns = [
   OrnamentPattern.PLAIN,

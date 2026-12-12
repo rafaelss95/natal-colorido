@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { formatList } from '#source/checks/format-list.ts';
+import { formatList } from '#source/checks/format-list';
 
 const LINT_EXCEPTIONS_PATH = 'docs/lint-exceptions.md';
 const OXLINT_CONFIGURATION_PATH = '.oxlintrc.json';

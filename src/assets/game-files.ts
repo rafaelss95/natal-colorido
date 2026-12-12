@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
-import type { DrawingData } from '#source/drawing-data.ts';
-import { shownColorNumbers } from '#source/drawing-data.ts';
+import type { DrawingData } from '#source/drawing-data';
+import { shownColorNumbers } from '#source/drawing-data';
 
 const drawingData = import.meta.glob<DrawingData>('/src/assets/game/*.ts', {
   eager: true,

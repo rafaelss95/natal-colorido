@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { christmasClock } from '#source/christmas-clock.ts';
+import { christmasClock } from '#source/christmas-clock';
 
 const CHRISTMAS_EVE_DAY_NUMBER = 24;
 const DAYS_AFTER_CHRISTMAS_COUNT = 364;

@@ -17,6 +17,8 @@
   --paint-purple: #8e5cc9;
   --paint-red: #e3262d;
   --paint-yellow: #f7c42a;
+  --scrollbar-thumb: color-mix(in oklab, var(--text) 30%, transparent);
+  --scrollbar-thumb-hover: color-mix(in oklab, var(--text) 55%, transparent);
   --selected-background: var(--pine-soft);
   --snow: #fcf6ec;
 }
@@ -24,11 +26,6 @@
 .store[data-theme="dark"] {
   --background: #101a16;
   --book-ink: #f3eadf;
-  --book-open-background: #0f1c17;
-  --book-open-shadow:
-    0 0 0 0.0625rem rgb(243 234 223 / 10%),
-    inset 0 0 0 0.4375rem #1a2e26,
-    0 1.125rem 1.875rem -1.125rem rgb(0 0 0 / 55%);
   --book-paper-background: #24382e;
   --book-paper-shadow: 0 0 0 0.0625rem rgb(243 234 223 / 10%);
   --book-under-shade: rgb(0 0 0 / 60%);
@@ -47,6 +44,7 @@
   --pine-dark: #0b1612;
   --pine-ink: #a7d7bb;
   --pine-soft: #1f3a2f;
+  --stage-background: #0f1c17;
   --swatch-ring: #5f7a6c;
   --text: #edf3ee;
   --text-soft: #b3c6ba;
@@ -56,11 +54,6 @@
 .store[data-theme="light"] {
   --background: #fcf6ec;
   --book-ink: #2e221c;
-  --book-open-background: #efe4d2;
-  --book-open-shadow:
-    0 0 0 0.0625rem rgb(46 34 28 / 16%),
-    inset 0 0 0 0.4375rem #f7f1e6,
-    0 1.125rem 1.875rem -1.125rem rgb(46 34 28 / 45%);
   --book-paper-background: #fff;
   --book-paper-shadow: 0 0 0 0.0625rem rgb(46 34 28 / 8%);
   --book-under-shade: rgb(46 34 28 / 30%);
@@ -79,6 +72,7 @@
   --pine-dark: #15362a;
   --pine-ink: #1f4a39;
   --pine-soft: #e3eee7;
+  --stage-background: var(--pine);
   --swatch-ring: #d6c4a6;
   --text: #2e221c;
   --text-soft: #6b5a4f;

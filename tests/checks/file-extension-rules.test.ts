@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { fileExtensionProblems } from '#source/checks/file-extension-rules.ts';
+import { fileExtensionProblems } from '#source/checks/file-extension-rules';
 
 const extensionTest = ['.endsWith(".', 'css")'].join('');
 

@@ -1,16 +1,16 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { itemAt } from '#drawing/kit/list.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { ellipse, fixed, star } from '#drawing/kit/path.ts';
-import { stringLights } from '#drawing/parts/decorations.ts';
-import { GiftPattern, wrappedGift } from '#drawing/parts/gifts.ts';
-import { palette } from '#drawing/parts/palette.ts';
-import { kitten, puppy } from '#drawing/parts/pets.ts';
-import { rectangle, rightShade } from '#drawing/parts/shapes.ts';
-import { moon } from '#drawing/parts/sky.ts';
-import { ball, windowNight } from '#drawing/parts/toys.ts';
-import { decoratedTree } from '#drawing/parts/tree.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { itemAt } from '#drawing/kit/list';
+import { ellipse, fixed, star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { stringLights } from '#drawing/parts/decorations';
+import { GiftPattern, wrappedGift } from '#drawing/parts/gifts';
+import { palette } from '#drawing/parts/palette';
+import { kitten, puppy } from '#drawing/parts/pets';
+import { rectangle, rightShade } from '#drawing/parts/shapes';
+import { moon } from '#drawing/parts/sky';
+import { ball, windowNight } from '#drawing/parts/toys';
+import { decoratedTree } from '#drawing/parts/tree';
 
 enum LivingRoomColor {
   WALL = '#d9ecf5',

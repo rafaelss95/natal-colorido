@@ -1,14 +1,14 @@
-import type { SpriteSource } from '#drawing/sprites/sprite.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { circle, star } from '#drawing/kit/path.ts';
-import { bunny } from '#drawing/parts/animals.ts';
-import { character } from '#drawing/parts/character.ts';
-import { holly } from '#drawing/parts/holly.ts';
-import { house, pine } from '#drawing/parts/landscape.ts';
-import { rectangle, rightShade } from '#drawing/parts/shapes.ts';
-import { snowflake, sparkleStar } from '#drawing/parts/sky.ts';
-import { SpriteName } from '#drawing/sprites/sprite.ts';
+import type { SpriteSource } from '#drawing/sprites/sprite';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { circle, star } from '#drawing/kit/path';
+import { bunny } from '#drawing/parts/animals';
+import { character } from '#drawing/parts/character';
+import { holly } from '#drawing/parts/holly';
+import { house, pine } from '#drawing/parts/landscape';
+import { rectangle, rightShade } from '#drawing/parts/shapes';
+import { snowflake, sparkleStar } from '#drawing/parts/sky';
+import { SpriteName } from '#drawing/sprites/sprite';
 
 enum GlobeColor {
   GLASS = '#e8f4fc',

@@ -1,9 +1,9 @@
-import type { Drawing } from '#drawing/kit/drawing.ts';
-import type { CircleSpot } from '#drawing/parts/shapes.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, degreesToRadians, fixed, roundedPolygon } from '#drawing/kit/path.ts';
-import { Version } from '#drawing/kit/version.ts';
+import type { Drawing } from '#drawing/kit/drawing';
+import type { CircleSpot } from '#drawing/parts/shapes';
+import { Color } from '#drawing/kit/color';
+import { circle, degreesToRadians, fixed, roundedPolygon } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { Version } from '#drawing/kit/version';
 
 const sugarSpecks = [
   [-0.35, -0.05],

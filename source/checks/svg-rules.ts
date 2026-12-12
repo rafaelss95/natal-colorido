@@ -1,4 +1,4 @@
-import { isSvgFile, relativePath } from '#source/checks/file-kinds.ts';
+import { isSvgFile, relativePath } from '#source/checks/file-kinds';
 
 export function svgProblems(root: string, filePath: string, text: string): ReadonlyArray<string> {
   const path = relativePath(root, filePath);

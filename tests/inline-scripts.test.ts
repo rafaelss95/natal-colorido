@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { inlineScripts, scriptHash } from '#source/inline-scripts.ts';
+import { inlineScripts, scriptHash } from '#source/inline-scripts';
 
 test('a script hash is the base64 SHA-256 that a content security policy expects', async () => {
   await expect(scriptHash('abc')).resolves.toBe(

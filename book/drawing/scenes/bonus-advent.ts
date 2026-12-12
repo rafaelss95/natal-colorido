@@ -1,26 +1,26 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { itemAt } from '#drawing/kit/list.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, star } from '#drawing/kit/path.ts';
-import { bird } from '#drawing/parts/animals.ts';
-import { lollipop } from '#drawing/parts/candy.ts';
-import { bell, candle, candyCane } from '#drawing/parts/decorations.ts';
-import { gift } from '#drawing/parts/gifts.ts';
-import { gingerbread } from '#drawing/parts/gingerbread.ts';
-import { holly } from '#drawing/parts/holly.ts';
-import { lampPost, pine } from '#drawing/parts/landscape.ts';
-import { OrnamentPattern, ornament } from '#drawing/parts/ornament.ts';
-import { teddy } from '#drawing/parts/pets.ts';
-import { santaHat } from '#drawing/parts/santa-hat.ts';
-import { rectangle } from '#drawing/parts/shapes.ts';
-import { cloud, moon, snowflake, sparkleStar } from '#drawing/parts/sky.ts';
-import { ball, drum, mug } from '#drawing/parts/toys.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { itemAt } from '#drawing/kit/list';
+import { circle, star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { bird } from '#drawing/parts/animals';
+import { lollipop } from '#drawing/parts/candy';
+import { bell, candle, candyCane } from '#drawing/parts/decorations';
+import { gift } from '#drawing/parts/gifts';
+import { gingerbread } from '#drawing/parts/gingerbread';
+import { holly } from '#drawing/parts/holly';
+import { lampPost, pine } from '#drawing/parts/landscape';
+import { OrnamentPattern, ornament } from '#drawing/parts/ornament';
+import { teddy } from '#drawing/parts/pets';
+import { santaHat } from '#drawing/parts/santa-hat';
+import { rectangle } from '#drawing/parts/shapes';
+import { cloud, moon, snowflake, sparkleStar } from '#drawing/parts/sky';
+import { ball, drum, mug } from '#drawing/parts/toys';
 import {
   bonusFrame,
   BONUS_PAGE_HEIGHT_IN_PIXELS,
   BONUS_PAGE_WIDTH_IN_PIXELS,
-} from '#drawing/scenes/bonus-frame.ts';
+} from '#drawing/scenes/bonus-frame';
 
 enum AdventIcon {
   BALL = 'ball',

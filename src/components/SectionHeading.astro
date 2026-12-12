@@ -1,10 +1,11 @@
 ---
-import { HeadingSize } from '#source/heading-size.ts';
+import { HeadingSize } from '#source/heading-size';
 
 type Props = {
   eyebrow?: string;
   isInline?: boolean;
   isOnDarkBackground?: boolean;
+  isTitleJustified?: boolean;
   shouldReveal?: boolean;
   size?: HeadingSize;
   title: string;
@@ -15,6 +16,7 @@ const {
   eyebrow,
   isInline = false,
   isOnDarkBackground = false,
+  isTitleJustified = false,
   shouldReveal = false,
   size = HeadingSize.MEDIUM,
   title,
@@ -29,6 +31,7 @@ const hasText = Astro.slots.has('default');
     `section-heading-${size}`,
     {
       'section-heading-inline': isInline,
+      'section-heading-justified': isTitleJustified,
       'section-heading-on-dark': isOnDarkBackground,
       reveal: shouldReveal,
     },
@@ -94,6 +97,12 @@ const hasText = Astro.slots.has('default');
       display: grid;
       grid-template-columns: auto minmax(0, 36rem);
       justify-content: space-between;
+    }
+  }
+
+  .section-heading-justified .section-title {
+    @media (--desktop-screen) {
+      text-align: justify;
     }
   }
 

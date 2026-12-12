@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { Connectivity, labelComponents } from '#drawing/sprites/components.ts';
-import { maskFromRows } from '#drawing/sprites/mask-fixture.ts';
+import { Connectivity, labelComponents } from '#drawing/sprites/components';
+import { maskFromRows } from '#drawing/sprites/mask-fixture';
 
 const COMPONENT_COUNT = 5;
 const SEPARATE_DIAGONAL_COUNT = 4;

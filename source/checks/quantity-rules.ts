@@ -1,5 +1,5 @@
 import typescript from 'typescript';
-import { isNumericLiteralExpression } from '#source/checks/numeric-literals.ts';
+import { isNumericLiteralExpression } from '#source/checks/numeric-literals';
 
 const lengthUnitWords = new Set<string>(['degrees', 'percent', 'pixels', 'rem']);
 const lengthWords = new Set<string>([

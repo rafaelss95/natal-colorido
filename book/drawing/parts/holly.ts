@@ -1,7 +1,7 @@
-import type { Drawing } from '#drawing/kit/drawing.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, lens } from '#drawing/kit/path.ts';
+import type { Drawing } from '#drawing/kit/drawing';
+import { Color } from '#drawing/kit/color';
+import { circle, lens } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
 
 const leaves = [
   { angle: -160, offset: -30 },

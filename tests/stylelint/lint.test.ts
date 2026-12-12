@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { afterEach, expect, test, vi } from 'vitest';
-import { lintStyleCode, lintStyleFiles, styleReportExitCode } from '#source/stylelint/lint.ts';
-import { repositoryRoot } from '#tests/repository-root.ts';
+import { lintStyleCode, lintStyleFiles, styleReportExitCode } from '#source/stylelint/lint';
+import { repositoryRoot } from '#tests/repository-root';
 
 const REPOSITORY_LINT_TIMEOUT_IN_MILLISECONDS = 60_000;
 

@@ -3,9 +3,9 @@ import FaqItem from '#components/FaqItem.astro';
 import PhaseContent from '#components/PhaseContent.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import ValueOrPending from '#components/ValueOrPending.astro';
-import { copy, formatCopyText } from '#source/copy.ts';
-import { ebook } from '#source/ebook.ts';
-import { PricePhase, offerPhases } from '#source/price-phase.ts';
+import { copy, formatCopyText } from '#source/copy';
+import { ebook } from '#source/ebook';
+import { PricePhase, offerPhases } from '#source/price-phase';
 
 const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
   count: ebook.pageCount ?? 0,
@@ -66,7 +66,7 @@ const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
   </div>
 </section>
 <script>
-  import '#scripts/faq.ts';
+  import '#scripts/faq';
 </script>
 <style>
   .faq-layout {

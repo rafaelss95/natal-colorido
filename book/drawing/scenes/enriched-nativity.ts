@@ -1,9 +1,8 @@
-import type { PageText } from '#drawing/kit/save-drawing.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { enrichedPage } from '#drawing/kit/enriched-page.ts';
-import { holly } from '#drawing/parts/holly.ts';
-import { ground, pine } from '#drawing/parts/landscape.ts';
-import { moon, skySprinkle } from '#drawing/parts/sky.ts';
+import type { PageText } from '#drawing/kit/save-drawing';
+import { enrichedLayers, enrichedPage } from '#drawing/kit/enriched-page';
+import { holly } from '#drawing/parts/holly';
+import { ground, pine } from '#drawing/parts/landscape';
+import { moon, skySprinkle } from '#drawing/parts/sky';
 
 const pines = [
   { baseY: 812, centerX: 58, height: 300, width: 120 },
@@ -25,7 +24,7 @@ const skyPoints = [
 ] as const;
 
 export function drawEnrichedNativity(original: PageText): PageText {
-  const behind = new Drawing(720, 900);
+  const { behind, front } = enrichedLayers();
   ground(behind, 800);
   for (const tree of pines) {
     pine(behind, tree);
@@ -33,8 +32,7 @@ export function drawEnrichedNativity(original: PageText): PageText {
   for (const placement of hollies) {
     holly(behind, { ...placement, size: 0.9 });
   }
-  const front = new Drawing(720, 900);
   moon(front, { centerX: 96, centerY: 80, radius: 38 });
   skySprinkle(front, skyPoints, 307);
-  return enrichedPage({ behind, front, original });
+  return enrichedPage({ behind, front, hiddenArea: null, original });
 }

@@ -1,4 +1,4 @@
-import { matchingBrace, readUntilBraceOrSemicolon, skipGap } from '#source/checks/css-text.ts';
+import { matchingBrace, readUntilBraceOrSemicolon, skipGap } from '#source/checks/css-text';
 
 const maximumOrderPassCount = 8;
 const shorthandLonghands = new Map<string, ReadonlyArray<string>>([

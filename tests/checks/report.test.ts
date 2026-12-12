@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest';
-import { reportProblems } from '#source/checks/report.ts';
+import { reportProblems } from '#source/checks/report';
 
 test('report stays quiet when there is nothing to report', () => {
   const write = vi.spyOn(process.stdout, 'write').mockReturnValue(true);

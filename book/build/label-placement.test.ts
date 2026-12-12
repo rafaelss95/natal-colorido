@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { labelComponents } from '#build/connected-components.ts';
-import { placeLabel } from '#build/label-placement.ts';
+import { labelComponents } from '#build/connected-components';
+import { placeLabel } from '#build/label-placement';
 
 const LARGE_SQUARE_SIDE_LENGTH = 61;
 const MEDIUM_SQUARE_SIDE_LENGTH = 21;

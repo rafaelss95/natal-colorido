@@ -1,13 +1,13 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import type { DrawingAnalysis } from '#build/drawing-analysis.ts';
-import type { RasterImage } from '#build/raster-image.ts';
-import { gameDataModule } from '#build/game-data.ts';
-import { rasterSharp, writePng } from '#build/image-files.ts';
-import { createRasterImage } from '#build/raster-image.ts';
-import { regionMapImage } from '#build/region-map.ts';
-import { grayscale, renderPage, whiteBackground } from '#build/svg-raster.ts';
+import type { DrawingAnalysis } from '#build/drawing-analysis';
+import type { RasterImage } from '#build/raster-image';
+import { gameDataModule } from '#build/game-data';
+import { rasterSharp, writePng } from '#build/image-files';
+import { createRasterImage } from '#build/raster-image';
+import { regionMapImage } from '#build/region-map';
+import { grayscale, renderPage, whiteBackground } from '#build/svg-raster';
 
 const ALPHA_DIVISOR = 200;
 const ALPHA_CHANNEL_INDEX = 3;

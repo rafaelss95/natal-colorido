@@ -1,7 +1,7 @@
 import type { Config } from 'stylelint';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { stylelintPluginRules, stylelintPlugins } from '#source/stylelint/plugins.ts';
+import { stylelintPluginRules, stylelintPlugins } from '#source/stylelint/plugins';
 
 const RULES_FILE_NAME = '.stylelintrc.json';
 export const styleFilePatterns = ['src/**/*.astro', 'src/**/*.css'] as const;

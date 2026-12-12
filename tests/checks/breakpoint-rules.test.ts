@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { breakpointProblems } from '#source/checks/breakpoint-rules.ts';
+import { breakpointProblems } from '#source/checks/breakpoint-rules';
 
 test('breakpoints use named custom media', () => {
   expect(breakpointProblems('style.css', '@media (--small-screen) {}\n')).toEqual([]);

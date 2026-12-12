@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
-import { copy } from '#source/copy.ts';
-import { llmsText } from '#source/search-files.ts';
-import { siteAddress } from '#source/site-address.ts';
-import { productionUrl } from '#source/site-url.ts';
+import { copy } from '#source/copy';
+import { llmsText } from '#source/search-files';
+import { siteAddress } from '#source/site-address';
+import { productionUrl } from '#source/site-url';
 
 export const GET: APIRoute = () =>
   new Response(

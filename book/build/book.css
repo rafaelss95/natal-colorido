@@ -255,7 +255,8 @@
 }
 
 .cover-title .logo {
-  --logo-top: -0.74em;
+  --logo-mark-ratio: 1.2;
+  --logo-top-offset: -0.16em;
 }
 
 .cover-top {
@@ -451,12 +452,13 @@
 }
 
 .logo-mark {
-  height: 1.47em;
-  left: -0.42em;
+  --mark-size: calc(var(--logo-mark-ratio, 1.47) * 1em);
+  height: var(--mark-size);
+  left: calc(0.227em - var(--mark-size) * 0.44);
   position: absolute;
-  top: var(--logo-top, -0.58em);
+  top: calc(var(--logo-top-offset, 0em) + 0.596em - var(--mark-size) * 0.8);
   transform: rotate(-20deg);
-  width: 1.47em;
+  width: var(--mark-size);
 }
 
 .overlay {

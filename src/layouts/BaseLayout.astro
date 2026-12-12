@@ -4,21 +4,18 @@ import frauncesLatinUrl from '@fontsource-variable/fraunces/files/fraunces-latin
 import '@fontsource-variable/geist/index.css';
 import geistLatinUrl from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import '#styles/main.css';
-import { inlineScripts, scriptHash } from '#source/inline-scripts.ts';
-import { siteAddress } from '#source/site-address.ts';
-import { isProductionBuild } from '#source/site-url.ts';
-import {
-  webAnalyticsBeacon,
-  webAnalyticsToken,
-} from '#source/web-analytics.ts';
+import { GAME_PATH } from '#source/game-drawings';
+import { inlineScripts, scriptHash } from '#source/inline-scripts';
+import { siteAddress } from '#source/site-address';
+import { isProductionBuild } from '#source/site-url';
+import { webAnalyticsBeacon, webAnalyticsToken } from '#source/web-analytics';
 
 type Props = { description: string; pricePhase?: string; title: string };
 
 const { description, pricePhase, title } = Astro.props;
-const analyticsBeacon = webAnalyticsBeacon(
-  webAnalyticsToken,
-  isProductionBuild(siteAddress),
-);
+const isProduction = isProductionBuild(siteAddress);
+const analyticsBeacon = webAnalyticsBeacon(webAnalyticsToken, isProduction);
+const maskedGameAddress = btoa(GAME_PATH);
 Astro.csp?.insertScriptHash(await scriptHash(inlineScripts.theme));
 ---
 <!doctype html>
@@ -48,6 +45,7 @@ Astro.csp?.insertScriptHash(await scriptHash(inlineScripts.theme));
   <body>
     <div
       class="store"
+      data-game-address={maskedGameAddress}
       data-part="store"
       data-price-phase={pricePhase}
       data-theme="light"
@@ -57,8 +55,9 @@ Astro.csp?.insertScriptHash(await scriptHash(inlineScripts.theme));
     </div>
     <slot name="after" />
     <script>
-      import '#scripts/press.ts';
-      import '#scripts/theme.ts';
+      import '#scripts/game-shortcut';
+      import '#scripts/press';
+      import '#scripts/theme';
     </script>
     {analyticsBeacon != null && (
       <script

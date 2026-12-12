@@ -1,4 +1,4 @@
-import { blankedStrings, withoutComments } from '#source/checks/css-text.ts';
+import { blankedStrings, withoutComments } from '#source/checks/css-text';
 
 const declarationPattern = /(?:^|[;{\s])(margin(?:-[a-z]+)*)\s*:\s*([^;}]+)/gu;
 const resetFileSuffix = 'src/styles/reset.css';

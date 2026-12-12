@@ -1,0 +1,160 @@
+import type { Page } from '@playwright/test';
+import { chromium } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+import { copyFileSync, mkdtempSync, renameSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { drawingData } from '#assets/game/teddy';
+import { reportProblems } from '#source/checks/report';
+import { shownColorNumbers } from '#source/drawing-data';
+import { GAME_PATH } from '#source/game-drawings';
+import { startPreviewServer } from '#source/preview-server';
+
+const CELEBRATION_HOLD_IN_MILLISECONDS = 2200;
+const COLOR_PAUSE_IN_MILLISECONDS = 300;
+const CROSSFADE_IN_MILLISECONDS = 600;
+const FRAME_RATE = 30;
+const HALF = 0.5;
+const JPEG_QUALITY_PERCENT = 92;
+const LOAD_WAIT_IN_MILLISECONDS = 1500;
+const MILLISECONDS_PER_SECOND = 1000;
+const FRAME_DURATION_IN_MILLISECONDS = MILLISECONDS_PER_SECOND / FRAME_RATE;
+const FRAME_NUMBER_DIGIT_COUNT = 5;
+const OPENING_HOLD_IN_MILLISECONDS = 900;
+const PIXEL_RATIO = 1.2;
+const POSTER_QUALITY_SCALE = 4;
+const PREVIEW_PORT_NUMBER = 4331;
+const TAP_INTERVAL_IN_MILLISECONDS = 120;
+const VIDEO_QUALITY_FACTOR = 26;
+const VIEWPORT_HEIGHT_IN_PIXELS = 800;
+const VIEWPORT_WIDTH_IN_PIXELS = 600;
+const drawingId = 'teddy';
+const posterPath = 'src/assets/videos/paint-by-number-poster.jpg';
+const videoPath = 'public/videos/paint-by-number.mp4';
+const zoomPassThroughStyle = '[data-part="game-zoom"] { pointer-events: none; }';
+
+async function advanceFrame(page: Page): Promise<void> {
+  await page.clock.runFor(FRAME_DURATION_IN_MILLISECONDS);
+  await page.evaluate((step) => {
+    for (const animation of document.getAnimations()) {
+      animation.pause();
+      animation.currentTime = Number(animation.currentTime ?? 0) + step;
+    }
+  }, FRAME_DURATION_IN_MILLISECONDS);
+}
+
+function encodeVideo(frameFolder: string, frameCount: number): void {
+  const durationInSeconds = frameCount / FRAME_RATE;
+  const crossfadeInSeconds = CROSSFADE_IN_MILLISECONDS / MILLISECONDS_PER_SECOND;
+  const temporaryPath = join(frameFolder, 'video.mp4');
+  execFileSync(
+    'ffmpeg',
+    [
+      ['-v', 'error', '-y'],
+      ['-framerate', String(FRAME_RATE), '-i', join(frameFolder, 'frame-%05d.jpg')],
+      ['-loop', '1', '-framerate', String(FRAME_RATE), '-t', String(crossfadeInSeconds)],
+      ['-i', join(frameFolder, 'frame-00000.jpg')],
+      [
+        '-filter_complex',
+        `[0:v][1:v]xfade=transition=fade:duration=${String(crossfadeInSeconds)}:offset=${String(durationInSeconds - crossfadeInSeconds)},format=yuv420p`,
+      ],
+      ['-c:v', 'libx264', '-crf', String(VIDEO_QUALITY_FACTOR), '-preset', 'veryfast'],
+      ['-movflags', '+faststart', '-an', temporaryPath],
+    ].flat(),
+  );
+  renameSync(temporaryPath, videoPath);
+}
+
+async function film(recording: Recording, durationInMilliseconds: number): Promise<void> {
+  const frameCount = Math.round(durationInMilliseconds / FRAME_DURATION_IN_MILLISECONDS);
+  for (let frame = 0; frame < frameCount; frame += 1) {
+    await advanceFrame(recording.page);
+    await recording.page.screenshot({
+      path: join(
+        recording.frameFolder,
+        `frame-${String(recording.frameCount).padStart(FRAME_NUMBER_DIGIT_COUNT, '0')}.jpg`,
+      ),
+      quality: JPEG_QUALITY_PERCENT,
+      type: 'jpeg',
+    });
+    recording.frameCount += 1;
+  }
+}
+
+async function paintDrawing(recording: Recording): Promise<void> {
+  const { page } = recording;
+  const bounds = await page.locator('[data-part="game-paint"]').boundingBox();
+  if (bounds == null) {
+    throw new Error('the drawing is not on screen');
+  }
+  for (const number of shownColorNumbers(drawingData.palette, drawingData.regions).keys()) {
+    await page
+      .locator(`[data-part="game-number-swatches"] [data-number="${String(number)}"]`)
+      .tap();
+    await film(recording, COLOR_PAUSE_IN_MILLISECONDS);
+    for (const { label } of drawingData.regions.filter((region) => region.number === number)) {
+      if (label == null) {
+        continue;
+      }
+      await page.touchscreen.tap(
+        bounds.x + ((label.column + HALF) / drawingData.width) * bounds.width,
+        bounds.y + ((label.row + HALF) / drawingData.height) * bounds.height,
+      );
+      await film(recording, TAP_INTERVAL_IN_MILLISECONDS);
+    }
+  }
+}
+
+async function record(address: string): Promise<void> {
+  const frameFolder = mkdtempSync(join(tmpdir(), 'paint-video-'));
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({
+      bypassCSP: true,
+      deviceScaleFactor: PIXEL_RATIO,
+      hasTouch: true,
+      isMobile: true,
+      viewport: { height: VIEWPORT_HEIGHT_IN_PIXELS, width: VIEWPORT_WIDTH_IN_PIXELS },
+    });
+    await page.clock.install();
+    await page.goto(new URL(`${GAME_PATH}#${drawingId}`, address).href);
+    await page.clock.runFor(LOAD_WAIT_IN_MILLISECONDS);
+    await page.locator('[data-part="game-fullscreen"]').tap();
+    await page.clock.runFor(LOAD_WAIT_IN_MILLISECONDS);
+    await page.addStyleTag({ content: zoomPassThroughStyle });
+    const recording = { frameCount: 0, frameFolder, page };
+    await film(recording, OPENING_HOLD_IN_MILLISECONDS);
+    await paintDrawing(recording);
+    await film(recording, CELEBRATION_HOLD_IN_MILLISECONDS);
+    encodeVideo(frameFolder, recording.frameCount);
+    savePoster(frameFolder);
+  } finally {
+    await browser.close();
+    rmSync(frameFolder, { force: true, recursive: true });
+  }
+}
+
+function savePoster(frameFolder: string): void {
+  const temporaryPath = join(frameFolder, 'poster.jpg');
+  execFileSync(
+    'ffmpeg',
+    [
+      ['-v', 'error', '-y', '-i', join(frameFolder, 'frame-00000.jpg')],
+      ['-q:v', String(POSTER_QUALITY_SCALE), temporaryPath],
+    ].flat(),
+  );
+  copyFileSync(temporaryPath, posterPath);
+}
+
+const server = await startPreviewServer(PREVIEW_PORT_NUMBER);
+try {
+  if (server.isReady) {
+    await record(server.address);
+  } else {
+    process.exitCode = reportProblems([`the preview server did not answer at ${server.address}`]);
+  }
+} finally {
+  server.stop();
+}
+
+type Recording = { frameCount: number; frameFolder: string; page: Page };

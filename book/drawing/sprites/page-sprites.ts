@@ -1,13 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Mask } from '#drawing/sprites/mask.ts';
-import type { Sprite } from '#drawing/sprites/sprite.ts';
-import type { ViewBox } from '#drawing/sprites/svg-source.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { formatFixed, roundToDigits } from '#drawing/kit/number-format.ts';
-import { Connectivity, labelComponents } from '#drawing/sprites/components.ts';
-import { ContourMode } from '#drawing/sprites/contours.ts';
-import { maskPath } from '#drawing/sprites/mask-path.ts';
+import type { Mask } from '#drawing/sprites/mask';
+import type { Sprite } from '#drawing/sprites/sprite';
+import type { ViewBox } from '#drawing/sprites/svg-source';
+import { Color } from '#drawing/kit/color';
+import { formatFixed, roundToDigits } from '#drawing/kit/number-format';
+import { Connectivity, labelComponents } from '#drawing/sprites/components';
+import { ContourMode } from '#drawing/sprites/contours';
 import {
   belowThreshold,
   bounds,
@@ -15,10 +14,11 @@ import {
   dilate,
   ellipseKernel,
   interior,
-} from '#drawing/sprites/mask.ts';
-import { fillPolygon } from '#drawing/sprites/polygon-fill.ts';
-import { renderSvgText } from '#drawing/sprites/raster.ts';
-import { inheritedGroup, readSvgSource, withoutPatterns } from '#drawing/sprites/svg-source.ts';
+} from '#drawing/sprites/mask';
+import { maskPath } from '#drawing/sprites/mask-path';
+import { fillPolygon } from '#drawing/sprites/polygon-fill';
+import { renderSvgText } from '#drawing/sprites/raster';
+import { inheritedGroup, readSvgSource, withoutPatterns } from '#drawing/sprites/svg-source';
 
 const PIXELS_PER_UNIT_TARGET = 1600;
 const DARK_LIMIT = 140;

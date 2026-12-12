@@ -1,4 +1,4 @@
-import { isPackageJsonFile } from '#source/checks/file-kinds.ts';
+import { isPackageJsonFile } from '#source/checks/file-kinds';
 
 const dependencyFields = ['dependencies', 'devDependencies', 'optionalDependencies'] as const;
 const exactVersionPattern = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/u;

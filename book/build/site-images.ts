@@ -1,10 +1,10 @@
 import { join } from 'node:path';
-import type { RasterImage } from '#build/raster-image.ts';
-import { colorVariant } from '#build/book-assets.ts';
-import { rasterSharp } from '#build/image-files.ts';
-import { renderSvgAtWidth } from '#build/svg-raster.ts';
-import { watermarkSvg } from '#build/watermark.ts';
-import { offerExamples, PageImage, samplePages } from '#source/ebook.ts';
+import type { RasterImage } from '#build/raster-image';
+import { colorVariant } from '#build/book-assets';
+import { rasterSharp } from '#build/image-files';
+import { renderSvgAtWidth } from '#build/svg-raster';
+import { watermarkSvg } from '#build/watermark';
+import { offerExamples, PageImage, samplePages } from '#source/ebook';
 
 const CENTER_DIVISOR = 2;
 const RGB_CHANNEL_COUNT = 3;

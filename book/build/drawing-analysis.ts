@@ -1,11 +1,11 @@
-import type { GridSize } from '#build/connected-components.ts';
-import type { RegionLabel } from '#build/label-placement.ts';
-import type { RasterImage } from '#build/raster-image.ts';
-import type { PaletteColor } from '#source/drawing-data.ts';
-import { placeLabel } from '#build/label-placement.ts';
-import { buildPalette } from '#build/palette.ts';
-import { regionIdentifiers } from '#build/region-map.ts';
-import { segmentDrawing } from '#build/segmentation.ts';
+import type { GridSize } from '#build/connected-components';
+import type { RegionLabel } from '#build/label-placement';
+import type { RasterImage } from '#build/raster-image';
+import type { PaletteColor } from '#source/drawing-data';
+import { placeLabel } from '#build/label-placement';
+import { buildPalette } from '#build/palette';
+import { regionIdentifiers } from '#build/region-map';
+import { segmentDrawing } from '#build/segmentation';
 
 export function analyzeDrawing(line: RasterImage, color: RasterImage): DrawingAnalysis {
   const segmentation = segmentDrawing(line, color);

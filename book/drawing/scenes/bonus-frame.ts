@@ -1,8 +1,8 @@
-import type { Drawing } from '#drawing/kit/drawing.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { star } from '#drawing/kit/path.ts';
-import { rectangle, rightShade } from '#drawing/parts/shapes.ts';
+import type { Drawing } from '#drawing/kit/drawing';
+import { Color } from '#drawing/kit/color';
+import { star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { rectangle, rightShade } from '#drawing/parts/shapes';
 
 export const BONUS_PAGE_WIDTH_IN_PIXELS = 720;
 export const BONUS_PAGE_HEIGHT_IN_PIXELS = 1018;

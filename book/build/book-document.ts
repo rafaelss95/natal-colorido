@@ -1,20 +1,14 @@
-import type { BookAssets } from '#build/book-assets.ts';
-import type { DrawingAnalysis } from '#build/drawing-analysis.ts';
-import {
-  coloringSheets,
-  coverSheet,
-  gameSheet,
-  howToSheet,
-  ideasSheets,
-} from '#build/book-sheets.ts';
-import { htmlDocument, styleSheet } from '#build/html-document.ts';
+import type { BookAssets } from '#build/book-assets';
+import type { DrawingAnalysis } from '#build/drawing-analysis';
+import { coloringSheets, coverSheet, gameSheet, howToSheet, ideasSheets } from '#build/book-sheets';
+import { htmlDocument, styleSheet } from '#build/html-document';
 import {
   answersSheets,
   legendStyles,
   numberedCoverSheet,
   numberedHowToSheet,
   numberedPageSheets,
-} from '#build/numbered-sheets.ts';
+} from '#build/numbered-sheets';
 import {
   adventSheet,
   castSheet,
@@ -23,8 +17,8 @@ import {
   closingSheet,
   indexSheets,
   ownerSheet,
-} from '#build/shared-sheets.ts';
-import { bookCopy } from '#source/copy.ts';
+} from '#build/shared-sheets';
+import { bookCopy } from '#source/copy';
 
 export function bookDocument(assets: BookAssets): string {
   return htmlDocument({

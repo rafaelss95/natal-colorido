@@ -1,14 +1,14 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { circle, star } from '#drawing/kit/path.ts';
-import { Version } from '#drawing/kit/version.ts';
-import { candyCane } from '#drawing/parts/decorations.ts';
-import { gift } from '#drawing/parts/gifts.ts';
-import { holly } from '#drawing/parts/holly.ts';
-import { OrnamentPattern, ornament } from '#drawing/parts/ornament.ts';
-import { teddy } from '#drawing/parts/pets.ts';
-import { disc, rectangle, rightShade } from '#drawing/parts/shapes.ts';
-import { snowflake } from '#drawing/parts/sky.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { circle, star } from '#drawing/kit/path';
+import { Version } from '#drawing/kit/version';
+import { candyCane } from '#drawing/parts/decorations';
+import { gift } from '#drawing/parts/gifts';
+import { holly } from '#drawing/parts/holly';
+import { OrnamentPattern, ornament } from '#drawing/parts/ornament';
+import { teddy } from '#drawing/parts/pets';
+import { disc, rectangle, rightShade } from '#drawing/parts/shapes';
+import { snowflake } from '#drawing/parts/sky';
 
 enum StockingColor {
   WALL = '#e6f1e1',

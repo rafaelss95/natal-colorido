@@ -1,12 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Mask } from '#drawing/sprites/mask.ts';
-import type { Sprite } from '#drawing/sprites/sprite.ts';
-import type { SvgSource } from '#drawing/sprites/svg-source.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { Connectivity, labelComponents } from '#drawing/sprites/components.ts';
-import { ContourMode } from '#drawing/sprites/contours.ts';
-import { maskPath } from '#drawing/sprites/mask-path.ts';
+import type { Mask } from '#drawing/sprites/mask';
+import type { Sprite } from '#drawing/sprites/sprite';
+import type { SvgSource } from '#drawing/sprites/svg-source';
+import { Color } from '#drawing/kit/color';
+import { Connectivity, labelComponents } from '#drawing/sprites/components';
+import { ContourMode } from '#drawing/sprites/contours';
 import {
   belowThreshold,
   bounds,
@@ -15,9 +14,10 @@ import {
   ellipseKernel,
   interior,
   inverse,
-} from '#drawing/sprites/mask.ts';
-import { renderSvgFile } from '#drawing/sprites/raster.ts';
-import { readSvgSource } from '#drawing/sprites/svg-source.ts';
+} from '#drawing/sprites/mask';
+import { maskPath } from '#drawing/sprites/mask-path';
+import { renderSvgFile } from '#drawing/sprites/raster';
+import { readSvgSource } from '#drawing/sprites/svg-source';
 
 const RENDER_WIDTH_IN_PIXELS = 1600;
 const INK_RENDER_WIDTH_IN_PIXELS = 3200;

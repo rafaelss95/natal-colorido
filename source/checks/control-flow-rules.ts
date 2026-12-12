@@ -1,5 +1,5 @@
 import typescript from 'typescript';
-import { isExit } from '#source/checks/syntax-tree.ts';
+import { isExit } from '#source/checks/syntax-tree';
 
 const minimumChainLength = 2;
 

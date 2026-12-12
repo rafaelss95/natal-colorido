@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { copy, formatCopyText } from '#source/copy.ts';
-import { gameDrawings } from '#source/game-library.ts';
+import { copy, formatCopyText } from '#source/copy';
+import { gameDrawings } from '#source/game-drawings';
 import {
   SETTLED_VISIT_IN_MILLISECONDS,
   leaveThroughTop,
   openPage,
-} from '#tests/browser/exit-offer-steps.ts';
+} from '#tests/browser/exit-offer-steps';
 
 test.skip(({ isMobile }) => !isMobile, 'only phones have no mouse to leave with');
 

@@ -1,8 +1,8 @@
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
-import { checkSorted } from '#source/checks/sorted.ts';
-import { repositoryRoot } from '#tests/repository-root.ts';
-import { writeTree } from '#tests/temporary-files.ts';
+import { checkSorted } from '#source/checks/sorted';
+import { repositoryRoot } from '#tests/repository-root';
+import { writeTree } from '#tests/temporary-files';
 
 const gitignore = '*.log\n.env\n';
 const readme = '<!-- sort:names -->\n\n- alpha\n- beta\n\n<!-- /sort:names -->\n';

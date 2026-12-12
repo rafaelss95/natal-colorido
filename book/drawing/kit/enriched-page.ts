@@ -1,9 +1,9 @@
-import type { Drawing } from '#drawing/kit/drawing.ts';
-import type { PageText } from '#drawing/kit/save-drawing.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { formatFixed } from '#drawing/kit/number-format.ts';
-import { renderBody } from '#drawing/kit/render.ts';
-import { Version } from '#drawing/kit/version.ts';
+import type { PageText } from '#drawing/kit/save-drawing';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { formatFixed } from '#drawing/kit/number-format';
+import { renderBody } from '#drawing/kit/render';
+import { Version } from '#drawing/kit/version';
 
 const PAGE_WIDTH_IN_PIXELS = 720;
 const PAGE_HEIGHT_IN_PIXELS = 900;
@@ -12,29 +12,40 @@ const VIEW_BOX_DIMENSIONS_START = 2;
 const CENTERING_HALVES = 2;
 const BEHIND_PREFIX = 'b';
 const FRONT_PREFIX = 'f';
+const BEHIND_SPRITE_PREFIX = 'behind-sprite';
+const FRONT_SPRITE_PREFIX = 'front-sprite';
+const HIDDEN_AREA_IDENTIFIER = 'hidden-area';
 const viewBoxPattern = /viewBox="(?<values>[^"]+)"/u;
 const originalBackgrounds = [
   /<rect x="0" y="0" width="[^"]+" height="[^"]+" fill="#ffffff" stroke="none"\/>/su,
   /<path d="M0,0C[^"]*" fill="#fff4e0"\/>/su,
 ] as const;
 
-export function enrichedPage({ behind, front, original }: EnrichedPageParts): PageText {
+export function enrichedLayers(): EnrichedLayers {
   return {
-    color: composeVersion({ behind, front, original: original.color, version: Version.COLOR }),
-    line: composeVersion({ behind, front, original: original.line, version: Version.LINE }),
+    behind: new Drawing(PAGE_WIDTH_IN_PIXELS, PAGE_HEIGHT_IN_PIXELS, BEHIND_SPRITE_PREFIX),
+    front: new Drawing(PAGE_WIDTH_IN_PIXELS, PAGE_HEIGHT_IN_PIXELS, FRONT_SPRITE_PREFIX),
   };
 }
 
-function composeVersion({ behind, front, original, version }: VersionParts): string {
+export function enrichedPage(parts: EnrichedPageParts): PageText {
+  return { color: composeVersion(parts, Version.COLOR), line: composeVersion(parts, Version.LINE) };
+}
+
+function composeVersion(
+  { behind, front, hiddenArea, original }: EnrichedPageParts,
+  version: Version,
+): string {
   const background = version === Version.COLOR ? Color.CREAM : Color.WHITE;
+  const originalText = version === Version.COLOR ? original.color : original.line;
   const size = `width="${String(PAGE_WIDTH_IN_PIXELS)}" height="${String(PAGE_HEIGHT_IN_PIXELS)}"`;
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" ${size} viewBox="0 0 ${String(PAGE_WIDTH_IN_PIXELS)} ${String(PAGE_HEIGHT_IN_PIXELS)}">`,
     `<rect ${size} fill="${background}"/>`,
     renderBody(behind, version, BEHIND_PREFIX),
-    nestedOriginal(original),
+    withoutHiddenArea(nestedOriginal(originalText), hiddenArea),
     renderBody(front, version, FRONT_PREFIX),
-    '</svg>',
+    '</svg>\n',
   ].join('');
 }
 
@@ -62,6 +73,20 @@ function nestedOriginal(text: string): string {
   return `<svg ${placement.join(' ')} viewBox="${viewBox}">${inner}</svg>`;
 }
 
-export type EnrichedPageParts = { behind: Drawing; front: Drawing; original: PageText };
+function withoutHiddenArea(nested: string, hiddenArea: string | null): string {
+  if (hiddenArea == null) {
+    return nested;
+  }
+  const page = `M0 0H${String(PAGE_WIDTH_IN_PIXELS)}V${String(PAGE_HEIGHT_IN_PIXELS)}H0Z`;
+  const clip = `<clipPath id="${HIDDEN_AREA_IDENTIFIER}"><path clip-rule="evenodd" d="${page}${hiddenArea}"/></clipPath>`;
+  return `<defs>${clip}</defs><g clip-path="url(#${HIDDEN_AREA_IDENTIFIER})">${nested}</g>`;
+}
 
-type VersionParts = { behind: Drawing; front: Drawing; original: string; version: Version };
+export type EnrichedLayers = { behind: Drawing; front: Drawing };
+
+export type EnrichedPageParts = {
+  behind: Drawing;
+  front: Drawing;
+  hiddenArea: string | null;
+  original: PageText;
+};

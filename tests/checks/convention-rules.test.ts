@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { conventionProblems } from '#source/checks/convention-rules.ts';
-import { parsedSource } from '#source/checks/syntax-tree.ts';
+import { conventionProblems } from '#source/checks/convention-rules';
+import { parsedSource } from '#source/checks/syntax-tree';
 
 const limitName = ['ma', 'xCount'].join('');
 

@@ -1,10 +1,10 @@
-import type { Drawing } from '#drawing/kit/drawing.ts';
-import type { CreaturePlacement } from '#drawing/parts/animals.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, ellipse, ellipsePoints, scallopsAlong } from '#drawing/kit/path.ts';
-import { cheek, cuteEye } from '#drawing/parts/face.ts';
-import { disc, rectangle } from '#drawing/parts/shapes.ts';
+import type { Drawing } from '#drawing/kit/drawing';
+import type { CreaturePlacement } from '#drawing/parts/animals';
+import { Color } from '#drawing/kit/color';
+import { circle, ellipse, ellipsePoints, scallopsAlong } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { cheek, cuteEye } from '#drawing/parts/face';
+import { disc, rectangle } from '#drawing/parts/shapes';
 
 export function kitten(drawing: Drawing, options: PetOptions): void {
   const fill = options.fill ?? Color.GRAY;

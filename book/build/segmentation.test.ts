@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
-import type { RasterImage } from '#build/raster-image.ts';
-import { createRasterImage } from '#build/raster-image.ts';
-import { segmentDrawing } from '#build/segmentation.ts';
+import type { RasterImage } from '#build/raster-image';
+import { createRasterImage } from '#build/raster-image';
+import { segmentDrawing } from '#build/segmentation';
 
 const CHANNEL_MAXIMUM = 255;
 const RGB_CHANNEL_COUNT = 3;

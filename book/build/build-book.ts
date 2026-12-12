@@ -1,16 +1,16 @@
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { BookAssets } from '#build/book-assets.ts';
-import type { DrawingAnalysis } from '#build/drawing-analysis.ts';
-import { bookDocument, numberedBookDocument } from '#build/book-document.ts';
-import { analyzeDrawing } from '#build/drawing-analysis.ts';
-import { writeGameFiles } from '#build/game-files.ts';
-import { printDocuments } from '#build/pdf-printer.ts';
-import { writeSolvedImage, writeThumbnails } from '#build/print-images.ts';
-import { writeSiteImages } from '#build/site-images.ts';
-import { creamBackground, grayscale, renderPage, whiteBackground } from '#build/svg-raster.ts';
-import { gameDrawings } from '#source/game-library.ts';
+import type { BookAssets } from '#build/book-assets';
+import type { DrawingAnalysis } from '#build/drawing-analysis';
+import { bookDocument, numberedBookDocument } from '#build/book-document';
+import { analyzeDrawing } from '#build/drawing-analysis';
+import { writeGameFiles } from '#build/game-files';
+import { printDocuments } from '#build/pdf-printer';
+import { writeSolvedImage, writeThumbnails } from '#build/print-images';
+import { writeSiteImages } from '#build/site-images';
+import { creamBackground, grayscale, renderPage, whiteBackground } from '#build/svg-raster';
+import { gameDrawings } from '#source/game-drawings';
 
 const MILLISECONDS_IN_SECOND = 1000;
 const bookFolder = join(import.meta.dirname, '..');

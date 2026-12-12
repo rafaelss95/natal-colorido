@@ -1,16 +1,19 @@
 ---
 import { Image } from 'astro:assets';
-import { pageImages } from '#assets/page-images.ts';
+import { pageImages } from '#assets/page-images';
 import LogoMark from '#components/LogoMark.astro';
 import {
   ART_CARD_SIZES,
   ART_CARD_WIDTHS_IN_PIXELS,
   ART_IMAGE_QUALITY_PERCENT,
-} from '#source/art-image.ts';
-import { copy } from '#source/copy.ts';
-import { PageImage } from '#source/ebook.ts';
-import { starPath } from '#source/star-path.ts';
+} from '#source/art-image';
+import { copy } from '#source/copy';
+import { PageImage } from '#source/ebook';
+import { starPath } from '#source/star-path';
 
+type Props = { isFlush?: boolean };
+
+const { isFlush = false } = Astro.props;
 const LARGE_STAR_INNER_RADIUS_IN_PIXELS = 2.4;
 const LARGE_STAR_OUTER_RADIUS_IN_PIXELS = 6;
 const SMALL_STAR_INNER_RADIUS_IN_PIXELS = 1.6;
@@ -23,7 +26,7 @@ const stars = [
   { centerX: 258, centerY: 78, isSmall: true },
 ];
 ---
-<div class="ebook-cover">
+<div class:list={['ebook-cover', { 'ebook-cover-rounded': !isFlush }]}>
   <svg aria-hidden="true" class="cover-art" viewBox="0 0 300 400">
     {stars.map((star) => (
       <path
@@ -195,6 +198,7 @@ const stars = [
 
   .cover-title {
     --logo-font-size: clamp(0.5625rem, 13cqw, 2.75rem);
+    --logo-mark-ratio: 1.2;
     font-family: var(--font-festive);
     font-size: var(--logo-font-size);
     font-weight: 600;
@@ -226,14 +230,17 @@ const stars = [
   .ebook-cover {
     aspect-ratio: 3 / 4;
     background-color: var(--pine);
-    border-radius: 1.125rem;
-    box-shadow:
-      0 0 0 0.0625rem rgb(0 0 0 / 5%),
-      0 1.5rem 3.75rem -1.25rem rgb(21 54 42 / 55%);
     color: var(--snow);
     container-type: inline-size;
     overflow: hidden;
     position: relative;
     width: 100%;
+  }
+
+  .ebook-cover-rounded {
+    border-radius: 1.125rem;
+    box-shadow:
+      0 0 0 0.0625rem rgb(0 0 0 / 5%),
+      0 1.5rem 3.75rem -1.25rem rgb(21 54 42 / 55%);
   }
 </style>

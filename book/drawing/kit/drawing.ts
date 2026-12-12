@@ -1,9 +1,10 @@
-import { Color } from '#drawing/kit/color.ts';
-import { formatFixed } from '#drawing/kit/number-format.ts';
-import { Version } from '#drawing/kit/version.ts';
+import { Color } from '#drawing/kit/color';
+import { formatFixed } from '#drawing/kit/number-format';
+import { Version } from '#drawing/kit/version';
 
 const POSITION_DIGIT_COUNT = 1;
 const SCALE_DIGIT_COUNT = 4;
+const DEFAULT_SPRITE_PREFIX = 'sp';
 
 export enum DrawingItemKind {
   GROUP_END = 'group-end',
@@ -37,11 +38,13 @@ export class Drawing {
   readonly height: number;
   readonly width: number;
   readonly #items: DrawingItem[] = [];
+  readonly #spritePrefix: string;
   #spriteCount = 0;
 
-  constructor(width: number, height: number) {
+  constructor(width: number, height: number, spritePrefix = DEFAULT_SPRITE_PREFIX) {
     this.height = height;
     this.width = width;
+    this.#spritePrefix = spritePrefix;
   }
 
   group(placement: GroupPlacement, draw: () => void): void {
@@ -64,9 +67,9 @@ export class Drawing {
     this.#items.push({ kind: DrawingItemKind.LINE, path, style: { ...lineDefaults, ...style } });
   }
 
-  nextSpriteNumber(): number {
+  nextSpriteIdentifier(): string {
     this.#spriteCount += 1;
-    return this.#spriteCount;
+    return `${this.#spritePrefix}${String(this.#spriteCount)}`;
   }
 
   paint(path: string, style: PaintStyle): void {

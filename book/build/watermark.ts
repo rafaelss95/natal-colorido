@@ -1,5 +1,5 @@
-import { escapeHtml } from '#build/html-text.ts';
-import { bookCopy } from '#source/copy.ts';
+import { escapeHtml } from '#build/html-text';
+import { bookCopy } from '#source/copy';
 
 const CENTER_DIVISOR = 2;
 const LAYER_SCALE = 2;

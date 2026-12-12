@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { isAssetUsageSource, assetUsageProblems } from '#source/checks/asset-usage-rules.ts';
+import { isAssetUsageSource, assetUsageProblems } from '#source/checks/asset-usage-rules';
 
 test('site code counts as a place that uses assets', () => {
   expect(isAssetUsageSource('astro.config.ts')).toBe(true);

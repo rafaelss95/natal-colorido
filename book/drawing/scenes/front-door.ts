@@ -1,14 +1,14 @@
-import type { SpriteSource } from '#drawing/sprites/sprite.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, lens } from '#drawing/kit/path.ts';
-import { character } from '#drawing/parts/character.ts';
-import { candle, stringLights, wreath } from '#drawing/parts/decorations.ts';
-import { holly } from '#drawing/parts/holly.ts';
-import { pine } from '#drawing/parts/landscape.ts';
-import { rectangle, rightShade } from '#drawing/parts/shapes.ts';
-import { SpriteName } from '#drawing/sprites/sprite.ts';
+import type { SpriteSource } from '#drawing/sprites/sprite';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { circle, lens } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { character } from '#drawing/parts/character';
+import { candle, stringLights, wreath } from '#drawing/parts/decorations';
+import { holly } from '#drawing/parts/holly';
+import { pine } from '#drawing/parts/landscape';
+import { rectangle, rightShade } from '#drawing/parts/shapes';
+import { SpriteName } from '#drawing/sprites/sprite';
 
 enum PorchColor {
   GLASS = '#bfe3f7',

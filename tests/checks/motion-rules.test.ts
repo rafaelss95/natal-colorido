@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { reducedMotionProblems } from '#source/checks/motion-rules.ts';
+import { reducedMotionProblems } from '#source/checks/motion-rules';
 
 test('styles that animate respect reduced motion', () => {
   const animated = '.snow { animation: fall 2s; }\n';

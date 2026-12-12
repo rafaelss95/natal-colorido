@@ -1,4 +1,4 @@
-import { requiredElement, setText } from '#scripts/elements.ts';
+import { requiredElement, setText } from '#scripts/elements';
 
 const COPIED_DURATION_IN_MILLISECONDS = 2000;
 const TOOLTIP_FADE_IN_MILLISECONDS = 200;

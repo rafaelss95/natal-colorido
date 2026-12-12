@@ -1,4 +1,4 @@
-import { copy } from '#source/copy.ts';
+import { copy } from '#source/copy';
 
 export enum SamplePage {
   GINGERBREAD_HOUSE = 'gingerbread-house',

@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
-import { listFiles } from '#source/checks/files.ts';
-import { writeTree } from '#tests/temporary-files.ts';
+import { listFiles } from '#source/checks/files';
+import { writeTree } from '#tests/temporary-files';
 
 test('files are listed outside generated folders', () => {
   const root = writeTree({

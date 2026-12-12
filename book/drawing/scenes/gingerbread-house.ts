@@ -1,8 +1,7 @@
-import type { Point } from '#drawing/kit/path.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { cycleItem } from '#drawing/kit/list.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
+import type { Point } from '#drawing/kit/path';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { cycleItem } from '#drawing/kit/list';
 import {
   circle,
   degreesToRadians,
@@ -11,13 +10,14 @@ import {
   polygon,
   rectanglePoints,
   scallopsAlong,
-} from '#drawing/kit/path.ts';
-import { Version } from '#drawing/kit/version.ts';
-import { gumdrop, lollipop, peppermint } from '#drawing/parts/candy.ts';
-import { cheek, cuteEye } from '#drawing/parts/face.ts';
-import { pine } from '#drawing/parts/landscape.ts';
-import { cornerBox } from '#drawing/parts/shapes.ts';
-import { snowDots, sparkleStar } from '#drawing/parts/sky.ts';
+} from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { Version } from '#drawing/kit/version';
+import { gumdrop, lollipop, peppermint } from '#drawing/parts/candy';
+import { cheek, cuteEye } from '#drawing/parts/face';
+import { pine } from '#drawing/parts/landscape';
+import { cornerBox } from '#drawing/parts/shapes';
+import { snowDots, sparkleStar } from '#drawing/parts/sky';
 
 enum HouseColor {
   CHOCOLATE = '#3a2210',

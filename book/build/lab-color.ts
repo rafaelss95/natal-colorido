@@ -1,5 +1,5 @@
-import type { RgbColor } from '#build/rgb-color.ts';
-import { roundHalfToEven } from '#build/python-number.ts';
+import type { RgbColor } from '#build/rgb-color';
+import { roundHalfToEven } from '#build/python-number';
 
 const A_SCALE = 500;
 const B_SCALE = 200;

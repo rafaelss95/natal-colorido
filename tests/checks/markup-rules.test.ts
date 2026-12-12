@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { markupProblems } from '#source/checks/markup-rules.ts';
+import { markupProblems } from '#source/checks/markup-rules';
 
 const commentOpening = ['<', '!--'].join('');
 const interpolation = ['$', '{label}'].join('');

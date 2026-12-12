@@ -1,18 +1,18 @@
-import { requiredElement } from '#scripts/elements.ts';
-import { hideLibrary, scrollLibraryToTop, showLibrary } from '#scripts/game-library.ts';
-import { closePlayer, openDrawing, showLoadError } from '#scripts/game-player.ts';
-import '#scripts/game-swatch-tip.ts';
+import { requiredElement } from '#scripts/elements';
+import { hideDrawings, scrollDrawingsToTop, showDrawings } from '#scripts/game-drawings';
+import { closePainting, openDrawing, showLoadError } from '#scripts/game-painting';
+import '#scripts/game-swatch-tip';
 
 const logoLink = requiredElement<HTMLAnchorElement>('[data-part="logo"]');
 
 async function route(): Promise<void> {
   const id = decodeURIComponent(globalThis.location.hash.slice(1));
   if (id.length === 0) {
-    closePlayer();
-    showLibrary();
+    closePainting();
+    showDrawings();
     return;
   }
-  hideLibrary();
+  hideDrawings();
   const isOpen = await openDrawing(id).catch(() => false);
   if (isOpen) {
     return;
@@ -27,7 +27,7 @@ logoLink.addEventListener('click', (event) => {
     globalThis.location.hash = '';
     return;
   }
-  scrollLibraryToTop();
+  scrollDrawingsToTop();
 });
 globalThis.addEventListener('hashchange', () => {
   route().catch(() => null);

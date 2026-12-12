@@ -19,6 +19,7 @@ export enum SpriteName {
   RUBI = 'rubi',
   RUBI_01 = 'rubi-01',
   RUBI_02 = 'rubi-02',
+  RUBI_04 = 'rubi-04',
   RUBI_05 = 'rubi-05',
   RUBI_06 = 'rubi-06',
   SLEIGH = 'sleigh',

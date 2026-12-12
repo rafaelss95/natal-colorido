@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { copy } from '#source/copy.ts';
+import { copy } from '#source/copy';
 
 const HALF_RATIO = 0.5;
 const MAXIMUM_TAP_COUNT = 200;

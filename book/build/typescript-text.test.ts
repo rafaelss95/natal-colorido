@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { CodeReference, formatTypeScriptValue } from '#build/typescript-text.ts';
+import { CodeReference, formatTypeScriptValue } from '#build/typescript-text';
 
 const LABEL_SIZE_IN_PIXELS = 14.7;
 const NEARLY_FULL_LINE_COLUMN_COUNT = 90;

@@ -1,7 +1,7 @@
-import type { ComponentStatistics, GridSize } from '#build/connected-components.ts';
-import { chamferDistances } from '#build/chamfer-distance.ts';
-import { roundToTenths } from '#build/python-number.ts';
-import { componentCrop, componentMask } from '#build/segmentation.ts';
+import type { ComponentStatistics, GridSize } from '#build/connected-components';
+import { chamferDistances } from '#build/chamfer-distance';
+import { roundToTenths } from '#build/python-number';
+import { componentCrop, componentMask } from '#build/segmentation';
 
 const CHAMFER_BORDER_IN_PIXELS = 2;
 const LABEL_MINIMUM_DISTANCE_IN_PIXELS = 6;

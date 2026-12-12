@@ -1,14 +1,14 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, ellipse, star } from '#drawing/kit/path.ts';
-import { candyCane } from '#drawing/parts/decorations.ts';
-import { cheek, cuteEye } from '#drawing/parts/face.ts';
-import { holly } from '#drawing/parts/holly.ts';
-import { teddy } from '#drawing/parts/pets.ts';
-import { rectangle, rightShade } from '#drawing/parts/shapes.ts';
-import { sparkleStar } from '#drawing/parts/sky.ts';
-import { blocks, drum } from '#drawing/parts/toys.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { circle, ellipse, star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { candyCane } from '#drawing/parts/decorations';
+import { cheek, cuteEye } from '#drawing/parts/face';
+import { holly } from '#drawing/parts/holly';
+import { teddy } from '#drawing/parts/pets';
+import { rectangle, rightShade } from '#drawing/parts/shapes';
+import { sparkleStar } from '#drawing/parts/sky';
+import { blocks, drum } from '#drawing/parts/toys';
 
 enum NutcrackerColor {
   WALL = '#fbe9c8',

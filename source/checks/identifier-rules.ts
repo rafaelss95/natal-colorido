@@ -1,10 +1,6 @@
-import type { SourceText } from '#source/checks/files.ts';
-import { blankedStrings } from '#source/checks/css-text.ts';
-import {
-  isCssFile,
-  isMarkupFile,
-  isScriptWithCommonModuleFile,
-} from '#source/checks/file-kinds.ts';
+import type { SourceText } from '#source/checks/files';
+import { blankedStrings } from '#source/checks/css-text';
+import { isCssFile, isMarkupFile, isScriptWithCommonModuleFile } from '#source/checks/file-kinds';
 
 const elementLookup = ['getElement', 'ById('].join('');
 const hexColorPattern = /^(?:[\da-f]{3}|[\da-f]{6}|[\da-f]{8})$/iu;

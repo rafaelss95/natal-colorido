@@ -1,4 +1,4 @@
-import { isAstroFile } from '#source/checks/file-kinds.ts';
+import { isAstroFile } from '#source/checks/file-kinds';
 
 const approvedGlobalPrefixes = [':root', '[data-'] as const;
 const globalOpening = ':global(';

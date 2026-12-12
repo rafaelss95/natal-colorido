@@ -1,5 +1,5 @@
-import type { Contour, PixelPoint } from '#drawing/sprites/contours.ts';
-import { itemAt } from '#drawing/kit/list.ts';
+import type { Contour, PixelPoint } from '#drawing/sprites/contours';
+import { itemAt } from '#drawing/kit/list';
 
 const FARTHEST_SEARCH_PASS_COUNT = 3;
 const CLEANUP_TOLERANCE_SHARE = 0.5;

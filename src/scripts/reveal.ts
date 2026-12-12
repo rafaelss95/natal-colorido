@@ -1,4 +1,4 @@
-import { requiredElement } from '#scripts/elements.ts';
+import { requiredElement } from '#scripts/elements';
 
 const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
 const revealObserver = new IntersectionObserver(

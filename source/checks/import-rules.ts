@@ -1,8 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, normalize } from 'node:path';
-import type { SourceText } from '#source/checks/files.ts';
-import { isScriptFile, relativePath } from '#source/checks/file-kinds.ts';
+import type { SourceText } from '#source/checks/files';
+import { isScriptFile, relativePath } from '#source/checks/file-kinds';
 
+const TYPE_SCRIPT_EXTENSION = '.ts';
 const cycleRootNames = new Set<string>(['scripts', 'source', 'src']);
 const hashImportPattern = /(?:\bfrom\s+|\bimport\s+)["'](#[^"']+)["']/gu;
 const relativeImportPattern =
@@ -98,8 +99,11 @@ function resolvedImport(
       continue;
     }
     const mappedPath = alias.target.replace(/\*$/u, specifier.slice(alias.prefix.length));
-    const candidate = normalize(join(root, mappedPath));
-    if (existsSync(candidate)) {
+    const basePath = normalize(join(root, mappedPath));
+    const candidate = [basePath, `${basePath}${TYPE_SCRIPT_EXTENSION}`].find((path) =>
+      existsSync(path),
+    );
+    if (candidate != null) {
       return candidate;
     }
   }

@@ -1,25 +1,24 @@
-import type { SpriteSource } from '#drawing/sprites/sprite.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { star } from '#drawing/kit/path.ts';
-import { bird } from '#drawing/parts/animals.ts';
-import { character } from '#drawing/parts/character.ts';
-import { ground, pine } from '#drawing/parts/landscape.ts';
-import { rectangle, rightShade } from '#drawing/parts/shapes.ts';
-import { skySprinkle } from '#drawing/parts/sky.ts';
-import { SpriteName } from '#drawing/sprites/sprite.ts';
+import type { SpriteSource } from '#drawing/sprites/sprite';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { star } from '#drawing/kit/path';
+import { bird } from '#drawing/parts/animals';
+import { character } from '#drawing/parts/character';
+import { ground, pine } from '#drawing/parts/landscape';
+import { rectangle, rightShade } from '#drawing/parts/shapes';
+import { skySprinkle } from '#drawing/parts/sky';
+import { SpriteName } from '#drawing/sprites/sprite';
 
 const groundLetters = [
-  { angle: -15, centerX: 90, centerY: 760 },
-  { angle: 10, centerX: 160, centerY: 840 },
-  { angle: -8, centerX: 440, centerY: 860 },
-  { angle: 12, centerX: 640, centerY: 870 },
-  { angle: 4, centerX: 90, centerY: 880 },
+  { angle: -15, centerX: 60, centerY: 780 },
+  { angle: 10, centerX: 235, centerY: 860 },
+  { angle: 4, centerX: 100, centerY: 878 },
+  { angle: -8, centerX: 668, centerY: 878 },
 ] as const;
 const flyingLetters = [
-  { angle: -20, centerX: 480, centerY: 300 },
-  { angle: 15, centerX: 620, centerY: 360 },
-  { angle: 5, centerX: 420, centerY: 420 },
+  { angle: -20, centerX: 250, centerY: 330 },
+  { angle: 15, centerX: 95, centerY: 390 },
+  { angle: 5, centerX: 305, centerY: 440 },
 ] as const;
 const envelopeBody = { height: 80, left: -60, top: -40, width: 120 } as const;
 const post = { height: 260, left: -14, top: -260, width: 28 } as const;
@@ -41,7 +40,7 @@ export function drawSantaLetters(sprites: SpriteSource): Drawing {
   pine(drawing, { baseY: 520, centerX: 680, height: 320, width: 150 });
   ground(drawing, 540);
   drawMailbox(drawing);
-  character(drawing, sprites(SpriteName.CRISPIM_01), { baseY: 870, centerX: 270, height: 430 });
+  character(drawing, sprites(SpriteName.CRISPIM_02), { baseY: 875, centerX: 490, height: 470 });
   for (const placement of groundLetters) {
     drawEnvelope(drawing, { ...placement, size: 0.7 });
   }
@@ -84,7 +83,7 @@ function drawEnvelope(
 }
 
 function drawMailbox(drawing: Drawing): void {
-  drawing.group({ left: 560, scale: 0.9, top: 820 }, () => {
+  drawing.group({ left: 170, scale: 0.72, top: 820 }, () => {
     drawing.shape(rectangle(post, 0.2), {
       fill: Color.WOOD,
       shades: [{ fill: Color.WOOD_SHADE, path: rightShade(post) }],

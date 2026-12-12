@@ -1,7 +1,3 @@
-.tooltip {
-  position: relative;
-}
-
 .tooltip-above::after {
   bottom: calc(100% + 0.5rem);
 }

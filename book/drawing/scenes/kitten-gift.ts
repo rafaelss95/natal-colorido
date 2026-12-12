@@ -1,14 +1,14 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { cycleItem } from '#drawing/kit/list.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, fixed, star } from '#drawing/kit/path.ts';
-import { candyCane, wreath } from '#drawing/parts/decorations.ts';
-import { OrnamentPattern, ornament } from '#drawing/parts/ornament.ts';
-import { kitten } from '#drawing/parts/pets.ts';
-import { box, rectangle, rightShade } from '#drawing/parts/shapes.ts';
-import { snowflake, sparkleStar } from '#drawing/parts/sky.ts';
-import { windowNight } from '#drawing/parts/toys.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { cycleItem } from '#drawing/kit/list';
+import { circle, fixed, star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { candyCane, wreath } from '#drawing/parts/decorations';
+import { OrnamentPattern, ornament } from '#drawing/parts/ornament';
+import { kitten } from '#drawing/parts/pets';
+import { box, rectangle, rightShade } from '#drawing/parts/shapes';
+import { snowflake, sparkleStar } from '#drawing/parts/sky';
+import { windowNight } from '#drawing/parts/toys';
 
 enum KittenColor {
   WALL = '#e3effa',

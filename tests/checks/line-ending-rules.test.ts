@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { lineEndingProblems } from '#source/checks/line-ending-rules.ts';
+import { lineEndingProblems } from '#source/checks/line-ending-rules';
 
 test('text files use lf and end with a newline', () => {
   expect(lineEndingProblems('a.ts', 'const a = 1;\n')).toEqual([]);

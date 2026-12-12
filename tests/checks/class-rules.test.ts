@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { classProblems } from '#source/checks/class-rules.ts';
+import { classProblems } from '#source/checks/class-rules';
 
 const stateClass = ['class=', '"card ', 'is-open"'].join('');
 

@@ -1,4 +1,4 @@
-import type { DrawingData } from '#source/drawing-data.ts';
+import type { DrawingData } from '#source/drawing-data';
 
 const dataLoaders = import.meta.glob<DrawingData>('/src/assets/game/*.ts', {
   import: 'drawingData',

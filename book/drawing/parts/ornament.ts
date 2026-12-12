@@ -1,9 +1,9 @@
-import type { Drawing } from '#drawing/kit/drawing.ts';
-import type { Point } from '#drawing/kit/path.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { circle, ellipse, fixed, star } from '#drawing/kit/path.ts';
-import { rectangle, rightShade } from '#drawing/parts/shapes.ts';
-import { snowflake } from '#drawing/parts/sky.ts';
+import type { Drawing } from '#drawing/kit/drawing';
+import type { Point } from '#drawing/kit/path';
+import { Color } from '#drawing/kit/color';
+import { circle, ellipse, fixed, star } from '#drawing/kit/path';
+import { rectangle, rightShade } from '#drawing/parts/shapes';
+import { snowflake } from '#drawing/parts/sky';
 
 export enum OrnamentPattern {
   BAND = 'band',

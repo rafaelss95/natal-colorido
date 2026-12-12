@@ -1,8 +1,8 @@
-import type { ContourMode } from '#drawing/sprites/contours.ts';
-import type { Mask } from '#drawing/sprites/mask.ts';
-import { formatFixed } from '#drawing/kit/number-format.ts';
-import { contourArea, findContours } from '#drawing/sprites/contours.ts';
-import { approximatePolygon } from '#drawing/sprites/polygon-approximation.ts';
+import type { ContourMode } from '#drawing/sprites/contours';
+import type { Mask } from '#drawing/sprites/mask';
+import { formatFixed } from '#drawing/kit/number-format';
+import { contourArea, findContours } from '#drawing/sprites/contours';
+import { approximatePolygon } from '#drawing/sprites/polygon-approximation';
 
 const COORDINATE_DIGIT_COUNT = 2;
 

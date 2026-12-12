@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { chamferDistances } from '#build/chamfer-distance.ts';
+import { chamferDistances } from '#build/chamfer-distance';
 
 const ROUNDED_DIGIT_COUNT = 4;
 

@@ -1,0 +1,77 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { ImageSizing } from '#source/art-image';
+import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
+
+type Props = {
+  colorImage?: ImageMetadata;
+  image: ImageMetadata;
+  imagePart?: string;
+  imageSizing?: ImageSizing;
+};
+
+const { colorImage, image, imagePart, imageSizing } = Astro.props;
+const responsiveImage =
+  imageSizing == null
+    ? {}
+    : { sizes: imageSizing.sizes, widths: [...imageSizing.widths] };
+---
+<span class="drawing-art">
+  <Image
+    {...responsiveImage}
+    alt=""
+    class="drawing-art-image hover-zoom"
+    data-part={imagePart}
+    loading="lazy"
+    quality={ART_IMAGE_QUALITY_PERCENT}
+    src={image}
+  />
+  {colorImage != null && (
+    <span
+      aria-hidden="true"
+      class="drawing-art-color"
+      data-part="drawing-color"
+      hidden
+    >
+      <Image
+        {...responsiveImage}
+        alt=""
+        class="drawing-art-image hover-zoom"
+        loading="lazy"
+        quality={ART_IMAGE_QUALITY_PERCENT}
+        src={colorImage}
+      />
+    </span>
+  )}
+</span>
+<style>
+  .drawing-art {
+    inset: 0;
+    overflow: hidden;
+    position: absolute;
+  }
+
+  .drawing-art-color {
+    inset: 0;
+    position: absolute;
+    transition: opacity 0.5s var(--ease-out);
+  }
+
+  .drawing-art-image {
+    filter: var(--page-photo-filter);
+    height: 100%;
+    inset: 0;
+    object-fit: contain;
+    position: absolute;
+    width: 100%;
+  }
+
+  :global([data-mode='color']) .drawing-art-color {
+    opacity: 1;
+  }
+
+  :global([data-mode='line']) .drawing-art-color {
+    opacity: 0;
+  }
+</style>

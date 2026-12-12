@@ -1,18 +1,18 @@
-import type { SpriteSource } from '#drawing/sprites/sprite.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, ellipsePoints, scallopsAlong, star } from '#drawing/kit/path.ts';
-import { character } from '#drawing/parts/character.ts';
-import { bell, candyCane } from '#drawing/parts/decorations.ts';
-import { holly } from '#drawing/parts/holly.ts';
-import { sparkleStar } from '#drawing/parts/sky.ts';
+import type { SpriteSource } from '#drawing/sprites/sprite';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { circle, ellipsePoints, scallopsAlong, star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { character } from '#drawing/parts/character';
+import { bell, candyCane } from '#drawing/parts/decorations';
+import { holly } from '#drawing/parts/holly';
+import { sparkleStar } from '#drawing/parts/sky';
 import {
   bonusFrame,
   BONUS_PAGE_HEIGHT_IN_PIXELS,
   BONUS_PAGE_WIDTH_IN_PIXELS,
-} from '#drawing/scenes/bonus-frame.ts';
-import { SpriteName } from '#drawing/sprites/sprite.ts';
+} from '#drawing/scenes/bonus-frame';
+import { SpriteName } from '#drawing/sprites/sprite';
 
 const sparkles = [
   [80, 360],

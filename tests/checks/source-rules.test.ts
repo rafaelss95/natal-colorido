@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
-import { checkSourceRules } from '#source/checks/source-rules.ts';
-import { repositoryRoot } from '#tests/repository-root.ts';
-import { writeTree } from '#tests/temporary-files.ts';
+import { checkSourceRules } from '#source/checks/source-rules';
+import { repositoryRoot } from '#tests/repository-root';
+import { writeTree } from '#tests/temporary-files';
 
 const EM_DASH_CODE_POINT = 0x20_14;
 const REPOSITORY_CHECK_TIMEOUT_IN_MILLISECONDS = 30_000;

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy.ts';
-import { GAME_PATH } from '#source/game-library.ts';
+import { copy } from '#source/copy';
+import { GAME_PATH } from '#source/game-drawings';
+import { Shortcut } from '#source/typed-shortcut';
 
 const LAPTOP_WIDTH_IN_PIXELS = 768;
 const SCROLL_DISTANCE_IN_PIXELS = 4000;
@@ -37,9 +38,36 @@ test('the menu button shows only where the header has no sections', async ({ pag
   });
 });
 
-test('a build outside production links to the game in the footer', async ({ page }) => {
+test('a build outside production links to the game in the store footer', async ({ page }) => {
   await page.goto('/');
-  await expect(
-    page.getByRole('contentinfo').getByRole('link', { name: copy.text.footerGameLink }),
-  ).toHaveAttribute('href', GAME_PATH);
+  const footer = page.getByRole('contentinfo');
+  await expect(footer.getByRole('link', { name: copy.text.footerGameLink })).toHaveAttribute(
+    'href',
+    GAME_PATH,
+  );
+  await expect(footer.getByRole('link', { name: copy.text.footerHomeLink })).toHaveCount(0);
+});
+
+test('a build outside production links back home in the game footer', async ({ page }) => {
+  await page.goto(GAME_PATH);
+  const footer = page.getByRole('contentinfo');
+  await expect(footer.getByRole('link', { name: copy.text.footerHomeLink })).toHaveAttribute(
+    'href',
+    '/',
+  );
+  await expect(footer.getByRole('link', { name: copy.text.footerGameLink })).toHaveCount(0);
+});
+
+test('typing the game shortcut opens the game', async ({ page }) => {
+  await page.goto('/privacidade/');
+  await page.keyboard.type(Shortcut.GAME);
+  await expect(page).toHaveURL(GAME_PATH);
+});
+
+test('the page keeps the game address masked for the shortcut', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[data-part="store"]')).toHaveAttribute(
+    'data-game-address',
+    btoa(GAME_PATH),
+  );
 });

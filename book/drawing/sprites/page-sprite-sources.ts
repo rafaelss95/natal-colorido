@@ -1,4 +1,4 @@
-import { SpriteName } from '#drawing/sprites/sprite.ts';
+import { SpriteName } from '#drawing/sprites/sprite';
 
 export const pageSpriteSources = [
   {

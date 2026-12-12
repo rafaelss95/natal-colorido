@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { controlFlowProblems } from '#source/checks/control-flow-rules.ts';
-import { parsedSource } from '#source/checks/syntax-tree.ts';
+import { controlFlowProblems } from '#source/checks/control-flow-rules';
+import { parsedSource } from '#source/checks/syntax-tree';
 
 test('equality on one value is a switch and exclusive tests use else if', () => {
   const source = parsedSource(

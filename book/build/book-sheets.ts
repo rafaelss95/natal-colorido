@@ -1,15 +1,15 @@
-import type { BookAssets } from '#build/book-assets.ts';
-import { artUrl, colorVariant, posterUrl, thumbnailUrl } from '#build/book-assets.ts';
-import { copyHtml, escapeHtml, strongHtml } from '#build/html-text.ts';
-import { levelName, levelStarsHtml } from '#build/level-stars.ts';
-import { logoHtml } from '#build/logo.ts';
-import { qrCodeSvg } from '#build/qr-code.ts';
-import { coverStarsSvg } from '#build/shared-sheets.ts';
-import { bookCopy, copy } from '#source/copy.ts';
-import { ebook } from '#source/ebook.ts';
-import { DrawingLevel, GAME_PATH, gameDrawings, NUMBERED_BOOK_PATH } from '#source/game-library.ts';
-import { siteAddress } from '#source/site-address.ts';
-import { productionUrl } from '#source/site-url.ts';
+import type { BookAssets } from '#build/book-assets';
+import { artUrl, colorVariant, posterUrl, thumbnailUrl } from '#build/book-assets';
+import { copyHtml, escapeHtml, strongHtml } from '#build/html-text';
+import { levelName, levelStarsHtml } from '#build/level-stars';
+import { logoHtml } from '#build/logo';
+import { qrCodeSvg } from '#build/qr-code';
+import { coverStarsSvg } from '#build/shared-sheets';
+import { bookCopy, copy } from '#source/copy';
+import { ebook } from '#source/ebook';
+import { DrawingLevel, GAME_PATH, gameDrawings, NUMBERED_BOOK_PATH } from '#source/game-drawings';
+import { siteAddress } from '#source/site-address';
+import { productionUrl } from '#source/site-url';
 
 const IDEAS_PAGE_DRAWING_COUNT = 12;
 const coverStars = [

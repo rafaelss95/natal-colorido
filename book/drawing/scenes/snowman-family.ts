@@ -1,15 +1,15 @@
-import type { SpriteSource } from '#drawing/sprites/sprite.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, ellipse, fixed } from '#drawing/kit/path.ts';
-import { bird } from '#drawing/parts/animals.ts';
-import { character } from '#drawing/parts/character.ts';
-import { fence, pine } from '#drawing/parts/landscape.ts';
-import { rectangle, rightShade } from '#drawing/parts/shapes.ts';
-import { cloud, skySprinkle, snowflake } from '#drawing/parts/sky.ts';
-import { snowman } from '#drawing/parts/snowman.ts';
-import { SpriteName } from '#drawing/sprites/sprite.ts';
+import type { SpriteSource } from '#drawing/sprites/sprite';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { circle, ellipse, fixed } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { bird } from '#drawing/parts/animals';
+import { character } from '#drawing/parts/character';
+import { fence, pine } from '#drawing/parts/landscape';
+import { rectangle, rightShade } from '#drawing/parts/shapes';
+import { cloud, skySprinkle, snowflake } from '#drawing/parts/sky';
+import { snowman } from '#drawing/parts/snowman';
+import { SpriteName } from '#drawing/sprites/sprite';
 
 const pines = [
   { baseY: 540, centerX: 70, height: 230, width: 100 },

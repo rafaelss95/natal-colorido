@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
-import type { SourceText } from '#source/checks/files.ts';
-import { assetUsageProblems, isAssetUsageSource } from '#source/checks/asset-usage-rules.ts';
-import { listFiles } from '#source/checks/files.ts';
-import { reportProblems } from '#source/checks/report.ts';
+import type { SourceText } from '#source/checks/files';
+import { assetUsageProblems, isAssetUsageSource } from '#source/checks/asset-usage-rules';
+import { listFiles } from '#source/checks/files';
+import { reportProblems } from '#source/checks/report';
 
 const filePaths = listFiles('.');
 const sourceTexts: SourceText[] = [];

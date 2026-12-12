@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import worker, { homeRedirect } from '#source/worker.ts';
+import worker, { homeRedirect } from '#source/worker';
 
 const REDIRECT_STATUS_NUMBER = 302;
 

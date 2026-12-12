@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { PriceSize } from '#source/price-size.ts';
+import { PriceSize } from '#source/price-size';
 
 const PRICE_VARIANT_COUNT = 4;
 

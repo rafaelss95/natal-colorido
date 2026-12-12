@@ -1,7 +1,4 @@
-import {
-  isOxfmtConfigurationFile,
-  isPrettierConfigurationFile,
-} from '#source/checks/file-kinds.ts';
+import { isOxfmtConfigurationFile, isPrettierConfigurationFile } from '#source/checks/file-kinds';
 
 export function formatterOptionProblems(filePath: string, text: string): ReadonlyArray<string> {
   if (!isOxfmtConfigurationFile(filePath) && !isPrettierConfigurationFile(filePath)) {

@@ -1,0 +1,359 @@
+---
+import { gameFiles } from '#assets/game-files';
+import DrawingCard from '#components/DrawingCard.astro';
+import LevelStars from '#components/LevelStars.astro';
+import SegmentedControl from '#components/SegmentedControl.astro';
+import SiteFooter from '#components/SiteFooter.astro';
+import ArrowRightIcon from '#components/icons/ArrowRightIcon.astro';
+import CheckIcon from '#components/icons/CheckIcon.astro';
+import DownloadIcon from '#components/icons/DownloadIcon.astro';
+import { copy, formatCopyText } from '#source/copy';
+import {
+  ALL_LEVELS_FILTER,
+  DrawingLevel,
+  NUMBERED_BOOK_PATH,
+  gameDrawings,
+} from '#source/game-drawings';
+import { IconSize } from '#source/icons';
+import { PaperCardElement } from '#source/paper-card-element';
+import {
+  SegmentedControlRole,
+  SegmentedControlSize,
+  SegmentedControlWidth,
+} from '#source/segmented-control';
+
+const filterModes = [
+  { label: copy.text.gameFilterAll, mode: ALL_LEVELS_FILTER },
+  { label: copy.text.gameFilterSimple, mode: DrawingLevel.SIMPLE },
+  { label: copy.text.gameFilterDetailed, mode: DrawingLevel.DETAILED },
+] as const;
+---
+<div class="drawings page-scroller" data-part="game-drawings">
+  <section aria-labelledby="game-title" class="container drawings-inner">
+    <div class="drawings-heading">
+      <div class="drawings-title-row">
+        <h1 class="drawings-title" id="game-title">
+          {copy.text.gameTitle}
+        </h1>
+        <a
+          aria-label={copy.text.gameBookLabel}
+          class="drawings-book"
+          download
+          href={NUMBERED_BOOK_PATH}
+        >
+          <DownloadIcon size={IconSize.MEDIUM} />
+          {copy.text.gameBookLink}
+        </a>
+      </div>
+      <p class="drawings-intro">{copy.text.gameIntro}</p>
+    </div>
+    <div class="drawings-filters">
+      <SegmentedControl
+        label={copy.text.gameFiltersLabel}
+        modes={filterModes}
+        role={SegmentedControlRole.GROUP}
+        segmentPart="game-filter"
+        selectedMode={ALL_LEVELS_FILTER}
+        size={SegmentedControlSize.LARGE}
+        width={SegmentedControlWidth.CONTENT}
+      >
+        <LevelStars
+          level={DrawingLevel.SIMPLE}
+          size={IconSize.SMALL}
+          slot={DrawingLevel.SIMPLE}
+        />
+        <LevelStars
+          level={DrawingLevel.DETAILED}
+          size={IconSize.SMALL}
+          slot={DrawingLevel.DETAILED}
+        />
+      </SegmentedControl>
+    </div>
+    <ul class="drawings-grid" data-part="game-grid">
+      {gameDrawings.map((drawing) => {
+        const files = gameFiles(drawing.id);
+        return (
+          <li
+            class="drawings-item"
+            data-id={drawing.id}
+            data-ink={files.ink}
+            data-level={drawing.level}
+            data-map={files.map}
+            data-part="game-item"
+            data-state="new"
+            data-title={drawing.title}
+          >
+            <DrawingCard
+              caption={drawing.title}
+              element={PaperCardElement.BUTTON}
+              image={files.thumb}
+              imagePart="game-thumb"
+              part="game-drawing"
+            >
+              <span class="badge badge-going">
+                {copy.text.gameBadgeContinue}
+              </span>
+              <span class="badge badge-done">
+                <CheckIcon size={IconSize.EXTRA_SMALL} />
+                {copy.text.gameBadgeDone}
+              </span>
+              <span class="drawing-meta" slot="details">
+                <LevelStars level={drawing.level} size={IconSize.EXTRA_SMALL} />
+                {formatCopyText(copy.text.gameColorCount, {
+                  count: files.colorCount,
+                })}
+              </span>
+              <span class="drawing-progress" slot="details">
+                <span class="drawing-progress-bar" data-part="game-progress" />
+              </span>
+            </DrawingCard>
+          </li>
+        );
+      })}
+      <li
+        class="drawings-item drawings-more"
+        data-part="game-more"
+        data-target={DrawingLevel.DETAILED}
+        hidden
+      >
+        <button class="more" data-part="game-more-button" type="button">
+          <span class="more-choice more-choice-simple">
+            <LevelStars level={DrawingLevel.SIMPLE} size={IconSize.LARGE} />
+            {copy.text.gameMoreSimple}
+          </span>
+          <span class="more-choice more-choice-detailed">
+            <LevelStars level={DrawingLevel.DETAILED} size={IconSize.LARGE} />
+            {copy.text.gameMoreDetailed}
+          </span>
+          <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
+        </button>
+      </li>
+    </ul>
+  </section>
+  <SiteFooter />
+</div>
+<style>
+  .badge {
+    align-items: center;
+    border-radius: 624.9375rem;
+    box-shadow: 0 0.25rem 0.625rem -0.375rem rgb(0 0 0 / 50%);
+    font-size: 0.75rem;
+    font-weight: 700;
+    gap: 0.25rem;
+    left: 0.5rem;
+    line-height: 1;
+    padding: 0.375rem 0.625rem;
+    position: absolute;
+    top: 0.5rem;
+
+    @media (prefers-reduced-motion: no-preference) {
+      --badge-delay: calc(var(--entry-index, 0) * 45ms + 0.2s);
+      animation: badge-in 0.4s var(--ease-out) var(--badge-delay) backwards;
+    }
+  }
+
+  .badge-done {
+    background-color: var(--pine);
+    color: var(--snow);
+  }
+
+  .badge-going {
+    background-color: var(--gold);
+    color: var(--pine-dark);
+  }
+
+  .drawing-meta {
+    align-items: center;
+    color: var(--text-soft);
+    display: flex;
+    font-size: 0.8125rem;
+    gap: 0.375rem;
+    justify-content: center;
+  }
+
+  .drawing-progress {
+    background-color: var(--line);
+    border-radius: 624.9375rem;
+    display: block;
+    height: 0.375rem;
+    overflow: hidden;
+  }
+
+  .drawing-progress-bar {
+    background-color: var(--pine-ink);
+    display: block;
+    height: 100%;
+    transform: scaleX(var(--progress-ratio, 0));
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .drawings {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: screen-in 0.35s var(--ease-out);
+    }
+  }
+
+  .drawings-book {
+    align-items: center;
+    border: 0.0625rem solid var(--pine-ink);
+    border-radius: 624.9375rem;
+    color: var(--pine-ink);
+    display: inline-flex;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    transition: background-color 0.15s var(--ease-standard);
+  }
+
+  .drawings-book:hover {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+    }
+  }
+
+  .drawings-filters {
+    display: flex;
+  }
+
+  .drawings-grid {
+    display: grid;
+    gap: 1rem;
+
+    @media (--phone-screen) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--tablet-screen) and (--below-laptop-screen) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (--laptop-screen) and (--below-desktop-screen) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @media (--desktop-screen) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  .drawings-heading {
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .drawings-inner {
+    display: grid;
+    gap: 1.375rem;
+    padding-block: 0.75rem 3rem;
+  }
+
+  .drawings-intro {
+    color: var(--text-soft);
+    max-width: 37.5rem;
+  }
+
+  .drawings-item:not([data-state='done']) .badge-done,
+  .drawings-item:not([data-state='going']) .badge-going {
+    display: none;
+  }
+
+  .drawings-item:not([data-state='going']) .drawing-progress {
+    visibility: hidden;
+  }
+
+  .drawings-item:not([hidden]) {
+    display: grid;
+  }
+
+  .drawings-item[data-entering] {
+    @media (prefers-reduced-motion: no-preference) {
+      --entry-delay: calc(var(--entry-index, 0) * 45ms);
+      animation: rise 0.5s var(--ease-out) var(--entry-delay) backwards;
+    }
+  }
+
+  .drawings-item[data-state='done'] .badge-done,
+  .drawings-item[data-state='going'] .badge-going {
+    display: flex;
+  }
+
+  .drawings-item[data-waiting] {
+    opacity: 0;
+  }
+
+  .drawings-more[data-target='detailed'] .more-choice-detailed,
+  .drawings-more[data-target='simple'] .more-choice-simple {
+    display: flex;
+  }
+
+  .drawings-more[data-target='detailed'] .more-choice-simple,
+  .drawings-more[data-target='simple'] .more-choice-detailed {
+    display: none;
+  }
+
+  .drawings-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.05;
+  }
+
+  .drawings-title-row {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    justify-content: space-between;
+  }
+
+  .more {
+    align-items: center;
+    border: 0.125rem dashed var(--line);
+    border-radius: 1.25rem;
+    color: var(--pine-ink);
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+    gap: 0.375rem;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+    transition: background-color 0.15s var(--ease-standard);
+  }
+
+  .more-choice {
+    align-items: center;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .more:hover {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+    }
+  }
+
+  @keyframes badge-in {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  @keyframes screen-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.625rem);
+    }
+  }
+</style>

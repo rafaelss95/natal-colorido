@@ -1,12 +1,12 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { circle } from '#drawing/kit/path.ts';
-import { candyCane, stringLights } from '#drawing/parts/decorations.ts';
-import { GiftPattern, wrappedGift } from '#drawing/parts/gifts.ts';
-import { kitten, teddy } from '#drawing/parts/pets.ts';
-import { rectangle } from '#drawing/parts/shapes.ts';
-import { skySprinkle } from '#drawing/parts/sky.ts';
-import { ball, blocks } from '#drawing/parts/toys.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { circle } from '#drawing/kit/path';
+import { candyCane, stringLights } from '#drawing/parts/decorations';
+import { GiftPattern, wrappedGift } from '#drawing/parts/gifts';
+import { kitten, teddy } from '#drawing/parts/pets';
+import { rectangle } from '#drawing/parts/shapes';
+import { skySprinkle } from '#drawing/parts/sky';
+import { ball, blocks } from '#drawing/parts/toys';
 
 const presents = [
   {

@@ -1,6 +1,5 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
 import {
   circle,
   degreesToRadians,
@@ -9,12 +8,13 @@ import {
   fixed,
   scallopsAlong,
   star,
-} from '#drawing/kit/path.ts';
-import { cuteEye } from '#drawing/parts/face.ts';
-import { gift } from '#drawing/parts/gifts.ts';
-import { pine } from '#drawing/parts/landscape.ts';
-import { cornerBox } from '#drawing/parts/shapes.ts';
-import { snowDots, snowflake, sparkleStar } from '#drawing/parts/sky.ts';
+} from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { cuteEye } from '#drawing/parts/face';
+import { gift } from '#drawing/parts/gifts';
+import { pine } from '#drawing/parts/landscape';
+import { cornerBox } from '#drawing/parts/shapes';
+import { snowDots, snowflake, sparkleStar } from '#drawing/parts/sky';
 
 enum TrainColor {
   MUZZLE = '#d8a46c',

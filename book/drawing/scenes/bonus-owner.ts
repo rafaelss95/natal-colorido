@@ -1,20 +1,20 @@
-import type { SpriteSource } from '#drawing/sprites/sprite.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { character } from '#drawing/parts/character.ts';
-import { stringLights } from '#drawing/parts/decorations.ts';
-import { gift } from '#drawing/parts/gifts.ts';
-import { holly } from '#drawing/parts/holly.ts';
-import { santaHat } from '#drawing/parts/santa-hat.ts';
-import { rectangle } from '#drawing/parts/shapes.ts';
-import { sparkleStar } from '#drawing/parts/sky.ts';
+import type { SpriteSource } from '#drawing/sprites/sprite';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { character } from '#drawing/parts/character';
+import { stringLights } from '#drawing/parts/decorations';
+import { gift } from '#drawing/parts/gifts';
+import { holly } from '#drawing/parts/holly';
+import { santaHat } from '#drawing/parts/santa-hat';
+import { rectangle } from '#drawing/parts/shapes';
+import { sparkleStar } from '#drawing/parts/sky';
 import {
   bonusFrame,
   BONUS_PAGE_HEIGHT_IN_PIXELS,
   BONUS_PAGE_WIDTH_IN_PIXELS,
   ribbonBanner,
-} from '#drawing/scenes/bonus-frame.ts';
-import { SpriteName } from '#drawing/sprites/sprite.ts';
+} from '#drawing/scenes/bonus-frame';
+import { SpriteName } from '#drawing/sprites/sprite';
 
 const hollies = [
   [90, 430],

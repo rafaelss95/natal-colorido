@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { ColorName, capitalizedColorNameText, colorNameText } from '#source/color-name.ts';
-import { copy } from '#source/copy.ts';
+import { ColorName, capitalizedColorNameText, colorNameText } from '#source/color-name';
+import { copy } from '#source/copy';
 
 test('every color name reads its own copy text', () => {
   const texts = Object.values(ColorName).map((name) => colorNameText(name));

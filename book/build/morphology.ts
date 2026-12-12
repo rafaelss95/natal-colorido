@@ -1,4 +1,4 @@
-import type { GridSize } from '#build/connected-components.ts';
+import type { GridSize } from '#build/connected-components';
 
 export function dilateTowardBottomRight(mask: Uint8Array, { height, width }: GridSize): Uint8Array {
   const dilated = new Uint8Array(mask.length);

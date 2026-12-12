@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { browserTestProblems } from '#source/checks/browser-test-rules.ts';
+import { browserTestProblems } from '#source/checks/browser-test-rules';
 
 const forcedClick = ['click({ for', 'ce: true })'].join('');
 const syntheticEvent = ['dispatch', "Event(new Event('x'))"].join('');

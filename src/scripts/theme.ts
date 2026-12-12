@@ -1,5 +1,5 @@
-import { requiredElement } from '#scripts/elements.ts';
-import { copy } from '#source/copy.ts';
+import { requiredElement } from '#scripts/elements';
+import { copy } from '#source/copy';
 
 enum Theme {
   DARK = 'dark',

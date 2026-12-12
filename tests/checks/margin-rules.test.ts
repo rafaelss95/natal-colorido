@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { marginProblems } from '#source/checks/margin-rules.ts';
+import { marginProblems } from '#source/checks/margin-rules';
 
 test('a scrollbar track may use a margin to end before the footer', () => {
   expect(

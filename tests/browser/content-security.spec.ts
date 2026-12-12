@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy.ts';
-import { securityViolations } from '#tests/browser/security-steps.ts';
+import { copy } from '#source/copy';
+import { securityViolations } from '#tests/browser/security-steps';
 
 test('the page runs within its content security policy', async ({ page }) => {
   const violations = securityViolations(page);

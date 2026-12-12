@@ -1,14 +1,15 @@
 import { expect, test } from '@playwright/test';
-import { copy, formatCopyText } from '#source/copy.ts';
-import { ebook } from '#source/ebook.ts';
-import { gameDrawings } from '#source/game-library.ts';
-import { accessibilityViolations } from '#tests/browser/accessibility-steps.ts';
+import { copy, formatCopyText } from '#source/copy';
+import { ebook } from '#source/ebook';
+import { gameDrawings } from '#source/game-drawings';
+import { Shortcut } from '#source/typed-shortcut';
+import { accessibilityViolations } from '#tests/browser/accessibility-steps';
 import {
   SETTLED_VISIT_IN_MILLISECONDS,
   leaveThroughTop,
   openPage,
   settleVisit,
-} from '#tests/browser/exit-offer-steps.ts';
+} from '#tests/browser/exit-offer-steps';
 
 const offerTitle = formatCopyText(copy.text.exitOfferTitle, { drawingCount: gameDrawings.length });
 
@@ -68,10 +69,11 @@ test('the exit offer has no accessibility violations', async ({ page }) => {
   expect(await accessibilityViolations(page)).toEqual([]);
 });
 
-test('a preview address opens the exit offer at once without marking it as seen', async ({
+test('typing the offer shortcut opens the exit offer at once without marking it as seen', async ({
   page,
 }) => {
-  await page.goto('/?mostrar=oferta-de-saida');
+  await page.goto('/');
+  await page.keyboard.type(Shortcut.EXIT_OFFER);
   const offer = page.getByRole('dialog', { name: offerTitle });
   await expect(offer).toBeVisible();
   await offer.getByRole('button', { name: copy.text.exitOfferCloseLabel }).click();

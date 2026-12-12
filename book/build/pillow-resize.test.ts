@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { pillowLanczosResize, pillowThumbnailSize } from '#build/pillow-resize.ts';
-import { createRasterImage } from '#build/raster-image.ts';
+import { pillowLanczosResize, pillowThumbnailSize } from '#build/pillow-resize';
+import { createRasterImage } from '#build/raster-image';
 
 const GRAY_LEVEL = 180;
 const HALF_WIDTH_IN_PIXELS = 360;

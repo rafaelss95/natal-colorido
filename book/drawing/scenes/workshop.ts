@@ -1,18 +1,18 @@
-import type { SpriteSource } from '#drawing/sprites/sprite.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { cycleItem, itemAt } from '#drawing/kit/list.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle } from '#drawing/kit/path.ts';
-import { character } from '#drawing/parts/character.ts';
-import { stringLights } from '#drawing/parts/decorations.ts';
-import { GiftPattern, wrappedGift } from '#drawing/parts/gifts.ts';
-import { palette } from '#drawing/parts/palette.ts';
-import { teddy } from '#drawing/parts/pets.ts';
-import { disc, rectangle, rightShade } from '#drawing/parts/shapes.ts';
-import { moon } from '#drawing/parts/sky.ts';
-import { ball, blocks, drum, windowNight } from '#drawing/parts/toys.ts';
-import { SpriteName } from '#drawing/sprites/sprite.ts';
+import type { SpriteSource } from '#drawing/sprites/sprite';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { cycleItem, itemAt } from '#drawing/kit/list';
+import { circle } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { character } from '#drawing/parts/character';
+import { stringLights } from '#drawing/parts/decorations';
+import { GiftPattern, wrappedGift } from '#drawing/parts/gifts';
+import { palette } from '#drawing/parts/palette';
+import { teddy } from '#drawing/parts/pets';
+import { disc, rectangle, rightShade } from '#drawing/parts/shapes';
+import { moon } from '#drawing/parts/sky';
+import { ball, blocks, drum, windowNight } from '#drawing/parts/toys';
+import { SpriteName } from '#drawing/sprites/sprite';
 
 enum WorkshopColor {
   WALL = '#f3dcb8',

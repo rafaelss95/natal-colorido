@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy.ts';
-import { GAME_PATH } from '#source/game-library.ts';
+import { copy } from '#source/copy';
+import { GAME_PATH } from '#source/game-drawings';
 
 test.use({ reducedMotion: 'reduce' });
 

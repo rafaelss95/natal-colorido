@@ -3,7 +3,7 @@ import {
   cssSpacingProblems,
   formatterCssProblems,
   normalizeCssSpacing,
-} from '#source/checks/css-spacing-rules.ts';
+} from '#source/checks/css-spacing-rules';
 
 const commentOpening = ['/', '*'].join('');
 

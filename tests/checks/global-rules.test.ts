@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { globalProblems } from '#source/checks/global-rules.ts';
+import { globalProblems } from '#source/checks/global-rules';
 
 test('astro global escapes are limited to document and data state', () => {
   const text = [

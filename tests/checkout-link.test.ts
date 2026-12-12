@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { checkoutLink } from '#source/checkout-link.ts';
+import { checkoutLink } from '#source/checkout-link';
 
 const checkoutUrl = 'https://checkout.example/winter-book';
 

@@ -1,5 +1,5 @@
-import { frontmatterSection } from '#source/checks/astro-sections.ts';
-import { normalizeCssSpacing } from '#source/checks/css-spacing-rules.ts';
+import { frontmatterSection } from '#source/checks/astro-sections';
+import { normalizeCssSpacing } from '#source/checks/css-spacing-rules';
 
 const FRONTMATTER_CLOSING_LENGTH = 4;
 const styleBlockPattern = /(<style\b[^>]*>[\s\S]*?<\/style>)/giu;

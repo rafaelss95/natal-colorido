@@ -1,4 +1,4 @@
-import { blankedStrings, withoutComments } from '#source/checks/css-text.ts';
+import { blankedStrings, withoutComments } from '#source/checks/css-text';
 
 const motionDeclarationPattern =
   /(?:^|[\s;{])(?:animation|animation-name|transition)\s*:\s*([^;{}]+)/giu;

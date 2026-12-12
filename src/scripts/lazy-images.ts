@@ -1,4 +1,4 @@
-import { requiredElement } from '#scripts/elements.ts';
+import { requiredElement } from '#scripts/elements';
 
 const lazyImageSelector = 'img[loading="lazy"]';
 const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');

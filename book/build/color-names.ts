@@ -1,7 +1,7 @@
-import type { RgbColor } from '#build/rgb-color.ts';
-import { labDistance } from '#build/lab-color.ts';
-import { parseHexColor } from '#build/rgb-color.ts';
-import { ColorName } from '#source/color-name.ts';
+import type { RgbColor } from '#build/rgb-color';
+import { labDistance } from '#build/lab-color';
+import { parseHexColor } from '#build/rgb-color';
+import { ColorName } from '#source/color-name';
 
 const namedColors = [
   { hex: '#f7c42a', name: ColorName.YELLOW },

@@ -1,5 +1,5 @@
-import { requiredElement } from '#scripts/elements.ts';
-import { copy } from '#source/copy.ts';
+import { requiredElement } from '#scripts/elements';
+import { copy } from '#source/copy';
 
 const PLAYBACK_SPEED_RATIO = 0.65;
 const VISIBLE_RATIO = 0.4;

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { PythonRandom } from '#drawing/kit/python-random.ts';
+import { PythonRandom } from '#drawing/kit/python-random';
 
 const SEQUENCE_SEED = 5;
 const MIXED_SEED = 0;

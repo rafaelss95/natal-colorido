@@ -2,47 +2,22 @@ import { chromium } from '@playwright/test';
 import lighthouse from 'lighthouse';
 import phoneSettings from 'lighthouse/core/config/default-config.js';
 import desktopSettings from 'lighthouse/core/config/desktop-config.js';
-import { spawn } from 'node:child_process';
 import {
   LighthouseCategory,
   lighthouseProblems,
   lighthouseSummary,
-} from '#source/checks/lighthouse-rules.ts';
-import { reportProblems } from '#source/checks/report.ts';
+} from '#source/checks/lighthouse-rules';
+import { reportProblems } from '#source/checks/report';
+import { startPreviewServer } from '#source/preview-server';
 
 const DEBUGGING_PORT_NUMBER = 9333;
 const PREVIEW_PORT_NUMBER = 4329;
-const SERVER_ATTEMPT_COUNT = 60;
-const SERVER_ATTEMPT_DELAY_IN_MILLISECONDS = 500;
-const pageUrl = `http://localhost:${String(PREVIEW_PORT_NUMBER)}/`;
 const presets = [
   { name: 'phone', settings: phoneSettings },
   { name: 'desktop', settings: desktopSettings },
 ] as const;
-const astroPath = 'node_modules/astro/bin/astro.mjs';
-const server = spawn(
-  process.execPath,
-  [astroPath, 'preview', '--port', String(PREVIEW_PORT_NUMBER)],
-  { env: { ...process.env, ASTRO_PREVIEW_BACKGROUND: '0' }, stdio: 'ignore' },
-);
 
-async function isServerReady(): Promise<boolean> {
-  for (let attempt = 0; attempt < SERVER_ATTEMPT_COUNT; attempt += 1) {
-    const isReady = await fetch(pageUrl).then(
-      (response) => response.ok,
-      () => false,
-    );
-    if (isReady) {
-      return true;
-    }
-    await new Promise((resolve) => {
-      globalThis.setTimeout(resolve, SERVER_ATTEMPT_DELAY_IN_MILLISECONDS);
-    });
-  }
-  return false;
-}
-
-async function scorePresets(): Promise<ReadonlyArray<string>> {
+async function scorePresets(pageUrl: string): Promise<ReadonlyArray<string>> {
   const browser = await chromium.launch({
     args: [`--remote-debugging-port=${String(DEBUGGING_PORT_NUMBER)}`],
     channel: 'chromium',
@@ -75,10 +50,11 @@ async function scorePresets(): Promise<ReadonlyArray<string>> {
   return problems;
 }
 
+const server = await startPreviewServer(PREVIEW_PORT_NUMBER);
 try {
-  process.exitCode = (await isServerReady())
-    ? reportProblems(await scorePresets())
-    : reportProblems([`the preview server did not answer at ${pageUrl}`]);
+  process.exitCode = server.isReady
+    ? reportProblems(await scorePresets(server.address))
+    : reportProblems([`the preview server did not answer at ${server.address}`]);
 } finally {
-  server.kill();
+  server.stop();
 }

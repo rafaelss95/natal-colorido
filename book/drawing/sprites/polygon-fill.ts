@@ -1,6 +1,6 @@
-import type { PixelPoint } from '#drawing/sprites/contours.ts';
-import type { Mask } from '#drawing/sprites/mask.ts';
-import { itemAt } from '#drawing/kit/list.ts';
+import type { PixelPoint } from '#drawing/sprites/contours';
+import type { Mask } from '#drawing/sprites/mask';
+import { itemAt } from '#drawing/kit/list';
 
 const FIXED_POINT_SCALE = 65_536;
 const MINIMUM_EDGE_COUNT = 2;

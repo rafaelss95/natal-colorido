@@ -1,11 +1,11 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy.ts';
-import { DrawingLevel, GAME_PATH, gameDrawings } from '#source/game-library.ts';
-import { screenAccessibilityViolations } from '#tests/browser/accessibility-steps.ts';
-import { ColorScheme } from '#tests/browser/color-scheme.ts';
-import { paintNextPart, paintWholeDrawing } from '#tests/browser/game-steps.ts';
-import { securityViolations } from '#tests/browser/security-steps.ts';
+import { copy } from '#source/copy';
+import { DrawingLevel, GAME_PATH, gameDrawings } from '#source/game-drawings';
+import { screenAccessibilityViolations } from '#tests/browser/accessibility-steps';
+import { ColorScheme } from '#tests/browser/color-scheme';
+import { paintNextPart, paintWholeDrawing } from '#tests/browser/game-steps';
+import { securityViolations } from '#tests/browser/security-steps';
 
 const THUMBNAIL_SHAPE_RATIO = 1.25;
 const simpleDrawingCount = gameDrawings.filter(({ level }) => level === DrawingLevel.SIMPLE).length;
@@ -17,7 +17,7 @@ test('the game page stays out of search results', async ({ page }) => {
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
 });
 
-test('the library lists every drawing and filters by level', async ({ page }) => {
+test('the drawings lists every drawing and filters by level', async ({ page }) => {
   await page.goto(GAME_PATH);
   await expect(page.getByRole('heading', { level: 1, name: copy.text.gameTitle })).toBeVisible();
   const drawings = page.locator('[data-part="game-item"]');
@@ -28,7 +28,7 @@ test('the library lists every drawing and filters by level', async ({ page }) =>
   await expect(drawings.locator('visible=true')).toHaveCount(simpleDrawingCount);
 });
 
-test('a drawing opens below the site header and goes back to the library', async ({ page }) => {
+test('a drawing opens below the site header and goes back to the drawings', async ({ page }) => {
   await page.goto(GAME_PATH);
   await page.getByRole('button', { name: copy.text.drawingRubi }).click();
   await expect(page).toHaveURL(/#rubi$/u);
@@ -113,14 +113,14 @@ test('icon buttons on the stage carry tooltips that explain a disabled button', 
   );
 });
 
-test('the library and a drawing pass the accessibility checks in the light theme', async ({
+test('the drawings and a drawing pass the accessibility checks in the light theme', async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: ColorScheme.LIGHT });
   await expectAccessibleGame(page);
 });
 
-test('the library and a drawing pass the accessibility checks in the dark theme', async ({
+test('the drawings and a drawing pass the accessibility checks in the dark theme', async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: ColorScheme.DARK });

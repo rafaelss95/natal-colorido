@@ -1,4 +1,4 @@
-import type { GridSize } from '#build/connected-components.ts';
+import type { GridSize } from '#build/connected-components';
 
 const BORDER_IN_PIXELS = 2;
 const BORDER_SIDE_COUNT = 2;

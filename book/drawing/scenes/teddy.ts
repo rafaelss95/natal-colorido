@@ -1,13 +1,13 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, ellipse, ellipsePoints, scallopsAlong, star } from '#drawing/kit/path.ts';
-import { stringLights } from '#drawing/parts/decorations.ts';
-import { cheek, cuteEye } from '#drawing/parts/face.ts';
-import { gift } from '#drawing/parts/gifts.ts';
-import { ground, pine } from '#drawing/parts/landscape.ts';
-import { cornerBox } from '#drawing/parts/shapes.ts';
-import { snowflake } from '#drawing/parts/sky.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { circle, ellipse, ellipsePoints, scallopsAlong, star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { stringLights } from '#drawing/parts/decorations';
+import { cheek, cuteEye } from '#drawing/parts/face';
+import { gift } from '#drawing/parts/gifts';
+import { ground, pine } from '#drawing/parts/landscape';
+import { cornerBox } from '#drawing/parts/shapes';
+import { snowflake } from '#drawing/parts/sky';
 
 enum TeddyColor {
   FUR = '#b0743c',

@@ -7,12 +7,12 @@ import FileTextIcon from '#components/icons/FileTextIcon.astro';
 import PrinterIcon from '#components/icons/PrinterIcon.astro';
 import ShoppingBagIcon from '#components/icons/ShoppingBagIcon.astro';
 import SparklesIcon from '#components/icons/SparklesIcon.astro';
-import TabletIcon from '#components/icons/TabletIcon.astro';
+import PointerIcon from '#components/icons/PointerIcon.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import { copy, formatCopyText } from '#source/copy.ts';
-import { ebook } from '#source/ebook.ts';
-import { FeatureCardLayout } from '#source/feature-card-layout.ts';
-import { IconSize } from '#source/icons.ts';
+import { copy, formatCopyText } from '#source/copy';
+import { ebook } from '#source/ebook';
+import { FeatureCardLayout } from '#source/feature-card-layout';
+import { IconSize } from '#source/icons';
 
 const pageCountDetail =
   ebook.pageCount == null
@@ -43,7 +43,7 @@ const steps = [
   {
     detail: copy.text.stepScreenDetail,
     detailIcon: SparklesIcon,
-    icon: TabletIcon,
+    icon: PointerIcon,
     text: copy.text.stepScreenText,
     title: copy.text.stepScreenTitle,
   },

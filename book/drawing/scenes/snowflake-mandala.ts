@@ -1,8 +1,8 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, lens, pointedStar, star } from '#drawing/kit/path.ts';
-import { snowflake, sparkleStar } from '#drawing/parts/sky.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { circle, lens, pointedStar, star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { snowflake, sparkleStar } from '#drawing/parts/sky';
 
 enum MandalaColor {
   BACKDROP = '#dceffb',

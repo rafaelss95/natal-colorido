@@ -1,14 +1,14 @@
-import type { BookAssets } from '#build/book-assets.ts';
-import type { DrawingAnalysis } from '#build/drawing-analysis.ts';
-import { artUrl, colorVariant, solvedUrl, thumbnailUrl } from '#build/book-assets.ts';
-import { pagedGrid, pageFooterHtml } from '#build/book-sheets.ts';
-import { copyHtml, escapeHtml } from '#build/html-text.ts';
-import { logoHtml } from '#build/logo.ts';
-import { coverStarsSvg, drawingViewBox } from '#build/shared-sheets.ts';
-import { colorNameText } from '#source/color-name.ts';
-import { bookCopy } from '#source/copy.ts';
-import { shownColorNumbers } from '#source/drawing-data.ts';
-import { gameDrawings } from '#source/game-library.ts';
+import type { BookAssets } from '#build/book-assets';
+import type { DrawingAnalysis } from '#build/drawing-analysis';
+import { artUrl, colorVariant, solvedUrl, thumbnailUrl } from '#build/book-assets';
+import { pagedGrid, pageFooterHtml } from '#build/book-sheets';
+import { copyHtml, escapeHtml } from '#build/html-text';
+import { logoHtml } from '#build/logo';
+import { coverStarsSvg, drawingViewBox } from '#build/shared-sheets';
+import { colorNameText } from '#source/color-name';
+import { bookCopy } from '#source/copy';
+import { shownColorNumbers } from '#source/drawing-data';
+import { gameDrawings } from '#source/game-drawings';
 
 const ANSWERS_PAGE_DRAWING_COUNT = 12;
 const LABEL_FONT_SCALE_RATIO = 0.78;

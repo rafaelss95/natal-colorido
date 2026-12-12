@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { testFileProblems } from '#source/checks/test-file-rules.ts';
+import { testFileProblems } from '#source/checks/test-file-rules';
 
 test('a unit test file is named after the module it tests', () => {
   const filePaths = [

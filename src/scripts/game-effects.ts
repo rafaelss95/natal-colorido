@@ -1,4 +1,4 @@
-import { requiredElement } from '#scripts/elements.ts';
+import { requiredElement } from '#scripts/elements';
 
 const CONFETTI_COUNT = 80;
 const CONFETTI_DELAY_IN_SECONDS = 0.8;
@@ -16,7 +16,7 @@ const reducedMotionPreference = globalThis.matchMedia('(prefers-reduced-motion: 
 const confettiTemplate = requiredElement<HTMLTemplateElement>(
   '[data-part="game-confetti-template"]',
 );
-const player = requiredElement<HTMLElement>('[data-part="game-player"]');
+const painting = requiredElement<HTMLElement>('[data-part="game-painting"]');
 const rippleTemplate = requiredElement<HTMLTemplateElement>('[data-part="game-ripple-template"]');
 const sheet = requiredElement<HTMLElement>('[data-part="game-sheet"]');
 const stage = requiredElement<HTMLElement>('[data-part="game-stage"]');
@@ -53,7 +53,7 @@ export function showConfetti(): void {
     );
     pieces.push(piece);
   }
-  player.append(...pieces);
+  painting.append(...pieces);
   globalThis.setTimeout(() => {
     for (const piece of pieces) {
       piece.remove();

@@ -1,9 +1,9 @@
-import type { SpriteSource } from '#drawing/sprites/sprite.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { character } from '#drawing/parts/character.ts';
-import { ground } from '#drawing/parts/landscape.ts';
-import { skySprinkle, snowflake } from '#drawing/parts/sky.ts';
-import { SpriteName } from '#drawing/sprites/sprite.ts';
+import type { SpriteSource } from '#drawing/sprites/sprite';
+import { Drawing } from '#drawing/kit/drawing';
+import { character } from '#drawing/parts/character';
+import { ground } from '#drawing/parts/landscape';
+import { skySprinkle, snowflake } from '#drawing/parts/sky';
+import { SpriteName } from '#drawing/sprites/sprite';
 
 const snowflakes = [
   [120, 860],

@@ -1,5 +1,5 @@
-import type { SourceText } from '#source/checks/files.ts';
-import { isModuleImportFile } from '#source/checks/file-kinds.ts';
+import type { SourceText } from '#source/checks/files';
+import { isModuleImportFile } from '#source/checks/file-kinds';
 
 const assetFolders = [
   { path: 'public/', referencePrefix: '/' },

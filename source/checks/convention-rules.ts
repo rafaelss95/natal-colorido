@@ -1,5 +1,5 @@
 import typescript from 'typescript';
-import { isExit } from '#source/checks/syntax-tree.ts';
+import { isExit } from '#source/checks/syntax-tree';
 
 const ABBREVIATED_LIMIT_WORDS = new Set<string>(['max', 'min']);
 const MINIMUM_SPREAD_COUNT = 2;

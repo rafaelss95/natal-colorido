@@ -1,10 +1,10 @@
-import type { ComponentStatistics, GridSize } from '#build/connected-components.ts';
-import type { RasterImage } from '#build/raster-image.ts';
-import type { RgbColor } from '#build/rgb-color.ts';
-import { labelComponents } from '#build/connected-components.ts';
-import { dilateTowardBottomRight, erodeSquare } from '#build/morphology.ts';
-import { dominantColor } from '#build/region-color.ts';
-import { baseColor, isWhiteColor } from '#build/shade-colors.ts';
+import type { ComponentStatistics, GridSize } from '#build/connected-components';
+import type { RasterImage } from '#build/raster-image';
+import type { RgbColor } from '#build/rgb-color';
+import { labelComponents } from '#build/connected-components';
+import { dilateTowardBottomRight, erodeSquare } from '#build/morphology';
+import { dominantColor } from '#build/region-color';
+import { baseColor, isWhiteColor } from '#build/shade-colors';
 
 const CORE_MINIMUM_PIXEL_COUNT = 20;
 const CORE_RADIUS_IN_PIXELS = 2;

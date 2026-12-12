@@ -1,15 +1,15 @@
-import type { SpriteSource } from '#drawing/sprites/sprite.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { itemAt } from '#drawing/kit/list.ts';
-import { bunny } from '#drawing/parts/animals.ts';
-import { character } from '#drawing/parts/character.ts';
-import { candyCane } from '#drawing/parts/decorations.ts';
-import { GiftPattern, wrappedGift } from '#drawing/parts/gifts.ts';
-import { ground, pine } from '#drawing/parts/landscape.ts';
-import { palette } from '#drawing/parts/palette.ts';
-import { moon, skySprinkle, snowflake } from '#drawing/parts/sky.ts';
-import { decoratedTree } from '#drawing/parts/tree.ts';
-import { SpriteName } from '#drawing/sprites/sprite.ts';
+import type { SpriteSource } from '#drawing/sprites/sprite';
+import { Drawing } from '#drawing/kit/drawing';
+import { itemAt } from '#drawing/kit/list';
+import { bunny } from '#drawing/parts/animals';
+import { character } from '#drawing/parts/character';
+import { candyCane } from '#drawing/parts/decorations';
+import { GiftPattern, wrappedGift } from '#drawing/parts/gifts';
+import { ground, pine } from '#drawing/parts/landscape';
+import { palette } from '#drawing/parts/palette';
+import { moon, skySprinkle, snowflake } from '#drawing/parts/sky';
+import { decoratedTree } from '#drawing/parts/tree';
+import { SpriteName } from '#drawing/sprites/sprite';
 
 const presents = [
   { height: 80, left: 230, paletteIndex: 0, pattern: GiftPattern.DOTS, top: 700, width: 100 },
@@ -51,7 +51,7 @@ export function drawTreeFriends(sprites: SpriteSource): Drawing {
   for (const { paletteIndex, ...present } of presents) {
     wrappedGift(drawing, { ...present, ...itemAt(palette, paletteIndex), seed: paletteIndex });
   }
-  character(drawing, sprites(SpriteName.RUBI_06), { baseY: 885, centerX: 165, height: 330 });
+  character(drawing, sprites(SpriteName.RUBI_04), { baseY: 885, centerX: 128, height: 314 });
   character(drawing, sprites(SpriteName.ALGODAO_02), { baseY: 890, centerX: 565, height: 300 });
   candyCane(drawing, { bottom: 880, isFlipped: true, left: 470, top: 760 });
   bunny(drawing, { baseY: 890, centerX: 360, size: 0.4 });

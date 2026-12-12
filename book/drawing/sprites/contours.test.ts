@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { ContourMode, contourArea, findContours } from '#drawing/sprites/contours.ts';
-import { maskFromRows, pointsFromText, pointsText } from '#drawing/sprites/mask-fixture.ts';
+import { ContourMode, contourArea, findContours } from '#drawing/sprites/contours';
+import { maskFromRows, pointsFromText, pointsText } from '#drawing/sprites/mask-fixture';
 
 const CONTOUR_AREA_IN_PIXELS = 29.5;
 const framedIsland = maskFromRows([

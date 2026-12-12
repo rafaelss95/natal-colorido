@@ -1,4 +1,4 @@
-import type { Mask } from '#drawing/sprites/mask.ts';
+import type { Mask } from '#drawing/sprites/mask';
 
 export enum ContourMode {
   EXTERNAL = 'external',

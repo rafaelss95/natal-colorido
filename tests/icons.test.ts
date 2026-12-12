@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
-import { IconSize } from '#source/icons.ts';
+import { IconSize } from '#source/icons';
 
 const ICON_FOLDER = join(process.cwd(), 'src', 'components', 'icons');
 const ICON_SCALE_COUNT = 5;

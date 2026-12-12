@@ -1,11 +1,11 @@
-import type { GiftKitAssets } from '#build/gift-kit-assets.ts';
-import type { KitPage } from '#build/gift-kit-page.ts';
-import { colorPoseUrl } from '#build/gift-kit-assets.ts';
-import { nameLinesHtml } from '#build/gift-kit-page.ts';
-import { escapeHtml } from '#build/html-text.ts';
-import { castPortraitHtml } from '#build/shared-sheets.ts';
-import { SpriteName } from '#drawing/sprites/sprite.ts';
-import { bookCopy } from '#source/copy.ts';
+import type { CrispimMailAssets } from '#build/crispim-mail-assets';
+import type { KitPage } from '#build/crispim-mail-page';
+import { colorPoseUrl } from '#build/crispim-mail-assets';
+import { nameLinesHtml } from '#build/crispim-mail-page';
+import { escapeHtml } from '#build/html-text';
+import { castPortraitHtml } from '#build/shared-sheets';
+import { SpriteName } from '#drawing/sprites/sprite';
+import { bookCopy } from '#source/copy';
 
 const HALF_RATIO = 0.5;
 const POINT_FRACTION_DIGIT_COUNT = 1;
@@ -32,7 +32,7 @@ export const tagPoses = [
   SpriteName.CRISPIM_02,
   SpriteName.RUBI_02,
   SpriteName.ALGODAO_01,
-  SpriteName.CRISPIM_03,
+  SpriteName.CRISPIM_07,
   SpriteName.RUBI_05,
   SpriteName.ALGODAO_02,
   SpriteName.CRISPIM_09,
@@ -41,7 +41,7 @@ export const tagPoses = [
 ] as const;
 export const giftTagCount = tagPoses.length + friendDrawingIds.length;
 
-export function giftTagPages(assets: GiftKitAssets): ReadonlyArray<KitPage> {
+export function giftTagPages(assets: CrispimMailAssets): ReadonlyArray<KitPage> {
   const poseTags = tagPoses.map((name) =>
     tagHtml(`<img alt="" src="${colorPoseUrl(assets, name)}">`),
   );
@@ -50,7 +50,7 @@ export function giftTagPages(assets: GiftKitAssets): ReadonlyArray<KitPage> {
   );
   return [poseTags, friendTags].map((tags) => ({
     content: `<div class="tag-grid">${tags.join('')}</div>`,
-    title: bookCopy.text.giftKitTagsPageTitle,
+    title: bookCopy.text.crispimMailTagsPageTitle,
   }));
 }
 
@@ -78,6 +78,6 @@ function tagHtml(art: string): string {
   const row = String(TAG_HOLE_ROW_IN_PIXELS);
   const viewBox = `0 0 ${String(TAG_WIDTH_IN_PIXELS)} ${String(TAG_HEIGHT_IN_PIXELS)}`;
   const shape = `<svg class="tag-shape" viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg"><path class="tag-cut" d="${tagOutlinePath(TAG_CUT_OFFSET_IN_PIXELS)}"/><path class="tag-frame" d="${tagOutlinePath(TAG_FRAME_OFFSET_IN_PIXELS)}"/><circle class="tag-ring" cx="${center}" cy="${row}" r="${String(TAG_RING_RADIUS_IN_PIXELS)}"/><circle class="tag-hole" cx="${center}" cy="${row}" r="${String(TAG_HOLE_RADIUS_IN_PIXELS)}"/></svg>`;
-  const giftKitTagTitleHtml = escapeHtml(bookCopy.text.giftKitTagTitle);
-  return `<div class="gift-tag">${shape}<div class="tag-content"><div class="tag-art">${art}</div><p class="tag-title">${giftKitTagTitleHtml}</p>${nameLinesHtml()}</div></div>`;
+  const crispimMailTagTitleHtml = escapeHtml(bookCopy.text.crispimMailTagTitle);
+  return `<div class="gift-tag">${shape}<div class="tag-content"><div class="tag-art">${art}</div><p class="tag-title">${crispimMailTagTitleHtml}</p>${nameLinesHtml()}</div></div>`;
 }

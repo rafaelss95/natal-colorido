@@ -1,4 +1,4 @@
-import type { GridSize } from '#build/connected-components.ts';
+import type { GridSize } from '#build/connected-components';
 
 export function nearestFeaturePixels(isFeature: Uint8Array, size: GridSize): Int32Array {
   const featureRows = nearestRowsInColumns(isFeature, size);

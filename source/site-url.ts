@@ -1,4 +1,4 @@
-import { slug } from '#source/slug.ts';
+import { slug } from '#source/slug';
 
 const MAXIMUM_DNS_LABEL_LENGTH = 63;
 

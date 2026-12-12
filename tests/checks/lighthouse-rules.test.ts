@@ -3,7 +3,7 @@ import {
   LighthouseCategory,
   lighthouseProblems,
   lighthouseSummary,
-} from '#source/checks/lighthouse-rules.ts';
+} from '#source/checks/lighthouse-rules';
 
 const perfectScores = {
   [LighthouseCategory.ACCESSIBILITY]: 1,

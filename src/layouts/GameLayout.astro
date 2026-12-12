@@ -2,8 +2,8 @@
 import SiteHeader from '#components/SiteHeader.astro';
 import ThemeToggle from '#components/ThemeToggle.astro';
 import BaseLayout from '#layouts/BaseLayout.astro';
-import { copy } from '#source/copy.ts';
-import { GAME_PATH } from '#source/game-library.ts';
+import { copy } from '#source/copy';
+import { GAME_PATH } from '#source/game-drawings';
 ---
 <BaseLayout
   description={copy.text.gameDescription}
@@ -16,5 +16,5 @@ import { GAME_PATH } from '#source/game-library.ts';
   <slot />
 </BaseLayout>
 <script>
-  import '#scripts/game.ts';
+  import '#scripts/game';
 </script>

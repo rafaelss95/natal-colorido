@@ -1,8 +1,8 @@
-import type { DrawingAnalysis } from '#build/drawing-analysis.ts';
-import type { RegionLabel } from '#build/label-placement.ts';
-import type { CodeValue } from '#build/typescript-text.ts';
-import { CodeReference, formatTypeScriptValue } from '#build/typescript-text.ts';
-import { ColorName } from '#source/color-name.ts';
+import type { DrawingAnalysis } from '#build/drawing-analysis';
+import type { RegionLabel } from '#build/label-placement';
+import type { CodeValue } from '#build/typescript-text';
+import { CodeReference, formatTypeScriptValue } from '#build/typescript-text';
+import { ColorName } from '#source/color-name';
 
 const LABEL_FRACTION_DIGIT_COUNT = 1;
 const colorNameMembers = new Map(
@@ -11,8 +11,8 @@ const colorNameMembers = new Map(
 const dataDeclaration = 'export const drawingData = ';
 const dataTypeCheck = ' satisfies DrawingData;';
 const moduleImports = [
-  "import type { DrawingData } from '#source/drawing-data.ts';",
-  "import { ColorName } from '#source/color-name.ts';",
+  "import type { DrawingData } from '#source/drawing-data';",
+  "import { ColorName } from '#source/color-name';",
 ] as const;
 
 export function gameDataModule({ palette, regions, size }: DrawingAnalysis): string {

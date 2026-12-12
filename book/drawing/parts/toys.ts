@@ -1,13 +1,13 @@
-import type { Drawing } from '#drawing/kit/drawing.ts';
-import type { Frame } from '#drawing/parts/shapes.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { cycleItem } from '#drawing/kit/list.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, ellipse, fixed, star } from '#drawing/kit/path.ts';
-import { PythonRandom } from '#drawing/kit/python-random.ts';
-import { Version } from '#drawing/kit/version.ts';
-import { box, rectangle, rightShade } from '#drawing/parts/shapes.ts';
-import { snowflake, sparkleStar } from '#drawing/parts/sky.ts';
+import type { Drawing } from '#drawing/kit/drawing';
+import type { Frame } from '#drawing/parts/shapes';
+import { Color } from '#drawing/kit/color';
+import { cycleItem } from '#drawing/kit/list';
+import { circle, ellipse, fixed, star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { PythonRandom } from '#drawing/kit/python-random';
+import { Version } from '#drawing/kit/version';
+import { box, rectangle, rightShade } from '#drawing/parts/shapes';
+import { snowflake, sparkleStar } from '#drawing/parts/sky';
 
 export enum MugPattern {
   HEARTS = 'hearts',

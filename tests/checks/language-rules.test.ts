@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { languageProblems } from '#source/checks/language-rules.ts';
+import { languageProblems } from '#source/checks/language-rules';
 
 const interpolation = ['$', "{'colour'}"].join('');
 

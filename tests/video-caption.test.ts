@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { videoCaptionText } from '#source/video-caption.ts';
+import { videoCaptionText } from '#source/video-caption';
 
 const VIDEO_LENGTH_IN_SECONDS = 73;
 

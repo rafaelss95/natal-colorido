@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { webAnalyticsBeacon } from '#source/web-analytics.ts';
+import { webAnalyticsBeacon } from '#source/web-analytics';
 
 test('only production with a token sends visits to Web Analytics', () => {
   expect(webAnalyticsBeacon('winter-token', true)).toBe('{"token":"winter-token"}');

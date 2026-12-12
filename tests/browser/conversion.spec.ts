@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy.ts';
-import { ebook } from '#source/ebook.ts';
+import { copy } from '#source/copy';
+import { ebook } from '#source/ebook';
 
 const OFFER_DAY = new Date('2026-12-15T12:00:00-03:00');
 

@@ -1,5 +1,5 @@
-import type { RgbColor } from '#build/rgb-color.ts';
-import { roundHalfToEven } from '#build/python-number.ts';
+import type { RgbColor } from '#build/rgb-color';
+import { roundHalfToEven } from '#build/python-number';
 
 const BLUE_HUE_SECTOR = 4;
 const CHANNEL_MAXIMUM = 255;

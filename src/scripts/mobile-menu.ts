@@ -1,4 +1,4 @@
-import { requiredElement } from '#scripts/elements.ts';
+import { requiredElement } from '#scripts/elements';
 
 const laptopQuery = globalThis.matchMedia('(min-width: 48rem)');
 const menu = requiredElement<HTMLElement>('[data-part="mobile-menu"]');

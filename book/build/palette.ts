@@ -1,9 +1,9 @@
-import type { RgbColor } from '#build/rgb-color.ts';
-import type { PaletteColor } from '#source/drawing-data.ts';
-import { nearestColorName } from '#build/color-names.ts';
-import { hsvColor } from '#build/hsv-color.ts';
-import { labDistance } from '#build/lab-color.ts';
-import { formatHexColor } from '#build/rgb-color.ts';
+import type { RgbColor } from '#build/rgb-color';
+import type { PaletteColor } from '#source/drawing-data';
+import { nearestColorName } from '#build/color-names';
+import { hsvColor } from '#build/hsv-color';
+import { labDistance } from '#build/lab-color';
+import { formatHexColor } from '#build/rgb-color';
 
 const CLUSTER_MATCH_DELTA = 13;
 const MAXIMUM_COLOR_COUNT = 12;

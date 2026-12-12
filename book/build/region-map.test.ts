@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { regionIdentifiers, regionMapImage } from '#build/region-map.ts';
+import { regionIdentifiers, regionMapImage } from '#build/region-map';
 
 const IDENTIFIER_STEP = 300;
 const RGB_CHANNEL_COUNT = 3;

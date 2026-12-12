@@ -1,10 +1,10 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { ellipse, fixed } from '#drawing/kit/path.ts';
-import { cheek, cuteEye } from '#drawing/parts/face.ts';
-import { teddy } from '#drawing/parts/pets.ts';
-import { snowflake, sparkleStar } from '#drawing/parts/sky.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { ellipse, fixed } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { cheek, cuteEye } from '#drawing/parts/face';
+import { teddy } from '#drawing/parts/pets';
+import { snowflake, sparkleStar } from '#drawing/parts/sky';
 
 enum AuroraColor {
   BLUE = '#a6c8ff',

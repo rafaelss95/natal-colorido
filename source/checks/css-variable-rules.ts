@@ -1,6 +1,6 @@
-import type { SourceText } from '#source/checks/files.ts';
-import { isScriptFile } from '#source/checks/file-kinds.ts';
-import { styleSources } from '#source/checks/style-sources.ts';
+import type { SourceText } from '#source/checks/files';
+import { isScriptFile } from '#source/checks/file-kinds';
+import { styleSources } from '#source/checks/style-sources';
 
 const runtimePropertyPattern = /setProperty\(\s*["'`](--[a-z0-9-]+)/giu;
 const styleDeclarationPattern = /(?:@property\s+|^|[\s;{])(--[a-z0-9-]+)\s*(?::|\{)/giu;

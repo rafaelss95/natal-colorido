@@ -1,5 +1,5 @@
 import typescript from 'typescript';
-import { formatList } from '#source/checks/format-list.ts';
+import { formatList } from '#source/checks/format-list';
 
 const booleanPrefixes = ['can', 'has', 'is', 'should'] as const;
 

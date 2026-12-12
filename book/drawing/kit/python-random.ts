@@ -1,4 +1,4 @@
-import { itemAt } from '#drawing/kit/list.ts';
+import { itemAt } from '#drawing/kit/list';
 
 const STATE_LENGTH = 624;
 const MIDDLE_WORD_POSITION = 397;

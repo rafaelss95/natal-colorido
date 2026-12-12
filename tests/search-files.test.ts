@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { llmsText, robotsText, sitemapXml } from '#source/search-files.ts';
+import { llmsText, robotsText, sitemapXml } from '#source/search-files';
 
 test('the sitemap lists every page at the production address', () => {
   expect(sitemapXml('https://giftshop.example', ['/', '/about'])).toBe(

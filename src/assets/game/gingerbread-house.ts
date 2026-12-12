@@ -1,5 +1,5 @@
-import type { DrawingData } from '#source/drawing-data.ts';
-import { ColorName } from '#source/color-name.ts';
+import type { DrawingData } from '#source/drawing-data';
+import { ColorName } from '#source/color-name';
 
 export const drawingData = {
   height: 900,

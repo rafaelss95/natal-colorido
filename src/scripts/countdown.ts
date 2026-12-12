@@ -1,5 +1,5 @@
-import { setText } from '#scripts/elements.ts';
-import { christmasClock } from '#source/christmas-clock.ts';
+import { setText } from '#scripts/elements';
+import { christmasClock } from '#source/christmas-clock';
 
 const COUNTDOWN_INTERVAL_IN_MILLISECONDS = 1000;
 const TWO_DIGIT_LENGTH = 2;

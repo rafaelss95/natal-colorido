@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy.ts';
-import { accessibilityViolations } from '#tests/browser/accessibility-steps.ts';
-import { ColorScheme } from '#tests/browser/color-scheme.ts';
+import { copy } from '#source/copy';
+import { accessibilityViolations } from '#tests/browser/accessibility-steps';
+import { ColorScheme } from '#tests/browser/color-scheme';
 
 test.use({ reducedMotion: 'reduce' });
 

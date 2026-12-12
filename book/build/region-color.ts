@@ -1,4 +1,4 @@
-import type { RgbColor } from '#build/rgb-color.ts';
+import type { RgbColor } from '#build/rgb-color';
 
 const BLUE_CHANNEL_INDEX = 2;
 const GREEN_KEY_WEIGHT = 100;

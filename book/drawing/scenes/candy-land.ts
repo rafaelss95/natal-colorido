@@ -1,11 +1,11 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, ellipse, ellipsePoints, scallopsAlong, star } from '#drawing/kit/path.ts';
-import { gumdrop, lollipop, peppermint } from '#drawing/parts/candy.ts';
-import { candyCane } from '#drawing/parts/decorations.ts';
-import { gingerbread } from '#drawing/parts/gingerbread.ts';
-import { cloud, skySprinkle } from '#drawing/parts/sky.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { circle, ellipse, ellipsePoints, scallopsAlong, star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { gumdrop, lollipop, peppermint } from '#drawing/parts/candy';
+import { candyCane } from '#drawing/parts/decorations';
+import { gingerbread } from '#drawing/parts/gingerbread';
+import { cloud, skySprinkle } from '#drawing/parts/sky';
 
 enum CandyColor {
   COOKIE = '#e0a95e',

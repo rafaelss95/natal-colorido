@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { ruleOrderProblems } from '#source/checks/rule-order-rules.ts';
+import { ruleOrderProblems } from '#source/checks/rule-order-rules';
 
 const commentOpening = ['/', '*'].join('');
 

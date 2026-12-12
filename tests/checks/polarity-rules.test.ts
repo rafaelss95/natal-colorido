@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { polarityScriptProblems, polarityStyleProblems } from '#source/checks/polarity-rules.ts';
-import { parsedSource } from '#source/checks/syntax-tree.ts';
+import { polarityScriptProblems, polarityStyleProblems } from '#source/checks/polarity-rules';
+import { parsedSource } from '#source/checks/syntax-tree';
 
 test('a name stays positive', () => {
   const source = parsedSource(

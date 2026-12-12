@@ -1,8 +1,8 @@
-import type { Drawing } from '#drawing/kit/drawing.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, fixed, roundedPolygon, star } from '#drawing/kit/path.ts';
-import { PythonRandom } from '#drawing/kit/python-random.ts';
+import type { Drawing } from '#drawing/kit/drawing';
+import { Color } from '#drawing/kit/color';
+import { circle, fixed, roundedPolygon, star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { PythonRandom } from '#drawing/kit/python-random';
 
 export enum GiftPattern {
   DOTS = 'dots',

@@ -6,27 +6,28 @@ The repository is private and holds the whole book: the drawing sources, the rou
 
 - `book/originals` holds the hand-made characters, the character sheet poses, and the base pages that the enriched pages build on
 - `book/art` holds every page of the book as line art and as a colored version, in SVG. The drawing routine writes the scenes here, and the hand-made pages sit next to them. The book takes the paint by number poster from `src/assets/videos`, so the picture exists once
-- `book/drawing` draws the scenes, the bonus pages, and the enriched pages, and keeps the character sprites in `book/out/sprites`
+- `book/drawing` draws the scenes, the bonus pages, and the enriched pages, and keeps the character sprites in `book/out/sprites`. An enriched page can hide part of its base page with `hiddenArea`, so a character drawn off model gives way to a pose from the character sheet
 - `book/build` reads `book/art` and writes everything else to `book/out`, which Git ignores
 
 ## Commands
 
-- `npm run book` runs the drawing step, the build step, and the gift kit step in order
+- `npm run book` runs the drawing step, the build step, and the Correio do Crispim step in order
 - `npm run book:draw` redraws the scenes into `book/art`. It takes about a minute when the sprites have to be built, and under a second after that
 - `npm run book:build` writes the two PDFs, the game files, and the site images to `book/out` in about a minute
-- `npm run book:gift` writes the gift kit to `book/out` in a few seconds: `kit-de-presente.pdf` and the card alone as `kit-de-presente-cartao.png`
+- `npm run book:gift` writes the Correio do Crispim to `book/out` in a few seconds: `correio-do-crispim.pdf` and the gift card alone as `correio-do-crispim-cartao.png`
 - `npm run book:compare <folder>` compares the art in `book/art` with another folder pixel by pixel
 - `npm run book:sprites` rebuilds the character sprites
+- `npm run record:video` films the paint by number video of the site from the built game: it serves `dist`, opens Mel, o ursinho in fullscreen at 600 by 800 pixels, paints every numbered part on a stepped clock, and writes `public/videos/paint-by-number.mp4` and its poster `src/assets/videos/paint-by-number-poster.jpg`. Run `npm run build` first, and `npm run book:build` after it, since the book takes the poster
 
 The drawing step needs `rsvg-convert`, and the build step needs Playwright's Chromium and the DejaVu Sans font for the sample mark.
 
-## Gift kit
+## Correio do Crispim
 
-The gift kit is the extra sold next to the book at the checkout. Its A4 PDF has six pages: a page on how to print, cut, and give the pieces, the card that tells the child about the book, two pages of tags, and two pages of cards to paint. Every piece sits inside the print margins and has a light dashed line to cut along. The tags and the card are in color, and the cards to paint are black line art on white with hollow letters.
+The Correio do Crispim is the extra sold next to the book at the checkout, made for every family with kids at Christmas. Its A4 PDF has eleven pages: a page on what comes in it and how to print, cut, and use the pieces, a letter the child writes to Crispim, the reply from Crispim that a parent completes, the Lista dos Bonzinhos certificate, two pages of tags for the presents of the family, four pages of cards to paint, and last, for anyone who gives the book as a present, the card that tells the child about the book. Every piece sits inside the print margins, and the pieces to cut have a light dashed line to cut along. The reply, the certificate, the tags, and the gift card are in color. The letter and the cards to paint are black line art on white with hollow letters, so they print well in black and white. The certificate has a candy cane frame, a seal, and the printed signature of Crispim, so it reads apart from the artist certificate of the book.
 
-The kit draws only the existing art, so the characters match the book. The card, the tags, and the top of the first page take the colored character poses from the sprites in `book/out/sprites`, which the drawing step builds from `book/originals/sheet`. The kit step builds a missing sprite itself, which needs `rsvg-convert`. The second page of tags takes the round portraits of the cast page from the colored pages in `book/art`, and the cards to paint take the line poses straight from `book/originals/sheet`. The kit shares the A4 page, the fonts, the logo, the colors, the footer, and the PDF printer with the books, and its own styles live in `book/build/gift-kit.css`. Its texts are the `giftKit` keys in `bookCopy.text`.
+The kit draws only the existing art, so the characters match the book. It never draws a new pose or mirrors one, and it leaves out the poses the owner set aside: `crispim-01`, `crispim-03`, `crispim-04`, `crispim-05`, `crispim-06`, and `rubi-08`. The reply, the certificate, the gift card, the tags, and the top of the first page take the colored character poses from the sprites in `book/out/sprites`, which the drawing step builds from `book/originals/sheet`. The kit step builds a missing sprite itself, which needs `rsvg-convert`. The second page of tags takes the round portraits of the cast page from the colored pages in `book/art`, and the letter takes a line pose straight from `book/originals/sheet`. The cards to paint take the line poses of the three main characters from there and crop the friends from the line art pages in `book/art` with `book/build/page-crop.ts`, one box per friend that holds the whole character and cuts no other object. No character is on more than three cards, and the two cards of a column on a page always show two different characters. The kit shares the A4 page, the fonts, the logo, the colors, the footer, and the PDF printer with the books, and its own styles live in `book/build/crispim-mail.css`. Its texts are the `crispimMail` keys in `bookCopy.text`.
 
-The PNG is the same card at 1080 by 1350 pixels, sized to send on WhatsApp.
+The PNG is the same gift card at 1080 by 1350 pixels, sized to send on WhatsApp.
 
 ## What the site ships
 
@@ -41,4 +42,4 @@ The region map paints each region with its own color so a tap can find the regio
 
 Each drawing module exports `drawingData`, checked against the `DrawingData` type in `source/drawing-data.ts`. A palette color keeps the hex value of that drawing, since two shades can share a name, and names the color with the `ColorName` enum from `source/color-name.ts`. The enum reads its text from the color keys in `copy.text`, so the book legend, the swatch labels of the game, and the free paints share one name for each color. The game page loads a drawing module only when that drawing opens, and the library counts the colors of each drawing from its module when the site builds.
 
-To publish a change, run `npm run book` and copy `book/out/game`, `book/out/site/pages`, `book/out/site/samples`, and `book/out/pinte-por-numero.pdf` into the folders above. `source/ebook.ts` lists the sample pages and the page count of the book. The full book in `book/out/natal-colorido.pdf` goes to the checkout platform, and `book/out/kit-de-presente.pdf` with `book/out/kit-de-presente-cartao.png` goes there as the gift kit.
+To publish a change, run `npm run book` and copy `book/out/game`, `book/out/site/pages`, `book/out/site/samples`, and `book/out/pinte-por-numero.pdf` into the folders above. `source/ebook.ts` lists the sample pages and the page count of the book. The full book in `book/out/natal-colorido.pdf` goes to the checkout platform, and `book/out/correio-do-crispim.pdf` with `book/out/correio-do-crispim-cartao.png` goes there as the order bump.

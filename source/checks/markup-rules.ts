@@ -3,8 +3,8 @@ import {
   hasUnclosedFrontmatter,
   templateText,
   withoutEmbeddedBlocks,
-} from '#source/checks/astro-sections.ts';
-import { isAstroFile, isCopyFile, isMarkupFile } from '#source/checks/file-kinds.ts';
+} from '#source/checks/astro-sections';
+import { isAstroFile, isCopyFile, isMarkupFile } from '#source/checks/file-kinds';
 
 const MINIMUM_ATTRIBUTE_COUNT = 2;
 const attributeNamePattern = /(?:^|\s)([@A-Za-z_:][\w:.@-]*)(?=\s|=|$)/gu;

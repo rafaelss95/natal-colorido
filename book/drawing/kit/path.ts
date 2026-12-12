@@ -1,4 +1,4 @@
-import { formatFixed } from '#drawing/kit/number-format.ts';
+import { formatFixed } from '#drawing/kit/number-format';
 
 const HALVING_DIVISOR = 2;
 const HALF_TURN_IN_DEGREES = 180;

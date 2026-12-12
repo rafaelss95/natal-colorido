@@ -1,8 +1,8 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy.ts';
-import { GAME_PATH } from '#source/game-library.ts';
-import { ColorScheme } from '#tests/browser/color-scheme.ts';
+import { copy } from '#source/copy';
+import { GAME_PATH } from '#source/game-drawings';
+import { ColorScheme } from '#tests/browser/color-scheme';
 
 const SCREENSHOT_DAY = new Date('2026-12-15T12:00:00-03:00');
 const SCREENSHOT_DAY_START = new Date('2026-12-15T11:59:59-03:00');
@@ -27,7 +27,7 @@ async function compareGame(page: Page, colorScheme: ColorScheme): Promise<void> 
   await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
   await page.goto(GAME_PATH);
   await waitForPageAssets(page);
-  await expect(page).toHaveScreenshot(`game-${colorScheme}-library.png`);
+  await expect(page).toHaveScreenshot(`game-${colorScheme}-drawings.png`);
   await page.getByRole('button', { name: copy.text.drawingRubi }).click();
   await expect(page.getByText(copy.text.gameLoading)).toBeHidden();
   await waitForPageAssets(page);

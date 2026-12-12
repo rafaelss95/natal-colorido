@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { hrefProblems } from '#source/checks/href-rules.ts';
+import { hrefProblems } from '#source/checks/href-rules';
 
 test('an internal href is root relative and a hash needs a page path or the skip link', () => {
   const text = [

@@ -1,0 +1,91 @@
+---
+import type { ButtonTone } from '#source/button-tone';
+
+type Props = { href?: string; part?: string; tone: ButtonTone };
+
+const { href, part, tone } = Astro.props;
+---
+{href == null ? (
+  <button
+    class:list={['button', `button-${tone}`]}
+    data-part={part}
+    data-press="own"
+    type="button"
+  >
+    <slot />
+  </button>
+) : (
+  <a
+    class:list={['button', `button-${tone}`]}
+    data-part={part}
+    data-press="own"
+    href={href}
+  >
+    <slot />
+  </a>
+)}
+<style>
+  .button {
+    align-items: center;
+    border-radius: 1rem;
+    display: inline-flex;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    gap: 0.375rem;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding-inline: 1.25rem;
+    transition:
+      box-shadow 0.15s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
+  }
+
+  .button-danger {
+    --button-edge: var(--cranberry-dark);
+    --button-ring: 0 0 transparent;
+    background-color: var(--cranberry);
+    color: var(--paper-white);
+  }
+
+  .button-primary {
+    --button-edge: var(--pine-dark);
+    --button-ring: 0 0 transparent;
+    background-color: var(--pine);
+    color: var(--snow);
+  }
+
+  .button-secondary {
+    --button-edge: color-mix(in oklab, var(--pine-ink) 35%, transparent);
+    --button-ring: inset 0 0 0 0.125rem var(--button-edge);
+    background-color: var(--card-background);
+    color: var(--pine-ink);
+  }
+
+  .button:active {
+    box-shadow:
+      var(--button-ring),
+      0 0.1875rem 0 0 var(--button-edge);
+    transform: translateY(0.1875rem);
+  }
+
+  .button:hover:not(:active) {
+    @media (hover: hover) {
+      box-shadow:
+        var(--button-ring),
+        0 0.5rem 0 0 var(--button-edge);
+      transform: translateY(-0.125rem);
+    }
+
+    @media (hover: none) {
+      box-shadow:
+        var(--button-ring),
+        0 0.375rem 0 0 var(--button-edge);
+    }
+  }
+
+  .button:not(:active, :hover) {
+    box-shadow:
+      var(--button-ring),
+      0 0.375rem 0 0 var(--button-edge);
+  }
+</style>

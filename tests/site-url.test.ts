@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { isProductionBuild, productionUrl, siteUrl } from '#source/site-url.ts';
+import { isProductionBuild, productionUrl, siteUrl } from '#source/site-url';
 
 const TOO_LONG_BRANCH_LENGTH = 60;
 const address = {

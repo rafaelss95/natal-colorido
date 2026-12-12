@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import type { Point } from '#drawing/kit/path.ts';
+import type { Point } from '#drawing/kit/path';
 import {
   circle,
   degreesToRadians,
@@ -14,7 +14,7 @@ import {
   roundedPolygon,
   scallopsAlong,
   star,
-} from '#drawing/kit/path.ts';
+} from '#drawing/kit/path';
 
 const HALF_TURN_IN_DEGREES = 180;
 const CORNER_SHARE = 0.2;

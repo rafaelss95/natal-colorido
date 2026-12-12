@@ -1,4 +1,4 @@
-import { requiredElement } from '#scripts/elements.ts';
+import { requiredElement } from '#scripts/elements';
 
 const HALF_RATIO = 0.5;
 const TIP_GAP_IN_PIXELS = 8;

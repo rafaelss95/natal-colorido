@@ -7,6 +7,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-part="p
   }
   button.addEventListener('click', () => {
     dialog.showModal();
+    dialog.focus();
   });
   dialog.addEventListener('click', (event) => {
     const isBackdrop = event.target === dialog;

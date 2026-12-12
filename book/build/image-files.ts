@@ -1,6 +1,6 @@
 import type { Channels, Sharp } from 'sharp';
 import sharp from 'sharp';
-import type { RasterImage } from '#build/raster-image.ts';
+import type { RasterImage } from '#build/raster-image';
 
 const MAXIMUM_CHANNEL_COUNT = 4;
 

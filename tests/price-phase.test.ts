@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { copy, formatCopyText } from '#source/copy.ts';
+import { copy, formatCopyText } from '#source/copy';
 import {
   PricePhase,
   discountPercentNumber,
@@ -8,7 +8,7 @@ import {
   phaseGroups,
   phaseTexts,
   pricePhaseOn,
-} from '#source/price-phase.ts';
+} from '#source/price-phase';
 
 const OFFER_PRICE_IN_CENTS = 1497;
 const REGULAR_PRICE_IN_CENTS = 2990;

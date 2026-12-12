@@ -8,9 +8,9 @@ import {
   isScriptFile,
   isTypeScriptSourceFile,
   relativePath,
-} from '#source/checks/file-kinds.ts';
-import { listFiles } from '#source/checks/files.ts';
-import { parsedSource } from '#source/checks/syntax-tree.ts';
+} from '#source/checks/file-kinds';
+import { listFiles } from '#source/checks/files';
+import { parsedSource } from '#source/checks/syntax-tree';
 
 const LIST_MARKER_LENGTH = 2;
 const minimumSortableCount = 2;

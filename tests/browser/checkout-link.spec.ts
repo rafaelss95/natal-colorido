@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy.ts';
+import { copy } from '#source/copy';
 
 test('the buy button tells the checkout the visit came from the site and its campaign', async ({
   page,

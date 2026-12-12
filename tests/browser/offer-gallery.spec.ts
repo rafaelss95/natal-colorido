@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { copy, formatCopyText } from '#source/copy.ts';
+import { copy, formatCopyText } from '#source/copy';
 
 const trainLabel = formatCopyText(copy.text.slideColorTitle, { title: copy.text.pageTrain });
 

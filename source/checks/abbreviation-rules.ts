@@ -1,8 +1,4 @@
-import {
-  isAbbreviationCheckedFile,
-  isCopyFile,
-  normalizedPath,
-} from '#source/checks/file-kinds.ts';
+import { isAbbreviationCheckedFile, isCopyFile, normalizedPath } from '#source/checks/file-kinds';
 
 const addressPatterns = [
   /https?:\/\/\S+/gu,

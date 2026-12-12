@@ -1,6 +1,6 @@
-import { copy } from '#source/copy.ts';
-import { ebook } from '#source/ebook.ts';
-import { PricePhase, offerLastDayText, pricePhaseOn } from '#source/price-phase.ts';
+import { copy } from '#source/copy';
+import { ebook } from '#source/ebook';
+import { PricePhase, offerLastDayText, pricePhaseOn } from '#source/price-phase';
 
 const CENTS_PER_REAL_COUNT = 100;
 const PRICE_DECIMAL_PLACES_COUNT = 2;

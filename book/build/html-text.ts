@@ -1,4 +1,4 @@
-import { formatCopyText } from '#source/copy.ts';
+import { formatCopyText } from '#source/copy';
 
 const htmlEscapes = new Map<string, string>([
   ['"', '&quot;'],

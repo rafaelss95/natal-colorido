@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { labelComponents } from '#build/connected-components.ts';
+import { labelComponents } from '#build/connected-components';
 
 function foregroundFromRows(rows: ReadonlyArray<string>): Uint8Array {
   return Uint8Array.from(rows.join(''), (character) => (character === '#' ? 1 : 0));

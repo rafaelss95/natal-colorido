@@ -1,4 +1,4 @@
-import { roundHalfToEven } from '#build/python-number.ts';
+import { roundHalfToEven } from '#build/python-number';
 
 const HEX_PAIR_LENGTH = 2;
 const HEX_RADIX = 16;

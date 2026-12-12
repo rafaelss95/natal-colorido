@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
-import { oxlintConfigurationProblems } from '#source/checks/oxlint-rules.ts';
-import { repositoryRoot } from '#tests/repository-root.ts';
-import { writeTree } from '#tests/temporary-files.ts';
+import { oxlintConfigurationProblems } from '#source/checks/oxlint-rules';
+import { repositoryRoot } from '#tests/repository-root';
+import { writeTree } from '#tests/temporary-files';
 
 const EXTRA_IGNORED_NUMBER = 2;
 const LINE_LIMIT_COUNT = 1000;

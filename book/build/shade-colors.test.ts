@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { baseColor, isWhiteColor } from '#build/shade-colors.ts';
+import { baseColor, isWhiteColor } from '#build/shade-colors';
 
 test('replaces a shade with the base color it darkens', () => {
   expect(baseColor({ blue: 168, green: 106, red: 42 })).toEqual({ blue: 214, green: 143, red: 61 });

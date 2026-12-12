@@ -1,10 +1,10 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { format, resolveConfig } from 'prettier';
-import { stripMarkupBlankLines } from '#source/checks/astro-format.ts';
-import { isAstroFile } from '#source/checks/file-kinds.ts';
-import { readSourceTexts } from '#source/checks/files.ts';
-import { reportProblems } from '#source/checks/report.ts';
+import { stripMarkupBlankLines } from '#source/checks/astro-format';
+import { isAstroFile } from '#source/checks/file-kinds';
+import { readSourceTexts } from '#source/checks/files';
+import { reportProblems } from '#source/checks/report';
 
 const root = process.cwd();
 const isCheckMode = process.argv.includes('--check');

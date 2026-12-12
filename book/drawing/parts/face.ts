@@ -1,8 +1,8 @@
-import type { Drawing } from '#drawing/kit/drawing.ts';
-import type { OvalSpot } from '#drawing/parts/shapes.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, ellipse } from '#drawing/kit/path.ts';
+import type { Drawing } from '#drawing/kit/drawing';
+import type { OvalSpot } from '#drawing/parts/shapes';
+import { Color } from '#drawing/kit/color';
+import { circle, ellipse } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
 
 export function cheek(drawing: Drawing, { centerX, centerY, radiusX, radiusY }: OvalSpot): void {
   drawing.paint(ellipse(centerX, centerY, radiusX, radiusY), { fill: Color.PINK, opacity: '0.85' });

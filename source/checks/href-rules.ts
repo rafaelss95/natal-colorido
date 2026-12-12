@@ -1,4 +1,4 @@
-import { isMarkupFile } from '#source/checks/file-kinds.ts';
+import { isMarkupFile } from '#source/checks/file-kinds';
 
 const externalPrefixes = ['http://', 'https://', 'mailto:', 'tel:'] as const;
 const pageAnchorPattern = /^\/(?:[a-z0-9-]+\/)*#[a-z][a-z0-9-]*$/u;

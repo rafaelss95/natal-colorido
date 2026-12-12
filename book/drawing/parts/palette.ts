@@ -1,4 +1,4 @@
-import { Color } from '#drawing/kit/color.ts';
+import { Color } from '#drawing/kit/color';
 
 export const palette = [
   { fill: Color.RED, shade: Color.RED_SHADE },

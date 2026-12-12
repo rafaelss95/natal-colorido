@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { commitMessageProblems } from '#source/checks/commit-message.ts';
-import { commitTypeTokens } from '#source/checks/commit-type.ts';
+import { commitMessageProblems } from '#source/checks/commit-message';
+import { commitTypeTokens } from '#source/checks/commit-type';
 
 test('the commit message check reads the first line', () => {
   expect(commitMessageProblems('docs: explain the checks\n\nBody text')).toEqual([]);

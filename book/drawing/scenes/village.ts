@@ -1,15 +1,15 @@
-import type { SpriteSource } from '#drawing/sprites/sprite.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { fixed, star } from '#drawing/kit/path.ts';
-import { bunny } from '#drawing/parts/animals.ts';
-import { character } from '#drawing/parts/character.ts';
-import { bell } from '#drawing/parts/decorations.ts';
-import { fence, house, lampPost, pine } from '#drawing/parts/landscape.ts';
-import { box } from '#drawing/parts/shapes.ts';
-import { moon, skySprinkle, snowflake } from '#drawing/parts/sky.ts';
-import { SpriteName } from '#drawing/sprites/sprite.ts';
+import type { SpriteSource } from '#drawing/sprites/sprite';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { fixed, star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { bunny } from '#drawing/parts/animals';
+import { character } from '#drawing/parts/character';
+import { bell } from '#drawing/parts/decorations';
+import { fence, house, lampPost, pine } from '#drawing/parts/landscape';
+import { box } from '#drawing/parts/shapes';
+import { moon, skySprinkle, snowflake } from '#drawing/parts/sky';
+import { SpriteName } from '#drawing/sprites/sprite';
 
 enum VillageColor {
   CHURCH = '#f2e6d0',

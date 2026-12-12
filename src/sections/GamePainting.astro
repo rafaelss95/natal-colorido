@@ -1,0 +1,1156 @@
+---
+import Button from '#components/Button.astro';
+import CloseButton from '#components/CloseButton.astro';
+import Dialog from '#components/Dialog.astro';
+import ArrowLeftIcon from '#components/icons/ArrowLeftIcon.astro';
+import EraserIcon from '#components/icons/EraserIcon.astro';
+import EyeIcon from '#components/icons/EyeIcon.astro';
+import MaximizeIcon from '#components/icons/MaximizeIcon.astro';
+import MinimizeIcon from '#components/icons/MinimizeIcon.astro';
+import RotateCcwIcon from '#components/icons/RotateCcwIcon.astro';
+import ShrinkIcon from '#components/icons/ShrinkIcon.astro';
+import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
+import ZoomOutIcon from '#components/icons/ZoomOutIcon.astro';
+import SegmentedControl from '#components/SegmentedControl.astro';
+import { ButtonTone } from '#source/button-tone';
+import { ColorName, capitalizedColorNameText } from '#source/color-name';
+import { copy } from '#source/copy';
+import { DialogSize } from '#source/dialog-size';
+import { IconSize } from '#source/icons';
+import {
+  SegmentedControlRole,
+  SegmentedControlSize,
+  SegmentedControlWidth,
+} from '#source/segmented-control';
+
+const freePaints = [
+  { color: ColorName.RED, savedNumber: 0 },
+  { color: ColorName.ORANGE, savedNumber: 1 },
+  { color: ColorName.LIGHT_YELLOW, savedNumber: 3 },
+  { color: ColorName.YELLOW, savedNumber: 2 },
+  { color: ColorName.LIGHT_GREEN, savedNumber: 4 },
+  { color: ColorName.GREEN, savedNumber: 5 },
+  { color: ColorName.DARK_GREEN, savedNumber: 6 },
+  { color: ColorName.LIGHT_BLUE, savedNumber: 7 },
+  { color: ColorName.BLUE, savedNumber: 8 },
+  { color: ColorName.NAVY, savedNumber: 9 },
+  { color: ColorName.PURPLE, savedNumber: 10 },
+  { color: ColorName.PINK, savedNumber: 11 },
+  { color: ColorName.PEACH, savedNumber: 14 },
+  { color: ColorName.BEIGE, savedNumber: 13 },
+  { color: ColorName.BROWN, savedNumber: 12 },
+  { color: ColorName.GRAY, savedNumber: 15 },
+  { color: ColorName.BLACK, savedNumber: 16 },
+] as const;
+---
+<section
+  aria-label={copy.text.gameStageLabel}
+  class="painting"
+  data-part="game-painting"
+  hidden
+>
+  <div class="stage" data-part="game-stage">
+    <div aria-hidden="true" class="card"></div>
+    <div class="sheet-frame">
+      <div class="sheet" data-part="game-sheet">
+        <canvas
+          class="sheet-layer"
+          data-part="game-paint"
+          height="900"
+          width="720"
+        ></canvas>
+        <canvas
+          class="sheet-layer sheet-peek"
+          data-part="game-peek"
+          height="900"
+          width="720"
+        ></canvas>
+        <canvas
+          class="sheet-layer sheet-ink"
+          data-part="game-ink"
+          height="1350"
+          width="1080"
+        ></canvas>
+        <svg
+          aria-hidden="true"
+          class="sheet-layer sheet-labels"
+          data-part="game-labels"
+          viewBox="0 0 720 900"
+        ></svg>
+      </div>
+    </div>
+    <p class="stage-loading" data-part="game-loading">
+      {copy.text.gameLoading}
+    </p>
+    <div class="stage-bar">
+      <button
+        aria-label={copy.text.gameBackLabel}
+        class="back"
+        data-part="game-back"
+        type="button"
+      >
+        <ArrowLeftIcon size={IconSize.EXTRA_LARGE} />
+        <span class="back-text">{copy.text.gameBackText}</span>
+      </button>
+      <div class="modes">
+        <SegmentedControl
+          label={copy.text.gameModesLabel}
+          modes={[
+            {
+              hint: copy.text.gameModeNumberHint,
+              label: copy.text.gameModeNumber,
+              mode: 'number',
+            },
+            {
+              hint: copy.text.gameModeFreeHint,
+              label: copy.text.gameModeFree,
+              mode: 'free',
+            },
+          ]}
+          role={SegmentedControlRole.GROUP}
+          segmentPart="game-mode"
+          selectedMode="number"
+          size={SegmentedControlSize.MEDIUM}
+          width={SegmentedControlWidth.CONTENT}
+        />
+      </div>
+    </div>
+    <h2 class="stage-title" data-part="game-title"></h2>
+    <p hidden id="game-zoom-fit-hint">
+      {copy.text.gameZoomFitHint}
+    </p>
+    <div class="zoom" data-part="game-zoom">
+      <button
+        aria-describedby="game-zoom-fit-hint"
+        aria-label={copy.text.gameZoomOut}
+        class="zoom-button tooltip tooltip-above"
+        data-part="game-zoom-out"
+        data-tooltip={copy.text.gameZoomFitHint}
+        disabled
+        type="button"
+      >
+        <ZoomOutIcon size={IconSize.EXTRA_LARGE} />
+      </button>
+      <button
+        aria-label={copy.text.gameZoomIn}
+        class="zoom-button tooltip tooltip-above"
+        data-part="game-zoom-in"
+        data-tooltip={copy.text.gameZoomIn}
+        type="button"
+      >
+        <ZoomInIcon size={IconSize.EXTRA_LARGE} />
+      </button>
+      <button
+        aria-describedby="game-zoom-fit-hint"
+        aria-label={copy.text.gameZoomFit}
+        class="zoom-button tooltip tooltip-above"
+        data-part="game-zoom-fit"
+        data-tooltip={copy.text.gameZoomFitHint}
+        disabled
+        type="button"
+      >
+        <ShrinkIcon size={IconSize.EXTRA_LARGE} />
+      </button>
+      <button
+        aria-label={copy.text.gameFullscreenEnter}
+        class="zoom-button tooltip tooltip-above"
+        data-part="game-fullscreen"
+        data-tooltip={copy.text.gameFullscreenEnter}
+        hidden
+        type="button"
+      >
+        <span class="fullscreen-enter">
+          <MaximizeIcon size={IconSize.EXTRA_LARGE} />
+        </span>
+        <span class="fullscreen-exit">
+          <MinimizeIcon size={IconSize.EXTRA_LARGE} />
+        </span>
+      </button>
+    </div>
+  </div>
+  <div class="panel" data-part="game-panel">
+    <p class="coach" data-part="game-coach" role="status"></p>
+    <div class="palette" data-part="game-palette">
+      <span
+        aria-hidden="true"
+        class="swatch-tip"
+        data-part="game-swatch-tip"
+      ></span>
+      <div class="swatches" data-part="game-number-swatches"></div>
+      <div class="swatches" data-part="game-free-swatches" hidden>
+        <button
+          aria-label={copy.text.gameEraserLabel}
+          aria-pressed="false"
+          class="swatch swatch-eraser"
+          data-free="-1"
+          data-part="game-free-swatch"
+          type="button"
+        >
+          <span class="swatch-dot">
+            <EraserIcon size={IconSize.EXTRA_LARGE} />
+          </span>
+        </button>
+        {freePaints.map(({ color, savedNumber }) => (
+          <button
+            aria-label={capitalizedColorNameText(color)}
+            aria-pressed={String(savedNumber === 0)}
+            class="swatch"
+            data-free={String(savedNumber)}
+            data-paint={color}
+            data-part="game-free-swatch"
+            type="button"
+          >
+            <span class="swatch-dot"></span>
+          </button>
+        ))}
+      </div>
+      <div class="tools">
+        <button
+          aria-pressed="false"
+          class="tool tool-peek"
+          data-part="game-peek-button"
+          type="button"
+        >
+          <EyeIcon size={IconSize.LARGE} />
+          <span class="tool-text tool-peek-off">{copy.text.gamePeek}</span>
+          <span class="tool-text tool-peek-on">{copy.text.gamePeekBack}</span>
+        </button>
+        <button
+          class="tool tool-restart"
+          data-part="game-restart-open"
+          type="button"
+        >
+          <RotateCcwIcon size={IconSize.LARGE} />
+          <span class="tool-text">{copy.text.gameRestart}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <template data-part="game-swatch-template">
+    <button
+      aria-pressed="false"
+      class="swatch"
+      data-part="game-swatch"
+      type="button"
+    >
+      <span class="swatch-dot">
+        <span class="swatch-number"></span>
+      </span>
+    </button>
+  </template>
+  <template data-part="game-label-template">
+    <svg>
+      <text class="sheet-label"></text>
+    </svg>
+  </template>
+  <template data-part="game-coach-swatch-template">
+    <span class="coach-swatch">
+      <span class="coach-swatch-number"></span>
+    </span>
+  </template>
+  <template data-part="game-ripple-template">
+    <span class="ripple"></span>
+  </template>
+  <template data-part="game-confetti-template">
+    <span class="confetti-piece"></span>
+  </template>
+  <Dialog
+    aria-labelledby="game-done-title"
+    part="game-done"
+    size={DialogSize.SMALL}
+  >
+    <div class="game-dialog-body">
+      <h2 class="game-dialog-title" id="game-done-title">
+        {copy.text.gameDoneTitle}
+      </h2>
+      <p class="game-dialog-text" data-part="game-done-summary"></p>
+      <div class="game-dialog-actions">
+        <Button part="game-done-view" tone={ButtonTone.SECONDARY}>
+          {copy.text.gameDoneView}
+        </Button>
+        <Button part="game-done-next" tone={ButtonTone.PRIMARY}>
+          {copy.text.gameDoneNext}
+        </Button>
+      </div>
+    </div>
+  </Dialog>
+  <Dialog
+    aria-labelledby="game-restart-title"
+    part="game-restart"
+    size={DialogSize.SMALL}
+  >
+    <div class="game-dialog-close">
+      <CloseButton label={copy.text.gameCloseLabel} part="game-restart-close" />
+    </div>
+    <div class="game-dialog-body">
+      <h2 class="game-dialog-title" id="game-restart-title">
+        {copy.text.gameRestartTitle}
+      </h2>
+      <p class="game-dialog-text">{copy.text.gameRestartText}</p>
+      <div class="game-dialog-actions">
+        <Button part="game-restart-cancel" tone={ButtonTone.SECONDARY}>
+          {copy.text.gameRestartCancel}
+        </Button>
+        <Button part="game-restart-confirm" tone={ButtonTone.DANGER}>
+          {copy.text.gameRestartConfirm}
+        </Button>
+      </div>
+    </div>
+  </Dialog>
+</section>
+<style>
+  .back {
+    align-items: center;
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    color: var(--pine-ink);
+    display: flex;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    gap: 0.375rem;
+    height: 2.5rem;
+    pointer-events: auto;
+    transition: background-color 0.15s var(--ease-standard);
+
+    @media (--phone-screen) {
+      padding-inline: 0.625rem;
+    }
+
+    @media (--tablet-screen) {
+      padding-inline: 0.875rem;
+    }
+  }
+
+  .back:hover {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+    }
+  }
+
+  .card {
+    @media (--stacked-layout) {
+      display: none;
+    }
+
+    @media (--card-layout) {
+      background-color: var(--card-background);
+      background-image: linear-gradient(var(--line), var(--line));
+      background-position: 0 calc(var(--toolbar-height) - 0.0625rem);
+      background-repeat: no-repeat;
+      background-size: 100% 0.0625rem;
+      border-radius: 1.125rem;
+      box-shadow:
+        0 0 0 0.0625rem var(--line),
+        0 1rem 2rem -1.25rem rgb(0 0 0 / 40%);
+      height: calc(var(--toolbar-height) + var(--fit-height));
+      left: calc(var(--fit-left) - var(--rail-width));
+      position: absolute;
+      top: calc(var(--fit-top) - var(--toolbar-height));
+      width: calc(var(--rail-width) + var(--fit-width));
+    }
+  }
+
+  .coach {
+    font-size: clamp(0.8125rem, 3.9vw, 0.9375rem);
+    font-weight: 600;
+    gap: 0.5rem;
+    line-height: 1.3;
+    min-height: 2.75rem;
+
+    @media (--stacked-layout) {
+      align-items: center;
+      background-color: var(--card-background);
+      border-top: 0.0625rem solid var(--line);
+      display: flex;
+      justify-content: center;
+      padding-top: 0.75rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    @media (--card-layout) {
+      align-items: center;
+      display: flex;
+      justify-content: center;
+      left: 0;
+      position: absolute;
+      text-align: center;
+      top: calc(0.625rem - var(--fit-top));
+      white-space: nowrap;
+      width: calc(var(--rail-width) + var(--fit-width));
+    }
+  }
+
+  .coach-swatch {
+    align-items: center;
+    background-color: var(--swatch-color);
+    border-radius: 624.9375rem;
+    display: inline-flex;
+    flex: none;
+    height: 1.625rem;
+    justify-content: center;
+    vertical-align: middle;
+    width: 1.625rem;
+  }
+
+  .coach-swatch-number {
+    align-items: center;
+    background-color: var(--paper-white);
+    border-radius: 624.9375rem;
+    color: var(--base-text);
+    display: flex;
+    font-size: 0.75rem;
+    font-weight: 700;
+    height: 1.0625rem;
+    justify-content: center;
+    width: 1.0625rem;
+  }
+
+  .coach[data-flash] {
+    color: var(--pine-ink);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: coach-pop 0.25s var(--ease-out);
+    }
+  }
+
+  .confetti-piece {
+    background-color: var(--confetti-color);
+    border-radius: 0.125rem;
+    height: 0.875rem;
+    pointer-events: none;
+    position: fixed;
+    top: -1.25rem;
+    width: 0.5rem;
+    z-index: 50;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fall 2.6s ease-in forwards;
+    }
+  }
+
+  .game-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    justify-content: center;
+  }
+
+  .game-dialog-body {
+    display: grid;
+    gap: 0.875rem;
+    padding: 3.25rem 1.625rem 1.625rem;
+    text-align: center;
+  }
+
+  .game-dialog-close {
+    position: absolute;
+    right: 0.75rem;
+    top: 0.75rem;
+  }
+
+  .game-dialog-text {
+    color: var(--text-soft);
+  }
+
+  .game-dialog-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    font-size: 2rem;
+  }
+
+  .modes {
+    flex: none;
+    pointer-events: auto;
+  }
+
+  .painting:fullscreen {
+    background-color: var(--background);
+  }
+
+  .painting:fullscreen .coach {
+    @media (--card-layout) {
+      visibility: hidden;
+    }
+  }
+
+  .painting:fullscreen .stage {
+    --bar-room-ratio: 0;
+  }
+
+  .painting:fullscreen .stage-bar,
+  .painting:fullscreen .stage-title {
+    visibility: hidden;
+  }
+
+  .painting:not([hidden]) {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+
+    @media (--stacked-layout) {
+      flex-direction: column;
+    }
+
+    @media (--card-layout) {
+      position: relative;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fade-in 0.3s var(--ease-standard);
+    }
+  }
+
+  .palette {
+    background-color: var(--card-background);
+    display: flex;
+    position: relative;
+
+    @media (--phone-screen) {
+      align-items: center;
+      gap: 0.375rem;
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+      padding-inline: 1rem 0.75rem;
+      padding-top: 0.375rem;
+    }
+
+    @media (--tablet-screen) and (--stacked-layout) {
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+      padding-inline: max(1.5rem, calc((100% - 69rem) / 2));
+      padding-top: 0.375rem;
+    }
+
+    @media (--card-layout) {
+      border-bottom-left-radius: 1.125rem;
+      border-right: 0.0625rem solid var(--line);
+      height: 100%;
+    }
+  }
+
+  .panel {
+    flex: none;
+
+    @media (--card-layout) {
+      height: var(--fit-height);
+      position: absolute;
+      right: calc(100% - var(--fit-left));
+      top: var(--fit-top);
+    }
+  }
+
+  .ripple {
+    background-color: var(--swatch-color);
+    border-radius: 50%;
+    height: 4rem;
+    pointer-events: none;
+    position: absolute;
+    translate: -50% -50%;
+    width: 4rem;
+    z-index: 2;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: ripple 0.5s var(--ease-out) forwards;
+    }
+  }
+
+  .sheet {
+    background-color: var(--paper-white);
+    left: 0;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    transform-origin: 0 0;
+
+    @media (--stacked-layout) {
+      border-radius: 0.875rem;
+      box-shadow: 0 0.625rem 1.875rem -0.75rem rgb(0 0 0 / 40%);
+    }
+  }
+
+  .sheet-frame {
+    @media (--stacked-layout) {
+      display: contents;
+    }
+
+    @media (--card-layout) {
+      border-bottom-right-radius: 1.125rem;
+      height: var(--fit-height);
+      left: var(--fit-left);
+      overflow: hidden;
+      position: absolute;
+      top: var(--fit-top);
+      width: var(--fit-width);
+    }
+  }
+
+  .sheet-ink,
+  .sheet-labels {
+    pointer-events: none;
+  }
+
+  .sheet-label {
+    dominant-baseline: central;
+    font-family: var(--font-sans);
+    text-anchor: middle;
+    transition: opacity 0.25s var(--ease-standard);
+  }
+
+  .sheet-label:not([data-current]) {
+    fill: var(--number-ink);
+    font-weight: 600;
+  }
+
+  .sheet-label[data-current] {
+    fill: var(--base-text);
+    font-weight: 700;
+  }
+
+  .sheet-label[data-painted] {
+    opacity: 0;
+  }
+
+  .sheet-layer {
+    display: block;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+  }
+
+  .sheet-peek {
+    pointer-events: none;
+    transition: opacity 0.25s var(--ease-standard);
+  }
+
+  .sheet:not([data-peeking]) .sheet-peek {
+    opacity: 0;
+  }
+
+  .sheet[data-gliding] {
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .sheet[data-peeking] .sheet-labels {
+    visibility: hidden;
+  }
+
+  .sheet[data-peeking] .sheet-peek {
+    opacity: 1;
+  }
+
+  .sheet[data-refreshing] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: refresh 0.35s var(--ease-standard);
+    }
+  }
+
+  .stage {
+    flex: 1;
+    overflow: hidden;
+    overscroll-behavior: none;
+    position: relative;
+    touch-action: none;
+    user-select: none;
+
+    @media (--phone-screen) {
+      --zoom-room-ratio: 0;
+    }
+
+    @media (--tablet-screen) and (--stacked-layout) {
+      --zoom-room-ratio: 1;
+    }
+
+    @media (--card-layout) {
+      --card-layout-ratio: 1;
+      --zoom-room-ratio: 0;
+    }
+  }
+
+  .stage-bar {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    left: 0;
+    margin-inline: auto;
+    max-width: 72rem;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0.75rem;
+    z-index: 3;
+
+    @media (--phone-screen) {
+      padding-inline: 1rem;
+    }
+
+    @media (--tablet-screen) {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .stage-loading {
+    color: var(--text-soft);
+    left: 50%;
+    position: absolute;
+    top: 45%;
+    translate: -50% 0;
+  }
+
+  .stage-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    font-weight: 600;
+    line-height: 1.2;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    text-align: center;
+    text-overflow: ellipsis;
+    transition: opacity 0.25s var(--ease-standard);
+    white-space: nowrap;
+
+    @media (--stacked-layout) {
+      left: 1rem;
+      right: 1rem;
+    }
+
+    @media (--card-layout) {
+      left: var(--fit-left);
+      width: var(--fit-width);
+    }
+
+    @media (--phone-screen) {
+      font-size: 1rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 1.125rem;
+    }
+  }
+
+  .stage-title[data-away] {
+    opacity: 0;
+  }
+
+  .swatch {
+    align-items: center;
+    border-radius: 624.9375rem;
+    display: flex;
+    flex: none;
+    position: relative;
+    scroll-snap-align: center;
+    transition:
+      background-color 0.15s var(--ease-standard),
+      opacity 0.3s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
+
+    @media (--card-layout) {
+      padding: 0.3125rem;
+    }
+  }
+
+  .swatch-dot {
+    align-items: center;
+    background-color: var(--swatch-color);
+    border: 0.1875rem solid;
+    border-radius: 50%;
+    display: flex;
+    flex: none;
+    font-size: var(--swatch-font-size);
+    font-weight: 700;
+    justify-content: center;
+    transition: border-color 0.15s var(--ease-standard);
+
+    @media (--stacked-layout) {
+      --swatch-font-size: 1.0625rem;
+      height: 3.375rem;
+      width: 3.375rem;
+    }
+
+    @media (--card-layout) {
+      --swatch-font-size: 0.9375rem;
+      height: 2.625rem;
+      width: 2.625rem;
+    }
+  }
+
+  .swatch-eraser {
+    --swatch-color: var(--paper-white);
+  }
+
+  .swatch-eraser .swatch-dot {
+    box-shadow: 0 0 0 0.0625rem var(--swatch-ring);
+    color: var(--base-text);
+  }
+
+  .swatch-number {
+    background-color: color-mix(in oklab, var(--paper-white) 88%, transparent);
+    border-radius: 624.9375rem;
+    color: var(--base-text);
+    min-width: 1.625rem;
+    padding-inline: 0.3125rem;
+  }
+
+  .swatch-tip {
+    background-color: var(--text);
+    border-radius: 0.5rem;
+    box-shadow: 0 0.5rem 1rem -0.5rem rgb(0 0 0 / 45%);
+    color: var(--background);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    padding: 0.3125rem 0.625rem;
+    pointer-events: none;
+    position: fixed;
+    transition: opacity 0.15s var(--ease-standard);
+    white-space: nowrap;
+    z-index: 5;
+  }
+
+  .swatch-tip:not([data-shown]) {
+    opacity: 0;
+  }
+
+  .swatch-tip[data-side='above'] {
+    left: var(--tip-center-x, 0);
+    top: var(--tip-top-y, 0);
+    translate: -50% -100%;
+  }
+
+  .swatch-tip[data-side='below'] {
+    left: var(--tip-center-x, 0);
+    top: var(--tip-bottom-y, 0);
+    translate: -50% 0;
+  }
+
+  .swatch-tip[data-side='start'] {
+    left: var(--tip-start-x, 0);
+    top: var(--tip-middle-y, 0);
+    translate: -100% -50%;
+  }
+
+  .swatch:not(.swatch-eraser) .swatch-dot {
+    box-shadow:
+      0 0 0 0.0625rem var(--swatch-ring),
+      inset 0 0 0 0.09375rem rgb(0 0 0 / 18%);
+  }
+
+  .swatch[aria-pressed='false'] .swatch-dot {
+    border-color: transparent;
+  }
+
+  .swatch[aria-pressed='false']:hover {
+    @media (--stacked-layout) and (hover: hover) {
+      transform: translateY(-0.125rem);
+    }
+
+    @media (--card-layout) and (hover: hover) {
+      background-color: var(--hover-background);
+    }
+  }
+
+  .swatch[aria-pressed='true'] {
+    @media (--stacked-layout) {
+      transform: translateY(-0.25rem) scale(1.06);
+    }
+
+    @media (--card-layout) {
+      background-color: var(--selected-background);
+    }
+  }
+
+  .swatch[aria-pressed='true'] .swatch-dot {
+    border-color: var(--pine-ink);
+  }
+
+  .swatch[data-done] {
+    opacity: 0.45;
+  }
+
+  .swatch[data-done] .swatch-number {
+    font-size: 0;
+  }
+
+  .swatch[data-done] .swatch-number::after {
+    content: '\2713';
+    font-size: var(--swatch-font-size);
+  }
+
+  .swatch[data-just-done] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: swatch-done 0.55s var(--ease-out);
+    }
+  }
+
+  .swatches {
+    --tip-shown: 1;
+
+    @media (--stacked-layout) {
+      --tip-side: above;
+      display: flex;
+      flex: 1;
+      gap: 0.625rem;
+      min-width: 0;
+      overflow-x: auto;
+      padding: 0.5rem 0.25rem 0.25rem;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+
+    @media (--card-layout) {
+      --tip-side: start;
+      display: grid;
+      gap: 0.125rem 0.25rem;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(auto-fill, 3.25rem);
+      height: 100%;
+      padding: 0.625rem 0.5rem;
+      place-content: start center;
+    }
+  }
+
+  .swatches[data-entering] .swatch:not([data-just-done]) {
+    @media (prefers-reduced-motion: no-preference) {
+      --entry-delay: calc(var(--entry-index, 0) * 35ms);
+      animation: rise 0.4s var(--ease-out) var(--entry-delay) backwards;
+    }
+  }
+
+  .tool {
+    align-items: center;
+    border-radius: 624.9375rem;
+    border-style: solid;
+    display: flex;
+    font-size: 0.875rem;
+    font-weight: 600;
+    gap: 0.375rem;
+    justify-content: center;
+    position: relative;
+    transition:
+      background-color 0.15s var(--ease-standard),
+      color 0.15s var(--ease-standard),
+      border-color 0.15s var(--ease-standard);
+    white-space: nowrap;
+
+    @media (--phone-screen) {
+      border-width: 0.0625rem;
+      min-height: 2.75rem;
+      width: 2.75rem;
+    }
+
+    @media (--tablet-screen) and (--stacked-layout) {
+      border-width: 0.0625rem;
+      min-height: 2.75rem;
+      padding-inline: 0.875rem;
+    }
+
+    @media (--card-layout) {
+      border-width: 0;
+      height: 2.375rem;
+      width: 3rem;
+    }
+  }
+
+  .tool-peek:not([aria-pressed='true']) {
+    border-color: var(--pine-ink);
+    color: var(--pine-ink);
+  }
+
+  .tool-peek:not([aria-pressed='true']):hover {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+    }
+  }
+
+  .tool-peek[aria-pressed='true'] {
+    background-color: var(--pine);
+    border-color: var(--pine);
+    color: var(--snow);
+  }
+
+  .tool-restart {
+    border-color: var(--cranberry-ink);
+    color: var(--cranberry-ink);
+  }
+
+  .tool-restart:hover {
+    @media (hover: hover) {
+      background-color: color-mix(
+        in oklab,
+        var(--cranberry-ink) 12%,
+        transparent
+      );
+    }
+  }
+
+  .tool-text {
+    @media (--phone-screen) {
+      clip-path: inset(50%);
+      height: 0.0625rem;
+      overflow: hidden;
+      position: absolute;
+      white-space: nowrap;
+      width: 0.0625rem;
+    }
+
+    @media (--card-layout) {
+      clip-path: inset(50%);
+      height: 0.0625rem;
+      overflow: hidden;
+      position: absolute;
+      white-space: nowrap;
+      width: 0.0625rem;
+    }
+  }
+
+  .tool[aria-pressed='false'] .tool-peek-on,
+  .tool[aria-pressed='true'] .tool-peek-off {
+    display: none;
+  }
+
+  .tools {
+    display: flex;
+    flex: none;
+
+    @media (--phone-screen) {
+      --tip-shown: 1;
+      --tip-side: above;
+      gap: 0.5rem;
+    }
+
+    @media (--tablet-screen) and (--stacked-layout) {
+      --tip-shown: 0;
+      --tip-side: above;
+      gap: 0.5rem;
+    }
+
+    @media (--card-layout) {
+      --tip-shown: 1;
+      --tip-side: below;
+      align-items: center;
+      gap: 0.125rem;
+      height: var(--toolbar-height);
+      position: absolute;
+      right: calc(0.5rem - var(--fit-width));
+      top: calc(-1 * var(--toolbar-height));
+    }
+  }
+
+  .zoom {
+    display: flex;
+    gap: 0.125rem;
+    position: absolute;
+
+    @media (--phone-screen) {
+      background-color: var(--card-background);
+      border: 0.0625rem solid var(--line);
+      border-radius: 624.9375rem;
+      bottom: calc(var(--sheet-gap, 2.75rem) + 0.5rem);
+      box-shadow: 0 0.25rem 0.75rem -0.375rem rgb(0 0 0 / 35%);
+      flex-direction: column;
+      padding: 0.1875rem;
+      right: 1.5rem;
+    }
+
+    @media (--tablet-screen) and (--stacked-layout) {
+      background-color: var(--card-background);
+      border: 0.0625rem solid var(--line);
+      border-radius: 624.9375rem;
+      bottom: 0.625rem;
+      box-shadow: 0 0.25rem 0.75rem -0.375rem rgb(0 0 0 / 35%);
+      left: 50%;
+      padding: 0.1875rem;
+      translate: -50% 0;
+    }
+
+    @media (--card-layout) {
+      align-items: center;
+      height: var(--toolbar-height);
+      left: calc(var(--fit-left) - var(--rail-width));
+      padding-inline: 0.5rem;
+      top: calc(var(--fit-top) - var(--toolbar-height));
+    }
+  }
+
+  .zoom-button {
+    --tooltip-background: var(--text);
+    --tooltip-text: var(--background);
+    align-items: center;
+    border-radius: 624.9375rem;
+    display: flex;
+    height: 2.375rem;
+    justify-content: center;
+    position: relative;
+    transition:
+      background-color 0.15s var(--ease-standard),
+      color 0.2s var(--ease-standard);
+    width: 3rem;
+  }
+
+  .zoom-button:disabled {
+    color: color-mix(in oklab, var(--text) 35%, transparent);
+  }
+
+  .zoom-button:hover:not(:disabled) {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+    }
+  }
+
+  .zoom-button:not(:disabled) {
+    color: var(--text);
+  }
+
+  .zoom-button[data-full] .fullscreen-enter,
+  .zoom-button:not([data-full]) .fullscreen-exit {
+    display: none;
+  }
+
+  @keyframes coach-pop {
+    from {
+      opacity: 0.3;
+      transform: scale(0.94);
+    }
+  }
+
+  @keyframes fall {
+    to {
+      rotate: 720deg;
+      translate: 0 var(--fall-distance);
+    }
+  }
+
+  @keyframes refresh {
+    from {
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes ripple {
+    from {
+      opacity: 0.5;
+      scale: 0.15;
+    }
+
+    to {
+      opacity: 0;
+      scale: 1.5;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  @keyframes swatch-done {
+    40% {
+      scale: 1.2;
+    }
+  }
+</style>

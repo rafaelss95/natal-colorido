@@ -1,7 +1,7 @@
-import type { GridSize } from '#build/connected-components.ts';
-import type { RasterImage } from '#build/raster-image.ts';
-import { nearestFeaturePixels } from '#build/feature-transform.ts';
-import { createRasterImage } from '#build/raster-image.ts';
+import type { GridSize } from '#build/connected-components';
+import type { RasterImage } from '#build/raster-image';
+import { nearestFeaturePixels } from '#build/feature-transform';
+import { createRasterImage } from '#build/raster-image';
 
 const BYTE_MASK = 255;
 const BYTE_SHIFT = 8;

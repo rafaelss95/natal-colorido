@@ -1,4 +1,4 @@
-import { isLineEndingCheckedFile } from '#source/checks/file-kinds.ts';
+import { isLineEndingCheckedFile } from '#source/checks/file-kinds';
 
 export function lineEndingProblems(filePath: string, text: string): ReadonlyArray<string> {
   if (!isLineEndingCheckedFile(filePath) || text.length === 0) {

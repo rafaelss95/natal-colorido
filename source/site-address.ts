@@ -1,4 +1,4 @@
-import type { SiteAddress } from '#source/site-url.ts';
+import type { SiteAddress } from '#source/site-url';
 
 export const siteAddress: SiteAddress = {
   branch: process.env.WORKERS_CI_BRANCH ?? null,

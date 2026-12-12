@@ -1,4 +1,4 @@
-import { blankedStrings, withoutComments } from '#source/checks/css-text.ts';
+import { blankedStrings, withoutComments } from '#source/checks/css-text';
 
 enum FrameKind {
   CONDITIONAL = 'conditional',

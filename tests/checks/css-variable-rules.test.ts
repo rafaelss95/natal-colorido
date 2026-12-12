@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { cssVariableProblems } from '#source/checks/css-variable-rules.ts';
+import { cssVariableProblems } from '#source/checks/css-variable-rules';
 
 test('every custom property in use is declared', () => {
   const sourceTexts = [

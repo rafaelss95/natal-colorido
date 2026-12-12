@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { nearestFeaturePixels } from '#build/feature-transform.ts';
+import { nearestFeaturePixels } from '#build/feature-transform';
 
 function nearestRows(rows: ReadonlyArray<string>): ReadonlyArray<string> {
   const [firstRow = ''] = rows;

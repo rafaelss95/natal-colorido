@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy.ts';
+import { copy } from '#source/copy';
 
 const COPIED_DURATION_IN_MILLISECONDS = 2000;
 

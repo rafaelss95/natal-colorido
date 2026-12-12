@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { slug } from '#source/slug.ts';
+import { slug } from '#source/slug';
 
 test('a slug keeps letters and digits and joins the rest with dashes', () => {
   expect(slug('Qual papel é melhor?')).toBe('qual-papel-e-melhor');

@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { booleanPrefixProblems } from '#source/checks/boolean-prefix-rules.ts';
-import { parsedSource } from '#source/checks/syntax-tree.ts';
+import { booleanPrefixProblems } from '#source/checks/boolean-prefix-rules';
+import { parsedSource } from '#source/checks/syntax-tree';
 
 test('a boolean needs a can, has, is, or should prefix', () => {
   const source = parsedSource(

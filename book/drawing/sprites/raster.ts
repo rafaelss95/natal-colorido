@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { Color } from '#drawing/kit/color.ts';
+import { Color } from '#drawing/kit/color';
 
 const SCREEN_DENSITY = 72;
 const RED_WEIGHT = 4899;

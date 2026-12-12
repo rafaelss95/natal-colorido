@@ -1,6 +1,6 @@
-import { christmasClock } from '#source/christmas-clock.ts';
-import { copy, formatCopyText } from '#source/copy.ts';
-import { ebook } from '#source/ebook.ts';
+import { christmasClock } from '#source/christmas-clock';
+import { copy, formatCopyText } from '#source/copy';
+import { ebook } from '#source/ebook';
 
 export enum PricePhase {
   LAST_DAY = 'last-day',

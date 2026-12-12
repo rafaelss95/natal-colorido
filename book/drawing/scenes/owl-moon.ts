@@ -1,15 +1,15 @@
-import type { Point } from '#drawing/kit/path.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { itemAt, pairs } from '#drawing/kit/list.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle } from '#drawing/kit/path.ts';
-import { bunny, owl } from '#drawing/parts/animals.ts';
-import { holly } from '#drawing/parts/holly.ts';
-import { ground, pine } from '#drawing/parts/landscape.ts';
-import { OrnamentPattern, ornament } from '#drawing/parts/ornament.ts';
-import { santaHat } from '#drawing/parts/santa-hat.ts';
-import { skySprinkle, snowflake } from '#drawing/parts/sky.ts';
+import type { Point } from '#drawing/kit/path';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { itemAt, pairs } from '#drawing/kit/list';
+import { circle } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { bunny, owl } from '#drawing/parts/animals';
+import { holly } from '#drawing/parts/holly';
+import { ground, pine } from '#drawing/parts/landscape';
+import { OrnamentPattern, ornament } from '#drawing/parts/ornament';
+import { santaHat } from '#drawing/parts/santa-hat';
+import { skySprinkle, snowflake } from '#drawing/parts/sky';
 
 enum OwlMoonColor {
   MOON_SHADE = '#f9d86a',

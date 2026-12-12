@@ -1,10 +1,10 @@
-import type { Drawing } from '#drawing/kit/drawing.ts';
-import type { Point } from '#drawing/kit/path.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, fixed, polygon, roundedPolygon } from '#drawing/kit/path.ts';
-import { holly } from '#drawing/parts/holly.ts';
-import { box, rectangle, rightShade } from '#drawing/parts/shapes.ts';
+import type { Drawing } from '#drawing/kit/drawing';
+import type { Point } from '#drawing/kit/path';
+import { Color } from '#drawing/kit/color';
+import { circle, fixed, polygon, roundedPolygon } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { holly } from '#drawing/parts/holly';
+import { box, rectangle, rightShade } from '#drawing/parts/shapes';
 
 export function fence(drawing: Drawing, options: FenceOptions): void {
   const { baseY, height, left, right } = options;
@@ -46,30 +46,9 @@ export function ground(drawing: Drawing, top = 740): void {
 
 export function house(drawing: Drawing, options: HouseOptions): void {
   const { baseY, height, left, width } = options;
-  drawing.shape(
-    rectangle(
-      {
-        height: width * 0.4,
-        left: left + width * 0.62,
-        top: baseY - height - width * 0.5,
-        width: width * 0.16,
-      },
-      0.05,
-    ),
-    { colorWidth: 5, fill: Color.BRICK, lineWidth: 4.5 },
-  );
-  drawing.shape(
-    rectangle(
-      {
-        height: width * 0.08,
-        left: left + width * 0.6,
-        top: baseY - height - width * 0.54,
-        width: width * 0.2,
-      },
-      0.3,
-    ),
-    { colorWidth: 5, fill: Color.WHITE, lineWidth: 4.5 },
-  );
+  if (options.hasChimney !== false) {
+    houseChimney(drawing, options);
+  }
   box(drawing, {
     amount: 0.02,
     fill: options.wall,
@@ -175,6 +154,33 @@ export function pine(drawing: Drawing, { baseY, centerX, height, width }: PinePl
     [centerX - 12, baseY],
   ] as const;
   drawing.shape(roundedPolygon(trunk, 0.1), { colorWidth: 6, fill: Color.BROWN, lineWidth: 5 });
+}
+
+function houseChimney(drawing: Drawing, { baseY, height, left, width }: HouseOptions): void {
+  drawing.shape(
+    rectangle(
+      {
+        height: width * 0.4,
+        left: left + width * 0.62,
+        top: baseY - height - width * 0.5,
+        width: width * 0.16,
+      },
+      0.05,
+    ),
+    { colorWidth: 5, fill: Color.BRICK, lineWidth: 4.5 },
+  );
+  drawing.shape(
+    rectangle(
+      {
+        height: width * 0.08,
+        left: left + width * 0.6,
+        top: baseY - height - width * 0.54,
+        width: width * 0.2,
+      },
+      0.3,
+    ),
+    { colorWidth: 5, fill: Color.WHITE, lineWidth: 4.5 },
+  );
 }
 
 function houseDoor(drawing: Drawing, { baseY, door, height, left, width }: HouseOptions): void {
@@ -312,6 +318,7 @@ export type FenceOptions = {
 export type HouseOptions = {
   baseY: number;
   door?: string;
+  hasChimney?: boolean;
   height: number;
   left: number;
   roof?: string;

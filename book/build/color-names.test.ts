@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { nearestColorName } from '#build/color-names.ts';
-import { ColorName } from '#source/color-name.ts';
+import { nearestColorName } from '#build/color-names';
+import { ColorName } from '#source/color-name';
 
 test('names a color after the nearest named color in Lab space', () => {
   expect(nearestColorName({ blue: 60, green: 160, red: 250 })).toBe(ColorName.ORANGE);

@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { bookPaths } from '#drawing/book-paths.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { scriptArguments } from '#drawing/kit/command-line.ts';
-import { formatFixed } from '#drawing/kit/number-format.ts';
-import { bookPages } from '#drawing/pages.ts';
+import { bookPaths } from '#drawing/book-paths';
+import { Color } from '#drawing/kit/color';
+import { scriptArguments } from '#drawing/kit/command-line';
+import { formatFixed } from '#drawing/kit/number-format';
+import { bookPages } from '#drawing/pages';
 
 const COMPARE_WIDTH_IN_PIXELS = 720;
 const COMPARE_HEIGHT_IN_PIXELS = 900;

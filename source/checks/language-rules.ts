@@ -3,7 +3,7 @@ import {
   isLanguageCheckedFile,
   isMarkdownFile,
   normalizedPath,
-} from '#source/checks/file-kinds.ts';
+} from '#source/checks/file-kinds';
 
 const COMMENT_MARK_LENGTH = 2;
 const ESCAPED_PAIR_LENGTH = 2;

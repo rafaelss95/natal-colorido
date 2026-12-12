@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { dilateTowardBottomRight, erodeSquare } from '#build/morphology.ts';
+import { dilateTowardBottomRight, erodeSquare } from '#build/morphology';
 
 function maskFromRows(rows: ReadonlyArray<string>): Uint8Array {
   return Uint8Array.from(rows.join(''), (character) => (character === '#' ? 1 : 0));

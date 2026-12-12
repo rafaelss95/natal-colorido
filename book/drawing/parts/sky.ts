@@ -1,10 +1,10 @@
-import type { Drawing } from '#drawing/kit/drawing.ts';
-import type { Point } from '#drawing/kit/path.ts';
-import type { CircleSpot } from '#drawing/parts/shapes.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, degreesToRadians, fixed, star } from '#drawing/kit/path.ts';
-import { PythonRandom } from '#drawing/kit/python-random.ts';
+import type { Drawing } from '#drawing/kit/drawing';
+import type { Point } from '#drawing/kit/path';
+import type { CircleSpot } from '#drawing/parts/shapes';
+import { Color } from '#drawing/kit/color';
+import { circle, degreesToRadians, fixed, star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { PythonRandom } from '#drawing/kit/python-random';
 
 const sparkleSizes = [10, 12, 14, 16] as const;
 const snowflakeSizes = [10, 12, 14] as const;

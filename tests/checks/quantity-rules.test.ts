@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { quantityNameProblems } from '#source/checks/quantity-rules.ts';
-import { parsedSource } from '#source/checks/syntax-tree.ts';
+import { quantityNameProblems } from '#source/checks/quantity-rules';
+import { parsedSource } from '#source/checks/syntax-tree';
 
 test('a numeric constant names its concept and its unit', () => {
   const source = parsedSource(

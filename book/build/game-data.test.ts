@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { gameDataModule } from '#build/game-data.ts';
-import { ColorName } from '#source/color-name.ts';
+import { gameDataModule } from '#build/game-data';
+import { ColorName } from '#source/color-name';
 
 const CLAMPED_SIZE_IN_PIXELS = 10;
 const LABEL_COLUMN_NUMBER = 270;
@@ -41,8 +41,8 @@ const analysis = {
 test('writes a drawing as a typed module that names its colors with the shared enum', () => {
   expect(gameDataModule(analysis)).toBe(
     [
-      "import type { DrawingData } from '#source/drawing-data.ts';",
-      "import { ColorName } from '#source/color-name.ts';",
+      "import type { DrawingData } from '#source/drawing-data';",
+      "import { ColorName } from '#source/color-name';",
       '',
       'export const drawingData = {',
       '  height: 900,',

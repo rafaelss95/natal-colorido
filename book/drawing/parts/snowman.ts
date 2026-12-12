@@ -1,10 +1,10 @@
-import type { Drawing } from '#drawing/kit/drawing.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, ellipse, fixed } from '#drawing/kit/path.ts';
-import { cheek, cuteEye } from '#drawing/parts/face.ts';
-import { holly } from '#drawing/parts/holly.ts';
-import { rectangle, rightShade } from '#drawing/parts/shapes.ts';
+import type { Drawing } from '#drawing/kit/drawing';
+import { Color } from '#drawing/kit/color';
+import { circle, ellipse, fixed } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { cheek, cuteEye } from '#drawing/parts/face';
+import { holly } from '#drawing/parts/holly';
+import { rectangle, rightShade } from '#drawing/parts/shapes';
 
 const mittens = [
   { centerX: -140, centerY: -306 },

@@ -35,7 +35,7 @@ import snowmanFamilyLineSample from '#assets/samples/snowman-family.webp';
 import trainColorSample from '#assets/samples/train-color.webp';
 import treeFriendsColorSample from '#assets/samples/tree-friends-color.webp';
 import treeFriendsLineSample from '#assets/samples/tree-friends.webp';
-import { OfferExample, PageImage, SamplePage } from '#source/ebook.ts';
+import { OfferExample, PageImage, SamplePage } from '#source/ebook';
 
 export const offerExampleImages: Readonly<Record<OfferExample, ImageMetadata>> = {
   [OfferExample.COOKIES]: cookiesLineSample,

@@ -1,12 +1,12 @@
-import type { SpriteSource } from '#drawing/sprites/sprite.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { circle, ellipse, lens } from '#drawing/kit/path.ts';
-import { bird, bunny } from '#drawing/parts/animals.ts';
-import { character } from '#drawing/parts/character.ts';
-import { ground, pine } from '#drawing/parts/landscape.ts';
-import { cloud, skySprinkle, snowflake } from '#drawing/parts/sky.ts';
-import { SpriteName } from '#drawing/sprites/sprite.ts';
+import type { SpriteSource } from '#drawing/sprites/sprite';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { circle, ellipse, lens } from '#drawing/kit/path';
+import { bird, bunny } from '#drawing/parts/animals';
+import { character } from '#drawing/parts/character';
+import { ground, pine } from '#drawing/parts/landscape';
+import { cloud, skySprinkle, snowflake } from '#drawing/parts/sky';
+import { SpriteName } from '#drawing/sprites/sprite';
 
 const pines = [
   { baseY: 520, centerX: 70, height: 300, width: 140 },

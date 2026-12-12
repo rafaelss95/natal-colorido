@@ -1,14 +1,15 @@
 ---
 import { Image } from 'astro:assets';
-import { gameFiles } from '#assets/game-files.ts';
+import { gameFiles } from '#assets/game-files';
 import BuyButton from '#components/BuyButton.astro';
-import CloseIcon from '#components/icons/CloseIcon.astro';
+import CloseButton from '#components/CloseButton.astro';
+import Dialog from '#components/Dialog.astro';
 import OfferCountdown from '#components/OfferCountdown.astro';
-import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image.ts';
-import { ButtonVariant } from '#source/button-variant.ts';
-import { copy, formatCopyText } from '#source/copy.ts';
-import { gameDrawings } from '#source/game-library.ts';
-import { IconSize } from '#source/icons.ts';
+import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
+import { ButtonVariant } from '#source/button-variant';
+import { copy, formatCopyText } from '#source/copy';
+import { DialogSize } from '#source/dialog-size';
+import { gameDrawings } from '#source/game-drawings';
 
 const SHOWN_DRAWING_COUNT = 9;
 const shownDrawings = gameDrawings
@@ -18,11 +19,10 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
   drawingCount: gameDrawings.length,
 });
 ---
-<dialog
+<Dialog
   aria-labelledby="exit-offer-title"
-  class="exit-offer"
-  data-part="exit-offer"
-  tabindex="-1"
+  part="exit-offer"
+  size={DialogSize.LARGE}
 >
   <div class="exit-offer-body">
     <div class="exit-offer-art">
@@ -58,35 +58,18 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
         <BuyButton variant={ButtonVariant.COMPACT} />
       </div>
     </div>
-    <button
-      aria-label={copy.text.exitOfferCloseLabel}
-      class="exit-offer-close tooltip tooltip-end"
-      data-part="exit-offer-close"
-      data-tooltip={copy.text.exitOfferCloseLabel}
-      type="button"
-    >
-      <CloseIcon size={IconSize.LARGE} />
-    </button>
+    <div class="exit-offer-close">
+      <CloseButton
+        label={copy.text.exitOfferCloseLabel}
+        part="exit-offer-close"
+      />
+    </div>
   </div>
-</dialog>
+</Dialog>
 <script>
-  import '#scripts/exit-offer-trigger.ts';
+  import '#scripts/exit-offer-trigger';
 </script>
 <style>
-  .exit-offer {
-    background-color: var(--card-background);
-    border-radius: 1.5rem;
-    box-shadow: 0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 35%);
-    color: var(--text);
-    inset: 50% auto auto 50%;
-    max-width: calc(100% - 2rem);
-    outline: none;
-    overflow: hidden;
-    position: fixed;
-    translate: -50% -50%;
-    width: 44rem;
-  }
-
   .exit-offer-actions {
     align-items: center;
     display: flex;
@@ -132,24 +115,8 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
   }
 
   .exit-offer-close {
-    --tooltip-background: var(--text);
-    --tooltip-text: var(--background);
-    align-items: center;
-    border-radius: 624.9375rem;
-    color: var(--text-soft);
-    display: flex;
-    height: 2.5rem;
     inset: 0.75rem 0.75rem auto auto;
-    justify-content: center;
     position: absolute;
-    transition: background-color 0.15s var(--ease-standard);
-    width: 2.5rem;
-  }
-
-  .exit-offer-close:hover {
-    @media (hover: hover) {
-      background-color: var(--hover-background);
-    }
   }
 
   .exit-offer-content {
@@ -218,22 +185,5 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
     font-size: 1.75rem;
     font-weight: 600;
     line-height: 1.15;
-  }
-
-  .exit-offer::backdrop {
-    background-color: var(--backdrop);
-  }
-
-  .exit-offer[open] {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: exit-offer-in 0.25s var(--ease-out);
-    }
-  }
-
-  @keyframes exit-offer-in {
-    from {
-      opacity: 0;
-      scale: 0.96;
-    }
   }
 </style>

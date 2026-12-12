@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { filenameProblems } from '#source/checks/filename-rules.ts';
+import { filenameProblems } from '#source/checks/filename-rules';
 
 test('files outside the routes are named in English', () => {
   const root = '/repository';

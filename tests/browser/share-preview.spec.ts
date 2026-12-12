@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy.ts';
+import { copy } from '#source/copy';
 
 test('a shared link shows a title, a description, and an image', async ({ page }) => {
   await page.goto('/');

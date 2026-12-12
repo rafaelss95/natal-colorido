@@ -1,9 +1,9 @@
 import { parse } from '@astrojs/compiler-rs';
 import typescript from 'typescript';
-import type { SourceText } from '#source/checks/files.ts';
-import { templateText } from '#source/checks/astro-sections.ts';
-import { isAstroFile, isCopyFile, isScriptFile, relativePath } from '#source/checks/file-kinds.ts';
-import { parsedSource, scriptTexts } from '#source/checks/syntax-tree.ts';
+import type { SourceText } from '#source/checks/files';
+import { templateText } from '#source/checks/astro-sections';
+import { isAstroFile, isCopyFile, isScriptFile, relativePath } from '#source/checks/file-kinds';
+import { parsedSource, scriptTexts } from '#source/checks/syntax-tree';
 
 const copyKeyPattern = /^[a-z][a-zA-Z0-9]*$/u;
 const copyReferencePattern = /\b(?:bookCopy|copy)\.text\.([A-Za-z_]\w*)/gu;

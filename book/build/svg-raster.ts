@@ -1,8 +1,8 @@
 import sharp from 'sharp';
-import type { RasterImage } from '#build/raster-image.ts';
-import type { RgbColor } from '#build/rgb-color.ts';
-import { pillowLanczosResize, pillowThumbnailSize } from '#build/pillow-resize.ts';
-import { createRasterImage } from '#build/raster-image.ts';
+import type { RasterImage } from '#build/raster-image';
+import type { RgbColor } from '#build/rgb-color';
+import { pillowLanczosResize, pillowThumbnailSize } from '#build/pillow-resize';
+import { createRasterImage } from '#build/raster-image';
 
 const BLUE_CHANNEL_INDEX = 2;
 const CENTER_DIVISOR = 2;

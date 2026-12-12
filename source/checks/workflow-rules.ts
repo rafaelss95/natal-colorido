@@ -1,4 +1,4 @@
-import { isWorkflowFile } from '#source/checks/file-kinds.ts';
+import { isWorkflowFile } from '#source/checks/file-kinds';
 
 const draftCondition = 'github.event.pull_request.draft == false';
 const jobNamePattern = /^ {2}([a-z0-9-]+):\s*$/u;

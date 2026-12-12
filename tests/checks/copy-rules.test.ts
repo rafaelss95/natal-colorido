@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
-import { copyProblems } from '#source/checks/copy-rules.ts';
+import { copyProblems } from '#source/checks/copy-rules';
 
 const root = '/repository';
 const copyText = [

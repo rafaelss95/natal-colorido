@@ -1,6 +1,6 @@
-import type { RgbColor } from '#build/rgb-color.ts';
-import { labDistance } from '#build/lab-color.ts';
-import { parseHexColor } from '#build/rgb-color.ts';
+import type { RgbColor } from '#build/rgb-color';
+import { labDistance } from '#build/lab-color';
+import { parseHexColor } from '#build/rgb-color';
 
 const SHADE_MATCH_DELTA = 4;
 const WHITE_MATCH_DELTA = 6;

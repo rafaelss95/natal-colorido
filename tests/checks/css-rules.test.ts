@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { cssProblems, missingKeyframeNames } from '#source/checks/css-rules.ts';
+import { cssProblems, missingKeyframeNames } from '#source/checks/css-rules';
 
 const commentOpening = ['/', '*'].join('');
 

@@ -1,4 +1,4 @@
-import { isAstroFile, relativePath } from '#source/checks/file-kinds.ts';
+import { isAstroFile, relativePath } from '#source/checks/file-kinds';
 
 const caseCheckedRootNames = new Set<string>([
   'docs',

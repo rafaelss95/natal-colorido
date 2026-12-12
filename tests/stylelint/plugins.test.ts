@@ -1,8 +1,8 @@
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
-import { lintStyleCode } from '#source/stylelint/lint.ts';
-import { pluginRuleName } from '#source/stylelint/plugins.ts';
-import { repositoryRoot } from '#tests/repository-root.ts';
+import { lintStyleCode } from '#source/stylelint/lint';
+import { pluginRuleName } from '#source/stylelint/plugins';
+import { repositoryRoot } from '#tests/repository-root';
 
 async function warnings(code: string, fileName: string): Promise<ReadonlyArray<Warning>> {
   const {

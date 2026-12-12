@@ -1,6 +1,5 @@
 {
   "compilerOptions": {
-    "allowImportingTsExtensions": true,
     "esModuleInterop": true,
     "exactOptionalPropertyTypes": true,
     "forceConsistentCasingInFileNames": true,
@@ -11,6 +10,18 @@
     "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true,
     "noUncheckedIndexedAccess": true,
+    "paths": {
+      "#assets/*": ["./src/assets/*"],
+      "#build/*": ["./book/build/*"],
+      "#components/*": ["./src/components/*"],
+      "#drawing/*": ["./book/drawing/*"],
+      "#layouts/*": ["./src/layouts/*"],
+      "#scripts/*": ["./src/scripts/*"],
+      "#sections/*": ["./src/sections/*"],
+      "#source/*": ["./source/*"],
+      "#styles/*": ["./src/styles/*"],
+      "#tests/*": ["./tests/*"]
+    },
     "skipLibCheck": true,
     "strict": true,
     "target": "es2024",

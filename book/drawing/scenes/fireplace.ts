@@ -1,12 +1,12 @@
-import type { Point } from '#drawing/kit/path.ts';
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { cycleItem, itemAt } from '#drawing/kit/list.ts';
-import { svgPath } from '#drawing/kit/path-text.ts';
-import { circle, ellipse, lens, scallopsAlong, star } from '#drawing/kit/path.ts';
-import { Version } from '#drawing/kit/version.ts';
-import { gift } from '#drawing/parts/gifts.ts';
-import { cornerBox } from '#drawing/parts/shapes.ts';
+import type { Point } from '#drawing/kit/path';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { cycleItem, itemAt } from '#drawing/kit/list';
+import { circle, ellipse, lens, scallopsAlong, star } from '#drawing/kit/path';
+import { svgPath } from '#drawing/kit/path-text';
+import { Version } from '#drawing/kit/version';
+import { gift } from '#drawing/parts/gifts';
+import { cornerBox } from '#drawing/parts/shapes';
 
 enum FireplaceColor {
   BRICK = '#c2563f',

@@ -1,11 +1,11 @@
-import { Color } from '#drawing/kit/color.ts';
-import { Drawing } from '#drawing/kit/drawing.ts';
-import { ellipse } from '#drawing/kit/path.ts';
-import { bird, fox, owl } from '#drawing/parts/animals.ts';
-import { holly } from '#drawing/parts/holly.ts';
-import { ground, pine } from '#drawing/parts/landscape.ts';
-import { disc } from '#drawing/parts/shapes.ts';
-import { moon, skySprinkle, snowflake } from '#drawing/parts/sky.ts';
+import { Color } from '#drawing/kit/color';
+import { Drawing } from '#drawing/kit/drawing';
+import { ellipse } from '#drawing/kit/path';
+import { bird, fox, owl } from '#drawing/parts/animals';
+import { holly } from '#drawing/parts/holly';
+import { ground, pine } from '#drawing/parts/landscape';
+import { disc } from '#drawing/parts/shapes';
+import { moon, skySprinkle, snowflake } from '#drawing/parts/sky';
 
 const pines = [
   { baseY: 560, centerX: 60, height: 340, width: 150 },

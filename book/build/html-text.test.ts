@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { copyHtml, escapeHtml, strongHtml } from '#build/html-text.ts';
+import { copyHtml, escapeHtml, strongHtml } from '#build/html-text';
 
 test('escapes the characters that HTML reserves', () => {
   expect(escapeHtml(`"Fit" & <page> 'A4'`)).toBe(

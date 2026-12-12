@@ -5,7 +5,7 @@ import {
   blankLineInsideFunctionProblems,
   formatterBlankLineProblems,
   stripBlankLinesInsideFunctions,
-} from '#source/checks/blank-line-rules.ts';
+} from '#source/checks/blank-line-rules';
 
 test('a blank line after imports is required', () => {
   const missing = 'import { a } from "a";\nconst b = a;\n';
