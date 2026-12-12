@@ -10,12 +10,13 @@ Node comes from `.node-version`. `npm ci` installs the pinned tools, and `pre-co
 - `npm run check` runs every static check and the unit tests
 - `npm run build` and then `npm run test:browser` test the built site
 - `npm run check:lighthouse` scores the built site
+- `npm run book` redraws the scenes and builds the two PDFs, the game files, and the site images, as [Artwork](docs/artwork.md) explains
 
 ## Docs
 
 <!-- sort:docs -->
 
-- [Artwork](docs/artwork.md) explains why the original book is not in the repository and which copies the site uses
+- [Artwork](docs/artwork.md) explains where the book sources live, how the book routine runs, and which copies the site uses
 - [Coding standards](docs/coding-standards.md) hold the rules every change follows, so read them before changing anything
 - [Conversion](docs/conversion.md) explains how visits and sales are linked
 - [Deploy](docs/deploy.md) covers Workers Builds, Previews, and the share preview

@@ -21,7 +21,12 @@ import { IconSize } from '#source/icons.ts';
         <h1 class="library-title" id="game-title">
           {copy.text.gameTitle}
         </h1>
-        <a class="library-book" download href={NUMBERED_BOOK_PATH}>
+        <a
+          aria-label={copy.text.gameBookLabel}
+          class="library-book"
+          download
+          href={NUMBERED_BOOK_PATH}
+        >
           <DownloadIcon size={IconSize.MEDIUM} />
           {copy.text.gameBookLink}
         </a>
@@ -398,7 +403,7 @@ import { IconSize } from '#source/icons.ts';
   .library-inner {
     display: grid;
     gap: 1.375rem;
-    padding-block: 1.75rem 3rem;
+    padding-block: 0.75rem 3rem;
   }
 
   .library-intro {
@@ -453,7 +458,7 @@ import { IconSize } from '#source/icons.ts';
     align-items: center;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
+    gap: 0.5rem 1rem;
     justify-content: space-between;
   }
 

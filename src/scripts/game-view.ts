@@ -11,7 +11,6 @@ const BAR_SPACE_IN_PIXELS = 64;
 const HALF_NUMBER = 0.5;
 const BUTTON_ZOOM_FACTOR_NUMBER = 1.5;
 const CARD_TOOLBAR_HEIGHT_IN_PIXELS = 48;
-const COACH_SPACE_IN_PIXELS = 48;
 const CONTROLS_SPACE_IN_PIXELS = 58;
 const GLIDE_DURATION_IN_MILLISECONDS = 320;
 const MAXIMUM_FIT_PASS_COUNT = 3;
@@ -31,6 +30,7 @@ const stage = requiredElement<HTMLElement>('[data-part="game-stage"]');
 const sheet = requiredElement<HTMLElement>('[data-part="game-sheet"]');
 const title = requiredElement<HTMLElement>('[data-part="game-title"]');
 const fitButton = requiredElement<HTMLButtonElement>('[data-part="game-zoom-fit"]');
+const zoomOutButton = requiredElement<HTMLButtonElement>('[data-part="game-zoom-out"]');
 const zoomButtons = [
   ...document.querySelectorAll<HTMLButtonElement>('[data-part="game-zoom"] button'),
 ];
@@ -68,9 +68,7 @@ function placeSheet(cardRatio: number, railWidth: number): void {
   const height = stage.clientHeight;
   const toolbarHeight = CARD_TOOLBAR_HEIGHT_IN_PIXELS * cardRatio;
   const bottomSpace =
-    CONTROLS_SPACE_IN_PIXELS * layoutRatio('--zoom-room-ratio', 1) +
-    TITLE_SPACE_IN_PIXELS +
-    COACH_SPACE_IN_PIXELS * cardRatio;
+    CONTROLS_SPACE_IN_PIXELS * layoutRatio('--zoom-room-ratio', 1) + TITLE_SPACE_IN_PIXELS;
   const room = (top: number): number =>
     Math.min(
       height - top - toolbarHeight - bottomSpace,
@@ -78,7 +76,8 @@ function placeSheet(cardRatio: number, railWidth: number): void {
     );
   let top = SHEET_PADDING_IN_PIXELS * HALF_NUMBER;
   let sheetHeight = room(top);
-  if ((width - railWidth - sheetHeight / PAGE_RATIO_NUMBER) * HALF_NUMBER < SIDE_SPACE_IN_PIXELS) {
+  const sideSpace = (width - railWidth - sheetHeight / PAGE_RATIO_NUMBER) * HALF_NUMBER;
+  if (cardRatio > 0 || sideSpace < SIDE_SPACE_IN_PIXELS) {
     top = BAR_SPACE_IN_PIXELS;
     sheetHeight = room(top);
   }
@@ -142,6 +141,7 @@ function applyView(): void {
   const frameTop = isCardLayout ? fitted.top : 0;
   sheet.style.transform = `translate(${pixels(view.left - frameLeft)}, ${pixels(view.top - frameTop)}) scale(${String(view.scale)})`;
   fitButton.disabled = view.scale <= 1;
+  zoomOutButton.disabled = view.scale <= 1;
   title.toggleAttribute('data-away', view.scale > 1);
 }
 
@@ -260,7 +260,7 @@ requiredElement<HTMLButtonElement>('[data-part="game-zoom-in"]').addEventListene
   glideSheet();
   zoomAround(BUTTON_ZOOM_FACTOR_NUMBER, sheetCenter());
 });
-requiredElement<HTMLButtonElement>('[data-part="game-zoom-out"]').addEventListener('click', () => {
+zoomOutButton.addEventListener('click', () => {
   glideSheet();
   zoomAround(1 / BUTTON_ZOOM_FACTOR_NUMBER, sheetCenter());
 });

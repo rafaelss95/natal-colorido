@@ -11,7 +11,7 @@
 - `npm run check:line-endings` checks that tracked text files use LF and end with a newline
 - `npm run check:source` checks TypeScript, markup, CSS, names, language, visitor copy, dependency pins, and the oxlint configuration
 - `npm run check:dead-code` runs knip and fails on a file in `public` or `src/assets` that the site does not use
-- `npm test` runs Vitest and fails under 90% coverage of `source`
+- `npm test` runs Vitest and fails under 90% coverage of `source`. The tests of the book routine sit next to their modules in `book/build` and `book/drawing`
 
 ## Browser tests
 

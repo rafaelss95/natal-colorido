@@ -1,0 +1,230 @@
+import type { BookAssets } from '#build/book-assets.ts';
+import { artUrl, colorVariant, thumbnailUrl } from '#build/book-assets.ts';
+import { castMembers, portraitPlacement } from '#build/cast.ts';
+import { copyHtml, escapeHtml, strongHtml } from '#build/html-text.ts';
+import { levelStarsHtml } from '#build/level-stars.ts';
+import { logoHtml } from '#build/logo.ts';
+import { bookCopy } from '#source/copy.ts';
+import { ebook } from '#source/ebook.ts';
+import { gameDrawings } from '#source/game-library.ts';
+import { starPath } from '#source/star-path.ts';
+
+const ADVENT_CELL_HEIGHT_IN_PIXELS = 118;
+const ADVENT_COLUMN_COUNT = 4;
+const ADVENT_DAY_COUNT = 24;
+const ADVENT_GAP_IN_PIXELS = 12;
+const ADVENT_GRID_LEFT_IN_PIXELS = 64;
+const ADVENT_GRID_SIDE_COUNT = 2;
+const ADVENT_GRID_TOP_IN_PIXELS = 200;
+const ADVENT_NUMBER_BASELINE_IN_PIXELS = 7;
+const ADVENT_NUMBER_INSET_IN_PIXELS = 26;
+const BONUS_PAGE_WIDTH_IN_PIXELS = 720;
+const COVER_STAR_INNER_RATIO = 0.42;
+const INDEX_PAGE_DRAWING_COUNT = 24;
+const bonusViewBox = '0 0 720 1018';
+export const drawingViewBox = '0 0 720 900';
+const certificateTexts = [
+  {
+    className: 'overlay-certificate',
+    column: 360,
+    isCentered: true,
+    row: 420,
+    text: bookCopy.text.bookCertificateTitleFirstLine,
+  },
+  {
+    className: 'overlay-certificate',
+    column: 360,
+    isCentered: true,
+    row: 474,
+    text: bookCopy.text.bookCertificateTitleSecondLine,
+  },
+  {
+    className: 'overlay-subtitle',
+    column: 360,
+    isCentered: true,
+    row: 540,
+    text: bookCopy.text.bookCertificateDedication,
+  },
+  {
+    className: 'overlay-subtitle',
+    column: 360,
+    isCentered: true,
+    row: 652,
+    text: bookCopy.text.bookCertificateReasonFirstLine,
+  },
+  {
+    className: 'overlay-subtitle',
+    column: 360,
+    isCentered: true,
+    row: 686,
+    text: bookCopy.text.bookCertificateReasonSecondLine,
+  },
+  {
+    className: 'overlay-label',
+    column: 215,
+    isCentered: true,
+    row: 872,
+    text: bookCopy.text.bookCertificateDate,
+  },
+  {
+    className: 'overlay-label',
+    column: 505,
+    isCentered: true,
+    row: 872,
+    text: bookCopy.text.bookCertificateSignature,
+  },
+] as const;
+const ownerTexts = [
+  {
+    className: 'overlay-banner',
+    column: 360,
+    isCentered: true,
+    row: 342,
+    text: bookCopy.text.bookOwnerBanner,
+  },
+  {
+    className: 'overlay-label',
+    column: 230,
+    isCentered: false,
+    row: 640,
+    text: bookCopy.text.bookOwnerAge,
+  },
+] as const;
+const adventTexts = [
+  {
+    className: 'overlay-title',
+    column: 360,
+    isCentered: true,
+    row: 118,
+    text: bookCopy.text.bookAdventTitle,
+  },
+  {
+    className: 'overlay-subtitle',
+    column: 360,
+    isCentered: true,
+    row: 166,
+    text: bookCopy.text.bookAdventSubtitle,
+  },
+] as const;
+
+export function adventSheet(assets: BookAssets): string {
+  const cellWidth =
+    (BONUS_PAGE_WIDTH_IN_PIXELS -
+      ADVENT_GRID_LEFT_IN_PIXELS * ADVENT_GRID_SIDE_COUNT -
+      ADVENT_GAP_IN_PIXELS * (ADVENT_COLUMN_COUNT - 1)) /
+    ADVENT_COLUMN_COUNT;
+  const days: string[] = [];
+  for (let index = 0; index < ADVENT_DAY_COUNT; index += 1) {
+    const column = index % ADVENT_COLUMN_COUNT;
+    const row = Math.trunc(index / ADVENT_COLUMN_COUNT);
+    const left =
+      ADVENT_GRID_LEFT_IN_PIXELS +
+      column * (cellWidth + ADVENT_GAP_IN_PIXELS) +
+      ADVENT_NUMBER_INSET_IN_PIXELS;
+    const top =
+      ADVENT_GRID_TOP_IN_PIXELS +
+      row * (ADVENT_CELL_HEIGHT_IN_PIXELS + ADVENT_GAP_IN_PIXELS) +
+      ADVENT_NUMBER_INSET_IN_PIXELS;
+    days.push(
+      overlayText({
+        className: 'overlay-day',
+        column: left.toFixed(1),
+        isCentered: true,
+        row: (top + ADVENT_NUMBER_BASELINE_IN_PIXELS).toFixed(1),
+        text: String(index + 1),
+      }),
+    );
+  }
+  return bonusSheet(
+    artUrl(assets, 'bonus-advent'),
+    [adventTexts.map((text) => overlayText(text)), days].flat(),
+  );
+}
+
+export function castSheet(assets: BookAssets): string {
+  const members = castMembers.map(
+    ({ drawingId, name, role }) =>
+      `<div class="cast-member"><div class="cast-portrait" data-portrait="${drawingId}"><img alt="" src="${artUrl(assets, colorVariant(drawingId))}"></div><p class="cast-name">${escapeHtml(name)}</p><p class="cast-role">${escapeHtml(role)}</p></div>`,
+  );
+  const bookCastTitleHtml = escapeHtml(bookCopy.text.bookCastTitle);
+  const bookCastIntroHtml = escapeHtml(bookCopy.text.bookCastIntro);
+  return `<section class="sheet text-sheet"><h2 class="page-heading">${bookCastTitleHtml}</h2><p class="intro-small">${bookCastIntroHtml}</p><div class="cast-grid">${members.join('')}</div></section>`;
+}
+
+export function castStyles(): string {
+  return castMembers
+    .map((member) => {
+      const { left, top, width } = portraitPlacement(member);
+      return `.cast-portrait[data-portrait="${member.drawingId}"] img { left: ${left}; top: ${top}; width: ${width}; }`;
+    })
+    .join('\n');
+}
+
+export function certificateSheet(assets: BookAssets): string {
+  return bonusSheet(
+    artUrl(assets, 'bonus-certificate'),
+    certificateTexts.map((text) => overlayText(text)),
+  );
+}
+
+export function closingSheet(assets: BookAssets): string {
+  const bookClosingTitleHtml = escapeHtml(bookCopy.text.bookClosingTitle);
+  const bookClosingTextHtml = escapeHtml(bookCopy.text.bookClosingText);
+  const bookClosingHelpHtml = copyHtml(bookCopy.text.bookClosingHelp, {
+    email: strongHtml(ebook.supportEmail),
+  });
+  const bookNameHtml = logoHtml(bookCopy.text.bookName);
+  return `<section class="sheet text-sheet closing"><img alt="" class="closing-art" src="${artUrl(assets, colorVariant('tree-friends'))}"><h2 class="page-heading center">${bookClosingTitleHtml}</h2><p class="intro center">${bookClosingTextHtml}</p><p class="help center">${bookClosingHelpHtml}</p><p class="closing-brand">${bookNameHtml}</p></section>`;
+}
+
+export function coverStarsSvg(stars: ReadonlyArray<CoverStar>): string {
+  const shapes = stars.map(
+    ({ column, radius, row }) =>
+      `<path class="cover-star" d="${starPath(column, row, radius, radius * COVER_STAR_INNER_RATIO)}"/>`,
+  );
+  return `<svg class="cover-stars" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg">${shapes.join('')}<ellipse class="cover-hill" cx="105" cy="330" rx="190" ry="90"/></svg>`;
+}
+
+export function indexSheets(assets: BookAssets): string {
+  const sheets: string[] = [];
+  for (let start = 0; start < gameDrawings.length; start += INDEX_PAGE_DRAWING_COUNT) {
+    const cells = gameDrawings
+      .slice(start, start + INDEX_PAGE_DRAWING_COUNT)
+      .map(
+        ({ id, level, title }, offset) =>
+          `<div class="thumb"><img alt="" src="${thumbnailUrl(assets, id)}"><p><span class="drawing-number">${String(start + offset + 1)}</span>${escapeHtml(title)} ${levelStarsHtml(level, 'level-stars')}</p></div>`,
+      );
+    const heading =
+      start === 0 ? bookCopy.text.bookIndexTitle : bookCopy.text.bookIndexContinuedTitle;
+    sheets.push(
+      `<section class="sheet text-sheet"><h2 class="page-heading">${escapeHtml(heading)}</h2><div class="thumb-grid">${cells.join('')}</div></section>`,
+    );
+  }
+  return sheets.join('');
+}
+
+export function ownerSheet(assets: BookAssets): string {
+  return bonusSheet(
+    artUrl(assets, 'bonus-owner'),
+    ownerTexts.map((text) => overlayText(text)),
+  );
+}
+
+function bonusSheet(artSource: string, texts: ReadonlyArray<string>): string {
+  return `<section class="sheet"><img alt="" class="full-art" src="${artSource}"><svg class="overlay" viewBox="${bonusViewBox}" xmlns="http://www.w3.org/2000/svg">${texts.join('')}</svg></section>`;
+}
+
+function overlayText({ className, column, isCentered, row, text }: OverlayText): string {
+  const anchor = isCentered ? ' text-anchor="middle"' : '';
+  return `<text class="${className}"${anchor} x="${String(column)}" y="${String(row)}">${escapeHtml(text)}</text>`;
+}
+
+type CoverStar = { column: number; radius: number; row: number };
+
+type OverlayText = {
+  className: string;
+  column: number | string;
+  isCentered: boolean;
+  row: number | string;
+  text: string;
+};

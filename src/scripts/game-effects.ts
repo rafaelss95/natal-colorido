@@ -16,6 +16,7 @@ const reducedMotionPreference = globalThis.matchMedia('(prefers-reduced-motion: 
 const confettiTemplate = requiredElement<HTMLTemplateElement>(
   '[data-part="game-confetti-template"]',
 );
+const player = requiredElement<HTMLElement>('[data-part="game-player"]');
 const rippleTemplate = requiredElement<HTMLTemplateElement>('[data-part="game-ripple-template"]');
 const sheet = requiredElement<HTMLElement>('[data-part="game-sheet"]');
 const stage = requiredElement<HTMLElement>('[data-part="game-stage"]');
@@ -52,7 +53,7 @@ export function showConfetti(): void {
     );
     pieces.push(piece);
   }
-  document.body.append(...pieces);
+  player.append(...pieces);
   globalThis.setTimeout(() => {
     for (const piece of pieces) {
       piece.remove();

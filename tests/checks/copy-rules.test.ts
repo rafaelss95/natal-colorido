@@ -67,6 +67,33 @@ test('copy text is not concatenated or interpolated', () => {
   ]);
 });
 
+test('book copy keys count as copy and are checked the same way', () => {
+  const bookCopyText = [
+    'export const copy = {',
+    '  text: {',
+    "    giftHeading: 'Presentes',",
+    '  },',
+    '} as const;',
+    'export const bookCopy = {',
+    '  text: {',
+    "    coverTitle: 'Capa',",
+    "    coverTitleLine: 'Linha',",
+    '  },',
+    '} as const;',
+    '',
+  ].join('\n');
+  const template = ['show(`', '$', '{bookCopy.text.coverTitle} now`);'].join('');
+  const sourceTexts = [
+    file('source/copy.ts', bookCopyText),
+    file('book/build/cover.ts', `show(bookCopy.text.coverTitleLine);\n${template}\n`),
+    file('src/scripts/gift.ts', 'show(copy.text.giftHeading);\nshow(bookCopy.text.backTitle);\n'),
+  ];
+  expect(copyProblems(root, sourceTexts)).toEqual([
+    'book/build/cover.ts:2 composes copy text, use a parameterized source/copy.ts key',
+    'source/copy.ts is missing text key backTitle referenced in src/scripts/gift.ts',
+  ]);
+});
+
 function file(path: string, text: string): SourceTextFixture {
   return { filePath: join(root, path), text };
 }

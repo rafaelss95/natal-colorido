@@ -6,8 +6,8 @@ import { isAstroFile, isCopyFile, isScriptFile, relativePath } from '#source/che
 import { parsedSource, scriptTexts } from '#source/checks/syntax-tree.ts';
 
 const copyKeyPattern = /^[a-z][a-zA-Z0-9]*$/u;
-const copyReferencePattern = /\bcopy\.text\.([A-Za-z_]\w*)/gu;
-const copyTextPrefix = 'copy.text.';
+const copyReferencePattern = /\b(?:bookCopy|copy)\.text\.([A-Za-z_]\w*)/gu;
+const copyTextPrefixes = ['bookCopy.text.', 'copy.text.'] as const;
 const iconCharacterPattern = /[\p{Extended_Pictographic}★☆]/u;
 const skippedConsumerFolders = ['source/checks/', 'tests/'] as const;
 
@@ -27,7 +27,7 @@ export function copyProblems(
     if (!copyKeyPattern.test(key)) {
       problems.push(`source/copy.ts text key ${key} must be English camelCase`);
     }
-    if (!consumerText.includes(`${copyTextPrefix}${key}`) && !isQuotedKey(consumerText, key)) {
+    if (!isReferencedKey(consumerText, key) && !isQuotedKey(consumerText, key)) {
       problems.push(`source/copy.ts has unreferenced text key ${key}`);
     }
   }
@@ -136,7 +136,7 @@ function hasAstroCopyText(value: unknown): boolean {
   }
   if (
     stringProperty(value, 'type') === 'MemberExpression' &&
-    `${astroMemberPath(value)}.`.startsWith(copyTextPrefix)
+    isCopyTextPath(astroMemberPath(value))
   ) {
     return true;
   }
@@ -144,10 +144,7 @@ function hasAstroCopyText(value: unknown): boolean {
 }
 
 function hasScriptCopyText(node: typescript.Node, source: typescript.SourceFile): boolean {
-  if (
-    typescript.isPropertyAccessExpression(node) &&
-    `${node.getText(source)}.`.startsWith(copyTextPrefix)
-  ) {
+  if (typescript.isPropertyAccessExpression(node) && isCopyTextPath(node.getText(source))) {
     return true;
   }
   return typescript.forEachChild(node, (child) => hasScriptCopyText(child, source)) === true;
@@ -166,12 +163,22 @@ function isCopyConsumer(root: string, filePath: string): boolean {
   );
 }
 
+function isCopyTextPath(path: string): boolean {
+  return copyTextPrefixes.some((prefix) => `${path}.`.startsWith(prefix));
+}
+
 function isEmbeddedBlock(value: AstroNode): boolean {
   if (stringProperty(value, 'type') !== 'JSXElement' || !isAstroNode(value.openingElement)) {
     return false;
   }
   const name = stringProperty(value.openingElement.name, 'name').toLowerCase();
   return name === 'script' || name === 'style';
+}
+
+function isReferencedKey(text: string, key: string): boolean {
+  return [...text.matchAll(copyReferencePattern)].some(
+    ([, referencedKey]) => referencedKey === key,
+  );
 }
 
 function isQuotedKey(text: string, key: string): boolean {

@@ -16,6 +16,6 @@ export default defineConfig({
       },
     },
     exclude: ['**/dist/**', '**/node_modules/**'],
-    include: ['tests/**/*.test.ts'],
+    include: ['book/**/*.test.ts', 'tests/**/*.test.ts'],
   },
 });

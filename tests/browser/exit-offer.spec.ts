@@ -7,6 +7,7 @@ import {
   SETTLED_VISIT_IN_MILLISECONDS,
   leaveThroughTop,
   openPage,
+  settleVisit,
 } from '#tests/browser/exit-offer-steps.ts';
 
 const offerTitle = formatCopyText(copy.text.exitOfferTitle, { drawingCount: gameDrawings.length });
@@ -15,7 +16,7 @@ test.skip(({ isMobile }) => isMobile, 'the offer follows a mouse');
 
 test('a desktop visitor leaving through the top sees the game offer once', async ({ page }) => {
   await openPage(page);
-  await page.clock.fastForward(SETTLED_VISIT_IN_MILLISECONDS);
+  await settleVisit(page);
   await leaveThroughTop(page);
   const offer = page.getByRole('dialog', { name: offerTitle });
   await expect(offer).toBeVisible();
@@ -31,7 +32,7 @@ test('a desktop visitor leaving through the top sees the game offer once', async
 
 test('the exit offer leads back to the offer and closes', async ({ page }) => {
   await openPage(page);
-  await page.clock.fastForward(SETTLED_VISIT_IN_MILLISECONDS);
+  await settleVisit(page);
   await leaveThroughTop(page);
   const offer = page.getByRole('dialog', { name: offerTitle });
   await expect(offer.getByRole('link', { name: copy.text.buyShortTitle })).toBeVisible();
@@ -54,14 +55,14 @@ test('a visitor who already went to checkout is not interrupted', async ({ page 
   );
   await page.getByRole('link', { name: copy.text.buyShortTitle }).first().click();
   await expect(page.getByRole('main')).toBeVisible();
-  await page.clock.fastForward(SETTLED_VISIT_IN_MILLISECONDS);
+  await settleVisit(page);
   await leaveThroughTop(page);
   await expect(page.getByRole('dialog', { name: offerTitle })).toBeHidden();
 });
 
 test('the exit offer has no accessibility violations', async ({ page }) => {
   await openPage(page);
-  await page.clock.fastForward(SETTLED_VISIT_IN_MILLISECONDS);
+  await settleVisit(page);
   await leaveThroughTop(page);
   await expect(page.getByRole('dialog', { name: offerTitle })).toBeVisible();
   expect(await accessibilityViolations(page)).toEqual([]);

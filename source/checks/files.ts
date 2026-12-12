@@ -8,6 +8,7 @@ const skippedDirectoryNames = new Set<string>([
   'coverage',
   'dist',
   'node_modules',
+  'out',
   'playwright-report',
   'test-results',
 ]);

@@ -56,6 +56,7 @@ const freeSwatchButtons = [
   ...freeSwatches.querySelectorAll<HTMLButtonElement>('[data-part="game-free-swatch"]'),
 ];
 const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-part="game-mode"]')];
+const modes = requiredElement<HTMLElement>('[data-part="game-modes"]');
 const peekButton = requiredElement<HTMLButtonElement>('[data-part="game-peek-button"]');
 const doneDialog = requiredElement<HTMLDialogElement>('[data-part="game-done"]');
 const doneSummary = requiredElement<HTMLElement>('[data-part="game-done-summary"]');
@@ -485,10 +486,20 @@ function setMode(next: PaintMode): void {
   for (const button of modeButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === next));
   }
+  placeModeThumb();
   drawAll();
   renderSwatches();
   fitSheet();
   refreshSheet();
+}
+
+function placeModeThumb(): void {
+  const pressed = modeButtons.find((button) => button.getAttribute('aria-pressed') === 'true');
+  if (pressed == null) {
+    return;
+  }
+  modes.style.setProperty('--thumb-left', `${String(pressed.offsetLeft)}px`);
+  modes.style.setProperty('--thumb-width', `${String(pressed.offsetWidth)}px`);
 }
 
 function setPeeking(isPeeking: boolean): void {
@@ -719,12 +730,11 @@ requiredElement<HTMLButtonElement>('[data-part="game-back"]').addEventListener('
 fullscreenButton.hidden = !document.fullscreenEnabled;
 fullscreenButton.addEventListener('click', () => {
   const request =
-    document.fullscreenElement == null
-      ? document.documentElement.requestFullscreen()
-      : document.exitFullscreen();
+    document.fullscreenElement == null ? player.requestFullscreen() : document.exitFullscreen();
   request.catch(() => null);
 });
 document.addEventListener('fullscreenchange', updateFullscreen);
+new ResizeObserver(placeModeThumb).observe(modes);
 
 type DrawingData = { palette: ReadonlyArray<PaletteEntry>; regions: ReadonlyArray<RegionData> };
 
