@@ -1,8 +1,23 @@
+const REVEAL_GAP_IN_PIXELS = 16;
 const faqItems = [...document.querySelectorAll<HTMLElement>('[data-part="faq-item"]')];
 const reducedMotion = globalThis.matchMedia("(prefers-reduced-motion: reduce)");
 
 function revealItem(item: HTMLElement): void {
-  item.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "nearest" });
+  const scroller = item.closest<HTMLElement>('[data-part="scroll-root"]');
+  const panel = item.querySelector<HTMLElement>('[data-part="faq-panel"]');
+  const content = panel?.firstElementChild;
+  if (scroller == null || panel == null || content == null) {
+    return;
+  }
+  const scrollerBox = scroller.getBoundingClientRect();
+  const finalBottom = panel.getBoundingClientRect().top + content.scrollHeight;
+  const overflow = finalBottom + REVEAL_GAP_IN_PIXELS - scrollerBox.bottom;
+  const room = item.getBoundingClientRect().top - scrollerBox.top - REVEAL_GAP_IN_PIXELS;
+  const distance = Math.min(overflow, room);
+  if (distance <= 0) {
+    return;
+  }
+  scroller.scrollBy({ behavior: reducedMotion.matches ? "auto" : "smooth", top: distance });
 }
 
 function setFaqItem(item: HTMLElement, isOpen: boolean): void {
@@ -15,13 +30,6 @@ function setFaqItem(item: HTMLElement, isOpen: boolean): void {
 }
 
 for (const item of faqItems) {
-  const panel = item.querySelector<HTMLElement>('[data-part="faq-panel"]');
-  panel?.addEventListener("transitionend", (event) => {
-    if (event.target !== panel || item.dataset.open == null) {
-      return;
-    }
-    revealItem(item);
-  });
   item.querySelector('[data-part="faq-button"]')?.addEventListener("click", () => {
     const isOpen = item.dataset.open == null;
     for (const other of faqItems) {
@@ -30,7 +38,7 @@ for (const item of faqItems) {
       }
       setFaqItem(other, other === item && isOpen);
     }
-    if (isOpen && reducedMotion.matches) {
+    if (isOpen) {
       revealItem(item);
     }
   });

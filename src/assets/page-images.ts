@@ -23,11 +23,11 @@ import treeColor from "#assets/pages/tree-color.webp";
 import treeLine from "#assets/pages/tree.webp";
 import wreathColor from "#assets/pages/wreath-color.webp";
 import wreathLine from "#assets/pages/wreath.webp";
-import cookiesColorSample from "#assets/samples/cookies-color.webp";
+import cookiesLineSample from "#assets/samples/cookies.webp";
 import foxForestLineSample from "#assets/samples/fox-forest.webp";
 import gingerbreadHouseColorSample from "#assets/samples/gingerbread-house-color.webp";
 import gingerbreadHouseLineSample from "#assets/samples/gingerbread-house.webp";
-import polarBearColorSample from "#assets/samples/polar-bear-color.webp";
+import polarBearLineSample from "#assets/samples/polar-bear.webp";
 import sleighColorSample from "#assets/samples/sleigh-color.webp";
 import sleighLineSample from "#assets/samples/sleigh.webp";
 import snowmanFamilyLineSample from "#assets/samples/snowman-family.webp";
@@ -37,9 +37,9 @@ import treeFriendsLineSample from "#assets/samples/tree-friends.webp";
 import { OfferExample, PageImage, SamplePage } from "#source/ebook.ts";
 
 export const offerExampleImages: Readonly<Record<OfferExample, ImageMetadata>> = {
-  [OfferExample.COOKIES]: cookiesColorSample,
+  [OfferExample.COOKIES]: cookiesLineSample,
   [OfferExample.FOX_FOREST]: foxForestLineSample,
-  [OfferExample.POLAR_BEAR]: polarBearColorSample,
+  [OfferExample.POLAR_BEAR]: polarBearLineSample,
   [OfferExample.SLEIGH]: sleighLineSample,
   [OfferExample.SNOWMAN_FAMILY]: snowmanFamilyLineSample,
   [OfferExample.TRAIN]: trainColorSample,

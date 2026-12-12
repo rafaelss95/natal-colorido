@@ -34,12 +34,12 @@ export enum PageImage {
 const BOOK_PAGE_COUNT = 48;
 export const offerExamples = [
   { image: OfferExample.SLEIGH, isColored: false, title: copy.text.pageSleigh },
-  { image: OfferExample.COOKIES, isColored: true, title: copy.text.pageCookies },
+  { image: OfferExample.COOKIES, isColored: false, title: copy.text.pageCookies },
   { image: OfferExample.TREE_FRIENDS, isColored: false, title: copy.text.pageTreeFriends },
-  { image: OfferExample.POLAR_BEAR, isColored: true, title: copy.text.pagePolarBear },
+  { image: OfferExample.POLAR_BEAR, isColored: false, title: copy.text.pagePolarBear },
   { image: OfferExample.SNOWMAN_FAMILY, isColored: false, title: copy.text.pageSnowmanFamily },
-  { image: OfferExample.TRAIN, isColored: true, title: copy.text.pageTrain },
   { image: OfferExample.FOX_FOREST, isColored: false, title: copy.text.pageFoxForest },
+  { image: OfferExample.TRAIN, isColored: true, title: copy.text.pageTrain },
 ] as const satisfies ReadonlyArray<OfferExampleEntry>;
 export const samplePages = [
   { image: SamplePage.SLEIGH, title: copy.text.pageSleigh },
