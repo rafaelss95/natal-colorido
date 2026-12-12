@@ -1,11 +1,16 @@
 ---
 import { getImage } from "astro:assets";
 import posterImage from "#assets/videos/paint-by-number-poster.jpg";
-import Icon from "#components/Icon.astro";
+import BrushIcon from "#components/icons/BrushIcon.astro";
+import PauseIcon from "#components/icons/PauseIcon.astro";
+import PencilLineIcon from "#components/icons/PencilLineIcon.astro";
+import PlayIcon from "#components/icons/PlayIcon.astro";
+import PrinterIcon from "#components/icons/PrinterIcon.astro";
+import ZoomInIcon from "#components/icons/ZoomInIcon.astro";
 import SectionHeading from "#components/SectionHeading.astro";
 import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
 import { copy } from "#source/copy.ts";
-import { IconName, IconSize } from "#source/icons.ts";
+import { IconSize } from "#source/icons.ts";
 
 const VIDEO_HEIGHT_IN_PIXELS = 800;
 const VIDEO_WIDTH_IN_PIXELS = 600;
@@ -16,10 +21,10 @@ const poster = await getImage({
   width: VIDEO_WIDTH_IN_PIXELS,
 });
 const points = [
-  { icon: IconName.PENCIL_LINE, label: copy.text.paintByNumberTap },
-  { icon: IconName.ZOOM_IN, label: copy.text.paintByNumberZoom },
-  { icon: IconName.BRUSH, label: copy.text.paintByNumberFree },
-  { icon: IconName.PRINTER, label: copy.text.paintByNumberPaper },
+  { icon: PencilLineIcon, label: copy.text.paintByNumberTap },
+  { icon: ZoomInIcon, label: copy.text.paintByNumberZoom },
+  { icon: BrushIcon, label: copy.text.paintByNumberFree },
+  { icon: PrinterIcon, label: copy.text.paintByNumberPaper },
 ];
 ---
 <section class="section-end">
@@ -57,10 +62,10 @@ const points = [
           type="button"
         >
           <span class="video-toggle-pause">
-            <Icon name={IconName.PAUSE} size={IconSize.LARGE} />
+            <PauseIcon size={IconSize.LARGE} />
           </span>
           <span class="video-toggle-play">
-            <Icon name={IconName.PLAY} size={IconSize.LARGE} />
+            <PlayIcon size={IconSize.LARGE} />
           </span>
         </button>
       </div>
@@ -69,7 +74,7 @@ const points = [
       {points.map((point) => (
         <li class="paint-point">
           <span class="paint-point-icon">
-            <Icon name={point.icon} size={IconSize.EXTRA_LARGE} />
+            <point.icon size={IconSize.EXTRA_LARGE} />
           </span>
           {point.label}
         </li>

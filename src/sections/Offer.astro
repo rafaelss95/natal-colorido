@@ -5,7 +5,11 @@ import CompareAtPrice from "#components/CompareAtPrice.astro";
 import DiscountSeal from "#components/DiscountSeal.astro";
 import EbookCover from "#components/EbookCover.astro";
 import GiftLink from "#components/GiftLink.astro";
-import Icon from "#components/Icon.astro";
+import AwardIcon from "#components/icons/AwardIcon.astro";
+import BookOpenIcon from "#components/icons/BookOpenIcon.astro";
+import CalendarIcon from "#components/icons/CalendarIcon.astro";
+import GiftIcon from "#components/icons/GiftIcon.astro";
+import PaletteIcon from "#components/icons/PaletteIcon.astro";
 import OfferCountdown from "#components/OfferCountdown.astro";
 import PaperCard from "#components/PaperCard.astro";
 import Pending from "#components/Pending.astro";
@@ -21,7 +25,7 @@ import { ButtonVariant } from "#source/button-variant.ts";
 import { ButtonWidth } from "#source/button-width.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
 import { ebook, offerExamples } from "#source/ebook.ts";
-import { IconName, IconSize } from "#source/icons.ts";
+import { IconSize } from "#source/icons.ts";
 import type { IncludedItem } from "#source/included-tag.ts";
 import { IncludedTag } from "#source/included-tag.ts";
 import { offerPhases, phaseTexts } from "#source/price-phase.ts";
@@ -31,29 +35,29 @@ import { Image } from "astro:assets";
 const THUMB_WIDTH_IN_PIXELS = 160;
 const includedItems = [
   {
-    icon: IconName.BOOK_OPEN,
+    icon: BookOpenIcon,
     label: formatCopyText(copy.text.includedPages, {
       count: ebook.pageCount ?? 0,
     }),
     tag: IncludedTag.INCLUDED,
   },
   {
-    icon: IconName.CALENDAR,
+    icon: CalendarIcon,
     label: copy.text.includedAdvent,
     tag: IncludedTag.INCLUDED,
   },
   {
-    icon: IconName.AWARD,
+    icon: AwardIcon,
     label: copy.text.includedCertificate,
     tag: IncludedTag.INCLUDED,
   },
   {
-    icon: IconName.PALETTE,
+    icon: PaletteIcon,
     label: copy.text.includedColorIdeas,
     tag: IncludedTag.INCLUDED,
   },
   {
-    icon: IconName.GIFT,
+    icon: GiftIcon,
     label: copy.text.includedPaintByNumber,
     tag: IncludedTag.BONUS,
   },
@@ -168,7 +172,7 @@ const slides = [
             {includedItems.map((item) => (
               <li class="included-item">
                 <span class="included-icon">
-                  <Icon name={item.icon} size={IconSize.LARGE} />
+                  <item.icon size={IconSize.LARGE} />
                 </span>
                 <span class="included-label">{item.label}</span>
                 <span class="included-tag" data-tag={item.tag}>
@@ -313,7 +317,7 @@ const slides = [
 
     @media (--desktop-screen) {
       column-gap: 2.5rem;
-      grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 29rem) minmax(0, 1fr);
       row-gap: 1.5rem;
     }
   }
@@ -350,6 +354,11 @@ const slides = [
     width: 100%;
   }
 
+  .offer-slide-cover:not([hidden]) {
+    align-content: center;
+    display: grid;
+  }
+
   .offer-slide[data-entering] {
     animation: fade-in 0.25s var(--ease-out);
     z-index: 1;
@@ -364,11 +373,19 @@ const slides = [
   }
 
   .offer-stage-inner {
-    aspect-ratio: 3 / 4;
     border-radius: 0.875rem;
     display: grid;
     isolation: isolate;
     overflow: hidden;
+
+    @media (--below-desktop-screen) {
+      aspect-ratio: 3 / 4;
+    }
+
+    @media (--desktop-screen) {
+      flex-grow: 1;
+      min-height: 0;
+    }
   }
 
   .offer-thumb {

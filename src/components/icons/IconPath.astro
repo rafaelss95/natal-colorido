@@ -1,37 +1,31 @@
 ---
-import { IconSize, iconMarkup } from "#source/icons.ts";
-import type { IconName } from "#source/icons.ts";
+import { IconSize } from "#source/icons.ts";
 
 type Props = {
-  isGold?: boolean;
-  label?: string;
-  name: IconName;
+  path: string;
   size?: IconSize;
   strokeWidth?: number;
 };
 
 const DEFAULT_STROKE_WIDTH_IN_PIXELS = 2;
 const {
-  isGold = false,
-  label,
-  name,
+  path,
   size = IconSize.MEDIUM,
   strokeWidth = DEFAULT_STROKE_WIDTH_IN_PIXELS,
 } = Astro.props;
 ---
 <svg
-  aria-hidden={label ? undefined : "true"}
-  aria-label={label}
-  class:list={["icon", `icon-${size}`, { "icon-gold": isGold }]}
+  aria-hidden="true"
+  class:list={["icon", `icon-${size}`]}
   fill="none"
-  role={label ? "img" : undefined}
-  set:html={iconMarkup[name]}
   stroke="currentColor"
   stroke-linecap="round"
   stroke-linejoin="round"
   stroke-width={strokeWidth}
   viewBox="0 0 24 24"
-/>
+>
+  <path d={path} />
+</svg>
 <style>
   .icon {
     flex-shrink: 0;
@@ -60,9 +54,5 @@ const {
   .icon-20 {
     height: 1.25rem;
     width: 1.25rem;
-  }
-
-  .icon-gold {
-    color: var(--gold);
   }
 </style>

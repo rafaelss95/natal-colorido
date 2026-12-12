@@ -1,12 +1,12 @@
 ---
 import FeatureCard from "#components/FeatureCard.astro";
-import Icon from "#components/Icon.astro";
+import CheckIcon from "#components/icons/CheckIcon.astro";
 import SectionHeading from "#components/SectionHeading.astro";
 import { Image } from "astro:assets";
 import tablePhoto from "#assets/photos/table-coloring.jpg";
 import { copy } from "#source/copy.ts";
 import { FeatureCardLayout } from "#source/feature-card-layout.ts";
-import { IconName, IconSize } from "#source/icons.ts";
+import { IconSize } from "#source/icons.ts";
 
 const CHECK_STROKE_WIDTH_IN_PIXELS = 2.75;
 const PHOTO_QUALITY_PERCENT = 70;
@@ -53,8 +53,7 @@ const benefits = [
             title={benefit.title}
           >
             <span class="benefit-mark" slot="visual">
-              <Icon
-                name={IconName.CHECK}
+              <CheckIcon
                 size={IconSize.MEDIUM}
                 strokeWidth={CHECK_STROKE_WIDTH_IN_PIXELS}
               />

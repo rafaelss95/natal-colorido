@@ -1,8 +1,8 @@
 ---
-import Icon from "#components/Icon.astro";
+import ArrowLeftIcon from "#components/icons/ArrowLeftIcon.astro";
 import { copy } from "#source/copy.ts";
 import { ebook } from "#source/ebook.ts";
-import { IconName, IconSize } from "#source/icons.ts";
+import { IconSize } from "#source/icons.ts";
 import {
   isSessionReplayActive,
   sessionReplay,
@@ -35,7 +35,7 @@ const topics = [
 <section class="section">
   <div class="container privacy">
     <a class="privacy-back" href="/">
-      <Icon name={IconName.ARROW_LEFT} size={IconSize.MEDIUM} />
+      <ArrowLeftIcon size={IconSize.MEDIUM} />
       {copy.text.privacyBackLabel}
     </a>
     <div class="privacy-heading">
@@ -59,7 +59,7 @@ const topics = [
     </div>
     <p class="privacy-updated">{copy.text.privacyUpdated}</p>
     <a class="privacy-back" href="/">
-      <Icon name={IconName.ARROW_LEFT} size={IconSize.MEDIUM} />
+      <ArrowLeftIcon size={IconSize.MEDIUM} />
       {copy.text.privacyBackLabel}
     </a>
   </div>

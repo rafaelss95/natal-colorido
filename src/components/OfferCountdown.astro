@@ -1,8 +1,8 @@
 ---
-import Icon from "#components/Icon.astro";
+import TimerIcon from "#components/icons/TimerIcon.astro";
 import PhaseContent from "#components/PhaseContent.astro";
 import { copy } from "#source/copy.ts";
-import { IconName, IconSize } from "#source/icons.ts";
+import { IconSize } from "#source/icons.ts";
 import { offerPhases } from "#source/price-phase.ts";
 
 const units = [
@@ -16,7 +16,7 @@ const units = [
   <span class="countdown" data-part="countdown">
     <span class="countdown-label">
       <span class="countdown-icon">
-        <Icon name={IconName.TIMER} size={IconSize.MEDIUM} />
+        <TimerIcon size={IconSize.MEDIUM} />
       </span>
       {copy.text.countdownLabel}
     </span>

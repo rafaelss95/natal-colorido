@@ -1,6 +1,6 @@
 ---
-import Icon from "#components/Icon.astro";
-import { IconName, IconSize } from "#source/icons.ts";
+import ChevronDownIcon from "#components/icons/ChevronDownIcon.astro";
+import { IconSize } from "#source/icons.ts";
 import { slug } from "#source/slug.ts";
 
 type Props = {
@@ -24,7 +24,7 @@ const answerId = `faq-${slug(question)}-answer`;
     >
       <span>{question}</span>
       <span class="faq-chevron">
-        <Icon name={IconName.CHEVRON_DOWN} size={IconSize.EXTRA_LARGE} />
+        <ChevronDownIcon size={IconSize.EXTRA_LARGE} />
       </span>
     </button>
   </h3>

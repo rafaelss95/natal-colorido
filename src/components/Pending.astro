@@ -1,10 +1,10 @@
 ---
-import Icon from "#components/Icon.astro";
+import PencilLineIcon from "#components/icons/PencilLineIcon.astro";
 import { copy } from "#source/copy.ts";
-import { IconName, IconSize } from "#source/icons.ts";
+import { IconSize } from "#source/icons.ts";
 ---
 <mark class="pending">
-  <Icon name={IconName.PENCIL_LINE} size={IconSize.EXTRA_SMALL} />
+  <PencilLineIcon size={IconSize.EXTRA_SMALL} />
   <span>
     {copy.text.pendingPrefix} <slot />
   </span>

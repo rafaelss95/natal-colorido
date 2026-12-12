@@ -1,0 +1,10 @@
+---
+import IconPath from "#components/icons/IconPath.astro";
+import type { IconProps } from "#source/icons.ts";
+
+type Props = IconProps;
+---
+<IconPath
+  path="M4 8h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1ZM12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"
+  {...Astro.props}
+/>

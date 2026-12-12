@@ -1,11 +1,12 @@
 ---
 import { Image } from "astro:assets";
-import Icon from "#components/Icon.astro";
+import CloseIcon from "#components/icons/CloseIcon.astro";
+import DownloadIcon from "#components/icons/DownloadIcon.astro";
 import { pageImages } from "#assets/page-images.ts";
 import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
 import { PageImage, ebook } from "#source/ebook.ts";
-import { IconName, IconSize } from "#source/icons.ts";
+import { IconSize } from "#source/icons.ts";
 
 const text = formatCopyText(copy.text.exitOfferText, {
   pageCount: ebook.pageCount ?? 0,
@@ -43,7 +44,7 @@ const text = formatCopyText(copy.text.exitOfferText, {
           download={copy.text.freePageFileName}
           href="/free-page.pdf"
         >
-          <Icon name={IconName.DOWNLOAD} size={IconSize.MEDIUM} />
+          <DownloadIcon size={IconSize.MEDIUM} />
           {copy.text.freePageLabel}
         </a>
         <a class="exit-offer-book" data-part="exit-offer-book" href="/#oferta">
@@ -59,7 +60,7 @@ const text = formatCopyText(copy.text.exitOfferText, {
       title={copy.text.exitOfferCloseLabel}
       type="button"
     >
-      <Icon name={IconName.CLOSE} size={IconSize.LARGE} />
+      <CloseIcon size={IconSize.LARGE} />
     </button>
   </div>
 </dialog>

@@ -1,4 +1,4 @@
-import type { IconName } from "#source/icons.ts";
+import type { IconComponent } from "#source/icons.ts";
 
 export enum IncludedTag {
   BONUS = "bonus",
@@ -6,7 +6,7 @@ export enum IncludedTag {
 }
 
 export type IncludedItem = {
-  icon: IconName;
+  icon: IconComponent;
   label: string;
   tag: IncludedTag;
 };

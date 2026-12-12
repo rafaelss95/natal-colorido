@@ -6,12 +6,13 @@ import geistLatinUrl from "@fontsource-variable/geist/files/geist-latin-wght-nor
 import "#styles/main.css";
 import BuyButton from "#components/BuyButton.astro";
 import ExitOffer from "#components/ExitOffer.astro";
-import Icon from "#components/Icon.astro";
+import MoonIcon from "#components/icons/MoonIcon.astro";
+import SunIcon from "#components/icons/SunIcon.astro";
 import Logo from "#components/Logo.astro";
 import { ButtonVariant } from "#source/button-variant.ts";
 import { ButtonWidth } from "#source/button-width.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
-import { IconName, IconSize } from "#source/icons.ts";
+import { IconSize } from "#source/icons.ts";
 import { pricePhaseOn } from "#source/price-phase.ts";
 import { sessionReplay, sessionReplayOptions } from "#source/session-replay.ts";
 import { siteAddress } from "#source/site-address.ts";
@@ -193,10 +194,10 @@ const navigationItems = [
             >
               <span class="theme-icons">
                 <span class="theme-icon theme-icon-moon">
-                  <Icon name={IconName.MOON} size={IconSize.LARGE} />
+                  <MoonIcon size={IconSize.LARGE} />
                 </span>
                 <span class="theme-icon theme-icon-sun">
-                  <Icon name={IconName.SUN} size={IconSize.LARGE} />
+                  <SunIcon size={IconSize.LARGE} />
                 </span>
               </span>
             </button>

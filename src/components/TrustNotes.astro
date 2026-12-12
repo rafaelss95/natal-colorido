@@ -1,18 +1,19 @@
 ---
-import Icon from "#components/Icon.astro";
+import MailCheckIcon from "#components/icons/MailCheckIcon.astro";
+import ShieldCheckIcon from "#components/icons/ShieldCheckIcon.astro";
 import { copy } from "#source/copy.ts";
-import { IconName, IconSize } from "#source/icons.ts";
+import { IconSize } from "#source/icons.ts";
 
 const notes = [
-  { icon: IconName.SHIELD_CHECK, text: copy.text.guaranteeNote },
-  { icon: IconName.MAIL_CHECK, text: copy.text.paymentNote },
+  { icon: ShieldCheckIcon, text: copy.text.guaranteeNote },
+  { icon: MailCheckIcon, text: copy.text.paymentNote },
 ];
 ---
 <ul class="trust-notes">
   {notes.map((note) => (
     <li class="trust-note">
       <span class="trust-icon">
-        <Icon name={note.icon} size={IconSize.MEDIUM} />
+        <note.icon size={IconSize.MEDIUM} />
       </span>
       {note.text}
     </li>

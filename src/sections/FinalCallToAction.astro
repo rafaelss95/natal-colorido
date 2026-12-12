@@ -2,7 +2,10 @@
 import { pageImages } from "#assets/page-images.ts";
 import BuyButton from "#components/BuyButton.astro";
 import FloatCard from "#components/FloatCard.astro";
-import Icon from "#components/Icon.astro";
+import DownloadIcon from "#components/icons/DownloadIcon.astro";
+import LinkIcon from "#components/icons/LinkIcon.astro";
+import PencilLineIcon from "#components/icons/PencilLineIcon.astro";
+import ShoppingBagIcon from "#components/icons/ShoppingBagIcon.astro";
 import PhaseText from "#components/PhaseText.astro";
 import Price from "#components/Price.astro";
 import SectionHeading from "#components/SectionHeading.astro";
@@ -13,7 +16,7 @@ import { copy, formatCopyText } from "#source/copy.ts";
 import { PageImage } from "#source/ebook.ts";
 import { FloatCardVariant } from "#source/float-card-variant.ts";
 import { HeadingSize } from "#source/heading-size.ts";
-import { IconName, IconSize } from "#source/icons.ts";
+import { IconSize } from "#source/icons.ts";
 import { phaseTexts } from "#source/price-phase.ts";
 import { PriceSize } from "#source/price-size.ts";
 import { starPath } from "#source/star-path.ts";
@@ -33,9 +36,9 @@ familyShareUrl.searchParams.set(
   formatCopyText(copy.text.shareMessage, { url: Astro.site?.href ?? "" }),
 );
 const flowSteps = [
-  { icon: IconName.SHOPPING_BAG, label: copy.text.finalFlowGet },
-  { icon: IconName.DOWNLOAD, label: copy.text.finalFlowDownload },
-  { icon: IconName.PENCIL_LINE, label: copy.text.finalFlowPaint },
+  { icon: ShoppingBagIcon, label: copy.text.finalFlowGet },
+  { icon: DownloadIcon, label: copy.text.finalFlowDownload },
+  { icon: PencilLineIcon, label: copy.text.finalFlowPaint },
 ];
 ---
 <section class="final-section">
@@ -79,7 +82,7 @@ const flowSteps = [
               {flowSteps.map((step) => (
                 <li class="final-flow-step">
                   <span class="final-flow-icon">
-                    <Icon name={step.icon} size={IconSize.MEDIUM} />
+                    <step.icon size={IconSize.MEDIUM} />
                   </span>
                   {step.label}
                 </li>
@@ -128,7 +131,7 @@ const flowSteps = [
                   data-tooltip-feedback={copy.text.shareCopied}
                   type="button"
                 >
-                  <Icon name={IconName.LINK} size={IconSize.LARGE} />
+                  <LinkIcon size={IconSize.LARGE} />
                 </button>
               </div>
               <span

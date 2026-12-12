@@ -1,11 +1,18 @@
 ---
 import FeatureCard from "#components/FeatureCard.astro";
-import Icon from "#components/Icon.astro";
+import CheckIcon from "#components/icons/CheckIcon.astro";
+import DownloadIcon from "#components/icons/DownloadIcon.astro";
+import FileTextIcon from "#components/icons/FileTextIcon.astro";
+import PrinterIcon from "#components/icons/PrinterIcon.astro";
+import ShieldCheckIcon from "#components/icons/ShieldCheckIcon.astro";
+import ShoppingBagIcon from "#components/icons/ShoppingBagIcon.astro";
+import SparklesIcon from "#components/icons/SparklesIcon.astro";
+import TabletIcon from "#components/icons/TabletIcon.astro";
 import SectionHeading from "#components/SectionHeading.astro";
 import { copy, formatCopyText } from "#source/copy.ts";
 import { ebook } from "#source/ebook.ts";
 import { FeatureCardLayout } from "#source/feature-card-layout.ts";
-import { IconName, IconSize } from "#source/icons.ts";
+import { IconSize } from "#source/icons.ts";
 
 const pageCountDetail =
   ebook.pageCount == null
@@ -14,29 +21,29 @@ const pageCountDetail =
 const steps = [
   {
     detail: copy.text.stepChooseDetail,
-    detailIcon: IconName.SHIELD_CHECK,
-    icon: IconName.SHOPPING_BAG,
+    detailIcon: ShieldCheckIcon,
+    icon: ShoppingBagIcon,
     text: copy.text.stepChooseText,
     title: copy.text.stepChooseTitle,
   },
   {
     detail: pageCountDetail,
-    detailIcon: IconName.FILE_TEXT,
-    icon: IconName.DOWNLOAD,
+    detailIcon: FileTextIcon,
+    icon: DownloadIcon,
     text: copy.text.stepDownloadText,
     title: copy.text.stepDownloadTitle,
   },
   {
     detail: copy.text.stepPrintDetail,
-    detailIcon: IconName.CHECK,
-    icon: IconName.PRINTER,
+    detailIcon: CheckIcon,
+    icon: PrinterIcon,
     text: copy.text.stepPrintText,
     title: copy.text.stepPrintTitle,
   },
   {
     detail: copy.text.stepScreenDetail,
-    detailIcon: IconName.SPARKLES,
-    icon: IconName.TABLET,
+    detailIcon: SparklesIcon,
+    icon: TabletIcon,
     text: copy.text.stepScreenText,
     title: copy.text.stepScreenTitle,
   },
@@ -61,14 +68,14 @@ const steps = [
         >
           <div class="step-head" slot="visual">
             <span class="step-icon">
-              <Icon name={step.icon} size={IconSize.EXTRA_LARGE} />
+              <step.icon size={IconSize.EXTRA_LARGE} />
             </span>
             <span class="step-number">
               {formatCopyText(copy.text.stepLabel, { number: index + 1 })}
             </span>
           </div>
           <span class="step-detail" slot="detail">
-            <Icon name={step.detailIcon} size={IconSize.SMALL} />
+            <step.detailIcon size={IconSize.SMALL} />
             {step.detail}
           </span>
         </FeatureCard>

@@ -1,12 +1,12 @@
 ---
-import Icon from "#components/Icon.astro";
+import ArrowRightIcon from "#components/icons/ArrowRightIcon.astro";
 import Price from "#components/Price.astro";
 import { ButtonVariant } from "#source/button-variant.ts";
 import { ButtonWidth } from "#source/button-width.ts";
 import { buyHref } from "#source/checkout-link.ts";
 import { copy } from "#source/copy.ts";
 import { ebook } from "#source/ebook.ts";
-import { IconName, IconSize } from "#source/icons.ts";
+import { IconSize } from "#source/icons.ts";
 import { PriceSize } from "#source/price-size.ts";
 
 type Props = {
@@ -33,7 +33,7 @@ const href = buyHref(ebook.checkoutUrl);
       </span>
     </span>
     <span class="buy-arrow">
-      <Icon name={IconName.ARROW_RIGHT} size={IconSize.EXTRA_LARGE} />
+      <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
     </span>
   </a>
 )}
@@ -45,7 +45,7 @@ const href = buyHref(ebook.checkoutUrl);
   >
     <span class="buy-label">{label}</span>
     <span class="buy-arrow">
-      <Icon name={IconName.ARROW_RIGHT} size={IconSize.LARGE} />
+      <ArrowRightIcon size={IconSize.LARGE} />
     </span>
   </a>
 )}
@@ -64,7 +64,7 @@ const href = buyHref(ebook.checkoutUrl);
       <span class="buy-title">{copy.text.buyFullTitle}</span>
     </span>
     <span class="buy-arrow">
-      <Icon name={IconName.ARROW_RIGHT} size={IconSize.EXTRA_LARGE} />
+      <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
     </span>
   </a>
 )}
