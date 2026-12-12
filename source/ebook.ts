@@ -46,25 +46,19 @@ export const samplePages = [
 ] as const satisfies ReadonlyArray<SamplePageEntry>;
 
 export const ebook: Ebook = {
-  accessPeriod: copy.text.accessPeriod,
   checkoutUrl: 'https://pay.kirvano.com/',
-  deliveryMethod: copy.text.deliveryMethod,
   offerPriceInCents: 1497,
   pageCount: BOOK_PAGE_COUNT,
   paymentMethods: copy.text.paymentMethods,
-  printSize: copy.text.printSize,
   regularPriceInCents: 1990,
   supportEmail: 'contato@natalcolorido.com.br',
 };
 
 export type Ebook = {
-  accessPeriod: string | null;
   checkoutUrl: string | null;
-  deliveryMethod: string | null;
   offerPriceInCents: number;
   pageCount: number | null;
   paymentMethods: string | null;
-  printSize: string | null;
   regularPriceInCents: number;
   supportEmail: string;
 };

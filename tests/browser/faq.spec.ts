@@ -13,12 +13,3 @@ test('one question opens at a time', async ({ page }) => {
   await expect(delivery).toHaveAttribute('aria-expanded', 'true');
   await expect(price).toHaveAttribute('aria-expanded', 'false');
 });
-
-test('the book details open from the questions', async ({ page }) => {
-  await page.goto('/');
-  const details = page.getByRole('button', { name: copy.text.detailsSummary });
-  await details.scrollIntoViewIfNeeded();
-  await details.click();
-  await expect(details).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.getByText(copy.text.detailAccess, { exact: true })).toBeInViewport();
-});
