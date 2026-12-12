@@ -269,13 +269,16 @@ const href = buyHref(ebook.checkoutUrl);
   }
 
   .buy-width-full {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     width: 100%;
   }
 
   .buy-width-full-on-phone {
+    grid-template-columns: 1fr auto 1fr;
+
     @media (--phone-screen) {
-      display: flex;
+      display: grid;
       width: 100%;
     }
 

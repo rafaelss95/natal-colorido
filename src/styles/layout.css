@@ -16,6 +16,16 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: none;
+
+  @media (--touch-screen) {
+    scrollbar-width: none;
+  }
+}
+
+.page-scroller::-webkit-scrollbar {
+  @media (--touch-screen) {
+    display: none;
+  }
 }
 
 .page-scroller::-webkit-scrollbar-track {

@@ -2,6 +2,7 @@
 import { gameFiles } from '#assets/game-files';
 import DrawingCard from '#components/DrawingCard.astro';
 import LevelStars from '#components/LevelStars.astro';
+import PageScrollIndicator from '#components/PageScrollIndicator.astro';
 import SegmentedControl from '#components/SegmentedControl.astro';
 import SiteFooter from '#components/SiteFooter.astro';
 import ArrowRightIcon from '#components/icons/ArrowRightIcon.astro';
@@ -29,6 +30,7 @@ const filterModes = [
 ] as const;
 ---
 <div class="drawings page-scroller" data-part="game-drawings">
+  <PageScrollIndicator />
   <section aria-labelledby="game-title" class="container drawings-inner">
     <div class="drawings-heading">
       <div class="drawings-title-row">

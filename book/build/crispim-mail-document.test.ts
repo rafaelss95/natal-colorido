@@ -10,8 +10,10 @@ import { escapeHtml } from '#build/html-text';
 import { certificatePoses } from '#build/nice-list-certificate';
 import { bookCopy } from '#source/copy';
 
-const FIRST_NUMBERED_PAGE_NUMBER = 2;
-const KIT_PAGE_COUNT = 11;
+const COVER_CARD_COUNT = 3;
+const FIRST_NUMBERED_PAGE_NUMBER = 3;
+const KIT_PAGE_COUNT = 12;
+const coverEndPattern = /(?<=<\/section>)(?=<section class="sheet text-sheet">)/u;
 const assets = {
   artFolder: '/book/art',
   colorPoseFolder: '/work/poses',
@@ -38,9 +40,13 @@ const rejectedPoses = [
   'rubi-08',
 ] as const;
 
-test('prints the intro and then the numbered pieces, with the gift card last', () => {
-  const html = crispimMailDocument(assets);
-  expect(html.match(/<section class="sheet/gu)).toHaveLength(KIT_PAGE_COUNT);
+test('prints the cover, the intro and then the numbered pieces, with the gift card last', () => {
+  const [cover = '', html = ''] = crispimMailDocument(assets).split(coverEndPattern);
+  const crispimMailNameHtml = escapeHtml(bookCopy.text.crispimMailName);
+  expect(cover).toContain(`<title>${crispimMailNameHtml}</title>`);
+  expect(cover).toContain('<section class="sheet cover">');
+  expect(cover.match(/<section class="sheet kit-page">/gu)).toHaveLength(COVER_CARD_COUNT);
+  expect(html.match(/<section class="sheet/gu)).toHaveLength(KIT_PAGE_COUNT - 1);
   const pageNumbers = Array.from(
     html.matchAll(/<span class="page-number">(?<number>\d+)<\/span>/gu),
     (match) => Number(match.groups?.number),
@@ -53,9 +59,7 @@ test('prints the intro and then the numbered pieces, with the gift card last', (
     (match) => match.groups?.title,
   );
   expect(titles).toEqual(pageTitles.map((title) => escapeHtml(title)));
-  const crispimMailNameHtml = escapeHtml(bookCopy.text.crispimMailName);
-  expect(html).toContain(`<title>${crispimMailNameHtml}</title>`);
-  expect(html).toContain('.cast-portrait[data-portrait="teddy"] img');
+  expect(cover).toContain('.cast-portrait[data-portrait="teddy"] img');
 });
 
 test('draws the characters only from the poses the owner approved', () => {

@@ -229,6 +229,25 @@
   line-height: 1;
 }
 
+.cover-page {
+  height: calc(297mm * var(--cover-page-scale));
+  overflow: hidden;
+}
+
+.cover-page-sheet {
+  color: var(--ink);
+  transform: scale(var(--cover-page-scale));
+  transform-origin: 0 0;
+}
+
+.cover-page.cover-card-center {
+  --cover-page-scale: 0.4;
+}
+
+.cover-page:not(.cover-card-center) {
+  --cover-page-scale: 0.3238;
+}
+
 .cut-frame {
   border: 0.3mm dashed var(--cut-line);
 }

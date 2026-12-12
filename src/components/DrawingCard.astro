@@ -25,8 +25,9 @@ const {
   part,
 } = Astro.props;
 const art = { colorImage, image, imagePart, imageSizing };
+const hasDetails = Astro.slots.has('details');
 ---
-<PaperCard caption={caption} element={element} part={part}>
+<PaperCard isFullBleed caption={caption} element={element} part={part}>
   {element === PaperCardElement.BUTTON && (
     <span class="drawing-card-art">
       <DrawingArt {...art} />
@@ -39,7 +40,7 @@ const art = { colorImage, image, imagePart, imageSizing };
       <slot />
     </div>
   )}
-  <slot name="details" slot="details" />
+  {hasDetails && <slot name="details" slot="details" />}
 </PaperCard>
 <style>
   .drawing-card-art {

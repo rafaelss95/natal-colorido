@@ -1,6 +1,7 @@
 ---
 import BuyButton from '#components/BuyButton.astro';
 import ExitOffer from '#components/ExitOffer.astro';
+import PageScrollIndicator from '#components/PageScrollIndicator.astro';
 import SiteFooter from '#components/SiteFooter.astro';
 import SiteHeader from '#components/SiteHeader.astro';
 import ThemeToggle from '#components/ThemeToggle.astro';
@@ -144,6 +145,7 @@ const navigationItems = [
     ))}
   </nav>
   <div class="page-scroller scroller" data-part="scroll-root">
+    <PageScrollIndicator />
     <main id="content" tabindex="-1">
       <slot />
     </main>

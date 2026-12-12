@@ -13,3 +13,7 @@ export function setText(element: HTMLElement, text: string): boolean {
   element.textContent = text;
   return true;
 }
+
+export function pixels(value: number): string {
+  return `${String(value)}px`;
+}

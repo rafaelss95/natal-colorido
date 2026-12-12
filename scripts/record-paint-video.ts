@@ -34,14 +34,33 @@ const posterPath = 'src/assets/videos/paint-by-number-poster.jpg';
 const videoPath = 'public/videos/paint-by-number.mp4';
 const zoomPassThroughStyle = '[data-part="game-zoom"] { pointer-events: none; }';
 
-async function advanceFrame(page: Page): Promise<void> {
+async function advanceFrame(page: Page, frame: number): Promise<void> {
   await page.clock.runFor(FRAME_DURATION_IN_MILLISECONDS);
-  await page.evaluate((step) => {
+  await page.evaluate(
+    ({ step, time }) => {
+      const clock = globalThis as AnimationClock;
+      clock.animationStarts ??= new WeakMap();
+      for (const animation of document.getAnimations()) {
+        animation.pause();
+        const startTime = clock.animationStarts.get(animation) ?? time;
+        clock.animationStarts.set(animation, startTime);
+        animation.currentTime = time - startTime + step;
+      }
+    },
+    { step: FRAME_DURATION_IN_MILLISECONDS, time: frame * FRAME_DURATION_IN_MILLISECONDS },
+  );
+}
+
+async function settleAnimations(page: Page): Promise<void> {
+  await page.evaluate(() => {
     for (const animation of document.getAnimations()) {
-      animation.pause();
-      animation.currentTime = Number(animation.currentTime ?? 0) + step;
+      if (animation.effect?.getComputedTiming().endTime === Number.POSITIVE_INFINITY) {
+        animation.cancel();
+        continue;
+      }
+      animation.finish();
     }
-  }, FRAME_DURATION_IN_MILLISECONDS);
+  });
 }
 
 function encodeVideo(frameFolder: string, frameCount: number): void {
@@ -69,7 +88,7 @@ function encodeVideo(frameFolder: string, frameCount: number): void {
 async function film(recording: Recording, durationInMilliseconds: number): Promise<void> {
   const frameCount = Math.round(durationInMilliseconds / FRAME_DURATION_IN_MILLISECONDS);
   for (let frame = 0; frame < frameCount; frame += 1) {
-    await advanceFrame(recording.page);
+    await advanceFrame(recording.page, recording.frameCount);
     await recording.page.screenshot({
       path: join(
         recording.frameFolder,
@@ -123,6 +142,7 @@ async function record(address: string): Promise<void> {
     await page.locator('[data-part="game-fullscreen"]').tap();
     await page.clock.runFor(LOAD_WAIT_IN_MILLISECONDS);
     await page.addStyleTag({ content: zoomPassThroughStyle });
+    await settleAnimations(page);
     const recording = { frameCount: 0, frameFolder, page };
     await film(recording, OPENING_HOLD_IN_MILLISECONDS);
     await paintDrawing(recording);
@@ -158,5 +178,9 @@ try {
 } finally {
   server.stop();
 }
+
+type AnimationClock = typeof globalThis & AnimationStarts;
+
+type AnimationStarts = { animationStarts?: WeakMap<Animation, number> };
 
 type Recording = { frameCount: number; frameFolder: string; page: Page };

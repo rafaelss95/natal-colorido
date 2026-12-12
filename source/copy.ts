@@ -479,6 +479,11 @@ export const bookCopy = {
     crispimMailContentsReply: 'Resposta do Crispim, para você completar.',
     crispimMailContentsTags: '{count} etiquetas para os presentes.',
     crispimMailContentsTitle: 'O que vem aqui',
+    crispimMailCoverBonus: 'Com {cardCount} cartões para pintar e {tagCount} etiquetas de presente',
+    crispimMailCoverLead:
+      'A cartinha para o Crispim, a resposta dele e o certificado da Lista dos Bonzinhos',
+    crispimMailCoverTitleFirstLine: 'Correio do',
+    crispimMailCoverTitleSecondLine: 'Crispim',
     crispimMailCutHole: 'Fure o círculo da etiqueta e passe uma fita.',
     crispimMailCutLines: 'Recorte nas linhas tracejadas.',
     crispimMailCutNames: 'Escreva os nomes nas linhas de "Para" e "De".',

@@ -1,4 +1,4 @@
-import { requiredElement } from '#scripts/elements';
+import { pixels, requiredElement } from '#scripts/elements';
 
 const HALF_RATIO = 0.5;
 const TIP_GAP_IN_PIXELS = 8;
@@ -13,10 +13,6 @@ const targetSelector = [
 
 function hideTip(): void {
   delete tip.dataset.shown;
-}
-
-function pixels(value: number): string {
-  return `${String(value)}px`;
 }
 
 function shownText(target: HTMLElement): string {

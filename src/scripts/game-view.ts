@@ -1,4 +1,4 @@
-import { requiredElement } from '#scripts/elements';
+import { pixels, requiredElement } from '#scripts/elements';
 import { copy } from '#source/copy';
 
 enum GestureKind {
@@ -131,10 +131,6 @@ function sizeSwatches(railHeight: number): void {
 function layoutRatio(name: string, fallback: number): number {
   const text = getComputedStyle(stage).getPropertyValue(name).trim();
   return text.length === 0 ? fallback : Number(text);
-}
-
-function pixels(value: number): string {
-  return `${String(value)}px`;
 }
 
 function glideSheet(): void {

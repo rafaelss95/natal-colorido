@@ -1,4 +1,5 @@
 import type { CrispimMailAssets } from '#build/crispim-mail-assets';
+import { crispimMailCoverSheet } from '#build/crispim-mail-cover';
 import { crispimMailIntroSheet, introPoses } from '#build/crispim-mail-intro';
 import { kitPageHtml } from '#build/crispim-mail-page';
 import { crispimReplyPages, replyPoses } from '#build/crispim-reply';
@@ -11,16 +12,19 @@ import { certificatePoses, niceListCertificatePages } from '#build/nice-list-cer
 import { castStyles } from '#build/shared-sheets';
 import { bookCopy } from '#source/copy';
 
-const FIRST_NUMBERED_PAGE_NUMBER = 2;
+const FIRST_NUMBERED_PAGE_NUMBER = 3;
 export const crispimMailColorPoses = [
   ...new Set([introPoses, replyPoses, certificatePoses, tagPoses, giftCardPoses].flat()),
 ];
 
 export function crispimMailDocument(assets: CrispimMailAssets): string {
+  const letterPages = letterToCrispimPages(assets);
+  const replyPages = crispimReplyPages(assets);
+  const certificatePages = niceListCertificatePages(assets);
   const pages = [
-    letterToCrispimPages(assets),
-    crispimReplyPages(assets),
-    niceListCertificatePages(assets),
+    letterPages,
+    replyPages,
+    certificatePages,
     giftTagPages(assets),
     greetingCardPages(assets),
     giftCardPages(assets),
@@ -28,8 +32,13 @@ export function crispimMailDocument(assets: CrispimMailAssets): string {
   const numberedPages = pages.map((page, index) =>
     kitPageHtml(page, index + FIRST_NUMBERED_PAGE_NUMBER),
   );
+  const coverPages = [letterPages, certificatePages, replyPages].flatMap(([page]) =>
+    page == null ? [] : [kitPageHtml(page, pages.indexOf(page) + FIRST_NUMBERED_PAGE_NUMBER)],
+  );
   return htmlDocument({
-    body: [crispimMailIntroSheet(assets), numberedPages].flat().join(''),
+    body: [crispimMailCoverSheet(coverPages), crispimMailIntroSheet(assets), numberedPages]
+      .flat()
+      .join(''),
     styles: crispimMailStyles(),
     title: bookCopy.text.crispimMailName,
   });
