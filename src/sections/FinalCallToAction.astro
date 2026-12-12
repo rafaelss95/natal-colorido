@@ -2,7 +2,10 @@
 import { pageImages } from '#assets/page-images.ts';
 import BuyButton from '#components/BuyButton.astro';
 import FloatCard from '#components/FloatCard.astro';
+import DownloadIcon from '#components/icons/DownloadIcon.astro';
 import LinkIcon from '#components/icons/LinkIcon.astro';
+import PencilLineIcon from '#components/icons/PencilLineIcon.astro';
+import ShoppingBagIcon from '#components/icons/ShoppingBagIcon.astro';
 import PhaseText from '#components/PhaseText.astro';
 import Price from '#components/Price.astro';
 import SectionHeading from '#components/SectionHeading.astro';
@@ -32,6 +35,11 @@ familyShareUrl.searchParams.set(
   'text',
   formatCopyText(copy.text.shareMessage, { url: Astro.site?.href ?? '' }),
 );
+const flowSteps = [
+  { icon: ShoppingBagIcon, label: copy.text.finalFlowGet },
+  { icon: DownloadIcon, label: copy.text.finalFlowDownload },
+  { icon: PencilLineIcon, label: copy.text.finalFlowPaint },
+];
 ---
 <section class="section">
   <div class="container">
@@ -70,6 +78,16 @@ familyShareUrl.searchParams.set(
               </p>
               {copy.text.finalText}
             </SectionHeading>
+            <ol aria-label={copy.text.finalFlowLabel} class="final-flow">
+              {flowSteps.map((step) => (
+                <li class="final-flow-step">
+                  <span class="final-flow-icon">
+                    <step.icon size={IconSize.MEDIUM} />
+                  </span>
+                  {step.label}
+                </li>
+              ))}
+            </ol>
           </div>
           <div class="final-actions">
             <div class="final-deal">
@@ -246,6 +264,78 @@ familyShareUrl.searchParams.set(
     right: 2%;
     top: 14%;
     width: 42%;
+  }
+
+  .final-flow {
+    background-color: color-mix(in oklab, var(--snow) 10%, transparent);
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 0.0625rem
+      color-mix(in oklab, var(--snow) 15%, transparent);
+    display: flex;
+
+    @media (--phone-screen) {
+      gap: 1.25rem;
+      padding: 0.625rem 0.75rem;
+    }
+
+    @media (--tablet-screen) {
+      gap: 1.75rem;
+      padding: 0.75rem 1rem;
+    }
+  }
+
+  .final-flow-icon {
+    color: color-mix(in oklab, var(--gold) 42%, var(--snow));
+    display: flex;
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transition: transform 0.25s var(--ease-standard);
+    }
+  }
+
+  .final-flow-step {
+    align-items: center;
+    color: var(--snow);
+    display: flex;
+    flex: 1 1 auto;
+    font-weight: 600;
+    gap: 0.375rem;
+    justify-content: center;
+    position: relative;
+    white-space: nowrap;
+
+    @media (--phone-screen) {
+      font-size: 0.8125rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 0.875rem;
+    }
+  }
+
+  .final-flow-step:hover .final-flow-icon {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transform: rotate(-8deg) scale(1.12);
+    }
+  }
+
+  .final-flow-step:not(:last-child)::after {
+    border-right: 0.125rem solid var(--gold);
+    border-top: 0.125rem solid var(--gold);
+    content: '';
+    height: 0.3125rem;
+    position: absolute;
+    rotate: 45deg;
+    top: calc(50% - 0.21875rem);
+    width: 0.3125rem;
+
+    @media (--phone-screen) {
+      right: -0.84375rem;
+    }
+
+    @media (--tablet-screen) {
+      right: -1.09375rem;
+    }
   }
 
   .final-glow {

@@ -1,12 +1,12 @@
 export const copy = {
   text: {
-    accessPeriod: 'Sem prazo',
+    accessPeriod: 'Vitalício',
     ageRange: 'Crianças de 2 a 8 anos',
     benefitCastText:
       'Crispim, Rubi, Algodão e mais 16 amigos com nome, como o ursinho Mel e o pinguim Picolé.',
     benefitCastTitle: 'Uma turma com nome',
     benefitHomeText:
-      'Os pequenos pintam e você fica por perto, sem montar brinquedo e sem sair de casa.',
+      'Os pequenos pintam pertinho de você, com tudo pronto ali mesmo, na mesa de casa.',
     benefitHomeTitle: 'Tarde ocupada em casa',
     benefitTableText:
       'Uma página por vez, com lápis na mão e a família por perto, nas férias ou na véspera.',
@@ -51,17 +51,16 @@ export const copy = {
       'De 2 a 8 anos. Os desenhos com uma estrela têm formas grandes para os pequenos, e os de duas estrelas trazem cenas cheias de detalhes para os maiores.',
     faqAgeQuestion: 'Qual é a faixa etária indicada?',
     faqBonusAnswer:
-      'Logo no começo do PDF, uma página traz o QR code e o link do jogo, que abre no navegador sem instalar nada. Ali também está o link do PDF com os desenhos numerados para imprimir.',
+      'Logo no começo do PDF, uma página traz o QR code e o link do jogo, que abre direto no navegador. Ali também está o link do PDF com os desenhos numerados para imprimir.',
     faqBonusQuestion: 'Como acesso o pinte por número?',
     faqContactLead: 'Para pedir ajuda ou o cancelamento, escreva para',
     faqFormatAnswer:
-      'É um PDF. Depois que o pagamento é confirmado, você recebe um e-mail com o botão de acesso, e o arquivo fica na sua área de compras, sem prazo para baixar de novo.',
+      'É um PDF. Depois que o pagamento é confirmado, você recebe um e-mail com o botão de acesso, e o arquivo fica guardado na sua área de compras para baixar de novo quando quiser.',
     faqFormatQuestion: 'Como recebo o livro?',
     faqGiftAnswer: 'Sim. Depois da compra, é só enviar o PDF para quem vai ganhar o presente.',
     faqGiftQuestion: 'Posso dar de presente?',
-    faqGuaranteeAnswer:
-      'Você tem 7 dias para pedir o dinheiro de volta, sem precisar explicar o motivo.',
-    faqGuaranteeQuestion: 'E se eu não gostar ou precisar de ajuda?',
+    faqGuaranteeAnswer: 'Você tem 7 dias para pedir o dinheiro de volta, e basta um e-mail.',
+    faqGuaranteeQuestion: 'Como funcionam a garantia e o suporte?',
     faqPageCountAnswer:
       'São {count} desenhos só com o contorno, prontos para pintar em qualquer ordem. O livro também traz um calendário do Advento, um certificado de artista e todos os desenhos já pintados, como ideias de cores. De bônus, vem a versão pinte por número.',
     faqPageCountQuestion: 'Quantas páginas tem e como elas vêm?',
@@ -76,8 +75,12 @@ export const copy = {
     faqScreenAnswer:
       'Sim. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. No bônus pinte por número, o jogo abre no navegador: escolha uma cor e toque nas áreas com o mesmo número.',
     faqScreenQuestion: 'Dá para pintar no tablet ou no celular?',
-    faqTitle: 'Respostas rápidas',
+    faqTitle: 'Do pedido à primeira pintura',
     finalEyebrow: 'Receba na hora e pinte ainda hoje',
+    finalFlowDownload: 'Baixe o PDF',
+    finalFlowGet: 'Garanta',
+    finalFlowLabel: 'Do pedido ao desenho',
+    finalFlowPaint: 'Pinte',
     finalText: 'Crispim, Rubi, Algodão e muito aconchego para colorir do seu jeito.',
     finalTitle: 'Um Natal para colorir, no seu tempo',
     footerNavigationLabel: 'Links do rodapé',
@@ -90,7 +93,7 @@ export const copy = {
     freePageFileName: 'natal-colorido-pagina-gratis.pdf',
     freePageLabel: 'Baixar uma página grátis',
     giftLinkLabel: 'Comprar para dar de presente',
-    guaranteeNote: 'Garantia de 7 dias: se não gostar, devolvemos seu dinheiro.',
+    guaranteeNote: 'Garantia de 7 dias com devolução do seu dinheiro.',
     heroLead:
       'O PDF chega no seu e-mail em minutos. Pinte com Crispim, Rubi, Algodão e mais 16 amigos, no papel ou no tablet.',
     heroSeeDrawings: 'Ver os desenhos',
@@ -98,7 +101,7 @@ export const copy = {
     heroTitleAccent: 'pintar em família',
     hoursUnit: 'horas',
     howItWorksText:
-      'Nada segue pelos Correios. O arquivo fica no seu celular, computador ou tablet.',
+      'Tudo chega pelo e-mail, e o arquivo fica no seu celular, computador ou tablet.',
     howItWorksTitle: 'Compre, baixe, imprima e pinte',
     includedAdvent: 'Calendário do Advento',
     includedBonusTag: 'Bônus',
@@ -194,7 +197,7 @@ export const copy = {
     sampleNote:
       'Você está vendo {sampleCount} das {pageCount} páginas, em tamanho reduzido. Abra uma página para ampliar. As cores do modo colorido são só ilustrativas.',
     samplesMoreCount: '+{count}',
-    samplesMoreDetail: "Sem marca d'água, em A4, para imprimir quantas vezes quiser.",
+    samplesMoreDetail: 'Páginas limpas em A4, para imprimir quantas vezes quiser.',
     samplesMorePriceLead: 'Tudo por',
     samplesMoreText: 'desenhos esperando no livro completo',
     secondsUnit: 'seg',
