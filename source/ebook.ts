@@ -50,7 +50,7 @@ export const ebook: Ebook = {
   offerPriceInCents: 1497,
   pageCount: BOOK_PAGE_COUNT,
   paymentMethods: copy.text.paymentMethods,
-  regularPriceInCents: 1990,
+  regularPriceInCents: 2990,
   supportEmail: 'contato@natalcolorido.com.br',
 };
 

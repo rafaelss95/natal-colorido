@@ -15,7 +15,7 @@ export const copy = {
     buyFullTitle: 'Quero meu livro digital',
     buyShortTitle: 'Quero o livro',
     christmasOfferLabel: 'Oferta de Natal',
-    compareAtPrice: 'R$ 19,90',
+    compareAtPrice: 'R$ 29,90',
     countdownLabel: 'A oferta acaba em',
     coverBadge: 'Digital',
     coverKicker: 'Livro para colorir',

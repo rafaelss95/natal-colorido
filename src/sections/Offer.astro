@@ -14,13 +14,16 @@ import OfferCountdown from '#components/OfferCountdown.astro';
 import PaperCard from '#components/PaperCard.astro';
 import Pending from '#components/Pending.astro';
 import PhaseContent from '#components/PhaseContent.astro';
-import PhaseText from '#components/PhaseText.astro';
 import Price from '#components/Price.astro';
 import PricePerPage from '#components/PricePerPage.astro';
 import TrustNotes from '#components/TrustNotes.astro';
 import ValueOrPending from '#components/ValueOrPending.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image.ts';
+import {
+  ART_IMAGE_QUALITY_PERCENT,
+  ART_THUMB_SIZES,
+  ART_THUMB_WIDTHS_IN_PIXELS,
+} from '#source/art-image.ts';
 import { ButtonVariant } from '#source/button-variant.ts';
 import { ButtonWidth } from '#source/button-width.ts';
 import { copy, formatCopyText } from '#source/copy.ts';
@@ -28,11 +31,9 @@ import { ebook, offerExamples } from '#source/ebook.ts';
 import { IconSize } from '#source/icons.ts';
 import type { IncludedItem } from '#source/included-tag.ts';
 import { IncludedTag } from '#source/included-tag.ts';
-import { offerPhases, phaseTexts } from '#source/price-phase.ts';
 import { PriceSize } from '#source/price-size.ts';
 import { Image } from 'astro:assets';
 
-const THUMB_WIDTH_IN_PIXELS = 160;
 const includedItems = [
   {
     icon: BookOpenIcon,
@@ -142,8 +143,9 @@ const slides = [
                 class="offer-thumb-art"
                 loading="lazy"
                 quality={ART_IMAGE_QUALITY_PERCENT}
+                sizes={ART_THUMB_SIZES}
                 src={slide.image}
-                width={THUMB_WIDTH_IN_PIXELS}
+                widths={[...ART_THUMB_WIDTHS_IN_PIXELS]}
               />
             ) : (
               <EbookCover />
@@ -159,9 +161,6 @@ const slides = [
             <div class="price-line">
               <Price size={PriceSize.OFFER} />
               <PricePerPage />
-              <span class="price-note">
-                <PhaseText texts={phaseTexts.priceNote} />
-              </span>
             </div>
             <DiscountSeal />
           </div>
@@ -489,20 +488,12 @@ const slides = [
     column-gap: 0.5rem;
     display: flex;
     flex-wrap: wrap;
-
-    @media (--phone-screen) {
-      padding-right: 2.75rem;
-    }
+    padding-right: 3rem;
   }
 
   .price-main {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-  }
-
-  .price-note {
-    color: var(--text-soft);
-    font-size: 0.875rem;
   }
 </style>

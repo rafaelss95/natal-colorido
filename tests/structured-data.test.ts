@@ -26,7 +26,7 @@ test('during the Christmas offer the product carries the offer price until the 2
 
 test('outside the offer the product carries the regular price with no end date', () => {
   const { offers } = product(new Date('2027-02-10T12:00:00Z'));
-  expect(offers.price).toBe('19.90');
+  expect(offers.price).toBe('29.90');
   expect(offers).not.toHaveProperty('priceValidUntil');
 });
 

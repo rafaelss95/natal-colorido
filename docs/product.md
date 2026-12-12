@@ -18,7 +18,7 @@ Parents and relatives of children from 2 to 8 who want a cheap activity for the 
 - Bonus: the same pages numbered for color by number, as a PDF to print and as a game in the browser
 - The child colors on paper from any printer, or on a tablet or phone in a drawing app
 - Three recurring characters: Santa (Crispim), the reindeer (Rubi), and the snowman
-- R$ 14,97 until December 24, then R$ 19,90
+- R$ 14,97 until December 24, then R$ 29,90
 - The checkout platform sends an email that leads the buyer to the book
 - 7 day money back guarantee
 - Pix or credit card, as the checkout offers, and both deliver right away

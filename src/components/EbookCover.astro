@@ -2,7 +2,11 @@
 import { Image } from 'astro:assets';
 import { pageImages } from '#assets/page-images.ts';
 import LogoMark from '#components/LogoMark.astro';
-import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image.ts';
+import {
+  ART_CARD_SIZES,
+  ART_CARD_WIDTHS_IN_PIXELS,
+  ART_IMAGE_QUALITY_PERCENT,
+} from '#source/art-image.ts';
 import { copy } from '#source/copy.ts';
 import { PageImage } from '#source/ebook.ts';
 import { starPath } from '#source/star-path.ts';
@@ -56,7 +60,9 @@ const stars = [
         class="art"
         loading="eager"
         quality={ART_IMAGE_QUALITY_PERCENT}
+        sizes={ART_CARD_SIZES}
         src={pageImages[PageImage.SNOWMAN].color}
+        widths={[...ART_CARD_WIDTHS_IN_PIXELS]}
       />
     </div>
     <div class="cover-card cover-card-right">
@@ -65,7 +71,9 @@ const stars = [
         class="art"
         loading="eager"
         quality={ART_IMAGE_QUALITY_PERCENT}
+        sizes={ART_CARD_SIZES}
         src={pageImages[PageImage.RUBI].line}
+        widths={[...ART_CARD_WIDTHS_IN_PIXELS]}
       />
     </div>
     <div class="cover-card cover-card-center">
@@ -74,7 +82,9 @@ const stars = [
         class="art"
         loading="eager"
         quality={ART_IMAGE_QUALITY_PERCENT}
+        sizes={ART_CARD_SIZES}
         src={pageImages[PageImage.CRISPIM].color}
+        widths={[...ART_CARD_WIDTHS_IN_PIXELS]}
       />
     </div>
   </div>

@@ -11,10 +11,10 @@ import {
 } from '#source/price-phase.ts';
 
 const OFFER_PRICE_IN_CENTS = 1497;
-const REGULAR_PRICE_IN_CENTS = 1990;
+const REGULAR_PRICE_IN_CENTS = 2990;
 const THIRTY_ONE_CENTS = 31;
-const TWENTY_FIVE_PERCENT = 25;
-const FORTY_ONE_CENTS = 41;
+const FIFTY_PERCENT = 50;
+const SIXTY_TWO_CENTS = 62;
 
 test('the numeric prices match the prices in the copy', () => {
   expect(formattedPrice(OFFER_PRICE_IN_CENTS)).toBe(copy.text.price);
@@ -22,7 +22,7 @@ test('the numeric prices match the prices in the copy', () => {
 });
 
 test('the discount seal rounds the saving to a whole percent', () => {
-  expect(discountPercentNumber).toBe(TWENTY_FIVE_PERCENT);
+  expect(discountPercentNumber).toBe(FIFTY_PERCENT);
 });
 
 test('the price per page follows the price of each phase', () => {
@@ -30,7 +30,7 @@ test('the price per page follows the price of each phase', () => {
     formatCopyText(copy.text.pricePerPage, { price: formattedPrice(THIRTY_ONE_CENTS) }),
   );
   expect(phaseTexts.pricePerPage[PricePhase.REGULAR]).toBe(
-    formatCopyText(copy.text.pricePerPage, { price: formattedPrice(FORTY_ONE_CENTS) }),
+    formatCopyText(copy.text.pricePerPage, { price: formattedPrice(SIXTY_TWO_CENTS) }),
   );
 });
 
