@@ -48,7 +48,6 @@ The sections run in this order.
 ### Trust
 
 - Urgency comes only from the real December 24 deadline
-- No invented reviews, ratings, buyer counts, or photos of children
 - The guarantee and the instant delivery are stated next to the buy button
 - No page names the payment platform, and the privacy page calls it a partner platform
 

@@ -108,8 +108,9 @@ export const copy = {
     exitOfferText:
       'De bônus, o livro traz o pinte por número no celular e no tablet. É só escolher uma cor e tocar nas partes com o mesmo número.',
     exitOfferTitle: '{drawingCount} desenhos para pintar também na tela',
-    familyPhotoLabel:
-      'Duas páginas do Natal Colorido impressas sobre a mesa, uma com a Rubi já começando a ser pintada, e lápis de cor ao lado.',
+    familyVideoCaption:
+      'Sem som. Uma menina mostra as páginas da Rubi e do trenó, pinta a rena Rubi com lápis de cor e ri para a câmera.',
+    familyVideoLabel: 'Vídeo de uma menina pintando a rena Rubi em casa',
     faqAgeAnswer:
       'De 2 a 8 anos. Os desenhos simples, com uma estrela, têm formas grandes para os pequenos. Os detalhados, com duas estrelas, trazem cenas para os maiores.',
     faqAgeQuestion: 'Qual é a faixa etária indicada?',
@@ -211,7 +212,7 @@ export const copy = {
     gameZoomFitHint: 'Disponível depois de aumentar o zoom',
     gameZoomIn: 'Aumentar zoom',
     gameZoomOut: 'Diminuir zoom',
-    giftLinkLabel: 'Comprar para dar de presente',
+    giftLinkLabel: 'Quero dar de presente',
     guaranteeNote: 'Garantia de 7 dias com devolução do seu dinheiro.',
     heroLead:
       'O PDF chega no seu e-mail em minutos. Pinte com Crispim, Rubi, Algodão e mais 16 amigos, no papel ou no tablet.',
@@ -221,7 +222,7 @@ export const copy = {
     hoursUnit: 'horas',
     howItWorksText:
       'Tudo chega pelo e-mail, e o arquivo fica no seu celular, computador ou tablet.',
-    howItWorksTitle: 'Compre, baixe, imprima e pinte',
+    howItWorksTitle: 'Peça, baixe, imprima e pinte',
     includedAdvent: 'Calendário do Advento',
     includedBonusTag: 'Bônus',
     includedCertificate: 'Certificado de artista',
@@ -265,10 +266,7 @@ export const copy = {
     paintByNumberTitle: 'Pinte por número, no papel ou na tela',
     paintByNumberVideoCaption:
       'Sem som. O Mel, o ursinho, vai sendo pintado por número no tablet, uma parte de cada vez.',
-    paintByNumberVideoCaptionLabel: 'Português',
     paintByNumberVideoLabel: 'Vídeo do Mel, o ursinho, sendo pintado por número no tablet',
-    paintByNumberVideoPause: 'Pausar vídeo',
-    paintByNumberVideoPlay: 'Reproduzir vídeo',
     paintByNumberZoom: 'Aproxime para pintar as partes pequenas',
     paymentMethods: 'Pix ou cartão de crédito',
     paymentNote: 'O livro chega no seu e-mail assim que o pagamento é aprovado.',
@@ -351,6 +349,9 @@ export const copy = {
     themeDarkTitle: 'Tema escuro',
     themeLightLabel: 'Usar tema claro',
     themeLightTitle: 'Tema claro',
+    videoCaptionLabel: 'Português',
+    videoPause: 'Pausar vídeo',
+    videoPlay: 'Reproduzir vídeo',
     viewSlide: 'Ver {label}',
     zoomCloseLabel: 'Fechar',
     zoomHint: 'Ampliar',

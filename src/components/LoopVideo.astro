@@ -1,0 +1,140 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import PauseIcon from '#components/icons/PauseIcon.astro';
+import PlayIcon from '#components/icons/PlayIcon.astro';
+import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
+import { copy } from '#source/copy';
+import { IconSize } from '#source/icons';
+
+type Props = {
+  captionsPath: string;
+  height: number;
+  label: string;
+  playbackRatio?: number;
+  poster: ImageMetadata;
+  posterWidth: number;
+  sourcePath: string;
+  width: number;
+};
+
+const {
+  captionsPath,
+  height,
+  label,
+  playbackRatio = 1,
+  poster,
+  posterWidth,
+  sourcePath,
+  width,
+} = Astro.props;
+const posterImage = await getImage({
+  format: 'webp',
+  quality: ART_IMAGE_QUALITY_PERCENT,
+  src: poster,
+  width: posterWidth,
+});
+---
+<div class="loop-video" data-part="loop-video">
+  <div class="loop-video-screen">
+    <video
+      aria-label={label}
+      class="hover-zoom loop-video-media"
+      data-part="loop-video-media"
+      data-playback-ratio={playbackRatio}
+      height={height}
+      loop
+      muted
+      playsinline
+      poster={posterImage.src}
+      preload="none"
+      width={width}
+    >
+      <source src={sourcePath} type="video/mp4" />
+      <track
+        kind="captions"
+        label={copy.text.videoCaptionLabel}
+        src={captionsPath}
+        srclang="pt-BR"
+      />
+    </video>
+  </div>
+  <button
+    aria-label={copy.text.videoPlay}
+    class="tooltip video-toggle"
+    data-part="loop-video-toggle"
+    data-tooltip={copy.text.videoPlay}
+    type="button"
+  >
+    <span class="video-toggle-pause">
+      <PauseIcon size={IconSize.LARGE} />
+    </span>
+    <span class="video-toggle-play">
+      <PlayIcon size={IconSize.LARGE} />
+    </span>
+  </button>
+</div>
+<script>
+  import '#scripts/loop-video';
+</script>
+<style>
+  .loop-video {
+    display: contents;
+  }
+
+  .loop-video-media {
+    cursor: pointer;
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .loop-video-screen {
+    border-radius: var(--loop-video-radius, 0);
+    filter: var(--page-photo-filter);
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .video-toggle {
+    align-items: center;
+    border-radius: 624.9375rem;
+    bottom: var(--video-toggle-inset, 0.75rem);
+    box-shadow:
+      0 0 0 0.0625rem var(--line),
+      0 0.75rem 1.5rem -0.75rem rgb(0 0 0 / 50%);
+    color: var(--text);
+    display: flex;
+    height: 2.75rem;
+    justify-content: center;
+    position: absolute;
+    right: var(--video-toggle-inset, 0.75rem);
+    transition: background-color 0.15s var(--ease-standard);
+    width: 2.75rem;
+  }
+
+  .video-toggle:hover {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+    }
+
+    @media (hover: none) {
+      background-color: var(--card-background);
+    }
+  }
+
+  .video-toggle:not(:hover) {
+    background-color: var(--card-background);
+  }
+
+  .video-toggle:not([data-playing]) .video-toggle-pause,
+  .video-toggle[data-playing] .video-toggle-play {
+    display: none;
+  }
+
+  .video-toggle:not([data-playing]) .video-toggle-play,
+  .video-toggle[data-playing] .video-toggle-pause {
+    display: flex;
+  }
+</style>
