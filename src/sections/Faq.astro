@@ -12,57 +12,80 @@ const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
   count: ebook.pageCount ?? 0,
 });
 ---
-<section class="section-end" id="duvidas">
+<section class="section" id="duvidas">
   <div class="container faq-layout">
     <SectionHeading
       shouldReveal
       eyebrow={copy.text.navigationQuestions}
       title={copy.text.faqTitle}
     />
-    <div class="faq-list reveal">
-      <FaqItem isOpen question={copy.text.faqFormatQuestion}>
-        {copy.text.faqFormatAnswer}
-      </FaqItem>
-      <FaqItem question={copy.text.faqPrintQuestion}>
-        {copy.text.faqPrintAnswer}
-      </FaqItem>
-      <FaqItem question={copy.text.faqScreenQuestion}>
-        {copy.text.faqScreenAnswer}
-      </FaqItem>
-      <FaqItem question={copy.text.faqPageCountQuestion}>
-        {pageCountAnswer}
-      </FaqItem>
-      <FaqItem question={copy.text.faqAgeQuestion}>
-        {copy.text.faqAgeAnswer}
-      </FaqItem>
-      <FaqItem question={copy.text.faqPriceQuestion}>
-        <PhaseContent phases={offerPhases}>
-          <span class="nowrap">{copy.text.price}</span>{' '}
-          {copy.text.faqPriceUntil}{' '}
-          <span class="nowrap">{copy.text.compareAtPrice}</span>
-        </PhaseContent>
-        <PhaseContent phases={[PricePhase.REGULAR]}>
-          <span class="nowrap">{copy.text.compareAtPrice}</span>
-        </PhaseContent>
-        {copy.text.faqPaymentLead}{' '}
-        <ValueOrPending
-          label={copy.text.pendingPayment}
-          value={ebook.paymentMethods}
-        />
-        {copy.text.faqPaymentTiming}
-      </FaqItem>
-      <FaqItem question={copy.text.faqGiftQuestion}>
-        {copy.text.faqGiftAnswer}
-      </FaqItem>
-      <FaqItem question={copy.text.faqGuaranteeQuestion}>
-        {copy.text.faqGuaranteeAnswer} {copy.text.faqContactLead}{' '}
-        <a class="faq-link" href={`mailto:${ebook.supportEmail}`}>
-          {ebook.supportEmail}
-        </a>
-      </FaqItem>
-      <FaqItem question={copy.text.detailsSummary}>
-        <BookDetails />
-      </FaqItem>
+    <div class="faq-groups reveal">
+      <div class="faq-group">
+        <h3 class="faq-group-title">{copy.text.faqGroupPurchase}</h3>
+        <div class="faq-list">
+          <FaqItem isOpen question={copy.text.faqFormatQuestion}>
+            {copy.text.faqFormatAnswer}
+          </FaqItem>
+          <FaqItem question={copy.text.faqPriceQuestion}>
+            <PhaseContent phases={offerPhases}>
+              <span class="nowrap">{copy.text.price}</span>{' '}
+              {copy.text.faqPriceUntil}{' '}
+              <span class="nowrap">{copy.text.compareAtPrice}</span>
+            </PhaseContent>
+            <PhaseContent phases={[PricePhase.REGULAR]}>
+              <span class="nowrap">{copy.text.compareAtPrice}</span>
+            </PhaseContent>
+            {copy.text.faqPaymentLead}{' '}
+            <ValueOrPending
+              label={copy.text.pendingPayment}
+              value={ebook.paymentMethods}
+            />
+            {copy.text.faqPaymentTiming}
+          </FaqItem>
+          <FaqItem question={copy.text.faqGiftQuestion}>
+            {copy.text.faqGiftAnswer}
+          </FaqItem>
+        </div>
+      </div>
+      <div class="faq-group">
+        <h3 class="faq-group-title">{copy.text.faqGroupBook}</h3>
+        <div class="faq-list">
+          <FaqItem question={copy.text.faqPageCountQuestion}>
+            {pageCountAnswer}
+          </FaqItem>
+          <FaqItem question={copy.text.faqAgeQuestion}>
+            {copy.text.faqAgeAnswer}
+          </FaqItem>
+          <FaqItem question={copy.text.detailsSummary}>
+            <BookDetails />
+          </FaqItem>
+        </div>
+      </div>
+      <div class="faq-group">
+        <h3 class="faq-group-title">{copy.text.faqGroupPainting}</h3>
+        <div class="faq-list">
+          <FaqItem question={copy.text.faqPrintQuestion}>
+            {copy.text.faqPrintAnswer}
+          </FaqItem>
+          <FaqItem question={copy.text.faqScreenQuestion}>
+            {copy.text.faqScreenAnswer}
+          </FaqItem>
+          <FaqItem question={copy.text.faqBonusQuestion}>
+            {copy.text.faqBonusAnswer}
+          </FaqItem>
+        </div>
+      </div>
+      <div class="faq-group">
+        <h3 class="faq-group-title">{copy.text.faqGroupHelp}</h3>
+        <div class="faq-list">
+          <FaqItem question={copy.text.faqGuaranteeQuestion}>
+            {copy.text.faqGuaranteeAnswer} {copy.text.faqContactLead}{' '}
+            <a class="faq-link" href={`mailto:${ebook.supportEmail}`}>
+              {ebook.supportEmail}
+            </a>
+          </FaqItem>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -70,6 +93,26 @@ const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
   import '#scripts/faq.ts';
 </script>
 <style>
+  .faq-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .faq-group-title {
+    color: var(--text-soft);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .faq-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
   .faq-layout {
     display: grid;
 

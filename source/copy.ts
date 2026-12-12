@@ -50,12 +50,19 @@ export const copy = {
     faqAgeAnswer:
       'De 2 a 8 anos. Os desenhos com uma estrela têm formas grandes para os pequenos, e os de duas estrelas trazem cenas cheias de detalhes para os maiores.',
     faqAgeQuestion: 'Qual é a faixa etária indicada?',
+    faqBonusAnswer:
+      'Logo no começo do PDF, uma página traz o QR code e o link do jogo, que abre no navegador sem instalar nada. Ali também está o link do PDF com os desenhos numerados para imprimir.',
+    faqBonusQuestion: 'Como acesso o pinte por número?',
     faqContactLead: 'Para pedir ajuda ou o cancelamento, escreva para',
     faqFormatAnswer:
       'É um PDF. Depois que o pagamento é confirmado, você recebe um e-mail com o botão de acesso, e o arquivo fica na sua área de compras, sem prazo para baixar de novo.',
     faqFormatQuestion: 'Como recebo o livro?',
     faqGiftAnswer: 'Sim. Depois da compra, é só enviar o PDF para quem vai ganhar o presente.',
     faqGiftQuestion: 'Posso dar de presente?',
+    faqGroupBook: 'O livro',
+    faqGroupHelp: 'Garantia e ajuda',
+    faqGroupPainting: 'Na hora de pintar',
+    faqGroupPurchase: 'Compra e entrega',
     faqGuaranteeAnswer:
       'Você tem 7 dias para pedir o dinheiro de volta, sem precisar explicar o motivo.',
     faqGuaranteeQuestion: 'E se eu não gostar ou precisar de ajuda?',

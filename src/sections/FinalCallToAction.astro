@@ -41,7 +41,7 @@ const flowSteps = [
   { icon: PencilLineIcon, label: copy.text.finalFlowPaint },
 ];
 ---
-<section class="final-section">
+<section class="section">
   <div class="container">
     <div class="final-card reveal">
       <svg
@@ -381,16 +381,6 @@ const flowSteps = [
   .final-price-note {
     color: color-mix(in oklab, var(--snow) 75%, transparent);
     font-size: 0.875rem;
-  }
-
-  .final-section {
-    @media (--phone-screen) {
-      padding-bottom: 4rem;
-    }
-
-    @media (--tablet-screen) {
-      padding-bottom: 5rem;
-    }
   }
 
   .final-star {

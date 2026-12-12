@@ -33,7 +33,7 @@ for (const item of faqItems) {
   item.querySelector('[data-part="faq-button"]')?.addEventListener('click', () => {
     const isOpen = item.dataset.open == null;
     for (const other of faqItems) {
-      if (other.parentElement !== item.parentElement) {
+      if (other.closest('section') !== item.closest('section')) {
         continue;
       }
       setFaqItem(other, other === item && isOpen);
