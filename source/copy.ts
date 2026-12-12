@@ -102,7 +102,6 @@ export const copy = {
     drawingWorkshop: 'A oficina do Crispim',
     drawingWreath: 'Guirlanda',
     ebookTitle: 'Natal Colorido',
-    exitOfferBookLabel: 'Ver o livro completo',
     exitOfferCloseLabel: 'Fechar',
     exitOfferEyebrow: 'Antes de você ir',
     exitOfferText:

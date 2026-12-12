@@ -11,6 +11,7 @@ import {
   settleVisit,
 } from '#tests/browser/exit-offer-steps';
 
+const WIDTH_TOLERANCE_IN_PIXELS = 2;
 const offerTitle = formatCopyText(copy.text.exitOfferTitle, { drawingCount: gameDrawings.length });
 
 test.skip(({ isMobile }) => isMobile, 'the offer follows a mouse');
@@ -31,15 +32,26 @@ test('a desktop visitor leaving through the top sees the game offer once', async
   await expect(offer).toBeHidden();
 });
 
-test('the exit offer leads back to the offer and closes', async ({ page }) => {
+test('the exit offer has one buy button across its width and also closes with a click outside', async ({
+  page,
+}) => {
   await openPage(page);
   await settleVisit(page);
   await leaveThroughTop(page);
   const offer = page.getByRole('dialog', { name: offerTitle });
-  await expect(offer.getByRole('link', { name: copy.text.buyShortTitle })).toBeVisible();
-  await offer.getByRole('link', { name: copy.text.exitOfferBookLabel }).click();
+  const buyButton = offer.getByRole('link', { name: copy.text.buyFullTitle });
+  await expect(buyButton).toBeVisible();
+  await expect(offer.getByRole('link')).toHaveCount(1);
+  await expect(offer.getByRole('button')).toHaveCount(1);
+  await expect
+    .poll(async () => {
+      const buttonBox = await buyButton.boundingBox();
+      const textBox = await offer.getByText(copy.text.exitOfferText).boundingBox();
+      return Math.abs((buttonBox?.width ?? 0) - (textBox?.width ?? 0));
+    })
+    .toBeLessThan(WIDTH_TOLERANCE_IN_PIXELS);
+  await page.mouse.click(1, 1);
   await expect(offer).toBeHidden();
-  await expect(page).toHaveURL(/#livro$/u);
 });
 
 test('a visitor who just arrived is not interrupted', async ({ page }) => {

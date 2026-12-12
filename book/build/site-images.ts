@@ -17,13 +17,11 @@ export async function writeSiteImages(
   pagesFolder: string,
   samplesFolder: string,
 ): Promise<void> {
-  for (const page of Object.values(PageImage)) {
-    for (const variant of [page, colorVariant(page)]) {
-      const image = await renderCover(join(artFolder, `${variant}.svg`), pageFrame);
-      await rasterSharp(image)
-        .webp({ quality: SITE_WEBP_QUALITY })
-        .toFile(join(pagesFolder, `${variant}.webp`));
-    }
+  for (const variant of Object.values(PageImage)) {
+    const image = await renderCover(join(artFolder, `${variant}.svg`), pageFrame);
+    await rasterSharp(image)
+      .webp({ quality: SITE_WEBP_QUALITY })
+      .toFile(join(pagesFolder, `${variant}.webp`));
   }
   const sampleVariants = [
     samplePages.flatMap(({ image }) => [image, colorVariant(image)]),

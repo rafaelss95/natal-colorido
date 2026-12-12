@@ -134,19 +134,6 @@ export const sheetPoses = [
   },
   {
     background: [],
-    name: SpriteName.CRISPIM_01,
-    regions: [
-      { color: SheetColor.RED, labels: [2, 28, 9, 23, 25, 21] },
-      { color: SheetColor.SKIN, labels: [8] },
-      { color: SheetColor.PINK, labels: [26] },
-      { color: SheetColor.MOUTH, labels: [29] },
-      { color: SheetColor.BLACK, labels: [24, 19, 27, 30, 7, 11, 6, 10] },
-      { color: SheetColor.GOLD, labels: [20] },
-    ],
-    source: 'crispim-01.svg',
-  },
-  {
-    background: [],
     name: SpriteName.CRISPIM_02,
     regions: [
       { color: SheetColor.RED, labels: [4, 36, 25, 27, 29, 11, 7, 31, 21, 17] },

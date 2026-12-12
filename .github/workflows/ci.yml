@@ -37,6 +37,7 @@ jobs:
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run build
+      - run: npm run check:built-assets
       - run: npm run test:browser
       - run: npm run check:lighthouse
       - if: failure()

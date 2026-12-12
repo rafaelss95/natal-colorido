@@ -1,16 +1,27 @@
+import type { OutputDigests } from '#source/generated-files';
 import { reportProblems } from '#source/checks/report';
 import {
   GeneratedOutput,
   repositoryDigest,
-  savedDigests,
+  repositoryOutputDigest,
+  savedOutputs,
   staleOutputProblems,
-} from '#source/generated-inputs';
+} from '#source/generated-files';
 
 const root = process.cwd();
-const currentDigests = {
-  [GeneratedOutput.BOOK]: repositoryDigest(root, GeneratedOutput.BOOK),
-  [GeneratedOutput.DRAWING]: repositoryDigest(root, GeneratedOutput.DRAWING),
-  [GeneratedOutput.GIFT]: repositoryDigest(root, GeneratedOutput.GIFT),
-  [GeneratedOutput.VIDEO]: repositoryDigest(root, GeneratedOutput.VIDEO),
-};
-process.exitCode = reportProblems(staleOutputProblems(savedDigests(root), currentDigests));
+
+function currentDigests(output: GeneratedOutput): OutputDigests {
+  return {
+    inputDigest: repositoryDigest(root, output),
+    outputDigest: repositoryOutputDigest(root, output),
+  };
+}
+
+process.exitCode = reportProblems(
+  staleOutputProblems(savedOutputs(root), {
+    [GeneratedOutput.BOOK]: currentDigests(GeneratedOutput.BOOK),
+    [GeneratedOutput.DRAWING]: currentDigests(GeneratedOutput.DRAWING),
+    [GeneratedOutput.GIFT]: currentDigests(GeneratedOutput.GIFT),
+    [GeneratedOutput.VIDEO]: currentDigests(GeneratedOutput.VIDEO),
+  }),
+);

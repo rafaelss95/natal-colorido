@@ -1,6 +1,15 @@
 import { basename, extname } from 'node:path';
 
 const abbreviationCheckedExtensions = new Set<string>(['.astro', '.css', '.js', '.ts']);
+const imageExtensions = new Set<string>([
+  '.avif',
+  '.gif',
+  '.jpeg',
+  '.jpg',
+  '.png',
+  '.svg',
+  '.webp',
+]);
 const languageCheckedExtensions = new Set<string>([
   '.astro',
   '.css',
@@ -60,6 +69,14 @@ export function isCopyFile(filePath: string): boolean {
 
 export function isCssFile(filePath: string): boolean {
   return extname(filePath) === '.css';
+}
+
+export function isHtmlFile(filePath: string): boolean {
+  return extname(filePath) === '.html';
+}
+
+export function isImageFile(filePath: string): boolean {
+  return imageExtensions.has(extname(filePath));
 }
 
 export function isJsonFile(filePath: string): boolean {

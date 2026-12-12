@@ -8,7 +8,7 @@ import { drawingData } from '#assets/game/teddy';
 import { reportProblems } from '#source/checks/report';
 import { shownColorNumbers } from '#source/drawing-data';
 import { GAME_PATH } from '#source/game-drawings';
-import { GeneratedOutput, saveRepositoryDigest } from '#source/generated-inputs';
+import { GeneratedOutput, saveRepositoryDigest } from '#source/generated-files';
 import { startPreviewServer } from '#source/preview-server';
 
 const CELEBRATION_HOLD_IN_MILLISECONDS = 2200;

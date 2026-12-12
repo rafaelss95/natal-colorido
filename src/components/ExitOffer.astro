@@ -7,11 +7,12 @@ import Dialog from '#components/Dialog.astro';
 import OfferCountdown from '#components/OfferCountdown.astro';
 import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
 import { ButtonVariant } from '#source/button-variant';
+import { ButtonWidth } from '#source/button-width';
 import { copy, formatCopyText } from '#source/copy';
 import { DialogSize } from '#source/dialog-size';
 import { gameDrawings } from '#source/game-drawings';
 
-const SHOWN_DRAWING_COUNT = 9;
+const SHOWN_DRAWING_COUNT = 12;
 const shownDrawings = gameDrawings
   .slice(0, SHOWN_DRAWING_COUNT)
   .map(({ id }) => gameFiles(id).thumb);
@@ -51,12 +52,7 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
         <p class="exit-offer-description">{copy.text.exitOfferText}</p>
       </div>
       <OfferCountdown />
-      <div class="exit-offer-actions">
-        <a class="exit-offer-book" data-part="exit-offer-book" href="/#livro">
-          {copy.text.exitOfferBookLabel}
-        </a>
-        <BuyButton variant={ButtonVariant.COMPACT} />
-      </div>
+      <BuyButton variant={ButtonVariant.FULL} width={ButtonWidth.FULL} />
     </div>
     <div class="exit-offer-close">
       <CloseButton
@@ -70,14 +66,6 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
   import '#scripts/exit-offer-trigger';
 </script>
 <style>
-  .exit-offer-actions {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: space-between;
-  }
-
   .exit-offer-art {
     align-items: center;
     background-color: var(--selected-background);
@@ -90,28 +78,6 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
     display: grid;
     grid-template-columns: 15rem 1fr;
     position: relative;
-  }
-
-  .exit-offer-book {
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.1875rem;
-    transition: color 0.15s var(--ease-standard);
-  }
-
-  .exit-offer-book:hover {
-    @media (hover: hover) {
-      color: var(--text);
-    }
-
-    @media (hover: none) {
-      color: var(--text-soft);
-    }
-  }
-
-  .exit-offer-book:not(:hover) {
-    color: var(--text-soft);
   }
 
   .exit-offer-close {

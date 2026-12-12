@@ -16,18 +16,14 @@ export enum OfferExample {
 }
 
 export enum PageImage {
-  COCOA = 'cocoa',
-  CRISPIM = 'crispim',
-  DOWNHILL = 'downhill',
-  ELF = 'elf',
-  NATIVITY = 'nativity',
-  ORNAMENT = 'ornament',
-  RUBI = 'rubi',
-  SLEIGH = 'sleigh',
-  SNOWMAN = 'snowman',
-  STOCKING = 'stocking',
-  TREE = 'tree',
-  WREATH = 'wreath',
+  COCOA_COLOR = 'cocoa-color',
+  CRISPIM_COLOR = 'crispim-color',
+  ORNAMENT_COLOR = 'ornament-color',
+  RUBI_LINE = 'rubi',
+  SNOWMAN_COLOR = 'snowman-color',
+  SNOWMAN_LINE = 'snowman',
+  TREE_COLOR = 'tree-color',
+  WREATH_LINE = 'wreath',
 }
 
 const BOOK_PAGE_COUNT = 48;

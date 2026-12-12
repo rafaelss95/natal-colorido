@@ -1,27 +1,11 @@
 import type { ImageMetadata } from 'astro';
 import cocoaColor from '#assets/pages/cocoa-color.webp';
-import cocoaLine from '#assets/pages/cocoa.webp';
 import crispimColor from '#assets/pages/crispim-color.webp';
-import crispimLine from '#assets/pages/crispim.webp';
-import downhillColor from '#assets/pages/downhill-color.webp';
-import downhillLine from '#assets/pages/downhill.webp';
-import elfColor from '#assets/pages/elf-color.webp';
-import elfLine from '#assets/pages/elf.webp';
-import nativityColor from '#assets/pages/nativity-color.webp';
-import nativityLine from '#assets/pages/nativity.webp';
 import ornamentColor from '#assets/pages/ornament-color.webp';
-import ornamentLine from '#assets/pages/ornament.webp';
-import rubiColor from '#assets/pages/rubi-color.webp';
 import rubiLine from '#assets/pages/rubi.webp';
-import sleighColor from '#assets/pages/sleigh-color.webp';
-import sleighLine from '#assets/pages/sleigh.webp';
 import snowmanColor from '#assets/pages/snowman-color.webp';
 import snowmanLine from '#assets/pages/snowman.webp';
-import stockingColor from '#assets/pages/stocking-color.webp';
-import stockingLine from '#assets/pages/stocking.webp';
 import treeColor from '#assets/pages/tree-color.webp';
-import treeLine from '#assets/pages/tree.webp';
-import wreathColor from '#assets/pages/wreath-color.webp';
 import wreathLine from '#assets/pages/wreath.webp';
 import cookiesLineSample from '#assets/samples/cookies.webp';
 import foxForestLineSample from '#assets/samples/fox-forest.webp';
@@ -45,19 +29,15 @@ export const offerExampleImages: Readonly<Record<OfferExample, ImageMetadata>> =
   [OfferExample.TRAIN]: trainColorSample,
   [OfferExample.NUTCRACKER]: nutcrackerLineSample,
 };
-export const pageImages: Readonly<Record<PageImage, PageImageSet>> = {
-  [PageImage.COCOA]: { color: cocoaColor, line: cocoaLine },
-  [PageImage.CRISPIM]: { color: crispimColor, line: crispimLine },
-  [PageImage.DOWNHILL]: { color: downhillColor, line: downhillLine },
-  [PageImage.ELF]: { color: elfColor, line: elfLine },
-  [PageImage.NATIVITY]: { color: nativityColor, line: nativityLine },
-  [PageImage.ORNAMENT]: { color: ornamentColor, line: ornamentLine },
-  [PageImage.RUBI]: { color: rubiColor, line: rubiLine },
-  [PageImage.SLEIGH]: { color: sleighColor, line: sleighLine },
-  [PageImage.SNOWMAN]: { color: snowmanColor, line: snowmanLine },
-  [PageImage.STOCKING]: { color: stockingColor, line: stockingLine },
-  [PageImage.TREE]: { color: treeColor, line: treeLine },
-  [PageImage.WREATH]: { color: wreathColor, line: wreathLine },
+export const pageImages: Readonly<Record<PageImage, ImageMetadata>> = {
+  [PageImage.COCOA_COLOR]: cocoaColor,
+  [PageImage.CRISPIM_COLOR]: crispimColor,
+  [PageImage.ORNAMENT_COLOR]: ornamentColor,
+  [PageImage.RUBI_LINE]: rubiLine,
+  [PageImage.SNOWMAN_COLOR]: snowmanColor,
+  [PageImage.SNOWMAN_LINE]: snowmanLine,
+  [PageImage.TREE_COLOR]: treeColor,
+  [PageImage.WREATH_LINE]: wreathLine,
 };
 export const sampleImages: Readonly<Record<SamplePage, PageImageSet>> = {
   [SamplePage.GINGERBREAD_HOUSE]: {

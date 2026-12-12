@@ -4,7 +4,7 @@ import { scriptArguments } from '#drawing/kit/command-line';
 import { savePage } from '#drawing/kit/save-drawing';
 import { bookPages } from '#drawing/pages';
 import { ensureSprites, loadSprite } from '#drawing/sprites/sprite-store';
-import { GeneratedOutput, saveRepositoryDigest } from '#source/generated-inputs';
+import { GeneratedOutput, saveRepositoryDigest } from '#source/generated-files';
 
 const requestedNames = new Set(scriptArguments());
 const pages = bookPages.filter(({ name }) => requestedNames.size === 0 || requestedNames.has(name));

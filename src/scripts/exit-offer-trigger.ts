@@ -3,7 +3,7 @@ import { onShortcut } from '#scripts/shortcuts';
 import { Shortcut } from '#source/typed-shortcut';
 
 const EXIT_OFFER_LOAD_DELAY_IN_MILLISECONDS = 4000;
-const finishingLinkSelector = '[data-part="buy-button"], [data-part="exit-offer-book"]';
+const finishingLinkSelector = '[data-part="buy-button"]';
 const mousePointerQuery = globalThis.matchMedia('(hover: hover) and (pointer: fine)');
 const storage = { hasSeen: hasSeenExitOffer, saveSeen: saveExitOfferSeen };
 

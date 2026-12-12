@@ -10,7 +10,6 @@ export enum SpriteName {
   ALGODAO_08 = 'algodao-08',
   ALGODAO_09 = 'algodao-09',
   CRISPIM = 'crispim',
-  CRISPIM_01 = 'crispim-01',
   CRISPIM_02 = 'crispim-02',
   CRISPIM_03 = 'crispim-03',
   CRISPIM_07 = 'crispim-07',

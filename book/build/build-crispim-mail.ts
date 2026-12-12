@@ -9,7 +9,7 @@ import {
 } from '#build/crispim-mail-document';
 import { giftCardImage } from '#build/gift-card';
 import { captureImages, printDocuments } from '#build/pdf-printer';
-import { GeneratedOutput, saveRepositoryDigest } from '#source/generated-inputs';
+import { GeneratedOutput, saveRepositoryDigest } from '#source/generated-files';
 
 const bookFolder = join(import.meta.dirname, '..');
 const outputFolder = join(bookFolder, 'out');

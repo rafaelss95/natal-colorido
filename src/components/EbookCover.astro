@@ -63,7 +63,7 @@ const stars = [
         loading="eager"
         quality={ART_IMAGE_QUALITY_PERCENT}
         sizes={ART_CARD_SIZES}
-        src={pageImages[PageImage.SNOWMAN].color}
+        src={pageImages[PageImage.SNOWMAN_COLOR]}
         widths={[...ART_CARD_WIDTHS_IN_PIXELS]}
       />
     </div>
@@ -74,7 +74,7 @@ const stars = [
         loading="eager"
         quality={ART_IMAGE_QUALITY_PERCENT}
         sizes={ART_CARD_SIZES}
-        src={pageImages[PageImage.RUBI].line}
+        src={pageImages[PageImage.RUBI_LINE]}
         widths={[...ART_CARD_WIDTHS_IN_PIXELS]}
       />
     </div>
@@ -85,7 +85,7 @@ const stars = [
         loading="eager"
         quality={ART_IMAGE_QUALITY_PERCENT}
         sizes={ART_CARD_SIZES}
-        src={pageImages[PageImage.CRISPIM].color}
+        src={pageImages[PageImage.CRISPIM_COLOR]}
         widths={[...ART_CARD_WIDTHS_IN_PIXELS]}
       />
     </div>
@@ -198,7 +198,7 @@ const stars = [
 
   .cover-title {
     --logo-font-size: clamp(0.5625rem, 13cqw, 2.75rem);
-    --logo-mark-ratio: 1.2;
+    --logo-mark-ratio: 0.85;
     font-family: var(--font-festive);
     font-size: var(--logo-font-size);
     font-weight: 600;

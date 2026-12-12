@@ -11,7 +11,7 @@ import { writeSolvedImage, writeThumbnails } from '#build/print-images';
 import { writeSiteImages } from '#build/site-images';
 import { creamBackground, grayscale, renderPage, whiteBackground } from '#build/svg-raster';
 import { NUMBERED_BOOK_PATH, gameDrawings } from '#source/game-drawings';
-import { GeneratedOutput, saveRepositoryDigest } from '#source/generated-inputs';
+import { GeneratedOutput, saveRepositoryDigest } from '#source/generated-files';
 
 const MILLISECONDS_IN_SECOND = 1000;
 const bookFolder = join(import.meta.dirname, '..');
@@ -21,6 +21,7 @@ const outputFolder = join(bookFolder, 'out');
 const gameFolder = join(outputFolder, 'game');
 const pagesFolder = join(outputFolder, 'site', 'pages');
 const samplesFolder = join(outputFolder, 'site', 'samples');
+const siteFolders = [gameFolder, pagesFolder, samplesFolder] as const;
 const segmentationFrame = { height: 900, width: 720 } as const;
 
 async function analyzeDrawings(assets: BookAssets): Promise<ReadonlyMap<string, DrawingAnalysis>> {
@@ -58,6 +59,9 @@ async function buildBook(): Promise<void> {
     thumbnailFolder: join(workFolder, 'thumbnails'),
   };
   const folders = [gameFolder, pagesFolder, samplesFolder, assets.solvedFolder];
+  for (const folder of siteFolders) {
+    rmSync(folder, { force: true, recursive: true });
+  }
   for (const folder of [folders, [assets.thumbnailFolder]].flat()) {
     mkdirSync(folder, { recursive: true });
   }
@@ -77,9 +81,15 @@ async function buildBook(): Promise<void> {
 
 function installSiteFiles(): void {
   const assetsFolder = join(repositoryFolder, 'src', 'assets');
-  cpSync(gameFolder, join(assetsFolder, 'game'), { recursive: true });
-  cpSync(pagesFolder, join(assetsFolder, 'pages'), { recursive: true });
-  cpSync(samplesFolder, join(assetsFolder, 'samples'), { recursive: true });
+  for (const [folder, name] of [
+    [gameFolder, 'game'],
+    [pagesFolder, 'pages'],
+    [samplesFolder, 'samples'],
+  ] as const) {
+    const target = join(assetsFolder, name);
+    rmSync(target, { force: true, recursive: true });
+    cpSync(folder, target, { recursive: true });
+  }
   cpSync(
     join(outputFolder, 'pinte-por-numero.pdf'),
     join(repositoryFolder, 'public', NUMBERED_BOOK_PATH),
