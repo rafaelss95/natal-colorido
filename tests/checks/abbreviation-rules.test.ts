@@ -11,6 +11,7 @@ test('names are written in full', () => {
     `${abbreviatedStart}Snow();`,
     'const initial = new RequestInit();',
     "const image = '<img src=\"/a.png\">' + 'img';",
+    'const policy = "img-src \'self\'";',
     "const link = 'https://example.com/msg';",
     "const color = '#c0ffee1a';",
     'const { default: posthog } = await import("posthog-js");',

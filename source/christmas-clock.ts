@@ -35,6 +35,7 @@ export function christmasClock(now: Date): ChristmasClock {
     Math.max(0, christmas - now.getTime()) / MILLISECONDS_PER_SECOND_COUNT,
   );
   return {
+    christmasYearNumber,
     dayOfDecemberNumber: isDecember ? today.dayNumber : 0,
     daysUntilChristmasCount: Math.round(
       (christmasWallTime - todayWallTime) / MILLISECONDS_PER_DAY_COUNT,
@@ -93,6 +94,7 @@ type BrasiliaDate = {
 };
 
 type ChristmasClock = {
+  christmasYearNumber: number;
   dayOfDecemberNumber: number;
   daysUntilChristmasCount: number;
   isChristmas: boolean;

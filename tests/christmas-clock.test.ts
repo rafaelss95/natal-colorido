@@ -7,6 +7,7 @@ const DAYS_FROM_LAST_NOVEMBER_DAY_COUNT = 25;
 
 test('the countdown runs on Brasilia time', () => {
   expect(christmasClock(new Date('2026-12-15T15:00:00Z'))).toEqual({
+    christmasYearNumber: 2026,
     dayOfDecemberNumber: 15,
     daysUntilChristmasCount: 10,
     isChristmas: false,

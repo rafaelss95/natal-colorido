@@ -10,6 +10,7 @@ export enum PricePhase {
 }
 
 const CENTS_PER_REAL_COUNT = 100;
+const DECEMBER_MONTH_TEXT = '12';
 const LAST_DAY_NUMBER = 24;
 const LAST_DAYS_START_DAY_NUMBER = 21;
 const PERCENT_COUNT = 100;
@@ -57,6 +58,11 @@ export function pricePhaseOn(now: Date): PricePhase {
     return PricePhase.LAST_DAYS;
   }
   return PricePhase.OFFER;
+}
+
+export function offerLastDayText(now: Date): string {
+  const { christmasYearNumber } = christmasClock(now);
+  return `${christmasYearNumber}-${DECEMBER_MONTH_TEXT}-${LAST_DAY_NUMBER}`;
 }
 
 export function formattedPrice(priceInCents: number): string {
