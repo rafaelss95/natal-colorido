@@ -1,4 +1,4 @@
-import { requiredElement } from "#scripts/elements.ts";
+import { requiredElement } from '#scripts/elements.ts';
 
 const lazyImageSelector = 'img[loading="lazy"]';
 const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
@@ -8,7 +8,7 @@ function loadSectionImages(section: Element): void {
     if (!image.checkVisibility()) {
       continue;
     }
-    image.loading = "eager";
+    image.loading = 'eager';
   }
 }
 
@@ -22,11 +22,11 @@ const imageObserver = new IntersectionObserver(
       loadSectionImages(entry.target);
     }
   },
-  { root: scroller, rootMargin: "0px 0px 25% 0px" },
+  { root: scroller, rootMargin: '0px 0px 25% 0px' },
 );
 
 for (const image of document.querySelectorAll(lazyImageSelector)) {
-  const section = image.closest("section");
+  const section = image.closest('section');
   if (section == null) {
     continue;
   }

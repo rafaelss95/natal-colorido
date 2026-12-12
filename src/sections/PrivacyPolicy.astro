@@ -1,14 +1,14 @@
 ---
-import ArrowLeftIcon from "#components/icons/ArrowLeftIcon.astro";
-import { copy } from "#source/copy.ts";
-import { ebook } from "#source/ebook.ts";
-import { IconSize } from "#source/icons.ts";
+import ArrowLeftIcon from '#components/icons/ArrowLeftIcon.astro';
+import { copy } from '#source/copy.ts';
+import { ebook } from '#source/ebook.ts';
+import { IconSize } from '#source/icons.ts';
 import {
   isSessionReplayActive,
   sessionReplay,
-} from "#source/session-replay.ts";
-import { siteAddress } from "#source/site-address.ts";
-import { isProductionBuild } from "#source/site-url.ts";
+} from '#source/session-replay.ts';
+import { siteAddress } from '#source/site-address.ts';
+import { isProductionBuild } from '#source/site-url.ts';
 
 const replayTopics = isSessionReplayActive(
   sessionReplay,
@@ -51,7 +51,7 @@ const topics = [
     <div class="privacy-topic">
       <h2 class="privacy-topic-title">{copy.text.privacyRightsTitle}</h2>
       <p class="privacy-text">
-        {copy.text.privacyRightsLead}{" "}
+        {copy.text.privacyRightsLead}{' '}
         <a class="privacy-link" href={`mailto:${ebook.supportEmail}`}>
           {ebook.supportEmail}
         </a>

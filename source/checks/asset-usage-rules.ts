@@ -1,14 +1,14 @@
-import type { SourceText } from "#source/checks/files.ts";
-import { isModuleImportFile } from "#source/checks/file-kinds.ts";
+import type { SourceText } from '#source/checks/files.ts';
+import { isModuleImportFile } from '#source/checks/file-kinds.ts';
 
 const assetFolders = [
-  { path: "public/", referencePrefix: "/" },
-  { path: "src/assets/", referencePrefix: "assets/" },
+  { path: 'public/', referencePrefix: '/' },
+  { path: 'src/assets/', referencePrefix: 'assets/' },
 ] as const;
-const sourceFolders = ["source/", "src/"] as const;
-const checkFolder = "source/checks/";
-const platformFilePaths = new Set<string>(["public/_headers"]);
-const siteConfigPath = "astro.config.ts";
+const sourceFolders = ['source/', 'src/'] as const;
+const checkFolder = 'source/checks/';
+const platformFilePaths = new Set<string>(['public/_headers']);
+const siteConfigPath = 'astro.config.ts';
 
 export function isAssetUsageSource(filePath: string): boolean {
   if (filePath.startsWith(checkFolder) || !isModuleImportFile(filePath)) {

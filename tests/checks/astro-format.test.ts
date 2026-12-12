@@ -1,13 +1,13 @@
-import { expect, test } from "vitest";
-import { stripMarkupBlankLines } from "#source/checks/astro-format.ts";
+import { expect, test } from 'vitest';
+import { stripMarkupBlankLines } from '#source/checks/astro-format.ts';
 
-test("astro formatting strips markup blank lines and spaces css rules", () => {
+test('astro formatting strips markup blank lines and spaces css rules', () => {
   const text =
-    "---\nconst a = 1;\n---\n\n<div>\n\n  <p></p>\n</div>\n<style>\n  .a {}\n  .b {}\n</style>\n\n\n";
+    '---\nconst a = 1;\n---\n\n<div>\n\n  <p></p>\n</div>\n<style>\n  .a {}\n  .b {}\n</style>\n\n\n';
   expect(stripMarkupBlankLines(text)).toBe(
-    "---\nconst a = 1;\n---\n<div>\n  <p></p>\n</div>\n<style>\n  .a {}\n\n  .b {}\n</style>\n",
+    '---\nconst a = 1;\n---\n<div>\n  <p></p>\n</div>\n<style>\n  .a {}\n\n  .b {}\n</style>\n',
   );
-  expect(stripMarkupBlankLines("<p></p>\n\n<p></p>\n\n")).toBe("<p></p>\n<p></p>\n");
-  expect(stripMarkupBlankLines("---\nconst a = 1;\n---\n")).toBe("---\nconst a = 1;\n---\n");
-  expect(stripMarkupBlankLines("---\nconst open = 1;\n")).toBe("---\nconst open = 1;\n");
+  expect(stripMarkupBlankLines('<p></p>\n\n<p></p>\n\n')).toBe('<p></p>\n<p></p>\n');
+  expect(stripMarkupBlankLines('---\nconst a = 1;\n---\n')).toBe('---\nconst a = 1;\n---\n');
+  expect(stripMarkupBlankLines('---\nconst open = 1;\n')).toBe('---\nconst open = 1;\n');
 });

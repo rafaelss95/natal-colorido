@@ -1,8 +1,8 @@
 ---
-import type { ImageMetadata } from "astro";
-import { Image } from "astro:assets";
-import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
-import type { FloatCardVariant } from "#source/float-card-variant.ts";
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image.ts';
+import type { FloatCardVariant } from '#source/float-card-variant.ts';
 
 type Props = {
   image: ImageMetadata;
@@ -12,7 +12,7 @@ type Props = {
 const { image, variant } = Astro.props;
 ---
 <div aria-hidden="true" class="float">
-  <div class:list={["float-card", `float-card-${variant}`]}>
+  <div class:list={['float-card', `float-card-${variant}`]}>
     <Image
       alt=""
       class="art"

@@ -1,4 +1,4 @@
-import { requiredElement } from "#scripts/elements.ts";
+import { requiredElement } from '#scripts/elements.ts';
 
 const offerSlides = [...document.querySelectorAll<HTMLElement>('[data-part="offer-slide"]')];
 const offerThumbs = [...document.querySelectorAll<HTMLButtonElement>('[data-part="offer-thumb"]')];
@@ -8,11 +8,11 @@ const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
 let currentIndex = 0;
 
 async function prepareSlide(slide: HTMLElement): Promise<void> {
-  const image = slide.querySelector("img");
+  const image = slide.querySelector('img');
   if (image == null) {
     return;
   }
-  image.loading = "eager";
+  image.loading = 'eager';
   await image.decode().catch(() => null);
 }
 
@@ -24,16 +24,16 @@ async function showOfferSlide(index: number): Promise<void> {
   currentIndex = index;
   for (const [position, thumb] of offerThumbs.entries()) {
     const isActive = position === index;
-    thumb.setAttribute("aria-pressed", String(isActive));
-    thumb.toggleAttribute("data-active", isActive);
+    thumb.setAttribute('aria-pressed', String(isActive));
+    thumb.toggleAttribute('data-active', isActive);
   }
-  offerLabel.textContent = slide.dataset.label ?? "";
+  offerLabel.textContent = slide.dataset.label ?? '';
   await prepareSlide(slide);
   if (currentIndex !== index) {
     return;
   }
   for (const other of offerSlides) {
-    other.toggleAttribute("data-entering", other === slide);
+    other.toggleAttribute('data-entering', other === slide);
   }
   slide.hidden = false;
   await Promise.allSettled(slide.getAnimations().map((animation) => animation.finished));
@@ -42,7 +42,7 @@ async function showOfferSlide(index: number): Promise<void> {
   }
   for (const [position, other] of offerSlides.entries()) {
     other.hidden = position !== index;
-    other.toggleAttribute("data-entering", false);
+    other.toggleAttribute('data-entering', false);
   }
 }
 
@@ -56,12 +56,12 @@ const stageObserver = new IntersectionObserver(
       prepareSlide(offerSlide).catch(() => null);
     }
   },
-  { root: scroller, rootMargin: "0px 0px 50% 0px" },
+  { root: scroller, rootMargin: '0px 0px 50% 0px' },
 );
 
 stageObserver.observe(offerStage);
 for (const [position, thumb] of offerThumbs.entries()) {
-  thumb.addEventListener("click", () => {
+  thumb.addEventListener('click', () => {
     showOfferSlide(position).catch(() => null);
   });
 }

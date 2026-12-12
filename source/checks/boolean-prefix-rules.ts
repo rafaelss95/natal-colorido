@@ -1,7 +1,7 @@
-import typescript from "typescript";
-import { formatList } from "#source/checks/format-list.ts";
+import typescript from 'typescript';
+import { formatList } from '#source/checks/format-list.ts';
 
-const booleanPrefixes = ["can", "has", "is", "should"] as const;
+const booleanPrefixes = ['can', 'has', 'is', 'should'] as const;
 
 export function booleanPrefixProblems(
   filePath: string,
@@ -32,7 +32,7 @@ function booleanName(node: typescript.Node): string | null {
 }
 
 function hasBooleanPrefix(name: string): boolean {
-  const snakeName = name.replaceAll(/([A-Z])/gu, "_$1").toLowerCase();
+  const snakeName = name.replaceAll(/([A-Z])/gu, '_$1').toLowerCase();
   return booleanPrefixes.some(
     (prefix) => snakeName === prefix || snakeName.startsWith(`${prefix}_`),
   );

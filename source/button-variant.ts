@@ -1,5 +1,5 @@
 export enum ButtonVariant {
-  BAR = "bar",
-  COMPACT = "compact",
-  FULL = "full",
+  BAR = 'bar',
+  COMPACT = 'compact',
+  FULL = 'full',
 }

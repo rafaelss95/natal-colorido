@@ -1,6 +1,6 @@
 export const sessionReplay: SessionReplay = {
-  apiHost: "https://us.i.posthog.com",
-  projectKey: "phc_nMGsWto9B4ytp6hiiLKtbrTUgFwqMUsvHtH9WS5q5mgK",
+  apiHost: 'https://us.i.posthog.com',
+  projectKey: 'phc_nMGsWto9B4ytp6hiiLKtbrTUgFwqMUsvHtH9WS5q5mgK',
 };
 
 export function isSessionReplayActive(replay: SessionReplay, isProduction: boolean): boolean {

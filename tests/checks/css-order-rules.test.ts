@@ -1,33 +1,33 @@
-import { expect, test } from "vitest";
+import { expect, test } from 'vitest';
 import {
   customPropertyOrderProblems,
   propertyOrderProblems,
   sortStyleOrder,
-} from "#source/checks/css-order-rules.ts";
+} from '#source/checks/css-order-rules.ts';
 
-const commentOpening = ["/", "*"].join("");
+const commentOpening = ['/', '*'].join('');
 
-test("custom properties are alphabetical", () => {
-  const sorted = ":root {\n  --color-gold: gold;\n  --color-red: red;\n}\n";
-  expect(customPropertyOrderProblems("style.css", sorted)).toEqual([]);
+test('custom properties are alphabetical', () => {
+  const sorted = ':root {\n  --color-gold: gold;\n  --color-red: red;\n}\n';
+  expect(customPropertyOrderProblems('style.css', sorted)).toEqual([]);
   const unsorted =
-    ":root {\n  --color-red: red;\n  color: var(--color-red);\n  --color-gold: gold;\n}\n";
-  expect(customPropertyOrderProblems("style.css", unsorted)).toEqual([
-    "style.css custom properties are not alphabetical",
+    ':root {\n  --color-red: red;\n  color: var(--color-red);\n  --color-gold: gold;\n}\n';
+  expect(customPropertyOrderProblems('style.css', unsorted)).toEqual([
+    'style.css custom properties are not alphabetical',
   ]);
 });
 
-test("properties are alphabetical only where the cascade stays the same", () => {
-  const unsorted = ".card {\n  padding: 1rem;\n  gap: 1rem;\n}\n";
-  expect(propertyOrderProblems("style.css", unsorted)).toEqual([
-    "style.css properties are not in safe alphabetical order",
+test('properties are alphabetical only where the cascade stays the same', () => {
+  const unsorted = '.card {\n  padding: 1rem;\n  gap: 1rem;\n}\n';
+  expect(propertyOrderProblems('style.css', unsorted)).toEqual([
+    'style.css properties are not in safe alphabetical order',
   ]);
-  expect(sortStyleOrder(unsorted)).toBe(".card {\n  gap: 1rem;\n  padding: 1rem;\n}\n");
-  const shorthand = ".card {\n  inset: 0;\n  bottom: 1rem;\n}\n";
-  expect(propertyOrderProblems("style.css", shorthand)).toEqual([]);
-  const repeated = ".card {\n  width: 1rem;\n  color: var(--a);\n  width: 2rem;\n}\n";
+  expect(sortStyleOrder(unsorted)).toBe('.card {\n  gap: 1rem;\n  padding: 1rem;\n}\n');
+  const shorthand = '.card {\n  inset: 0;\n  bottom: 1rem;\n}\n';
+  expect(propertyOrderProblems('style.css', shorthand)).toEqual([]);
+  const repeated = '.card {\n  width: 1rem;\n  color: var(--a);\n  width: 2rem;\n}\n';
   expect(sortStyleOrder(repeated)).toBe(
-    ".card {\n  color: var(--a);\n  width: 1rem;\n  width: 2rem;\n}\n",
+    '.card {\n  color: var(--a);\n  width: 1rem;\n  width: 2rem;\n}\n',
   );
   const nested = `@media print {\n  .card {\n    top: 0;\n    left: 0;\n  }\n}\n${commentOpening} end */\n`;
   expect(sortStyleOrder(nested)).toBe(

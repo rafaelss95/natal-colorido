@@ -1,19 +1,19 @@
-import { christmasClock } from "#source/christmas-clock.ts";
-import { copy, formatCopyText } from "#source/copy.ts";
-import { ebook } from "#source/ebook.ts";
+import { christmasClock } from '#source/christmas-clock.ts';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { ebook } from '#source/ebook.ts';
 
 export enum PricePhase {
-  LAST_DAY = "last-day",
-  LAST_DAYS = "last-days",
-  OFFER = "offer",
-  REGULAR = "regular",
+  LAST_DAY = 'last-day',
+  LAST_DAYS = 'last-days',
+  OFFER = 'offer',
+  REGULAR = 'regular',
 }
 
 const CENTS_PER_REAL_COUNT = 100;
 const LAST_DAY_NUMBER = 24;
 const LAST_DAYS_START_DAY_NUMBER = 21;
 const PERCENT_COUNT = 100;
-const priceFormat = new Intl.NumberFormat("pt-BR", { currency: "BRL", style: "currency" });
+const priceFormat = new Intl.NumberFormat('pt-BR', { currency: 'BRL', style: 'currency' });
 export const discountPercentNumber = Math.round(
   (1 - ebook.offerPriceInCents / ebook.regularPriceInCents) * PERCENT_COUNT,
 );
@@ -60,7 +60,7 @@ export function pricePhaseOn(now: Date): PricePhase {
 }
 
 export function formattedPrice(priceInCents: number): string {
-  return priceFormat.format(priceInCents / CENTS_PER_REAL_COUNT).replaceAll(" ", " ");
+  return priceFormat.format(priceInCents / CENTS_PER_REAL_COUNT).replaceAll(' ', ' ');
 }
 
 export function phaseGroups(texts: PhaseTexts): ReadonlyArray<PhaseGroup> {

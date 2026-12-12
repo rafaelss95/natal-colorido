@@ -1,5 +1,5 @@
 ---
-import type { PricePhase } from "#source/price-phase.ts";
+import type { PricePhase } from '#source/price-phase.ts';
 
 type Props = {
   phases: ReadonlyArray<PricePhase>;
@@ -7,6 +7,6 @@ type Props = {
 
 const { phases } = Astro.props;
 ---
-<span data-phases={phases.join(" ")}>
+<span data-phases={phases.join(' ')}>
   <slot />
 </span>

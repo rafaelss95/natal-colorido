@@ -1,17 +1,17 @@
-const sourceParameterName = "src";
-const siteSourceName = "site";
+const sourceParameterName = 'src';
+const siteSourceName = 'site';
 const visitParameterNames = [
-  "fbclid",
-  "gclid",
-  "utm_campaign",
-  "utm_content",
-  "utm_medium",
-  "utm_source",
-  "utm_term",
+  'fbclid',
+  'gclid',
+  'utm_campaign',
+  'utm_content',
+  'utm_medium',
+  'utm_source',
+  'utm_term',
 ] as const;
 
 export function buyHref(checkoutUrl: string | null): string {
-  return checkoutUrl == null ? "/#oferta" : checkoutLink(checkoutUrl, "");
+  return checkoutUrl == null ? '/#oferta' : checkoutLink(checkoutUrl, '');
 }
 
 export function checkoutLink(checkoutUrl: string, visitSearch: string): string {

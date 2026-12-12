@@ -1,9 +1,9 @@
-import typescript from "typescript";
-import { isCopyFile } from "#source/checks/file-kinds.ts";
+import typescript from 'typescript';
+import { isCopyFile } from '#source/checks/file-kinds.ts';
 
 const enumMemberPattern = /^[A-Z][A-Z\d_]*$/u;
 const letterPattern = /\p{L}/u;
-const visibleAttributeNames = new Set<string>(["alt", "aria-label", "placeholder", "title"]);
+const visibleAttributeNames = new Set<string>(['alt', 'aria-label', 'placeholder', 'title']);
 
 export function typescriptProblems(
   filePath: string,
@@ -27,7 +27,7 @@ export function typescriptProblems(
     ) {
       problems.push(`${filePath} uses a literal union where an enum is required`);
     }
-    if (typescript.isJsxAttribute(node) && node.name.getText(source) === "style") {
+    if (typescript.isJsxAttribute(node) && node.name.getText(source) === 'style') {
       problems.push(`${filePath} uses an inline style`);
     }
     if (!isCopy && hasVisibleText(node, source)) {

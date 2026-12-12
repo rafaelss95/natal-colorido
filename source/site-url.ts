@@ -1,4 +1,4 @@
-import { slug } from "#source/slug.ts";
+import { slug } from '#source/slug.ts';
 
 const MAXIMUM_DNS_LABEL_LENGTH = 63;
 
@@ -16,12 +16,12 @@ export function siteUrl(address: SiteAddress): string {
     return productionUrl(address);
   }
   const previewName = slug(branch);
-  const [workerName = "", ...domainParts] = workerHost.split(".");
+  const [workerName = '', ...domainParts] = workerHost.split('.');
   const label = `${previewName}-${workerName}`;
   if (previewName.length === 0 || label.length > MAXIMUM_DNS_LABEL_LENGTH) {
     return productionUrl(address);
   }
-  return `https://${[label, ...domainParts].join(".")}`;
+  return `https://${[label, ...domainParts].join('.')}`;
 }
 
 export type SiteAddress = {

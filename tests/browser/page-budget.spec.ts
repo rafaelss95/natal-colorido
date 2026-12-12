@@ -1,5 +1,5 @@
-import type { Response } from "@playwright/test";
-import { expect, test } from "@playwright/test";
+import type { Response } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 const BYTES_PER_KILOBYTE = 1024;
 const MAXIMUM_REQUEST_COUNT = 32;
@@ -11,16 +11,16 @@ const kilobyteBudgets = {
   total: 550,
 } as const;
 
-test("the first load stays within its request and byte budget on one origin", async ({ page }) => {
+test('the first load stays within its request and byte budget on one origin', async ({ page }) => {
   const responses: Response[] = [];
-  page.on("response", (response) => responses.push(response));
-  await page.goto("/", { waitUntil: "networkidle" });
+  page.on('response', (response) => responses.push(response));
+  await page.goto('/', { waitUntil: 'networkidle' });
   const byteCounts = new Map<string, number>();
   for (const response of responses) {
     const { responseBodySize } = await response.request().sizes();
     const kind = response.request().resourceType();
     byteCounts.set(kind, (byteCounts.get(kind) ?? 0) + responseBodySize);
-    byteCounts.set("total", (byteCounts.get("total") ?? 0) + responseBodySize);
+    byteCounts.set('total', (byteCounts.get('total') ?? 0) + responseBodySize);
   }
   const pageOrigin = new URL(page.url()).origin;
   expect(responses.length).toBeLessThanOrEqual(MAXIMUM_REQUEST_COUNT);

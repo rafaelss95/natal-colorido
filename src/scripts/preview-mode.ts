@@ -1,4 +1,4 @@
-import { requiredElement } from "#scripts/elements.ts";
+import { requiredElement } from '#scripts/elements.ts';
 
 const previewGallery = requiredElement<HTMLElement>('[data-part="preview-gallery"]');
 const previewTabs = [...document.querySelectorAll<HTMLButtonElement>('[data-part="preview-tab"]')];
@@ -8,7 +8,7 @@ const previewOverlays = [
 ];
 
 function placePreviewPill(): void {
-  const selected = previewTabs.find((tab) => tab.getAttribute("aria-selected") === "true");
+  const selected = previewTabs.find((tab) => tab.getAttribute('aria-selected') === 'true');
   if (selected == null) {
     return;
   }
@@ -19,35 +19,35 @@ function placePreviewPill(): void {
 }
 
 function prepareColorPages(): void {
-  previewGallery.toggleAttribute("data-color-ready", true);
+  previewGallery.toggleAttribute('data-color-ready', true);
 }
 
 function setPreviewMode(mode: string): void {
   previewGallery.dataset.mode = mode;
   for (const tab of previewTabs) {
-    tab.setAttribute("aria-selected", String(tab.dataset.mode === mode));
+    tab.setAttribute('aria-selected', String(tab.dataset.mode === mode));
   }
   for (const overlay of previewOverlays) {
-    overlay.setAttribute("aria-hidden", String(mode !== "color"));
+    overlay.setAttribute('aria-hidden', String(mode !== 'color'));
   }
   placePreviewPill();
-  if (mode === "color") {
+  if (mode === 'color') {
     prepareColorPages();
   }
 }
 
 for (const tab of previewTabs) {
-  tab.addEventListener("click", () => {
-    setPreviewMode(tab.dataset.mode ?? "line");
+  tab.addEventListener('click', () => {
+    setPreviewMode(tab.dataset.mode ?? 'line');
   });
-  if (tab.dataset.mode !== "color") {
+  if (tab.dataset.mode !== 'color') {
     continue;
   }
-  for (const eventName of ["focus", "pointerenter"]) {
+  for (const eventName of ['focus', 'pointerenter']) {
     tab.addEventListener(eventName, prepareColorPages);
   }
 }
-globalThis.addEventListener("resize", placePreviewPill);
-setPreviewMode(previewGallery.dataset.mode ?? "line");
+globalThis.addEventListener('resize', placePreviewPill);
+setPreviewMode(previewGallery.dataset.mode ?? 'line');
 await document.fonts.ready;
 placePreviewPill();

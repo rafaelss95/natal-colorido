@@ -1,18 +1,18 @@
-import { matchingBrace, readUntilBraceOrSemicolon } from "#source/checks/css-text.ts";
-import { isOxfmtConfigurationFile, isPackageJsonFile } from "#source/checks/file-kinds.ts";
+import { matchingBrace, readUntilBraceOrSemicolon } from '#source/checks/css-text.ts';
+import { isOxfmtConfigurationFile, isPackageJsonFile } from '#source/checks/file-kinds.ts';
 
 enum GapMode {
-  KEEP = "keep",
-  NONE = "none",
-  ONE = "one",
+  KEEP = 'keep',
+  NONE = 'none',
+  ONE = 'one',
 }
 
 enum NodeKind {
-  AT_RULE = "at-rule",
-  AT_STATEMENT = "at-statement",
-  COMMENT = "comment",
-  DECLARATION = "declaration",
-  RULE = "rule",
+  AT_RULE = 'at-rule',
+  AT_STATEMENT = 'at-statement',
+  COMMENT = 'comment',
+  DECLARATION = 'declaration',
+  RULE = 'rule',
 }
 
 const COMMENT_MARK_LENGTH = 2;
@@ -29,7 +29,7 @@ export function cssSpacingProblems(filePath: string, text: string): ReadonlyArra
 
 export function formatterCssProblems(filePath: string, text: string): ReadonlyArray<string> {
   if (isPackageJsonFile(filePath)) {
-    return text.includes("format-astro.ts") && text.includes("--check")
+    return text.includes('format-astro.ts') && text.includes('--check')
       ? []
       : [`${filePath} does not check Astro formatting`];
   }
@@ -37,7 +37,7 @@ export function formatterCssProblems(filePath: string, text: string): ReadonlyAr
     return [];
   }
   const patterns = ignorePatterns(text);
-  return patterns.includes("*.css") && patterns.includes("*.astro")
+  return patterns.includes('*.css') && patterns.includes('*.astro')
     ? []
     : [`${filePath} lets the formatter change CSS blank lines`];
 }
@@ -51,8 +51,8 @@ function emptyLineCount(gap: string): number {
 }
 
 function firstDifferentLineNumber(original: string, normalized: string): number {
-  const originalLines = original.split("\n");
-  const normalizedLines = normalized.split("\n");
+  const originalLines = original.split('\n');
+  const normalizedLines = normalized.split('\n');
   let lineIndex = 0;
   while (
     lineIndex < originalLines.length &&
@@ -65,7 +65,7 @@ function firstDifferentLineNumber(original: string, normalized: string): number 
 }
 
 function formattedGap(gap: string, mode: GapMode): string {
-  const [, indent = ""] = /\n([ \t]*)$/u.exec(gap) ?? [];
+  const [, indent = ''] = /\n([ \t]*)$/u.exec(gap) ?? [];
   switch (mode) {
     case GapMode.KEEP: {
       break;
@@ -80,7 +80,7 @@ function formattedGap(gap: string, mode: GapMode): string {
   if (emptyLineCount(gap) > 0) {
     return `\n\n${indent}`;
   }
-  return gap.includes("\n") ? `\n${indent}` : gap;
+  return gap.includes('\n') ? `\n${indent}` : gap;
 }
 
 function gapMode(
@@ -102,22 +102,22 @@ function gapMode(
 }
 
 function ignorePatterns(text: string): ReadonlyArray<string> {
-  const [, body = ""] = /"ignorePatterns"\s*:\s*\[([\s\S]*?)\]/u.exec(text) ?? [];
+  const [, body = ''] = /"ignorePatterns"\s*:\s*\[([\s\S]*?)\]/u.exec(text) ?? [];
   const patterns: string[] = [];
-  for (const [, pattern = ""] of body.matchAll(/"([^"]+)"/gu)) {
+  for (const [, pattern = ''] of body.matchAll(/"([^"]+)"/gu)) {
     patterns.push(pattern);
   }
   return patterns;
 }
 
 function normalizedList(text: string, index: number, isNested: boolean): CssSlice {
-  let output = "";
+  let output = '';
   let cursor = index;
   let previousKind: NodeKind | null = null;
   while (cursor < text.length) {
     const gapStart = cursor;
     cursor = skipWhitespace(text, cursor);
-    if (cursor >= text.length || (isNested && text.charAt(cursor) === "}")) {
+    if (cursor >= text.length || (isNested && text.charAt(cursor) === '}')) {
       output += formattedGap(text.slice(gapStart, cursor), GapMode.KEEP);
       break;
     }
@@ -132,14 +132,14 @@ function normalizedList(text: string, index: number, isNested: boolean): CssSlic
 }
 
 function normalizedBlock(text: string, node: ParsedNode): string {
-  const open = text.indexOf("{", node.start);
+  const open = text.indexOf('{', node.start);
   const inner = normalizedList(text, open + 1, true);
   return `${text.slice(node.start, open + 1)}${inner.text}}`;
 }
 
 function readNode(text: string, index: number): ParsedNode {
-  if (text.startsWith("/*", index)) {
-    const end = text.indexOf("*/", index + COMMENT_MARK_LENGTH);
+  if (text.startsWith('/*', index)) {
+    const end = text.indexOf('*/', index + COMMENT_MARK_LENGTH);
     return {
       end: end === -1 ? text.length : end + COMMENT_MARK_LENGTH,
       hasBlock: false,
@@ -147,9 +147,9 @@ function readNode(text: string, index: number): ParsedNode {
       start: index,
     };
   }
-  const isAtRule = text.charAt(index) === "@";
+  const isAtRule = text.charAt(index) === '@';
   const headerEnd = readUntilBraceOrSemicolon(text, index, text.length);
-  if (text.charAt(headerEnd) === "{") {
+  if (text.charAt(headerEnd) === '{') {
     return {
       end: matchingBrace(text, headerEnd) + 1,
       hasBlock: true,
@@ -158,7 +158,7 @@ function readNode(text: string, index: number): ParsedNode {
     };
   }
   return {
-    end: text.charAt(headerEnd) === ";" ? headerEnd + 1 : headerEnd,
+    end: text.charAt(headerEnd) === ';' ? headerEnd + 1 : headerEnd,
     hasBlock: false,
     kind: isAtRule ? NodeKind.AT_STATEMENT : NodeKind.DECLARATION,
     start: index,

@@ -1,5 +1,5 @@
 ---
-import type { FeatureCardLayout } from "#source/feature-card-layout.ts";
+import type { FeatureCardLayout } from '#source/feature-card-layout.ts';
 
 type Props = {
   isHoverable?: boolean;
@@ -12,10 +12,10 @@ const { isHoverable = false, layout, text, title } = Astro.props;
 ---
 <li
   class:list={[
-    "feature-card",
-    "reveal",
+    'feature-card',
+    'reveal',
     `feature-card-${layout}`,
-    { "feature-card-hoverable": isHoverable },
+    { 'feature-card-hoverable': isHoverable },
   ]}
   data-part="feature-card"
 >

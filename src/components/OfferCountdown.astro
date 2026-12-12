@@ -1,15 +1,15 @@
 ---
-import TimerIcon from "#components/icons/TimerIcon.astro";
-import PhaseContent from "#components/PhaseContent.astro";
-import { copy } from "#source/copy.ts";
-import { IconSize } from "#source/icons.ts";
-import { offerPhases } from "#source/price-phase.ts";
+import TimerIcon from '#components/icons/TimerIcon.astro';
+import PhaseContent from '#components/PhaseContent.astro';
+import { copy } from '#source/copy.ts';
+import { IconSize } from '#source/icons.ts';
+import { offerPhases } from '#source/price-phase.ts';
 
 const units = [
-  { key: "days", label: copy.text.daysUnit },
-  { key: "hours", label: copy.text.hoursUnit },
-  { key: "minutes", label: copy.text.minutesUnit },
-  { key: "seconds", label: copy.text.secondsUnit },
+  { key: 'days', label: copy.text.daysUnit },
+  { key: 'hours', label: copy.text.hoursUnit },
+  { key: 'minutes', label: copy.text.minutesUnit },
+  { key: 'seconds', label: copy.text.secondsUnit },
 ] as const;
 ---
 <PhaseContent phases={offerPhases}>
@@ -37,7 +37,7 @@ const units = [
   </span>
 </PhaseContent>
 <script>
-  import "#scripts/countdown.ts";
+  import '#scripts/countdown.ts';
 </script>
 <style>
   .countdown {

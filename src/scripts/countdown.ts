@@ -1,5 +1,5 @@
-import { requiredElement, setText } from "#scripts/elements.ts";
-import { christmasClock } from "#source/christmas-clock.ts";
+import { requiredElement, setText } from '#scripts/elements.ts';
+import { christmasClock } from '#source/christmas-clock.ts';
 
 const COUNTDOWN_INTERVAL_IN_MILLISECONDS = 1000;
 const TWO_DIGIT_LENGTH = 2;
@@ -13,8 +13,8 @@ function renderCountdown(): void {
   countdown.hidden = !clock.isInSeason || clock.isChristmas;
   const values: Readonly<Record<string, number>> = clock.remaining;
   for (const digit of countdownDigits) {
-    const value = values[digit.dataset.unit ?? ""] ?? 0;
-    setText(digit, String(value).padStart(TWO_DIGIT_LENGTH, "0"));
+    const value = values[digit.dataset.unit ?? ''] ?? 0;
+    setText(digit, String(value).padStart(TWO_DIGIT_LENGTH, '0'));
   }
 }
 

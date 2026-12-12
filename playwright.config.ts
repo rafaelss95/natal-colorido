@@ -1,4 +1,4 @@
-import { defineConfig } from "@playwright/test";
+import { defineConfig } from '@playwright/test';
 
 const PREVIEW_PORT_NUMBER = 4321;
 const isContinuousIntegration = process.env.CI != null;
@@ -6,8 +6,8 @@ const isContinuousIntegration = process.env.CI != null;
 export default defineConfig({
   expect: {
     toHaveScreenshot: {
-      animations: "disabled",
-      caret: "hide",
+      animations: 'disabled',
+      caret: 'hide',
       maxDiffPixels: 100,
       threshold: 0.02,
     },
@@ -16,12 +16,12 @@ export default defineConfig({
   fullyParallel: true,
   projects: [
     {
-      name: "desktop",
+      name: 'desktop',
       use: { deviceScaleFactor: 1, viewport: { height: 900, width: 1440 } },
     },
     {
       grepInvert: /dark theme/u,
-      name: "phone",
+      name: 'phone',
       use: {
         deviceScaleFactor: 1,
         hasTouch: true,
@@ -31,7 +31,7 @@ export default defineConfig({
     },
     {
       grepInvert: /dark theme/u,
-      name: "tablet",
+      name: 'tablet',
       use: {
         deviceScaleFactor: 1,
         hasTouch: true,
@@ -40,13 +40,13 @@ export default defineConfig({
       },
     },
   ],
-  reporter: isContinuousIntegration ? [["github"], ["html", { open: "never" }]] : "list",
-  snapshotPathTemplate: "tests/browser/screenshots/{projectName}/{arg}{ext}",
-  testDir: "tests/browser",
+  reporter: isContinuousIntegration ? [['github'], ['html', { open: 'never' }]] : 'list',
+  snapshotPathTemplate: 'tests/browser/screenshots/{projectName}/{arg}{ext}',
+  testDir: 'tests/browser',
   use: {
     baseURL: `http://localhost:${String(PREVIEW_PORT_NUMBER)}`,
-    locale: "pt-BR",
-    timezoneId: "America/Sao_Paulo",
+    locale: 'pt-BR',
+    timezoneId: 'America/Sao_Paulo',
   },
   webServer: {
     command: `npm run preview -- --ignore-lock --port ${String(PREVIEW_PORT_NUMBER)}`,

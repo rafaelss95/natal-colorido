@@ -1,26 +1,26 @@
 ---
-import "@fontsource-variable/fraunces/opsz.css";
-import frauncesLatinUrl from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
-import "@fontsource-variable/geist/index.css";
-import geistLatinUrl from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
-import "#styles/main.css";
-import BuyButton from "#components/BuyButton.astro";
-import ExitOffer from "#components/ExitOffer.astro";
-import MoonIcon from "#components/icons/MoonIcon.astro";
-import SunIcon from "#components/icons/SunIcon.astro";
-import Logo from "#components/Logo.astro";
-import { ButtonVariant } from "#source/button-variant.ts";
-import { ButtonWidth } from "#source/button-width.ts";
-import { copy, formatCopyText } from "#source/copy.ts";
-import { IconSize } from "#source/icons.ts";
-import { pricePhaseOn } from "#source/price-phase.ts";
-import { sessionReplay, sessionReplayOptions } from "#source/session-replay.ts";
-import { siteAddress } from "#source/site-address.ts";
-import { isProductionBuild, productionUrl } from "#source/site-url.ts";
+import '@fontsource-variable/fraunces/opsz.css';
+import frauncesLatinUrl from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
+import '@fontsource-variable/geist/index.css';
+import geistLatinUrl from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import '#styles/main.css';
+import BuyButton from '#components/BuyButton.astro';
+import ExitOffer from '#components/ExitOffer.astro';
+import MoonIcon from '#components/icons/MoonIcon.astro';
+import SunIcon from '#components/icons/SunIcon.astro';
+import Logo from '#components/Logo.astro';
+import { ButtonVariant } from '#source/button-variant.ts';
+import { ButtonWidth } from '#source/button-width.ts';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { IconSize } from '#source/icons.ts';
+import { pricePhaseOn } from '#source/price-phase.ts';
+import { sessionReplay, sessionReplayOptions } from '#source/session-replay.ts';
+import { siteAddress } from '#source/site-address.ts';
+import { isProductionBuild, productionUrl } from '#source/site-url.ts';
 import {
   webAnalyticsBeacon,
   webAnalyticsToken,
-} from "#source/web-analytics.ts";
+} from '#source/web-analytics.ts';
 
 type Props = {
   description?: string;
@@ -42,7 +42,7 @@ const replayOptions = sessionReplayOptions(
 const canonicalUrl = new URL(Astro.url.pathname, productionUrl(siteAddress))
   .href;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
-const shareImageUrl = new URL("/share-image.jpg", Astro.site).href;
+const shareImageUrl = new URL('/share-image.jpg', Astro.site).href;
 const footerPaymentText = formatCopyText(copy.text.footerPayment, {
   methods: copy.text.paymentMethods,
 });
@@ -51,20 +51,20 @@ const footerSignatureText = formatCopyText(copy.text.footerSignature, {
 });
 const navigationItems = [
   {
-    href: "/#desenhos",
+    href: '/#desenhos',
     label: copy.text.navigationDrawings,
-    section: "desenhos",
+    section: 'desenhos',
   },
   {
-    href: "/#como-funciona",
+    href: '/#como-funciona',
     label: copy.text.navigationHowItWorks,
-    section: "como-funciona",
+    section: 'como-funciona',
   },
-  { href: "/#oferta", label: copy.text.navigationBook, section: "oferta" },
+  { href: '/#oferta', label: copy.text.navigationBook, section: 'oferta' },
   {
-    href: "/#duvidas",
+    href: '/#duvidas',
     label: copy.text.navigationQuestions,
-    section: "duvidas",
+    section: 'duvidas',
   },
 ];
 ---
@@ -110,7 +110,7 @@ const navigationItems = [
       type="font/woff2"
     />
     <script is:inline>
-      document.documentElement.dataset.enhanced = "";
+      document.documentElement.dataset.enhanced = '';
     </script>
   </head>
   <body>
@@ -124,19 +124,19 @@ const navigationItems = [
         (() => {
           const savedTheme = (() => {
             try {
-              return localStorage.getItem("natal-colorido:theme");
+              return localStorage.getItem('natal-colorido:theme');
             } catch {
               return null;
             }
           })();
           const prefersDark =
-            globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches ===
+            globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches ===
             true;
           const isDark =
-            savedTheme === "dark" || (savedTheme !== "light" && prefersDark);
+            savedTheme === 'dark' || (savedTheme !== 'light' && prefersDark);
           document.querySelector('[data-part="store"]').dataset.theme = isDark
-            ? "dark"
-            : "light";
+            ? 'dark'
+            : 'light';
         })();
       </script>
       <script is:inline>
@@ -144,22 +144,22 @@ const navigationItems = [
           const DECEMBER_MONTH_NUMBER = 12;
           const LAST_DAYS_START_DAY_NUMBER = 21;
           const LAST_DAY_NUMBER = 24;
-          const parts = new Intl.DateTimeFormat("en-US", {
-            day: "numeric",
-            month: "numeric",
-            timeZone: "America/Sao_Paulo",
+          const parts = new Intl.DateTimeFormat('en-US', {
+            day: 'numeric',
+            month: 'numeric',
+            timeZone: 'America/Sao_Paulo',
           }).formatToParts(new Date());
           const partNumber = (type) =>
             Number(parts.find((part) => part.type === type)?.value);
-          const dayNumber = partNumber("day");
-          const isDecember = partNumber("month") === DECEMBER_MONTH_NUMBER;
-          let phase = "offer";
+          const dayNumber = partNumber('day');
+          const isDecember = partNumber('month') === DECEMBER_MONTH_NUMBER;
+          let phase = 'offer';
           if (!isDecember || dayNumber > LAST_DAY_NUMBER) {
-            phase = "regular";
+            phase = 'regular';
           } else if (dayNumber === LAST_DAY_NUMBER) {
-            phase = "last-day";
+            phase = 'last-day';
           } else if (dayNumber >= LAST_DAYS_START_DAY_NUMBER) {
-            phase = "last-days";
+            phase = 'last-days';
           }
           document.querySelector('[data-part="store"]').dataset.pricePhase =
             phase;
@@ -239,7 +239,7 @@ const navigationItems = [
       </aside>
       <ExitOffer />
       <script is:inline>
-        for (const span of document.querySelectorAll("[data-phase-text]")) {
+        for (const span of document.querySelectorAll('[data-phase-text]')) {
           span.textContent = span.dataset.phaseText;
         }
       </script>
@@ -248,11 +248,11 @@ const navigationItems = [
       <div data-options={replayOptions} data-part="session-replay" hidden />
     )}
     <script>
-      import "#scripts/lazy-images.ts";
-      import "#scripts/navigation.ts";
-      import "#scripts/reveal.ts";
-      import "#scripts/session-replay.ts";
-      import "#scripts/theme.ts";
+      import '#scripts/lazy-images.ts';
+      import '#scripts/navigation.ts';
+      import '#scripts/reveal.ts';
+      import '#scripts/session-replay.ts';
+      import '#scripts/theme.ts';
     </script>
     {analyticsBeacon != null && (
       <script
@@ -385,7 +385,7 @@ const navigationItems = [
     transition: color 0.15s var(--ease-standard);
   }
 
-  .navigation-link:hover:not([aria-current="true"]) {
+  .navigation-link:hover:not([aria-current='true']) {
     @media (hover: hover) {
       color: var(--pine-ink);
     }
@@ -395,11 +395,11 @@ const navigationItems = [
     }
   }
 
-  .navigation-link:not(:hover, [aria-current="true"]) {
+  .navigation-link:not(:hover, [aria-current='true']) {
     color: var(--text-soft);
   }
 
-  .navigation-link[aria-current="true"] {
+  .navigation-link[aria-current='true'] {
     color: var(--pine-ink);
   }
 
@@ -524,8 +524,8 @@ const navigationItems = [
     }
   }
 
-  :global([data-part="store"][data-theme="light"]) .theme-icon-sun,
-  :global([data-part="store"][data-theme="dark"]) .theme-icon-moon {
+  :global([data-part='store'][data-theme='light']) .theme-icon-sun,
+  :global([data-part='store'][data-theme='dark']) .theme-icon-moon {
     display: none;
   }
 

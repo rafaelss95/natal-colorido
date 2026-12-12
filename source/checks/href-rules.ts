@@ -1,16 +1,16 @@
-import { isMarkupFile } from "#source/checks/file-kinds.ts";
+import { isMarkupFile } from '#source/checks/file-kinds.ts';
 
-const externalPrefixes = ["http://", "https://", "mailto:", "tel:"] as const;
+const externalPrefixes = ['http://', 'https://', 'mailto:', 'tel:'] as const;
 const pageAnchorPattern = /^\/(?:[a-z0-9-]+\/)*#[a-z][a-z0-9-]*$/u;
 const hrefPattern = /\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|\{[^}]*\})/iu;
-const skipLinkTarget = "#content";
+const skipLinkTarget = '#content';
 
 export function hrefProblems(filePath: string, text: string): ReadonlyArray<string> {
   if (!isMarkupFile(filePath)) {
     return [];
   }
   const problems: string[] = [];
-  for (const [, attributes = ""] of text.matchAll(/<a\b([^>]*?)>/giu)) {
+  for (const [, attributes = ''] of text.matchAll(/<a\b([^>]*?)>/giu)) {
     const href = literalHref(attributes);
     if (href == null || externalPrefixes.some((prefix) => href.startsWith(prefix))) {
       continue;
@@ -18,13 +18,13 @@ export function hrefProblems(filePath: string, text: string): ReadonlyArray<stri
     if (pageAnchorPattern.test(href)) {
       continue;
     }
-    if (href.includes("#")) {
-      if (href !== skipLinkTarget || !attributes.includes("skip-link")) {
+    if (href.includes('#')) {
+      if (href !== skipLinkTarget || !attributes.includes('skip-link')) {
         problems.push(`${filePath} uses a hash href`);
       }
       continue;
     }
-    if (!href.startsWith("/")) {
+    if (!href.startsWith('/')) {
       problems.push(`${filePath} uses a relative href`);
     }
   }

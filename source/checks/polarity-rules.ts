@@ -1,59 +1,59 @@
-import typescript from "typescript";
-import { isCopyFile } from "#source/checks/file-kinds.ts";
+import typescript from 'typescript';
+import { isCopyFile } from '#source/checks/file-kinds.ts';
 
 const allowedNames = new Set<string>([
-  "disabled",
-  "node",
-  "nodes",
-  "none",
-  "normal",
-  "note",
-  "notes",
-  "notification",
-  "notifications",
-  "undefined",
-  "unknown",
+  'disabled',
+  'node',
+  'nodes',
+  'none',
+  'normal',
+  'note',
+  'notes',
+  'notification',
+  'notifications',
+  'undefined',
+  'unknown',
 ]);
 const negativePrefixStems = new Map<string, ReadonlySet<string>>([
   [
-    "dis",
+    'dis',
     new Set<string>([
-      "allow",
-      "allowed",
-      "appear",
-      "appeared",
-      "connect",
-      "connected",
-      "like",
-      "miss",
-      "missed",
+      'allow',
+      'allowed',
+      'appear',
+      'appeared',
+      'connect',
+      'connected',
+      'like',
+      'miss',
+      'missed',
     ]),
   ],
   [
-    "un",
+    'un',
     new Set<string>([
-      "able",
-      "available",
-      "checked",
-      "expected",
-      "finished",
-      "seen",
-      "selected",
-      "set",
-      "supported",
-      "used",
+      'able',
+      'available',
+      'checked',
+      'expected',
+      'finished',
+      'seen',
+      'selected',
+      'set',
+      'supported',
+      'used',
     ]),
   ],
 ]);
 const negativeWords = new Set<string>([
-  "cannot",
-  "hasno",
-  "isnot",
-  "isun",
-  "no",
-  "non",
-  "nor",
-  "not",
+  'cannot',
+  'hasno',
+  'isnot',
+  'isun',
+  'no',
+  'non',
+  'nor',
+  'not',
 ]);
 
 export function polarityScriptProblems(
@@ -78,10 +78,10 @@ export function polarityScriptProblems(
 export function polarityStyleProblems(filePath: string, text: string): ReadonlyArray<string> {
   const problems = new Set<string>();
   const names: string[] = [];
-  for (const [, name = ""] of text.matchAll(/(?:^|[^-\w])\.(-?[_a-z][\w-]*)/giu)) {
+  for (const [, name = ''] of text.matchAll(/(?:^|[^-\w])\.(-?[_a-z][\w-]*)/giu)) {
     names.push(name);
   }
-  for (const [, value = ""] of text.matchAll(/\bclass="([^"]*)"/gu)) {
+  for (const [, value = ''] of text.matchAll(/\bclass="([^"]*)"/gu)) {
     names.push(...value.split(/\s+/u));
   }
   for (const name of names) {
@@ -124,22 +124,22 @@ function isCopyTextKey(node: typescript.Identifier): boolean {
   const receiver = parent.expression;
   return (
     typescript.isPropertyAccessExpression(receiver) &&
-    receiver.name.text === "text" &&
+    receiver.name.text === 'text' &&
     typescript.isIdentifier(receiver.expression) &&
-    receiver.expression.text === "copy"
+    receiver.expression.text === 'copy'
   );
 }
 
 function isMatcher(node: typescript.Identifier): boolean {
   return (
-    node.text === "not" &&
+    node.text === 'not' &&
     typescript.isPropertyAccessExpression(node.parent) &&
     node.parent.name === node
   );
 }
 
 function isNegativeName(name: string): boolean {
-  if (allowedNames.has(name.replaceAll("aria-", "").toLowerCase())) {
+  if (allowedNames.has(name.replaceAll('aria-', '').toLowerCase())) {
     return false;
   }
   const segments = nameSegments(name);
@@ -147,7 +147,7 @@ function isNegativeName(name: string): boolean {
     if (allowedNames.has(segment)) {
       return false;
     }
-    if (segment === "not" && segments[index + 1] === "found") {
+    if (segment === 'not' && segments[index + 1] === 'found') {
       return false;
     }
     return negativeWords.has(segment) || hasNegativePrefix(segment);
@@ -156,7 +156,7 @@ function isNegativeName(name: string): boolean {
 
 function nameSegments(name: string): ReadonlyArray<string> {
   const segments: string[] = [];
-  const spaced = name.replaceAll(/([a-z])([A-Z])/gu, "$1 $2").toLowerCase();
+  const spaced = name.replaceAll(/([a-z])([A-Z])/gu, '$1 $2').toLowerCase();
   for (const segment of spaced.split(/[^a-z]+/u)) {
     if (segment.length === 0) {
       continue;

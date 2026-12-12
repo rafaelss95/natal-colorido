@@ -1,5 +1,5 @@
 ---
-import { HeadingSize } from "#source/heading-size.ts";
+import { HeadingSize } from '#source/heading-size.ts';
 
 type Props = {
   eyebrow?: string;
@@ -20,16 +20,16 @@ const {
   title,
   titlePart,
 } = Astro.props;
-const hasEyebrowSlot = Astro.slots.has("eyebrow");
-const hasText = Astro.slots.has("default");
+const hasEyebrowSlot = Astro.slots.has('eyebrow');
+const hasText = Astro.slots.has('default');
 ---
 <div
   class:list={[
-    "section-heading",
+    'section-heading',
     `section-heading-${size}`,
     {
-      "section-heading-inline": isInline,
-      "section-heading-on-dark": isOnDarkBackground,
+      'section-heading-inline': isInline,
+      'section-heading-on-dark': isOnDarkBackground,
       reveal: shouldReveal,
     },
   ]}

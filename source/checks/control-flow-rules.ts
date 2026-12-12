@@ -1,4 +1,4 @@
-import typescript from "typescript";
+import typescript from 'typescript';
 
 const minimumChainLength = 2;
 
@@ -70,13 +70,13 @@ function exclusiveIfProblems(
 ): ReadonlyArray<string> {
   const problems: string[] = [];
   let runCount = 0;
-  let compared = "";
+  let compared = '';
   const flush = (): void => {
     if (runCount >= minimumChainLength) {
       problems.push(`${filePath} compares ${compared} with separate if statements`);
     }
     runCount = 0;
-    compared = "";
+    compared = '';
   };
   const firstIndex = statements.findIndex((statement) => !isGuard(statement));
   for (const statement of firstIndex === -1 ? [] : statements.slice(firstIndex)) {

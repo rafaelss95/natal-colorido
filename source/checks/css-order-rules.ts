@@ -1,47 +1,47 @@
-import { matchingBrace, readUntilBraceOrSemicolon } from "#source/checks/css-text.ts";
+import { matchingBrace, readUntilBraceOrSemicolon } from '#source/checks/css-text.ts';
 
 const COMMENT_MARK_LENGTH = 2;
 const maximumOrderPassCount = 8;
 const shorthandLonghands = new Map<string, ReadonlyArray<string>>([
-  ["animation", ["animation-delay", "animation-name", "animation-play-state"]],
-  ["background", ["background-color"]],
+  ['animation', ['animation-delay', 'animation-name', 'animation-play-state']],
+  ['background', ['background-color']],
   [
-    "border",
+    'border',
     [
-      "border-bottom",
-      "border-bottom-color",
-      "border-color",
-      "border-left",
-      "border-right",
-      "border-style",
-      "border-top",
-      "border-top-color",
+      'border-bottom',
+      'border-bottom-color',
+      'border-color',
+      'border-left',
+      'border-right',
+      'border-style',
+      'border-top',
+      'border-top-color',
     ],
   ],
-  ["border-bottom", ["border-bottom-color"]],
-  ["border-top", ["border-top-color"]],
-  ["flex", ["flex-basis", "flex-direction", "flex-grow", "flex-shrink", "flex-wrap"]],
+  ['border-bottom', ['border-bottom-color']],
+  ['border-top', ['border-top-color']],
+  ['flex', ['flex-basis', 'flex-direction', 'flex-grow', 'flex-shrink', 'flex-wrap']],
   [
-    "font",
+    'font',
     [
-      "font-family",
-      "font-size",
-      "font-style",
-      "font-variant-numeric",
-      "font-weight",
-      "line-height",
+      'font-family',
+      'font-size',
+      'font-style',
+      'font-variant-numeric',
+      'font-weight',
+      'line-height',
     ],
   ],
-  ["gap", ["column-gap", "row-gap"]],
-  ["inset", ["bottom", "left", "right", "top"]],
-  ["margin", ["margin-bottom", "margin-left", "margin-right", "margin-top"]],
-  ["overflow", ["overflow-x", "overflow-y"]],
-  ["padding", ["padding-bottom", "padding-inline", "padding-left", "padding-right", "padding-top"]],
+  ['gap', ['column-gap', 'row-gap']],
+  ['inset', ['bottom', 'left', 'right', 'top']],
+  ['margin', ['margin-bottom', 'margin-left', 'margin-right', 'margin-top']],
+  ['overflow', ['overflow-x', 'overflow-y']],
+  ['padding', ['padding-bottom', 'padding-inline', 'padding-left', 'padding-right', 'padding-top']],
   [
-    "text-decoration",
-    ["text-decoration-color", "text-decoration-line", "text-decoration-thickness"],
+    'text-decoration',
+    ['text-decoration-color', 'text-decoration-line', 'text-decoration-thickness'],
   ],
-  ["transition", ["transition-delay"]],
+  ['transition', ['transition-delay']],
 ]);
 
 export function customPropertyOrderProblems(filePath: string, text: string): ReadonlyArray<string> {
@@ -82,7 +82,7 @@ function byName(one: string, other: string): number {
 }
 
 function customPropertyName(declaration: string): string {
-  const [, name = ""] = /^\s*(--[A-Za-z0-9_-]+)\s*:/u.exec(declaration) ?? [];
+  const [, name = ''] = /^\s*(--[A-Za-z0-9_-]+)\s*:/u.exec(declaration) ?? [];
   return name;
 }
 
@@ -91,7 +91,7 @@ function declarationName(declaration: string): string {
   if (customName.length > 0) {
     return customName;
   }
-  const [, name = ""] = /^\s*(-?[a-z]+(?:-[a-z]+)*)\s*:/u.exec(declaration) ?? [];
+  const [, name = ''] = /^\s*(-?[a-z]+(?:-[a-z]+)*)\s*:/u.exec(declaration) ?? [];
   return name;
 }
 
@@ -125,7 +125,7 @@ function safelySortedPieces(pieces: ReadonlyArray<Piece>): ReadonlyArray<Piece> 
   let segment: number[] = [];
   let segmentNames: string[] = [];
   for (const index of declarationIndexes) {
-    const name = declarationName(sorted[index]?.text ?? "");
+    const name = declarationName(sorted[index]?.text ?? '');
     if (segmentNames.some((earlier) => propertiesConflict(earlier, name))) {
       segments.push(segment);
       segment = [];
@@ -136,7 +136,7 @@ function safelySortedPieces(pieces: ReadonlyArray<Piece>): ReadonlyArray<Piece> 
   }
   segments.push(segment);
   for (const indexes of segments) {
-    const texts = indexes.map((index) => sorted[index]?.text ?? "");
+    const texts = indexes.map((index) => sorted[index]?.text ?? '');
     texts.sort((one, other) => byName(declarationName(one), declarationName(other)));
     for (const [order, index] of indexes.entries()) {
       const piece = sorted[index];
@@ -155,10 +155,10 @@ function skipGap(text: string, index: number, end: number): number {
       cursor += 1;
       continue;
     }
-    if (!text.startsWith("/*", cursor)) {
+    if (!text.startsWith('/*', cursor)) {
       break;
     }
-    const commentEnd = text.indexOf("*/", cursor + COMMENT_MARK_LENGTH);
+    const commentEnd = text.indexOf('*/', cursor + COMMENT_MARK_LENGTH);
     cursor = commentEnd === -1 ? end : commentEnd + COMMENT_MARK_LENGTH;
   }
   return cursor;
@@ -175,14 +175,14 @@ function sortedBlock(text: string, start: number, end: number, isSafe: boolean):
       break;
     }
     const stop = readUntilBraceOrSemicolon(text, cursor, end);
-    if (text.charAt(stop) === "{") {
+    if (text.charAt(stop) === '{') {
       const close = matchingBrace(text, stop);
       const inner = sortedBlock(text, stop + 1, close, isSafe);
       pieces.push({ isCustom: false, text: `${text.slice(gapStart, stop + 1)}${inner}}` });
       cursor = close + 1;
       continue;
     }
-    const declarationEnd = stop < end && ";}".includes(text.charAt(stop)) ? stop + 1 : stop;
+    const declarationEnd = stop < end && ';}'.includes(text.charAt(stop)) ? stop + 1 : stop;
     const declaration = text.slice(cursor, declarationEnd);
     pieces.push(
       { isCustom: false, text: text.slice(gapStart, cursor) },
@@ -208,7 +208,7 @@ function sortedBlock(text: string, start: number, end: number, isSafe: boolean):
     return { isCustom: true, text: sortedText };
   });
   const ordered = isSafe ? safelySortedPieces(customSorted) : customSorted;
-  return ordered.map((piece) => piece.text).join("");
+  return ordered.map((piece) => piece.text).join('');
 }
 
 type Piece = {

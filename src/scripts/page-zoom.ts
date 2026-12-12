@@ -1,14 +1,14 @@
 for (const button of document.querySelectorAll<HTMLButtonElement>('[data-part="page-zoom"]')) {
   const dialog = document.querySelector<HTMLDialogElement>(
-    `#${button.getAttribute("aria-controls") ?? ""}`,
+    `#${button.getAttribute('aria-controls') ?? ''}`,
   );
   if (dialog == null) {
     continue;
   }
-  button.addEventListener("click", () => {
+  button.addEventListener('click', () => {
     dialog.showModal();
   });
-  dialog.addEventListener("click", (event) => {
+  dialog.addEventListener('click', (event) => {
     const isBackdrop = event.target === dialog;
     const isClose =
       event.target instanceof Element &&

@@ -1,4 +1,4 @@
-import { requiredElement } from "#scripts/elements.ts";
+import { requiredElement } from '#scripts/elements.ts';
 
 const ACTIVE_SECTION_OFFSET_IN_PIXELS = 96;
 const BOTTOM_TOLERANCE_IN_PIXELS = 4;
@@ -9,7 +9,7 @@ const navigationBar = requiredElement<HTMLElement>('[data-part="navigation-bar"]
 const navigationLinks = [
   ...document.querySelectorAll<HTMLAnchorElement>('[data-part="navigation-link"]'),
 ];
-const sectionIds = navigationLinks.map((link) => link.dataset.section ?? "");
+const sectionIds = navigationLinks.map((link) => link.dataset.section ?? '');
 const timers: NavigationTimers = {};
 
 function isPlainClick(event: MouseEvent): boolean {
@@ -22,9 +22,9 @@ function returnToTop(event: MouseEvent): void {
   }
   event.preventDefault();
   if (globalThis.location.hash.length > 0) {
-    globalThis.history.pushState(null, "", logoLink.pathname);
+    globalThis.history.pushState(null, '', logoLink.pathname);
   }
-  scroller.scrollTo({ behavior: "smooth", top: 0 });
+  scroller.scrollTo({ behavior: 'smooth', top: 0 });
 }
 
 function scrollToHash(): void {
@@ -37,7 +37,7 @@ function scrollToHash(): void {
   timers.hash = globalThis.setTimeout(() => {
     document
       .querySelector(`#${CSS.escape(id)}`)
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, HASH_SCROLL_DELAY_IN_MILLISECONDS);
 }
 
@@ -61,10 +61,10 @@ function updateActiveSection(): void {
   let activeLink: HTMLAnchorElement | null = null;
   for (const link of navigationLinks) {
     if (link.dataset.section === current) {
-      link.setAttribute("aria-current", "true");
+      link.setAttribute('aria-current', 'true');
       activeLink = link;
     } else {
-      link.removeAttribute("aria-current");
+      link.removeAttribute('aria-current');
     }
   }
   navigationBar.hidden = activeLink === null;
@@ -76,10 +76,10 @@ function updateActiveSection(): void {
   navigationBar.style.top = `${String(activeLink.offsetTop + activeLink.offsetHeight)}px`;
 }
 
-scroller.addEventListener("scroll", updateActiveSection, { passive: true });
-globalThis.addEventListener("resize", updateActiveSection);
-globalThis.addEventListener("hashchange", scrollToHash);
-logoLink.addEventListener("click", returnToTop);
+scroller.addEventListener('scroll', updateActiveSection, { passive: true });
+globalThis.addEventListener('resize', updateActiveSection);
+globalThis.addEventListener('hashchange', scrollToHash);
+logoLink.addEventListener('click', returnToTop);
 updateActiveSection();
 scrollToHash();
 await document.fonts.ready;

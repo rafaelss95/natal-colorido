@@ -1,33 +1,33 @@
-import { copy } from "#source/copy.ts";
+import { copy } from '#source/copy.ts';
 
 export enum SamplePage {
-  GINGERBREAD_HOUSE = "gingerbread-house",
-  SLEIGH = "sleigh",
-  TREE_FRIENDS = "tree-friends",
+  GINGERBREAD_HOUSE = 'gingerbread-house',
+  SLEIGH = 'sleigh',
+  TREE_FRIENDS = 'tree-friends',
 }
 
 export enum OfferExample {
-  COOKIES = "cookies",
-  FOX_FOREST = "fox-forest",
-  NUTCRACKER = "nutcracker",
-  POLAR_BEAR = "polar-bear",
-  SNOWMAN_FAMILY = "snowman-family",
-  TRAIN = "train",
+  COOKIES = 'cookies',
+  FOX_FOREST = 'fox-forest',
+  NUTCRACKER = 'nutcracker',
+  POLAR_BEAR = 'polar-bear',
+  SNOWMAN_FAMILY = 'snowman-family',
+  TRAIN = 'train',
 }
 
 export enum PageImage {
-  COCOA = "cocoa",
-  CRISPIM = "crispim",
-  DOWNHILL = "downhill",
-  ELF = "elf",
-  NATIVITY = "nativity",
-  ORNAMENT = "ornament",
-  RUBI = "rubi",
-  SLEIGH = "sleigh",
-  SNOWMAN = "snowman",
-  STOCKING = "stocking",
-  TREE = "tree",
-  WREATH = "wreath",
+  COCOA = 'cocoa',
+  CRISPIM = 'crispim',
+  DOWNHILL = 'downhill',
+  ELF = 'elf',
+  NATIVITY = 'nativity',
+  ORNAMENT = 'ornament',
+  RUBI = 'rubi',
+  SLEIGH = 'sleigh',
+  SNOWMAN = 'snowman',
+  STOCKING = 'stocking',
+  TREE = 'tree',
+  WREATH = 'wreath',
 }
 
 const BOOK_PAGE_COUNT = 48;
@@ -47,14 +47,14 @@ export const samplePages = [
 
 export const ebook: Ebook = {
   accessPeriod: copy.text.accessPeriod,
-  checkoutUrl: "https://pay.kirvano.com/",
+  checkoutUrl: 'https://pay.kirvano.com/',
   deliveryMethod: copy.text.deliveryMethod,
   offerPriceInCents: 1497,
   pageCount: BOOK_PAGE_COUNT,
   paymentMethods: copy.text.paymentMethods,
   printSize: copy.text.printSize,
   regularPriceInCents: 1990,
-  supportEmail: "contato@natalcolorido.com.br",
+  supportEmail: 'contato@natalcolorido.com.br',
 };
 
 export type Ebook = {

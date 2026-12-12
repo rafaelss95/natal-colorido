@@ -1,21 +1,21 @@
 ---
-import { getImage } from "astro:assets";
-import posterImage from "#assets/videos/paint-by-number-poster.jpg";
-import BrushIcon from "#components/icons/BrushIcon.astro";
-import PauseIcon from "#components/icons/PauseIcon.astro";
-import PlayIcon from "#components/icons/PlayIcon.astro";
-import PointerIcon from "#components/icons/PointerIcon.astro";
-import PrinterIcon from "#components/icons/PrinterIcon.astro";
-import ZoomInIcon from "#components/icons/ZoomInIcon.astro";
-import SectionHeading from "#components/SectionHeading.astro";
-import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
-import { copy } from "#source/copy.ts";
-import { IconSize } from "#source/icons.ts";
+import { getImage } from 'astro:assets';
+import posterImage from '#assets/videos/paint-by-number-poster.jpg';
+import BrushIcon from '#components/icons/BrushIcon.astro';
+import PauseIcon from '#components/icons/PauseIcon.astro';
+import PlayIcon from '#components/icons/PlayIcon.astro';
+import PointerIcon from '#components/icons/PointerIcon.astro';
+import PrinterIcon from '#components/icons/PrinterIcon.astro';
+import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image.ts';
+import { copy } from '#source/copy.ts';
+import { IconSize } from '#source/icons.ts';
 
 const VIDEO_HEIGHT_IN_PIXELS = 800;
 const VIDEO_WIDTH_IN_PIXELS = 600;
 const poster = await getImage({
-  format: "webp",
+  format: 'webp',
   quality: ART_IMAGE_QUALITY_PERCENT,
   src: posterImage,
   width: VIDEO_WIDTH_IN_PIXELS,
@@ -83,7 +83,7 @@ const points = [
   </div>
 </section>
 <script>
-  import "#scripts/paint-video.ts";
+  import '#scripts/paint-video.ts';
 </script>
 <style>
   .paint-grid {

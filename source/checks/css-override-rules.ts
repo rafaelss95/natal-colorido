@@ -1,39 +1,39 @@
-import type { Container, Declaration, Node } from "postcss";
-import { AtRule, parse, Rule } from "postcss";
-import selectorParser from "postcss-selector-parser";
+import type { Container, Declaration, Node } from 'postcss';
+import { AtRule, parse, Rule } from 'postcss';
+import selectorParser from 'postcss-selector-parser';
 
 const NEXT_DECLARATION_COUNT = 1;
 const OPEN_RANGE_END = Number.POSITIVE_INFINITY;
 const breakpointRanges = new Map<string, WidthRange>([
-  ["--below-desktop-screen", { maximum: 64, minimum: 0 }],
-  ["--below-laptop-screen", { maximum: 48, minimum: 0 }],
-  ["--desktop-screen", { maximum: OPEN_RANGE_END, minimum: 64 }],
-  ["--laptop-screen", { maximum: OPEN_RANGE_END, minimum: 48 }],
-  ["--phone-screen", { maximum: 40, minimum: 0 }],
-  ["--tablet-screen", { maximum: OPEN_RANGE_END, minimum: 40 }],
+  ['--below-desktop-screen', { maximum: 64, minimum: 0 }],
+  ['--below-laptop-screen', { maximum: 48, minimum: 0 }],
+  ['--desktop-screen', { maximum: OPEN_RANGE_END, minimum: 64 }],
+  ['--laptop-screen', { maximum: OPEN_RANGE_END, minimum: 48 }],
+  ['--phone-screen', { maximum: 40, minimum: 0 }],
+  ['--tablet-screen', { maximum: OPEN_RANGE_END, minimum: 40 }],
 ]);
-const excludedAtRuleNames = new Set<string>(["font-face", "keyframes"]);
+const excludedAtRuleNames = new Set<string>(['font-face', 'keyframes']);
 const fullRange: WidthRange = { maximum: OPEN_RANGE_END, minimum: 0 };
 const shorthandPrefixes = [
-  ["animation-", "animation"],
-  ["background-", "background"],
-  ["column-gap", "gap"],
-  ["flex-basis", "flex"],
-  ["flex-grow", "flex"],
-  ["flex-shrink", "flex"],
-  ["font-", "font"],
-  ["grid-template-", "grid-template"],
-  ["inset-", "inset"],
-  ["margin-", "margin"],
-  ["outline-color", "outline"],
-  ["outline-style", "outline"],
-  ["outline-width", "outline"],
-  ["overflow-", "overflow"],
-  ["padding-", "padding"],
-  ["row-gap", "gap"],
-  ["transition-", "transition"],
+  ['animation-', 'animation'],
+  ['background-', 'background'],
+  ['column-gap', 'gap'],
+  ['flex-basis', 'flex'],
+  ['flex-grow', 'flex'],
+  ['flex-shrink', 'flex'],
+  ['font-', 'font'],
+  ['grid-template-', 'grid-template'],
+  ['inset-', 'inset'],
+  ['margin-', 'margin'],
+  ['outline-color', 'outline'],
+  ['outline-style', 'outline'],
+  ['outline-width', 'outline'],
+  ['overflow-', 'overflow'],
+  ['padding-', 'padding'],
+  ['row-gap', 'gap'],
+  ['transition-', 'transition'],
 ] as const;
-const physicalInsetNames = new Set<string>(["bottom", "left", "right", "top"]);
+const physicalInsetNames = new Set<string>(['bottom', 'left', 'right', 'top']);
 
 export function overrideProblems(filePath: string, style: string): ReadonlyArray<string> {
   const declarations = styledDeclarations(parse(style));
@@ -93,7 +93,7 @@ function excludesAny(
 
 function familyOf(property: string): string {
   if (physicalInsetNames.has(property)) {
-    return "inset";
+    return 'inset';
   }
   for (const [prefix, family] of shorthandPrefixes) {
     if (property.startsWith(prefix)) {
@@ -121,7 +121,7 @@ function mediaContext(conditions: ReadonlyArray<string>): MediaContext {
   const features = new Map<string, string>();
   for (const condition of conditions) {
     for (const part of condition.split(/\band\b/u)) {
-      const text = part.trim().replaceAll(/^\(+|\)+$/gu, "");
+      const text = part.trim().replaceAll(/^\(+|\)+$/gu, '');
       const breakpoint = breakpointRanges.get(text);
       if (breakpoint != null) {
         range = {
@@ -130,7 +130,7 @@ function mediaContext(conditions: ReadonlyArray<string>): MediaContext {
         };
         continue;
       }
-      const [name = "", value = ""] = text.split(":").map((piece) => piece.trim());
+      const [name = '', value = ''] = text.split(':').map((piece) => piece.trim());
       features.set(name, value);
     }
   }
@@ -148,17 +148,17 @@ function selectorShape(selector: string): SelectorShape {
   const simpleSelectors: string[] = [];
   const excluded: string[][] = [];
   const valued: [string, string][] = [];
-  let pseudoElement = "";
+  let pseudoElement = '';
   const root = selectorParser().astSync(selector);
   const [first] = root.nodes;
   const nodes = first?.nodes ?? [];
-  const lastCombinator = nodes.findLastIndex((node) => node.type === "combinator");
+  const lastCombinator = nodes.findLastIndex((node) => node.type === 'combinator');
   const ancestors: string[] = [];
   for (const node of nodes.slice(0, Math.max(lastCombinator, 0))) {
-    if (node.type === "combinator") {
+    if (node.type === 'combinator') {
       continue;
     }
-    if (node.type === "pseudo" && node.value === ":global") {
+    if (node.type === 'pseudo' && node.value === ':global') {
       ancestors.push(
         ...node.nodes.flatMap((inner) => inner.nodes.map((part) => part.toString().trim())),
       );
@@ -167,26 +167,26 @@ function selectorShape(selector: string): SelectorShape {
     ancestors.push(node.toString().trim());
   }
   for (const node of nodes.slice(lastCombinator + NEXT_DECLARATION_COUNT)) {
-    if (node.type === "pseudo" && node.value.startsWith("::")) {
+    if (node.type === 'pseudo' && node.value.startsWith('::')) {
       pseudoElement = node.toString();
       continue;
     }
-    if (node.type === "pseudo" && node.value === ":not") {
+    if (node.type === 'pseudo' && node.value === ':not') {
       for (const argument of node.nodes) {
         excluded.push(argument.nodes.map((part) => part.toString().trim()));
       }
       continue;
     }
-    if (node.type === "attribute" && node.value != null) {
+    if (node.type === 'attribute' && node.value != null) {
       valued.push([node.attribute, node.value]);
     }
-    if (node.type === "pseudo" && node.nodes.length > 0) {
+    if (node.type === 'pseudo' && node.nodes.length > 0) {
       valued.push([node.value, node.nodes.toString()]);
     }
     simpleSelectors.push(node.toString().trim());
   }
   const identity = simpleSelectors.filter(
-    (simple) => !simple.startsWith(":") || simple.startsWith(":nth"),
+    (simple) => !simple.startsWith(':') || simple.startsWith(':nth'),
   );
   return { ancestors, excluded, identity, pseudoElement, simpleSelectors, valued };
 }
@@ -213,7 +213,7 @@ function styledDeclarations(root: Container): ReadonlyArray<StyledDeclaration> {
       if (parent instanceof AtRule && excludedAtRuleNames.has(parent.name)) {
         return;
       }
-      if (parent instanceof AtRule && parent.name === "media") {
+      if (parent instanceof AtRule && parent.name === 'media') {
         conditions.push(parent.params);
       }
       if (parent instanceof Rule && selectors.length === 0) {

@@ -1,4 +1,4 @@
 export enum FloatCardVariant {
-  FINAL = "final",
-  HERO = "hero",
+  FINAL = 'final',
+  HERO = 'hero',
 }

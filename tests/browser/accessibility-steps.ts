@@ -1,13 +1,13 @@
-import type { Page } from "@playwright/test";
-import { AxeBuilder } from "@axe-core/playwright";
-import { expect } from "@playwright/test";
+import type { Page } from '@playwright/test';
+import { AxeBuilder } from '@axe-core/playwright';
+import { expect } from '@playwright/test';
 
 const HALF_RATIO = 0.5;
 const MAXIMUM_SCREEN_COUNT = 60;
 const SCREEN_STEP_RATIO = 0.8;
 const SCROLL_PAUSE_IN_MILLISECONDS = 80;
-const accessibilityTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] as const;
-const contrastRule = "color-contrast";
+const accessibilityTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] as const;
+const contrastRule = 'color-contrast';
 const everySecondDigitSelector = '[data-unit="seconds"]';
 
 export async function accessibilityViolations(page: Page): Promise<ReadonlyArray<string>> {
@@ -19,7 +19,7 @@ export async function accessibilityViolations(page: Page): Promise<ReadonlyArray
       .analyze();
     for (const { id, nodes } of violations) {
       for (const { target } of nodes) {
-        problems.add(`${id}: ${target.join(" ")}`);
+        problems.add(`${id}: ${target.join(' ')}`);
       }
     }
   });
@@ -28,7 +28,7 @@ export async function accessibilityViolations(page: Page): Promise<ReadonlyArray
     .disableRules([contrastRule])
     .analyze();
   for (const { id, nodes } of violations) {
-    problems.add(`${id}: ${nodes.map(({ target }) => target.join(" ")).join(", ")}`);
+    problems.add(`${id}: ${nodes.map(({ target }) => target.join(' ')).join(', ')}`);
   }
   return [...problems];
 }
@@ -39,7 +39,7 @@ async function visitEveryScreen(page: Page, visit: () => Promise<void>): Promise
     return;
   }
   await page.mouse.move(viewport.width * HALF_RATIO, viewport.height * HALF_RATIO);
-  const footer = page.getByRole("contentinfo");
+  const footer = page.getByRole('contentinfo');
   let previousFooterTop = Number.NaN;
   for (let screen = 0; screen < MAXIMUM_SCREEN_COUNT; screen += 1) {
     await waitForTransitions(page);
@@ -63,7 +63,7 @@ async function waitForTransitions(page: Page): Promise<void> {
           .getAnimations()
           .some(
             (animation) =>
-              animation.playState === "running" &&
+              animation.playState === 'running' &&
               animation.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY,
           ),
       ),

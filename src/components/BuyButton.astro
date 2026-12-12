@@ -1,13 +1,13 @@
 ---
-import ArrowRightIcon from "#components/icons/ArrowRightIcon.astro";
-import Price from "#components/Price.astro";
-import { ButtonVariant } from "#source/button-variant.ts";
-import { ButtonWidth } from "#source/button-width.ts";
-import { buyHref } from "#source/checkout-link.ts";
-import { copy } from "#source/copy.ts";
-import { ebook } from "#source/ebook.ts";
-import { IconSize } from "#source/icons.ts";
-import { PriceSize } from "#source/price-size.ts";
+import ArrowRightIcon from '#components/icons/ArrowRightIcon.astro';
+import Price from '#components/Price.astro';
+import { ButtonVariant } from '#source/button-variant.ts';
+import { ButtonWidth } from '#source/button-width.ts';
+import { buyHref } from '#source/checkout-link.ts';
+import { copy } from '#source/copy.ts';
+import { ebook } from '#source/ebook.ts';
+import { IconSize } from '#source/icons.ts';
+import { PriceSize } from '#source/price-size.ts';
 
 type Props = {
   hasShine?: boolean;
@@ -39,7 +39,7 @@ const href = buyHref(ebook.checkoutUrl);
 )}
 {variant === ButtonVariant.COMPACT && (
   <a
-    class:list={["buy-button", "buy-compact", `buy-width-${width}`]}
+    class:list={['buy-button', 'buy-compact', `buy-width-${width}`]}
     data-part="buy-button"
     href={href}
   >
@@ -52,10 +52,10 @@ const href = buyHref(ebook.checkoutUrl);
 {variant === ButtonVariant.FULL && (
   <a
     class:list={[
-      "buy-button",
-      "buy-full",
+      'buy-button',
+      'buy-full',
       `buy-width-${width}`,
-      { "buy-shine": hasShine },
+      { 'buy-shine': hasShine },
     ]}
     data-part="buy-button"
     href={href}
@@ -69,7 +69,7 @@ const href = buyHref(ebook.checkoutUrl);
   </a>
 )}
 <script>
-  import "#scripts/checkout-links.ts";
+  import '#scripts/checkout-links.ts';
 </script>
 <style>
   .buy-arrow {
@@ -132,7 +132,7 @@ const href = buyHref(ebook.checkoutUrl);
       rgb(255 255 255 / 32%) 50%,
       transparent 70%
     );
-    content: "";
+    content: '';
     inset: 0;
     pointer-events: none;
     position: absolute;

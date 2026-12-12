@@ -1,35 +1,35 @@
-import type { Root } from "postcss";
-import type { Plugin, PostcssResult, Rule } from "stylelint";
-import { relative } from "node:path";
-import stylelint from "stylelint";
-import { breakpointProblems } from "#source/checks/breakpoint-rules.ts";
+import type { Root } from 'postcss';
+import type { Plugin, PostcssResult, Rule } from 'stylelint';
+import { relative } from 'node:path';
+import stylelint from 'stylelint';
+import { breakpointProblems } from '#source/checks/breakpoint-rules.ts';
 import {
   customPropertyOrderProblems,
   propertyOrderProblems,
-} from "#source/checks/css-order-rules.ts";
-import { overrideProblems } from "#source/checks/css-override-rules.ts";
-import { cssProblems } from "#source/checks/css-rules.ts";
-import { cssSpacingProblems } from "#source/checks/css-spacing-rules.ts";
-import { cssDepthProblems } from "#source/checks/depth-rules.ts";
-import { globalProblems } from "#source/checks/global-rules.ts";
-import { marginProblems } from "#source/checks/margin-rules.ts";
-import { ruleOrderProblems } from "#source/checks/rule-order-rules.ts";
+} from '#source/checks/css-order-rules.ts';
+import { overrideProblems } from '#source/checks/css-override-rules.ts';
+import { cssProblems } from '#source/checks/css-rules.ts';
+import { cssSpacingProblems } from '#source/checks/css-spacing-rules.ts';
+import { cssDepthProblems } from '#source/checks/depth-rules.ts';
+import { globalProblems } from '#source/checks/global-rules.ts';
+import { marginProblems } from '#source/checks/margin-rules.ts';
+import { ruleOrderProblems } from '#source/checks/rule-order-rules.ts';
 
-const PLUGIN_NAMESPACE = "natal-colorido";
+const PLUGIN_NAMESPACE = 'natal-colorido';
 const PROBLEM_END_COLUMN_NUMBER = 2;
 const RULE_DOCUMENTATION_URL =
-  "https://github.com/rafaelss95/natal-colorido/blob/main/docs/coding-standards.md#style-sheets";
+  'https://github.com/rafaelss95/natal-colorido/blob/main/docs/coding-standards.md#style-sheets';
 const styleChecks = [
-  { check: breakpointProblems, name: "breakpoint" },
-  { check: customPropertyOrderProblems, name: "custom-property-order" },
-  { check: cssDepthProblems, name: "depth" },
-  { check: globalProblems, name: "global-escape" },
-  { check: marginProblems, name: "margin" },
-  { check: propertyOrderProblems, name: "property-order" },
-  { check: ruleOrderProblems, name: "rule-order" },
-  { check: cssSpacingProblems, name: "rule-spacing" },
-  { check: overrideProblems, name: "unique-declaration" },
-  { check: cssProblems, name: "values" },
+  { check: breakpointProblems, name: 'breakpoint' },
+  { check: customPropertyOrderProblems, name: 'custom-property-order' },
+  { check: cssDepthProblems, name: 'depth' },
+  { check: globalProblems, name: 'global-escape' },
+  { check: marginProblems, name: 'margin' },
+  { check: propertyOrderProblems, name: 'property-order' },
+  { check: ruleOrderProblems, name: 'rule-order' },
+  { check: cssSpacingProblems, name: 'rule-spacing' },
+  { check: overrideProblems, name: 'unique-declaration' },
+  { check: cssProblems, name: 'values' },
 ] as const satisfies ReadonlyArray<StyleCheck>;
 
 export const stylelintPlugins: ReadonlyArray<Plugin> = styleChecks.map(({ check, name }) =>
@@ -47,8 +47,8 @@ export function pluginRuleName(name: string): string {
 function problemMessage(filePath: string, problem: string): StyleProblem {
   const prefix = `${filePath}:`;
   if (problem.startsWith(prefix)) {
-    const [lineText = "", ...words] = problem.slice(prefix.length).split(" ");
-    return { lineNumber: Number(lineText), message: words.join(" ") };
+    const [lineText = '', ...words] = problem.slice(prefix.length).split(' ');
+    return { lineNumber: Number(lineText), message: words.join(' ') };
   }
   const filePrefix = `${filePath} `;
   return {
@@ -77,8 +77,8 @@ function reportProblem(
 
 function styleRule(ruleName: string, check: StyleCheckFunction): Rule {
   const rule: Rule = () => (root, result) => {
-    const file = root.source?.input.file ?? "";
-    const filePath = file.length === 0 ? "" : relative(process.cwd(), file);
+    const file = root.source?.input.file ?? '';
+    const filePath = file.length === 0 ? '' : relative(process.cwd(), file);
     for (const problem of check(filePath, root.toString())) {
       reportProblem(ruleName, root, result, problemMessage(filePath, problem));
     }

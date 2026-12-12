@@ -1,69 +1,69 @@
-import typescript from "typescript";
-import { isNumericLiteralExpression } from "#source/checks/numeric-literals.ts";
+import typescript from 'typescript';
+import { isNumericLiteralExpression } from '#source/checks/numeric-literals.ts';
 
-const lengthUnitWords = new Set<string>(["degrees", "percent", "pixels", "rem"]);
+const lengthUnitWords = new Set<string>(['degrees', 'percent', 'pixels', 'rem']);
 const lengthWords = new Set<string>([
-  "breakpoint",
-  "distance",
-  "gap",
-  "height",
-  "margin",
-  "offset",
-  "padding",
-  "radius",
-  "size",
-  "thickness",
-  "width",
+  'breakpoint',
+  'distance',
+  'gap',
+  'height',
+  'margin',
+  'offset',
+  'padding',
+  'radius',
+  'size',
+  'thickness',
+  'width',
 ]);
 const numberWords = new Set<string>([
-  "billion",
-  "digit",
-  "eight",
-  "eighteen",
-  "eighty",
-  "eleven",
-  "fifteen",
-  "fifty",
-  "five",
-  "forty",
-  "four",
-  "fourteen",
-  "hundred",
-  "million",
-  "minus",
-  "nine",
-  "nineteen",
-  "ninety",
-  "number",
-  "one",
-  "point",
-  "seven",
-  "seventeen",
-  "seventy",
-  "six",
-  "sixteen",
-  "sixty",
-  "ten",
-  "thirteen",
-  "thirty",
-  "thousand",
-  "three",
-  "twelve",
-  "twenty",
-  "two",
-  "value",
-  "zero",
+  'billion',
+  'digit',
+  'eight',
+  'eighteen',
+  'eighty',
+  'eleven',
+  'fifteen',
+  'fifty',
+  'five',
+  'forty',
+  'four',
+  'fourteen',
+  'hundred',
+  'million',
+  'minus',
+  'nine',
+  'nineteen',
+  'ninety',
+  'number',
+  'one',
+  'point',
+  'seven',
+  'seventeen',
+  'seventy',
+  'six',
+  'sixteen',
+  'sixty',
+  'ten',
+  'thirteen',
+  'thirty',
+  'thousand',
+  'three',
+  'twelve',
+  'twenty',
+  'two',
+  'value',
+  'zero',
 ]);
-const timeUnitWords = new Set<string>(["hours", "milliseconds", "minutes", "seconds"]);
+const timeUnitWords = new Set<string>(['hours', 'milliseconds', 'minutes', 'seconds']);
 const timeWords = new Set<string>([
-  "delay",
-  "duration",
-  "hold",
-  "interval",
-  "pause",
-  "stagger",
-  "timeout",
-  "wait",
+  'delay',
+  'duration',
+  'hold',
+  'interval',
+  'pause',
+  'stagger',
+  'timeout',
+  'wait',
 ]);
 
 export function quantityNameProblems(
@@ -126,9 +126,9 @@ function numericConstantName(node: typescript.Node): string | null {
 }
 
 function unitWord(words: ReadonlyArray<string>): string {
-  const unitIndex = words.lastIndexOf("in") + 1;
+  const unitIndex = words.lastIndexOf('in') + 1;
   if (unitIndex === 0) {
-    return "";
+    return '';
   }
-  return words[unitIndex] ?? "";
+  return words[unitIndex] ?? '';
 }

@@ -1,12 +1,12 @@
 ---
-import BookDetails from "#components/BookDetails.astro";
-import FaqItem from "#components/FaqItem.astro";
-import PhaseContent from "#components/PhaseContent.astro";
-import SectionHeading from "#components/SectionHeading.astro";
-import ValueOrPending from "#components/ValueOrPending.astro";
-import { copy, formatCopyText } from "#source/copy.ts";
-import { ebook } from "#source/ebook.ts";
-import { PricePhase, offerPhases } from "#source/price-phase.ts";
+import BookDetails from '#components/BookDetails.astro';
+import FaqItem from '#components/FaqItem.astro';
+import PhaseContent from '#components/PhaseContent.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import ValueOrPending from '#components/ValueOrPending.astro';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { ebook } from '#source/ebook.ts';
+import { PricePhase, offerPhases } from '#source/price-phase.ts';
 
 const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
   count: ebook.pageCount ?? 0,
@@ -37,14 +37,14 @@ const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
       </FaqItem>
       <FaqItem question={copy.text.faqPriceQuestion}>
         <PhaseContent phases={offerPhases}>
-          <span class="nowrap">{copy.text.price}</span>{" "}
-          {copy.text.faqPriceUntil}{" "}
+          <span class="nowrap">{copy.text.price}</span>{' '}
+          {copy.text.faqPriceUntil}{' '}
           <span class="nowrap">{copy.text.compareAtPrice}</span>
         </PhaseContent>
         <PhaseContent phases={[PricePhase.REGULAR]}>
           <span class="nowrap">{copy.text.compareAtPrice}</span>
         </PhaseContent>
-        {copy.text.faqPaymentLead}{" "}
+        {copy.text.faqPaymentLead}{' '}
         <ValueOrPending
           label={copy.text.pendingPayment}
           value={ebook.paymentMethods}
@@ -55,7 +55,7 @@ const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
         {copy.text.faqGiftAnswer}
       </FaqItem>
       <FaqItem question={copy.text.faqGuaranteeQuestion}>
-        {copy.text.faqGuaranteeAnswer} {copy.text.faqContactLead}{" "}
+        {copy.text.faqGuaranteeAnswer} {copy.text.faqContactLead}{' '}
         <a class="faq-link" href={`mailto:${ebook.supportEmail}`}>
           {ebook.supportEmail}
         </a>
@@ -67,7 +67,7 @@ const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
   </div>
 </section>
 <script>
-  import "#scripts/faq.ts";
+  import '#scripts/faq.ts';
 </script>
 <style>
   .faq-layout {

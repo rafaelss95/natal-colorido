@@ -1,69 +1,69 @@
-import { join } from "node:path";
-import { expect, test } from "vitest";
-import { copyProblems } from "#source/checks/copy-rules.ts";
+import { join } from 'node:path';
+import { expect, test } from 'vitest';
+import { copyProblems } from '#source/checks/copy-rules.ts';
 
-const root = "/repository";
+const root = '/repository';
 const copyText = [
-  "export const copy = {",
+  'export const copy = {',
   "  pages: { home: { title: 'Loja Exemplo' } },",
-  "  text: {",
+  '  text: {',
   "    giftHeading: 'Presentes',",
   "    lights_label: 'Luzes',",
   "    snowLabel: 'Neve ❄',",
   "    starLabel: 'Estrela',",
   "    treeLabel: 'Árvore',",
-  "  } as const,",
-  "};",
-  "",
-].join("\n");
+  '  } as const,',
+  '};',
+  '',
+].join('\n');
 
-test("visitor copy keys are English camelCase, referenced, and free of icons", () => {
+test('visitor copy keys are English camelCase, referenced, and free of icons', () => {
   const sourceTexts = [
-    file("source/copy.ts", copyText),
+    file('source/copy.ts', copyText),
     file(
-      "src/components/Gift.astro",
-      "<h2>{copy.text.giftHeading}</h2>\n<p>{copy.text.bellLabel}</p>\n",
+      'src/components/Gift.astro',
+      '<h2>{copy.text.giftHeading}</h2>\n<p>{copy.text.bellLabel}</p>\n',
     ),
     file(
-      "src/scripts/lights.ts",
-      "const labels = { lights: 'lights_label', snow: \"snowLabel\" };\n",
+      'src/scripts/lights.ts',
+      'const labels = { lights: \'lights_label\', snow: "snowLabel" };\n',
     ),
-    file("src/scripts/tree.ts", "show(copy.text.treeLabel);\nshow(copy.text.bellLabel);\n"),
-    file("tests/star.test.ts", "show(copy.text.starLabel);\n"),
+    file('src/scripts/tree.ts', 'show(copy.text.treeLabel);\nshow(copy.text.bellLabel);\n'),
+    file('tests/star.test.ts', 'show(copy.text.starLabel);\n'),
   ];
   expect(copyProblems(root, sourceTexts)).toEqual([
-    "source/copy.ts text key lights_label must be English camelCase",
-    "source/copy.ts has unreferenced text key starLabel",
-    "source/copy.ts is missing text key bellLabel referenced in src/components/Gift.astro, src/scripts/tree.ts",
-    "source/copy.ts contains an icon character on line 6",
+    'source/copy.ts text key lights_label must be English camelCase',
+    'source/copy.ts has unreferenced text key starLabel',
+    'source/copy.ts is missing text key bellLabel referenced in src/components/Gift.astro, src/scripts/tree.ts',
+    'source/copy.ts contains an icon character on line 6',
   ]);
 });
 
-test("copy text is not concatenated or interpolated", () => {
-  const plus = ["show(copy.text.giftHeading + ", "'!' + name);"].join("");
-  const template = ["show(`", "$", "{copy.text.giftHeading} now`);"].join("");
+test('copy text is not concatenated or interpolated', () => {
+  const plus = ['show(copy.text.giftHeading + ', "'!' + name);"].join('');
+  const template = ['show(`', '$', '{copy.text.giftHeading} now`);'].join('');
   const astro = [
-    "---",
-    `const heading = ${["copy.text.giftHeading + ", "'!'"].join("")};`,
-    "---",
-    `<h2 title={${["`", "$", "{copy.text.giftHeading}`"].join("")}}>{heading}</h2>`,
-    `<p>{${["copy.text.giftHeading + ", "name"].join("")}}</p>`,
-    "<p>{copy.text.giftHeading}</p>",
-    `<script>show(${["copy.text.giftHeading + ", "name"].join("")});</script>`,
-    "",
-  ].join("\n");
+    '---',
+    `const heading = ${['copy.text.giftHeading + ', "'!'"].join('')};`,
+    '---',
+    `<h2 title={${['`', '$', '{copy.text.giftHeading}`'].join('')}}>{heading}</h2>`,
+    `<p>{${['copy.text.giftHeading + ', 'name'].join('')}}</p>`,
+    '<p>{copy.text.giftHeading}</p>',
+    `<script>show(${['copy.text.giftHeading + ', 'name'].join('')});</script>`,
+    '',
+  ].join('\n');
   const sourceTexts = [
-    file("src/scripts/plus.ts", `${plus}\nshow(1 + 2);\nshow(copy.text.giftHeading);\n`),
-    file("src/scripts/template.ts", `${template}\n`),
-    file("src/components/Heading.astro", astro),
+    file('src/scripts/plus.ts', `${plus}\nshow(1 + 2);\nshow(copy.text.giftHeading);\n`),
+    file('src/scripts/template.ts', `${template}\n`),
+    file('src/components/Heading.astro', astro),
   ];
   expect(copyProblems(root, sourceTexts)).toEqual([
-    "src/scripts/plus.ts:1 composes copy text, use a parameterized source/copy.ts key",
-    "src/scripts/template.ts:1 composes copy text, use a parameterized source/copy.ts key",
-    "src/components/Heading.astro:2 composes copy text, use a parameterized source/copy.ts key",
-    "src/components/Heading.astro:7 composes copy text, use a parameterized source/copy.ts key",
-    "src/components/Heading.astro:4 composes copy text, use a parameterized source/copy.ts key",
-    "src/components/Heading.astro:5 composes copy text, use a parameterized source/copy.ts key",
+    'src/scripts/plus.ts:1 composes copy text, use a parameterized source/copy.ts key',
+    'src/scripts/template.ts:1 composes copy text, use a parameterized source/copy.ts key',
+    'src/components/Heading.astro:2 composes copy text, use a parameterized source/copy.ts key',
+    'src/components/Heading.astro:7 composes copy text, use a parameterized source/copy.ts key',
+    'src/components/Heading.astro:4 composes copy text, use a parameterized source/copy.ts key',
+    'src/components/Heading.astro:5 composes copy text, use a parameterized source/copy.ts key',
   ]);
 });
 

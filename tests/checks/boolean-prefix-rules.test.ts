@@ -1,22 +1,22 @@
-import { expect, test } from "vitest";
-import { booleanPrefixProblems } from "#source/checks/boolean-prefix-rules.ts";
-import { parsedSource } from "#source/checks/syntax-tree.ts";
+import { expect, test } from 'vitest';
+import { booleanPrefixProblems } from '#source/checks/boolean-prefix-rules.ts';
+import { parsedSource } from '#source/checks/syntax-tree.ts';
 
-test("a boolean needs a can, has, is, or should prefix", () => {
+test('a boolean needs a can, has, is, or should prefix', () => {
   const source = parsedSource(
-    "flags.ts",
+    'flags.ts',
     [
-      "const isOpen = true;",
-      "const open = false;",
-      "let visible: boolean;",
-      "let count: number;",
+      'const isOpen = true;',
+      'const open = false;',
+      'let visible: boolean;',
+      'let count: number;',
       "function toggle(shouldAnimate: boolean, animate = true, label = 'menu') {}",
-      "",
-    ].join("\n"),
+      '',
+    ].join('\n'),
   );
-  expect(booleanPrefixProblems("flags.ts", source)).toEqual([
-    "flags.ts names the boolean open without one of the prefixes can, has, is, or should",
-    "flags.ts names the boolean visible without one of the prefixes can, has, is, or should",
-    "flags.ts names the boolean animate without one of the prefixes can, has, is, or should",
+  expect(booleanPrefixProblems('flags.ts', source)).toEqual([
+    'flags.ts names the boolean open without one of the prefixes can, has, is, or should',
+    'flags.ts names the boolean visible without one of the prefixes can, has, is, or should',
+    'flags.ts names the boolean animate without one of the prefixes can, has, is, or should',
   ]);
 });

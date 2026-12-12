@@ -1,4 +1,4 @@
-import { matchingBrace, readUntilBraceOrSemicolon } from "#source/checks/css-text.ts";
+import { matchingBrace, readUntilBraceOrSemicolon } from '#source/checks/css-text.ts';
 
 const COMMENT_MARK_LENGTH = 2;
 const conditionalAtRulePattern = /^@(?:container|media|supports)\b/u;
@@ -17,8 +17,8 @@ function blockProblems(filePath: string, text: string, block: Block): ReadonlyAr
     cursor = skipGap(text, cursor, block.end)
   ) {
     const stop = readUntilBraceOrSemicolon(text, cursor, block.end);
-    const header = text.slice(cursor, stop).replaceAll(/\s+/gu, " ").trim();
-    if (text.charAt(stop) !== "{") {
+    const header = text.slice(cursor, stop).replaceAll(/\s+/gu, ' ').trim();
+    if (text.charAt(stop) !== '{') {
       problems.push(...statementProblems(filePath, header, order));
       cursor = stop + 1;
       continue;
@@ -26,7 +26,7 @@ function blockProblems(filePath: string, text: string, block: Block): ReadonlyAr
     const close = matchingBrace(text, stop);
     cursor = close + 1;
     problems.push(...headerProblems(filePath, header, order, block.isTopLevel));
-    if (header.startsWith("@") && !conditionalAtRulePattern.test(header)) {
+    if (header.startsWith('@') && !conditionalAtRulePattern.test(header)) {
       continue;
     }
     problems.push(
@@ -48,7 +48,7 @@ function headerProblems(
       : [];
   }
   const problems: string[] = [];
-  if (header.startsWith("@")) {
+  if (header.startsWith('@')) {
     if (order.atRule != null && naturalOrder(order.atRule, header) > 0) {
       problems.push(`${filePath} at-rules are not alphabetical at ${header}`);
     }
@@ -91,10 +91,10 @@ function skipGap(text: string, index: number, end: number): number {
       cursor += 1;
       continue;
     }
-    if (!text.startsWith("/*", cursor)) {
+    if (!text.startsWith('/*', cursor)) {
       break;
     }
-    const commentEnd = text.indexOf("*/", cursor + COMMENT_MARK_LENGTH);
+    const commentEnd = text.indexOf('*/', cursor + COMMENT_MARK_LENGTH);
     cursor = commentEnd === -1 ? end : commentEnd + COMMENT_MARK_LENGTH;
   }
   return cursor;
@@ -105,7 +105,7 @@ function statementProblems(
   statement: string,
   order: OrderState,
 ): ReadonlyArray<string> {
-  if (!statement.startsWith("@import")) {
+  if (!statement.startsWith('@import')) {
     return [];
   }
   const problems: string[] = [];

@@ -1,4 +1,4 @@
-import { relativePath } from "#source/checks/file-kinds.ts";
+import { relativePath } from '#source/checks/file-kinds.ts';
 
 const unitTestPattern = /^tests\/(?<modulePath>.+)\.test\.ts$/u;
 

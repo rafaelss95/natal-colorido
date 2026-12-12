@@ -1,25 +1,25 @@
 ---
-import { pageImages } from "#assets/page-images.ts";
-import BuyButton from "#components/BuyButton.astro";
-import FloatCard from "#components/FloatCard.astro";
-import DownloadIcon from "#components/icons/DownloadIcon.astro";
-import LinkIcon from "#components/icons/LinkIcon.astro";
-import PencilLineIcon from "#components/icons/PencilLineIcon.astro";
-import ShoppingBagIcon from "#components/icons/ShoppingBagIcon.astro";
-import PhaseText from "#components/PhaseText.astro";
-import Price from "#components/Price.astro";
-import SectionHeading from "#components/SectionHeading.astro";
-import WhatsAppIcon from "#components/WhatsAppIcon.astro";
-import { ButtonVariant } from "#source/button-variant.ts";
-import { ButtonWidth } from "#source/button-width.ts";
-import { copy, formatCopyText } from "#source/copy.ts";
-import { PageImage } from "#source/ebook.ts";
-import { FloatCardVariant } from "#source/float-card-variant.ts";
-import { HeadingSize } from "#source/heading-size.ts";
-import { IconSize } from "#source/icons.ts";
-import { phaseTexts } from "#source/price-phase.ts";
-import { PriceSize } from "#source/price-size.ts";
-import { starPath } from "#source/star-path.ts";
+import { pageImages } from '#assets/page-images.ts';
+import BuyButton from '#components/BuyButton.astro';
+import FloatCard from '#components/FloatCard.astro';
+import DownloadIcon from '#components/icons/DownloadIcon.astro';
+import LinkIcon from '#components/icons/LinkIcon.astro';
+import PencilLineIcon from '#components/icons/PencilLineIcon.astro';
+import ShoppingBagIcon from '#components/icons/ShoppingBagIcon.astro';
+import PhaseText from '#components/PhaseText.astro';
+import Price from '#components/Price.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import WhatsAppIcon from '#components/WhatsAppIcon.astro';
+import { ButtonVariant } from '#source/button-variant.ts';
+import { ButtonWidth } from '#source/button-width.ts';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { PageImage } from '#source/ebook.ts';
+import { FloatCardVariant } from '#source/float-card-variant.ts';
+import { HeadingSize } from '#source/heading-size.ts';
+import { IconSize } from '#source/icons.ts';
+import { phaseTexts } from '#source/price-phase.ts';
+import { PriceSize } from '#source/price-size.ts';
+import { starPath } from '#source/star-path.ts';
 
 const INNER_POINT_SCALE = 0.42;
 const stars = [
@@ -30,10 +30,10 @@ const stars = [
   { centerX: 980, centerY: 440, radius: 6 },
   { centerX: 40, centerY: 480, radius: 5 },
 ];
-const familyShareUrl = new URL("https://wa.me/");
+const familyShareUrl = new URL('https://wa.me/');
 familyShareUrl.searchParams.set(
-  "text",
-  formatCopyText(copy.text.shareMessage, { url: Astro.site?.href ?? "" }),
+  'text',
+  formatCopyText(copy.text.shareMessage, { url: Astro.site?.href ?? '' }),
 );
 const flowSteps = [
   { icon: ShoppingBagIcon, label: copy.text.finalFlowGet },
@@ -109,7 +109,7 @@ const flowSteps = [
             <div
               class="share"
               data-part="share"
-              data-share-url={Astro.site?.href ?? ""}
+              data-share-url={Astro.site?.href ?? ''}
             >
               <p class="share-label">{copy.text.shareLabel}</p>
               <div class="share-buttons">
@@ -167,7 +167,7 @@ const flowSteps = [
   </div>
 </section>
 <script>
-  import "#scripts/share.ts";
+  import '#scripts/share.ts';
 </script>
 <style>
   .final-actions {
@@ -322,7 +322,7 @@ const flowSteps = [
   .final-flow-step:not(:last-child)::after {
     border-right: 0.125rem solid var(--gold);
     border-top: 0.125rem solid var(--gold);
-    content: "";
+    content: '';
     height: 0.3125rem;
     position: absolute;
     rotate: 45deg;

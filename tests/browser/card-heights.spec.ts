@@ -1,5 +1,5 @@
-import type { Page } from "@playwright/test";
-import { expect, test } from "@playwright/test";
+import type { Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 const DESKTOP_WIDTH_IN_PIXELS = 1440;
 const LAPTOP_WIDTH_IN_PIXELS = 1100;
@@ -25,13 +25,13 @@ const viewportWidthsInPixels = [
   DESKTOP_WIDTH_IN_PIXELS,
 ] as const;
 
-test.skip(({ isMobile }) => isMobile, "the test sets each width itself");
+test.skip(({ isMobile }) => isMobile, 'the test sets each width itself');
 
-test.use({ reducedMotion: "reduce" });
+test.use({ reducedMotion: 'reduce' });
 
-test("cards side by side line up at the top and the bottom at every width", async ({ page }) => {
-  await page.goto("/");
-  await page.waitForFunction(() => document.fonts.status === "loaded");
+test('cards side by side line up at the top and the bottom at every width', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => document.fonts.status === 'loaded');
   const problems: string[] = [];
   for (const width of viewportWidthsInPixels) {
     await page.setViewportSize({ height: VIEWPORT_HEIGHT_IN_PIXELS, width });
@@ -67,8 +67,8 @@ async function misalignedColumns(page: Page): Promise<ReadonlyArray<string>> {
 function cardBoxes(thresholds: CardThresholds): ReadonlyArray<CardBox> {
   const scroller = document.querySelector('[data-part="scroll-root"]');
   const scrollOffset = scroller?.scrollTop ?? 0;
-  const sections = [...document.querySelectorAll("main > section")];
-  const candidates = [...document.querySelectorAll<HTMLElement>("main section *")].filter(
+  const sections = [...document.querySelectorAll('main > section')];
+  const candidates = [...document.querySelectorAll<HTMLElement>('main section *')].filter(
     (element) => {
       if (!element.checkVisibility()) {
         return false;
@@ -76,13 +76,13 @@ function cardBoxes(thresholds: CardThresholds): ReadonlyArray<CardBox> {
       const style = getComputedStyle(element);
       const box = element.getBoundingClientRect();
       const hasSurface =
-        style.backgroundColor !== "rgba(0, 0, 0, 0)" ||
-        style.backgroundImage !== "none" ||
-        style.boxShadow !== "none";
+        style.backgroundColor !== 'rgba(0, 0, 0, 0)' ||
+        style.backgroundImage !== 'none' ||
+        style.boxShadow !== 'none';
       return (
         hasSurface &&
         element.closest('[aria-hidden="true"]') == null &&
-        Number(style.borderTopLeftRadius.replace("px", "")) >= thresholds.minimumRadiusInPixels &&
+        Number(style.borderTopLeftRadius.replace('px', '')) >= thresholds.minimumRadiusInPixels &&
         box.height >= thresholds.minimumHeightInPixels &&
         box.width >= thresholds.minimumWidthInPixels
       );
@@ -93,10 +93,10 @@ function cardBoxes(thresholds: CardThresholds): ReadonlyArray<CardBox> {
   );
   return cards.map((card) => {
     const box = card.getBoundingClientRect();
-    const section = card.closest("section");
+    const section = card.closest('section');
     return {
       bottom: box.bottom + scrollOffset,
-      label: card.className.split(" ").find((name) => !name.startsWith("astro-")) ?? card.tagName,
+      label: card.className.split(' ').find((name) => !name.startsWith('astro-')) ?? card.tagName,
       left: box.left,
       right: box.right,
       sectionNumber: section == null ? -1 : sections.indexOf(section),
@@ -114,7 +114,7 @@ function columnExtent(column: ReadonlyArray<CardBox>): ColumnExtent {
 }
 
 function describe(column: ColumnExtent): string {
-  return `${column.labels.join(" + ")} (${column.top.toFixed(0)} to ${column.bottom.toFixed(0)})`;
+  return `${column.labels.join(' + ')} (${column.top.toFixed(0)} to ${column.bottom.toFixed(0)})`;
 }
 
 function groups(

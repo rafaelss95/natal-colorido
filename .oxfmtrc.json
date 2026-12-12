@@ -10,6 +10,7 @@
     "package-lock.json"
   ],
   "printWidth": 100,
+  "singleQuote": true,
   "sortImports": {
     "groups": [
       "type-import",

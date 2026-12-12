@@ -1,14 +1,14 @@
-import { chromium } from "@playwright/test";
-import lighthouse from "lighthouse";
-import phoneSettings from "lighthouse/core/config/default-config.js";
-import desktopSettings from "lighthouse/core/config/desktop-config.js";
-import { spawn } from "node:child_process";
+import { chromium } from '@playwright/test';
+import lighthouse from 'lighthouse';
+import phoneSettings from 'lighthouse/core/config/default-config.js';
+import desktopSettings from 'lighthouse/core/config/desktop-config.js';
+import { spawn } from 'node:child_process';
 import {
   LighthouseCategory,
   lighthouseProblems,
   lighthouseSummary,
-} from "#source/checks/lighthouse-rules.ts";
-import { reportProblems } from "#source/checks/report.ts";
+} from '#source/checks/lighthouse-rules.ts';
+import { reportProblems } from '#source/checks/report.ts';
 
 const DEBUGGING_PORT_NUMBER = 9333;
 const PREVIEW_PORT_NUMBER = 4329;
@@ -16,14 +16,14 @@ const SERVER_ATTEMPT_COUNT = 60;
 const SERVER_ATTEMPT_DELAY_IN_MILLISECONDS = 500;
 const pageUrl = `http://localhost:${String(PREVIEW_PORT_NUMBER)}/`;
 const presets = [
-  { name: "phone", settings: phoneSettings },
-  { name: "desktop", settings: desktopSettings },
+  { name: 'phone', settings: phoneSettings },
+  { name: 'desktop', settings: desktopSettings },
 ] as const;
-const astroPath = "node_modules/astro/bin/astro.mjs";
+const astroPath = 'node_modules/astro/bin/astro.mjs';
 const server = spawn(
   process.execPath,
-  [astroPath, "preview", "--port", String(PREVIEW_PORT_NUMBER)],
-  { env: { ...process.env, ASTRO_PREVIEW_BACKGROUND: "0" }, stdio: "ignore" },
+  [astroPath, 'preview', '--port', String(PREVIEW_PORT_NUMBER)],
+  { env: { ...process.env, ASTRO_PREVIEW_BACKGROUND: '0' }, stdio: 'ignore' },
 );
 
 async function isServerReady(): Promise<boolean> {
@@ -45,16 +45,16 @@ async function isServerReady(): Promise<boolean> {
 async function scorePresets(): Promise<ReadonlyArray<string>> {
   const browser = await chromium.launch({
     args: [`--remote-debugging-port=${String(DEBUGGING_PORT_NUMBER)}`],
-    channel: "chromium",
+    channel: 'chromium',
   });
   const problems: string[] = [];
   for (const { name, settings } of presets) {
     const result = await lighthouse(
       pageUrl,
       {
-        logLevel: "error",
+        logLevel: 'error',
         onlyCategories: Object.values(LighthouseCategory),
-        output: "json",
+        output: 'json',
         port: DEBUGGING_PORT_NUMBER,
       },
       settings,

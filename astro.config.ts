@@ -1,25 +1,25 @@
-import postcssGlobalData from "@csstools/postcss-global-data";
-import { defineConfig } from "astro/config";
-import postcssCustomMedia from "postcss-custom-media";
-import postcssNesting from "postcss-nesting";
-import { siteAddress } from "#source/site-address.ts";
-import { siteUrl } from "#source/site-url.ts";
+import postcssGlobalData from '@csstools/postcss-global-data';
+import { defineConfig } from 'astro/config';
+import postcssCustomMedia from 'postcss-custom-media';
+import postcssNesting from 'postcss-nesting';
+import { siteAddress } from '#source/site-address.ts';
+import { siteUrl } from '#source/site-url.ts';
 
 export default defineConfig({
-  build: { inlineStylesheets: "always" },
+  build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
-  output: "static",
+  output: 'static',
   redirects: {
-    "/natal": "/",
-    "/natal/ebook": "/#oferta",
+    '/natal': '/',
+    '/natal/ebook': '/#oferta',
   },
-  scopedStyleStrategy: "where",
+  scopedStyleStrategy: 'where',
   site: siteUrl(siteAddress),
   vite: {
     css: {
       postcss: {
         plugins: [
-          postcssGlobalData({ files: ["src/styles/breakpoints.css"] }),
+          postcssGlobalData({ files: ['src/styles/breakpoints.css'] }),
           postcssNesting(),
           postcssCustomMedia(),
         ],

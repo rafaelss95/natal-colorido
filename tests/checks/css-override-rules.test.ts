@@ -1,48 +1,48 @@
-import { expect, test } from "vitest";
-import { overrideProblems } from "#source/checks/css-override-rules.ts";
+import { expect, test } from 'vitest';
+import { overrideProblems } from '#source/checks/css-override-rules.ts';
 
-test("a declaration may not override another one on the same element", () => {
+test('a declaration may not override another one on the same element', () => {
   expect(
     overrideProblems(
-      "card.css",
-      ".card {\n  display: flex;\n}\n\n.list .card {\n  display: block;\n}\n",
+      'card.css',
+      '.card {\n  display: flex;\n}\n\n.list .card {\n  display: block;\n}\n',
     ),
   ).toEqual(['card.css sets display in ".list .card" over ".card"']);
   expect(
     overrideProblems(
-      "card.css",
-      ".card {\n  gap: 1rem;\n\n  @media (--tablet-screen) {\n    gap: 2rem;\n  }\n}\n",
+      'card.css',
+      '.card {\n  gap: 1rem;\n\n  @media (--tablet-screen) {\n    gap: 2rem;\n  }\n}\n',
     ),
   ).toEqual(['card.css sets gap in ".card" over ".card"']);
   expect(
     overrideProblems(
-      "card.css",
-      ".card {\n  padding: 1rem;\n}\n\n.card:hover {\n  padding-top: 2rem;\n}\n",
+      'card.css',
+      '.card {\n  padding: 1rem;\n}\n\n.card:hover {\n  padding-top: 2rem;\n}\n',
     ),
   ).toEqual(['card.css sets padding-top in ".card:hover" over ".card"']);
   expect(
     overrideProblems(
-      "card.css",
-      ":global([data-mode]) .card {\n  color: red;\n}\n\n:global(.gallery[data-mode]) .card {\n  color: blue;\n}\n",
+      'card.css',
+      ':global([data-mode]) .card {\n  color: red;\n}\n\n:global(.gallery[data-mode]) .card {\n  color: blue;\n}\n',
     ),
   ).toEqual([
     'card.css sets color in ":global(.gallery[data-mode]) .card" over ":global([data-mode]) .card"',
   ]);
 });
 
-test("exclusive conditions keep declarations apart", () => {
+test('exclusive conditions keep declarations apart', () => {
   const exclusive = [
-    ".card {\n  @media (--phone-screen) {\n    gap: 1rem;\n  }\n\n  @media (--tablet-screen) {\n    gap: 2rem;\n  }\n}",
-    ".card {\n  @media (prefers-reduced-motion: no-preference) {\n    transition: opacity 0.2s;\n  }\n\n  @media (prefers-reduced-motion: reduce) {\n    transition: none;\n  }\n}",
-    ".card:hover {\n  @media (hover: hover) {\n    color: red;\n  }\n}",
-    ".card:not(:hover) {\n  color: blue;\n}",
+    '.card {\n  @media (--phone-screen) {\n    gap: 1rem;\n  }\n\n  @media (--tablet-screen) {\n    gap: 2rem;\n  }\n}',
+    '.card {\n  @media (prefers-reduced-motion: no-preference) {\n    transition: opacity 0.2s;\n  }\n\n  @media (prefers-reduced-motion: reduce) {\n    transition: none;\n  }\n}',
+    '.card:hover {\n  @media (hover: hover) {\n    color: red;\n  }\n}',
+    '.card:not(:hover) {\n  color: blue;\n}',
     '.tab[aria-selected="false"] {\n  color: gray;\n}',
     '.tab[aria-selected="true"] {\n  color: green;\n}',
-    ".list:not([data-open]) .item {\n  opacity: 0;\n}",
-    ".list[data-open] .item {\n  opacity: 1;\n}",
-    ".link {\n  outline: 0.125rem solid;\n}",
-    ".link:focus-visible {\n  outline-offset: 0.125rem;\n}",
-    "@keyframes fade {\n  from {\n    opacity: 0;\n  }\n\n  to {\n    opacity: 1;\n  }\n}",
-  ].join("\n\n");
-  expect(overrideProblems("card.css", exclusive)).toEqual([]);
+    '.list:not([data-open]) .item {\n  opacity: 0;\n}',
+    '.list[data-open] .item {\n  opacity: 1;\n}',
+    '.link {\n  outline: 0.125rem solid;\n}',
+    '.link:focus-visible {\n  outline-offset: 0.125rem;\n}',
+    '@keyframes fade {\n  from {\n    opacity: 0;\n  }\n\n  to {\n    opacity: 1;\n  }\n}',
+  ].join('\n\n');
+  expect(overrideProblems('card.css', exclusive)).toEqual([]);
 });

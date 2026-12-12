@@ -1,41 +1,41 @@
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-import { formatList } from "#source/checks/format-list.ts";
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { formatList } from '#source/checks/format-list.ts';
 
-const LINT_EXCEPTIONS_PATH = "docs/lint-exceptions.md";
-const OXLINT_CONFIGURATION_PATH = ".oxlintrc.json";
+const LINT_EXCEPTIONS_PATH = 'docs/lint-exceptions.md';
+const OXLINT_CONFIGURATION_PATH = '.oxlintrc.json';
 const allowedMagicNumberIgnoreOptions = new Set<string>([
-  "ignore",
-  "ignoreArrayIndexes",
-  "ignoreClassFieldInitialValues",
-  "ignoreDefaultValues",
-  "ignoreEnums",
-  "ignoreNumericLiteralTypes",
-  "ignoreReadonlyClassProperties",
-  "ignoreTypeIndexes",
+  'ignore',
+  'ignoreArrayIndexes',
+  'ignoreClassFieldInitialValues',
+  'ignoreDefaultValues',
+  'ignoreEnums',
+  'ignoreNumericLiteralTypes',
+  'ignoreReadonlyClassProperties',
+  'ignoreTypeIndexes',
 ]);
 const exceptionRowPattern = /^\|\s*`([^`]+)`\s*\|\s*([^|]*?)\s*\|\s*$/u;
 const ignoredMagicNumbers = [-1, 0, 1] as const;
 const maximumFileLineCount = 1000;
-const recommendedCategories = ["correctness", "pedantic", "perf", "style", "suspicious"] as const;
+const recommendedCategories = ['correctness', 'pedantic', 'perf', 'style', 'suspicious'] as const;
 const requiredMagicNumberOptions = new Map<string, boolean>([
-  ["detectObjects", false],
-  ["ignoreArrayIndexes", true],
-  ["ignoreClassFieldInitialValues", true],
-  ["ignoreDefaultValues", true],
-  ["ignoreEnums", true],
-  ["ignoreNumericLiteralTypes", true],
-  ["ignoreReadonlyClassProperties", true],
-  ["ignoreTypeIndexes", true],
+  ['detectObjects', false],
+  ['ignoreArrayIndexes', true],
+  ['ignoreClassFieldInitialValues', true],
+  ['ignoreDefaultValues', true],
+  ['ignoreEnums', true],
+  ['ignoreNumericLiteralTypes', true],
+  ['ignoreReadonlyClassProperties', true],
+  ['ignoreTypeIndexes', true],
 ]);
 const requiredPlugins = [
-  "eslint",
-  "import",
-  "jest",
-  "oxc",
-  "typescript",
-  "unicorn",
-  "vitest",
+  'eslint',
+  'import',
+  'jest',
+  'oxc',
+  'typescript',
+  'unicorn',
+  'vitest',
 ] as const;
 
 export function oxlintConfigurationProblems(root: string): ReadonlyArray<string> {
@@ -43,18 +43,18 @@ export function oxlintConfigurationProblems(root: string): ReadonlyArray<string>
   if (!existsSync(configurationPath)) {
     return [`${OXLINT_CONFIGURATION_PATH} is missing`];
   }
-  const configuration = parsedRecord(readFileSync(configurationPath, "utf8"));
+  const configuration = parsedRecord(readFileSync(configurationPath, 'utf8'));
   if (configuration == null) {
     return [`${OXLINT_CONFIGURATION_PATH} is not plain JSON without comments`];
   }
   const rules = recordOrEmpty(configuration.rules);
   const exceptionsPath = join(root, LINT_EXCEPTIONS_PATH);
-  const exceptionsText = existsSync(exceptionsPath) ? readFileSync(exceptionsPath, "utf8") : "";
+  const exceptionsText = existsSync(exceptionsPath) ? readFileSync(exceptionsPath, 'utf8') : '';
   return [
     categoryProblems(configuration.categories),
     pluginProblems(configuration.plugins),
-    magicNumberProblems(rules["no-magic-numbers"]),
-    maximumLineProblems(rules["max-lines"]),
+    magicNumberProblems(rules['no-magic-numbers']),
+    maximumLineProblems(rules['max-lines']),
     disabledRuleProblems(
       [rules, overrideRules(configuration.overrides)].flat(),
       lintExceptionReasons(exceptionsText),
@@ -66,11 +66,11 @@ export function oxlintConfigurationProblems(root: string): ReadonlyArray<string>
 
 function categoryProblems(categories: unknown): ReadonlyArray<string> {
   if (!isRecord(categories)) {
-    return ["recommended categories are missing"];
+    return ['recommended categories are missing'];
   }
   const problems: string[] = [];
   for (const category of recommendedCategories) {
-    if (categories[category] === "error") {
+    if (categories[category] === 'error') {
       continue;
     }
     problems.push(`category ${category} is not error`);
@@ -89,7 +89,7 @@ function disabledRuleProblems(
       continue;
     }
     disabledRules.add(name);
-    if ((reasons.get(name) ?? "").length === 0) {
+    if ((reasons.get(name) ?? '').length === 0) {
       problems.push(`rule ${name} is off without a reason in ${LINT_EXCEPTIONS_PATH}`);
     }
   }
@@ -104,11 +104,11 @@ function disabledRuleProblems(
 
 function isOff(value: unknown): boolean {
   const [severity] = Array.isArray(value) ? (value as ReadonlyArray<unknown>) : [value];
-  return severity === "off";
+  return severity === 'off';
 }
 
 function isRecord(value: unknown): value is JsonRecord {
-  return typeof value === "object" && value != null && !Array.isArray(value);
+  return typeof value === 'object' && value != null && !Array.isArray(value);
 }
 
 function isSameNumberList(values: unknown, expected: ReadonlyArray<number>): boolean {
@@ -121,8 +121,8 @@ function isSameNumberList(values: unknown, expected: ReadonlyArray<number>): boo
 
 function lintExceptionReasons(text: string): ReadonlyMap<string, string> {
   const reasons = new Map<string, string>();
-  for (const line of text.split("\n")) {
-    const [, rule, reason = ""] = exceptionRowPattern.exec(line.trim()) ?? [];
+  for (const line of text.split('\n')) {
+    const [, rule, reason = ''] = exceptionRowPattern.exec(line.trim()) ?? [];
     if (rule != null) {
       reasons.set(rule, reason);
     }
@@ -132,11 +132,11 @@ function lintExceptionReasons(text: string): ReadonlyMap<string, string> {
 
 function magicNumberProblems(rule: unknown): ReadonlyArray<string> {
   const [severity, options] = Array.isArray(rule) ? (rule as ReadonlyArray<unknown>) : [];
-  if (severity !== "error") {
-    return ["no-magic-numbers is not an error"];
+  if (severity !== 'error') {
+    return ['no-magic-numbers is not an error'];
   }
   if (!isRecord(options)) {
-    return ["no-magic-numbers is missing its options"];
+    return ['no-magic-numbers is missing its options'];
   }
   const problems: string[] = [];
   for (const [option, expected] of requiredMagicNumberOptions) {
@@ -152,7 +152,7 @@ function magicNumberProblems(rule: unknown): ReadonlyArray<string> {
   }
   for (const [option, value] of Object.entries(options)) {
     if (
-      !option.startsWith("ignore") ||
+      !option.startsWith('ignore') ||
       allowedMagicNumberIgnoreOptions.has(option) ||
       value !== true
     ) {
@@ -165,7 +165,7 @@ function magicNumberProblems(rule: unknown): ReadonlyArray<string> {
 
 function maximumLineProblems(rule: unknown): ReadonlyArray<string> {
   const [severity, options] = Array.isArray(rule) ? (rule as ReadonlyArray<unknown>) : [];
-  if (severity !== "error" || !isRecord(options) || options.max !== maximumFileLineCount) {
+  if (severity !== 'error' || !isRecord(options) || options.max !== maximumFileLineCount) {
     return [`max-lines must limit files to ${String(maximumFileLineCount)} lines`];
   }
   return [];
@@ -196,7 +196,7 @@ function parsedRecord(text: string): JsonRecord | null {
 
 function pluginProblems(plugins: unknown): ReadonlyArray<string> {
   if (!Array.isArray(plugins)) {
-    return ["required plugins are missing"];
+    return ['required plugins are missing'];
   }
   const problems: string[] = [];
   for (const plugin of requiredPlugins) {

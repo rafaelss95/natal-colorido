@@ -1,17 +1,17 @@
 ---
-import { Image } from "astro:assets";
-import { sampleImages } from "#assets/page-images.ts";
-import BuyButton from "#components/BuyButton.astro";
-import PageZoom from "#components/PageZoom.astro";
-import PaperCard from "#components/PaperCard.astro";
-import PhaseText from "#components/PhaseText.astro";
-import SectionHeading from "#components/SectionHeading.astro";
-import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
-import { ButtonVariant } from "#source/button-variant.ts";
-import { ButtonWidth } from "#source/button-width.ts";
-import { copy, formatCopyText } from "#source/copy.ts";
-import { ebook, samplePages } from "#source/ebook.ts";
-import { phaseTexts } from "#source/price-phase.ts";
+import { Image } from 'astro:assets';
+import { sampleImages } from '#assets/page-images.ts';
+import BuyButton from '#components/BuyButton.astro';
+import PageZoom from '#components/PageZoom.astro';
+import PaperCard from '#components/PaperCard.astro';
+import PhaseText from '#components/PhaseText.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image.ts';
+import { ButtonVariant } from '#source/button-variant.ts';
+import { ButtonWidth } from '#source/button-width.ts';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { ebook, samplePages } from '#source/ebook.ts';
+import { phaseTexts } from '#source/price-phase.ts';
 
 const pageCount = ebook.pageCount ?? samplePages.length;
 ---
@@ -103,7 +103,7 @@ const pageCount = ebook.pageCount ?? samplePages.length;
             <p class="sample-more-text">{copy.text.samplesMoreText}</p>
             <p class="sample-more-detail">{copy.text.samplesMoreDetail}</p>
             <p class="sample-more-price">
-              {copy.text.samplesMorePriceLead}{" "}
+              {copy.text.samplesMorePriceLead}{' '}
               <span class="nowrap">
                 <PhaseText texts={phaseTexts.price} />
               </span>
@@ -122,7 +122,7 @@ const pageCount = ebook.pageCount ?? samplePages.length;
   </div>
 </section>
 <script>
-  import "#scripts/preview-mode.ts";
+  import '#scripts/preview-mode.ts';
 </script>
 <style>
   .page-art {
@@ -162,11 +162,11 @@ const pageCount = ebook.pageCount ?? samplePages.length;
     display: flex;
   }
 
-  .preview-gallery[data-mode="color"] .page-overlay {
+  .preview-gallery[data-mode='color'] .page-overlay {
     opacity: 1;
   }
 
-  .preview-gallery[data-mode="line"] .page-overlay {
+  .preview-gallery[data-mode='line'] .page-overlay {
     opacity: 0;
   }
 
@@ -207,7 +207,7 @@ const pageCount = ebook.pageCount ?? samplePages.length;
     }
   }
 
-  .preview-tab[aria-selected="false"]:hover {
+  .preview-tab[aria-selected='false']:hover {
     @media (hover: hover) {
       color: var(--pine-ink);
     }
@@ -217,11 +217,11 @@ const pageCount = ebook.pageCount ?? samplePages.length;
     }
   }
 
-  .preview-tab[aria-selected="false"]:not(:hover) {
+  .preview-tab[aria-selected='false']:not(:hover) {
     color: var(--text-soft);
   }
 
-  .preview-tab[aria-selected="true"] {
+  .preview-tab[aria-selected='true'] {
     color: var(--snow);
   }
 

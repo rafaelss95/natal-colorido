@@ -1,4 +1,4 @@
-import { requiredElement } from "#scripts/elements.ts";
+import { requiredElement } from '#scripts/elements.ts';
 
 const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
 const revealObserver = new IntersectionObserver(
@@ -7,13 +7,13 @@ const revealObserver = new IntersectionObserver(
       if (!entry.isIntersecting) {
         continue;
       }
-      entry.target.toggleAttribute("data-visible", true);
+      entry.target.toggleAttribute('data-visible', true);
       revealObserver.unobserve(entry.target);
     }
   },
-  { root: scroller, rootMargin: "-60px" },
+  { root: scroller, rootMargin: '-60px' },
 );
 
-for (const element of document.querySelectorAll(".reveal")) {
+for (const element of document.querySelectorAll('.reveal')) {
   revealObserver.observe(element);
 }

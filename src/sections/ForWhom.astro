@@ -1,12 +1,12 @@
 ---
-import FeatureCard from "#components/FeatureCard.astro";
-import CheckIcon from "#components/icons/CheckIcon.astro";
-import SectionHeading from "#components/SectionHeading.astro";
-import { Image } from "astro:assets";
-import tablePhoto from "#assets/photos/table-coloring.jpg";
-import { copy } from "#source/copy.ts";
-import { FeatureCardLayout } from "#source/feature-card-layout.ts";
-import { IconSize } from "#source/icons.ts";
+import FeatureCard from '#components/FeatureCard.astro';
+import CheckIcon from '#components/icons/CheckIcon.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import { Image } from 'astro:assets';
+import tablePhoto from '#assets/photos/table-coloring.jpg';
+import { copy } from '#source/copy.ts';
+import { FeatureCardLayout } from '#source/feature-card-layout.ts';
+import { IconSize } from '#source/icons.ts';
 
 const CHECK_STROKE_WIDTH_IN_PIXELS = 2.75;
 const PHOTO_QUALITY_PERCENT = 70;
@@ -118,7 +118,7 @@ const benefits = [
     display: grid;
   }
 
-  :global([data-part="feature-card"]:hover) .benefit-mark {
+  :global([data-part='feature-card']:hover) .benefit-mark {
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       transform: rotate(-16deg) scale(1.2);
     }

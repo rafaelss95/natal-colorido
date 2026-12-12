@@ -1,6 +1,6 @@
-import type { LinterResult } from "stylelint";
-import stylelint from "stylelint";
-import { styleFilePatterns, stylelintConfiguration } from "#source/stylelint/configuration.ts";
+import type { LinterResult } from 'stylelint';
+import stylelint from 'stylelint';
+import { styleFilePatterns, stylelintConfiguration } from '#source/stylelint/configuration.ts';
 
 export function lintStyleCode(root: string, code: string, filePath: string): Promise<LinterResult> {
   return stylelint.lint({
@@ -8,7 +8,7 @@ export function lintStyleCode(root: string, code: string, filePath: string): Pro
     codeFilename: filePath,
     config: stylelintConfiguration(root),
     configBasedir: root,
-    formatter: "string",
+    formatter: 'string',
   });
 }
 
@@ -18,7 +18,7 @@ export function lintStyleFiles(root: string): Promise<LinterResult> {
     configBasedir: root,
     cwd: root,
     files: [...styleFilePatterns],
-    formatter: "string",
+    formatter: 'string',
   });
 }
 

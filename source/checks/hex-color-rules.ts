@@ -1,8 +1,8 @@
-import type { SourceText } from "#source/checks/files.ts";
-import { isAstroFile, isTypeScriptSourceFile, relativePath } from "#source/checks/file-kinds.ts";
+import type { SourceText } from '#source/checks/files.ts';
+import { isAstroFile, isTypeScriptSourceFile, relativePath } from '#source/checks/file-kinds.ts';
 
 const allowedHexLinePatterns = [/name="theme-color"/u, /type="color"/u] as const;
-const checkedRootNames = new Set<string>(["source", "src"]);
+const checkedRootNames = new Set<string>(['source', 'src']);
 const hexColorPattern = /#[0-9a-f]{3,8}\b/iu;
 
 export function hexColorProblems(
@@ -15,7 +15,7 @@ export function hexColorProblems(
     if (!isHexCheckedFile(path)) {
       continue;
     }
-    for (const [lineIndex, line] of text.split("\n").entries()) {
+    for (const [lineIndex, line] of text.split('\n').entries()) {
       if (!hexColorPattern.test(line) || isAllowedHexLine(path, line)) {
         continue;
       }
@@ -32,6 +32,6 @@ function isAllowedHexLine(path: string, line: string): boolean {
 }
 
 function isHexCheckedFile(path: string): boolean {
-  const [rootName = ""] = path.split("/");
+  const [rootName = ''] = path.split('/');
   return checkedRootNames.has(rootName) && (isTypeScriptSourceFile(path) || isAstroFile(path));
 }

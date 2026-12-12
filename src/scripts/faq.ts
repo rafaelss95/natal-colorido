@@ -1,6 +1,6 @@
 const REVEAL_GAP_IN_PIXELS = 16;
 const faqItems = [...document.querySelectorAll<HTMLElement>('[data-part="faq-item"]')];
-const reducedMotion = globalThis.matchMedia("(prefers-reduced-motion: reduce)");
+const reducedMotion = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 
 function revealItem(item: HTMLElement): void {
   const scroller = item.closest<HTMLElement>('[data-part="scroll-root"]');
@@ -17,12 +17,12 @@ function revealItem(item: HTMLElement): void {
   if (distance <= 0) {
     return;
   }
-  scroller.scrollBy({ behavior: reducedMotion.matches ? "auto" : "smooth", top: distance });
+  scroller.scrollBy({ behavior: reducedMotion.matches ? 'auto' : 'smooth', top: distance });
 }
 
 function setFaqItem(item: HTMLElement, isOpen: boolean): void {
-  item.toggleAttribute("data-open", isOpen);
-  item.querySelector('[data-part="faq-button"]')?.setAttribute("aria-expanded", String(isOpen));
+  item.toggleAttribute('data-open', isOpen);
+  item.querySelector('[data-part="faq-button"]')?.setAttribute('aria-expanded', String(isOpen));
   const panel = item.querySelector<HTMLElement>('[data-part="faq-panel"]');
   if (panel != null) {
     panel.inert = !isOpen;
@@ -30,7 +30,7 @@ function setFaqItem(item: HTMLElement, isOpen: boolean): void {
 }
 
 for (const item of faqItems) {
-  item.querySelector('[data-part="faq-button"]')?.addEventListener("click", () => {
+  item.querySelector('[data-part="faq-button"]')?.addEventListener('click', () => {
     const isOpen = item.dataset.open == null;
     for (const other of faqItems) {
       if (other.parentElement !== item.parentElement) {

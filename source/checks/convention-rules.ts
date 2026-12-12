@@ -1,13 +1,13 @@
-import typescript from "typescript";
+import typescript from 'typescript';
 
-const ABBREVIATED_LIMIT_WORDS = new Set<string>(["max", "min"]);
+const ABBREVIATED_LIMIT_WORDS = new Set<string>(['max', 'min']);
 const MINIMUM_SPREAD_COUNT = 2;
-const comparatorMethodNames = new Set<string>(["sort", "toSorted"]);
-const comparatorParameterNames = ["one", "other"] as const;
+const comparatorMethodNames = new Set<string>(['sort', 'toSorted']);
+const comparatorParameterNames = ['one', 'other'] as const;
 const identifierPattern = /^[A-Za-z_$][\w$]*$/u;
-const iterationMethodNames = new Set<string>(["filter", "flatMap", "map"]);
-const reduceMethodNames = new Set<string>(["reduce", "reduceRight"]);
-const thirdPartyOptionNames = new Set<string>(["maxDiffPixels"]);
+const iterationMethodNames = new Set<string>(['filter', 'flatMap', 'map']);
+const reduceMethodNames = new Set<string>(['reduce', 'reduceRight']);
+const thirdPartyOptionNames = new Set<string>(['maxDiffPixels']);
 const wordPattern = /[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+/gu;
 
 export function conventionProblems(
@@ -52,16 +52,16 @@ function callProblems(
   const isComparator =
     comparatorMethodNames.has(methodName) &&
     parameterNames.length === comparatorParameterNames.length;
-  if (isComparator && parameterNames.join(",") !== comparatorParameterNames.join(",")) {
+  if (isComparator && parameterNames.join(',') !== comparatorParameterNames.join(',')) {
     problems.push(
-      `${filePath} names the comparator parameters ${parameterNames.join(" and ")} instead of one and other`,
+      `${filePath} names the comparator parameters ${parameterNames.join(' and ')} instead of one and other`,
     );
   }
   const [firstParameter] = parameterNames;
   if (
     reduceMethodNames.has(methodName) &&
     firstParameter != null &&
-    firstParameter !== "accumulator"
+    firstParameter !== 'accumulator'
   ) {
     problems.push(
       `${filePath} names the reduce accumulator ${firstParameter} instead of accumulator`,
@@ -162,7 +162,7 @@ function isLoop(node: typescript.Node): node is typescript.IterationStatement {
 
 function isReadonlyArrayType(type: typescript.TypeNode): boolean {
   if (typescript.isTypeReferenceNode(type)) {
-    return type.typeName.getText() === "ReadonlyArray";
+    return type.typeName.getText() === 'ReadonlyArray';
   }
   return (
     typescript.isTypeOperatorNode(type) &&
@@ -260,7 +260,7 @@ function declarationShapeProblems(
       ? (node.typeParameters ?? [])
       : [];
   const [typeParameter] = typeParameters;
-  if (typeParameters.length === 1 && typeParameter?.name.text !== "T") {
+  if (typeParameters.length === 1 && typeParameter?.name.text !== 'T') {
     problems.push(
       `${filePath} names a single type parameter at line ${String(lineNumber(source, node))} instead of T`,
     );
@@ -324,7 +324,7 @@ function switchProblems(
       typescript.isStringLiteral(expression) ? expression.text : expression.getText(source),
     );
   }
-  if (labels.some((label, index) => index > 0 && (labels[index - 1] ?? "") > label)) {
+  if (labels.some((label, index) => index > 0 && (labels[index - 1] ?? '') > label)) {
     problems.push(`${filePath} does not sort the cases of the switch at line ${line}`);
   }
   return problems;

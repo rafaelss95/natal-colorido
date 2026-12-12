@@ -1,19 +1,19 @@
-import { expect, test } from "vitest";
-import { hexColorProblems } from "#source/checks/hex-color-rules.ts";
+import { expect, test } from 'vitest';
+import { hexColorProblems } from '#source/checks/hex-color-rules.ts';
 
-test("a hex color lives in a style sheet", () => {
-  const root = "/repository";
+test('a hex color lives in a style sheet', () => {
+  const root = '/repository';
   const sourceTexts = [
-    { filePath: "/repository/source/theme.ts", text: "const gold = '#ffd700';\n" },
+    { filePath: '/repository/source/theme.ts', text: "const gold = '#ffd700';\n" },
     {
-      filePath: "/repository/src/layouts/Base.astro",
+      filePath: '/repository/src/layouts/Base.astro',
       text: '<meta content="#b22222" name="theme-color">\n<input type="color" value="#ffffff">\n<p data-tint="#123456"></p>\n',
     },
-    { filePath: "/repository/src/styles/main.css", text: ":root { --gold: #ffd700; }\n" },
-    { filePath: "/repository/tests/theme.test.ts", text: "const gold = '#ffd700';\n" },
+    { filePath: '/repository/src/styles/main.css', text: ':root { --gold: #ffd700; }\n' },
+    { filePath: '/repository/tests/theme.test.ts', text: "const gold = '#ffd700';\n" },
   ];
   expect(hexColorProblems(root, sourceTexts)).toEqual([
-    "source/theme.ts:1 must not use a hex color literal, define a CSS custom property and read it with var()",
-    "src/layouts/Base.astro:3 must not use a hex color literal, define a CSS custom property and read it with var()",
+    'source/theme.ts:1 must not use a hex color literal, define a CSS custom property and read it with var()',
+    'src/layouts/Base.astro:3 must not use a hex color literal, define a CSS custom property and read it with var()',
   ]);
 });

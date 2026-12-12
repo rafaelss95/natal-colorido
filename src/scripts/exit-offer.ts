@@ -1,11 +1,11 @@
-import { requiredElement } from "#scripts/elements.ts";
+import { requiredElement } from '#scripts/elements.ts';
 
 const EXIT_OFFER_DELAY_IN_MILLISECONDS = 5000;
-const exitOfferStorageKey = "natal-colorido:exit-offer";
-const exitOfferStorageValue = "seen";
+const exitOfferStorageKey = 'natal-colorido:exit-offer';
+const exitOfferStorageValue = 'seen';
 const finishingLinkSelector =
   '[data-part="buy-button"], [data-part="exit-offer-book"], [data-part="free-page"]';
-const mousePointerQuery = globalThis.matchMedia("(hover: hover) and (pointer: fine)");
+const mousePointerQuery = globalThis.matchMedia('(hover: hover) and (pointer: fine)');
 const exitOffer = requiredElement<HTMLDialogElement>('[data-part="exit-offer"]');
 const exitOfferClose = requiredElement<HTMLButtonElement>('[data-part="exit-offer-close"]');
 const pageOpenedAt = performance.now();
@@ -54,17 +54,17 @@ function showExitOffer(event: MouseEvent): void {
   exitOffer.showModal();
 }
 
-document.addEventListener("click", (event) => {
+document.addEventListener('click', (event) => {
   if (!(event.target instanceof Element) || event.target.closest(finishingLinkSelector) == null) {
     return;
   }
   finishExitOffer();
   closeExitOffer();
 });
-document.addEventListener("mouseout", showExitOffer);
-exitOffer.addEventListener("click", (event) => {
+document.addEventListener('mouseout', showExitOffer);
+exitOffer.addEventListener('click', (event) => {
   if (event.target === exitOffer) {
     closeExitOffer();
   }
 });
-exitOfferClose.addEventListener("click", closeExitOffer);
+exitOfferClose.addEventListener('click', closeExitOffer);

@@ -1,11 +1,11 @@
 ---
-import type { ImageMetadata } from "astro";
-import { Image } from "astro:assets";
-import CloseIcon from "#components/icons/CloseIcon.astro";
-import ZoomInIcon from "#components/icons/ZoomInIcon.astro";
-import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
-import { copy, formatCopyText } from "#source/copy.ts";
-import { IconSize } from "#source/icons.ts";
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import CloseIcon from '#components/icons/CloseIcon.astro';
+import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
+import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image.ts';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { IconSize } from '#source/icons.ts';
 
 type Props = {
   color: ImageMetadata;
@@ -71,7 +71,7 @@ const titleId = `${dialogId}-title`;
   </div>
 </dialog>
 <script>
-  import "#scripts/page-zoom.ts";
+  import '#scripts/page-zoom.ts';
 </script>
 <style>
   .page-zoom {
@@ -193,15 +193,15 @@ const titleId = `${dialogId}-title`;
     font-size: 1.25rem;
   }
 
-  :global([data-mode="color"]) .zoom-color {
+  :global([data-mode='color']) .zoom-color {
     display: block;
   }
 
-  :global([data-mode="color"]) .zoom-line {
+  :global([data-mode='color']) .zoom-line {
     display: none;
   }
 
-  :global([data-mode="line"]) .zoom-color {
+  :global([data-mode='line']) .zoom-color {
     display: none;
   }
 </style>

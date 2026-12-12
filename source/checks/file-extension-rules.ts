@@ -1,8 +1,8 @@
-import { normalizedPath } from "#source/checks/file-kinds.ts";
+import { normalizedPath } from '#source/checks/file-kinds.ts';
 
 const exemptPathEndings = [
-  "source/checks/file-extension-rules.ts",
-  "source/checks/file-kinds.ts",
+  'source/checks/file-extension-rules.ts',
+  'source/checks/file-kinds.ts',
 ] as const;
 const extensionTestPattern = /\.endsWith\s*\(\s*["'`]\.[^"'`]+["'`]\s*\)/gu;
 const scopedPathPattern = /(?:^|\/)(?:scripts|source\/checks)\//u;

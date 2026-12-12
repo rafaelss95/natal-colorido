@@ -1,11 +1,11 @@
 ---
-import CompareAtPrice from "#components/CompareAtPrice.astro";
-import PhaseContent from "#components/PhaseContent.astro";
-import PhaseText from "#components/PhaseText.astro";
-import ValueOrPending from "#components/ValueOrPending.astro";
-import { copy } from "#source/copy.ts";
-import { ebook } from "#source/ebook.ts";
-import { offerPhases, phaseTexts } from "#source/price-phase.ts";
+import CompareAtPrice from '#components/CompareAtPrice.astro';
+import PhaseContent from '#components/PhaseContent.astro';
+import PhaseText from '#components/PhaseText.astro';
+import ValueOrPending from '#components/ValueOrPending.astro';
+import { copy } from '#source/copy.ts';
+import { ebook } from '#source/ebook.ts';
+import { offerPhases, phaseTexts } from '#source/price-phase.ts';
 ---
 <dl class="details">
   <div>
@@ -21,7 +21,7 @@ import { offerPhases, phaseTexts } from "#source/price-phase.ts";
     <dd>
       <PhaseContent phases={offerPhases}>
         <CompareAtPrice />
-      </PhaseContent>{" "}
+      </PhaseContent>{' '}
       <PhaseText texts={phaseTexts.price} />
     </dd>
   </div>

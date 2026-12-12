@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Page } from '@playwright/test';
 
 const ABOVE_PAGE_TOP_IN_PIXELS = -10;
 const PAGE_MIDDLE_IN_PIXELS = 400;
@@ -11,5 +11,5 @@ export async function leaveThroughTop(page: Page): Promise<void> {
 
 export async function openPage(page: Page): Promise<void> {
   await page.clock.install();
-  await page.goto("/");
+  await page.goto('/');
 }

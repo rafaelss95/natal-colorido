@@ -1,18 +1,18 @@
 ---
-import FeatureCard from "#components/FeatureCard.astro";
-import CheckIcon from "#components/icons/CheckIcon.astro";
-import CreditCardIcon from "#components/icons/CreditCardIcon.astro";
-import DownloadIcon from "#components/icons/DownloadIcon.astro";
-import FileTextIcon from "#components/icons/FileTextIcon.astro";
-import PrinterIcon from "#components/icons/PrinterIcon.astro";
-import ShoppingBagIcon from "#components/icons/ShoppingBagIcon.astro";
-import SparklesIcon from "#components/icons/SparklesIcon.astro";
-import TabletIcon from "#components/icons/TabletIcon.astro";
-import SectionHeading from "#components/SectionHeading.astro";
-import { copy, formatCopyText } from "#source/copy.ts";
-import { ebook } from "#source/ebook.ts";
-import { FeatureCardLayout } from "#source/feature-card-layout.ts";
-import { IconSize } from "#source/icons.ts";
+import FeatureCard from '#components/FeatureCard.astro';
+import CheckIcon from '#components/icons/CheckIcon.astro';
+import CreditCardIcon from '#components/icons/CreditCardIcon.astro';
+import DownloadIcon from '#components/icons/DownloadIcon.astro';
+import FileTextIcon from '#components/icons/FileTextIcon.astro';
+import PrinterIcon from '#components/icons/PrinterIcon.astro';
+import ShoppingBagIcon from '#components/icons/ShoppingBagIcon.astro';
+import SparklesIcon from '#components/icons/SparklesIcon.astro';
+import TabletIcon from '#components/icons/TabletIcon.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { ebook } from '#source/ebook.ts';
+import { FeatureCardLayout } from '#source/feature-card-layout.ts';
+import { IconSize } from '#source/icons.ts';
 
 const pageCountDetail =
   ebook.pageCount == null
@@ -138,7 +138,7 @@ const steps = [
     }
   }
 
-  :global([data-part="feature-card"]:hover) .step-icon {
+  :global([data-part='feature-card']:hover) .step-icon {
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       transform: rotate(-8deg) scale(1.08);
     }

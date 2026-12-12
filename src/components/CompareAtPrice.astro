@@ -1,6 +1,6 @@
 ---
-import { copy } from "#source/copy.ts";
-import type { PriceSize } from "#source/price-size.ts";
+import { copy } from '#source/copy.ts';
+import type { PriceSize } from '#source/price-size.ts';
 
 type Props = {
   size?: PriceSize;
@@ -8,7 +8,7 @@ type Props = {
 
 const { size } = Astro.props;
 ---
-<s class:list={["compare-at-price", size && `compare-at-price-${size}`]}>
+<s class:list={['compare-at-price', size && `compare-at-price-${size}`]}>
   {copy.text.compareAtPrice}
 </s>
 <style>

@@ -1,4 +1,4 @@
-import type { SessionReplay } from "#source/session-replay.ts";
+import type { SessionReplay } from '#source/session-replay.ts';
 
 const IDLE_FALLBACK_DELAY_IN_MILLISECONDS = 2000;
 const optionsText = document.querySelector<HTMLElement>('[data-part="session-replay"]')?.dataset
@@ -11,17 +11,17 @@ async function startRecording(): Promise<void> {
   if (projectKey == null) {
     return;
   }
-  const { default: posthog } = await import("posthog-js");
+  const { default: posthog } = await import('posthog-js');
   posthog.init(projectKey, {
     api_host: apiHost,
-    defaults: "2026-08-30",
-    persistence: "memory",
-    person_profiles: "never",
+    defaults: '2026-08-30',
+    persistence: 'memory',
+    person_profiles: 'never',
   });
 }
 
 function startWhenIdle(): void {
-  if ("requestIdleCallback" in globalThis) {
+  if ('requestIdleCallback' in globalThis) {
     globalThis.requestIdleCallback(() => {
       void startRecording();
     });
@@ -33,5 +33,5 @@ function startWhenIdle(): void {
 }
 
 if (optionsText != null) {
-  globalThis.addEventListener("load", startWhenIdle, { once: true });
+  globalThis.addEventListener('load', startWhenIdle, { once: true });
 }

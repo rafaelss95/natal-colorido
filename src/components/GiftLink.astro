@@ -1,9 +1,9 @@
 ---
-import GiftIcon from "#components/icons/GiftIcon.astro";
-import { buyHref } from "#source/checkout-link.ts";
-import { copy } from "#source/copy.ts";
-import { ebook } from "#source/ebook.ts";
-import { IconSize } from "#source/icons.ts";
+import GiftIcon from '#components/icons/GiftIcon.astro';
+import { buyHref } from '#source/checkout-link.ts';
+import { copy } from '#source/copy.ts';
+import { ebook } from '#source/ebook.ts';
+import { IconSize } from '#source/icons.ts';
 ---
 <a class="gift-link" data-part="buy-button" href={buyHref(ebook.checkoutUrl)}>
   <span class="gift-icon">

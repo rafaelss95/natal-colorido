@@ -1,10 +1,10 @@
 const PERCENT_PER_SCORE = 100;
 
 export enum LighthouseCategory {
-  ACCESSIBILITY = "accessibility",
-  BEST_PRACTICES = "best-practices",
-  PERFORMANCE = "performance",
-  SEO = "seo",
+  ACCESSIBILITY = 'accessibility',
+  BEST_PRACTICES = 'best-practices',
+  PERFORMANCE = 'performance',
+  SEO = 'seo',
 }
 
 const minimumScores: Readonly<Record<LighthouseCategory, number>> = {
@@ -39,9 +39,9 @@ export function lighthouseSummary(
   const parts = Object.values(LighthouseCategory).map(
     (category) => `${category} ${percentText(scores[category] ?? null)}`,
   );
-  return `${presetName}: ${parts.join(", ")}`;
+  return `${presetName}: ${parts.join(', ')}`;
 }
 
 function percentText(score: number | null): string {
-  return score == null ? "nothing" : String(Math.round(score * PERCENT_PER_SCORE));
+  return score == null ? 'nothing' : String(Math.round(score * PERCENT_PER_SCORE));
 }

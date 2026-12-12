@@ -1,12 +1,12 @@
 ---
-import { Image } from "astro:assets";
-import CloseIcon from "#components/icons/CloseIcon.astro";
-import DownloadIcon from "#components/icons/DownloadIcon.astro";
-import { pageImages } from "#assets/page-images.ts";
-import { ART_IMAGE_QUALITY_PERCENT } from "#source/art-image.ts";
-import { copy, formatCopyText } from "#source/copy.ts";
-import { PageImage, ebook } from "#source/ebook.ts";
-import { IconSize } from "#source/icons.ts";
+import { Image } from 'astro:assets';
+import CloseIcon from '#components/icons/CloseIcon.astro';
+import DownloadIcon from '#components/icons/DownloadIcon.astro';
+import { pageImages } from '#assets/page-images.ts';
+import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image.ts';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { PageImage, ebook } from '#source/ebook.ts';
+import { IconSize } from '#source/icons.ts';
 
 const text = formatCopyText(copy.text.exitOfferText, {
   pageCount: ebook.pageCount ?? 0,
@@ -65,7 +65,7 @@ const text = formatCopyText(copy.text.exitOfferText, {
   </div>
 </dialog>
 <script>
-  import "#scripts/exit-offer.ts";
+  import '#scripts/exit-offer.ts';
 </script>
 <style>
   .exit-offer {

@@ -1,7 +1,7 @@
 ---
-import ChevronDownIcon from "#components/icons/ChevronDownIcon.astro";
-import { IconSize } from "#source/icons.ts";
-import { slug } from "#source/slug.ts";
+import ChevronDownIcon from '#components/icons/ChevronDownIcon.astro';
+import { IconSize } from '#source/icons.ts';
+import { slug } from '#source/slug.ts';
 
 type Props = {
   isOpen?: boolean;
@@ -12,11 +12,11 @@ const { isOpen = false, question } = Astro.props;
 const questionId = `faq-${slug(question)}-question`;
 const answerId = `faq-${slug(question)}-answer`;
 ---
-<div class="faq-item" data-open={isOpen ? "" : undefined} data-part="faq-item">
+<div class="faq-item" data-open={isOpen ? '' : undefined} data-part="faq-item">
   <h3>
     <button
       aria-controls={answerId}
-      aria-expanded={isOpen ? "true" : "false"}
+      aria-expanded={isOpen ? 'true' : 'false'}
       class="faq-question"
       data-part="faq-button"
       id={questionId}

@@ -1,4 +1,4 @@
-const BRASILIA_TIME_ZONE = "America/Sao_Paulo";
+const BRASILIA_TIME_ZONE = 'America/Sao_Paulo';
 const CHRISTMAS_DAY_NUMBER = 25;
 const DECEMBER_MONTH_NUMBER = 12;
 const MILLISECONDS_PER_DAY_COUNT = 86_400_000;
@@ -6,15 +6,15 @@ const MILLISECONDS_PER_SECOND_COUNT = 1000;
 const SECONDS_PER_DAY_COUNT = 86_400;
 const SECONDS_PER_HOUR_COUNT = 3600;
 const SECONDS_PER_MINUTE_COUNT = 60;
-const brasiliaFormat = new Intl.DateTimeFormat("en-US", {
-  day: "numeric",
-  hour: "numeric",
-  hourCycle: "h23",
-  minute: "numeric",
-  month: "numeric",
-  second: "numeric",
+const brasiliaFormat = new Intl.DateTimeFormat('en-US', {
+  day: 'numeric',
+  hour: 'numeric',
+  hourCycle: 'h23',
+  minute: 'numeric',
+  month: 'numeric',
+  second: 'numeric',
   timeZone: BRASILIA_TIME_ZONE,
-  year: "numeric",
+  year: 'numeric',
 });
 
 export function christmasClock(now: Date): ChristmasClock {
@@ -58,12 +58,12 @@ function brasiliaDate(date: Date): BrasiliaDate {
     values.set(type, Number(value));
   }
   return {
-    dayNumber: values.get("day") ?? 1,
-    hourNumber: values.get("hour") ?? 0,
-    minuteNumber: values.get("minute") ?? 0,
-    monthNumber: values.get("month") ?? 1,
-    secondNumber: values.get("second") ?? 0,
-    yearNumber: values.get("year") ?? date.getUTCFullYear(),
+    dayNumber: values.get('day') ?? 1,
+    hourNumber: values.get('hour') ?? 0,
+    minuteNumber: values.get('minute') ?? 0,
+    monthNumber: values.get('month') ?? 1,
+    secondNumber: values.get('second') ?? 0,
+    yearNumber: values.get('year') ?? date.getUTCFullYear(),
   };
 }
 

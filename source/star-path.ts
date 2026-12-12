@@ -20,5 +20,5 @@ export function starPath(
     const pointY = (centerY + radius * Math.sin(angle)).toFixed(1);
     points.push(`${pointX} ${pointY}`);
   }
-  return `M${points.join(" L")} Z`;
+  return `M${points.join(' L')} Z`;
 }
