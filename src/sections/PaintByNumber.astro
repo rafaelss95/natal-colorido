@@ -12,13 +12,14 @@ import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image.ts';
 import { copy } from '#source/copy.ts';
 import { IconSize } from '#source/icons.ts';
 
+const POSTER_WIDTH_IN_PIXELS = 500;
 const VIDEO_HEIGHT_IN_PIXELS = 800;
 const VIDEO_WIDTH_IN_PIXELS = 600;
 const poster = await getImage({
   format: 'webp',
   quality: ART_IMAGE_QUALITY_PERCENT,
   src: posterImage,
-  width: VIDEO_WIDTH_IN_PIXELS,
+  width: POSTER_WIDTH_IN_PIXELS,
 });
 const points = [
   { icon: PointerIcon, label: copy.text.paintByNumberTap },
@@ -53,6 +54,12 @@ const points = [
           width={VIDEO_WIDTH_IN_PIXELS}
         >
           <source src="/videos/paint-by-number.mp4" type="video/mp4" />
+          <track
+            kind="captions"
+            label={copy.text.paintByNumberVideoCaptionLabel}
+            src="/videos/paint-by-number.vtt"
+            srclang="pt-BR"
+          />
         </video>
         <button
           aria-label={copy.text.paintByNumberVideoPlay}

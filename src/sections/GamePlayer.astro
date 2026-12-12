@@ -216,6 +216,7 @@ const freePaints = [
     aria-labelledby="game-done-title"
     class="game-dialog"
     data-part="game-done"
+    tabindex="-1"
   >
     <h2 class="game-dialog-title" id="game-done-title">
       {copy.text.gameDoneTitle}
@@ -242,6 +243,7 @@ const freePaints = [
     aria-labelledby="game-restart-title"
     class="game-dialog"
     data-part="game-restart"
+    tabindex="-1"
   >
     <button
       aria-label={copy.text.gameCloseLabel}
@@ -265,7 +267,7 @@ const freePaints = [
         {copy.text.gameRestartCancel}
       </button>
       <button
-        class="game-dialog-button game-dialog-primary"
+        class="game-dialog-button game-dialog-danger"
         data-part="game-restart-confirm"
         type="button"
       >
@@ -380,6 +382,7 @@ const freePaints = [
     gap: 0.875rem;
     inset: 50% auto auto 50%;
     max-width: 26.25rem;
+    outline: none;
     padding: 1.625rem;
     position: fixed;
     text-align: center;
@@ -439,10 +442,16 @@ const freePaints = [
     width: 2.5rem;
   }
 
-  .game-dialog-primary {
+  .game-dialog-danger {
     --dialog-edge: var(--cranberry-dark);
     background-color: var(--cranberry);
     color: var(--paper-white);
+  }
+
+  .game-dialog-primary {
+    --dialog-edge: var(--pine-dark);
+    background-color: var(--pine);
+    color: var(--snow);
   }
 
   .game-dialog-secondary {

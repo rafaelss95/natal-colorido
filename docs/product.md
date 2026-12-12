@@ -77,7 +77,7 @@ The game page lives at the address in `GAME_PATH` in `source/game-library.ts`. N
 - Started drawings come first with a continue badge, and finished drawings go last with a done badge
 - A drawing opens in color by number mode, where tapping a striped part paints it, or in free mode, with every paint and an eraser
 - Peek shows the finished drawing until the visitor goes back to painting or taps the drawing
-- The end of a drawing says how many parts were painted and in how many minutes
+- The end of a drawing says how many minutes it took
 - Progress stays on the device, in local storage
 
 ## Out of scope

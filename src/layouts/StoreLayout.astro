@@ -11,6 +11,7 @@ import ThemeToggle from '#components/ThemeToggle.astro';
 import { ButtonVariant } from '#source/button-variant.ts';
 import { ButtonWidth } from '#source/button-width.ts';
 import { copy, formatCopyText } from '#source/copy.ts';
+import { GAME_PATH } from '#source/game-library.ts';
 import { inlineScripts, scriptHash } from '#source/inline-scripts.ts';
 import { pricePhaseOn } from '#source/price-phase.ts';
 import { sessionReplay, sessionReplayOptions } from '#source/session-replay.ts';
@@ -31,14 +32,9 @@ const {
   hasProductData = false,
   title = copy.text.pageTitle,
 } = Astro.props;
-const analyticsBeacon = webAnalyticsBeacon(
-  webAnalyticsToken,
-  isProductionBuild(siteAddress),
-);
-const replayOptions = sessionReplayOptions(
-  sessionReplay,
-  isProductionBuild(siteAddress),
-);
+const isProduction = isProductionBuild(siteAddress);
+const analyticsBeacon = webAnalyticsBeacon(webAnalyticsToken, isProduction);
+const replayOptions = sessionReplayOptions(sessionReplay, isProduction);
 const canonicalUrl = new URL(Astro.url.pathname, productionUrl(siteAddress))
   .href;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
@@ -205,6 +201,11 @@ const navigationItems = [
                 <a class="footer-link" href="/#duvidas">
                   {copy.text.footerQuestionsLink}
                 </a>
+                {!isProduction && (
+                  <a class="footer-link" data-part="game-link" href={GAME_PATH}>
+                    {copy.text.footerGameLink}
+                  </a>
+                )}
                 <a class="footer-link" href="/privacidade/">
                   {copy.text.privacyLink}
                 </a>

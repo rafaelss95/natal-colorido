@@ -43,7 +43,7 @@ test('painting every part ends with a summary and marks the drawing done', async
   const doneDialog = page.getByRole('dialog', { name: copy.text.gameDoneTitle });
   await expect(doneDialog).toBeVisible();
   await expect(doneDialog.locator('[data-part="game-done-summary"]')).toHaveText(
-    copy.text.gameDoneSummaryOneMinute.replace('{parts}', '8'),
+    copy.text.gameDoneSummaryOneMinute,
   );
   await doneDialog.getByRole('button', { name: copy.text.gameDoneNext }).click();
   const snowman = page.locator('[data-part="game-item"][data-id="snowman"]');
@@ -138,3 +138,12 @@ async function expectAccessibleGame(page: Page): Promise<void> {
   await expect(page.getByRole('heading', { name: copy.text.drawingRubi })).toBeVisible();
   expect(await screenAccessibilityViolations(page)).toEqual([]);
 }
+
+test('a dialog opens with focus on itself, not on a button', async ({ page }) => {
+  await page.goto(`${GAME_PATH}#rubi`);
+  await page.getByRole('button', { exact: true, name: copy.text.gameRestart }).click();
+  const dialog = page.getByRole('dialog', { name: copy.text.gameRestartTitle });
+  await expect(dialog).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(dialog.getByRole('button', { name: copy.text.gameCloseLabel })).toBeFocused();
+});

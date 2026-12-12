@@ -206,19 +206,17 @@ function animateFill(drawing: PlayerDrawing, region: number): void {
 }
 
 function celebrate(drawing: PlayerDrawing): void {
-  const partCount = drawing.data.regions.filter(
-    (region) => region.label != null && region.number > 0,
-  ).length;
   const minuteCount = Math.max(
     1,
     Math.round(drawing.spentInMilliseconds / MILLISECONDS_PER_MINUTE_COUNT),
   );
   doneSummary.textContent =
     minuteCount === 1
-      ? formatCopyText(copy.text.gameDoneSummaryOneMinute, { parts: partCount })
-      : formatCopyText(copy.text.gameDoneSummary, { minutes: minuteCount, parts: partCount });
+      ? copy.text.gameDoneSummaryOneMinute
+      : formatCopyText(copy.text.gameDoneSummary, { minutes: minuteCount });
   showConfetti();
   doneDialog.showModal();
+  doneDialog.focus();
 }
 
 function drawAll(): void {
@@ -660,6 +658,7 @@ requiredElement<HTMLButtonElement>('[data-part="game-restart-open"]').addEventLi
   'click',
   () => {
     restartDialog.showModal();
+    restartDialog.focus();
   },
 );
 for (const part of ['game-restart-cancel', 'game-restart-close']) {

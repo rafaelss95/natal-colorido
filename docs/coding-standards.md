@@ -26,6 +26,8 @@ Do not concatenate or interpolate copy text. A text that needs a value is a para
 
 Copy has no emoji or icon characters. An icon is an SVG component.
 
+Copy uses one word family for each idea. What the child does uses the verb pintar, as in pinte and pintado. The verb colorir appears only in the product category, livro de colorir, which is the term people search for. The word colorido is only the brand name.
+
 ## Comments
 
 Do not write comments in code, style sheets, markup, or JSON configuration.

@@ -12,6 +12,6 @@ Every page carries a content security policy that Astro writes into a `meta` tag
 
 Before the first deploy to `main`, the domain has to serve the Worker. In the Cloudflare dashboard, add `natalcolorido.com.br` as a zone, open the Worker, and add the domain under Domains and Routes. Then redirect `www.natalcolorido.com.br` to the apex with a redirect rule.
 
-The game page under `/jogo/` stays out of search results three ways: it is missing from the sitemap, its layout carries a `noindex, nofollow` robots tag, and `public/_headers` sends `X-Robots-Tag: noindex, nofollow` for every file under `/jogo/`, including the numbered PDF. It loads only the Cloudflare Web Analytics beacon.
+The game page under `/jogo/` stays out of search results three ways: it is missing from the sitemap, its layout carries a `noindex, nofollow` robots tag, and `public/_headers` sends `X-Robots-Tag: noindex, nofollow` for every file under `/jogo/`, including the numbered PDF. It loads only the Cloudflare Web Analytics beacon. Builds outside production, such as the branch Previews and local builds, add a Jogo link to the store footer so the game is easy to reach while testing. The production build leaves it out, so the address never shows on the published site.
 
 The Cloudflare Web Analytics beacon is added only when Workers Builds builds `main`. [Conversion](conversion.md) explains what it measures.

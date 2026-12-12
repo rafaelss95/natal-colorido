@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy.ts';
+import { GAME_PATH } from '#source/game-library.ts';
 
 const LAPTOP_WIDTH_IN_PIXELS = 768;
 const SCROLL_DISTANCE_IN_PIXELS = 4000;
@@ -34,4 +35,11 @@ test('the menu button shows only where the header has no sections', async ({ pag
   await expect(page.getByRole('button', { name: copy.text.menuButtonLabel })).toBeVisible({
     visible: !isWide,
   });
+});
+
+test('a build outside production links to the game in the footer', async ({ page }) => {
+  await page.goto('/');
+  await expect(
+    page.getByRole('contentinfo').getByRole('link', { name: copy.text.footerGameLink }),
+  ).toHaveAttribute('href', GAME_PATH);
 });
