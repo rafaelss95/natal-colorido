@@ -21,7 +21,10 @@ const stateOrder = {
   [DrawingState.GOING]: 0,
   [DrawingState.NEW]: 1,
 } as const;
+const reducedMotionQuery = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
+const revealObserver = new IntersectionObserver(revealEntries, { root: library, threshold: 0.1 });
 let currentFilter: string = ALL_FILTER;
+let hasShownLibrary = false;
 
 export function hideLibrary(): void {
   library.hidden = true;
@@ -56,14 +59,13 @@ export function showLibrary(): void {
   );
   for (const [index, { item }] of shown.entries()) {
     item.style.order = String(index);
-    item.style.setProperty('--entry-index', String(index));
   }
   moreItem.style.order = String(shown.length);
-  moreItem.style.setProperty('--entry-index', String(shown.length));
-  library.toggleAttribute('data-entering', false);
-  library.getBoundingClientRect();
-  library.toggleAttribute('data-entering', true);
   fillLastRow();
+  if (!hasShownLibrary) {
+    hasShownLibrary = true;
+    revealItems();
+  }
 }
 
 function fillLastRow(): void {
@@ -80,12 +82,45 @@ function fillLastRow(): void {
     currentFilter === DrawingLevel.SIMPLE ? DrawingLevel.DETAILED : DrawingLevel.SIMPLE;
 }
 
+function revealEntries(entries: ReadonlyArray<IntersectionObserverEntry>): void {
+  const arriving: HTMLElement[] = [];
+  for (const entry of entries) {
+    if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) {
+      continue;
+    }
+    revealObserver.unobserve(entry.target);
+    arriving.push(entry.target);
+  }
+  arriving.sort((one, other) => Number(one.style.order) - Number(other.style.order));
+  for (const [index, item] of arriving.entries()) {
+    item.style.setProperty('--entry-index', String(index));
+    delete item.dataset.waiting;
+    item.dataset.entering = '';
+  }
+}
+
+function revealItems(): void {
+  if (reducedMotionQuery.matches) {
+    return;
+  }
+  for (const item of [...items, moreItem]) {
+    revealObserver.unobserve(item);
+    delete item.dataset.entering;
+    if (item.hidden) {
+      continue;
+    }
+    item.dataset.waiting = '';
+    revealObserver.observe(item);
+  }
+}
+
 function setFilter(next: string): void {
   currentFilter = next;
   for (const button of filterButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.filter === next));
   }
   showLibrary();
+  revealItems();
 }
 
 function stateOfRatio(ratio: number): DrawingState {

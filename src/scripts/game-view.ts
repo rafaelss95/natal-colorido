@@ -87,7 +87,7 @@ function zoomAround(factor: number, center: Point): void {
 
 function applyView(): void {
   sheet.style.transform = `translate(${String(view.left)}px, ${String(view.top)}px) scale(${String(view.scale)})`;
-  fitButton.hidden = view.scale <= 1;
+  fitButton.disabled = view.scale <= 1;
   title.toggleAttribute('data-away', view.scale > 1);
 }
 

@@ -608,6 +608,7 @@ function updateCoach(): void {
   );
   coach.replaceChildren(
     pointerVerbText(copy.text.gameCoachNumberClick, copy.text.gameCoachNumberTouch),
+    ' ',
     swatch,
   );
 }
