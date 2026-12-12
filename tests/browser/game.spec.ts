@@ -6,6 +6,7 @@ import { screenAccessibilityViolations } from '#tests/browser/accessibility-step
 import { ColorScheme } from '#tests/browser/color-scheme.ts';
 import { paintNextPart, paintWholeDrawing } from '#tests/browser/game-steps.ts';
 
+const THUMBNAIL_HEIGHT_RATIO = 1.25;
 const simpleDrawingCount = gameDrawings.filter(({ level }) => level === DrawingLevel.SIMPLE).length;
 
 test.use({ reducedMotion: 'reduce' });
@@ -146,4 +147,12 @@ test('a dialog opens with focus on itself, not on a button', async ({ page }) =>
   await expect(dialog).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(dialog.getByRole('button', { name: copy.text.gameCloseLabel })).toBeFocused();
+});
+
+test('the drawing thumbnails keep their shape', async ({ page }) => {
+  await page.goto(GAME_PATH);
+  const thumbnail = page.locator('[data-part="game-item"] img').first();
+  await expect
+    .poll(() => thumbnail.evaluate((image) => image.clientHeight / image.clientWidth))
+    .toBeCloseTo(THUMBNAIL_HEIGHT_RATIO, 1);
 });
