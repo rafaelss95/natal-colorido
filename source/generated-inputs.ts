@@ -21,6 +21,7 @@ const excludedInputPrefixes = [
   'source/checks/',
   'source/generated-inputs.ts',
   'source/stylelint/',
+  'source/worker.ts',
 ] as const;
 const testFileSuffix = '.test.ts';
 
