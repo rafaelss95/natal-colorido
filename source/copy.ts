@@ -42,7 +42,7 @@ export const copy = {
     faqBonusQuestion: 'Como acesso o pinte por número?',
     faqContactLead: 'Para pedir ajuda ou o cancelamento, escreva para',
     faqFormatAnswer:
-      'É um PDF. Depois que o pagamento é confirmado, você recebe um e-mail com o botão de acesso, e o arquivo fica guardado na sua área de compras para baixar de novo quando quiser.',
+      'É um PDF. Assim que o pagamento é confirmado, chega um e-mail com o acesso ao livro. Guarde esse e-mail para baixar de novo quando quiser.',
     faqFormatQuestion: 'Como recebo o livro?',
     faqGiftAnswer: 'Sim. Depois da compra, é só enviar o PDF para quem vai ganhar o presente.',
     faqGiftQuestion: 'Posso dar de presente?',
@@ -52,8 +52,7 @@ export const copy = {
       'São {count} desenhos só com o contorno, prontos para pintar em qualquer ordem. O livro também traz um calendário do Advento, um certificado de artista e todos os desenhos já pintados, como ideias de cores. De bônus, vem a versão pinte por número.',
     faqPageCountQuestion: 'Quantas páginas tem e como elas vêm?',
     faqPaymentLead: '. Formas de pagamento:',
-    faqPaymentTiming:
-      '. No Pix e no cartão, o livro chega na hora. No boleto, chega quando o pagamento compensar, em até 3 dias úteis.',
+    faqPaymentTiming: '. No Pix e no cartão, o livro chega na hora.',
     faqPriceQuestion: 'Quanto custa e quais são as formas de pagamento?',
     faqPriceUntil: 'até 24 de dezembro. A partir do dia 25,',
     faqPrintAnswer:
@@ -132,7 +131,7 @@ export const copy = {
     paintByNumberVideoPause: 'Pausar vídeo',
     paintByNumberVideoPlay: 'Reproduzir vídeo',
     paintByNumberZoom: 'Aproxime para pintar as partes pequenas',
-    paymentMethods: 'Pix, cartão de crédito ou boleto',
+    paymentMethods: 'Pix ou cartão de crédito',
     paymentNote: 'O livro chega no seu e-mail assim que o pagamento é aprovado.',
     pendingCheckout: 'link de pagamento (checkout)',
     pendingPayment: 'formas de pagamento',
@@ -195,7 +194,7 @@ export const copy = {
     skipLink: 'Pular para o conteúdo',
     slideColorTitle: '{title} (cores ilustrativas)',
     slideCover: 'Capa',
-    stepChooseDetail: 'Pix, cartão ou boleto',
+    stepChooseDetail: 'Pix ou cartão',
     stepChooseText:
       'Toque em "Quero meu livro digital", preencha seus dados e conclua o pagamento.',
     stepChooseTitle: 'Faça o pedido',

@@ -2,7 +2,7 @@
 
 ## Summary
 
-Natal Colorido sells a printable Christmas coloring book for children as a PDF. The site is one page in Brazilian Portuguese. It shows the pages, answers the usual questions, and sends the visitor to the Kirvano checkout. The Christmas price runs until December 24.
+Natal Colorido sells a printable Christmas coloring book for children as a PDF. The site is one page in Brazilian Portuguese. It shows the pages, answers the usual questions, and sends the visitor to the Cakto checkout. The Christmas price runs until December 24.
 
 ## Goal
 
@@ -19,9 +19,9 @@ Parents and relatives of children from 2 to 8 who want a cheap activity for the 
 - The child colors on paper from any printer, or on a tablet or phone in a drawing app
 - Three recurring characters: Santa (Crispim), the reindeer (Rubi), and the snowman
 - R$ 14,97 until December 24, then R$ 19,90
-- Kirvano sends an email with the access button, and the PDF stays in the buyer area with no time limit
+- Cakto sends a "Pagamento Confirmado" email that leads the buyer to the book
 - 7 day money back guarantee
-- Pix, credit card, or boleto, as the checkout offers. Pix and card arrive right away, and a boleto takes up to 3 business days to clear
+- Pix or credit card, as the checkout offers, and both deliver right away
 - One page is free to download from the exit offer
 
 ## Page
@@ -42,7 +42,7 @@ The sections run in this order.
 ### Buying
 
 - The price and a buy button show before any scrolling, on phones and computers
-- Every buy button leads to the same Kirvano checkout over https
+- Every buy button leads to the same Cakto checkout over https
 - Phones keep a buy bar with the price at the bottom of the screen
 - Every checkout link carries `src=site` and the campaign of the visit
 
@@ -51,7 +51,7 @@ The sections run in this order.
 - Urgency comes only from the real December 24 deadline
 - No invented reviews, ratings, buyer counts, or photos of children
 - The guarantee and the instant delivery are stated next to the buy button
-- Only the privacy page names Kirvano, since it says who handles the payment data
+- No page names the payment platform, and the privacy page calls it a partner platform
 
 ### Exit offer
 
@@ -71,11 +71,11 @@ The sections run in this order.
 ## Out of scope
 
 - Selling anything other than the book and its order bump
-- Accounts, carts, or payments on the site itself, since Kirvano handles them
+- Accounts, carts, or payments on the site itself, since Cakto handles them
 
 ## Open items
 
-- The real Kirvano checkout link, since the site still points to a placeholder
-- The order bump, Christmas cards to color, set up in the Kirvano checkout
-- Whether to collect leads with a free Kirvano product
+- The real Cakto checkout link, since the site still points to a placeholder
+- The order bump, the gift kit, set up in the Cakto checkout
+- Whether to collect leads with a free Cakto product
 - When to merge to `main` and publish
