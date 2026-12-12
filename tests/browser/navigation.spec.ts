@@ -19,3 +19,10 @@ test("the logo goes back to the top without reloading the page", async ({ page }
   await expect(title).toBeInViewport();
   expect(loadCount).toBe(1);
 });
+
+test("the logo clears the section from the address", async ({ page }) => {
+  await page.goto("/#oferta");
+  await page.getByRole("link", { name: copy.text.ebookTitle }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
+  await expect(page).toHaveURL(/\/$/u);
+});

@@ -1,10 +1,10 @@
 ---
 import FeatureCard from "#components/FeatureCard.astro";
 import CheckIcon from "#components/icons/CheckIcon.astro";
+import CreditCardIcon from "#components/icons/CreditCardIcon.astro";
 import DownloadIcon from "#components/icons/DownloadIcon.astro";
 import FileTextIcon from "#components/icons/FileTextIcon.astro";
 import PrinterIcon from "#components/icons/PrinterIcon.astro";
-import ShieldCheckIcon from "#components/icons/ShieldCheckIcon.astro";
 import ShoppingBagIcon from "#components/icons/ShoppingBagIcon.astro";
 import SparklesIcon from "#components/icons/SparklesIcon.astro";
 import TabletIcon from "#components/icons/TabletIcon.astro";
@@ -21,7 +21,7 @@ const pageCountDetail =
 const steps = [
   {
     detail: copy.text.stepChooseDetail,
-    detailIcon: ShieldCheckIcon,
+    detailIcon: CreditCardIcon,
     icon: ShoppingBagIcon,
     text: copy.text.stepChooseText,
     title: copy.text.stepChooseTitle,
@@ -49,7 +49,7 @@ const steps = [
   },
 ];
 ---
-<section class="section" id="como-funciona">
+<section class="section-end" id="como-funciona">
   <div class="container section-stack">
     <SectionHeading
       shouldReveal

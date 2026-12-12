@@ -3,6 +3,7 @@ import { requiredElement } from "#scripts/elements.ts";
 const ACTIVE_SECTION_OFFSET_IN_PIXELS = 96;
 const BOTTOM_TOLERANCE_IN_PIXELS = 4;
 const HASH_SCROLL_DELAY_IN_MILLISECONDS = 50;
+const logoLink = requiredElement<HTMLAnchorElement>('[data-part="logo"]');
 const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
 const navigationBar = requiredElement<HTMLElement>('[data-part="navigation-bar"]');
 const navigationLinks = [
@@ -10,6 +11,21 @@ const navigationLinks = [
 ];
 const sectionIds = navigationLinks.map((link) => link.dataset.section ?? "");
 const timers: NavigationTimers = {};
+
+function isPlainClick(event: MouseEvent): boolean {
+  return event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+}
+
+function returnToTop(event: MouseEvent): void {
+  if (!isPlainClick(event) || logoLink.pathname !== globalThis.location.pathname) {
+    return;
+  }
+  event.preventDefault();
+  if (globalThis.location.hash.length > 0) {
+    globalThis.history.pushState(null, "", logoLink.pathname);
+  }
+  scroller.scrollTo({ behavior: "smooth", top: 0 });
+}
 
 function scrollToHash(): void {
   globalThis.clearTimeout(timers.hash);
@@ -63,6 +79,7 @@ function updateActiveSection(): void {
 scroller.addEventListener("scroll", updateActiveSection, { passive: true });
 globalThis.addEventListener("resize", updateActiveSection);
 globalThis.addEventListener("hashchange", scrollToHash);
+logoLink.addEventListener("click", returnToTop);
 updateActiveSection();
 scrollToHash();
 await document.fonts.ready;

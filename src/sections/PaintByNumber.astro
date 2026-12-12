@@ -3,8 +3,8 @@ import { getImage } from "astro:assets";
 import posterImage from "#assets/videos/paint-by-number-poster.jpg";
 import BrushIcon from "#components/icons/BrushIcon.astro";
 import PauseIcon from "#components/icons/PauseIcon.astro";
-import PencilLineIcon from "#components/icons/PencilLineIcon.astro";
 import PlayIcon from "#components/icons/PlayIcon.astro";
+import PointerIcon from "#components/icons/PointerIcon.astro";
 import PrinterIcon from "#components/icons/PrinterIcon.astro";
 import ZoomInIcon from "#components/icons/ZoomInIcon.astro";
 import SectionHeading from "#components/SectionHeading.astro";
@@ -21,7 +21,7 @@ const poster = await getImage({
   width: VIDEO_WIDTH_IN_PIXELS,
 });
 const points = [
-  { icon: PencilLineIcon, label: copy.text.paintByNumberTap },
+  { icon: PointerIcon, label: copy.text.paintByNumberTap },
   { icon: ZoomInIcon, label: copy.text.paintByNumberZoom },
   { icon: BrushIcon, label: copy.text.paintByNumberFree },
   { icon: PrinterIcon, label: copy.text.paintByNumberPaper },
