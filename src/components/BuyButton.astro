@@ -41,6 +41,7 @@ const href = buyHref(ebook.checkoutUrl);
   <a
     class:list={['buy-button', 'buy-compact', `buy-width-${width}`]}
     data-part="buy-button"
+    data-press="own"
     href={href}
   >
     <span class="buy-label">{label}</span>
@@ -58,6 +59,7 @@ const href = buyHref(ebook.checkoutUrl);
       { 'buy-shine': hasShine },
     ]}
     data-part="buy-button"
+    data-press="own"
     href={href}
   >
     <span class="buy-text">

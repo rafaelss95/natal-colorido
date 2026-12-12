@@ -47,6 +47,9 @@ async function scorePresets(): Promise<ReadonlyArray<string>> {
     args: [`--remote-debugging-port=${String(DEBUGGING_PORT_NUMBER)}`],
     channel: 'chromium',
   });
+  const warmUpPage = await browser.newPage();
+  await warmUpPage.goto(pageUrl, { waitUntil: 'load' });
+  await warmUpPage.close();
   const problems: string[] = [];
   for (const { name, settings } of presets) {
     const result = await lighthouse(
