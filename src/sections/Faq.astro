@@ -1,4 +1,5 @@
 ---
+import BookDetails from "#components/BookDetails.astro";
 import FaqItem from "#components/FaqItem.astro";
 import PhaseContent from "#components/PhaseContent.astro";
 import SectionHeading from "#components/SectionHeading.astro";
@@ -58,6 +59,9 @@ const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
         <a class="faq-link" href={`mailto:${ebook.supportEmail}`}>
           {ebook.supportEmail}
         </a>
+      </FaqItem>
+      <FaqItem question={copy.text.detailsSummary}>
+        <BookDetails />
       </FaqItem>
     </div>
   </div>

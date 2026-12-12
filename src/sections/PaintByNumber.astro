@@ -18,7 +18,7 @@ const poster = await getImage({
 const points = [
   { icon: IconName.PENCIL_LINE, label: copy.text.paintByNumberTap },
   { icon: IconName.ZOOM_IN, label: copy.text.paintByNumberZoom },
-  { icon: IconName.SPARKLES, label: copy.text.paintByNumberFree },
+  { icon: IconName.BRUSH, label: copy.text.paintByNumberFree },
   { icon: IconName.PRINTER, label: copy.text.paintByNumberPaper },
 ];
 ---
@@ -120,6 +120,16 @@ const points = [
     height: 2.5rem;
     justify-content: center;
     width: 2.5rem;
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transition: transform 0.25s var(--ease-standard);
+    }
+  }
+
+  .paint-point:hover .paint-point-icon {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transform: rotate(-8deg) scale(1.08);
+    }
   }
 
   .paint-points {

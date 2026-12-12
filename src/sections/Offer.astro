@@ -34,7 +34,7 @@ const includedItems = [
     label: formatCopyText(copy.text.includedPages, {
       count: ebook.pageCount ?? 0,
     }),
-    tag: null,
+    tag: IncludedTag.INCLUDED,
   },
   {
     icon: IconName.CALENDAR,
@@ -73,6 +73,15 @@ const slides = [
 ---
 <section class="section section-tint" id="oferta">
   <div class="container offer-grid">
+    <div class="offer-heading">
+      <SectionHeading
+        shouldReveal
+        eyebrow={copy.text.navigationBook}
+        title={copy.text.ebookTitle}
+      >
+        {copy.text.offerSubtitle}
+      </SectionHeading>
+    </div>
     <div class="offer-col offer-media reveal">
       <div class="offer-stage" data-part="offer-stage">
         <div class="offer-stage-inner">
@@ -102,9 +111,9 @@ const slides = [
             </div>
           ))}
         </div>
-        <span class="offer-label" data-part="offer-label">
+        <p class="offer-caption" data-part="offer-label">
           {copy.text.slideCover}
-        </span>
+        </p>
       </div>
       <div class="offer-thumbs">
         {slides.map((slide, index) => (
@@ -135,12 +144,6 @@ const slides = [
       </div>
     </div>
     <div class="offer-col offer-content reveal">
-      <SectionHeading
-        eyebrow={copy.text.navigationBook}
-        title={copy.text.ebookTitle}
-      >
-        {copy.text.offerSubtitle}
-      </SectionHeading>
       <div class="price-card">
         <div class="price-main">
           <div>
@@ -163,11 +166,9 @@ const slides = [
                   <Icon name={item.icon} size={IconSize.LARGE} />
                 </span>
                 <span class="included-label">{item.label}</span>
-                {item.tag != null && (
-                  <span class="included-tag" data-tag={item.tag}>
-                    {tagLabels[item.tag]}
-                  </span>
-                )}
+                <span class="included-tag" data-tag={item.tag}>
+                  {tagLabels[item.tag]}
+                </span>
               </li>
             ))}
           </ul>
@@ -187,74 +188,6 @@ const slides = [
           )}
         </div>
       </div>
-      <div class="details-panel">
-        <FaqItem question={copy.text.detailsSummary}>
-          <dl class="details">
-            <div>
-              <dt>{copy.text.detailFormat}</dt>
-              <dd>{copy.text.detailFormatValue}</dd>
-            </div>
-            <div>
-              <dt>{copy.text.detailDelivery}</dt>
-              <dd>{copy.text.detailDeliveryValue}</dd>
-            </div>
-            <div>
-              <dt>{copy.text.detailPrice}</dt>
-              <dd>
-                <PhaseContent phases={offerPhases}>
-                  <CompareAtPrice />
-                </PhaseContent>{" "}
-                <PhaseText texts={phaseTexts.price} />
-              </dd>
-            </div>
-            <div>
-              <dt>{copy.text.detailPageCount}</dt>
-              <dd>
-                <ValueOrPending
-                  label={copy.text.pendingPageCount}
-                  value={ebook.pageCount}
-                />
-              </dd>
-            </div>
-            <div>
-              <dt>{copy.text.detailAgeRange}</dt>
-              <dd>
-                <ValueOrPending
-                  label={copy.text.pendingAgeRange}
-                  value={copy.text.ageRange}
-                />
-              </dd>
-            </div>
-            <div>
-              <dt>{copy.text.detailPrintSize}</dt>
-              <dd>
-                <ValueOrPending
-                  label={copy.text.pendingSize}
-                  value={ebook.printSize}
-                />
-              </dd>
-            </div>
-            <div>
-              <dt>{copy.text.detailPayment}</dt>
-              <dd>
-                <ValueOrPending
-                  label={copy.text.pendingPayment}
-                  value={ebook.paymentMethods}
-                />
-              </dd>
-            </div>
-            <div>
-              <dt>{copy.text.detailAccess}</dt>
-              <dd>
-                <ValueOrPending
-                  label={copy.text.pendingAccess}
-                  value={ebook.accessPeriod}
-                />
-              </dd>
-            </div>
-          </dl>
-        </FaqItem>
-      </div>
     </div>
   </div>
 </section>
@@ -271,42 +204,6 @@ const slides = [
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-  }
-
-  .details {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .details > :not(:last-child) {
-    border-bottom: 0.0625rem solid var(--line);
-  }
-
-  .details > div {
-    align-items: flex-start;
-    display: flex;
-    gap: 1rem;
-    justify-content: space-between;
-    padding-block: 0.75rem;
-  }
-
-  .details dd {
-    color: var(--text);
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-align: right;
-  }
-
-  .details dt {
-    color: var(--text-soft);
-    font-size: 0.875rem;
-  }
-
-  .details-panel {
-    background-color: var(--card-background);
-    border-radius: 1.5rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
-    overflow: hidden;
   }
 
   .included {
@@ -377,6 +274,13 @@ const slides = [
     overflow: hidden;
   }
 
+  .offer-caption {
+    color: var(--book-ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+  }
+
   .offer-col {
     min-width: 0;
   }
@@ -409,17 +313,10 @@ const slides = [
     }
   }
 
-  .offer-label {
-    background-color: var(--background);
-    border-radius: 624.9375rem;
-    bottom: 0.75rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
-    color: var(--text);
-    font-size: 0.75rem;
-    font-weight: 600;
-    left: 0.75rem;
-    padding: 0.25rem 0.75rem;
-    position: absolute;
+  .offer-heading {
+    @media (--laptop-screen) {
+      grid-column: 1 / -1;
+    }
   }
 
   .offer-media {
@@ -461,11 +358,15 @@ const slides = [
   }
 
   .offer-stage {
-    background-color: var(--card-background);
-    border-radius: 1.5rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
-    overflow: hidden;
-    position: relative;
+    background-color: var(--book-paper-background);
+    border-radius: 1.25rem;
+    box-shadow:
+      0 0 0 0.0625rem var(--line),
+      0 0.75rem 1.5rem -1rem rgb(46 34 28 / 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 0.75rem;
 
     @media (--desktop-screen) {
       grid-column: 2;
@@ -474,7 +375,10 @@ const slides = [
 
   .offer-stage-inner {
     aspect-ratio: 3 / 4;
+    border-radius: 0.875rem;
     display: grid;
+    isolation: isolate;
+    overflow: hidden;
   }
 
   .offer-thumb {

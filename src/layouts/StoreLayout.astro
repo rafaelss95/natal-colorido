@@ -10,7 +10,7 @@ import Icon from "#components/Icon.astro";
 import Logo from "#components/Logo.astro";
 import { ButtonVariant } from "#source/button-variant.ts";
 import { ButtonWidth } from "#source/button-width.ts";
-import { copy } from "#source/copy.ts";
+import { copy, formatCopyText } from "#source/copy.ts";
 import { IconName, IconSize } from "#source/icons.ts";
 import { pricePhaseOn } from "#source/price-phase.ts";
 import { sessionReplay, sessionReplayOptions } from "#source/session-replay.ts";
@@ -42,8 +42,16 @@ const canonicalUrl = new URL(Astro.url.pathname, productionUrl(siteAddress))
   .href;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const shareImageUrl = new URL("/share-image.jpg", Astro.site).href;
+const footerFineText = formatCopyText(copy.text.footerFine, {
+  methods: copy.text.paymentMethods,
+  year: new Date().getFullYear(),
+});
 const navigationItems = [
-  { href: "/#paginas", label: copy.text.navigationPages, section: "paginas" },
+  {
+    href: "/#desenhos",
+    label: copy.text.navigationDrawings,
+    section: "desenhos",
+  },
   { href: "/#oferta", label: copy.text.navigationBook, section: "oferta" },
   {
     href: "/#como-funciona",
@@ -202,10 +210,21 @@ const navigationItems = [
         </main>
         <footer class="store-footer">
           <div class="container footer-inner">
-            <p class="footer-text">{copy.text.footerText}</p>
-            <a class="footer-link" href="/privacidade/">
-              {copy.text.privacyLink}
-            </a>
+            <div class="footer-row">
+              <p class="footer-text">{copy.text.footerText}</p>
+              <nav
+                aria-label={copy.text.footerNavigationLabel}
+                class="footer-links"
+              >
+                <a class="footer-link" href="/#duvidas">
+                  {copy.text.footerQuestionsLink}
+                </a>
+                <a class="footer-link" href="/privacidade/">
+                  {copy.text.privacyLink}
+                </a>
+              </nav>
+            </div>
+            <p class="footer-fine">{footerFineText}</p>
           </div>
         </footer>
       </div>
@@ -240,22 +259,18 @@ const navigationItems = [
   </body>
 </html>
 <style>
+  .footer-fine {
+    color: var(--text-soft);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
   .footer-inner {
     display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
     height: 100%;
-
-    @media (--phone-screen) {
-      flex-direction: column;
-      gap: 0.5rem;
-      justify-content: center;
-    }
-
-    @media (--tablet-screen) {
-      align-items: center;
-      flex-direction: row;
-      gap: 1rem;
-      justify-content: space-between;
-    }
+    justify-content: center;
   }
 
   .footer-link {
@@ -277,6 +292,28 @@ const navigationItems = [
 
   .footer-link:not(:hover) {
     color: var(--text-soft);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+
+  .footer-row {
+    display: flex;
+
+    @media (--phone-screen) {
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    @media (--tablet-screen) {
+      align-items: center;
+      flex-direction: row;
+      gap: 1rem;
+      justify-content: space-between;
+    }
   }
 
   .footer-text {
@@ -370,11 +407,11 @@ const navigationItems = [
     scroll-behavior: smooth;
 
     @media (--phone-screen) {
-      --footer-height: 7rem;
+      --footer-height: 9.5rem;
     }
 
     @media (--tablet-screen) {
-      --footer-height: 4.5rem;
+      --footer-height: 6rem;
     }
   }
 

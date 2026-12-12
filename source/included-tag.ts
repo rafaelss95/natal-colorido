@@ -8,5 +8,5 @@ export enum IncludedTag {
 export type IncludedItem = {
   icon: IconName;
   label: string;
-  tag: IncludedTag | null;
+  tag: IncludedTag;
 };

@@ -3,6 +3,7 @@ export enum IconName {
   ARROW_RIGHT = "arrow-right",
   AWARD = "award",
   BOOK_OPEN = "book-open",
+  BRUSH = "brush",
   CALENDAR = "calendar",
   CHECK = "check",
   CHEVRON_DOWN = "chevron-down",
@@ -42,6 +43,8 @@ export const iconMarkup: Readonly<Record<IconName, string>> = {
     '<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle>',
   [IconName.BOOK_OPEN]:
     '<path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>',
+  [IconName.BRUSH]:
+    '<path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"></path><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"></path>',
   [IconName.CALENDAR]:
     '<path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path>',
   [IconName.CHECK]: '<path d="M20 6 9 17l-5-5"></path>',
