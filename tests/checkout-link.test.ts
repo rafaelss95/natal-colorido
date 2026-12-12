@@ -18,3 +18,9 @@ test("the site source cannot be replaced by the visit", () => {
     "https://checkout.example/winter-book?src=site",
   );
 });
+
+test("an ad click id goes along so the ad platform can credit the sale", () => {
+  expect(checkoutLink(checkoutUrl, "?fbclid=meta-click&gclid=google-click")).toBe(
+    "https://checkout.example/winter-book?src=site&fbclid=meta-click&gclid=google-click",
+  );
+});

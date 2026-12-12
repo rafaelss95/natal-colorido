@@ -1,6 +1,8 @@
 const sourceParameterName = "src";
 const siteSourceName = "site";
-const campaignParameterNames = [
+const visitParameterNames = [
+  "fbclid",
+  "gclid",
   "utm_campaign",
   "utm_content",
   "utm_medium",
@@ -16,7 +18,7 @@ export function checkoutLink(checkoutUrl: string, visitSearch: string): string {
   const link = new URL(checkoutUrl);
   const visitParameters = new URLSearchParams(visitSearch);
   link.searchParams.set(sourceParameterName, siteSourceName);
-  for (const name of campaignParameterNames) {
+  for (const name of visitParameterNames) {
     const value = visitParameters.get(name);
     if (value == null || value.length === 0) {
       continue;

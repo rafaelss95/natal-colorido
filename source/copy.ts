@@ -175,7 +175,7 @@ export const copy = {
       "Esta página explica quais dados o site do Natal Colorido usa e por quê. O site não tem cadastro nem formulário.",
     privacyLink: "Política de privacidade",
     privacyLinksText:
-      "Os botões de compra informam à plataforma de pagamento que a pessoa veio do site e de qual campanha, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam.",
+      "Os botões de compra informam à plataforma de pagamento que a pessoa veio do site e de qual campanha ou anúncio, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam.",
     privacyLinksTitle: "Origem das vendas",
     privacyPageTitle: "Política de privacidade | Natal Colorido",
     privacyPurchaseText:
