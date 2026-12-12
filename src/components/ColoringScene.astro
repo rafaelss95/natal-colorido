@@ -8,50 +8,52 @@ import { PageImage } from "#source/ebook.ts";
 const crayons = ["cranberry", "gold", "pine", "sky"] as const;
 ---
 <div aria-label={copy.text.coloringSceneLabel} class="scene" role="img">
-  <div class="scene-sheet scene-sheet-back"></div>
-  <div class="scene-sheet scene-sheet-front">
-    <Image
-      alt=""
-      class="scene-page"
-      loading="lazy"
-      quality={ART_IMAGE_QUALITY_PERCENT}
-      src={pageImages[PageImage.DOWNHILL].line}
-    />
-    <Image
-      alt=""
-      class="scene-page scene-page-color"
-      loading="lazy"
-      quality={ART_IMAGE_QUALITY_PERCENT}
-      src={pageImages[PageImage.DOWNHILL].color}
-    />
-  </div>
-  <div class="scene-tablet">
-    <div class="scene-screen">
+  <div class="scene-stage">
+    <div class="scene-sheet scene-sheet-back"></div>
+    <div class="scene-sheet scene-sheet-front">
       <Image
         alt=""
         class="scene-page"
         loading="lazy"
         quality={ART_IMAGE_QUALITY_PERCENT}
-        src={pageImages[PageImage.STOCKING].color}
+        src={pageImages[PageImage.DOWNHILL].line}
+      />
+      <Image
+        alt=""
+        class="scene-page scene-page-color"
+        loading="lazy"
+        quality={ART_IMAGE_QUALITY_PERCENT}
+        src={pageImages[PageImage.DOWNHILL].color}
       />
     </div>
-  </div>
-  <svg class="scene-stylus" viewBox="0 0 120 12">
-    <rect class="stylus-body" height="8" rx="4" width="104" x="14" y="2" />
-    <path class="stylus-tip" d="M 14 2 L 2 6 L 14 10 Z" />
-  </svg>
-  {crayons.map((crayon) => (
-    <svg
-      class:list={["scene-crayon", `scene-crayon-${crayon}`]}
-      viewBox="0 0 120 24"
-    >
-      <path class="crayon-color" d="M 0 12 L 18 4 L 18 20 Z" />
-      <rect class="crayon-color" height="16" rx="3" width="96" x="18" y="4" />
-      <rect class="crayon-wrapper" height="16" width="54" x="44" y="4" />
-      <line class="crayon-line" x1="52" x2="52" y1="4" y2="20" />
-      <line class="crayon-line" x1="90" x2="90" y1="4" y2="20" />
+    <div class="scene-tablet">
+      <div class="scene-screen">
+        <Image
+          alt=""
+          class="scene-page"
+          loading="lazy"
+          quality={ART_IMAGE_QUALITY_PERCENT}
+          src={pageImages[PageImage.STOCKING].color}
+        />
+      </div>
+    </div>
+    <svg class="scene-stylus" viewBox="0 0 120 12">
+      <rect class="stylus-body" height="8" rx="4" width="104" x="14" y="2" />
+      <path class="stylus-tip" d="M 14 2 L 2 6 L 14 10 Z" />
     </svg>
-  ))}
+    {crayons.map((crayon) => (
+      <svg
+        class:list={["scene-crayon", `scene-crayon-${crayon}`]}
+        viewBox="0 0 120 24"
+      >
+        <path class="crayon-color" d="M 0 12 L 18 4 L 18 20 Z" />
+        <rect class="crayon-color" height="16" rx="3" width="96" x="18" y="4" />
+        <rect class="crayon-wrapper" height="16" width="54" x="44" y="4" />
+        <line class="crayon-line" x1="52" x2="52" y1="4" y2="20" />
+        <line class="crayon-line" x1="90" x2="90" y1="4" y2="20" />
+      </svg>
+    ))}
+  </div>
 </div>
 <style>
   .crayon-color {
@@ -68,7 +70,7 @@ const crayons = ["cranberry", "gold", "pine", "sky"] as const;
   }
 
   .scene {
-    aspect-ratio: 4 / 3;
+    align-content: center;
     background-color: var(--book-open-background);
     background-image: repeating-linear-gradient(
       172deg,
@@ -77,8 +79,8 @@ const crayons = ["cranberry", "gold", "pine", "sky"] as const;
     );
     border-radius: 1.5rem;
     box-shadow: inset 0 0 0 0.0625rem var(--line);
+    display: grid;
     overflow: hidden;
-    position: relative;
   }
 
   .scene-crayon {
@@ -153,6 +155,11 @@ const crayons = ["cranberry", "gold", "pine", "sky"] as const;
     filter: var(--page-photo-filter);
     inset: 7% auto auto 13%;
     rotate: -4deg;
+  }
+
+  .scene-stage {
+    aspect-ratio: 4 / 3;
+    position: relative;
   }
 
   .scene-stylus {

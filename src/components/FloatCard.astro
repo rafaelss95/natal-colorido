@@ -11,7 +11,7 @@ type Props = {
 
 const { image, variant } = Astro.props;
 ---
-<div class="float">
+<div aria-hidden="true" class="float">
   <div class:list={["float-card", `float-card-${variant}`]}>
     <Image
       alt=""

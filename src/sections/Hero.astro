@@ -47,8 +47,9 @@ const snowflakes = Array.from(
             <PhaseText texts={phaseTexts.priceNote} />
           </span>
         </div>
-        <div class="hero-actions">
+        <div class="hero-actions" data-visible>
           <BuyButton
+            hasShine
             variant={ButtonVariant.FULL}
             width={ButtonWidth.FULL_ON_PHONE}
           />

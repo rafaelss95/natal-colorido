@@ -302,11 +302,6 @@ const slides = [
       gap: 2rem;
     }
 
-    @media (--laptop-screen) and (--below-desktop-screen) {
-      align-items: start;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    }
-
     @media (--desktop-screen) {
       gap: 2.5rem;
       grid-template-columns: 1fr 1fr;
@@ -314,7 +309,7 @@ const slides = [
   }
 
   .offer-heading {
-    @media (--laptop-screen) {
+    @media (--desktop-screen) {
       grid-column: 1 / -1;
     }
   }
@@ -326,20 +321,13 @@ const slides = [
       gap: 0.75rem;
     }
 
-    @media (--tablet-screen) and (--below-laptop-screen) {
+    @media (--tablet-screen) and (--below-desktop-screen) {
       margin-inline: auto;
       max-width: 28rem;
       width: 100%;
     }
 
-    @media (--laptop-screen) and (--below-desktop-screen) {
-      position: sticky;
-      top: 1.5rem;
-    }
-
     @media (--desktop-screen) {
-      align-content: start;
-      align-items: start;
       display: grid;
       gap: 0.5rem;
       grid-template-columns: 3.5rem minmax(0, 1fr);
@@ -366,6 +354,7 @@ const slides = [
     display: flex;
     flex-direction: column;
     gap: 0.625rem;
+    justify-content: center;
     padding: 0.75rem;
 
     @media (--desktop-screen) {
