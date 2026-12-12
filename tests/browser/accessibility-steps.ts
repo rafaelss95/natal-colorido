@@ -33,6 +33,14 @@ export async function accessibilityViolations(page: Page): Promise<ReadonlyArray
   return [...problems];
 }
 
+export async function screenAccessibilityViolations(page: Page): Promise<ReadonlyArray<string>> {
+  await waitForTransitions(page);
+  const { violations } = await new AxeBuilder({ page }).withTags([...accessibilityTags]).analyze();
+  return violations.flatMap(({ id, nodes }) =>
+    nodes.map(({ target }) => `${id}: ${target.join(' ')}`),
+  );
+}
+
 async function visitEveryScreen(page: Page, visit: () => Promise<void>): Promise<void> {
   const viewport = page.viewportSize();
   if (viewport == null) {

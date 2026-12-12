@@ -1,8 +1,12 @@
 ---
 import LogoMark from '#components/LogoMark.astro';
 import { copy } from '#source/copy.ts';
+
+type Props = { href?: string };
+
+const { href = '/' } = Astro.props;
 ---
-<a class="logo" data-part="logo" href="/">
+<a class="logo" data-part="logo" href={href}>
   <span class="logo-text">
     <LogoMark />
     {copy.text.ebookTitle}

@@ -1,0 +1,936 @@
+---
+import ArrowLeftIcon from '#components/icons/ArrowLeftIcon.astro';
+import CloseIcon from '#components/icons/CloseIcon.astro';
+import EraserIcon from '#components/icons/EraserIcon.astro';
+import EyeIcon from '#components/icons/EyeIcon.astro';
+import MaximizeIcon from '#components/icons/MaximizeIcon.astro';
+import MinimizeIcon from '#components/icons/MinimizeIcon.astro';
+import MinusIcon from '#components/icons/MinusIcon.astro';
+import PlusIcon from '#components/icons/PlusIcon.astro';
+import ShrinkIcon from '#components/icons/ShrinkIcon.astro';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { IconSize } from '#source/icons.ts';
+
+const freePaints = [
+  'red',
+  'orange',
+  'yellow',
+  'light-yellow',
+  'light-green',
+  'green',
+  'dark-green',
+  'light-blue',
+  'blue',
+  'navy',
+  'purple',
+  'pink',
+  'brown',
+  'beige',
+  'skin',
+  'gray',
+  'charcoal',
+] as const;
+---
+<section
+  aria-label={copy.text.gameStageLabel}
+  class="player"
+  data-part="game-player"
+  hidden
+>
+  <div class="stage" data-part="game-stage">
+    <div class="sheet" data-part="game-sheet">
+      <canvas
+        class="sheet-layer"
+        data-part="game-paint"
+        height="900"
+        width="720"
+      ></canvas>
+      <canvas
+        class="sheet-layer sheet-peek"
+        data-part="game-peek"
+        height="900"
+        width="720"
+      ></canvas>
+      <canvas
+        class="sheet-layer sheet-ink"
+        data-part="game-ink"
+        height="1350"
+        width="1080"
+      ></canvas>
+      <svg
+        aria-hidden="true"
+        class="sheet-layer sheet-labels"
+        data-part="game-labels"
+        viewBox="0 0 720 900"
+      ></svg>
+    </div>
+    <p class="stage-loading" data-part="game-loading">
+      {copy.text.gameLoading}
+    </p>
+    <div class="stage-bar">
+      <button
+        aria-label={copy.text.gameBackLabel}
+        class="back tooltip"
+        data-part="game-back"
+        data-tooltip={copy.text.gameBackLabel}
+        type="button"
+      >
+        <ArrowLeftIcon size={IconSize.EXTRA_LARGE} />
+        <span class="back-text">{copy.text.gameBackText}</span>
+      </button>
+      <div aria-label={copy.text.gameModesLabel} class="modes" role="group">
+        <button
+          aria-pressed="true"
+          class="mode"
+          data-mode="number"
+          data-part="game-mode"
+          type="button"
+        >
+          {copy.text.gameModeNumber}
+        </button>
+        <button
+          aria-pressed="false"
+          class="mode"
+          data-mode="free"
+          data-part="game-mode"
+          type="button"
+        >
+          {copy.text.gameModeFree}
+        </button>
+      </div>
+    </div>
+    <h2 class="stage-title" data-part="game-title"></h2>
+    <div class="zoom">
+      <button
+        aria-label={copy.text.gameZoomIn}
+        class="zoom-button tooltip tooltip-above"
+        data-part="game-zoom-in"
+        data-tooltip={copy.text.gameZoomIn}
+        type="button"
+      >
+        <PlusIcon size={IconSize.EXTRA_LARGE} />
+      </button>
+      <button
+        aria-label={copy.text.gameZoomOut}
+        class="zoom-button tooltip tooltip-above"
+        data-part="game-zoom-out"
+        data-tooltip={copy.text.gameZoomOut}
+        type="button"
+      >
+        <MinusIcon size={IconSize.EXTRA_LARGE} />
+      </button>
+      <button
+        aria-label={copy.text.gameZoomFit}
+        class="zoom-button tooltip tooltip-above"
+        data-part="game-zoom-fit"
+        data-tooltip={copy.text.gameZoomFit}
+        hidden
+        type="button"
+      >
+        <ShrinkIcon size={IconSize.EXTRA_LARGE} />
+      </button>
+      <button
+        aria-label={copy.text.gameFullscreenEnter}
+        class="zoom-button tooltip tooltip-above"
+        data-part="game-fullscreen"
+        data-tooltip={copy.text.gameFullscreenEnter}
+        hidden
+        type="button"
+      >
+        <span class="fullscreen-enter">
+          <MaximizeIcon size={IconSize.EXTRA_LARGE} />
+        </span>
+        <span class="fullscreen-exit">
+          <MinimizeIcon size={IconSize.EXTRA_LARGE} />
+        </span>
+      </button>
+    </div>
+  </div>
+  <p class="coach" data-part="game-coach" role="status"></p>
+  <div class="palette">
+    <div class="swatches" data-part="game-number-swatches"></div>
+    <div class="swatches" data-part="game-free-swatches" hidden>
+      {freePaints.map((paint, index) => (
+        <button
+          aria-label={formatCopyText(copy.text.gameColorLabel, {
+            number: index + 1,
+          })}
+          aria-pressed={String(index === 0)}
+          class="swatch"
+          data-free={String(index)}
+          data-paint={paint}
+          data-part="game-free-swatch"
+          type="button"
+        ></button>
+      ))}
+      <button
+        aria-label={copy.text.gameEraserLabel}
+        aria-pressed="false"
+        class="swatch swatch-eraser tooltip tooltip-above"
+        data-free="-1"
+        data-part="game-free-swatch"
+        data-tooltip={copy.text.gameEraserLabel}
+        type="button"
+      >
+        <EraserIcon size={IconSize.EXTRA_LARGE} />
+      </button>
+    </div>
+    <div class="tools">
+      <button
+        aria-pressed="false"
+        class="tool"
+        data-part="game-peek-button"
+        type="button"
+      >
+        <EyeIcon size={IconSize.LARGE} />
+        <span class="tool-peek-off">{copy.text.gamePeek}</span>
+        <span class="tool-peek-on">{copy.text.gamePeekBack}</span>
+      </button>
+      <button class="tool" data-part="game-restart-open" type="button">
+        {copy.text.gameRestart}
+      </button>
+    </div>
+  </div>
+  <template data-part="game-swatch-template">
+    <button aria-pressed="false" class="swatch" type="button">
+      <span class="swatch-number"></span>
+    </button>
+  </template>
+  <template data-part="game-label-template">
+    <svg>
+      <text class="sheet-label"></text>
+    </svg>
+  </template>
+  <template data-part="game-coach-swatch-template">
+    <span class="coach-swatch">
+      <span class="coach-swatch-number"></span>
+    </span>
+  </template>
+  <template data-part="game-ripple-template">
+    <span class="ripple"></span>
+  </template>
+  <template data-part="game-confetti-template">
+    <span class="confetti-piece"></span>
+  </template>
+  <dialog
+    aria-labelledby="game-done-title"
+    class="game-dialog"
+    data-part="game-done"
+  >
+    <h2 class="game-dialog-title" id="game-done-title">
+      {copy.text.gameDoneTitle}
+    </h2>
+    <p class="game-dialog-text" data-part="game-done-summary"></p>
+    <div class="game-dialog-actions">
+      <button
+        class="game-dialog-button game-dialog-secondary"
+        data-part="game-done-view"
+        type="button"
+      >
+        {copy.text.gameDoneView}
+      </button>
+      <button
+        class="game-dialog-button game-dialog-primary"
+        data-part="game-done-next"
+        type="button"
+      >
+        {copy.text.gameDoneNext}
+      </button>
+    </div>
+  </dialog>
+  <dialog
+    aria-labelledby="game-restart-title"
+    class="game-dialog"
+    data-part="game-restart"
+  >
+    <button
+      aria-label={copy.text.gameCloseLabel}
+      class="game-dialog-close tooltip"
+      data-part="game-restart-close"
+      data-tooltip={copy.text.gameCloseLabel}
+      type="button"
+    >
+      <CloseIcon size={IconSize.EXTRA_LARGE} />
+    </button>
+    <h2 class="game-dialog-title" id="game-restart-title">
+      {copy.text.gameRestartTitle}
+    </h2>
+    <p class="game-dialog-text">{copy.text.gameRestartText}</p>
+    <div class="game-dialog-actions">
+      <button
+        class="game-dialog-button game-dialog-secondary"
+        data-part="game-restart-cancel"
+        type="button"
+      >
+        {copy.text.gameRestartCancel}
+      </button>
+      <button
+        class="game-dialog-button game-dialog-primary"
+        data-part="game-restart-confirm"
+        type="button"
+      >
+        {copy.text.gameRestartConfirm}
+      </button>
+    </div>
+  </dialog>
+</section>
+<style>
+  .back {
+    align-items: center;
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    color: var(--pine-ink);
+    display: flex;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    gap: 0.375rem;
+    height: 2.5rem;
+    pointer-events: auto;
+    transition: background-color 0.15s var(--ease-standard);
+
+    @media (--phone-screen) {
+      padding-inline: 0.625rem;
+    }
+
+    @media (--tablet-screen) {
+      padding-inline: 0.875rem;
+    }
+  }
+
+  .back-text {
+    @media (--phone-screen) {
+      display: none;
+    }
+  }
+
+  .back:hover {
+    @media (hover: hover) {
+      background-color: var(--card-background);
+    }
+  }
+
+  .coach {
+    align-items: center;
+    background-color: var(--card-background);
+    border-top: 0.0625rem solid var(--line);
+    display: flex;
+    font-size: clamp(0.8125rem, 3.9vw, 0.9375rem);
+    font-weight: 600;
+    gap: 0.5rem;
+    justify-content: center;
+    line-height: 1.3;
+    min-height: 2.75rem;
+    padding-top: 0.75rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .coach-swatch {
+    align-items: center;
+    background-color: var(--swatch-color);
+    border-radius: 624.9375rem;
+    display: inline-flex;
+    flex: none;
+    height: 1.625rem;
+    justify-content: center;
+    width: 1.625rem;
+  }
+
+  .coach-swatch-number {
+    align-items: center;
+    background-color: var(--paper-white);
+    border-radius: 624.9375rem;
+    color: var(--base-text);
+    display: flex;
+    font-size: 0.75rem;
+    font-weight: 700;
+    height: 1.0625rem;
+    justify-content: center;
+    width: 1.0625rem;
+  }
+
+  .coach[data-flash] {
+    color: var(--pine-ink);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: coach-pop 0.25s var(--ease-out);
+    }
+  }
+
+  .confetti-piece {
+    background-color: var(--confetti-color);
+    border-radius: 0.125rem;
+    height: 0.875rem;
+    pointer-events: none;
+    position: fixed;
+    top: -1.25rem;
+    width: 0.5rem;
+    z-index: 50;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fall 2.6s ease-in forwards;
+    }
+  }
+
+  .game-dialog {
+    background-color: var(--card-background);
+    border: 0;
+    border-radius: 1.375rem;
+    color: var(--text);
+    gap: 0.875rem;
+    inset: 50% auto auto 50%;
+    max-width: 26.25rem;
+    padding: 1.625rem;
+    position: fixed;
+    text-align: center;
+    translate: -50% -50%;
+    width: calc(100% - 2rem);
+  }
+
+  .game-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    justify-content: center;
+  }
+
+  .game-dialog-button {
+    border-radius: 624.9375rem;
+    font-weight: 600;
+    min-height: 2.875rem;
+    padding-inline: 1.25rem;
+    transition:
+      transform 0.15s var(--ease-standard),
+      box-shadow 0.15s var(--ease-standard);
+  }
+
+  .game-dialog-button:active {
+    box-shadow: 0 0.0625rem 0 0 var(--dialog-edge);
+    transform: translateY(0.1875rem);
+  }
+
+  .game-dialog-button:hover:not(:active) {
+    @media (hover: hover) {
+      box-shadow: 0 0.375rem 0 0 var(--dialog-edge);
+      transform: translateY(-0.125rem);
+    }
+
+    @media (hover: none) {
+      box-shadow: 0 0.25rem 0 0 var(--dialog-edge);
+    }
+  }
+
+  .game-dialog-button:not(:active, :hover) {
+    box-shadow: 0 0.25rem 0 0 var(--dialog-edge);
+  }
+
+  .game-dialog-close {
+    --tooltip-background: var(--text);
+    --tooltip-text: var(--background);
+    align-items: center;
+    border-radius: 0.75rem;
+    color: var(--text-soft);
+    display: flex;
+    height: 2.5rem;
+    justify-content: center;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.75rem;
+    width: 2.5rem;
+  }
+
+  .game-dialog-primary {
+    --dialog-edge: var(--cranberry-dark);
+    background-color: var(--cranberry);
+    color: var(--paper-white);
+  }
+
+  .game-dialog-secondary {
+    --dialog-edge: var(--line);
+    background-color: var(--background);
+    color: var(--text);
+  }
+
+  .game-dialog-text {
+    color: var(--text-soft);
+  }
+
+  .game-dialog-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    font-size: 2rem;
+  }
+
+  .game-dialog::backdrop {
+    background-color: color-mix(in oklab, var(--pine-dark) 60%, transparent);
+  }
+
+  .game-dialog[open] {
+    display: grid;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: dialog-in 0.35s var(--ease-out);
+    }
+  }
+
+  .mode {
+    border-radius: 0.5625rem;
+    font-weight: 600;
+    min-height: 2.125rem;
+    transition:
+      background-color 0.2s var(--ease-standard),
+      color 0.2s var(--ease-standard),
+      box-shadow 0.2s var(--ease-standard);
+    white-space: nowrap;
+
+    @media (--phone-screen) {
+      font-size: 0.8125rem;
+      padding-inline: 0.625rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 0.875rem;
+      padding-inline: 0.75rem;
+    }
+  }
+
+  .mode[aria-pressed='false'] {
+    color: var(--text-soft);
+  }
+
+  .mode[aria-pressed='false']:hover {
+    @media (hover: hover) {
+      background-color: color-mix(
+        in oklab,
+        var(--card-background) 45%,
+        transparent
+      );
+    }
+  }
+
+  .mode[aria-pressed='true'] {
+    background-color: var(--card-background);
+    box-shadow: 0 0.125rem 0.375rem -0.1875rem rgb(0 0 0 / 35%);
+    color: var(--pine-ink);
+  }
+
+  .modes {
+    background-color: var(--line);
+    border-radius: 0.75rem;
+    display: flex;
+    flex: none;
+    padding: 0.1875rem;
+    pointer-events: auto;
+  }
+
+  .palette {
+    background-color: var(--card-background);
+    display: flex;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    padding-top: 0.375rem;
+
+    @media (--phone-screen) {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 0.375rem;
+      padding-inline: 1rem;
+    }
+
+    @media (--tablet-screen) {
+      align-items: center;
+      gap: 0.75rem;
+      padding-inline: max(1.5rem, calc((100% - 69rem) / 2));
+    }
+  }
+
+  .player:not([hidden]) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fade-in 0.3s var(--ease-standard);
+    }
+  }
+
+  .ripple {
+    background-color: var(--swatch-color);
+    border-radius: 50%;
+    height: 4rem;
+    pointer-events: none;
+    position: absolute;
+    translate: -50% -50%;
+    width: 4rem;
+    z-index: 2;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: ripple 0.5s var(--ease-out) forwards;
+    }
+  }
+
+  .sheet {
+    background-color: var(--paper-white);
+    border-radius: 0.375rem;
+    box-shadow: 0 0.625rem 1.875rem -0.75rem rgb(0 0 0 / 40%);
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform-origin: 0 0;
+  }
+
+  .sheet-ink,
+  .sheet-labels {
+    pointer-events: none;
+  }
+
+  .sheet-label {
+    dominant-baseline: central;
+    font-family: var(--font-sans);
+    text-anchor: middle;
+    transition: opacity 0.25s var(--ease-standard);
+  }
+
+  .sheet-label:not([data-current]) {
+    fill: var(--number-ink);
+    font-weight: 600;
+  }
+
+  .sheet-label[data-current] {
+    fill: var(--base-text);
+    font-weight: 700;
+  }
+
+  .sheet-label[data-painted] {
+    opacity: 0;
+  }
+
+  .sheet-layer {
+    display: block;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+  }
+
+  .sheet-peek {
+    pointer-events: none;
+    transition: opacity 0.25s var(--ease-standard);
+  }
+
+  .sheet:not([data-peeking]) .sheet-peek {
+    opacity: 0;
+  }
+
+  .sheet[data-gliding] {
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .sheet[data-peeking] .sheet-labels {
+    visibility: hidden;
+  }
+
+  .sheet[data-peeking] .sheet-peek {
+    opacity: 1;
+  }
+
+  .sheet[data-refreshing] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: refresh 0.35s var(--ease-standard);
+    }
+  }
+
+  .stage {
+    flex: 1;
+    overflow: hidden;
+    overscroll-behavior: none;
+    position: relative;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .stage-bar {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    left: 0;
+    margin-inline: auto;
+    max-width: 72rem;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0.75rem;
+    z-index: 3;
+
+    @media (--phone-screen) {
+      padding-inline: 1rem;
+    }
+
+    @media (--tablet-screen) {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .stage-loading {
+    color: var(--text-soft);
+    left: 50%;
+    position: absolute;
+    top: 45%;
+    translate: -50% 0;
+  }
+
+  .stage-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    font-weight: 600;
+    left: 1rem;
+    line-height: 1.2;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    right: 1rem;
+    text-align: center;
+    text-overflow: ellipsis;
+    transition: opacity 0.25s var(--ease-standard);
+    white-space: nowrap;
+
+    @media (--phone-screen) {
+      font-size: 1rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 1.125rem;
+    }
+  }
+
+  .stage-title[data-away] {
+    opacity: 0;
+  }
+
+  .swatch {
+    align-items: center;
+    background-color: var(--swatch-color);
+    border: 0.1875rem solid;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 0.09375rem rgb(0 0 0 / 18%);
+    display: flex;
+    flex: none;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    height: 3.375rem;
+    justify-content: center;
+    position: relative;
+    scroll-snap-align: center;
+    transition:
+      transform 0.15s var(--ease-standard),
+      border-color 0.15s var(--ease-standard),
+      opacity 0.3s var(--ease-standard);
+    width: 3.375rem;
+  }
+
+  .swatch-eraser {
+    --swatch-color: var(--paper-white);
+    --tooltip-background: var(--text);
+    --tooltip-text: var(--background);
+    color: var(--base-text);
+  }
+
+  .swatch-number {
+    background-color: color-mix(in oklab, var(--paper-white) 88%, transparent);
+    border-radius: 624.9375rem;
+    color: var(--base-text);
+    min-width: 1.625rem;
+    padding-inline: 0.3125rem;
+  }
+
+  .swatch[aria-pressed='false'] {
+    border-color: transparent;
+  }
+
+  .swatch[aria-pressed='false']:hover {
+    @media (hover: hover) {
+      transform: translateY(-0.125rem);
+    }
+  }
+
+  .swatch[aria-pressed='true'] {
+    border-color: var(--text);
+    transform: translateY(-0.25rem) scale(1.06);
+  }
+
+  .swatch[data-done] {
+    opacity: 0.45;
+  }
+
+  .swatch[data-done] .swatch-number {
+    font-size: 0;
+  }
+
+  .swatch[data-done] .swatch-number::after {
+    content: '\2713';
+    font-size: 1.0625rem;
+  }
+
+  .swatch[data-just-done] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: swatch-done 0.55s var(--ease-out);
+    }
+  }
+
+  .swatches {
+    display: flex;
+    flex: 1;
+    gap: 0.625rem;
+    min-width: 0;
+    overflow-x: auto;
+    padding-block: 0.5rem 0.25rem;
+    scroll-snap-type: x proximity;
+  }
+
+  .swatches[data-entering] .swatch:not([data-just-done]) {
+    @media (prefers-reduced-motion: no-preference) {
+      --entry-delay: calc(var(--entry-index, 0) * 35ms);
+      animation: rise 0.4s var(--ease-out) var(--entry-delay) backwards;
+    }
+  }
+
+  .tool {
+    align-items: center;
+    border: 0.0625rem solid;
+    border-radius: 624.9375rem;
+    display: flex;
+    font-size: 0.875rem;
+    font-weight: 600;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    padding-inline: 0.875rem;
+    transition:
+      background-color 0.15s var(--ease-standard),
+      color 0.15s var(--ease-standard),
+      border-color 0.15s var(--ease-standard);
+    white-space: nowrap;
+  }
+
+  .tool:not([aria-pressed='true']) {
+    border-color: var(--line);
+    color: var(--text);
+  }
+
+  .tool:not([aria-pressed='true']):hover {
+    @media (hover: hover) {
+      background-color: var(--line);
+    }
+  }
+
+  .tool[aria-pressed='false'] .tool-peek-on,
+  .tool[aria-pressed='true'] .tool-peek-off {
+    display: none;
+  }
+
+  .tool[aria-pressed='true'] {
+    background-color: var(--pine);
+    border-color: var(--pine);
+    color: var(--snow);
+  }
+
+  .tools {
+    display: flex;
+    flex: none;
+    gap: 0.5rem;
+
+    @media (--phone-screen) {
+      justify-content: center;
+    }
+  }
+
+  .zoom {
+    background-color: var(--card-background);
+    border: 0.0625rem solid var(--line);
+    border-radius: 624.9375rem;
+    bottom: 0.625rem;
+    box-shadow: 0 0.25rem 0.75rem -0.375rem rgb(0 0 0 / 35%);
+    display: flex;
+    gap: 0.125rem;
+    left: 50%;
+    padding: 0.1875rem;
+    position: absolute;
+    translate: -50% 0;
+  }
+
+  .zoom-button {
+    --tooltip-background: var(--text);
+    --tooltip-text: var(--background);
+    align-items: center;
+    border-radius: 624.9375rem;
+    color: var(--text);
+    display: flex;
+    height: 2.375rem;
+    justify-content: center;
+    transition: background-color 0.15s var(--ease-standard);
+    width: 3rem;
+  }
+
+  .zoom-button:hover {
+    @media (hover: hover) {
+      background-color: var(--line);
+    }
+  }
+
+  .zoom-button[data-full] .fullscreen-enter,
+  .zoom-button:not([data-full]) .fullscreen-exit {
+    display: none;
+  }
+
+  @keyframes coach-pop {
+    from {
+      opacity: 0.3;
+      transform: scale(0.94);
+    }
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.875rem) scale(0.96);
+    }
+  }
+
+  @keyframes fall {
+    to {
+      rotate: 720deg;
+      translate: 0 var(--fall-distance);
+    }
+  }
+
+  @keyframes refresh {
+    from {
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes ripple {
+    from {
+      opacity: 0.5;
+      scale: 0.15;
+    }
+
+    to {
+      opacity: 0;
+      scale: 1.5;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  @keyframes swatch-done {
+    40% {
+      scale: 1.2;
+    }
+  }
+</style>

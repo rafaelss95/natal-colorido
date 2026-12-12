@@ -15,7 +15,7 @@ Parents and relatives of children from 2 to 8 who want a cheap activity for the 
 ## Product
 
 - 48 coloring pages in one PDF, sized for A4 paper, with an Advent calendar, an artist certificate, and every page already colored as ideas
-- Bonus: the same pages numbered for color by number, as a PDF to print and as a game in the browser
+- Bonus: the same pages numbered for color by number, as a PDF to print and as a game in the browser, both at a hidden address printed in the numbered PDF
 - The child colors on paper from any printer, or on a tablet or phone in a drawing app
 - Three recurring characters: Santa (Crispim), the reindeer (Rubi), and the snowman
 - R$ 14,97 until December 24, then R$ 29,90
@@ -67,6 +67,18 @@ The sections run in this order.
 - Zero axe violations in both themes
 - Lighthouse scores 100 for accessibility, best practices, and SEO, and performance stays at 90 or more in CI
 - The first load stays under 28 requests and 550 KB, all from the site itself
+
+## Game
+
+The game page lives at the address in `GAME_PATH` in `source/game-library.ts`. Nothing on the site links to it, and only the numbered PDF prints it. The code in the address is random and stays fixed, since buyers keep the PDF.
+
+- It uses the site header, with the logo leading back to the drawing list and the theme toggle
+- The list shows every drawing with its level and color count, filters by level, and fills the last row with a card for the other level
+- Started drawings come first with a continue badge, and finished drawings go last with a done badge
+- A drawing opens in color by number mode, where tapping a striped part paints it, or in free mode, with every paint and an eraser
+- Peek shows the finished drawing until the visitor goes back to painting or taps the drawing
+- The end of a drawing says how many parts were painted and in how many minutes
+- Progress stays on the device, in local storage
 
 ## Out of scope
 

@@ -1,0 +1,116 @@
+import { requiredElement } from '#scripts/elements.ts';
+import { loadProgress } from '#scripts/game-storage.ts';
+import { DrawingLevel } from '#source/game-library.ts';
+
+enum DrawingState {
+  DONE = 'done',
+  GOING = 'going',
+  NEW = 'new',
+}
+
+const ALL_FILTER = 'all';
+const library = requiredElement<HTMLElement>('[data-part="game-library"]');
+const grid = requiredElement<HTMLElement>('[data-part="game-grid"]');
+const items = [...grid.querySelectorAll<HTMLElement>('[data-part="game-item"]')];
+const moreItem = requiredElement<HTMLElement>('[data-part="game-more"]');
+const filterButtons = [
+  ...document.querySelectorAll<HTMLButtonElement>('[data-part="game-filter"]'),
+];
+const stateOrder = {
+  [DrawingState.DONE]: 2,
+  [DrawingState.GOING]: 0,
+  [DrawingState.NEW]: 1,
+} as const;
+let currentFilter: string = ALL_FILTER;
+
+export function hideLibrary(): void {
+  library.hidden = true;
+}
+
+export function scrollLibraryToTop(): void {
+  library.scrollTo({ behavior: 'smooth', top: 0 });
+}
+
+export function showLibrary(): void {
+  library.hidden = false;
+  const book = loadProgress();
+  const shown: ShownItem[] = [];
+  for (const item of items) {
+    const progress = book[item.dataset.id ?? ''];
+    const ratio = progress?.paintedRatio ?? 0;
+    const drawingState = stateOfRatio(ratio);
+    item.dataset.state = drawingState;
+    item.hidden = currentFilter !== ALL_FILTER && item.dataset.level !== currentFilter;
+    item
+      .querySelector<HTMLElement>('[data-part="game-progress"]')
+      ?.style.setProperty('--progress-ratio', String(ratio));
+    if (item.hidden) {
+      continue;
+    }
+    shown.push({ drawingState, item, lastPaintedAt: progress?.lastPaintedAt ?? 0 });
+  }
+  shown.sort(
+    (one, other) =>
+      stateOrder[one.drawingState] - stateOrder[other.drawingState] ||
+      (one.drawingState === DrawingState.GOING ? other.lastPaintedAt - one.lastPaintedAt : 0),
+  );
+  for (const [index, { item }] of shown.entries()) {
+    item.style.order = String(index);
+    item.style.setProperty('--entry-index', String(index));
+  }
+  moreItem.style.order = String(shown.length);
+  moreItem.style.setProperty('--entry-index', String(shown.length));
+  library.toggleAttribute('data-entering', false);
+  library.getBoundingClientRect();
+  library.toggleAttribute('data-entering', true);
+  fillLastRow();
+}
+
+function fillLastRow(): void {
+  if (currentFilter === ALL_FILTER) {
+    moreItem.hidden = true;
+    return;
+  }
+  const columnCount = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+  const shownCount = items.filter((item) => !item.hidden).length;
+  const leftCount = (columnCount - (shownCount % columnCount)) % columnCount;
+  moreItem.hidden = leftCount === 0;
+  moreItem.style.gridColumn = `span ${String(Math.max(1, leftCount))}`;
+  moreItem.dataset.target =
+    currentFilter === DrawingLevel.SIMPLE ? DrawingLevel.DETAILED : DrawingLevel.SIMPLE;
+}
+
+function setFilter(next: string): void {
+  currentFilter = next;
+  for (const button of filterButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.filter === next));
+  }
+  showLibrary();
+}
+
+function stateOfRatio(ratio: number): DrawingState {
+  if (ratio >= 1) {
+    return DrawingState.DONE;
+  }
+  return ratio > 0 ? DrawingState.GOING : DrawingState.NEW;
+}
+
+for (const button of filterButtons) {
+  button.addEventListener('click', () => {
+    setFilter(button.dataset.filter ?? ALL_FILTER);
+  });
+}
+grid.addEventListener('click', (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  const drawing = target?.closest<HTMLElement>('[data-part="game-drawing"]');
+  if (drawing != null) {
+    globalThis.location.hash = drawing.dataset.id ?? '';
+    return;
+  }
+  if (target?.closest('[data-part="game-more-button"]') != null) {
+    setFilter(moreItem.dataset.target ?? ALL_FILTER);
+  }
+});
+new ResizeObserver(fillLastRow).observe(grid);
+
+type ShownItem = { drawingState: DrawingState; item: HTMLElement; lastPaintedAt: number };

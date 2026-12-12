@@ -1,5 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import { copy } from '#source/copy.ts';
+import { GAME_PATH } from '#source/game-library.ts';
 import { ColorScheme } from '#tests/browser/color-scheme.ts';
 
 const SCREENSHOT_DAY = new Date('2026-12-15T12:00:00-03:00');
@@ -12,6 +14,25 @@ test('every section keeps its look in the light theme', async ({ page }) => {
 test('every section keeps its look in the dark theme', async ({ page }) => {
   await compareSections(page, ColorScheme.DARK);
 });
+
+test('the game keeps its look in the light theme', async ({ page }) => {
+  await compareGame(page, ColorScheme.LIGHT);
+});
+
+test('the game keeps its look in the dark theme', async ({ page }) => {
+  await compareGame(page, ColorScheme.DARK);
+});
+
+async function compareGame(page: Page, colorScheme: ColorScheme): Promise<void> {
+  await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+  await page.goto(GAME_PATH);
+  await waitForPageAssets(page);
+  await expect(page).toHaveScreenshot(`game-${colorScheme}-library.png`);
+  await page.getByRole('button', { name: copy.text.drawingRubi }).click();
+  await expect(page.getByText(copy.text.gameLoading)).toBeHidden();
+  await waitForPageAssets(page);
+  await expect(page).toHaveScreenshot(`game-${colorScheme}-drawing.png`);
+}
 
 async function compareSections(page: Page, colorScheme: ColorScheme): Promise<void> {
   await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });

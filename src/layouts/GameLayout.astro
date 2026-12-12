@@ -1,0 +1,103 @@
+---
+import '@fontsource-variable/fraunces/opsz.css';
+import frauncesLatinUrl from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
+import '@fontsource-variable/geist/index.css';
+import geistLatinUrl from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import '#styles/main.css';
+import Logo from '#components/Logo.astro';
+import ThemeToggle from '#components/ThemeToggle.astro';
+import { copy } from '#source/copy.ts';
+import { GAME_PATH } from '#source/game-library.ts';
+import { inlineScripts, scriptHash } from '#source/inline-scripts.ts';
+import { siteAddress } from '#source/site-address.ts';
+import { isProductionBuild } from '#source/site-url.ts';
+import {
+  webAnalyticsBeacon,
+  webAnalyticsToken,
+} from '#source/web-analytics.ts';
+
+const analyticsBeacon = webAnalyticsBeacon(
+  webAnalyticsToken,
+  isProductionBuild(siteAddress),
+);
+Astro.csp?.insertScriptHash(await scriptHash(inlineScripts.theme));
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content={copy.text.gameDescription} name="description" />
+    <meta content="noindex, nofollow" name="robots" />
+    <title>{copy.text.gamePageTitle}</title>
+    <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link
+      as="font"
+      crossorigin
+      href={frauncesLatinUrl}
+      rel="preload"
+      type="font/woff2"
+    />
+    <link
+      as="font"
+      crossorigin
+      href={geistLatinUrl}
+      rel="preload"
+      type="font/woff2"
+    />
+  </head>
+  <body>
+    <div class="store game" data-part="store" data-theme="light">
+      <script is:inline set:html={inlineScripts.theme} />
+      <header class="game-header">
+        <div class="container game-header-inner">
+          <Logo href={GAME_PATH} />
+          <ThemeToggle />
+        </div>
+      </header>
+      <slot />
+    </div>
+    <script>
+      import '#scripts/game.ts';
+      import '#scripts/press.ts';
+      import '#scripts/theme.ts';
+    </script>
+    {analyticsBeacon != null && (
+      <script
+        data-cf-beacon={analyticsBeacon}
+        is:inline
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        type="module"
+      />
+    )}
+  </body>
+</html>
+<style>
+  .game {
+    background-color: var(--background);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+    transition:
+      color 0.3s var(--ease-standard),
+      background-color 0.3s var(--ease-standard);
+  }
+
+  .game-header {
+    background-color: var(--background);
+    border-bottom: 0.0625rem solid var(--line);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 30;
+  }
+
+  .game-header-inner {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+    height: 4rem;
+    justify-content: space-between;
+  }
+</style>

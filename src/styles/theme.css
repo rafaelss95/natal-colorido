@@ -1,6 +1,23 @@
 .store {
   --faq-hover-background: color-mix(in oklab, var(--pine-soft) 50%, var(--card-background));
   --faq-open-background: var(--pine-soft);
+  --paint-beige: #e8c497;
+  --paint-blue: #3d8fd6;
+  --paint-brown: #8a5428;
+  --paint-charcoal: #2d3540;
+  --paint-dark-green: #1f5c3d;
+  --paint-gray: #aab4c0;
+  --paint-green: #36a13c;
+  --paint-light-blue: #a9d3ee;
+  --paint-light-green: #5cc05a;
+  --paint-light-yellow: #fde27a;
+  --paint-navy: #2c3e6b;
+  --paint-orange: #f6891f;
+  --paint-pink: #f59aaa;
+  --paint-purple: #8e5cc9;
+  --paint-red: #e3262d;
+  --paint-skin: #f6cfaa;
+  --paint-yellow: #f7c42a;
   --snow: #fcf6ec;
 }
 

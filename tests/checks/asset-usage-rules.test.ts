@@ -35,3 +35,18 @@ test('an asset that no site code mentions is reported', () => {
     'src/assets/shapes/moon.svg is not used by the site',
   ]);
 });
+
+test('an asset matched by an import glob counts as used', () => {
+  const sourceTexts = [
+    {
+      filePath: 'src/sections/Gallery.astro',
+      text: "const maps = import.meta.glob('/src/assets/maps/*-map.png', { eager: true });",
+    },
+  ];
+  expect(
+    assetUsageProblems(
+      ['src/assets/maps/crispim-map.png', 'src/assets/maps/crispim-ink.webp'],
+      sourceTexts,
+    ),
+  ).toEqual(['src/assets/maps/crispim-ink.webp is not used by the site']);
+});

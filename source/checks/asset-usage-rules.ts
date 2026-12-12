@@ -7,6 +7,9 @@ const assetFolders = [
 ] as const;
 const sourceFolders = ['source/', 'src/'] as const;
 const checkFolder = 'source/checks/';
+const globCallPattern = /import\.meta\.glob(?:<[^>]*>)?\(\s*['"]\/([^'"]+)['"]/gu;
+const globWildcardPattern = /\*/gu;
+const regularExpressionCharacters = /[$()+.?[\\\]^{|}]/gu;
 const platformFilePaths = new Set<string>(['public/_headers']);
 const siteConfigPath = 'astro.config.ts';
 
@@ -22,9 +25,14 @@ export function assetUsageProblems(
   sourceTexts: ReadonlyArray<SourceText>,
 ): ReadonlyArray<string> {
   const problems: string[] = [];
+  const globPatterns = sourceTexts.flatMap(({ text }) => globFilePatterns(text));
   for (const filePath of filePaths) {
     const reference = assetReference(filePath);
-    if (reference == null || sourceTexts.some(({ text }) => text.includes(reference))) {
+    if (
+      reference == null ||
+      sourceTexts.some(({ text }) => text.includes(reference)) ||
+      globPatterns.some((pattern) => pattern.test(filePath))
+    ) {
       continue;
     }
     problems.push(`${filePath} is not used by the site`);
@@ -42,4 +50,13 @@ function assetReference(filePath: string): string | null {
     }
   }
   return null;
+}
+
+function globFilePatterns(text: string): ReadonlyArray<RegExp> {
+  const patterns: RegExp[] = [];
+  for (const [, glob = ''] of text.matchAll(globCallPattern)) {
+    const escaped = glob.replaceAll(regularExpressionCharacters, String.raw`\$&`);
+    patterns.push(new RegExp(`^${escaped.replaceAll(globWildcardPattern, '[^/]*')}$`, 'u'));
+  }
+  return patterns;
 }
