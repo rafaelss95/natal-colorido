@@ -3,10 +3,7 @@ import ChevronDownIcon from '#components/icons/ChevronDownIcon.astro';
 import { IconSize } from '#source/icons.ts';
 import { slug } from '#source/slug.ts';
 
-type Props = {
-  isOpen?: boolean;
-  question: string;
-};
+type Props = { isOpen?: boolean; question: string };
 
 const { isOpen = false, question } = Astro.props;
 const questionId = `faq-${slug(question)}-question`;

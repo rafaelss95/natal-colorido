@@ -1,9 +1,7 @@
 ---
 import type { PricePhase } from '#source/price-phase.ts';
 
-type Props = {
-  phases: ReadonlyArray<PricePhase>;
-};
+type Props = { phases: ReadonlyArray<PricePhase> };
 
 const { phases } = Astro.props;
 ---

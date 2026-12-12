@@ -85,8 +85,6 @@ scrollToHash();
 await document.fonts.ready;
 updateActiveSection();
 
-type NavigationTimers = {
-  hash?: TimerHandle;
-};
+type NavigationTimers = { hash?: TimerHandle };
 
 type TimerHandle = ReturnType<typeof globalThis.setTimeout>;

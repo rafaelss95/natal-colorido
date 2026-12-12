@@ -14,7 +14,4 @@ export function sessionReplayOptions(replay: SessionReplay, isProduction: boolea
   return JSON.stringify(replay);
 }
 
-export type SessionReplay = {
-  apiHost: string;
-  projectKey: string | null;
-};
+export type SessionReplay = { apiHost: string; projectKey: string | null };

@@ -9,10 +9,7 @@ export default defineConfig({
   build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
   output: 'static',
-  redirects: {
-    '/natal': '/',
-    '/natal/ebook': '/#oferta',
-  },
+  redirects: { '/natal': '/', '/natal/ebook': '/#oferta' },
   scopedStyleStrategy: 'where',
   site: siteUrl(siteAddress),
   vite: {

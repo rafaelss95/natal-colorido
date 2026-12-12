@@ -1,16 +1,8 @@
 {
   "extends": ["stylelint-config-standard"],
   "overrides": [
-    {
-      "customSyntax": "postcss-html",
-      "files": ["**/*.astro"]
-    },
-    {
-      "files": ["src/styles/reset.css"],
-      "rules": {
-        "declaration-no-important": null
-      }
-    }
+    { "customSyntax": "postcss-html", "files": ["**/*.astro"] },
+    { "files": ["src/styles/reset.css"], "rules": { "declaration-no-important": null } }
   ],
   "reportDescriptionlessDisables": true,
   "reportInvalidScopeDisables": true,

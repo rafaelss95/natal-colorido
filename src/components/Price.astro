@@ -5,9 +5,7 @@ import PhaseText from '#components/PhaseText.astro';
 import { offerPhases, phaseTexts } from '#source/price-phase.ts';
 import { PriceSize } from '#source/price-size.ts';
 
-type Props = {
-  size?: PriceSize;
-};
+type Props = { size?: PriceSize };
 
 const { size = PriceSize.HERO } = Astro.props;
 ---

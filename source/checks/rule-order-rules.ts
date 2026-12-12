@@ -116,11 +116,7 @@ function statementProblems(
   return problems;
 }
 
-type Block = {
-  end: number;
-  isTopLevel: boolean;
-  start: number;
-};
+type Block = { end: number; isTopLevel: boolean; start: number };
 
 type OrderState = {
   atRule: string | null;

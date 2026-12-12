@@ -444,19 +444,8 @@ function splitTopLevel(text: string): ReadonlyArray<string> {
   return parts.filter((part) => part.trim().length > 0);
 }
 
-type CompoundStep = {
-  hasAnchor: boolean;
-  index: number;
-};
+type CompoundStep = { hasAnchor: boolean; index: number };
 
-type CssDeclaration = {
-  property: string;
-  value: string;
-};
+type CssDeclaration = { property: string; value: string };
 
-type PseudoRead = {
-  argument: string;
-  isFunctional: boolean;
-  name: string;
-  nextIndex: number;
-};
+type PseudoRead = { argument: string; isFunctional: boolean; name: string; nextIndex: number };

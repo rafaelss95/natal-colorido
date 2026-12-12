@@ -89,14 +89,8 @@ function styleRule(ruleName: string, check: StyleCheckFunction): Rule {
   return rule;
 }
 
-type StyleCheck = {
-  check: StyleCheckFunction;
-  name: string;
-};
+type StyleCheck = { check: StyleCheckFunction; name: string };
 
 type StyleCheckFunction = (filePath: string, style: string) => ReadonlyArray<string>;
 
-type StyleProblem = {
-  lineNumber: number | null;
-  message: string;
-};
+type StyleProblem = { lineNumber: number | null; message: string };

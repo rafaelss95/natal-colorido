@@ -26,9 +26,7 @@ test('the discount seal rounds the saving to a whole percent', () => {
 
 test('the price per page follows the price of each phase', () => {
   expect(phaseTexts.pricePerPage[PricePhase.OFFER]).toBe(
-    formatCopyText(copy.text.pricePerPage, {
-      price: formattedPrice(THIRTY_ONE_CENTS),
-    }),
+    formatCopyText(copy.text.pricePerPage, { price: formattedPrice(THIRTY_ONE_CENTS) }),
   );
   expect(phaseTexts.pricePerPage[PricePhase.REGULAR]).toBe(
     formatCopyText(copy.text.pricePerPage, { price: formattedPrice(FORTY_ONE_CENTS) }),

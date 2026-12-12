@@ -106,11 +106,6 @@ function resolvedImport(
   return null;
 }
 
-type ImportAlias = {
-  prefix: string;
-  target: string;
-};
+type ImportAlias = { prefix: string; target: string };
 
-type PackageImports = {
-  imports?: Record<string, string>;
-};
+type PackageImports = { imports?: Record<string, string> };

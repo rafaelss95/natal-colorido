@@ -235,10 +235,7 @@ function styledDeclarations(root: Container): ReadonlyArray<StyledDeclaration> {
   return declarations;
 }
 
-type MediaContext = {
-  features: ReadonlyMap<string, string>;
-  range: WidthRange;
-};
+type MediaContext = { features: ReadonlyMap<string, string>; range: WidthRange };
 
 type SelectorShape = {
   ancestors: ReadonlyArray<string>;
@@ -257,7 +254,4 @@ type StyledDeclaration = {
   source: Declaration;
 };
 
-type WidthRange = {
-  maximum: number;
-  minimum: number;
-};
+type WidthRange = { maximum: number; minimum: number };

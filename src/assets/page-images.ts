@@ -68,7 +68,4 @@ export const sampleImages: Readonly<Record<SamplePage, PageImageSet>> = {
   [SamplePage.TREE_FRIENDS]: { color: treeFriendsColorSample, line: treeFriendsLineSample },
 };
 
-export type PageImageSet = {
-  color: ImageMetadata;
-  line: ImageMetadata;
-};
+export type PageImageSet = { color: ImageMetadata; line: ImageMetadata };

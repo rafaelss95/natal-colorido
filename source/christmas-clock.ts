@@ -100,9 +100,4 @@ type ChristmasClock = {
   remaining: CountdownParts;
 };
 
-type CountdownParts = {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-};
+type CountdownParts = { days: number; hours: number; minutes: number; seconds: number };

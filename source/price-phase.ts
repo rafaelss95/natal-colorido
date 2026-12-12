@@ -87,9 +87,6 @@ function pricePerPageText(priceInCents: number): string {
   });
 }
 
-export type PhaseGroup = {
-  phases: PricePhase[];
-  text: string;
-};
+export type PhaseGroup = { phases: PricePhase[]; text: string };
 
 export type PhaseTexts = Readonly<Record<PricePhase, string | null>>;

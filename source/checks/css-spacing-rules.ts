@@ -173,14 +173,6 @@ function skipWhitespace(text: string, index: number): number {
   return cursor;
 }
 
-type CssSlice = {
-  index: number;
-  text: string;
-};
+type CssSlice = { index: number; text: string };
 
-type ParsedNode = {
-  end: number;
-  hasBlock: boolean;
-  kind: NodeKind;
-  start: number;
-};
+type ParsedNode = { end: number; hasBlock: boolean; kind: NodeKind; start: number };

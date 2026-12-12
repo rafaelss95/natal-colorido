@@ -66,8 +66,4 @@ test('a problem with a line number points at that line of the Astro style block'
   ]);
 });
 
-type Warning = {
-  line: number;
-  rule: string;
-  text: string;
-};
+type Warning = { line: number; rule: string; text: string };

@@ -35,7 +35,4 @@ function collectFilePaths(directory: string): string[] {
   return filePaths;
 }
 
-export type SourceText = {
-  filePath: string;
-  text: string;
-};
+export type SourceText = { filePath: string; text: string };

@@ -69,13 +69,6 @@ export type Ebook = {
   supportEmail: string;
 };
 
-export type OfferExampleEntry = {
-  image: OfferExample;
-  isColored: boolean;
-  title: string;
-};
+export type OfferExampleEntry = { image: OfferExample; isColored: boolean; title: string };
 
-export type SamplePageEntry = {
-  image: SamplePage;
-  title: string;
-};
+export type SamplePageEntry = { image: SamplePage; title: string };

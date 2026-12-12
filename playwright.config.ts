@@ -15,10 +15,7 @@ export default defineConfig({
   forbidOnly: isContinuousIntegration,
   fullyParallel: true,
   projects: [
-    {
-      name: 'desktop',
-      use: { deviceScaleFactor: 1, viewport: { height: 900, width: 1440 } },
-    },
+    { name: 'desktop', use: { deviceScaleFactor: 1, viewport: { height: 900, width: 1440 } } },
     {
       grepInvert: /dark theme/u,
       name: 'phone',

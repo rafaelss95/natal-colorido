@@ -71,7 +71,4 @@ function file(path: string, text: string): SourceTextFixture {
   return { filePath: join(root, path), text };
 }
 
-type SourceTextFixture = {
-  filePath: string;
-  text: string;
-};
+type SourceTextFixture = { filePath: string; text: string };

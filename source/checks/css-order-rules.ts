@@ -211,7 +211,4 @@ function sortedBlock(text: string, start: number, end: number, isSafe: boolean):
   return ordered.map((piece) => piece.text).join('');
 }
 
-type Piece = {
-  isCustom: boolean;
-  text: string;
-};
+type Piece = { isCustom: boolean; text: string };

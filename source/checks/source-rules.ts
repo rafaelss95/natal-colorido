@@ -28,7 +28,7 @@ import {
 } from '#source/checks/file-kinds.ts';
 import { filenameProblems } from '#source/checks/filename-rules.ts';
 import { readSourceTexts } from '#source/checks/files.ts';
-import { formatterQuoteProblems } from '#source/checks/formatter-rules.ts';
+import { formatterOptionProblems } from '#source/checks/formatter-rules.ts';
 import { hexColorProblems } from '#source/checks/hex-color-rules.ts';
 import { hrefProblems } from '#source/checks/href-rules.ts';
 import { identifierProblems } from '#source/checks/identifier-rules.ts';
@@ -82,7 +82,7 @@ function fileProblems(root: string, { filePath, text }: SourceText): ReadonlyArr
     blankLineInsideFunctionProblems(filePath, text),
     formatterBlankLineProblems(filePath, text),
     formatterCssProblems(filePath, text),
-    formatterQuoteProblems(filePath, text),
+    formatterOptionProblems(filePath, text),
     browserTestProblems(filePath, text),
     classProblems(filePath, text),
     componentPropProblems(filePath, text),

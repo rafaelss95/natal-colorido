@@ -224,7 +224,4 @@ function methodGapProblems(
   return problems;
 }
 
-type TextSpan = {
-  end: number;
-  start: number;
-};
+type TextSpan = { end: number; start: number };

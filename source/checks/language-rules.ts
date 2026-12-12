@@ -210,13 +210,7 @@ function regularExpressionEnd(text: string, start: number): number {
 }
 
 function scanStep(partial: ScanStepInput): ScanStep {
-  return {
-    isClosing: false,
-    isPassthrough: false,
-    opening: '',
-    output: '',
-    ...partial,
-  };
+  return { isClosing: false, isPassthrough: false, opening: '', output: '', ...partial };
 }
 
 function templateExpressionStep(character: string, index: number): ScanStep {

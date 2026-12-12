@@ -4,10 +4,7 @@ import { Image } from 'astro:assets';
 import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image.ts';
 import type { FloatCardVariant } from '#source/float-card-variant.ts';
 
-type Props = {
-  image: ImageMetadata;
-  variant: FloatCardVariant;
-};
+type Props = { image: ImageMetadata; variant: FloatCardVariant };
 
 const { image, variant } = Astro.props;
 ---

@@ -159,8 +159,4 @@ type CardThresholds = {
   minimumWidthInPixels: number;
 };
 
-type ColumnExtent = {
-  bottom: number;
-  labels: ReadonlyArray<string>;
-  top: number;
-};
+type ColumnExtent = { bottom: number; labels: ReadonlyArray<string>; top: number };
