@@ -7,6 +7,7 @@ import EbookCover from "#components/EbookCover.astro";
 import GiftLink from "#components/GiftLink.astro";
 import Icon from "#components/Icon.astro";
 import OfferCountdown from "#components/OfferCountdown.astro";
+import PaperCard from "#components/PaperCard.astro";
 import Pending from "#components/Pending.astro";
 import PhaseContent from "#components/PhaseContent.astro";
 import PhaseText from "#components/PhaseText.astro";
@@ -84,37 +85,40 @@ const slides = [
       </SectionHeading>
     </div>
     <div class="offer-col offer-media reveal">
-      <div class="offer-stage" data-part="offer-stage">
-        <div class="offer-stage-inner">
-          {slides.map((slide, index) => (
-            <div
-              class:list={[
-                "offer-slide",
-                slide.image ? "offer-slide-art" : "offer-slide-cover",
-              ]}
-              data-label={slide.label}
-              data-part="offer-slide"
-              hidden={index !== 0}
-            >
-              {slide.image ? (
-                <div class="offer-art">
-                  <Image
-                    alt={slide.label}
-                    class="art art-fill"
-                    loading="lazy"
-                    quality={ART_IMAGE_QUALITY_PERCENT}
-                    src={slide.image}
-                  />
-                </div>
-              ) : (
-                <EbookCover />
-              )}
-            </div>
-          ))}
-        </div>
-        <p class="offer-caption" data-part="offer-label">
-          {copy.text.slideCover}
-        </p>
+      <div class="offer-stage">
+        <PaperCard
+          caption={copy.text.slideCover}
+          captionPart="offer-label"
+          part="offer-stage"
+        >
+          <div class="offer-stage-inner">
+            {slides.map((slide, index) => (
+              <div
+                class:list={[
+                  "offer-slide",
+                  slide.image ? "offer-slide-art" : "offer-slide-cover",
+                ]}
+                data-label={slide.label}
+                data-part="offer-slide"
+                hidden={index !== 0}
+              >
+                {slide.image ? (
+                  <div class="offer-art">
+                    <Image
+                      alt={slide.label}
+                      class="art art-fill"
+                      loading="lazy"
+                      quality={ART_IMAGE_QUALITY_PERCENT}
+                      src={slide.image}
+                    />
+                  </div>
+                ) : (
+                  <EbookCover />
+                )}
+              </div>
+            ))}
+          </div>
+        </PaperCard>
       </div>
       <div class="offer-thumbs">
         {slides.map((slide, index) => (
@@ -286,13 +290,6 @@ const slides = [
     overflow: hidden;
   }
 
-  .offer-caption {
-    color: var(--book-ink);
-    font-size: 0.875rem;
-    font-weight: 500;
-    text-align: center;
-  }
-
   .offer-col {
     min-width: 0;
   }
@@ -359,16 +356,7 @@ const slides = [
   }
 
   .offer-stage {
-    background-color: var(--book-paper-background);
-    border-radius: 1.25rem;
-    box-shadow:
-      0 0 0 0.0625rem var(--line),
-      0 0.75rem 1.5rem -1rem rgb(46 34 28 / 0.35);
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
-    justify-content: center;
-    padding: 0.75rem;
+    display: grid;
 
     @media (--desktop-screen) {
       grid-column: 2;
