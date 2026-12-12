@@ -10,7 +10,7 @@ const questionId = `faq-${slug(question)}-question`;
 const answerId = `faq-${slug(question)}-answer`;
 ---
 <div class="faq-item" data-open={isOpen ? '' : undefined} data-part="faq-item">
-  <h4>
+  <h3>
     <button
       aria-controls={answerId}
       aria-expanded={isOpen ? 'true' : 'false'}
@@ -24,7 +24,7 @@ const answerId = `faq-${slug(question)}-answer`;
         <ChevronDownIcon size={IconSize.EXTRA_LARGE} />
       </span>
     </button>
-  </h4>
+  </h3>
   <div
     aria-labelledby={questionId}
     class="faq-panel"
