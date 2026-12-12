@@ -9,6 +9,7 @@ const addressPatterns = [
   /\.(?:cjs|css|html|js|json|jsx|md|mjs|svg|ts|tsx)\b/gu,
   /<\/?(?:img|nav)\b/gu,
   /(["'`])(?:img|nav)\1/gu,
+  /\bposthog(?:-js\b|\.init\b)/gu,
 ] as const;
 const forbiddenWords = new Set<string>([
   "act",

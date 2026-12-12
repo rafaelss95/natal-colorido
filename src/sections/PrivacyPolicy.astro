@@ -1,9 +1,27 @@
 ---
 import { copy } from "#source/copy.ts";
 import { ebook } from "#source/ebook.ts";
+import {
+  isSessionReplayActive,
+  sessionReplay,
+} from "#source/session-replay.ts";
+import { siteAddress } from "#source/site-address.ts";
+import { isProductionBuild } from "#source/site-url.ts";
 
+const replayTopics = isSessionReplayActive(
+  sessionReplay,
+  isProductionBuild(siteAddress),
+)
+  ? [
+      {
+        text: copy.text.privacySessionText,
+        title: copy.text.privacySessionTitle,
+      },
+    ]
+  : [];
 const topics = [
   { text: copy.text.privacyVisitsText, title: copy.text.privacyVisitsTitle },
+  ...replayTopics,
   { text: copy.text.privacyDeviceText, title: copy.text.privacyDeviceTitle },
   {
     text: copy.text.privacyPurchaseText,

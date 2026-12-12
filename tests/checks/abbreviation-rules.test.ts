@@ -13,6 +13,8 @@ test("names are written in full", () => {
     "const image = '<img src=\"/a.png\">' + 'img';",
     "const link = 'https://example.com/msg';",
     "const color = '#c0ffee1a';",
+    'const { default: posthog } = await import("posthog-js");',
+    "posthog.init(projectKey);",
     "",
   ].join("\n");
   expect(abbreviationProblems("labels.ts", text)).toEqual([

@@ -183,6 +183,9 @@ export const copy = {
     privacyRightsLead:
       "Pela Lei Geral de Proteção de Dados, você pode pedir acesso, correção ou exclusão dos seus dados. Escreva para",
     privacyRightsTitle: "Seus direitos",
+    privacySessionText:
+      "Usamos o PostHog para gravar como as pessoas navegam pelo site, como cliques, rolagem e telas vistas, sem identificar ninguém. Os campos digitados ficam ocultos, nada fica guardado no seu aparelho e as gravações servem só para melhorar a página.",
+    privacySessionTitle: "Gravação da navegação",
     privacyTitle: "Política de privacidade",
     privacyUpdated: "Atualizada em 11 de dezembro de 2026.",
     privacyVisitsText:

@@ -13,6 +13,7 @@ import { ButtonWidth } from "#source/button-width.ts";
 import { copy } from "#source/copy.ts";
 import { IconName, IconSize } from "#source/icons.ts";
 import { pricePhaseOn } from "#source/price-phase.ts";
+import { sessionReplay, sessionReplayOptions } from "#source/session-replay.ts";
 import { siteAddress } from "#source/site-address.ts";
 import { isProductionBuild, productionUrl } from "#source/site-url.ts";
 import {
@@ -31,6 +32,10 @@ const { description = copy.text.metaDescription, title = copy.text.pageTitle } =
   Astro.props;
 const analyticsBeacon = webAnalyticsBeacon(
   webAnalyticsToken,
+  isProductionBuild(siteAddress),
+);
+const replayOptions = sessionReplayOptions(
+  sessionReplay,
   isProductionBuild(siteAddress),
 );
 const canonicalUrl = new URL(Astro.url.pathname, productionUrl(siteAddress))
@@ -214,10 +219,14 @@ const navigationItems = [
         }
       </script>
     </div>
+    {replayOptions != null && (
+      <div data-options={replayOptions} data-part="session-replay" hidden />
+    )}
     <script>
       import "#scripts/lazy-images.ts";
       import "#scripts/navigation.ts";
       import "#scripts/reveal.ts";
+      import "#scripts/session-replay.ts";
       import "#scripts/theme.ts";
     </script>
     {analyticsBeacon != null && (
