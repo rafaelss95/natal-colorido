@@ -6,8 +6,6 @@ import geistLatinUrl from '@fontsource-variable/geist/files/geist-latin-wght-nor
 import '#styles/main.css';
 import BuyButton from '#components/BuyButton.astro';
 import ExitOffer from '#components/ExitOffer.astro';
-import CloseIcon from '#components/icons/CloseIcon.astro';
-import MenuIcon from '#components/icons/MenuIcon.astro';
 import MoonIcon from '#components/icons/MoonIcon.astro';
 import SunIcon from '#components/icons/SunIcon.astro';
 import Logo from '#components/Logo.astro';
@@ -187,14 +185,7 @@ const navigationItems = [
               data-part="menu-button"
               popovertarget="mobile-menu"
               type="button"
-            >
-              <span class="menu-icon-open">
-                <MenuIcon size={IconSize.LARGE} />
-              </span>
-              <span class="menu-icon-close">
-                <CloseIcon size={IconSize.LARGE} />
-              </span>
-            </button>
+            ></button>
           </div>
         </div>
       </header>
@@ -362,10 +353,10 @@ const navigationItems = [
     align-items: center;
     border-radius: 0.75rem;
     box-shadow: 0 0 0 0.0625rem var(--line);
-    color: var(--pine-ink);
     flex-shrink: 0;
     height: 2.5rem;
     justify-content: center;
+    position: relative;
     transition: background-color 0.15s var(--ease-standard);
     width: 2.5rem;
 
@@ -378,9 +369,28 @@ const navigationItems = [
     }
   }
 
-  .menu-button[aria-expanded='false'] .menu-icon-close,
-  .menu-button[aria-expanded='true'] .menu-icon-open {
-    display: none;
+  .menu-button::after,
+  .menu-button::before {
+    background-color: var(--pine-ink);
+    border-radius: 0.125rem;
+    content: '';
+    height: 0.125rem;
+    left: calc(50% - 0.625rem);
+    position: absolute;
+    top: calc(50% - 0.0625rem);
+    transition:
+      box-shadow 0.28s var(--ease-spring),
+      transform 0.28s var(--ease-spring);
+    width: 1.25rem;
+  }
+
+  .menu-button[aria-expanded='false']::after {
+    transform: translateY(0.4375rem);
+  }
+
+  .menu-button[aria-expanded='false']::before {
+    box-shadow: 0 0.4375rem 0 var(--pine-ink);
+    transform: translateY(-0.4375rem);
   }
 
   .menu-button[aria-expanded='false']:hover {
@@ -393,11 +403,13 @@ const navigationItems = [
     background-color: var(--pine-soft);
   }
 
-  .menu-icon-close,
-  .menu-icon-open {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: icon-in 0.22s var(--ease-out) both;
-    }
+  .menu-button[aria-expanded='true']::after {
+    transform: rotate(-45deg);
+  }
+
+  .menu-button[aria-expanded='true']::before {
+    box-shadow: 0 0 0 transparent;
+    transform: rotate(45deg);
   }
 
   .mobile-bar {
