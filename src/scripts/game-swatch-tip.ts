@@ -4,11 +4,12 @@ const HALF_RATIO = 0.5;
 const TIP_GAP_IN_PIXELS = 8;
 const palette = requiredElement<HTMLElement>('[data-part="game-palette"]');
 const tip = requiredElement<HTMLElement>('[data-part="game-swatch-tip"]');
-const swatchSelector = '[data-part="game-swatch"], [data-part="game-free-swatch"]';
-const targetSelectors: Readonly<Record<string, string | undefined>> = {
-  all: `${swatchSelector}, [data-part="game-peek-button"], [data-part="game-restart-open"]`,
-  swatches: swatchSelector,
-};
+const targetSelector = [
+  '[data-part="game-free-swatch"]',
+  '[data-part="game-peek-button"]',
+  '[data-part="game-restart-open"]',
+  '[data-part="game-swatch"]',
+].join(', ');
 
 function hideTip(): void {
   delete tip.dataset.shown;
@@ -35,17 +36,21 @@ function showTip(target: HTMLElement): void {
   }
   const box = target.getBoundingClientRect();
   tip.textContent = label;
+  tip.style.setProperty('--tip-bottom-y', pixels(box.bottom + TIP_GAP_IN_PIXELS));
   tip.style.setProperty('--tip-center-x', pixels(box.left + box.width * HALF_RATIO));
-  tip.style.setProperty('--tip-end-x', pixels(box.right + TIP_GAP_IN_PIXELS));
   tip.style.setProperty('--tip-middle-y', pixels(box.top + box.height * HALF_RATIO));
+  tip.style.setProperty('--tip-start-x', pixels(box.left - TIP_GAP_IN_PIXELS));
   tip.style.setProperty('--tip-top-y', pixels(box.top - TIP_GAP_IN_PIXELS));
+  tip.dataset.side = getComputedStyle(target).getPropertyValue('--tip-side').trim();
   tip.dataset.shown = '';
 }
 
 function tipTarget(element: Element): HTMLElement | null {
-  const targets = getComputedStyle(palette).getPropertyValue('--tip-targets').trim();
-  const selector = targetSelectors[targets];
-  return selector == null ? null : element.closest<HTMLElement>(selector);
+  const target = element.closest<HTMLElement>(targetSelector);
+  if (target == null) {
+    return null;
+  }
+  return getComputedStyle(target).getPropertyValue('--tip-shown').trim() === '1' ? target : null;
 }
 
 palette.addEventListener('pointerover', (event) => {

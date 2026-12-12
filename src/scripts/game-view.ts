@@ -10,8 +10,11 @@ enum GestureKind {
 const BAR_SPACE_IN_PIXELS = 64;
 const HALF_NUMBER = 0.5;
 const BUTTON_ZOOM_FACTOR_NUMBER = 1.5;
+const CARD_TOOLBAR_HEIGHT_IN_PIXELS = 48;
+const COACH_SPACE_IN_PIXELS = 48;
 const CONTROLS_SPACE_IN_PIXELS = 58;
 const GLIDE_DURATION_IN_MILLISECONDS = 320;
+const MAXIMUM_FIT_PASS_COUNT = 3;
 const MAXIMUM_SCALE_NUMBER = 6;
 const PAGE_RATIO_NUMBER = 1.25;
 const PANNING_DISTANCE_IN_PIXELS = 10;
@@ -22,46 +25,88 @@ const TITLE_GAP_IN_PIXELS = 8;
 const TITLE_SPACE_IN_PIXELS = 36;
 const WHEEL_ZOOM_FACTOR_NUMBER = 1.15;
 const reducedMotionPreference = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
+const player = requiredElement<HTMLElement>('[data-part="game-player"]');
+const rail = requiredElement<HTMLElement>('[data-part="game-panel"]');
 const stage = requiredElement<HTMLElement>('[data-part="game-stage"]');
 const sheet = requiredElement<HTMLElement>('[data-part="game-sheet"]');
 const title = requiredElement<HTMLElement>('[data-part="game-title"]');
 const fitButton = requiredElement<HTMLButtonElement>('[data-part="game-zoom-fit"]');
+const zoomButtons = [
+  ...document.querySelectorAll<HTMLButtonElement>('[data-part="game-zoom"] button'),
+];
+const fitted: Box = { height: 0, left: 0, top: 0, width: 0 };
 const pointers = new Map<number, Point>();
 const tapListeners: TapListener[] = [];
 const view: View = { left: 0, scale: 1, top: 0 };
 const timers: ViewTimers = {};
 let gesture: Gesture | null = null;
+let isCardLayout = false;
 
 export function fitSheet(): void {
+  const cardRatio = layoutRatio('--card-layout-ratio', 0);
+  isCardLayout = cardRatio > 0;
+  let railWidth = rail.offsetWidth * cardRatio;
+  for (let passCount = 0; passCount < MAXIMUM_FIT_PASS_COUNT; passCount += 1) {
+    placeSheet(cardRatio, railWidth);
+    const measuredWidth = rail.offsetWidth * cardRatio;
+    if (measuredWidth === railWidth) {
+      break;
+    }
+    railWidth = measuredWidth;
+  }
+  for (const button of zoomButtons) {
+    button.classList.toggle('tooltip-above', !isCardLayout);
+  }
+  view.scale = 1;
+  view.left = fitted.left;
+  view.top = fitted.top;
+  applyView();
+}
+
+function placeSheet(cardRatio: number, railWidth: number): void {
   const width = stage.clientWidth;
   const height = stage.clientHeight;
-  const controlsSpace = CONTROLS_SPACE_IN_PIXELS * zoomRoomRatio();
+  const toolbarHeight = CARD_TOOLBAR_HEIGHT_IN_PIXELS * cardRatio;
+  const bottomSpace =
+    CONTROLS_SPACE_IN_PIXELS * layoutRatio('--zoom-room-ratio', 1) +
+    TITLE_SPACE_IN_PIXELS +
+    COACH_SPACE_IN_PIXELS * cardRatio;
   const room = (top: number): number =>
     Math.min(
-      height - top - controlsSpace - TITLE_SPACE_IN_PIXELS,
-      (width - SHEET_PADDING_IN_PIXELS - SHEET_PADDING_IN_PIXELS) * PAGE_RATIO_NUMBER,
+      height - top - toolbarHeight - bottomSpace,
+      (width - SHEET_PADDING_IN_PIXELS - SHEET_PADDING_IN_PIXELS - railWidth) * PAGE_RATIO_NUMBER,
     );
   let top = SHEET_PADDING_IN_PIXELS * HALF_NUMBER;
   let sheetHeight = room(top);
-  if ((width - sheetHeight / PAGE_RATIO_NUMBER) * HALF_NUMBER < SIDE_SPACE_IN_PIXELS) {
+  if ((width - railWidth - sheetHeight / PAGE_RATIO_NUMBER) * HALF_NUMBER < SIDE_SPACE_IN_PIXELS) {
     top = BAR_SPACE_IN_PIXELS;
     sheetHeight = room(top);
   }
   const sheetWidth = sheetHeight / PAGE_RATIO_NUMBER;
-  sheet.style.width = `${String(sheetWidth)}px`;
-  sheet.style.height = `${String(sheetHeight)}px`;
-  const free = height - top - controlsSpace - TITLE_SPACE_IN_PIXELS - sheetHeight;
-  view.scale = 1;
-  view.left = (width - sheetWidth) * HALF_NUMBER;
-  view.top = top + Math.max(0, free * HALF_NUMBER);
-  title.style.top = `${String(view.top + sheetHeight + TITLE_GAP_IN_PIXELS)}px`;
-  stage.style.setProperty('--sheet-gap', `${String(height - view.top - sheetHeight)}px`);
-  applyView();
+  const free = height - top - toolbarHeight - bottomSpace - sheetHeight;
+  fitted.height = sheetHeight;
+  fitted.left = (width - sheetWidth - railWidth) * HALF_NUMBER + railWidth;
+  fitted.top = top + toolbarHeight + Math.max(0, free * HALF_NUMBER);
+  fitted.width = sheetWidth;
+  sheet.style.width = pixels(sheetWidth);
+  sheet.style.height = pixels(sheetHeight);
+  title.style.top = pixels(fitted.top + sheetHeight + TITLE_GAP_IN_PIXELS);
+  player.style.setProperty('--fit-height', pixels(fitted.height));
+  player.style.setProperty('--fit-left', pixels(fitted.left));
+  player.style.setProperty('--fit-top', pixels(fitted.top));
+  player.style.setProperty('--fit-width', pixels(fitted.width));
+  player.style.setProperty('--rail-width', pixels(railWidth));
+  player.style.setProperty('--toolbar-height', pixels(toolbarHeight));
+  stage.style.setProperty('--sheet-gap', pixels(height - fitted.top - sheetHeight));
 }
 
-function zoomRoomRatio(): number {
-  const text = getComputedStyle(stage).getPropertyValue('--zoom-room-ratio').trim();
-  return text.length === 0 ? 1 : Number(text);
+function layoutRatio(name: string, fallback: number): number {
+  const text = getComputedStyle(stage).getPropertyValue(name).trim();
+  return text.length === 0 ? fallback : Number(text);
+}
+
+function pixels(value: number): string {
+  return `${String(value)}px`;
 }
 
 function glideSheet(): void {
@@ -93,13 +138,18 @@ function zoomAround(factor: number, center: Point): void {
 }
 
 function applyView(): void {
-  sheet.style.transform = `translate(${String(view.left)}px, ${String(view.top)}px) scale(${String(view.scale)})`;
+  const frameLeft = isCardLayout ? fitted.left : 0;
+  const frameTop = isCardLayout ? fitted.top : 0;
+  sheet.style.transform = `translate(${pixels(view.left - frameLeft)}, ${pixels(view.top - frameTop)}) scale(${String(view.scale)})`;
   fitButton.disabled = view.scale <= 1;
   title.toggleAttribute('data-away', view.scale > 1);
 }
 
-function stageCenter(): Point {
-  return { left: stage.clientWidth * HALF_NUMBER, top: stage.clientHeight * HALF_NUMBER };
+function sheetCenter(): Point {
+  return {
+    left: fitted.left + fitted.width * HALF_NUMBER,
+    top: fitted.top + fitted.height * HALF_NUMBER,
+  };
 }
 
 function startGesture(event: PointerEvent): void {
@@ -208,11 +258,11 @@ stage.addEventListener(
 );
 requiredElement<HTMLButtonElement>('[data-part="game-zoom-in"]').addEventListener('click', () => {
   glideSheet();
-  zoomAround(BUTTON_ZOOM_FACTOR_NUMBER, stageCenter());
+  zoomAround(BUTTON_ZOOM_FACTOR_NUMBER, sheetCenter());
 });
 requiredElement<HTMLButtonElement>('[data-part="game-zoom-out"]').addEventListener('click', () => {
   glideSheet();
-  zoomAround(1 / BUTTON_ZOOM_FACTOR_NUMBER, stageCenter());
+  zoomAround(1 / BUTTON_ZOOM_FACTOR_NUMBER, sheetCenter());
 });
 fitButton.addEventListener('click', () => {
   glideSheet();
@@ -223,6 +273,8 @@ new ResizeObserver(() => {
     fitSheet();
   }
 }).observe(stage);
+
+type Box = { height: number; left: number; top: number; width: number };
 
 type Gesture = PinchGesture | PointerGesture;
 

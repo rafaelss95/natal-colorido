@@ -111,9 +111,9 @@ export async function openDrawing(id: string): Promise<boolean> {
   renderLabels(drawing);
   loading.hidden = true;
   sheet.style.visibility = 'visible';
-  fitSheet();
   drawAll();
   renderSwatches();
+  fitSheet();
   enterSwatches();
   return true;
 }
@@ -468,12 +468,8 @@ function renderSwatches(): void {
     swatch.setAttribute('aria-pressed', String(entry.number === state.selectedNumber));
     swatch.toggleAttribute('data-done', isColorDone(drawing, entry.number));
     const number = swatch.querySelector('.swatch-number');
-    const name = swatch.querySelector('.swatch-name');
     if (number != null) {
       number.textContent = String(shownNumber);
-    }
-    if (name != null) {
-      name.textContent = entry.name;
     }
     swatches.push(swatch);
   }
@@ -491,6 +487,7 @@ function setMode(next: PaintMode): void {
   }
   drawAll();
   renderSwatches();
+  fitSheet();
   refreshSheet();
 }
 

@@ -46,7 +46,7 @@ export const samplePages = [
 ] as const satisfies ReadonlyArray<SamplePageEntry>;
 
 export const ebook: Ebook = {
-  checkoutUrl: 'https://pay.cakto.com.br/',
+  checkoutUrl: 'https://pay.kiwify.com.br/qI4Ensg',
   offerPriceInCents: 1497,
   pageCount: BOOK_PAGE_COUNT,
   paymentMethods: copy.text.paymentMethods,

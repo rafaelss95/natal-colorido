@@ -52,6 +52,13 @@ The sections run in this order.
 - The guarantee and the instant delivery are stated next to the buy button
 - No page names the payment platform, and the privacy page calls it a partner platform
 
+### Exit offer
+
+- Only on a computer with a mouse, never on phones
+- Only after five seconds on the page, when the mouse leaves through the top
+- Once per visitor, and never after a click on buy or on the link back to the offer
+- It shows a grid of the game drawings, the buy button, and a link back to the offer
+
 ### Quality
 
 - Light and dark themes, following the device on the first visit and remembering the choice after
@@ -79,7 +86,6 @@ The game page lives at the address in `GAME_PATH` in `source/game-library.ts`. N
 
 ## Open items
 
-- The real checkout link, since the site still points to a placeholder
 - The order bump, the gift kit, set up in the checkout
 - Whether to collect leads with a free product on the checkout platform
 - When to merge to `main` and publish

@@ -5,6 +5,7 @@ import '@fontsource-variable/geist/index.css';
 import geistLatinUrl from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import '#styles/main.css';
 import BuyButton from '#components/BuyButton.astro';
+import ExitOffer from '#components/ExitOffer.astro';
 import Logo from '#components/Logo.astro';
 import ThemeToggle from '#components/ThemeToggle.astro';
 import { ButtonVariant } from '#source/button-variant.ts';
@@ -197,14 +198,14 @@ const navigationItems = [
                 aria-label={copy.text.footerNavigationLabel}
                 class="footer-links"
               >
-                <a class="footer-link" href="/#duvidas">
-                  {copy.text.footerQuestionsLink}
-                </a>
                 {!isProduction && (
                   <a class="footer-link" data-part="game-link" href={GAME_PATH}>
                     {copy.text.footerGameLink}
                   </a>
                 )}
+                <a class="footer-link" href="/#duvidas">
+                  {copy.text.footerQuestionsLink}
+                </a>
                 <a class="footer-link" href="/privacidade/">
                   {copy.text.privacyLink}
                 </a>
@@ -220,6 +221,7 @@ const navigationItems = [
       <aside aria-label={copy.text.mobileBarLabel} class="mobile-bar">
         <BuyButton variant={ButtonVariant.BAR} />
       </aside>
+      <ExitOffer />
       <script is:inline set:html={inlineScripts.phaseTexts} />
     </div>
     {replayOptions != null && (
