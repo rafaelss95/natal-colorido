@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { CHECKOUT_URL } from '#source/checkout-link';
 import { copy } from '#source/copy';
-import { ebook } from '#source/ebook';
 
 const OFFER_DAY = new Date('2026-12-15T12:00:00-03:00');
 
@@ -13,7 +13,7 @@ test('the price and the buy button show before any scrolling', async ({ page }) 
 
 test('every buy button opens the same secure checkout', async ({ page }) => {
   await page.goto('/');
-  const checkoutHost = new URL(ebook.checkoutUrl ?? '').host;
+  const checkoutHost = new URL(CHECKOUT_URL ?? '').host;
   const links = await page.locator('[data-part="buy-button"]').all();
   expect(links.length).toBeGreaterThan(0);
   for (const link of links) {

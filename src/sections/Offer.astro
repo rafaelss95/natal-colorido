@@ -26,6 +26,7 @@ import {
 } from '#source/art-image';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
+import { CHECKOUT_URL } from '#source/checkout-link';
 import { copy, formatCopyText } from '#source/copy';
 import { ebook, offerExamples } from '#source/ebook';
 import { IconSize } from '#source/icons';
@@ -192,7 +193,7 @@ const slides = [
           />
           <GiftLink />
           <TrustNotes />
-          {!ebook.checkoutUrl && (
+          {CHECKOUT_URL == null && (
             <p class="pending-note">
               <Pending>{copy.text.pendingCheckout}</Pending>
             </p>

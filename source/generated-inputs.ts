@@ -17,6 +17,7 @@ const bookInputPrefixes = [
   'src/assets/videos/paint-by-number-poster.jpg',
 ] as const;
 const excludedInputPrefixes = [
+  'source/checkout-link.ts',
   'source/checks/',
   'source/generated-inputs.ts',
   'source/stylelint/',

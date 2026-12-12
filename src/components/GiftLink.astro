@@ -1,14 +1,13 @@
 ---
 import GiftIcon from '#components/icons/GiftIcon.astro';
-import { buyHref } from '#source/checkout-link';
+import { CHECKOUT_URL, buyHref } from '#source/checkout-link';
 import { copy } from '#source/copy';
-import { ebook } from '#source/ebook';
 import { IconSize } from '#source/icons';
 ---
 <a
   class="gift-link hover-group"
   data-part="buy-button"
-  href={buyHref(ebook.checkoutUrl)}
+  href={buyHref(CHECKOUT_URL)}
 >
   <span class="gift-icon hover-tilt">
     <GiftIcon size={IconSize.MEDIUM} />

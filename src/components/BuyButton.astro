@@ -3,9 +3,8 @@ import ArrowRightIcon from '#components/icons/ArrowRightIcon.astro';
 import Price from '#components/Price.astro';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
-import { buyHref } from '#source/checkout-link';
+import { CHECKOUT_URL, buyHref } from '#source/checkout-link';
 import { copy } from '#source/copy';
-import { ebook } from '#source/ebook';
 import { IconSize } from '#source/icons';
 import { PriceSize } from '#source/price-size';
 
@@ -22,7 +21,7 @@ const {
   variant = ButtonVariant.FULL,
   width = ButtonWidth.CONTENT,
 } = Astro.props;
-const href = buyHref(ebook.checkoutUrl);
+const href = buyHref(CHECKOUT_URL);
 ---
 {variant === ButtonVariant.BAR && (
   <a class="buy-button buy-bar" data-part="buy-button" href={href}>

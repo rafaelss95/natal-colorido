@@ -46,7 +46,6 @@ export const samplePages = [
 ] as const satisfies ReadonlyArray<SamplePageEntry>;
 
 export const ebook: Ebook = {
-  checkoutUrl: 'https://pay.kiwify.com.br/qI4Ensg',
   offerPriceInCents: 1497,
   pageCount: BOOK_PAGE_COUNT,
   paymentMethods: copy.text.paymentMethods,
@@ -55,7 +54,6 @@ export const ebook: Ebook = {
 };
 
 export type Ebook = {
-  checkoutUrl: string | null;
   offerPriceInCents: number;
   pageCount: number | null;
   paymentMethods: string | null;

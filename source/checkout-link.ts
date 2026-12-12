@@ -1,3 +1,4 @@
+export const CHECKOUT_URL: string | null = 'https://pay.kiwify.com.br/ibYDVS3';
 const sourceParameterName = 'src';
 const siteSourceName = 'site';
 const visitParameterNames = [

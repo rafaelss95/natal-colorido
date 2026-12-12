@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { CHECKOUT_URL } from '#source/checkout-link';
 import { copy, formatCopyText } from '#source/copy';
-import { ebook } from '#source/ebook';
 import { gameDrawings } from '#source/game-drawings';
 import { Shortcut } from '#source/typed-shortcut';
 import { accessibilityViolations } from '#tests/browser/accessibility-steps';
@@ -51,7 +51,7 @@ test('a visitor who just arrived is not interrupted', async ({ page }) => {
 test('a visitor who already went to checkout is not interrupted', async ({ page }) => {
   await openPage(page);
   await page.route(
-    (url) => ebook.checkoutUrl != null && url.href.startsWith(ebook.checkoutUrl),
+    (url) => CHECKOUT_URL != null && url.href.startsWith(CHECKOUT_URL),
     (route) => route.fulfill({ status: 204 }),
   );
   await page.getByRole('link', { name: copy.text.buyShortTitle }).first().click();
