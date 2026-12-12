@@ -132,6 +132,13 @@ Tracked text files use LF and end with a newline. `.gitattributes` keeps Git fro
 
 An SVG in `public` holds one `svg` root and no comment.
 
+Pick the image format by what the image is:
+
+- SVG for icons, the logo and the favicon, since they are drawn shapes that stay sharp at any size. Icons are Astro components, not files.
+- WebP for page art and thumbnails, made by the Astro `Image` component or `getImage` at the size the page shows them.
+- JPEG for photos kept as sources in `src/assets`, which Astro serves as WebP, and for `public/share-image.jpg`, since some apps that build link previews do not read WebP.
+- PNG only where every pixel color must stay exact, such as the region maps of the game, which a lossy format would blur into wrong regions.
+
 ## Sorting
 
 Sort JSON keys, enum members, `type` fields, type aliases, constant string and path lists in `scripts`, `source`, and `src`, `.gitignore` entries, and the lists between sort markers in Markdown files. `package-lock.json` is generated and is not sorted by hand.

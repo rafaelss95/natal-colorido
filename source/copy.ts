@@ -131,7 +131,7 @@ export const copy = {
     gameBackText: 'Desenhos',
     gameBadgeContinue: 'Continuar',
     gameBadgeDone: 'Pintado',
-    gameBookLink: 'Baixar o PDF para pintar no papel',
+    gameBookLink: 'Baixar o livro digital',
     gameCloseLabel: 'Fechar',
     gameCoachDone: 'Desenho completo!',
     gameCoachFreeClick: 'Escolha uma cor e clique no desenho',

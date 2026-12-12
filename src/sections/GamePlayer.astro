@@ -7,6 +7,7 @@ import MaximizeIcon from '#components/icons/MaximizeIcon.astro';
 import MinimizeIcon from '#components/icons/MinimizeIcon.astro';
 import MinusIcon from '#components/icons/MinusIcon.astro';
 import PlusIcon from '#components/icons/PlusIcon.astro';
+import RotateCcwIcon from '#components/icons/RotateCcwIcon.astro';
 import ShrinkIcon from '#components/icons/ShrinkIcon.astro';
 import { copy, formatCopyText } from '#source/copy.ts';
 import { IconSize } from '#source/icons.ts';
@@ -70,9 +71,8 @@ const freePaints = [
     <div class="stage-bar">
       <button
         aria-label={copy.text.gameBackLabel}
-        class="back tooltip"
+        class="back"
         data-part="game-back"
-        data-tooltip={copy.text.gameBackLabel}
         type="button"
       >
         <ArrowLeftIcon size={IconSize.EXTRA_LARGE} />
@@ -178,7 +178,7 @@ const freePaints = [
     <div class="tools">
       <button
         aria-pressed="false"
-        class="tool"
+        class="tool tool-peek"
         data-part="game-peek-button"
         type="button"
       >
@@ -186,7 +186,12 @@ const freePaints = [
         <span class="tool-peek-off">{copy.text.gamePeek}</span>
         <span class="tool-peek-on">{copy.text.gamePeekBack}</span>
       </button>
-      <button class="tool" data-part="game-restart-open" type="button">
+      <button
+        class="tool tool-restart"
+        data-part="game-restart-open"
+        type="button"
+      >
+        <RotateCcwIcon size={IconSize.LARGE} />
         {copy.text.gameRestart}
       </button>
     </div>
@@ -381,7 +386,7 @@ const freePaints = [
     color: var(--text);
     gap: 0.875rem;
     inset: 50% auto auto 50%;
-    max-width: 26.25rem;
+    max-width: 26.5rem;
     outline: none;
     padding: 1.625rem;
     position: fixed;
@@ -793,7 +798,7 @@ const freePaints = [
     gap: 0.625rem;
     min-width: 0;
     overflow-x: auto;
-    padding-block: 0.5rem 0.25rem;
+    padding: 0.5rem 0.25rem 0.25rem;
     scroll-snap-type: x proximity;
   }
 
@@ -821,26 +826,41 @@ const freePaints = [
     white-space: nowrap;
   }
 
-  .tool:not([aria-pressed='true']) {
-    border-color: var(--line);
-    color: var(--text);
+  .tool-peek:not([aria-pressed='true']) {
+    border-color: var(--pine-ink);
+    color: var(--pine-ink);
   }
 
-  .tool:not([aria-pressed='true']):hover {
+  .tool-peek:not([aria-pressed='true']):hover {
     @media (hover: hover) {
-      background-color: var(--line);
+      background-color: color-mix(in oklab, var(--pine-ink) 12%, transparent);
+    }
+  }
+
+  .tool-peek[aria-pressed='true'] {
+    background-color: var(--pine);
+    border-color: var(--pine);
+    color: var(--snow);
+  }
+
+  .tool-restart {
+    border-color: var(--cranberry-ink);
+    color: var(--cranberry-ink);
+  }
+
+  .tool-restart:hover {
+    @media (hover: hover) {
+      background-color: color-mix(
+        in oklab,
+        var(--cranberry-ink) 12%,
+        transparent
+      );
     }
   }
 
   .tool[aria-pressed='false'] .tool-peek-on,
   .tool[aria-pressed='true'] .tool-peek-off {
     display: none;
-  }
-
-  .tool[aria-pressed='true'] {
-    background-color: var(--pine);
-    border-color: var(--pine);
-    color: var(--snow);
   }
 
   .tools {

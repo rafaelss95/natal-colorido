@@ -16,7 +16,7 @@ export const gameDrawings = [
     title: copy.text.drawingGingerbreadHouse,
   },
   { colorCount: 7, id: 'rubi', level: DrawingLevel.SIMPLE, title: copy.text.drawingRubi },
-  { colorCount: 10, id: 'village', level: DrawingLevel.DETAILED, title: copy.text.drawingVillage },
+  { colorCount: 11, id: 'village', level: DrawingLevel.DETAILED, title: copy.text.drawingVillage },
   { colorCount: 3, id: 'snowman', level: DrawingLevel.SIMPLE, title: copy.text.drawingSnowman },
   {
     colorCount: 12,
@@ -64,14 +64,14 @@ export const gameDrawings = [
   },
   { colorCount: 7, id: 'bells', level: DrawingLevel.SIMPLE, title: copy.text.drawingBells },
   {
-    colorCount: 6,
+    colorCount: 8,
     id: 'snowman-family',
     level: DrawingLevel.DETAILED,
     title: copy.text.drawingSnowmanFamily,
   },
   { colorCount: 8, id: 'elf', level: DrawingLevel.SIMPLE, title: copy.text.drawingElf },
   {
-    colorCount: 6,
+    colorCount: 7,
     id: 'polar-bear',
     level: DrawingLevel.DETAILED,
     title: copy.text.drawingPolarBear,
