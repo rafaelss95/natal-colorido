@@ -47,7 +47,8 @@ export const copy = {
     compareAtPrice: 'R$ 29,90',
     cookieAcceptLabel: 'Aceitar',
     cookieBannerPixelText: 'Gravação e pixel só se você aceitar.',
-    cookieBannerText: 'Medimos visitas sem identificar você. Gravação e pixel só com o seu aceite.',
+    cookieBannerText:
+      'Medimos visitas sem identificar você. Gravação e pixel só com o seu aceite. Mesmo recusando, pode comprar normalmente.',
     cookieBannerTitle: 'Cookies de publicidade',
     cookieConfigureLabel: 'Configurar',
     cookieRefuseLabel: 'Recusar',
