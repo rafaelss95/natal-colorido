@@ -52,15 +52,15 @@ const snowflakes = Array.from(
           </span>
         </div>
         <div class="hero-actions" data-visible>
+          <Button href="/#desenhos" tone={ButtonTone.SECONDARY}>
+            {copy.text.heroSeeDrawings}
+            <ArrowDownIcon size={IconSize.MEDIUM} />
+          </Button>
           <BuyButton
             hasShine
             variant={ButtonVariant.FULL}
             width={ButtonWidth.FULL_ON_PHONE}
           />
-          <Button href="/#desenhos" tone={ButtonTone.SECONDARY}>
-            {copy.text.heroSeeDrawings}
-            <ArrowDownIcon size={IconSize.MEDIUM} />
-          </Button>
         </div>
       </div>
     </div>
@@ -103,7 +103,7 @@ const snowflakes = Array.from(
     display: flex;
 
     @media (--phone-screen) {
-      flex-direction: column;
+      flex-direction: column-reverse;
       gap: 1rem;
     }
 
