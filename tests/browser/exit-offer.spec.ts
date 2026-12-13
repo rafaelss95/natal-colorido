@@ -32,7 +32,7 @@ test('a desktop visitor leaving through the top sees the game offer once', async
   await expect(offer).toBeHidden();
 });
 
-test('the exit offer has one buy button across its width and also closes with a click outside', async ({
+test('the exit offer has one buy button across the foot of its text side and also closes with a click outside', async ({
   page,
 }) => {
   await openPage(page);

@@ -43,16 +43,20 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
         </ul>
       </div>
     </div>
-    <div class="exit-offer-content">
-      <div class="exit-offer-text">
-        <p class="exit-offer-eyebrow">{copy.text.exitOfferEyebrow}</p>
-        <h2 class="exit-offer-title" id="exit-offer-title">
-          {title}
-        </h2>
-        <p class="exit-offer-description">{copy.text.exitOfferText}</p>
+    <div class="exit-offer-main">
+      <div class="exit-offer-content">
+        <div class="exit-offer-text">
+          <p class="exit-offer-eyebrow">{copy.text.exitOfferEyebrow}</p>
+          <h2 class="exit-offer-title" id="exit-offer-title">
+            {title}
+          </h2>
+          <p class="exit-offer-description">{copy.text.exitOfferText}</p>
+        </div>
+        <OfferCountdown />
       </div>
-      <OfferCountdown />
-      <BuyButton variant={ButtonVariant.FULL} width={ButtonWidth.FULL} />
+      <div class="exit-offer-footer">
+        <BuyButton variant={ButtonVariant.FULL} width={ButtonWidth.FULL} />
+      </div>
     </div>
     <div class="exit-offer-close">
       <CloseButton
@@ -67,16 +71,14 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
 </script>
 <style>
   .exit-offer-art {
-    align-items: center;
     background-color: var(--selected-background);
-    display: flex;
-    justify-content: center;
-    padding: 2rem 1.75rem;
+    display: grid;
+    padding: 1.25rem;
   }
 
   .exit-offer-body {
     display: grid;
-    grid-template-columns: 15rem 1fr;
+    grid-template-columns: 17rem 1fr;
     position: relative;
   }
 
@@ -88,9 +90,10 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
   .exit-offer-content {
     display: flex;
     flex-direction: column;
+    flex-grow: 1;
     gap: 1.75rem;
     justify-content: center;
-    padding: 2.5rem 2.5rem 2.25rem 2rem;
+    padding: 2.5rem 2.5rem 2rem 2rem;
   }
 
   .exit-offer-description {
@@ -103,6 +106,7 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
     background-color: var(--paper-white);
     border-radius: 0.375rem;
     box-shadow: 0 0 0 0.0625rem rgb(0 0 0 / 8%);
+    min-height: 0;
     overflow: hidden;
   }
 
@@ -111,7 +115,8 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
     border-radius: 0.875rem;
     display: grid;
     gap: 0.375rem;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
     padding: 0.5rem;
   }
 
@@ -123,20 +128,29 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
     text-transform: uppercase;
   }
 
+  .exit-offer-footer {
+    border-top: 0.0625rem solid var(--line);
+    padding: 1.25rem 2.5rem 1.5rem 2rem;
+  }
+
   .exit-offer-image {
-    aspect-ratio: 4 / 5;
     display: block;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     width: 100%;
+  }
+
+  .exit-offer-main {
+    display: flex;
+    flex-direction: column;
   }
 
   .exit-offer-tablet {
     background-color: var(--device-frame);
     border-radius: 1.25rem;
     box-shadow: 0 1.25rem 2.5rem -1.25rem rgb(0 0 0 / 55%);
+    display: grid;
     padding: 0.5rem;
-    rotate: -3deg;
-    width: 100%;
   }
 
   .exit-offer-text {

@@ -3,7 +3,6 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 
 const videos = [
-  { label: copy.text.familyVideoLabel, path: '/videos/family-coloring.mp4' },
   { label: copy.text.paintByNumberVideoLabel, path: '/videos/paint-by-number.mp4' },
 ] as const;
 

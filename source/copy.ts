@@ -107,9 +107,8 @@ export const copy = {
     exitOfferText:
       'De bônus, o livro traz o pinte por número no celular e no tablet. É só escolher uma cor e tocar nas partes com o mesmo número.',
     exitOfferTitle: '{drawingCount} desenhos para pintar também na tela',
-    familyVideoCaption:
-      'Sem som. Uma menina mostra as páginas da Rubi e do trenó, pinta a rena Rubi com lápis de cor e ri para a câmera.',
-    familyVideoLabel: 'Vídeo de uma menina pintando a rena Rubi em casa',
+    familyPhotoLabel:
+      'Duas páginas do Natal Colorido impressas sobre a mesa, uma com a Rubi já começando a ser pintada, e lápis de cor ao lado.',
     faqAgeAnswer:
       'De 2 a 8 anos. Os desenhos simples, com uma estrela, têm formas grandes para os pequenos. Os detalhados, com duas estrelas, trazem cenas para os maiores.',
     faqAgeQuestion: 'Qual é a faixa etária indicada?',
