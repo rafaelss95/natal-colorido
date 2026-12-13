@@ -73,7 +73,7 @@
     "lint": "oxlint",
     "lint:styles": "tsx scripts/check-styles.ts",
     "preview": "astro preview",
-    "record:video": "tsx scripts/record-paint-video.ts",
+    "record:video": "tsx scripts/record-game-video.ts",
     "test": "vitest run --coverage",
     "test:browser": "playwright test",
     "test:browser:update": "playwright test --update-snapshots",

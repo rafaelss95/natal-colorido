@@ -1,5 +1,5 @@
 ---
-import posterImage from '#assets/videos/paint-by-number-poster.jpg';
+import posterImage from '#assets/videos/game-preview-poster.jpg';
 import BrushIcon from '#components/icons/BrushIcon.astro';
 import PointerIcon from '#components/icons/PointerIcon.astro';
 import PrinterIcon from '#components/icons/PrinterIcon.astro';
@@ -14,10 +14,10 @@ const POSTER_WIDTH_IN_PIXELS = 500;
 const VIDEO_HEIGHT_IN_PIXELS = 960;
 const VIDEO_WIDTH_IN_PIXELS = 720;
 const points = [
-  { icon: PointerIcon, label: copy.text.paintByNumberTap },
-  { icon: ZoomInIcon, label: copy.text.paintByNumberZoom },
-  { icon: BrushIcon, label: copy.text.paintByNumberFree },
-  { icon: PrinterIcon, label: copy.text.paintByNumberPaper },
+  { icon: PointerIcon, label: copy.text.gamePreviewTap },
+  { icon: ZoomInIcon, label: copy.text.gamePreviewZoom },
+  { icon: BrushIcon, label: copy.text.gamePreviewFree },
+  { icon: PrinterIcon, label: copy.text.gamePreviewPaper },
 ];
 ---
 <section class="section">
@@ -25,22 +25,22 @@ const points = [
     <div class="paint-heading">
       <SectionHeading
         shouldReveal
-        eyebrow={copy.text.paintByNumberEyebrow}
-        title={copy.text.paintByNumberTitle}
+        eyebrow={copy.text.gamePreviewEyebrow}
+        title={copy.text.gamePreviewTitle}
       >
-        {copy.text.paintByNumberText}
+        {copy.text.gamePreviewText}
       </SectionHeading>
     </div>
     <div class="hover-lift paint-stage reveal">
       <div class="paint-tablet">
         <LoopVideo
-          captionsPath="/videos/paint-by-number.vtt"
+          captionsPath="/videos/game-preview.vtt"
           height={VIDEO_HEIGHT_IN_PIXELS}
-          label={copy.text.paintByNumberVideoLabel}
+          label={copy.text.gamePreviewVideoLabel}
           playbackRatio={PLAYBACK_SPEED_RATIO}
           poster={posterImage}
           posterWidth={POSTER_WIDTH_IN_PIXELS}
-          sourcePath="/videos/paint-by-number.mp4"
+          sourcePath="/videos/game-preview.mp4"
           width={VIDEO_WIDTH_IN_PIXELS}
         />
       </div>

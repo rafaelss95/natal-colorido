@@ -5,7 +5,7 @@ The site is an Astro app that builds static pages, served by Cloudflare Workers 
 ## Folders
 
 - `book` holds the book sources and the routines that draw the scenes and build the PDFs
-- `public` holds the files served as they are, such as the paint by number video, the numbered PDF, and the security headers
+- `public` holds the files served as they are, such as the game preview video, the numbered PDF, and the security headers
 - `scripts` holds the commands behind `npm run`, such as the checks and the video recording
 - `source` holds the TypeScript that the site, the book, and the checks share, such as the visitor copy, the book facts, and the worker. The project checks live in `source/checks`
 - `src/assets` holds the photos, the pages, the samples, the video poster, and the game drawings

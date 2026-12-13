@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const POSTER_FILE_NAME = 'paint-by-number-poster.jpg';
+const POSTER_FILE_NAME = 'game-preview-poster.jpg';
 
 export function artUrl({ artFolder }: Pick<BookAssets, 'artFolder'>, name: string): string {
   return pathToFileURL(join(artFolder, `${name}.svg`)).href;

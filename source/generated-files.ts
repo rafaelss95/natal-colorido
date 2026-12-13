@@ -18,7 +18,7 @@ const bookInputPrefixes = [
   'source/drawing-data.ts',
   'source/ebook.ts',
   'source/game-drawings.ts',
-  'src/assets/videos/paint-by-number-poster.jpg',
+  'src/assets/videos/game-preview-poster.jpg',
 ] as const;
 const excludedInputPrefixes = [
   'source/checkout-link.ts',
@@ -28,7 +28,7 @@ const excludedInputPrefixes = [
   'source/worker.ts',
 ] as const;
 const videoEntryPaths = [
-  'scripts/record-paint-video.ts',
+  'scripts/record-game-video.ts',
   `src/pages${GAME_PATH}index.astro`,
 ] as const;
 const testFileSuffix = '.test.ts';
@@ -125,7 +125,7 @@ export function generatedFiles(output: GeneratedOutput): ReadonlyArray<string> {
       return ['book/out/correio-do-crispim-cartao.png', 'book/out/correio-do-crispim.pdf'];
     }
     case GeneratedOutput.VIDEO: {
-      return ['public/videos/paint-by-number.mp4', 'src/assets/videos/paint-by-number-poster.jpg'];
+      return ['public/videos/game-preview.mp4', 'src/assets/videos/game-preview-poster.jpg'];
     }
   }
 }

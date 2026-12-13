@@ -89,8 +89,8 @@ test('an output that was never made asks for its command', () => {
 
 test('each output lists the files it makes, and those files are found by prefix', () => {
   expect(generatedFiles(GeneratedOutput.VIDEO)).toEqual([
-    'public/videos/paint-by-number.mp4',
-    'src/assets/videos/paint-by-number-poster.jpg',
+    'public/videos/game-preview.mp4',
+    'src/assets/videos/game-preview-poster.jpg',
   ]);
   expect(
     outputPaths(GeneratedOutput.BOOK, [

@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { chromium } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdtempSync, renameSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { drawingData } from '#assets/game/teddy/data';
@@ -19,6 +19,7 @@ const FRAME_RATE = 30;
 const HALF = 0.5;
 const JPEG_QUALITY_PERCENT = 92;
 const LOAD_WAIT_IN_MILLISECONDS = 1500;
+const MAXIMUM_CAPTURE_ATTEMPT_COUNT = 10;
 const MILLISECONDS_PER_SECOND = 1000;
 const FRAME_DURATION_IN_MILLISECONDS = MILLISECONDS_PER_SECOND / FRAME_RATE;
 const FRAME_NUMBER_DIGIT_COUNT = 5;
@@ -35,9 +36,9 @@ const VIDEO_WIDTH_IN_PIXELS = 720;
 const VIEWPORT_HEIGHT_IN_PIXELS = 800;
 const VIEWPORT_WIDTH_IN_PIXELS = 600;
 const drawingId = 'teddy';
-const posterPath = 'src/assets/videos/paint-by-number-poster.jpg';
+const posterPath = 'src/assets/videos/game-preview-poster.jpg';
 const tapHighlightStyle = '* { -webkit-tap-highlight-color: transparent; }';
-const videoPath = 'public/videos/paint-by-number.mp4';
+const videoPath = 'public/videos/game-preview.mp4';
 const videoScale = `scale=${String(VIDEO_WIDTH_IN_PIXELS)}:${String(VIDEO_HEIGHT_IN_PIXELS)}:flags=lanczos`;
 const zoomPassThroughStyle = '[data-part="game-zoom"] { pointer-events: none; }';
 
@@ -62,6 +63,20 @@ async function alignClock(page: Page): Promise<void> {
   const pageTime = await page.evaluate(() => performance.now());
   await page.clock.runFor(
     CLOCK_ALIGNMENT_IN_MILLISECONDS - (pageTime % CLOCK_ALIGNMENT_IN_MILLISECONDS),
+  );
+}
+
+async function stableScreenshot(page: Page): Promise<Buffer> {
+  let previous = await page.screenshot({ quality: JPEG_QUALITY_PERCENT, type: 'jpeg' });
+  for (let attempt = 1; attempt < MAXIMUM_CAPTURE_ATTEMPT_COUNT; attempt += 1) {
+    const next = await page.screenshot({ quality: JPEG_QUALITY_PERCENT, type: 'jpeg' });
+    if (next.equals(previous)) {
+      return next;
+    }
+    previous = next;
+  }
+  throw new Error(
+    `The page kept changing over ${String(MAXIMUM_CAPTURE_ATTEMPT_COUNT)} screenshots`,
   );
 }
 
@@ -103,14 +118,13 @@ async function film(recording: Recording, durationInMilliseconds: number): Promi
   const frameCount = Math.round(durationInMilliseconds / FRAME_DURATION_IN_MILLISECONDS);
   for (let frame = 0; frame < frameCount; frame += 1) {
     await advanceFrame(recording.page, recording.frameCount);
-    await recording.page.screenshot({
-      path: join(
+    writeFileSync(
+      join(
         recording.frameFolder,
         `frame-${String(recording.frameCount).padStart(FRAME_NUMBER_DIGIT_COUNT, '0')}.jpg`,
       ),
-      quality: JPEG_QUALITY_PERCENT,
-      type: 'jpeg',
-    });
+      await stableScreenshot(recording.page),
+    );
     recording.frameCount += 1;
   }
 }
@@ -140,7 +154,7 @@ async function paintDrawing(recording: Recording): Promise<void> {
 }
 
 async function record(address: string): Promise<void> {
-  const frameFolder = mkdtempSync(join(tmpdir(), 'paint-video-'));
+  const frameFolder = mkdtempSync(join(tmpdir(), 'game-video-'));
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({
