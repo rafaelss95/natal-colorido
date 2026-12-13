@@ -16,7 +16,8 @@ const {
   isFullBleed = false,
   part,
 } = Astro.props;
-const hasDetails = Astro.slots.has('details');
+const detailsContent = await Astro.slots.render('details');
+const hasDetails = detailsContent != null && detailsContent.trim().length > 0;
 const cardClasses = [
   'hover-lift',
   'paper-card',
