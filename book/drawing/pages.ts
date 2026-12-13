@@ -50,7 +50,7 @@ import { drawVillage } from '#drawing/scenes/village';
 import { drawWorkshop } from '#drawing/scenes/workshop';
 import { SpriteName } from '#drawing/sprites/sprite';
 
-const ORIGINAL_BASE_FOLDER = 'pages-svg-base';
+const ORIGINAL_BASE_FOLDER = 'base-pages';
 export const bookPages = [
   scene('gingerbread-house', () => drawGingerbreadHouse()),
   scene('penguin', () => drawPenguin()),

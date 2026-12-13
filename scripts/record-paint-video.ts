@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdtempSync, renameSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { drawingData } from '#assets/game/teddy';
+import { drawingData } from '#assets/game/teddy/data';
 import { reportProblems } from '#source/checks/report';
 import { shownColorNumbers } from '#source/drawing-data';
 import { GAME_PATH } from '#source/game-drawings';

@@ -4,7 +4,7 @@ The repository is private and holds the whole book: the drawing sources, the rou
 
 ## Sources
 
-- `book/originals` holds the hand-made characters, the base pages that the enriched pages build on, and in `sheet` the character sheet poses, one folder per character, each file named after what the character does
+- `book/originals` holds the hand-made characters, in `base-pages` the pages that the enriched pages build on, and in `sheet` the character sheet poses, one folder per character, each file named after what the character does
 - `book/art` holds every page of the book as line art and as a colored version, in SVG. The drawing routine writes the scenes here, and the hand-made pages sit next to them. The book takes the paint by number poster from `src/assets/videos`, so the picture exists once
 - `book/drawing` draws the scenes, the bonus pages, and the enriched pages, and keeps the character sprites in `book/out/sprites`. An enriched page can hide part of its base page with `hiddenArea`, so a character drawn off model gives way to a pose from the character sheet. It can also repaint areas of the color version with `recolor`, which fills the areas and draws the outlines of the base page on top again, so a prop of a hand-made page takes the colors of the character sheet
 - `book/build` reads `book/art` and writes everything else to `book/out`, which Git ignores
@@ -52,7 +52,7 @@ The site ships smaller copies from `book/out`.
 - `src/assets/pages` holds every page at 400 pixels wide, without a mark, for small decorative cards such as the hero, the final call, and the coloring scene
 - `src/assets/samples` holds the sample pages at 640 by 800 pixels, with an AMOSTRA mark across the page, for the samples grid, its zoom, and the offer gallery
 - `public/jogo/<code>/pinte-por-numero.pdf` holds the numbered bonus book, which the game page offers for printing
-- `src/assets/game` holds, for each game drawing, its palette, regions, and labels as a TypeScript module, the line art at 1080 by 1350 pixels, the region map as an exact color PNG, and a 240 by 300 thumbnail
+- `src/assets/game` holds a folder for each game drawing, named after it, with `data.ts` for its palette, regions, and labels, `ink.webp` for the line art at 1080 by 1350 pixels, `map.png` for the region map as an exact color PNG, and `thumb.webp` for a 240 by 300 thumbnail
 
 The region map paints each region with its own color so a tap can find the region under it. The game never shows it.
 

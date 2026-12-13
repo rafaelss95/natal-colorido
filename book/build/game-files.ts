@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import type { DrawingAnalysis } from '#build/drawing-analysis';
@@ -31,21 +31,23 @@ export async function writeGameFiles({
   gameFolder,
   thumbnailPath,
 }: GameFileSources): Promise<void> {
-  writeFileSync(join(gameFolder, `${drawingId}.ts`), gameDataModule(analysis));
+  const drawingFolder = join(gameFolder, drawingId);
+  mkdirSync(drawingFolder, { recursive: true });
+  writeFileSync(join(drawingFolder, 'data.ts'), gameDataModule(analysis));
   await writePng(
     regionMapImage(analysis.identifiers, analysis.size),
-    join(gameFolder, `${drawingId}-map.png`),
+    join(drawingFolder, 'map.png'),
   );
   const line = grayscale(
     await renderPage(join(artFolder, `${drawingId}.svg`), inkFrame, whiteBackground),
   );
   await rasterSharp(inkImage(line))
     .webp({ effort: INK_WEBP_EFFORT, lossless: true, quality: INK_WEBP_QUALITY })
-    .toFile(join(gameFolder, `${drawingId}-ink.webp`));
+    .toFile(join(drawingFolder, 'ink.webp'));
   await sharp(thumbnailPath)
     .resize(thumbnailFrame.width, thumbnailFrame.height, { fit: 'fill' })
     .webp({ quality: THUMBNAIL_WEBP_QUALITY })
-    .toFile(join(gameFolder, `${drawingId}-thumb.webp`));
+    .toFile(join(drawingFolder, 'thumb.webp'));
 }
 
 function inkImage(line: RasterImage): RasterImage {

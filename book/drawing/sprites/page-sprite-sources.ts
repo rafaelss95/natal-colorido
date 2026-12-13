@@ -66,7 +66,7 @@ export const pageSpriteSources = [
     },
   },
   {
-    color: 'originals/pages-svg-base/sleigh-color.svg',
+    color: 'originals/base-pages/sleigh-color.svg',
     drop: [],
     keep: [
       { unitX: 100, unitY: 330 },
@@ -84,7 +84,7 @@ export const pageSpriteSources = [
       { unitX: 290, unitY: 1170 },
       { unitX: 100, unitY: 1170 },
     ],
-    line: 'originals/pages-svg-base/sleigh.svg',
+    line: 'originals/base-pages/sleigh.svg',
     name: SpriteName.SLEIGH,
     registration: {
       scaleX: 0.613452,

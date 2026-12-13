@@ -207,7 +207,7 @@ function inputPrefixes(output: GeneratedOutput): ReadonlyArray<string> {
       return [...bookInputPrefixes, 'book/drawing/sprites/'];
     }
     case GeneratedOutput.VIDEO: {
-      return ['src/assets/game/teddy', 'src/styles/'];
+      return ['src/assets/game/teddy/', 'src/styles/'];
     }
   }
 }
