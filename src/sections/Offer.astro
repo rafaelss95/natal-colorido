@@ -160,46 +160,49 @@ const slides = [
     </div>
     <div class="offer-col offer-content reveal">
       <div class="hover-lift price-card">
-        <div class="price-main">
-          <div>
-            <div class="price-line">
-              <Price size={PriceSize.OFFER} />
-              <PricePerPage />
+        <div class="price-body">
+          <div class="price-main">
+            <div>
+              <div class="price-line">
+                <Price size={PriceSize.OFFER} />
+                <PricePerPage />
+              </div>
+              <DiscountSeal />
             </div>
-            <DiscountSeal />
+          </div>
+          <div class="included">
+            <h3 class="included-title">{copy.text.includedTitle}</h3>
+            <ul class="included-list">
+              {includedItems.map((item) => (
+                <li class="hover-group included-item">
+                  <span class="hover-tilt included-icon">
+                    <item.icon size={IconSize.LARGE} />
+                  </span>
+                  <span class="included-label">{item.label}</span>
+                  <span class="included-tag" data-tag={item.tag}>
+                    {tagLabels[item.tag]}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <OfferCountdown />
+          <div class="buy-block">
+            <GiftLink />
+            <TrustNotes />
+            {CHECKOUT_URL == null && (
+              <p class="pending-note">
+                <Pending>{copy.text.pendingCheckout}</Pending>
+              </p>
+            )}
           </div>
         </div>
-        <div class="included">
-          <h3 class="included-title">{copy.text.includedTitle}</h3>
-          <ul class="included-list">
-            {includedItems.map((item) => (
-              <li class="hover-group included-item">
-                <span class="hover-tilt included-icon">
-                  <item.icon size={IconSize.LARGE} />
-                </span>
-                <span class="included-label">{item.label}</span>
-                <span class="included-tag" data-tag={item.tag}>
-                  {tagLabels[item.tag]}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <OfferCountdown />
-        <div class="buy-block">
-          <BuyButton
-            hasShine
-            variant={ButtonVariant.FULL}
-            width={ButtonWidth.FULL}
-          />
-          <GiftLink />
-          <TrustNotes />
-          {CHECKOUT_URL == null && (
-            <p class="pending-note">
-              <Pending>{copy.text.pendingCheckout}</Pending>
-            </p>
-          )}
-        </div>
+        <BuyButton
+          hasShine
+          isFlush
+          variant={ButtonVariant.FULL}
+          width={ButtonWidth.FULL}
+        />
       </div>
     </div>
   </div>
@@ -514,10 +517,39 @@ const slides = [
     text-align: center;
   }
 
+  .price-body {
+    display: flex;
+    flex-direction: column;
+    padding: var(--offer-pad) var(--offer-pad) 0;
+
+    @media (--below-desktop-screen) {
+      gap: 1.125rem;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      --offer-pad: 1rem;
+      gap: 0.75rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      --offer-pad: 1.5rem;
+      gap: 1.125rem;
+    }
+
+    @media (--phone-screen) {
+      --offer-pad: 1.25rem;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      --offer-pad: 1.5rem;
+    }
+  }
+
   .price-card {
+    --buy-flush-radius: 1.5rem;
     --card-shadow: 0 0 0 0.0625rem var(--line);
     background-color: var(--card-background);
-    border-radius: 1.5rem;
+    border-radius: var(--buy-flush-radius);
     display: flex;
     flex-direction: column;
     position: relative;
@@ -533,20 +565,10 @@ const slides = [
 
     @media (--desktop-screen) and (--short-screen) {
       gap: 0.75rem;
-      padding: 1rem;
     }
 
     @media (--desktop-screen) and (--tall-screen) {
       gap: 1.125rem;
-      padding: 1.5rem;
-    }
-
-    @media (--phone-screen) {
-      padding: 1.25rem;
-    }
-
-    @media (--tablet-screen) and (--below-desktop-screen) {
-      padding: 1.5rem;
     }
   }
 
