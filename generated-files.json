@@ -26,7 +26,7 @@
   "video": {
     "command": "npm run record:video",
     "files": ["public/videos/game-preview.mp4", "src/assets/videos/game-preview-poster.jpg"],
-    "inputDigest": "64fecad21c54d8d77591921c869e93189556195b90fcedddabcd01c3f4e9dbdd",
+    "inputDigest": "52307423081900d7a6e8ed620820a26188567b593798f7748ece71ea56e5a31a",
     "outputDigest": "b533d35307e850aae888c61db2099836c39905679c91420e9f34a0cf83b7ee1f"
   }
 }

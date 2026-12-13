@@ -47,6 +47,21 @@ test('exclusive conditions keep declarations apart', () => {
   expect(overrideProblems('card.css', exclusive)).toEqual([]);
 });
 
+test('a short screen and a tall screen never overlap', () => {
+  expect(
+    overrideProblems(
+      'offer.css',
+      '.card {\n  @media (--desktop-screen) and (--short-screen) {\n    gap: 0.5rem;\n  }\n\n  @media (--desktop-screen) and (--tall-screen) {\n    gap: 1.5rem;\n  }\n}\n',
+    ),
+  ).toEqual([]);
+  expect(
+    overrideProblems(
+      'offer.css',
+      '.card {\n  gap: 1rem;\n\n  @media (--short-screen) {\n    gap: 0.5rem;\n  }\n}\n',
+    ),
+  ).toEqual(['offer.css sets gap in ".card" over ".card"']);
+});
+
 test('the card and stacked layouts never overlap', () => {
   expect(
     overrideProblems(

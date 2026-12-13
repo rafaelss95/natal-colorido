@@ -12,6 +12,10 @@ const breakpointRanges = new Map<string, WidthRange>([
   ['--phone-screen', { maximum: 40, minimum: 0 }],
   ['--tablet-screen', { maximum: OPEN_RANGE_END, minimum: 40 }],
 ]);
+const heightRanges = new Map<string, WidthRange>([
+  ['--short-screen', { maximum: 47.5, minimum: 0 }],
+  ['--tall-screen', { maximum: OPEN_RANGE_END, minimum: 47.5 }],
+]);
 const excludedAtRuleNames = new Set<string>(['font-face', 'keyframes']);
 const layoutContexts = new Map<string, LayoutContext>([
   ['--card-layout', { range: { maximum: OPEN_RANGE_END, minimum: 48 }, value: 'card' }],
@@ -71,9 +75,7 @@ function areExclusive(one: SelectorShape, other: SelectorShape): boolean {
 }
 
 function contextsOverlap(one: MediaContext, other: MediaContext): boolean {
-  const minimum = Math.max(one.range.minimum, other.range.minimum);
-  const maximum = Math.min(one.range.maximum, other.range.maximum);
-  if (minimum >= maximum) {
+  if (!rangesOverlap(one.range, other.range) || !rangesOverlap(one.height, other.height)) {
     return false;
   }
   for (const [name, value] of one.features) {
@@ -122,27 +124,30 @@ function isOverride(one: StyledDeclaration, other: StyledDeclaration): boolean {
 
 function mediaContext(conditions: ReadonlyArray<string>): MediaContext {
   let range = fullRange;
+  let height = fullRange;
   const features = new Map<string, string>();
   for (const condition of conditions) {
     for (const part of condition.split(/\band\b/u)) {
       const text = part.trim().replaceAll(/^\(+|\)+$/gu, '');
       const layout = layoutContexts.get(text);
       const breakpoint = layout?.range ?? breakpointRanges.get(text);
+      const heightRange = heightRanges.get(text);
       if (layout != null) {
         features.set('layout', layout.value);
       }
       if (breakpoint != null) {
-        range = {
-          maximum: Math.min(range.maximum, breakpoint.maximum),
-          minimum: Math.max(range.minimum, breakpoint.minimum),
-        };
+        range = tighten(range, breakpoint);
+        continue;
+      }
+      if (heightRange != null) {
+        height = tighten(height, heightRange);
         continue;
       }
       const [name = '', value = ''] = text.split(':').map((piece) => piece.trim());
       features.set(name, value);
     }
   }
-  return { features, range };
+  return { features, height, range };
 }
 
 function propertiesCollide(one: string, other: string): boolean {
@@ -150,6 +155,10 @@ function propertiesCollide(one: string, other: string): boolean {
     return true;
   }
   return familyOf(one) === other || familyOf(other) === one;
+}
+
+function rangesOverlap(one: WidthRange, other: WidthRange): boolean {
+  return Math.max(one.minimum, other.minimum) < Math.min(one.maximum, other.maximum);
 }
 
 function selectorShape(selector: string): SelectorShape {
@@ -243,9 +252,20 @@ function styledDeclarations(root: Container): ReadonlyArray<StyledDeclaration> {
   return declarations;
 }
 
+function tighten(range: WidthRange, limit: WidthRange): WidthRange {
+  return {
+    maximum: Math.min(range.maximum, limit.maximum),
+    minimum: Math.max(range.minimum, limit.minimum),
+  };
+}
+
 type LayoutContext = { range: WidthRange; value: string };
 
-type MediaContext = { features: ReadonlyMap<string, string>; range: WidthRange };
+type MediaContext = {
+  features: ReadonlyMap<string, string>;
+  height: WidthRange;
+  range: WidthRange;
+};
 
 type SelectorShape = {
   ancestors: ReadonlyArray<string>;

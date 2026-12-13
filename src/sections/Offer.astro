@@ -79,7 +79,7 @@ const slides = [
   })),
 ] as const;
 ---
-<section class="section section-tint" data-part="offer" id="livro">
+<section class="offer section-tint" data-part="offer" id="livro">
   <div class="container offer-grid">
     <div class="offer-heading">
       <SectionHeading
@@ -211,13 +211,35 @@ const slides = [
   .buy-block {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+
+    @media (--below-desktop-screen) {
+      gap: 0.75rem;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: 0.5rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: 0.75rem;
+    }
   }
 
   .included {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+
+    @media (--below-desktop-screen) {
+      gap: 0.75rem;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: 0.5rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: 0.75rem;
+    }
   }
 
   .included-icon {
@@ -233,7 +255,18 @@ const slides = [
     font-size: 0.9375rem;
     gap: 0.75rem;
     line-height: 1.35;
-    padding-block: 0.4375rem;
+
+    @media (--below-desktop-screen) {
+      padding-block: 0.4375rem;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      padding-block: 0.1875rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      padding-block: 0.4375rem;
+    }
   }
 
   .included-item:not(:first-child) {
@@ -277,6 +310,24 @@ const slides = [
     text-transform: uppercase;
   }
 
+  .offer {
+    @media (--desktop-screen) and (--short-screen) {
+      padding-block: 0.5rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      padding-block: 2.5rem;
+    }
+
+    @media (--phone-screen) {
+      padding-block: 2rem;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      padding-block: 2.5rem;
+    }
+  }
+
   .offer-art {
     height: 100%;
     overflow: hidden;
@@ -310,7 +361,12 @@ const slides = [
       gap: 2rem;
     }
 
-    @media (--desktop-screen) {
+    @media (--desktop-screen) and (--short-screen) {
+      gap: 0.75rem 2.5rem;
+      grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
       gap: 1.5rem 2.5rem;
       grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
     }
@@ -464,20 +520,33 @@ const slides = [
     border-radius: 1.5rem;
     display: flex;
     flex-direction: column;
-    gap: 1.125rem;
     position: relative;
 
-    @media (--phone-screen) {
-      padding: 1.25rem;
-    }
-
-    @media (--tablet-screen) {
-      padding: 1.5rem;
+    @media (--below-desktop-screen) {
+      gap: 1.125rem;
     }
 
     @media (--desktop-screen) {
       flex-grow: 1;
       justify-content: space-between;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: 0.75rem;
+      padding: 1rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: 1.125rem;
+      padding: 1.5rem;
+    }
+
+    @media (--phone-screen) {
+      padding: 1.25rem;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      padding: 1.5rem;
     }
   }
 

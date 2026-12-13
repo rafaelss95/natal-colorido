@@ -4,6 +4,8 @@
 @custom-media --desktop-screen (min-width: 64rem);
 @custom-media --laptop-screen (min-width: 48rem);
 @custom-media --phone-screen (width < 40rem);
+@custom-media --short-screen (max-height: 47.5rem);
 @custom-media --stacked-layout (width < 48rem), (orientation: portrait);
 @custom-media --tablet-screen (min-width: 40rem);
+@custom-media --tall-screen (height > 47.5rem);
 @custom-media --touch-screen (pointer: coarse);

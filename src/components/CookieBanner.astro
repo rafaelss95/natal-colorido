@@ -53,6 +53,11 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     }
   }
 
+  .cookie-actions :global([data-part='cookie-accept'].button.button-primary) {
+    box-shadow: none;
+    transform: none;
+  }
+
   .cookie-banner {
     background-color: var(--card-background);
     border-top: 0.0625rem solid var(--line);

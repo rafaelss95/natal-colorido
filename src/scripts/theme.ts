@@ -1,5 +1,4 @@
 import { requiredElement } from '#scripts/elements';
-import { copy } from '#source/copy';
 
 enum Theme {
   DARK = 'dark',
@@ -13,11 +12,10 @@ const themeToggle = requiredElement<HTMLButtonElement>('[data-part="theme-toggle
 function applyTheme(theme: Theme): void {
   const isDark = theme === Theme.DARK;
   store.dataset.theme = theme;
-  themeToggle.setAttribute(
-    'aria-label',
-    isDark ? copy.text.themeLightLabel : copy.text.themeDarkLabel,
-  );
-  themeToggle.dataset.tooltip = isDark ? copy.text.themeLightTitle : copy.text.themeDarkTitle;
+  const label = isDark ? themeToggle.dataset.lightLabel : themeToggle.dataset.darkLabel;
+  const title = isDark ? themeToggle.dataset.lightTitle : themeToggle.dataset.darkTitle;
+  themeToggle.setAttribute('aria-label', label == null ? '' : label);
+  themeToggle.dataset.tooltip = title == null ? '' : title;
 }
 
 function currentTheme(): Theme {
