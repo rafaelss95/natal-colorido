@@ -1,5 +1,8 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import {
+  generatedAttributeProblems,
   GeneratedOutput,
   generatedCommand,
   generatedFiles,
@@ -119,4 +122,12 @@ test('the saved file keeps a short list of files on one line, as the formatter d
   expect(text).toContain('    "files": ["book/art/"],\n');
   expect(text).toContain('    "files": [\n      "public/videos/clip-0.mp4",\n');
   expect(JSON.parse(text)).toHaveProperty('video.command', 'npm run record:video');
+});
+
+test('git marks every tracked generated file as generated and unmergeable', () => {
+  const gitAttributes = readFileSync(join(repositoryRoot(), '.gitattributes'), 'utf8');
+  expect(generatedAttributeProblems(gitAttributes)).toEqual([]);
+  expect(generatedAttributeProblems('* text=auto eol=lf\n')).toContain(
+    '.gitattributes does not mark src/assets/game/** as generated: add "src/assets/game/** -merge linguist-generated"',
+  );
 });

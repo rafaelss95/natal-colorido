@@ -68,7 +68,9 @@ The full book in `book/out/natal-colorido.pdf` goes to the checkout platform, an
 
 `generated-files.json` lists every generated output: the command that makes it, the files it makes, a digest of its inputs, and a digest of the files it made. Those files are never edited by hand. Each generator writes its entry: `npm run book:draw` when it draws every page, `npm run book:build`, `npm run book:gift`, and `npm run record:video`.
 
-`npm run check:generated`, which runs in `npm run check` and in CI, computes both digests again and fails with the command to run when an input changed after its output was made, or when a generated file changed without its command. `source/generated-files.ts` lists the inputs and the files of each output.
+`.gitattributes` marks every tracked generated file, `generated-files.json`, and the screenshots of the browser tests with `linguist-generated`, so GitHub folds them in a diff, and with `-merge`, so Git never mixes two versions of one. A conflict on them is solved by running the command again.
+
+`npm run check:generated`, which runs in `npm run check` and in CI, fails when a generated file is missing from `.gitattributes`. It also computes both digests again and fails with the command to run when an input changed after its output was made, or when a generated file changed without its command. `source/generated-files.ts` lists the inputs and the files of each output.
 
 The checkout link lives alone in `source/checkout-link.ts` and is never an input, so a new checkout link does not ask for a new video or a new book. The drawing step reads `book/drawing` and `book/originals`. The book and the Correio do Crispim read `book/art`, `book/build`, `book/originals`, the copy, the drawing list, and the video poster, and the Correio also reads the sprite code.
 

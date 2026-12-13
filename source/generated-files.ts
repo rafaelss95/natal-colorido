@@ -5,7 +5,9 @@ import { join } from 'node:path';
 import { GAME_PATH, NUMBERED_BOOK_PATH } from '#source/game-drawings';
 import { importedFiles } from '#source/import-graph';
 
+const GENERATED_ATTRIBUTES = '-merge linguist-generated';
 const SAVED_FILE_NAME = 'generated-files.json';
+const UNTRACKED_OUTPUT_FOLDER = 'book/out/';
 const MAXIMUM_LINE_CHARACTER_COUNT = 100;
 const bookInputPrefixes = [
   'book/art/',
@@ -78,6 +80,31 @@ export function inputPaths(
       !excludedInputPrefixes.some((prefix) => path.startsWith(prefix)) &&
       (imported.has(path) || prefixes.some((prefix) => path.startsWith(prefix))),
   );
+}
+
+export function generatedAttributeProblems(gitAttributesText: string): ReadonlyArray<string> {
+  const lines = new Set(gitAttributesText.split('\n'));
+  const problems: string[] = [];
+  for (const output of Object.values(GeneratedOutput)) {
+    for (const path of generatedFiles(output)) {
+      if (path.startsWith(UNTRACKED_OUTPUT_FOLDER)) {
+        continue;
+      }
+      const pattern = path.endsWith('/') ? `${path}**` : path;
+      const line = `${pattern} ${GENERATED_ATTRIBUTES}`;
+      if (lines.has(line)) {
+        continue;
+      }
+      problems.push(`.gitattributes does not mark ${pattern} as generated: add "${line}"`);
+    }
+  }
+  const savedFileLine = `${SAVED_FILE_NAME} ${GENERATED_ATTRIBUTES}`;
+  if (!lines.has(savedFileLine)) {
+    problems.push(
+      `.gitattributes does not mark ${SAVED_FILE_NAME} as generated: add "${savedFileLine}"`,
+    );
+  }
+  return problems;
 }
 
 export function generatedFiles(output: GeneratedOutput): ReadonlyArray<string> {
