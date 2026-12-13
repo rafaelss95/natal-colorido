@@ -50,7 +50,7 @@ export const copy = {
       'A gravação da navegação e o pixel de anúncios só começam se você aceitar.',
     cookieBannerText:
       'A medição de visitas não usa cookies e continua. A gravação da navegação e o pixel de anúncios só começam se você aceitar. Recusar não impede a compra. Você compra do mesmo jeito, com a mesma oferta.',
-    cookieBannerTitle: 'Cookies nesta loja',
+    cookieBannerTitle: 'Cookies de publicidade',
     cookieConfigureLabel: 'Configurar',
     cookieRefuseLabel: 'Recusar',
     countdownLabel: 'A oferta acaba em',
