@@ -1,14 +1,19 @@
 ---
 import type { ButtonTone } from '#source/button-tone';
 
-type Props = { href?: string; part?: string; tone: ButtonTone };
+type Props = {
+  href?: string;
+  isRaised?: boolean;
+  part?: string;
+  tone: ButtonTone;
+};
 
-const { href, part, tone } = Astro.props;
+const { href, isRaised = true, part, tone } = Astro.props;
 const Element = href == null ? 'button' : 'a';
 const elementAttributes = href == null ? { type: 'button' } : { href };
 ---
 <Element
-  class:list={['button', `button-${tone}`]}
+  class:list={['button', `button-${tone}`, { 'button-flat': !isRaised }]}
   data-part={part}
   data-press="own"
   {...elementAttributes}
@@ -38,6 +43,10 @@ const elementAttributes = href == null ? { type: 'button' } : { href };
     color: var(--paper-white);
   }
 
+  .button-flat {
+    box-shadow: var(--button-ring);
+  }
+
   .button-primary {
     --button-edge: var(--pine-dark);
     --button-ring: 0 0 transparent;
@@ -52,14 +61,14 @@ const elementAttributes = href == null ? { type: 'button' } : { href };
     color: var(--pine-ink);
   }
 
-  .button:active {
+  .button:not(.button-flat):active {
     box-shadow:
       var(--button-ring),
       0 0.1875rem 0 0 var(--button-edge);
     transform: translateY(0.1875rem);
   }
 
-  .button:hover:not(:active) {
+  .button:not(.button-flat):hover:not(:active) {
     @media (hover: hover) {
       box-shadow:
         var(--button-ring),
@@ -74,7 +83,7 @@ const elementAttributes = href == null ? { type: 'button' } : { href };
     }
   }
 
-  .button:not(:active, :hover) {
+  .button:not(.button-flat, :active, :hover) {
     box-shadow:
       var(--button-ring),
       0 0.375rem 0 0 var(--button-edge);
