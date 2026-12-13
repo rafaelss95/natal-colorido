@@ -285,7 +285,7 @@ export const copy = {
     pricePerPage: '({price} por desenho)',
     privacyBackLabel: 'Voltar para o livro',
     privacyDescription:
-      'Como o Natal Colorido trata seus dados: contagem de visitas sem cookies, compra por uma plataforma de pagamento parceira e contato por e-mail.',
+      'Como o Natal Colorido trata seus dados: medição de visitas sem cookies, pagamento e entrega por uma plataforma parceira e contato por e-mail.',
     privacyDeviceText:
       'O navegador guarda o tema que você escolheu, claro ou escuro, e se o aviso de saída já apareceu. Essas informações não saem do seu dispositivo.',
     privacyDeviceTitle: 'O que fica no seu dispositivo',
@@ -293,25 +293,26 @@ export const copy = {
       'Esta página explica quais dados o site do Natal Colorido usa e por quê. O site não tem cadastro nem formulário.',
     privacyLink: 'Política de privacidade',
     privacyLinksText:
-      'Os botões de compra informam à plataforma de pagamento que a pessoa veio do site e de qual anúncio ou campanha, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam.',
+      'Os botões de compra informam à plataforma de pagamento e entrega que a pessoa veio do site e de qual anúncio ou campanha, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam.',
     privacyLinksTitle: 'Origem das vendas',
-    privacyMetaText: 'PRIVACY_TEXT_PENDING',
-    privacyMetaTitle: 'Anúncio',
+    privacyMetaText:
+      'Um serviço de anúncios com pixel de terceiros registra a visita à loja. Esse registro pode usar um cookie. A compra continua sendo avisada pela plataforma de pagamento e entrega.',
+    privacyMetaTitle: 'Anúncios com pixel de terceiros',
     privacyPageTitle: 'Política de privacidade | Natal Colorido',
     privacyPurchaseText:
-      'A compra acontece numa plataforma de pagamento parceira, que trata nome, e-mail e pagamento conforme a política de privacidade dela. Ela nos repassa só o nome e o e-mail de quem compra, para entregar o livro e dar suporte.',
-    privacyPurchaseTitle: 'Compra e entrega',
+      'A compra acontece numa plataforma de pagamento e entrega, que trata nome, e-mail e pagamento conforme a política de privacidade dela. Ela nos repassa só o nome e o e-mail de quem compra, para entregar o livro e dar suporte.',
+    privacyPurchaseTitle: 'Pagamento e entrega',
     privacyRightsLead:
       'Pela Lei Geral de Proteção de Dados, você pode pedir acesso, correção ou exclusão dos seus dados. Escreva para',
     privacyRightsTitle: 'Seus direitos',
     privacySessionText:
-      'Usamos uma ferramenta de análise que grava como as pessoas navegam pelo site, como cliques, rolagem e telas vistas, sem identificar ninguém. Os campos digitados ficam ocultos, nada fica guardado no seu dispositivo e as gravações servem só para melhorar a página.',
-    privacySessionTitle: 'Gravação da navegação',
+      'Usamos uma ferramenta de análise e gravação de navegação. Ela grava cliques, rolagem e telas vistas, sem identificar ninguém. Os campos digitados ficam ocultos, nada fica guardado no seu dispositivo e as gravações servem só para melhorar a página.',
+    privacySessionTitle: 'Análise e gravação de navegação',
     privacyTitle: 'Política de privacidade',
     privacyUpdated: 'Atualizada em 12 de dezembro de 2026.',
     privacyVisitsText:
-      'Usamos uma ferramenta de estatística que não usa cookies e não identifica ninguém. Ela mostra só números somados, como páginas vistas, país e tipo de dispositivo.',
-    privacyVisitsTitle: 'Contagem de visitas',
+      'Usamos uma ferramenta de medição de visitas que não usa cookies e não identifica ninguém. Ela mostra só números somados, como páginas vistas, país e tipo de dispositivo.',
+    privacyVisitsTitle: 'Medição de visitas',
     sampleNote:
       'Você está vendo {sampleCount} dos {drawingCount} desenhos, em tamanho reduzido. Abra um desenho para ampliar. As cores do modo colorido são só ilustrativas.',
     samplesMoreCount: '+{count}',
