@@ -1,5 +1,6 @@
 ---
 import BuyButton from '#components/BuyButton.astro';
+import CookieBanner from '#components/CookieBanner.astro';
 import ExitOffer from '#components/ExitOffer.astro';
 import PageScrollIndicator from '#components/PageScrollIndicator.astro';
 import SiteFooter from '#components/SiteFooter.astro';
@@ -165,6 +166,7 @@ const navigationItems = [
     </main>
     <SiteFooter hasExitOffer />
   </div>
+  <CookieBanner hasAdPixel={pixelIdentifier != null} shouldPromptUntilChoice />
   <aside aria-label={copy.text.mobileBarLabel} class="mobile-bar">
     <BuyButton variant={ButtonVariant.BAR} />
   </aside>
@@ -184,7 +186,6 @@ const navigationItems = [
   import '#scripts/mobile-menu';
   import '#scripts/navigation';
   import '#scripts/reveal';
-  import '#scripts/session-replay';
 </script>
 <style>
   .header-actions {

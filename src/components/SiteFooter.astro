@@ -46,6 +46,9 @@ const footerSignatureText = formatCopyText(copy.text.footerSignature, {
         <a class="footer-link" href="/privacidade/">
           {copy.text.privacyLink}
         </a>
+        <button class="footer-link" data-part="cookie-settings" type="button">
+          {copy.text.cookieConfigureLabel}
+        </button>
       </nav>
     </div>
     <div class="footer-row">
@@ -71,9 +74,11 @@ const footerSignatureText = formatCopyText(copy.text.footerSignature, {
 
   .footer-link {
     align-items: center;
+    border: 0;
     display: inline-flex;
     font-size: 0.875rem;
     min-height: 1.5rem;
+    padding: 0;
     text-decoration: underline;
     text-underline-offset: 0.1875rem;
     transition: color 0.15s var(--ease-standard);

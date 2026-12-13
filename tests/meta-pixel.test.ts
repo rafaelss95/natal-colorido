@@ -1,5 +1,10 @@
 import { expect, test } from 'vitest';
 import {
+  CookieChoice,
+  cookieAcceptedEventName,
+  cookieChoiceStorageKey,
+} from '#source/cookie-consent';
+import {
   isMetaPixelEnabled,
   metaPixelEnvironmentFrom,
   metaPixelIdentifier,
@@ -33,4 +38,8 @@ test('the page view script reads a numeric id and ignores anything else', () => 
   expect(script).toContain(
     `fbq(${JSON.stringify(startCommand)},${JSON.stringify(sampleIdentifier)})`,
   );
+  expect(script).toContain(cookieChoiceStorageKey);
+  expect(script).toContain(CookieChoice.ACCEPTED);
+  expect(script).toContain(cookieAcceptedEventName);
+  expect(script).not.toContain(CookieChoice.REFUSED);
 });
