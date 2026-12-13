@@ -21,8 +21,9 @@ const { 'aria-labelledby': titleId, id, part, size } = Astro.props;
 </dialog>
 <style>
   .dialog {
+    --dialog-radius: 1.5rem;
     background-color: var(--card-background);
-    border-radius: 1.5rem;
+    border-radius: var(--dialog-radius);
     box-shadow: 0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 35%);
     color: var(--text);
     inset: 50% auto auto 50%;

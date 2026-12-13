@@ -8,7 +8,7 @@
       "src/assets/pages/",
       "src/assets/samples/"
     ],
-    "inputDigest": "2e492d10cb6e420374b8e12913cb742595441d36392a97ea80d253dfd7ca4e40",
+    "inputDigest": "315626cf3abfd0e83d801b5299e5080a588c4e4ff331c54428dce5ccda25603a",
     "outputDigest": "409b58f3746c2c3e19c0f3b93be67038f97a3134065f4f380259ca14959a7f44"
   },
   "drawing": {
@@ -20,13 +20,13 @@
   "gift": {
     "command": "npm run book:gift",
     "files": ["book/out/correio-do-crispim-cartao.png", "book/out/correio-do-crispim.pdf"],
-    "inputDigest": "4da0d1277b4d1f0988724a69ffbb824dd45b182fb03ad4d809feeb658f03528a",
+    "inputDigest": "5e60f459b7c93346b377bb7ac2efc7e60bcfb0f75b93ce19e3a0647014bce983",
     "outputDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "video": {
     "command": "npm run record:video",
     "files": ["public/videos/paint-by-number.mp4", "src/assets/videos/paint-by-number-poster.jpg"],
-    "inputDigest": "70e8d8e13546830a4e64fc0fdc4ff29b51dd19cb3abeaff9fe78abb00e70d0ae",
-    "outputDigest": "ccc14dae8f3a5c6db7f521e9cab15cd35ce9a6743ad59db4005ad78cc9daf6e1"
+    "inputDigest": "981c377493f3da845a6016a44705fc72ede6a46aee4dacf154d5dc614c5dd08e",
+    "outputDigest": "98eabcb97405d5ac660199d0e1657819c7c49bba7ae26b7f6339e2c610ea28ef"
   }
 }
