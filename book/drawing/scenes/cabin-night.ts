@@ -78,7 +78,7 @@ export function drawCabinNight(sprites: SpriteSource): Drawing {
   });
   lampPost(drawing, { baseY: 800, centerX: 600, height: 180 });
   fox(drawing, { baseY: 880, centerX: 110, size: 0.45 });
-  character(drawing, sprites(SpriteName.ALGODAO_05), { baseY: 890, centerX: 535, height: 155 });
+  character(drawing, sprites(SpriteName.ALGODAO_STAR), { baseY: 890, centerX: 535, height: 155 });
   for (const [centerX, centerY] of snowflakes) {
     snowflake(drawing, { centerX, centerY, size: 12, strokeWidth: 4 });
   }

@@ -43,7 +43,7 @@ test('asks for the name, the age, and a few short answers, with a box to draw', 
 
 test('prints in black and white with an original line pose of Crispim to paint', () => {
   const content = letterContent();
-  expect(letterPose).toMatch(/^crispim-0[234789]$/u);
+  expect(letterPose).toMatch(/^crispim\//u);
   expect(content).toContain(`src="file:///book/originals/sheet/${letterPose}.svg"`);
   expect(content).not.toContain('/work/poses/');
 });

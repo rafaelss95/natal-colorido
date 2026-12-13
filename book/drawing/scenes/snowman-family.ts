@@ -56,7 +56,7 @@ export function drawSnowmanFamily(sprites: SpriteSource): Drawing {
   fence(drawing, { baseY: 600, height: 80, left: 20, right: 700 });
   drawBirdhouse(drawing, 600, 640, 120);
   bird(drawing, { centerX: 568, centerY: 470, fill: Color.RED, shade: Color.RED_SHADE, size: 0.5 });
-  character(drawing, sprites(SpriteName.ALGODAO_01), { baseY: 820, centerX: 250, height: 480 });
+  character(drawing, sprites(SpriteName.ALGODAO_BIRD), { baseY: 820, centerX: 250, height: 480 });
   snowman(drawing, {
     baseY: 830,
     centerX: 470,

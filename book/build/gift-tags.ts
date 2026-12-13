@@ -29,15 +29,15 @@ const friendDrawingIds = [
   'gingerbread-house',
 ] as const;
 export const tagPoses = [
-  SpriteName.CRISPIM_02,
-  SpriteName.RUBI_02,
-  SpriteName.ALGODAO_01,
-  SpriteName.CRISPIM_07,
-  SpriteName.RUBI_05,
-  SpriteName.ALGODAO_02,
-  SpriteName.CRISPIM_09,
-  SpriteName.RUBI_06,
-  SpriteName.ALGODAO_05,
+  SpriteName.CRISPIM_WALKING_WITH_SACK,
+  SpriteName.RUBI_LEAPING,
+  SpriteName.ALGODAO_BIRD,
+  SpriteName.CRISPIM_RINGING_BELL,
+  SpriteName.RUBI_SNIFFING_STAR,
+  SpriteName.ALGODAO_ORNAMENT,
+  SpriteName.CRISPIM_SLEDDING,
+  SpriteName.RUBI_ORNAMENT,
+  SpriteName.ALGODAO_STAR,
 ] as const;
 export const giftTagCount = tagPoses.length + friendDrawingIds.length;
 

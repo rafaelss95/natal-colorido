@@ -40,7 +40,11 @@ export function drawSantaLetters(sprites: SpriteSource): Drawing {
   pine(drawing, { baseY: 520, centerX: 680, height: 320, width: 150 });
   ground(drawing, 540);
   drawMailbox(drawing);
-  character(drawing, sprites(SpriteName.CRISPIM_02), { baseY: 875, centerX: 490, height: 470 });
+  character(drawing, sprites(SpriteName.CRISPIM_WALKING_WITH_SACK), {
+    baseY: 875,
+    centerX: 490,
+    height: 470,
+  });
   for (const placement of groundLetters) {
     drawEnvelope(drawing, { ...placement, size: 0.7 });
   }

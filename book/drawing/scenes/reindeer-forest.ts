@@ -55,7 +55,11 @@ export function drawReindeerForest(sprites: SpriteSource): Drawing {
   ground(drawing, 520);
   lampPost(drawing, { baseY: 700, centerX: 610, height: 200 });
   drawMushroomLog(drawing, 40, 740, 170);
-  character(drawing, sprites(SpriteName.RUBI_05), { baseY: 830, centerX: 360, height: 360 });
+  character(drawing, sprites(SpriteName.RUBI_SNIFFING_STAR), {
+    baseY: 830,
+    centerX: 360,
+    height: 360,
+  });
   bunny(drawing, { baseY: 860, centerX: 130, size: 0.62 });
   bunny(drawing, { baseY: 870, centerX: 560, isFlipped: true, size: 0.5 });
   bird(drawing, {

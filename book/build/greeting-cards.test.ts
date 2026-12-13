@@ -18,14 +18,7 @@ const assets = {
   linePoseFolder: '/book/originals/sheet',
 } as const;
 const mainCharacters = ['algodao', 'crispim', 'rubi'] as const;
-const rejectedPoses = [
-  'crispim-01',
-  'crispim-03',
-  'crispim-04',
-  'crispim-05',
-  'crispim-06',
-  'rubi-08',
-] as const;
+const workshopPose = 'kneeling-with-gift';
 
 function allCards(): ReadonlyArray<CardSummary> {
   return greetingCardPages(assets).flatMap(({ content }) => cardSummaries(content));
@@ -80,9 +73,9 @@ function drawingLevel(source: string): string {
 
 function isApprovedLineArt(source: string): boolean {
   const isLineArt =
-    /^file:\/\/\/book\/(?:originals\/sheet\/[a-z]+-\d{2}|art\/[a-z-]+)\.svg$/u.test(source) &&
+    /^file:\/\/\/book\/(?:originals\/sheet\/[a-z]+\/[a-z-]+|art\/[a-z-]+)\.svg$/u.test(source) &&
     !source.endsWith('-color.svg');
-  return isLineArt && !rejectedPoses.some((pose) => source.endsWith(`/${pose}.svg`));
+  return isLineArt && !source.endsWith(`${workshopPose}.svg`);
 }
 
 test('lays out sixteen cards, four on each page', () => {

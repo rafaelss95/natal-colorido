@@ -13,9 +13,9 @@ const CARD_HEIGHT_IN_PIXELS = 750;
 const CARD_WIDTH_IN_PIXELS = 600;
 const IMAGE_WIDTH_IN_PIXELS = 1080;
 const cardPoses = [
-  { className: 'card-pose-side', name: SpriteName.RUBI_01 },
-  { className: 'card-pose-center', name: SpriteName.CRISPIM_07 },
-  { className: 'card-pose-side', name: SpriteName.ALGODAO_03 },
+  { className: 'card-pose-side', name: SpriteName.RUBI_SITTING },
+  { className: 'card-pose-center', name: SpriteName.CRISPIM_RINGING_BELL },
+  { className: 'card-pose-side', name: SpriteName.ALGODAO_GIFT },
 ] as const;
 const cardStars = [
   { column: 62, radius: 12, row: 72 },

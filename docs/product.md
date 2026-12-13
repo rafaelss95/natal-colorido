@@ -14,7 +14,7 @@ Parents and relatives of children from 2 to 8 who want a cheap activity for the 
 
 ## Product
 
-- 48 coloring pages in one PDF, sized for A4 paper, with an Advent calendar, an artist certificate, and every page already colored as ideas
+- 48 drawings to paint in one PDF, sized for A4 paper, with an Advent calendar, an artist certificate, and every page already colored as ideas
 - Bonus: the same pages numbered for color by number, as a PDF to print and as a game in the browser, both at a hidden address printed in the numbered PDF
 - The child colors on paper from any printer, or on a tablet or phone in a drawing app
 - Three recurring characters: Santa (Crispim), the reindeer (Rubi), and the snowman
@@ -28,13 +28,17 @@ Parents and relatives of children from 2 to 8 who want a cheap activity for the 
 The sections run in this order.
 
 1. Hero with the title, the price, and the buy button
-2. Pages, a grid of three marked samples with zoom, a switch between line art and colored pages, and a card with the remaining page count and a buy button
+2. Drawings, a grid of three marked samples with zoom, a switch between line art and colored pages, and a card with the remaining drawing count and a buy button
 3. Advent grid, one drawing a day for the 24 days of December
 4. Who it is for
 5. Offer with the details, the price, the buy button, and the guarantee and delivery notes
 6. How it works, from buying to coloring
-7. Questions about format, delivery, printing, tablets, apps, page count, access time, price, and the guarantee
+7. Questions about format, delivery, printing, tablets, apps, what comes in the book, access time, price, and the guarantee
 8. Final call with the countdown to Christmas, the buy button, and a link to share the site on WhatsApp
+
+## Words
+
+The site counts the book in drawings, not in pages, since the PDF also holds the Advent calendar and the certificate. What the child does uses the verb pintar, as in pinte and pintado. The verb colorir appears only in the product category, livro de colorir, which is the term people search for. The word colorido is the brand name and also names the colored version of the samples.
 
 ## Requirements
 

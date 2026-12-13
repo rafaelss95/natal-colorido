@@ -19,9 +19,9 @@ const SEAL_STAR_ROW_IN_PIXELS = 110;
 const SEAL_WAVE_IN_PIXELS = 4;
 const STRAIGHT_ANGLE_IN_DEGREES = 180;
 const certificateCast = [
-  { className: 'certificate-pose-side', name: SpriteName.RUBI_02 },
-  { className: 'certificate-pose-center', name: SpriteName.CRISPIM_07 },
-  { className: 'certificate-pose-side', name: SpriteName.ALGODAO_05 },
+  { className: 'certificate-pose-side', name: SpriteName.RUBI_LEAPING },
+  { className: 'certificate-pose-center', name: SpriteName.CRISPIM_RINGING_BELL },
+  { className: 'certificate-pose-side', name: SpriteName.ALGODAO_STAR },
 ] as const;
 export const certificatePoses = certificateCast.map(({ name }) => name);
 

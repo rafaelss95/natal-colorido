@@ -1,6 +1,6 @@
 # Natal Colorido
 
-A one-page store for a printable Christmas coloring book for children. It is built with Astro, served by Cloudflare Workers, and sells through Kiwify. The checkout link lives in `ebook.checkoutUrl` in `source/ebook.ts`, so changing platforms means changing that link and this sentence.
+A one-page store for a printable Christmas coloring book for children. It is built with Astro, served by Cloudflare Workers, and sells through Kiwify. The checkout link lives in `source/checkout-link.ts`, so changing platforms means changing that link and this sentence.
 
 ## Start
 
@@ -16,12 +16,13 @@ Node comes from `.node-version`. `npm ci` installs the pinned tools, and `pre-co
 
 <!-- sort:docs -->
 
+- [Architecture](docs/architecture.md) says what each folder, layout, shared component, script, and global style sheet does
 - [Artwork](docs/artwork.md) explains where the book sources live, how the book routine runs, and which copies the site uses
 - [Coding standards](docs/coding-standards.md) hold the rules every change follows, so read them before changing anything
 - [Conversion](docs/conversion.md) explains how visits and sales are linked
 - [Deploy](docs/deploy.md) covers Workers Builds, Previews, and the share preview
 - [Lint exceptions](docs/lint-exceptions.md) list each disabled lint rule and why
 - [Product requirements](docs/product.md) say what the site sells, to whom, and how success is measured
-- [Testing](docs/testing.md) explains the checks, the browser tests, and the screenshots
+- [Testing](docs/testing.md) explains the checks, what each one enforces, the browser tests, and the screenshots
 
 <!-- /sort:docs -->

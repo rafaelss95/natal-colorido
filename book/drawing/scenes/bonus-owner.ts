@@ -64,8 +64,12 @@ export function drawBonusOwner(sprites: SpriteSource): Drawing {
     'M38 830C140 806 260 820 360 836C470 852 580 818 682 826L682 950C682 968 670 980 652 980L68 980C50 980 38 968 38 950Z',
     { colorWidth: 5, fill: Color.WHITE, lineWidth: 4.5, stroke: Color.SNOW_EDGE },
   );
-  character(drawing, sprites(SpriteName.CRISPIM_07), { baseY: 960, centerX: 160, height: 250 });
-  character(drawing, sprites(SpriteName.RUBI_01), { baseY: 960, centerX: 360, height: 240 });
+  character(drawing, sprites(SpriteName.CRISPIM_RINGING_BELL), {
+    baseY: 960,
+    centerX: 160,
+    height: 250,
+  });
+  character(drawing, sprites(SpriteName.RUBI_SITTING), { baseY: 960, centerX: 360, height: 240 });
   character(drawing, sprites(SpriteName.ALGODAO), { baseY: 970, centerX: 560, height: 507 * 0.42 });
   for (const present of presents) {
     gift(drawing, present);

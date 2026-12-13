@@ -4,7 +4,7 @@ The repository is private and holds the whole book: the drawing sources, the rou
 
 ## Sources
 
-- `book/originals` holds the hand-made characters, the character sheet poses, and the base pages that the enriched pages build on
+- `book/originals` holds the hand-made characters, the base pages that the enriched pages build on, and in `sheet` the character sheet poses, one folder per character, each file named after what the character does
 - `book/art` holds every page of the book as line art and as a colored version, in SVG. The drawing routine writes the scenes here, and the hand-made pages sit next to them. The book takes the paint by number poster from `src/assets/videos`, so the picture exists once
 - `book/drawing` draws the scenes, the bonus pages, and the enriched pages, and keeps the character sprites in `book/out/sprites`. An enriched page can hide part of its base page with `hiddenArea`, so a character drawn off model gives way to a pose from the character sheet. It can also repaint areas of the color version with `recolor`, which fills the areas and draws the outlines of the base page on top again, so a prop of a hand-made page takes the colors of the character sheet
 - `book/build` reads `book/art` and writes everything else to `book/out`, which Git ignores
@@ -29,7 +29,7 @@ Every piece sits inside the print margins, and the pieces to cut have a light da
 
 The certificate has a candy cane frame, a seal, and the printed signature of Crispim, so it reads apart from the artist certificate of the book.
 
-The kit draws only the existing art, so the characters match the book. It never draws a new pose or mirrors one, and it leaves out `crispim-03`, which only the workshop page of the book uses. The poses the owner set aside, `crispim-01`, `crispim-04`, `crispim-05`, `crispim-06`, and `rubi-08`, are no longer in `book/originals/sheet`, and the kit tests still check that none of them shows up.
+The kit draws only the existing art, so the characters match the book. It never draws a new pose or mirrors one, and it leaves out the pose that only the workshop page of the book uses.
 
 The reply, the certificate, the gift card, the tags, and the top of the first page take the colored character poses from the sprites in `book/out/sprites`, which the drawing step builds from `book/originals/sheet`. The kit step builds a missing sprite itself, which needs `rsvg-convert`.
 

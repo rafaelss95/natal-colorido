@@ -76,7 +76,7 @@ export function drawRooftops(sprites: SpriteSource): Drawing {
   cloud(drawing, { centerX: 110, centerY: 120, width: 130 });
   cloud(drawing, { centerX: 580, centerY: 330, width: 150 });
   drawing.shape(rectangle(chimney, 0.03), { colorWidth: 5, fill: Color.BRICK, lineWidth: 4.5 });
-  character(drawing, sprites(SpriteName.CRISPIM_02), {
+  character(drawing, sprites(SpriteName.CRISPIM_WALKING_WITH_SACK), {
     baseY: 590,
     centerX: 414,
     clip: aboveChimney,

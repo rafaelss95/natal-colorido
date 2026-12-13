@@ -20,6 +20,8 @@ test('frames a colored pose with its bounds and names its clip path', () => {
 });
 
 test('links colored poses from the work folder and line poses from the originals', () => {
-  expect(colorPoseUrl(assets, SpriteName.RUBI_01)).toBe('file:///work/poses/rubi-01.svg');
-  expect(linePoseUrl(assets, 'crispim-07')).toBe('file:///book/originals/sheet/crispim-07.svg');
+  expect(colorPoseUrl(assets, SpriteName.RUBI_SITTING)).toBe('file:///work/poses/rubi-sitting.svg');
+  expect(linePoseUrl(assets, 'crispim/ringing-bell')).toBe(
+    'file:///book/originals/sheet/crispim/ringing-bell.svg',
+  );
 });

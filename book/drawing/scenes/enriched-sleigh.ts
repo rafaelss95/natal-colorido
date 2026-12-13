@@ -74,7 +74,7 @@ export function drawEnrichedSleigh(sprites: SpriteSource, original: PageText): P
   moon(front, { centerX: 648, centerY: 78, radius: 40 });
   skySprinkle(front, skyPoints, 211);
   reins(front, { clip: reinsClip, innerWidth: 8, outerWidth: 20, path: reinsPath });
-  character(front, sprites(SpriteName.RUBI_02), { baseY: 700, centerX: 258, height: 320 });
+  character(front, sprites(SpriteName.RUBI_LEAPING), { baseY: 700, centerX: 258, height: 320 });
   return enrichedPage({
     behind,
     front,

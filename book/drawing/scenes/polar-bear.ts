@@ -75,7 +75,7 @@ export function drawPolarBear(sprites: SpriteSource): Drawing {
   bunny(drawing, { baseY: 850, centerX: 120, size: 0.55 });
   bunny(drawing, { baseY: 870, centerX: 230, fill: Color.TAN, shade: Color.TAN_SHADE, size: 0.45 });
   drawing.group({ left: 600, scale: 0.5, top: 860 }, () => {
-    character(drawing, sprites(SpriteName.ALGODAO_07), { baseY: 0, centerX: 0, height: 500 });
+    character(drawing, sprites(SpriteName.ALGODAO_DRUM), { baseY: 0, centerX: 0, height: 500 });
   });
   for (const [centerX, centerY] of snowflakes) {
     snowflake(drawing, { centerX, centerY, size: 12, strokeWidth: 4 });

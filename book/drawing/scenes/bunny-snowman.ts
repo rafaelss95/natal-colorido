@@ -51,7 +51,11 @@ export function drawBunnySnowman(sprites: SpriteSource): Drawing {
     pine(drawing, tree);
   }
   ground(drawing, 500);
-  character(drawing, sprites(SpriteName.ALGODAO_08), { baseY: 800, centerX: 380, height: 400 });
+  character(drawing, sprites(SpriteName.ALGODAO_TIPPING_HAT), {
+    baseY: 800,
+    centerX: 380,
+    height: 400,
+  });
   bunny(drawing, { baseY: 820, centerX: 170, size: 0.75 });
   bunny(drawing, {
     baseY: 830,

@@ -64,9 +64,9 @@ test('stays apart from the artist certificate of the book', () => {
 test('shows Crispim between Rubi and Algodao in color', () => {
   const content = certificateContent();
   expect(certificatePoses).toEqual([
-    SpriteName.RUBI_02,
-    SpriteName.CRISPIM_07,
-    SpriteName.ALGODAO_05,
+    SpriteName.RUBI_LEAPING,
+    SpriteName.CRISPIM_RINGING_BELL,
+    SpriteName.ALGODAO_STAR,
   ]);
   for (const name of certificatePoses) {
     expect(content).toContain(`src="file:///work/poses/${name}.svg"`);

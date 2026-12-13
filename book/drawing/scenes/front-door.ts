@@ -73,7 +73,7 @@ export function drawFrontDoor(sprites: SpriteSource): Drawing {
     shades: [{ fill: Color.BRICK_SHADE, path: 'M650 780L710 780L710 890L650 890Z' }],
   });
   pine(drawing, { baseY: 790, centerX: 630, height: 230, width: 110 });
-  character(drawing, sprites(SpriteName.ALGODAO_03), { baseY: 884, centerX: 58, height: 185 });
+  character(drawing, sprites(SpriteName.ALGODAO_GIFT), { baseY: 884, centerX: 58, height: 185 });
   holly(drawing, { centerX: 620, centerY: 820, size: 0.7 });
   return drawing;
 }

@@ -71,7 +71,11 @@ export function drawWorkshop(sprites: SpriteSource): Drawing {
       lineWidth: 3.5,
     });
   }
-  character(drawing, sprites(SpriteName.CRISPIM_03), { baseY: 850, centerX: 250, height: 420 });
+  character(drawing, sprites(SpriteName.CRISPIM_KNEELING_WITH_GIFT), {
+    baseY: 850,
+    centerX: 250,
+    height: 420,
+  });
   drawBench(drawing);
   for (const { paletteIndex, ...present } of floorGifts) {
     wrappedGift(drawing, {

@@ -14,9 +14,9 @@ import { bookCopy } from '#source/copy';
 
 const GOOD_DEED_EXTRA_LINE_COUNT = 2;
 const replyCast = [
-  { className: 'reply-pose-top', name: SpriteName.ALGODAO_04 },
-  { className: 'reply-pose-friend', name: SpriteName.RUBI_01 },
-  { className: 'reply-pose-crispim', name: SpriteName.CRISPIM_02 },
+  { className: 'reply-pose-top', name: SpriteName.ALGODAO_JUGGLING },
+  { className: 'reply-pose-friend', name: SpriteName.RUBI_SITTING },
+  { className: 'reply-pose-crispim', name: SpriteName.CRISPIM_WALKING_WITH_SACK },
 ] as const;
 const replyStars = [
   { column: 14, radius: 3.2, row: 16 },

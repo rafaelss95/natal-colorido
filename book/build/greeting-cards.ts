@@ -83,13 +83,13 @@ const greetingCards = [
     level: DrawingLevel.DETAILED,
   },
   {
-    art: linePoseArt('crispim-07'),
+    art: linePoseArt('crispim/ringing-bell'),
     characters: [CardCharacter.CRISPIM],
     greeting: bookCopy.text.crispimMailGreetingHoHoHo,
     level: DrawingLevel.SIMPLE,
   },
   {
-    art: linePoseArt('rubi-01'),
+    art: linePoseArt('rubi/sitting'),
     characters: [CardCharacter.RUBI],
     greeting: bookCopy.text.crispimMailGreetingLove,
     level: DrawingLevel.SIMPLE,
@@ -131,13 +131,13 @@ const greetingCards = [
     level: DrawingLevel.DETAILED,
   },
   {
-    art: linePoseArt('algodao-09'),
+    art: linePoseArt('algodao/candy-cane'),
     characters: [CardCharacter.ALGODAO],
     greeting: bookCopy.text.crispimMailGreetingSweet,
     level: DrawingLevel.SIMPLE,
   },
   {
-    art: linePoseArt('crispim-09'),
+    art: linePoseArt('crispim/sledding'),
     characters: [CardCharacter.CRISPIM],
     greeting: bookCopy.text.crispimMailGreetingMagic,
     level: DrawingLevel.SIMPLE,
@@ -155,13 +155,13 @@ const greetingCards = [
     level: DrawingLevel.DETAILED,
   },
   {
-    art: linePoseArt('algodao-04'),
+    art: linePoseArt('algodao/juggling'),
     characters: [CardCharacter.ALGODAO],
     greeting: bookCopy.text.crispimMailGreetingJoy,
     level: DrawingLevel.SIMPLE,
   },
   {
-    art: linePoseArt('rubi-07'),
+    art: linePoseArt('rubi/sleeping'),
     characters: [CardCharacter.RUBI],
     greeting: bookCopy.text.crispimMailGreetingDreams,
     level: DrawingLevel.SIMPLE,

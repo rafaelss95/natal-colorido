@@ -11,7 +11,7 @@ const letterPrompts = [
   { extraLineCount: 0, label: bookCopy.text.crispimMailLetterLearned },
   { extraLineCount: 1, label: bookCopy.text.crispimMailLetterWish },
 ] as const;
-export const letterPose = 'crispim-07';
+export const letterPose = 'crispim/ringing-bell';
 
 export function letterToCrispimPages(assets: CrispimMailAssets): ReadonlyArray<KitPage> {
   const crispimMailLetterGreetingHtml = escapeHtml(bookCopy.text.crispimMailLetterGreeting);

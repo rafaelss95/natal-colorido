@@ -51,8 +51,12 @@ export function drawTreeFriends(sprites: SpriteSource): Drawing {
   for (const { paletteIndex, ...present } of presents) {
     wrappedGift(drawing, { ...present, ...itemAt(palette, paletteIndex), seed: paletteIndex });
   }
-  character(drawing, sprites(SpriteName.RUBI_04), { baseY: 885, centerX: 128, height: 314 });
-  character(drawing, sprites(SpriteName.ALGODAO_02), { baseY: 890, centerX: 565, height: 300 });
+  character(drawing, sprites(SpriteName.RUBI_PRANCING), { baseY: 885, centerX: 128, height: 314 });
+  character(drawing, sprites(SpriteName.ALGODAO_ORNAMENT), {
+    baseY: 890,
+    centerX: 565,
+    height: 300,
+  });
   candyCane(drawing, { bottom: 880, isFlipped: true, left: 470, top: 760 });
   bunny(drawing, { baseY: 890, centerX: 360, size: 0.4 });
   for (const [centerX, centerY] of snowflakes) {

@@ -39,7 +39,11 @@ export function drawBonusCertificate(sprites: SpriteSource): Drawing {
   for (const [centerX, centerY] of sparkles) {
     sparkleStar(drawing, { centerX, centerY, size: 15 });
   }
-  character(drawing, sprites(SpriteName.CRISPIM_08), { baseY: 812, centerX: 610, height: 150 });
+  character(drawing, sprites(SpriteName.CRISPIM_PACKING_SACK), {
+    baseY: 812,
+    centerX: 610,
+    height: 150,
+  });
   bell(drawing, { angle: -15, centerX: 150, centerY: 770, size: 0.5 });
   return drawing;
 }

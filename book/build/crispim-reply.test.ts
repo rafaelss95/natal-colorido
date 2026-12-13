@@ -45,7 +45,11 @@ test('greets the child by a name the parent writes and leaves two blanks to comp
 
 test('shows Crispim, Rubi, and Algodao in color', () => {
   const content = replyContent();
-  expect(replyPoses).toEqual([SpriteName.ALGODAO_04, SpriteName.RUBI_01, SpriteName.CRISPIM_02]);
+  expect(replyPoses).toEqual([
+    SpriteName.ALGODAO_JUGGLING,
+    SpriteName.RUBI_SITTING,
+    SpriteName.CRISPIM_WALKING_WITH_SACK,
+  ]);
   for (const name of replyPoses) {
     expect(content).toContain(`src="file:///work/poses/${name}.svg"`);
   }

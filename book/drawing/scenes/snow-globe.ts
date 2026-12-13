@@ -74,7 +74,11 @@ export function drawSnowGlobe(sprites: SpriteSource): Drawing {
   });
   pine(drawing, { baseY: 580, centerX: 170, height: 200, width: 90 });
   pine(drawing, { baseY: 580, centerX: 560, height: 220, width: 100 });
-  character(drawing, sprites(SpriteName.ALGODAO_04), { baseY: 650, centerX: 470, height: 145 });
+  character(drawing, sprites(SpriteName.ALGODAO_JUGGLING), {
+    baseY: 650,
+    centerX: 470,
+    height: 145,
+  });
   bunny(drawing, { baseY: 660, centerX: 220, size: 0.3 });
   for (const [centerX, centerY] of flakes) {
     snowflake(drawing, { centerX, centerY, size: 12, strokeWidth: 4 });

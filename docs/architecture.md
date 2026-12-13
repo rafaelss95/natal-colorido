@@ -1,0 +1,81 @@
+# Architecture
+
+The site is an Astro app that builds static pages, served by Cloudflare Workers as [Deploy](deploy.md) explains. The Node version lives in `.node-version`. The book that the site sells is built in the same repository, as [Artwork](artwork.md) explains.
+
+## Folders
+
+- `book` holds the book sources and the routines that draw the scenes and build the PDFs
+- `public` holds the files served as they are, such as the paint by number video, the numbered PDF, and the security headers
+- `scripts` holds the commands behind `npm run`, such as the checks and the video recording
+- `source` holds the TypeScript that the site, the book, and the checks share, such as the visitor copy, the book facts, and the worker. The project checks live in `source/checks`
+- `src/assets` holds the photos, the pages, the samples, the video poster, and the game drawings
+- `src/components` holds the pieces that more than one page or section uses
+- `src/layouts` holds the page shells
+- `src/pages` holds the routes, named in Portuguese
+- `src/scripts` holds the browser scripts
+- `src/sections` holds the sections of the store page
+- `src/styles` holds the global styles
+- `tests` holds the Vitest tests, and `tests/browser` holds the Playwright tests
+
+## Layouts
+
+Both pages build on `BaseLayout.astro`, which holds the document head, the fonts, the theme script, the `.store` shell, and the scripts every page needs: the game shortcut, the press spring, and the theme.
+
+- `GameLayout.astro` adds the game script and wraps the game screens in the main landmark. The game shows the shared footer at the end of the drawing list
+- `StoreLayout.astro` adds the navigation, the buy bar, the exit offer, and the scripts of the store page: lazy images, mobile menu, navigation, reveal, and session replay
+
+## Shared components
+
+- `Button.astro` for a raised button
+- `BuyButton.astro` for the checkout button
+- `CloseButton.astro` for the close button of a dialog
+- `Dialog.astro` for the dialog shell
+- `DrawingCard.astro` for a drawing with its caption, on the store and in the game
+- `LoopVideo.astro` for a silent video that loops while it is on screen, with its pause button and captions
+- `PageScrollIndicator.astro` for the scroll indicator of touch screens
+- `PaperCard.astro` for the paper surface under a drawing and under the book viewer, full bleed in both, so the drawing and the book reach the top and the sides of the card
+- `SegmentedControl.astro` for a choice between modes, tabs, or filters
+- `SiteFooter.astro` and `SiteHeader.astro` for the footer and the header of both pages
+- `SkipLink.astro` for the link that jumps to the main content of both pages
+
+## Scripts
+
+Each script in `src/scripts` handles one feature and is named after it, such as `faq.ts` or `loop-video.ts`. `elements.ts` holds the helpers they share.
+
+`press.ts` gives every button and link a short spring when it is pressed, by mouse, touch, or keyboard. A raised button that already sinks when pressed carries `data-press="own"`, so it keeps only its own press.
+
+`shortcuts.ts` runs an action when a word is typed on the page, such as `jogo` for the game and `oferta` for the exit offer.
+
+The mobile menu is a native popover, so the browser handles closing it with Escape or a tap outside.
+
+### Game
+
+The game scripts split by concern.
+
+- `game-canvas.ts` paints regions
+- `game-drawings.ts` runs the drawing list
+- `game-effects.ts` holds the celebrations
+- `game-painting.ts` runs a drawing
+- `game-storage.ts` saves progress
+- `game-swatch-tip.ts` names a color or tool under the mouse when its name is not on screen
+- `game-view.ts` handles zoom and gestures
+
+On wide screens in landscape the drawing sits in a card, with the toolbar on top and the colors at its side. `game-view.ts` places that card from the fitted size of the drawing.
+
+`src/assets/game-files.ts` finds the drawing files with `import.meta.glob`, so the page links each file and fetches it only when the drawing opens. `src/assets/game-data.ts` imports the data module of a drawing the same way.
+
+## Global styles
+
+`src/styles` holds one concern per file.
+
+- `animations.css` holds the shared reveal, fade, and hover animations
+- `breakpoints.css` names the breakpoints, `--touch-screen` for a screen driven by touch, and the two layouts of the drawing screen: `--card-layout` for wide screens in landscape and `--stacked-layout` for every other screen. The override check knows these two never overlap
+- `layout.css` holds the container, the section spacing, and `.page-scroller`, the scrolling area of both pages, whose scrollbar stops above the footer
+- `media.css` sizes page art
+- `reset.css` sets element defaults
+- `theme.css` holds the light and dark colors
+- `tokens.css` holds the design tokens
+
+`main.css` only imports these files, in alphabetical order. That order is safe because the files do not compete. Each one styles its own selectors, and the reset uses only element selectors, which any class outweighs.
+
+A touch screen draws its own scroll indicator over the page and ignores the margin of the scrollbar track, in Chrome on an iPhone as well. So on `--touch-screen` the scroller hides that indicator, and `PageScrollIndicator.astro` draws a thin one that fades in while the page scrolls and ends above the footer.

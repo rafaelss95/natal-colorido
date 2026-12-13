@@ -47,9 +47,9 @@ const levelItems = [
 ] as const;
 const useItems = [bookCopy.text.crispimMailUseLetter, bookCopy.text.crispimMailUseReply] as const;
 export const introPoses = [
-  SpriteName.RUBI_06,
-  SpriteName.CRISPIM_08,
-  SpriteName.ALGODAO_09,
+  SpriteName.RUBI_ORNAMENT,
+  SpriteName.CRISPIM_PACKING_SACK,
+  SpriteName.ALGODAO_CANDY_CANE,
 ] as const;
 
 export function crispimMailIntroSheet(assets: CrispimMailAssets): string {

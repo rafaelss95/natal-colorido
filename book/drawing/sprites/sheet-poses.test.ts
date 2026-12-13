@@ -28,13 +28,16 @@ function codeTexts(): ReadonlyArray<string> {
 function leftoverPoses(): ReadonlyArray<string> {
   const texts = codeTexts();
   const leftovers: string[] = [];
-  for (const fileName of readdirSync(sheetFolder)) {
-    const name = fileName.slice(0, -svgExtension.length);
-    const references = poseReferences(name);
+  for (const path of readdirSync(sheetFolder, { encoding: 'utf8', recursive: true })) {
+    if (!path.endsWith(svgExtension)) {
+      continue;
+    }
+    const pose = path.slice(0, -svgExtension.length);
+    const references = poseReferences(pose);
     if (texts.some((text) => references.some((reference) => text.includes(reference)))) {
       continue;
     }
-    leftovers.push(name);
+    leftovers.push(pose);
   }
   return leftovers;
 }
@@ -50,13 +53,14 @@ function missingSources(): ReadonlyArray<string> {
   return missing;
 }
 
-function poseReferences(name: string): ReadonlyArray<string> {
-  const entry = Object.entries(SpriteName).find(([, value]) => value === name);
+function poseReferences(pose: string): ReadonlyArray<string> {
+  const spriteName = pose.replaceAll('/', '-');
+  const entry = Object.entries(SpriteName).find(([, value]) => value === spriteName);
   if (entry == null) {
-    return [`'${name}'`];
+    return [`'${pose}'`];
   }
   const [key] = entry;
-  return [`'${name}'`, `SpriteName.${key}`];
+  return [`'${pose}'`, `SpriteName.${key}`];
 }
 
 test('every colored pose reads a file of the character sheet', () => {

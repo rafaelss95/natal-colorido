@@ -107,7 +107,7 @@ function drawStreet(drawing: Drawing, sprites: SpriteSource): void {
   }
   lampPost(drawing, { baseY: 780, centerX: 250, height: 190 });
   lampPost(drawing, { baseY: 780, centerX: 540, height: 190 });
-  character(drawing, sprites(SpriteName.ALGODAO_06), { baseY: 880, centerX: 120, height: 230 });
+  character(drawing, sprites(SpriteName.ALGODAO_BROOM), { baseY: 880, centerX: 120, height: 230 });
   bunny(drawing, { baseY: 870, centerX: 640, isFlipped: true, size: 0.45 });
   fence(drawing, { baseY: 870, height: 60, left: 560, right: 720, spacing: 50 });
   for (const [centerX, centerY] of snowflakes) {

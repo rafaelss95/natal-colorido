@@ -247,7 +247,11 @@ function drawYard(drawing: Drawing, sprites: SpriteSource): void {
   for (const tree of pines) {
     pine(drawing, tree);
   }
-  character(drawing, sprites(SpriteName.ALGODAO_09), { baseY: 890, centerX: 360, height: 205 });
+  character(drawing, sprites(SpriteName.ALGODAO_CANDY_CANE), {
+    baseY: 890,
+    centerX: 360,
+    height: 205,
+  });
   bunny(drawing, { baseY: 880, centerX: 240, size: 0.45 });
   bunny(drawing, {
     baseY: 880,
