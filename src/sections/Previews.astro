@@ -79,13 +79,13 @@ const samplePhotoSizing = {
             </p>
             <p class="sample-more-text">{copy.text.samplesMoreText}</p>
             <p class="sample-more-detail">{copy.text.samplesMoreDetail}</p>
-            <p class="sample-more-price">
-              {copy.text.samplesMorePriceLead}{' '}
-              <span class="nowrap">
-                <PhaseText texts={phaseTexts.price} />
-              </span>
-            </p>
           </div>
+          <p class="sample-more-price">
+            {copy.text.samplesMorePriceLead}{' '}
+            <span class="nowrap">
+              <PhaseText texts={phaseTexts.price} />
+            </span>
+          </p>
           <BuyButton
             isFlush
             variant={ButtonVariant.COMPACT}
@@ -192,6 +192,7 @@ const samplePhotoSizing = {
     color: color-mix(in oklab, var(--gold) 70%, var(--snow));
     font-size: 0.9375rem;
     font-weight: 700;
+    padding-inline: 0.75rem;
   }
 
   .sample-more-text {
