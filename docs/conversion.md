@@ -6,10 +6,12 @@ The click ids let the Meta and Google pixels on the checkout credit the sale to 
 
 The Web Analytics site token lives in `source/web-analytics.ts`. In the Cloudflare dashboard, open Web Analytics, add the production domain `natalcolorido.com.br`, and copy the value of `token` from the snippet. The token is public, since every visitor's browser reads it. The beacon is added only when Workers Builds builds `main`, so local runs, tests, and Previews never count as visits.
 
+Leave the automatic setup of Web Analytics off for the zone. With it on, Cloudflare injects a second beacon with its own token into every page, so each visit is counted twice, in two Web Analytics sites.
+
 Visits that did not end in a sale are the Web Analytics visits minus the platform sales with `src=site` for the same dates. Web Analytics counts visits, not people, because it sets no cookie, so a person who comes back twice counts twice. Visitors who reach the checkout and leave without paying show up on the checkout platform, not in Web Analytics.
 
 PostHog records how visitors move through the page, with clicks, scrolling, and heatmaps, so a drop before the buy button can be watched instead of guessed. `source/session-replay.ts` holds the project key and the API host, and the recorder loads only when Workers Builds builds `main` and the key is set.
 
-It keeps its state in memory, so nothing is stored on the visitor's device, and typed fields stay masked. Cookieless mode is off on purpose, because the PostHog SDK refuses to record a session in that mode. When it is active, the privacy policy adds a topic that says so.
+It keeps its state in memory, so nothing is stored on the visitor's device, and typed fields stay masked. Surveys are off, since the site has none, so the browser skips their 53 KiB script. Cookieless mode is off on purpose, because the PostHog SDK refuses to record a session in that mode. When it is active, the privacy policy adds a topic that says so.
 
 To turn it on, create a PostHog project, enable session replay, turn on Discard client IP data under Settings, Privacy, and paste the project key into `source/session-replay.ts`. Use `https://eu.i.posthog.com` as the API host for an EU project.
