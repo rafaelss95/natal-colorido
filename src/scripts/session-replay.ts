@@ -15,6 +15,7 @@ async function startRecording(): Promise<void> {
   posthog.init(projectKey, {
     api_host: apiHost,
     defaults: '2026-08-30',
+    disable_surveys: true,
     persistence: 'memory',
     person_profiles: 'never',
   });
