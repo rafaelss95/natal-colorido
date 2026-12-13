@@ -67,8 +67,7 @@ const cardClasses = [
     text-align: center;
   }
 
-  .paper-card-caption:not(:last-child),
-  .paper-card-full-bleed .paper-card-caption {
+  .paper-card-caption:not(:last-child) {
     flex-grow: 1;
   }
 
@@ -88,7 +87,11 @@ const cardClasses = [
     overflow: hidden;
   }
 
-  .paper-card-full-bleed .paper-card-caption {
+  .paper-card-full-bleed .paper-card-caption:last-child {
+    padding: 1rem 0.75rem;
+  }
+
+  .paper-card-full-bleed .paper-card-caption:not(:last-child) {
     padding: 0.625rem 0.75rem;
   }
 
