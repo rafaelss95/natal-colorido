@@ -6,6 +6,7 @@ import DownloadIcon from '#components/icons/DownloadIcon.astro';
 import LinkIcon from '#components/icons/LinkIcon.astro';
 import PencilLineIcon from '#components/icons/PencilLineIcon.astro';
 import ShoppingBagIcon from '#components/icons/ShoppingBagIcon.astro';
+import PhaseContent from '#components/PhaseContent.astro';
 import PhaseText from '#components/PhaseText.astro';
 import Price from '#components/Price.astro';
 import SectionHeading from '#components/SectionHeading.astro';
@@ -17,7 +18,7 @@ import { PageImage } from '#source/ebook';
 import { FloatCardVariant } from '#source/float-card-variant';
 import { HeadingSize } from '#source/heading-size';
 import { IconSize } from '#source/icons';
-import { phaseTexts } from '#source/price-phase';
+import { offerPhases, phaseTexts } from '#source/price-phase';
 import { PriceSize } from '#source/price-size';
 import { starPath } from '#source/star-path';
 
@@ -94,11 +95,14 @@ const flowSteps = [
             <div class="final-deal">
               <p class="final-price-label">
                 <PhaseText texts={phaseTexts.offerLabel} />
+                <PhaseContent phases={offerPhases}>
+                  <span aria-hidden="true" class="final-price-separator" />
+                </PhaseContent>
+                <PhaseContent phases={offerPhases}>
+                  <PhaseText texts={phaseTexts.priceNote} />
+                </PhaseContent>
               </p>
               <Price size={PriceSize.FINAL} />
-              <p class="final-price-note">
-                <PhaseText texts={phaseTexts.priceNote} />
-              </p>
             </div>
             <div class="final-buy">
               <BuyButton
@@ -374,13 +378,20 @@ const flowSteps = [
   }
 
   .final-price-label {
-    color: color-mix(in oklab, var(--snow) 70%, transparent);
-    font-size: 0.8125rem;
+    align-items: center;
+    color: color-mix(in oklab, var(--snow) 75%, transparent);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.875rem;
+    gap: 0.5rem;
   }
 
-  .final-price-note {
-    color: color-mix(in oklab, var(--snow) 75%, transparent);
-    font-size: 0.875rem;
+  .final-price-separator {
+    background-color: var(--gold);
+    border-radius: 624.9375rem;
+    display: block;
+    height: 0.25rem;
+    width: 0.25rem;
   }
 
   .final-star {

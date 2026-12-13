@@ -26,20 +26,21 @@ jobs:
           cache: npm
           node-version-file: .node-version
       - run: npm ci
-      - run: npm run lint
       - run: npm run check:dead-code
-      - run: npm run format:check
-      - run: npm run typecheck
-      - run: npm run check:sorted
-      - run: npm run check:line-endings
       - run: npm run check:generated
+      - run: npm run check:line-endings
+      - run: npm run check:sorted
       - run: npm run check:source
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run lint:styles
+      - run: npm run typecheck
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npm run check:built-assets
-      - run: npm run test:browser
       - run: npm run check:lighthouse
+      - run: npm run test:browser
       - if: failure()
         uses: actions/upload-artifact@v4
         with:

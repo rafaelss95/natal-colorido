@@ -50,7 +50,7 @@ test('a build outside production links to the game in the store footer', async (
 
 test('a build outside production links back home in the game footer', async ({ page }) => {
   await page.goto(GAME_PATH);
-  const footer = page.getByRole('contentinfo');
+  const footer = page.getByRole('navigation', { name: copy.text.footerNavigationLabel });
   await expect(footer.getByRole('link', { name: copy.text.footerHomeLink })).toHaveAttribute(
     'href',
     '/',

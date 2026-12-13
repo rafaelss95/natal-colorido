@@ -52,8 +52,15 @@ const units = [
       color-mix(in oklab, var(--cranberry) 25%, transparent);
     flex-wrap: wrap;
     gap: 0.5rem 1rem;
-    justify-content: space-between;
     padding: 0.5rem 0.875rem;
+
+    @media (--phone-screen) {
+      justify-content: center;
+    }
+
+    @media (--tablet-screen) {
+      justify-content: space-between;
+    }
   }
 
   .countdown-digit {
@@ -96,7 +103,10 @@ const units = [
 
   .countdown-units {
     display: flex;
+    flex: 1 1 auto;
     gap: 0.25rem;
+    justify-content: space-between;
+    max-width: 22rem;
   }
 
   .countdown:not([hidden]) {

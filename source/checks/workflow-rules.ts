@@ -2,6 +2,8 @@ import { isWorkflowFile } from '#source/checks/file-kinds';
 
 const draftCondition = 'github.event.pull_request.draft == false';
 const jobNamePattern = /^ {2}([a-z0-9-]+):\s*$/u;
+const runStepPattern = /^\s*- run: (npm run [\w:-]+|npm test)\s*$/u;
+const setupCommands = new Set<string>(['npm run build']);
 const pullRequestTypes = ['opened', 'ready_for_review', 'reopened', 'synchronize'] as const;
 
 export function workflowProblems(filePath: string, text: string): ReadonlyArray<string> {
@@ -19,10 +21,28 @@ export function workflowProblems(filePath: string, text: string): ReadonlyArray<
     problems.push(`${filePath} does not cancel the older run`);
   }
   for (const [name, body] of jobBodies(text)) {
+    problems.push(...unsortedStepProblems(filePath, name, body));
     if (body.includes(draftCondition)) {
       continue;
     }
     problems.push(`${filePath} job ${name} runs on a draft pull request`);
+  }
+  return problems;
+}
+
+function unsortedStepProblems(filePath: string, name: string, body: string): ReadonlyArray<string> {
+  const problems: string[] = [];
+  let group: string[] = [];
+  for (const line of [body.split('\n'), ['']].flat()) {
+    const [, command] = runStepPattern.exec(line) ?? [];
+    if (command != null && !setupCommands.has(command)) {
+      group.push(command);
+      continue;
+    }
+    if (group.join('\n') !== group.toSorted().join('\n')) {
+      problems.push(`${filePath} job ${name} runs ${group.join(', ')} out of alphabetical order`);
+    }
+    group = [];
   }
   return problems;
 }

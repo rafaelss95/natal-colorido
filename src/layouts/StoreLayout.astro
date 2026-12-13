@@ -4,6 +4,7 @@ import ExitOffer from '#components/ExitOffer.astro';
 import PageScrollIndicator from '#components/PageScrollIndicator.astro';
 import SiteFooter from '#components/SiteFooter.astro';
 import SiteHeader from '#components/SiteHeader.astro';
+import SkipLink from '#components/SkipLink.astro';
 import ThemeToggle from '#components/ThemeToggle.astro';
 import BaseLayout from '#layouts/BaseLayout.astro';
 import { ButtonVariant } from '#source/button-variant';
@@ -93,9 +94,7 @@ const navigationItems = [
     <script is:inline set:html={inlineScripts.enhancement} />
   </Fragment>
   <script is:inline set:html={inlineScripts.pricePhase} />
-  <a class="skip-link" href="#content">
-    {copy.text.skipLink}
-  </a>
+  <SkipLink />
   <SiteHeader logoHref="/">
     <nav aria-label={copy.text.navigationLabel} class="store-navigation">
       {navigationItems.map((item) => (
@@ -367,27 +366,6 @@ const navigationItems = [
     container-name: store;
     container-type: size;
     scroll-behavior: smooth;
-  }
-
-  .skip-link {
-    background-color: var(--cranberry);
-    border-radius: 0.75rem;
-    color: var(--paper-white);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    left: 1rem;
-    padding: 0.75rem 1rem;
-    position: absolute;
-    top: 0.75rem;
-    z-index: 40;
-  }
-
-  .skip-link:not(:focus) {
-    clip-path: inset(50%);
-    height: 0.0625rem;
-    overflow: hidden;
-    white-space: nowrap;
-    width: 0.0625rem;
   }
 
   .store-navigation {

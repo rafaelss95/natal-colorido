@@ -1,0 +1,28 @@
+---
+import { copy } from '#source/copy';
+---
+<a class="skip-link" href="#content">
+  {copy.text.skipLink}
+</a>
+<style>
+  .skip-link {
+    background-color: var(--cranberry);
+    border-radius: 0.75rem;
+    color: var(--paper-white);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    left: 1rem;
+    padding: 0.75rem 1rem;
+    position: absolute;
+    top: 0.75rem;
+    z-index: 40;
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+    height: 0.0625rem;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 0.0625rem;
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import SiteHeader from '#components/SiteHeader.astro';
+import SkipLink from '#components/SkipLink.astro';
 import ThemeToggle from '#components/ThemeToggle.astro';
 import BaseLayout from '#layouts/BaseLayout.astro';
 import { copy } from '#source/copy';
@@ -10,11 +11,22 @@ import { GAME_PATH } from '#source/game-drawings';
   title={copy.text.gamePageTitle}
 >
   <meta content="noindex, nofollow" name="robots" slot="head" />
+  <SkipLink />
   <SiteHeader logoHref={GAME_PATH}>
     <ThemeToggle />
   </SiteHeader>
-  <slot />
+  <main class="game-main" id="content" tabindex="-1">
+    <slot />
+  </main>
 </BaseLayout>
 <script>
   import '#scripts/game';
 </script>
+<style>
+  .game-main {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    min-height: 0;
+  }
+</style>

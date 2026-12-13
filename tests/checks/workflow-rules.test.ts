@@ -38,3 +38,41 @@ test('a pull request workflow skips drafts and cancels older runs', () => {
   expect(workflowProblems('ci.yml', 'on:\n  push:\n')).toEqual([]);
   expect(workflowProblems('notes.md', invalid)).toEqual([]);
 });
+
+test('the npm steps between two setup steps run in alphabetical order', () => {
+  const steps = [
+    'on:',
+    '  pull_request:',
+    '    types:',
+    '      - opened',
+    '      - synchronize',
+    '      - reopened',
+    '      - ready_for_review',
+    'concurrency:',
+    '  cancel-in-progress: true',
+    'jobs:',
+    '  check:',
+    '    if: github.event.pull_request.draft == false',
+    '    steps:',
+    '      - run: npm ci',
+    '      - run: npm run lint',
+    '      - run: npm run check:source',
+    '      - run: npm test',
+    '      - run: npm run build',
+    '      - run: npm run check:lighthouse',
+    '      - run: npm run test:browser',
+    '',
+  ].join('\n');
+  expect(workflowProblems('ci.yml', steps)).toEqual([
+    'ci.yml job check runs npm run lint, npm run check:source, npm test out of alphabetical order',
+  ]);
+  expect(
+    workflowProblems(
+      'ci.yml',
+      steps.replace(
+        'npm run lint\n      - run: npm run check:source',
+        'npm run check:source\n      - run: npm run lint',
+      ),
+    ),
+  ).toEqual([]);
+});
