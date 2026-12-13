@@ -3,6 +3,10 @@ import ArrowLeftIcon from '#components/icons/ArrowLeftIcon.astro';
 import { copy } from '#source/copy';
 import { ebook } from '#source/ebook';
 import { IconSize } from '#source/icons';
+import {
+  isMetaPixelEnabled,
+  metaPixelEnvironmentFrom,
+} from '#source/meta-pixel';
 import { isSessionReplayActive, sessionReplay } from '#source/session-replay';
 import { siteAddress } from '#source/site-address';
 import { isProductionBuild } from '#source/site-url';
@@ -18,16 +22,24 @@ const replayTopics = isSessionReplayActive(
       },
     ]
   : [];
+const metaTopics = isMetaPixelEnabled(
+  metaPixelEnvironmentFrom(process.env).flag,
+)
+  ? [{ text: copy.text.privacyMetaText, title: copy.text.privacyMetaTitle }]
+  : [];
 const topics = [
-  { text: copy.text.privacyVisitsText, title: copy.text.privacyVisitsTitle },
-  ...replayTopics,
-  { text: copy.text.privacyDeviceText, title: copy.text.privacyDeviceTitle },
-  {
-    text: copy.text.privacyPurchaseText,
-    title: copy.text.privacyPurchaseTitle,
-  },
-  { text: copy.text.privacyLinksText, title: copy.text.privacyLinksTitle },
-];
+  [{ text: copy.text.privacyVisitsText, title: copy.text.privacyVisitsTitle }],
+  replayTopics,
+  [{ text: copy.text.privacyDeviceText, title: copy.text.privacyDeviceTitle }],
+  [
+    {
+      text: copy.text.privacyPurchaseText,
+      title: copy.text.privacyPurchaseTitle,
+    },
+  ],
+  [{ text: copy.text.privacyLinksText, title: copy.text.privacyLinksTitle }],
+  metaTopics,
+].flat();
 ---
 <section class="section">
   <div class="container privacy">

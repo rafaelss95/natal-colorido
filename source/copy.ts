@@ -295,6 +295,8 @@ export const copy = {
     privacyLinksText:
       'Os botões de compra informam à plataforma de pagamento que a pessoa veio do site e de qual anúncio ou campanha, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam.',
     privacyLinksTitle: 'Origem das vendas',
+    privacyMetaText: 'PRIVACY_TEXT_PENDING',
+    privacyMetaTitle: 'Anúncio',
     privacyPageTitle: 'Política de privacidade | Natal Colorido',
     privacyPurchaseText:
       'A compra acontece numa plataforma de pagamento parceira, que trata nome, e-mail e pagamento conforme a política de privacidade dela. Ela nos repassa só o nome e o e-mail de quem compra, para entregar o livro e dar suporte.',
