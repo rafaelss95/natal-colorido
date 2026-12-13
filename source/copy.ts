@@ -46,9 +46,10 @@ export const copy = {
     colorYellow: 'amarelo',
     compareAtPrice: 'R$ 29,90',
     cookieAcceptLabel: 'Aceitar',
-    cookieBannerPixelText: 'O pixel de anúncios também só começa se você aceitar.',
+    cookieBannerPixelText:
+      'A gravação da navegação e o pixel de anúncios só começam se você aceitar.',
     cookieBannerText:
-      'A medição de visitas não usa cookies e continua. A gravação da navegação só começa se você aceitar.',
+      'A medição de visitas não usa cookies e continua. A gravação da navegação e o pixel de anúncios só começam se você aceitar. Recusar não impede a compra. Você compra do mesmo jeito, com a mesma oferta.',
     cookieBannerTitle: 'Cookies nesta loja',
     cookieConfigureLabel: 'Configurar',
     cookieRefuseLabel: 'Recusar',
