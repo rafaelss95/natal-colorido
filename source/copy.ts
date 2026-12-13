@@ -231,7 +231,7 @@ export const copy = {
     guaranteeNote: 'Garantia de 7 dias com devolução do seu dinheiro.',
     heroLead:
       'O PDF chega no seu e-mail em minutos. Pinte com Crispim, Rubi, Algodão e mais 16 amigos, no papel ou no tablet.',
-    heroSeeDrawings: 'Ver os desenhos',
+    heroSeeDrawings: 'Ver desenhos',
     heroTitle: '{count} desenhos de Natal para imprimir hoje e',
     heroTitleAccent: 'pintar em família',
     hoursUnit: 'horas',
