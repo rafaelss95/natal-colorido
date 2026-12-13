@@ -36,3 +36,13 @@ test('a component takes props that name the choice instead of a class', () => {
   ]);
   expect(componentPropProblems('button.ts', button)).toEqual([]);
 });
+
+test('a dynamic HTML tag chosen between two elements takes a class like any element', () => {
+  const text = [
+    '---',
+    "const Element = href == null ? 'button' : 'a';",
+    '---',
+    '<Element class:list={["button"]}>x</Element>',
+  ].join('\n');
+  expect(componentPropProblems('src/components/Button.astro', text)).toEqual([]);
+});

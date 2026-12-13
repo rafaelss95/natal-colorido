@@ -92,11 +92,74 @@ An internal `href` starts with `/`. External links stay absolute. A `#` in an in
 
 A disabled control uses `cursor: not-allowed` and explains why it is disabled through `aria-describedby`.
 
-## Style sheets
+## Components
 
 A component does not accept a `class` prop. It takes props that name the choice, such as `width={ButtonWidth.FULL}` or `isInline`, and sets its own classes from them. A parent that needs to place a component wraps it in its own element. The Astro `Image` component is the exception, because it renders a single `img`.
 
-A component keeps its own rules in its `<style>` block and imports its own behavior from `src/scripts` in a `<script>` block. Each script handles one feature, such as `faq.ts` or `book.ts`, and shared helpers live in `elements.ts`. Both pages build on `BaseLayout.astro`, which holds the document head, the fonts, the theme script, the `.store` shell, and the scripts every page needs, `game-shortcut.ts`, `press.ts`, and `theme.ts`. `shortcuts.ts` runs an action when a word is typed on the page, such as `jogo` for the game and `oferta` for the exit offer. `SiteHeader.astro` and `SiteFooter.astro` are the shared header and footer. Repeated UI has one component, and a section uses it instead of styling its own copy: `Button.astro` for a raised button, `BuyButton.astro` for the checkout button, `CloseButton.astro` for the close button of a dialog, `Dialog.astro` for the dialog shell, `DrawingCard.astro` for a drawing with its caption on the store and in the game, `LoopVideo.astro` for a silent video that loops while it is on screen, with its pause button and captions, run by `loop-video.ts`, `PaperCard.astro` for the paper surface under it and under the book viewer, full bleed in both, so the drawing and the book reach the top and the sides of the card, `SegmentedControl.astro` for a choice between modes, tabs, or filters, and `SkipLink.astro` for the link that jumps to the main content of both pages. `StoreLayout.astro` adds the navigation, the buy bar, the exit offer, and the scripts of the store page: lazy images, mobile menu, navigation, reveal, and session replay. `GameLayout.astro` adds the game script, and the game shows the shared footer at the end of the drawing list. The game scripts split by concern: `game-canvas.ts` paints regions, `game-view.ts` handles zoom and gestures, `game-painting.ts` runs a drawing, `game-drawings.ts` runs the drawing list, `game-effects.ts` holds the celebrations, `game-swatch-tip.ts` names a color or tool under the mouse when its name is not on screen, and `game-storage.ts` saves progress. On wide screens in landscape the drawing sits in a card, with the toolbar on top and the colors at its side, and `game-view.ts` places that card from the fitted size of the drawing. `src/assets/game-files.ts` finds the drawing files with `import.meta.glob`, so the page links each file and fetches it only when the drawing opens. `src/assets/game-data.ts` imports the data module of a drawing the same way, only when the drawing opens. An element made at runtime is cloned from a `<template>` in the component, so the scoped styles reach it. The mobile menu is a native popover, so the browser handles closing it with Escape or a tap outside. `press.ts` gives every button and link a short spring when it is pressed, by mouse, touch, or keyboard. A raised button that already sinks when pressed carries `data-press="own"`, so it keeps only its own press. Global styles live in `src/styles`, one concern per file: `reset.css` sets element defaults, `tokens.css` holds the design tokens, `theme.css` holds the light and dark colors, `layout.css` holds the container, the section spacing, and `.page-scroller`, the scrolling area of both pages, whose scrollbar stops above the footer. A touch screen draws its own scroll indicator over the page and ignores the margin of the scrollbar track, in Chrome on an iPhone as well, so on `--touch-screen` the scroller hides that indicator and `PageScrollIndicator.astro` draws a thin one that fades in while the page scrolls and ends above the footer, placed by `page-scroll-indicator.ts` from `source/scroll-thumb.ts`, `media.css` sizes page art, and `animations.css` holds the shared reveal, fade, and hover animations. `main.css` only imports these files, in alphabetical order. That order is safe because the files do not compete: each one styles its own selectors, and the reset uses only element selectors, which any class outweighs. A new global rule that would override a rule in another file belongs in that file instead. A global class never sets a property that a component sets on the same element: `scopedStyleStrategy: 'where'` gives a global class and a scoped class the same weight, so the CSS order would pick the winner, and that order changes when scripts or components change. So `.tooltip` leaves `position` to the element that carries it. `breakpoints.css` names the breakpoints, `--touch-screen` for a screen driven by touch, and the two layouts of the drawing screen: `--card-layout` for wide screens in landscape and `--stacked-layout` for every other screen. The override check knows these two never overlap. A color that changes with the theme is a token with its light value on `.store[data-theme="light"]` and its dark value on `.store[data-theme="dark"]` in `theme.css`, and a token that is the same in both themes sits on `.store`. Components use the token and do not add a dark theme rule.
+A component keeps its own rules in its `<style>` block and imports its own behavior from `src/scripts` in a `<script>` block. Each script handles one feature, such as `faq.ts` or `book.ts`, and shared helpers live in `elements.ts`. An element made at runtime is cloned from a `<template>` in the component, so the scoped styles reach it.
+
+Both pages build on `BaseLayout.astro`, which holds the document head, the fonts, the theme script, the `.store` shell, and the scripts every page needs: `game-shortcut.ts`, `press.ts`, and `theme.ts`.
+
+- `GameLayout.astro` adds the game script and wraps the game screens in the main landmark. The game shows the shared footer at the end of the drawing list
+- `StoreLayout.astro` adds the navigation, the buy bar, the exit offer, and the scripts of the store page: lazy images, mobile menu, navigation, reveal, and session replay
+
+`shortcuts.ts` runs an action when a word is typed on the page, such as `jogo` for the game and `oferta` for the exit offer.
+
+`press.ts` gives every button and link a short spring when it is pressed, by mouse, touch, or keyboard. A raised button that already sinks when pressed carries `data-press="own"`, so it keeps only its own press.
+
+The mobile menu is a native popover, so the browser handles closing it with Escape or a tap outside.
+
+### Shared components
+
+Repeated UI has one component, and a section uses it instead of styling its own copy.
+
+- `Button.astro` for a raised button
+- `BuyButton.astro` for the checkout button
+- `CloseButton.astro` for the close button of a dialog
+- `Dialog.astro` for the dialog shell
+- `DrawingCard.astro` for a drawing with its caption, on the store and in the game
+- `LoopVideo.astro` for a silent video that loops while it is on screen, with its pause button and captions, run by `loop-video.ts`
+- `PageScrollIndicator.astro` for the scroll indicator of touch screens
+- `PaperCard.astro` for the paper surface under a drawing and under the book viewer, full bleed in both, so the drawing and the book reach the top and the sides of the card
+- `SegmentedControl.astro` for a choice between modes, tabs, or filters
+- `SiteFooter.astro` and `SiteHeader.astro` for the footer and the header of both pages
+- `SkipLink.astro` for the link that jumps to the main content of both pages
+
+### Game
+
+The game scripts split by concern.
+
+- `game-canvas.ts` paints regions
+- `game-drawings.ts` runs the drawing list
+- `game-effects.ts` holds the celebrations
+- `game-painting.ts` runs a drawing
+- `game-storage.ts` saves progress
+- `game-swatch-tip.ts` names a color or tool under the mouse when its name is not on screen
+- `game-view.ts` handles zoom and gestures
+
+On wide screens in landscape the drawing sits in a card, with the toolbar on top and the colors at its side. `game-view.ts` places that card from the fitted size of the drawing.
+
+`src/assets/game-files.ts` finds the drawing files with `import.meta.glob`, so the page links each file and fetches it only when the drawing opens. `src/assets/game-data.ts` imports the data module of a drawing the same way.
+
+## Style sheets
+
+Global styles live in `src/styles`, one concern per file.
+
+- `animations.css` holds the shared reveal, fade, and hover animations
+- `breakpoints.css` names the breakpoints, `--touch-screen` for a screen driven by touch, and the two layouts of the drawing screen: `--card-layout` for wide screens in landscape and `--stacked-layout` for every other screen. The override check knows these two never overlap
+- `layout.css` holds the container, the section spacing, and `.page-scroller`, the scrolling area of both pages, whose scrollbar stops above the footer
+- `media.css` sizes page art
+- `reset.css` sets element defaults
+- `theme.css` holds the light and dark colors
+- `tokens.css` holds the design tokens
+
+`main.css` only imports these files, in alphabetical order. That order is safe because the files do not compete. Each one styles its own selectors, and the reset uses only element selectors, which any class outweighs. A new global rule that would override a rule in another file belongs in that file instead.
+
+A global class never sets a property that a component sets on the same element. `scopedStyleStrategy: 'where'` gives a global class and a scoped class the same weight, so the CSS order would pick the winner, and that order changes when scripts or components change. So `.tooltip` leaves `position` to the element that carries it.
+
+A touch screen draws its own scroll indicator over the page and ignores the margin of the scrollbar track, in Chrome on an iPhone as well. So on `--touch-screen` the scroller hides that indicator, and `PageScrollIndicator.astro` draws a thin one that fades in while the page scrolls and ends above the footer, placed by `page-scroll-indicator.ts` from `source/scroll-thumb.ts`.
+
+A color that changes with the theme is a token with its light value on `.store[data-theme="light"]` and its dark value on `.store[data-theme="dark"]` in `theme.css`. A token that is the same in both themes sits on `.store`. Components use the token and do not add a dark theme rule.
 
 Name a token by its role or by the color it holds, as in `--background`, `--text-soft`, or `--pine-ink`. Do not prefix tokens with the project name. Delete a token nothing reads.
 
@@ -112,19 +175,31 @@ Name breakpoints with `@custom-media` and use those names in `@media`. Do not wr
 
 Define `@keyframes` for every animation name. Choose animation behavior by interaction. When the styles animate or transition, the motion sits inside `prefers-reduced-motion: no-preference`, and any gentler version sits inside `prefers-reduced-motion: reduce`.
 
-Hover motion follows one rule, and its classes live in `animations.css` next to the reveal they share a transition with. A card is a surface that groups content, such as a feature card, a paper card, the price card, the FAQ list, the family photo, the paint by number stage, or the final call to action. Every card carries `hover-lift`, so on hover it rises 0.375rem and gains a soft shadow over 0.25s. The card sets its resting shadow in `--card-shadow` and leaves `box-shadow` to `hover-lift`. A photo, drawing, cover, or video inside a card carries `hover-zoom` and scales to 1.04 inside a frame that clips it while the card is hovered. An icon that marks a card or a row carries `hover-tilt` and tilts while the `hover-group` around it is hovered. A surface inside a card moves with its card and does not lift on its own. Buttons, links, tabs, and thumbnails are controls, not cards. They keep their own hover color and the press spring from `press.ts`. The hero is not a card, so its cover and floating drawings keep only their float. The motion runs only where `hover: hover` matches. With reduced motion nothing moves, and a hovered card only gains its shadow. A component uses these classes instead of writing its own hover motion.
+Hover motion follows one rule, and its classes live in `animations.css` next to the reveal they share a transition with. A card is a surface that groups content, such as a feature card, a paper card, the price card, the FAQ list, the family photo, the paint by number stage, or the final call to action.
+
+Every card carries `hover-lift`, so on hover it rises 0.375rem and gains a soft shadow over 0.25s. The card sets its resting shadow in `--card-shadow` and leaves `box-shadow` to `hover-lift`. A photo, drawing, cover, or video inside a card carries `hover-zoom` and scales to 1.04 inside a frame that clips it while the card is hovered.
+
+An icon that marks a card or a row carries `hover-tilt` and tilts while the `hover-group` around it is hovered. A surface inside a card moves with its card and does not lift on its own. Buttons, links, tabs, and thumbnails are controls, not cards. They keep their own hover color and the press spring from `press.ts`.
+
+The hero is not a card, so its cover and floating drawings keep only their float. The motion runs only where `hover: hover` matches. With reduced motion nothing moves, and a hovered card only gains its shadow. A component uses these classes instead of writing its own hover motion.
 
 Do not use Astro `:global` escapes by default. Only `:root` and `[data-*]` state may cross into a component. Each new exception must name the runtime or component boundary that prevents a local selector. A shared visual style is not, by itself, a reason to add `:global`.
 
 CSS, including a `<style>` block, keeps one blank line between sibling rules and at-rules. The first rule in a block has none before it. Two blank lines in a row are not allowed. Oxfmt and Prettier write single quotes in scripts and collapse an object onto one line when it fits. Oxfmt ignores `*.css` and `*.astro`. Astro files are formatted by Prettier through `scripts/format-astro.ts`, which then removes blank lines from the markup.
 
-Stylelint checks every style sheet and every `<style>` block with a strict configuration. `.stylelintrc.json` extends `stylelint-config-standard` and adds stricter rules, such as no `!important` outside the reset, no id selectors, no named colors, and an allowed list of units. The project rules below run inside Stylelint as plugins in `source/stylelint/plugins.ts`, under the `natal-colorido/` prefix, so `npm run lint:styles` reports them with the file and line. Rules that need every file at once, such as keyframes declared in another file, stay in `npm run check:source`. A disable comment is not allowed, because style sheets have no comments.
+Stylelint checks every style sheet and every `<style>` block with a strict configuration. `.stylelintrc.json` extends `stylelint-config-standard` and adds stricter rules, such as no `!important` outside the reset, no id selectors, no named colors, and an allowed list of units.
+
+The project rules below run inside Stylelint as plugins in `source/stylelint/plugins.ts`, under the `natal-colorido/` prefix, so `npm run lint:styles` reports them with the file and line. Rules that need every file at once, such as keyframes declared in another file, stay in `npm run check:source`. A disable comment is not allowed, because style sheets have no comments.
 
 Rules in a style sheet or `<style>` block are alphabetical by selector, and numbers in a selector sort by value, so `:nth-child(2)` comes before `:nth-child(10)`. A media query goes inside the rule it changes, never at the top level, so a rule and its breakpoints sit together and the build flattens them with `postcss-nesting`. `@keyframes` come after the rules, alphabetical by name.
 
-A declaration never overrides another declaration for the same element. The browser devtools strike out an overridden style, and the struck lines hide which rule is in charge. Write each condition so only one rule can match. Split a value by breakpoint into bands such as `--phone-screen` and `--tablet-screen` instead of a base value and a wider override. Put a state on both sides, with `:not(...)` on one rule and the attribute or pseudo-class on the other, or with two different attribute values. Pair a hover rule with `:not(:hover)`, and give `:hover` a `(hover: none)` fallback, because a tap leaves touch screens in the hover state. Pair `prefers-reduced-motion: no-preference` with `reduce`.
+A declaration never overrides another declaration for the same element. The browser devtools strike out an overridden style, and the struck lines hide which rule is in charge. Write each condition so only one rule can match. Split a value by breakpoint into bands such as `--phone-screen` and `--tablet-screen` instead of a base value and a wider override.
 
-Cards placed side by side line up at the top and at the bottom. When one side holds a single card and the other a stack, the stack as a whole matches it. Let the shorter card stretch and center its content instead of leaving a gap. `tests/browser/card-heights.spec.ts` checks this at every width from phone to desktop. It treats as a card any rounded surface of at least 140 by 100 pixels. A decorative card that floats out of line on purpose sits inside an `aria-hidden` element, and the check skips it.
+Put a state on both sides, with `:not(...)` on one rule and the attribute or pseudo-class on the other, or with two different attribute values. Pair a hover rule with `:not(:hover)`, and give `:hover` a `(hover: none)` fallback, because a tap leaves touch screens in the hover state. Pair `prefers-reduced-motion: no-preference` with `reduce`.
+
+Cards placed side by side line up at the top and at the bottom. When one side holds a single card and the other a stack, the stack as a whole matches it. Let the shorter card stretch and center its content instead of leaving a gap. `tests/browser/card-heights.spec.ts` checks this at every width from phone to desktop.
+
+It treats as a card any rounded surface of at least 140 by 100 pixels. A decorative card that floats out of line on purpose sits inside an `aria-hidden` element, and the check skips it.
 
 Custom properties in a style rule are alphabetical by name. Other properties in the same rule are alphabetical only while that order leaves the computed style the same. A shorthand stays before the longhand that follows it, and a repeated property keeps its place.
 
@@ -153,11 +228,15 @@ Sort JSON keys, enum members, `type` fields, type aliases, constant string and p
 
 Use `test`, not `it`, for a test case. Vitest files end in `.test.ts`. A Vitest file tests one module and mirrors its path, so `tests/checks/css-rules.test.ts` tests `source/checks/css-rules.ts`. Vitest fails when coverage of `source` is under 90%.
 
-Browser tests end in `.spec.ts`, one file per feature, named after the script in `src/scripts` it exercises where there is one, as in `tests/browser/faq.spec.ts`. They use `getByRole`, `getByLabel`, and `getByText`. Drive the page with clicks, keys, dragging, and hover. Do not force a pointer action or dispatch a synthetic event. A test may read `getAnimations()`, `getComputedStyle()`, `scrollWidth`, `clientWidth`, or `getBoundingClientRect()` to check motion or layout. It may not use that read to click, dispatch an event, or change state.
+Browser tests end in `.spec.ts`, one file per feature, named after the script in `src/scripts` it exercises where there is one, as in `tests/browser/faq.spec.ts`. They use `getByRole`, `getByLabel`, and `getByText`. Drive the page with clicks, keys, dragging, and hover. Do not force a pointer action or dispatch a synthetic event.
+
+A test may read `getAnimations()`, `getComputedStyle()`, `scrollWidth`, `clientWidth`, or `getBoundingClientRect()` to check motion or layout. It may not use that read to click, dispatch an event, or change state.
 
 ## Verification
 
-Run `npm run check` before handing off a change. When the page changes, also run `npm run build` and `npm run test:browser`, and update the screenshots only for an intended visual change. For a reported UI regression, add a browser test that reproduces the behavior. After changing visible layout or interaction, inspect the affected page in a browser at the relevant viewport and theme. Check both themes when the changed styles are shared. Review the browser console and the final diff. If a browser check cannot run, report the blocker and do not claim visual verification.
+Run `npm run check` before handing off a change. When the page changes, also run `npm run build` and `npm run test:browser`, and update the screenshots only for an intended visual change. For a reported UI regression, add a browser test that reproduces the behavior.
+
+After changing visible layout or interaction, inspect the affected page in a browser at the relevant viewport and theme. Check both themes when the changed styles are shared. Review the browser console and the final diff. If a browser check cannot run, report the blocker and do not claim visual verification.
 
 GitHub Actions skips a draft pull request. A workflow that listens to `pull_request` uses `opened`, `synchronize`, `reopened`, and `ready_for_review`. Each job checks `github.event.pull_request.draft == false`, so the run starts when the pull request leaves draft. A push to `main` still runs. Concurrency cancels the older run for that pull request.
 

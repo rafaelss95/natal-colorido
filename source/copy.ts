@@ -116,6 +116,9 @@ export const copy = {
       'Logo no começo do PDF, uma página traz o QR code e o link do jogo, que abre direto no navegador. Ali também está o link do PDF com os desenhos numerados para imprimir.',
     faqBonusQuestion: 'Como acesso o pinte por número?',
     faqContactLead: 'Para pedir ajuda ou o cancelamento, escreva para',
+    faqContentsAnswer:
+      'São {count} desenhos só com o contorno, prontos para pintar em qualquer ordem. O livro também traz um calendário do Advento, um certificado de artista e todos os desenhos já pintados, como ideias de cores. De bônus, vem a versão pinte por número.',
+    faqContentsQuestion: 'O que vem no livro?',
     faqFormatAnswer:
       'É um PDF. Assim que o pagamento é confirmado, chega um e-mail com o acesso ao livro. Guarde esse e-mail para baixar de novo quando quiser.',
     faqFormatQuestion: 'Como recebo o livro?',
@@ -123,9 +126,6 @@ export const copy = {
     faqGiftQuestion: 'Posso dar de presente?',
     faqGuaranteeAnswer: 'Você tem 7 dias para pedir o dinheiro de volta, e basta um e-mail.',
     faqGuaranteeQuestion: 'Como funcionam a garantia e o suporte?',
-    faqPageCountAnswer:
-      'São {count} desenhos só com o contorno, prontos para pintar em qualquer ordem. O livro também traz um calendário do Advento, um certificado de artista e todos os desenhos já pintados, como ideias de cores. De bônus, vem a versão pinte por número.',
-    faqPageCountQuestion: 'Quantas páginas tem e como elas vêm?',
     faqPaymentLead: '. Formas de pagamento:',
     faqPaymentTiming: '. No Pix e no cartão, o livro chega na hora.',
     faqPriceQuestion: 'Quanto custa e quais são as formas de pagamento?',
@@ -311,7 +311,7 @@ export const copy = {
       'Usamos uma ferramenta de estatística que não usa cookies e não identifica ninguém. Ela mostra só números somados, como páginas vistas, país e tipo de dispositivo.',
     privacyVisitsTitle: 'Contagem de visitas',
     sampleNote:
-      'Você está vendo {sampleCount} das {pageCount} páginas, em tamanho reduzido. Abra uma página para ampliar. As cores do modo colorido são só ilustrativas.',
+      'Você está vendo {sampleCount} dos {drawingCount} desenhos, em tamanho reduzido. Abra um desenho para ampliar. As cores do modo colorido são só ilustrativas.',
     samplesMoreCount: '+{count}',
     samplesMoreDetail: 'Páginas limpas em A4, para imprimir quantas vezes quiser.',
     samplesMorePriceLead: 'Tudo por',

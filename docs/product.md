@@ -56,7 +56,7 @@ The sections run in this order.
 - Only on a computer with a mouse, never on phones
 - Only after five seconds on the page, when the mouse leaves through the top
 - Once per visitor, and never after a click on buy
-- It shows a grid of the game drawings that fills its side, the countdown, one buy button across the foot of its text side, and a close button in the top corner. Escape or a click outside also closes it
+- It shows a grid of the game drawings that fills its whole side, the countdown, one buy bar with the price attached to the foot of its text side, and a close button in the top corner. Escape or a click outside also closes it
 - Typing `oferta` anywhere on the store page opens it at once, even in production, without marking it as seen, so the owner can check it. Outside production the footer also has a button that opens it
 
 ### Quality
@@ -69,7 +69,7 @@ The sections run in this order.
 
 ## Game
 
-The game page lives at the address in `GAME_PATH` in `source/game-drawings.ts`. Nothing on the site links to it, and only the numbered PDF prints it. The code in the address is random and stays fixed, since buyers keep the PDF.
+The game page lives at the address in `GAME_PATH` in `source/game-drawings.ts`. In production nothing on the site links to it, and only the numbered PDF prints it. Builds outside production, such as the previews, add a Jogo link to the store footer so the game is easy to reach while testing. The code in the address is random and stays fixed, since buyers keep the PDF.
 
 - It uses the site header, with the logo leading back to the drawing list and the theme toggle
 - The list shows every drawing with its level and color count, filters by level, and fills the last row with a card for the other level

@@ -32,7 +32,7 @@ test('a desktop visitor leaving through the top sees the game offer once', async
   await expect(offer).toBeHidden();
 });
 
-test('the exit offer has one buy button across the foot of its text side and also closes with a click outside', async ({
+test('the exit offer ends in one buy bar attached to its corner and also closes with a click outside', async ({
   page,
 }) => {
   await openPage(page);
@@ -46,8 +46,15 @@ test('the exit offer has one buy button across the foot of its text side and als
   await expect
     .poll(async () => {
       const buttonBox = await buyButton.boundingBox();
-      const textBox = await offer.getByText(copy.text.exitOfferText).boundingBox();
-      return Math.abs((buttonBox?.width ?? 0) - (textBox?.width ?? 0));
+      const offerBox = await offer.boundingBox();
+      const rightGap =
+        (offerBox?.x ?? 0) + (offerBox?.width ?? 0) - (buttonBox?.x ?? 0) - (buttonBox?.width ?? 0);
+      const bottomGap =
+        (offerBox?.y ?? 0) +
+        (offerBox?.height ?? 0) -
+        (buttonBox?.y ?? 0) -
+        (buttonBox?.height ?? 0);
+      return Math.max(Math.abs(rightGap), Math.abs(bottomGap));
     })
     .toBeLessThan(WIDTH_TOLERANCE_IN_PIXELS);
   await page.mouse.click(1, 1);

@@ -21,7 +21,7 @@ import {
   SegmentedControlWidth,
 } from '#source/segmented-control';
 
-const pageCount = ebook.pageCount ?? samplePages.length;
+const drawingCount = ebook.drawingCount ?? samplePages.length;
 const previewModes = [
   { label: copy.text.previewLineTab, mode: 'line' },
   { label: copy.text.previewColorTab, mode: 'color' },
@@ -74,7 +74,7 @@ const samplePhotoSizing = {
           <div class="sample-more-body">
             <p class="sample-more-count">
               {formatCopyText(copy.text.samplesMoreCount, {
-                count: pageCount - samplePages.length,
+                count: drawingCount - samplePages.length,
               })}
             </p>
             <p class="sample-more-text">{copy.text.samplesMoreText}</p>
@@ -91,7 +91,7 @@ const samplePhotoSizing = {
       </ul>
       <p class="sample-note">
         {formatCopyText(copy.text.sampleNote, {
-          pageCount,
+          drawingCount,
           sampleCount: samplePages.length,
         })}
       </p>

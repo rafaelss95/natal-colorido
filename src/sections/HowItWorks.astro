@@ -14,10 +14,12 @@ import { ebook } from '#source/ebook';
 import { FeatureCardLayout } from '#source/feature-card-layout';
 import { IconSize } from '#source/icons';
 
-const pageCountDetail =
-  ebook.pageCount == null
+const drawingCountDetail =
+  ebook.drawingCount == null
     ? copy.text.detailFormatValue
-    : formatCopyText(copy.text.stepDownloadDetail, { count: ebook.pageCount });
+    : formatCopyText(copy.text.stepDownloadDetail, {
+        count: ebook.drawingCount,
+      });
 const steps = [
   {
     detail: copy.text.stepChooseDetail,
@@ -27,7 +29,7 @@ const steps = [
     title: copy.text.stepChooseTitle,
   },
   {
-    detail: pageCountDetail,
+    detail: drawingCountDetail,
     detailIcon: FileTextIcon,
     icon: DownloadIcon,
     text: copy.text.stepDownloadText,

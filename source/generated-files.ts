@@ -2,7 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { NUMBERED_BOOK_PATH } from '#source/game-drawings';
+import { GAME_PATH, NUMBERED_BOOK_PATH } from '#source/game-drawings';
+import { importedFiles } from '#source/import-graph';
 
 const SAVED_FILE_NAME = 'generated-files.json';
 const MAXIMUM_LINE_CHARACTER_COUNT = 100;
@@ -23,6 +24,10 @@ const excludedInputPrefixes = [
   'source/generated-files.ts',
   'source/stylelint/',
   'source/worker.ts',
+] as const;
+const videoEntryPaths = [
+  'scripts/record-paint-video.ts',
+  `src/pages${GAME_PATH}index.astro`,
 ] as const;
 const testFileSuffix = '.test.ts';
 
@@ -63,13 +68,15 @@ export function inputDigest(files: ReadonlyArray<InputFile>): string {
 export function inputPaths(
   output: GeneratedOutput,
   paths: ReadonlyArray<string>,
+  importedPaths: ReadonlyArray<string>,
 ): ReadonlyArray<string> {
   const prefixes = inputPrefixes(output);
+  const imported = new Set(importedPaths);
   return paths.filter(
     (path) =>
       !path.endsWith(testFileSuffix) &&
       !excludedInputPrefixes.some((prefix) => path.startsWith(prefix)) &&
-      prefixes.some((prefix) => path.startsWith(prefix)),
+      (imported.has(path) || prefixes.some((prefix) => path.startsWith(prefix))),
   );
 }
 
@@ -105,7 +112,9 @@ export function outputPaths(
 }
 
 export function repositoryDigest(root: string, output: GeneratedOutput): string {
-  return pathsDigest(root, inputPaths(output, repositoryPaths(root)));
+  const importedPaths =
+    output === GeneratedOutput.VIDEO ? importedFiles(root, videoEntryPaths) : [];
+  return pathsDigest(root, inputPaths(output, repositoryPaths(root), importedPaths));
 }
 
 export function repositoryOutputDigest(root: string, output: GeneratedOutput): string {
@@ -198,16 +207,7 @@ function inputPrefixes(output: GeneratedOutput): ReadonlyArray<string> {
       return [...bookInputPrefixes, 'book/drawing/sprites/'];
     }
     case GeneratedOutput.VIDEO: {
-      return [
-        'scripts/record-paint-video.ts',
-        'source/',
-        'src/assets/game/teddy',
-        'src/components/',
-        'src/layouts/',
-        'src/scripts/',
-        'src/sections/GamePainting.astro',
-        'src/styles/',
-      ];
+      return ['src/assets/game/teddy', 'src/styles/'];
     }
   }
 }

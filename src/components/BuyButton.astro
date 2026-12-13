@@ -88,7 +88,21 @@ const href = buyHref(CHECKOUT_URL);
     text-align: center;
   }
 
-  .buy-bar,
+  .buy-bar:hover,
+  .buy-compact:hover,
+  .buy-full:hover {
+    @media (hover: hover) {
+      background-color: var(--cranberry-dark);
+      background-image: var(--buy-hover-gradient);
+    }
+
+    @media (hover: none) {
+      background-color: var(--cranberry);
+      background-image: var(--buy-gradient);
+    }
+  }
+
+  .buy-bar:not(:hover),
   .buy-compact:not(:hover),
   .buy-full:not(:hover) {
     background-color: var(--cranberry);
@@ -174,19 +188,6 @@ const href = buyHref(CHECKOUT_URL);
   .buy-compact:active {
     box-shadow: 0 0 0 0 var(--cranberry-dark);
     transform: translateY(0.1875rem);
-  }
-
-  .buy-compact:hover,
-  .buy-full:hover {
-    @media (hover: hover) {
-      background-color: var(--cranberry-dark);
-      background-image: var(--buy-hover-gradient);
-    }
-
-    @media (hover: none) {
-      background-color: var(--cranberry);
-      background-image: var(--buy-gradient);
-    }
   }
 
   .buy-compact:hover:not(:active) {

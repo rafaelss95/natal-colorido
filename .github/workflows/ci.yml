@@ -16,6 +16,41 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  browser:
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - desktop
+          - phone
+          - tablet
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version-file: .node-version
+      - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          path: ~/.cache/ms-playwright
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - if: matrix.project == 'desktop'
+        run: npm run check:built-assets
+      - if: matrix.project == 'desktop'
+        run: npm run check:lighthouse
+      - run: npm run test:browser -- --project=${{ matrix.project }}
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-test-report-${{ matrix.project }}
+          path: playwright-report/
+          retention-days: 7
+
   check:
     if: github.event_name == 'push' || github.event.pull_request.draft == false
     runs-on: ubuntu-24.04
@@ -36,17 +71,6 @@ jobs:
       - run: npm run lint:styles
       - run: npm run typecheck
       - run: npm test
-      - run: npx playwright install --with-deps chromium
-      - run: npm run build
-      - run: npm run check:built-assets
-      - run: npm run check:lighthouse
-      - run: npm run test:browser
-      - if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: browser-test-report
-          path: playwright-report/
-          retention-days: 7
 
   pull-request-title:
     if: github.event_name == 'pull_request' && github.event.pull_request.draft == false

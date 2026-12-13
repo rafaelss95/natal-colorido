@@ -26,7 +26,7 @@ export enum PageImage {
   WREATH_LINE = 'wreath',
 }
 
-const BOOK_PAGE_COUNT = 48;
+const BOOK_DRAWING_COUNT = 48;
 export const offerExamples = [
   { image: OfferExample.NUTCRACKER, isColored: false, title: copy.text.pageNutcracker },
   { image: OfferExample.COOKIES, isColored: false, title: copy.text.pageCookies },
@@ -42,16 +42,16 @@ export const samplePages = [
 ] as const satisfies ReadonlyArray<SamplePageEntry>;
 
 export const ebook: Ebook = {
+  drawingCount: BOOK_DRAWING_COUNT,
   offerPriceInCents: 1497,
-  pageCount: BOOK_PAGE_COUNT,
   paymentMethods: copy.text.paymentMethods,
   regularPriceInCents: 2990,
   supportEmail: 'contato@natalcolorido.com.br',
 };
 
 export type Ebook = {
+  drawingCount: number | null;
   offerPriceInCents: number;
-  pageCount: number | null;
   paymentMethods: string | null;
   regularPriceInCents: number;
   supportEmail: string;

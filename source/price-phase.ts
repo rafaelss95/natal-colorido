@@ -87,9 +87,9 @@ export function phaseGroups(texts: PhaseTexts): ReadonlyArray<PhaseGroup> {
 }
 
 function pricePerPageText(priceInCents: number): string {
-  const pageCount = ebook.pageCount ?? 1;
+  const drawingCount = ebook.drawingCount ?? 1;
   return formatCopyText(copy.text.pricePerPage, {
-    price: formattedPrice(Math.round(priceInCents / pageCount)),
+    price: formattedPrice(Math.round(priceInCents / drawingCount)),
   });
 }
 

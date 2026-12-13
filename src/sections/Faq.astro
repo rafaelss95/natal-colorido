@@ -7,8 +7,8 @@ import { copy, formatCopyText } from '#source/copy';
 import { ebook } from '#source/ebook';
 import { PricePhase, offerPhases } from '#source/price-phase';
 
-const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
-  count: ebook.pageCount ?? 0,
+const contentsAnswer = formatCopyText(copy.text.faqContentsAnswer, {
+  count: ebook.drawingCount ?? 0,
 });
 ---
 <section class="section" id="duvidas">
@@ -47,8 +47,8 @@ const pageCountAnswer = formatCopyText(copy.text.faqPageCountAnswer, {
       <FaqItem question={copy.text.faqBonusQuestion}>
         {copy.text.faqBonusAnswer}
       </FaqItem>
-      <FaqItem question={copy.text.faqPageCountQuestion}>
-        {pageCountAnswer}
+      <FaqItem question={copy.text.faqContentsQuestion}>
+        {contentsAnswer}
       </FaqItem>
       <FaqItem question={copy.text.faqAgeQuestion}>
         {copy.text.faqAgeAnswer}
