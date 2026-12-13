@@ -86,7 +86,11 @@ const samplePhotoSizing = {
               </span>
             </p>
           </div>
-          <BuyButton variant={ButtonVariant.COMPACT} width={ButtonWidth.FULL} />
+          <BuyButton
+            isFlush
+            variant={ButtonVariant.COMPACT}
+            width={ButtonWidth.FULL}
+          />
         </li>
       </ul>
       <p class="sample-note">
@@ -134,15 +138,20 @@ const samplePhotoSizing = {
   }
 
   .sample-more {
+    --buy-flush-radius: 1.25rem;
     --card-shadow:
       0 0 0 0.0625rem var(--line), 0 0.75rem 1.5rem -1rem rgb(46 34 28 / 35%);
     background-color: var(--pine);
-    border-radius: 1.25rem;
+    border-radius: var(--buy-flush-radius);
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    padding: 0.75rem;
+    overflow: hidden;
     text-align: center;
+  }
+
+  .sample-more :global([data-part='buy-button'].buy-button.buy-compact) {
+    box-shadow: none;
   }
 
   .sample-more-body {
@@ -152,7 +161,7 @@ const samplePhotoSizing = {
     flex-direction: column;
     gap: 0.5rem;
     justify-content: center;
-    padding-top: 0.5rem;
+    padding: 1.25rem 0.75rem 0;
   }
 
   .sample-more-count {

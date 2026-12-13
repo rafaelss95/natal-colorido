@@ -10,6 +10,7 @@ import { PriceSize } from '#source/price-size';
 
 type Props = {
   hasShine?: boolean;
+  isFlush?: boolean;
   label?: string;
   variant?: ButtonVariant;
   width?: ButtonWidth;
@@ -17,6 +18,7 @@ type Props = {
 
 const {
   hasShine = false,
+  isFlush = false,
   label = copy.text.buyShortTitle,
   variant = ButtonVariant.FULL,
   width = ButtonWidth.CONTENT,
@@ -38,7 +40,12 @@ const href = buyHref(CHECKOUT_URL);
 )}
 {variant === ButtonVariant.COMPACT && (
   <a
-    class:list={['buy-button', 'buy-compact', `buy-width-${width}`]}
+    class:list={[
+      'buy-button',
+      'buy-compact',
+      `buy-width-${width}`,
+      { 'buy-flush': isFlush },
+    ]}
     data-part="buy-button"
     data-press="own"
     href={href}
@@ -214,6 +221,11 @@ const href = buyHref(CHECKOUT_URL);
 
   .buy-compact:not(:active, :hover) {
     box-shadow: 0 0.1875rem 0 0 var(--cranberry-dark);
+  }
+
+  .buy-flush {
+    border-radius: 0 0 var(--buy-flush-radius, 1.25rem)
+      var(--buy-flush-radius, 1.25rem);
   }
 
   .buy-full {
