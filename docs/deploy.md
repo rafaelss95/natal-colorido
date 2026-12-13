@@ -10,7 +10,7 @@ After a build, `npx wrangler deploy --dry-run` checks the configuration without 
 
 Links shared on WhatsApp, Instagram, and other apps show `public/share-image.jpg`, a 1200 by 630 capture of the hero without the header, price, and buttons. The share tags need absolute URLs, so `astro.config.ts` picks the address at build time with `source/site-url.ts`: the production domain `natalcolorido.com.br` on `main` and locally, and the branch Preview address on other branches, read from `WORKERS_CI_BRANCH`. `source/site-address.ts` holds the domain and the `workers.dev` host.
 
-Every page names its production address in a canonical link, so search engines treat the `workers.dev` host and the Previews as copies. `src/pages/sitemap.xml.ts` lists the pages at the production address, and `src/pages/robots.txt.ts` points to it. The robots rules let search engines in only when the build serves the production address, so Previews stay out of search results.
+Every page names its production address in a canonical link, so search engines treat the Previews as copies. `wrangler.jsonc` turns off the `workers.dev` address of the production Worker, so the site answers only on its domain, and keeps `preview_urls` on, so the Previews still get their `workers.dev` addresses, which Cloudflare serves with `X-Robots-Tag: noindex`. `src/pages/sitemap.xml.ts` lists the pages at the production address, and `src/pages/robots.txt.ts` points to it. The robots rules let search engines in only when the build serves the production address, so Previews stay out of search results.
 
 The home page also carries product data for search engines, built by `source/structured-data.ts`: the name, description, share image, price in reais, and the 7 day return window. During the Christmas offer the price is the offer price and it says the price holds until December 24, so a search engine drops it on its own if no deploy runs after that day.
 
@@ -20,7 +20,9 @@ An inline script that has to run before the page paints lives in `source/inline-
 
 `public/_headers` keeps the other security headers, including `X-Frame-Options`, since a `meta` tag cannot forbid framing, and `Cross-Origin-Opener-Policy: same-origin`, so a window the site opens cannot reach back into it.
 
-Before the first deploy to `main`, the domain has to serve the Worker. In the Cloudflare dashboard, add `natalcolorido.com.br` as a zone, open the Worker, and add the domain under Domains and Routes. Then redirect `www.natalcolorido.com.br` to the apex with a redirect rule.
+It also lets browsers keep every file under `/_astro/` for a year without asking again, since Astro puts a hash of the content in those names, so a changed file gets a new name. Cloudflare sends `max-age=0, must-revalidate` by default, which makes a returning visitor check every script, style sheet, image, and font again.
+
+Before the first deploy to `main`, the domain has to serve the Worker. In the Cloudflare dashboard, add `natalcolorido.com.br` as a zone, open the Worker, and add the domain under Domains and Routes. Then add a proxied DNS record for `www`, since a redirect rule only runs on a name that resolves, and redirect `www.natalcolorido.com.br` to the apex with a redirect rule. Turn on Always Use HTTPS under SSL/TLS, Edge Certificates, so a visit over plain `http` moves to `https` instead of loading the page unencrypted.
 
 The game page under `/jogo/` stays out of search results three ways: it is missing from the sitemap, its layout carries a `noindex, nofollow` robots tag, and `public/_headers` sends `X-Robots-Tag: noindex, nofollow` for every file under `/jogo/`, including the numbered PDF. It loads only the Cloudflare Web Analytics beacon.
 

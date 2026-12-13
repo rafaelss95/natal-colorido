@@ -6,5 +6,5 @@
   "name": "natal-colorido",
   "preview_urls": true,
   "previews": {},
-  "workers_dev": true,
+  "workers_dev": false,
 }
