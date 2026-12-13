@@ -1,0 +1,29 @@
+---
+import EbookCover from '#components/EbookCover.astro';
+---
+<div class="cover-miniature" data-part="cover-miniature">
+  <div class="cover-miniature-scale" data-part="cover-miniature-scale">
+    <EbookCover isFlush />
+  </div>
+</div>
+<script>
+  import '#scripts/cover-miniature';
+</script>
+<style>
+  .cover-miniature {
+    aspect-ratio: 3 / 4;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+
+  .cover-miniature-scale {
+    left: 0;
+    position: absolute;
+    scale: var(--miniature-scale, 0.125);
+    top: 0;
+    transform-origin: top left;
+    width: 24rem;
+  }
+</style>

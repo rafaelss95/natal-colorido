@@ -100,7 +100,7 @@ const stars = [
 
   .cover-card {
     background-color: var(--paper-white);
-    border-radius: min(0.5rem, 2.5cqw);
+    border-radius: 0.5rem;
     box-shadow:
       0 0 0 0.0625rem rgb(0 0 0 / 10%),
       0 0.625rem 0.9375rem -0.1875rem rgb(0 0 0 / 10%),
@@ -215,10 +215,6 @@ const stars = [
     position: absolute;
     right: 0;
     top: 0;
-
-    @container (width < 6rem) {
-      visibility: hidden;
-    }
   }
 
   .cover-top-row {
@@ -240,7 +236,7 @@ const stars = [
   }
 
   .ebook-cover-rounded {
-    border-radius: min(1.125rem, 5.3cqw);
+    border-radius: 1.125rem;
     box-shadow:
       0 0 0 0.0625rem rgb(0 0 0 / 5%),
       0 1.5rem 3.75rem -1.25rem rgb(21 54 42 / 55%);
