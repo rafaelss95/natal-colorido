@@ -303,7 +303,7 @@ export const copy = {
       'Os botões de compra informam à plataforma de pagamento e entrega que a pessoa veio do site e de qual anúncio ou campanha, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam.',
     privacyLinksTitle: 'Origem das vendas',
     privacyMetaText:
-      'O pixel de anúncios só carrega se você clicar em Aceitar. Se você recusar, ele não carrega. Quando carrega, registra que a pessoa abriu a loja e clicou em comprar. A compra é avisada pela plataforma de pagamento quando o pagamento é aprovado. Serve para medir anúncios e achar pessoas parecidas com quem compra. A loja não envia e-mail nem telefone para o serviço de anúncios.',
+      'O pixel de anúncios só carrega se você clicar em Aceitar. Se você recusar, ele não carrega. Quando carrega, registra que a pessoa abriu a loja. A compra é avisada pela plataforma de pagamento quando o pagamento é aprovado. Serve para medir anúncios e achar pessoas parecidas com quem compra. A loja não envia e-mail nem telefone para o serviço de anúncios.',
     privacyMetaTitle: 'Anúncios com pixel de terceiros',
     privacyPageTitle: 'Política de privacidade | Natal Colorido',
     privacyPurchaseText:
