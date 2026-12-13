@@ -62,9 +62,10 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 
   .cookie-copy {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
     gap: 0.25rem;
-    max-width: 40rem;
+    min-width: 0;
   }
 
   .cookie-inner {
@@ -79,6 +80,10 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     color: var(--text-soft);
     font-size: 0.875rem;
     line-height: 1.5;
+
+    @media (--desktop-screen) {
+      white-space: nowrap;
+    }
   }
 
   .cookie-title {
