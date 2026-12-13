@@ -12,6 +12,7 @@ import { GeneratedOutput, saveRepositoryDigest } from '#source/generated-files';
 import { startPreviewServer } from '#source/preview-server';
 
 const CELEBRATION_HOLD_IN_MILLISECONDS = 2200;
+const CLOCK_ALIGNMENT_IN_MILLISECONDS = 1000;
 const COLOR_PAUSE_IN_MILLISECONDS = 300;
 const CROSSFADE_IN_MILLISECONDS = 600;
 const FRAME_RATE = 30;
@@ -22,16 +23,22 @@ const MILLISECONDS_PER_SECOND = 1000;
 const FRAME_DURATION_IN_MILLISECONDS = MILLISECONDS_PER_SECOND / FRAME_RATE;
 const FRAME_NUMBER_DIGIT_COUNT = 5;
 const OPENING_HOLD_IN_MILLISECONDS = 900;
-const PIXEL_RATIO = 1.2;
+const PIXEL_RATIO = 2;
 const POSTER_QUALITY_SCALE = 4;
 const PREVIEW_PORT_NUMBER = 4331;
+const RANDOM_SEED = 2026;
+const RECORDING_START = new Date('2026-12-15T12:00:00-03:00');
 const TAP_INTERVAL_IN_MILLISECONDS = 120;
+const VIDEO_HEIGHT_IN_PIXELS = 960;
 const VIDEO_QUALITY_FACTOR = 26;
+const VIDEO_WIDTH_IN_PIXELS = 720;
 const VIEWPORT_HEIGHT_IN_PIXELS = 800;
 const VIEWPORT_WIDTH_IN_PIXELS = 600;
 const drawingId = 'teddy';
 const posterPath = 'src/assets/videos/paint-by-number-poster.jpg';
+const tapHighlightStyle = '* { -webkit-tap-highlight-color: transparent; }';
 const videoPath = 'public/videos/paint-by-number.mp4';
+const videoScale = `scale=${String(VIDEO_WIDTH_IN_PIXELS)}:${String(VIDEO_HEIGHT_IN_PIXELS)}:flags=lanczos`;
 const zoomPassThroughStyle = '[data-part="game-zoom"] { pointer-events: none; }';
 
 async function advanceFrame(page: Page, frame: number): Promise<void> {
@@ -48,6 +55,13 @@ async function advanceFrame(page: Page, frame: number): Promise<void> {
       }
     },
     { step: FRAME_DURATION_IN_MILLISECONDS, time: frame * FRAME_DURATION_IN_MILLISECONDS },
+  );
+}
+
+async function alignClock(page: Page): Promise<void> {
+  const pageTime = await page.evaluate(() => performance.now());
+  await page.clock.runFor(
+    CLOCK_ALIGNMENT_IN_MILLISECONDS - (pageTime % CLOCK_ALIGNMENT_IN_MILLISECONDS),
   );
 }
 
@@ -76,7 +90,7 @@ function encodeVideo(frameFolder: string, frameCount: number): void {
       ['-i', join(frameFolder, 'frame-00000.jpg')],
       [
         '-filter_complex',
-        `[0:v][1:v]xfade=transition=fade:duration=${String(crossfadeInSeconds)}:offset=${String(durationInSeconds - crossfadeInSeconds)},format=yuv420p`,
+        `[0:v][1:v]xfade=transition=fade:duration=${String(crossfadeInSeconds)}:offset=${String(durationInSeconds - crossfadeInSeconds)},${videoScale},format=yuv420p`,
       ],
       ['-c:v', 'libx264', '-crf', String(VIDEO_QUALITY_FACTOR), '-preset', 'veryfast'],
       ['-movflags', '+faststart', '-an', temporaryPath],
@@ -136,13 +150,17 @@ async function record(address: string): Promise<void> {
       isMobile: true,
       viewport: { height: VIEWPORT_HEIGHT_IN_PIXELS, width: VIEWPORT_WIDTH_IN_PIXELS },
     });
-    await page.clock.install();
+    await page.addInitScript(seedRandomNumbers, RANDOM_SEED);
+    await page.clock.install({ time: RECORDING_START });
+    await page.clock.pauseAt(RECORDING_START.getTime() + LOAD_WAIT_IN_MILLISECONDS);
     await page.goto(new URL(`${GAME_PATH}#${drawingId}`, address).href);
+    await page.addStyleTag({ content: tapHighlightStyle });
     await page.clock.runFor(LOAD_WAIT_IN_MILLISECONDS);
     await page.locator('[data-part="game-fullscreen"]').tap();
     await page.clock.runFor(LOAD_WAIT_IN_MILLISECONDS);
     await page.addStyleTag({ content: zoomPassThroughStyle });
     await settleAnimations(page);
+    await alignClock(page);
     const recording = { frameCount: 0, frameFolder, page };
     await film(recording, OPENING_HOLD_IN_MILLISECONDS);
     await paintDrawing(recording);
@@ -162,10 +180,20 @@ function savePoster(frameFolder: string): void {
     'ffmpeg',
     [
       ['-v', 'error', '-y', '-i', join(frameFolder, 'frame-00000.jpg')],
-      ['-q:v', String(POSTER_QUALITY_SCALE), temporaryPath],
+      ['-vf', videoScale, '-q:v', String(POSTER_QUALITY_SCALE), temporaryPath],
     ].flat(),
   );
   copyFileSync(temporaryPath, posterPath);
+}
+
+function seedRandomNumbers(seed: number): void {
+  const modulus = 2_147_483_647;
+  const multiplier = 48_271;
+  let state = seed;
+  Math.random = () => {
+    state = (state * multiplier) % modulus;
+    return state / modulus;
+  };
 }
 
 const server = await startPreviewServer(PREVIEW_PORT_NUMBER);

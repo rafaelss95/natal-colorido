@@ -17,7 +17,7 @@ The repository is private and holds the whole book: the drawing sources, the rou
 - `npm run book:gift` writes the Correio do Crispim to `book/out` in a few seconds: `correio-do-crispim.pdf` and the gift card alone as `correio-do-crispim-cartao.png`
 - `npm run book:compare <folder>` compares the art in `book/art` with another folder pixel by pixel
 - `npm run book:sprites` rebuilds the character sprites
-- `npm run record:video` films the paint by number video of the site from the built game: it serves `dist`, opens Mel, o ursinho in fullscreen at 600 by 800 pixels, paints every numbered part on a stepped clock, and writes `public/videos/paint-by-number.mp4` and its poster `src/assets/videos/paint-by-number-poster.jpg`. Run `npm run build` first, and `npm run book:build` after it, since the book takes the poster
+- `npm run record:video` films the paint by number video of the site from the built game: it serves `dist`, opens Mel, o ursinho in fullscreen at 600 by 800 pixels, paints every numbered part on a stepped clock, scales the frames to 720 by 960, and writes `public/videos/paint-by-number.mp4` and its poster `src/assets/videos/paint-by-number-poster.jpg`. Run `npm run build` first, and `npm run book:build` after it, since the book takes the poster
 
 The drawing step needs `rsvg-convert`, and the build step needs Playwright's Chromium and the DejaVu Sans font for the sample mark.
 
@@ -76,4 +76,4 @@ The checkout link lives alone in `source/checkout-link.ts` and is never an input
 
 The video reads the record script, every file the game page imports, followed through layouts, components, scripts, and `source`, the global styles, and the files of Mel, o ursinho. `source/import-graph.ts` follows those imports, so a change that only the store uses does not ask for a new video. Tests and checks are never inputs.
 
-The build step writes images that come out the same for the same inputs, and the printer gives every PDF a fixed date, so running a generator with unchanged inputs leaves the repository unchanged. The book shows the video poster, so run `npm run book:build` after `npm run record:video`.
+The build step writes images that come out the same for the same inputs, and the printer gives every PDF a fixed date. The video recording pauses the page clock and moves it only between frames, starts filming on a whole second, seeds the random numbers of the confetti, hides the tap flash, and films at twice the pixel density, since Chromium antialiases a fractional density a little differently on each run. So running a generator with unchanged inputs leaves the repository unchanged. The book shows the video poster, so run `npm run book:build` after `npm run record:video`.
