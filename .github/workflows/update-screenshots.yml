@@ -1,9 +1,6 @@
 name: Update screenshots
 
 on:
-  push:
-    branches:
-      - site-astro-port
   workflow_dispatch:
 
 concurrency:
