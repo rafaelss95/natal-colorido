@@ -1,11 +1,11 @@
-import typescript from "typescript";
+import typescript from 'typescript';
 
 const constDeclarationPattern = /^\s*(?:export\s+)?const\s/u;
 
 export function constGapProblems(filePath: string, text: string): ReadonlyArray<string> {
   let isPreviousConst = false;
   let isGapOpen = false;
-  for (const line of text.split("\n")) {
+  for (const line of text.split('\n')) {
     if (line.trim().length === 0) {
       isGapOpen = isPreviousConst;
       continue;
@@ -68,5 +68,5 @@ function isStrictUndefinedComparison(node: typescript.BinaryExpression): boolean
 }
 
 function isUndefined(node: typescript.Node | undefined): boolean {
-  return node != null && typescript.isIdentifier(node) && node.text === "undefined";
+  return node != null && typescript.isIdentifier(node) && node.text === 'undefined';
 }

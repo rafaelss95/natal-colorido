@@ -1,0 +1,48 @@
+---
+import GiftIcon from '#components/icons/GiftIcon.astro';
+import { CHECKOUT_URL, buyHref } from '#source/checkout-link';
+import { copy } from '#source/copy';
+import { IconSize } from '#source/icons';
+---
+<a
+  class="gift-link hover-group"
+  data-part="buy-button"
+  href={buyHref(CHECKOUT_URL)}
+>
+  <span class="gift-icon hover-tilt">
+    <GiftIcon size={IconSize.MEDIUM} />
+  </span>
+  {copy.text.giftLinkLabel}
+</a>
+<style>
+  .gift-icon {
+    display: flex;
+  }
+
+  .gift-link {
+    align-items: center;
+    align-self: center;
+    display: inline-flex;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    gap: 0.5rem;
+    min-height: 1.5rem;
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
+    transition: color 0.15s var(--ease-standard);
+  }
+
+  .gift-link:hover {
+    @media (hover: hover) {
+      color: var(--cranberry-ink);
+    }
+
+    @media (hover: none) {
+      color: var(--pine-ink);
+    }
+  }
+
+  .gift-link:not(:hover) {
+    color: var(--pine-ink);
+  }
+</style>

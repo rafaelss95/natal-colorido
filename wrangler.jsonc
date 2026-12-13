@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "assets": { "directory": "./dist" },
+  "compatibility_date": "2026-12-11",
+  "main": "./source/worker.ts",
+  "name": "natal-colorido",
+  "preview_urls": true,
+  "previews": {},
+  "workers_dev": true,
+}

@@ -1,0 +1,39 @@
+<div
+  aria-hidden="true"
+  class="page-scroll-indicator"
+  data-part="page-scroll-indicator"
+>
+  <div class="page-scroll-thumb" data-part="page-scroll-thumb"></div>
+</div>
+<script>
+  import '#scripts/page-scroll-indicator';
+</script>
+<style>
+  .page-scroll-indicator {
+    height: 0;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .page-scroll-indicator:not([data-scrolling]) .page-scroll-thumb {
+    opacity: 0;
+  }
+
+  .page-scroll-thumb {
+    @media (--touch-screen) {
+      background-color: var(--scrollbar-thumb);
+      border-radius: 62.4375rem;
+      height: var(--page-scroll-thumb-size, 0);
+      position: absolute;
+      right: 0.1875rem;
+      top: 0;
+      transform: translateY(var(--page-scroll-thumb-offset, 0));
+      width: 0.1875rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 0.3s var(--ease-out);
+    }
+  }
+</style>

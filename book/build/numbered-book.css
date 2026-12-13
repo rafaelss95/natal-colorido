@@ -1,0 +1,105 @@
+:root {
+  --legend-ink: #4a4a4a;
+}
+
+.example {
+  align-items: center;
+  display: flex;
+  gap: 8mm;
+}
+
+.example img {
+  border: 0.4mm solid var(--sand-dark);
+  border-radius: 3mm;
+  width: 70mm;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm 2.4mm;
+  margin-top: 3mm;
+}
+
+.legend-dot {
+  align-items: center;
+  border: 0.35mm solid var(--ink);
+  border-radius: 50%;
+  display: flex;
+  height: 9mm;
+  justify-content: center;
+  width: 9mm;
+}
+
+.legend-dot span {
+  background: var(--white);
+  border-radius: 99mm;
+  font-size: 9pt;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.6mm 1.2mm;
+}
+
+.legend-item {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8mm;
+  width: 12.8mm;
+}
+
+.legend-name {
+  font-size: 6.5pt;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.numbered-page .page-footer {
+  margin-top: 4mm;
+}
+
+.numbers-overlay {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.numbers-overlay text {
+  dominant-baseline: central;
+  fill: var(--legend-ink);
+  font-family: Geist, sans-serif;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.steps {
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 5mm;
+  list-style: none;
+}
+
+.steps li {
+  align-items: flex-start;
+  display: flex;
+  font-size: 14pt;
+  gap: 4mm;
+  line-height: 1.45;
+}
+
+.steps li::before {
+  align-items: center;
+  border: 0.5mm solid var(--pine);
+  border-radius: 50%;
+  color: var(--pine);
+  content: counter(step);
+  counter-increment: step;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-weight: 700;
+  height: 10mm;
+  justify-content: center;
+  width: 10mm;
+}

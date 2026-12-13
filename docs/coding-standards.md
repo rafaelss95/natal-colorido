@@ -1,10 +1,6 @@
 # Coding standards
 
-These rules apply to every change in this repository.
-
-## Stack
-
-The site is an Astro app deployed on Cloudflare Workers. The Node version lives in `.node-version`.
+These rules apply to every change in this repository. [Architecture](architecture.md) says where each part lives, and [Testing](testing.md) lists the checks that enforce these rules.
 
 ## Language
 
@@ -26,6 +22,8 @@ Do not concatenate or interpolate copy text. A text that needs a value is a para
 
 Copy has no emoji or icon characters. An icon is an SVG component.
 
+What the copy says, and the words it uses, follow [Product requirements](product.md).
+
 ## Comments
 
 Do not write comments in code, style sheets, markup, or JSON configuration.
@@ -38,8 +36,6 @@ Import a project file through a `#` subpath declared in `package.json`. Do not u
 
 ## TypeScript
 
-The TypeScript package is 5.9. The checks walk `createSourceFile` from that compiler.
-
 Use `type`, not `interface`. Name every object type with a `type` alias. Do not nest an object type inline.
 
 Use an `enum` for a fixed set of values. Do not use a union of literals. Enum members are uppercase.
@@ -49,6 +45,8 @@ Declare type aliases at the end of the file, in alphabetical order, after classe
 Use `switch` instead of a chain of `if` tests on one value. Sort its cases alphabetically and do not add a `default`. Sequential `if` tests that exclude each other on the same value use `else if`, after any leading guard that returns, throws, continues, or breaks.
 
 Do not nest a ternary.
+
+Every number other than `0`, `1`, and `-1` is a named constant, except array indexes and enum values.
 
 Skip the rest of a loop iteration with `if (...) { continue; }` instead of wrapping the whole loop body in an `if`.
 
@@ -78,111 +76,122 @@ Do not leave a blank line inside HTML markup. Sort the attributes of each elemen
 
 Do not use an inline style.
 
-An element has an `id` only when it is the skip link target `content`, or when a `for`, `aria-controls`, `aria-labelledby`, `aria-describedby`, or `aria-errormessage` attribute points at it. Every other hook is `data-part`. Scripts find it with `querySelector`.
+An element has an `id` only when it is the skip link target `content`, when a `for`, `aria-controls`, `aria-labelledby`, `aria-describedby`, or `aria-errormessage` attribute points at it, or when a page anchor such as `"/#livro"` names it. Every other hook is `data-part`. Scripts find it with `querySelector`.
 
 Represent interactive state with data attributes, such as `data-open` or `data-tone`, not an `is-` or `has-` class.
 
 Use the Astro `Image` component instead of `img`.
 
-An internal `href` starts with `/`. External links stay absolute. An internal `href` has no `#`, except the skip link `href="#content"`.
+A section that the navigation links to uses the navigation label as its eyebrow, through the same copy key, and its `id` is that label written as a lowercase slug without accents or a leading article, so `navigationBook` is `#livro`. The menu item, the section title, and the address always say the same thing.
+
+An internal `href` starts with `/`. External links stay absolute. A `#` in an internal `href` follows a page path, as in `/#livro`. The skip link `href="#content"` is the only bare hash.
 
 A disabled control uses `cursor: not-allowed` and explains why it is disabled through `aria-describedby`.
 
+## Components
+
+A component does not accept a `class` prop. It takes props that name the choice, such as `width={ButtonWidth.FULL}` or `isInline`, and sets its own classes from them. A parent that needs to place a component wraps it in its own element. The Astro `Image` component is the exception, because it renders a single `img`.
+
+Repeated UI has one component, and a page or section uses it instead of styling its own copy.
+
+A component keeps its own rules in its `<style>` block and imports its own behavior from `src/scripts` in a `<script>` block. Each script handles one feature. An element made at runtime is cloned from a `<template>` in the component, so the scoped styles reach it.
+
 ## Style sheets
 
-Style elements with classes or element selectors. Do not style an id selector.
+A global style sheet in `src/styles` holds one concern. A global rule that would override a rule in another sheet belongs in that sheet instead.
 
-Use CSS custom properties for colors and the font. A hex color lives only in a style sheet. Use one font family throughout the site. Every custom property in use is declared.
+A global class never sets a property that a component sets on the same element. `scopedStyleStrategy: 'where'` gives a global class and a scoped class the same weight, so the CSS order would pick the winner, and that order changes when scripts or components change. So `.tooltip` leaves `position` to the element that carries it.
 
-Use `rem` for lengths, including borders. Do not use `px` or `em`.
+A color that changes with the theme is a token with its light value on `.store[data-theme="light"]` and its dark value on `.store[data-theme="dark"]` in `theme.css`. A token that is the same in both themes sits on `.store`. Components use the token and do not add a dark theme rule.
 
-Name breakpoints with `@custom-media` and use those names in `@media`. Do not write a raw width in a media query.
+Name a token by its role or by the color it holds, as in `--background`, `--text-soft`, or `--pine-ink`. Do not prefix tokens with the project name. Delete a token nothing reads.
 
-Define `@keyframes` for every animation name. Choose animation behavior by interaction. When the styles animate or transition, a `prefers-reduced-motion: reduce` rule turns the nonessential motion off.
+Style elements with classes or element selectors. Do not style an id selector. A document wide pseudo-element such as `::selection` may stand alone. Structural pseudo-classes such as `:last-child` count as a selector anchor.
+
+Use CSS custom properties for colors and fonts. A hex color lives only in a style sheet, except in the drawing modules of `src/assets/game`, which the book routine writes with the colors of each drawing. Every custom property in use is declared.
+
+Space elements with `gap` on their flex or grid container, never with margins. Where the space changes between siblings, group them in a wrapper with its own `gap`. The only margins allowed are `margin-inline: auto` to center a block and the zero margin in `reset.css`. An optical nudge uses `translate` or padding, and an overlap uses relative positioning.
+
+Use `rem` for lengths, including borders. Do not use `px`. Use `em` only for `letter-spacing`, where the spacing follows the font size.
+
+Name breakpoints with `@custom-media` in `breakpoints.css` and use those names in `@media`. Do not write a raw width in a media query. Pair a breakpoint that starts at a width with one that ends there, so two queries split the widths into bands that never overlap.
+
+Define `@keyframes` for every animation name. Choose animation behavior by interaction. When the styles animate or transition, the motion sits inside `prefers-reduced-motion: no-preference`, and any gentler version sits inside `prefers-reduced-motion: reduce`.
+
+Hover motion comes from the shared classes in `animations.css`, and a component does not write its own. A card, any surface that groups content, carries `hover-lift`, so on hover it rises 0.375rem and gains a soft shadow over 0.25s. The card sets its resting shadow in `--card-shadow` and leaves `box-shadow` to `hover-lift`.
+
+A photo, drawing, cover, or video inside a card carries `hover-zoom` and scales to 1.04 inside a frame that clips it while the card is hovered. An icon that marks a card or a row carries `hover-tilt` and tilts while the `hover-group` around it is hovered. A surface inside a card moves with its card and does not lift on its own.
+
+Buttons, links, tabs, and thumbnails are controls, not cards. They keep their own hover color and the press spring. The motion runs only where `hover: hover` matches. With reduced motion nothing moves, and a hovered card only gains its shadow.
 
 Do not use Astro `:global` escapes by default. Only `:root` and `[data-*]` state may cross into a component. Each new exception must name the runtime or component boundary that prevents a local selector. A shared visual style is not, by itself, a reason to add `:global`.
 
-CSS, including a `<style>` block, keeps one blank line between sibling rules and at-rules. The first rule in a block has none before it. Two blank lines in a row are not allowed. Oxfmt ignores `*.css` and `*.astro`. Astro files are formatted by Prettier through `scripts/format-astro.ts`, which then removes blank lines from the markup.
+CSS, including a `<style>` block, keeps one blank line between sibling rules and at-rules. The first rule in a block has none before it. Two blank lines in a row are not allowed.
+
+Do not use `!important` outside the reset, and do not use a named color.
+
+Rules in a style sheet or `<style>` block are alphabetical by selector, and numbers in a selector sort by value, so `:nth-child(2)` comes before `:nth-child(10)`. A media query goes inside the rule it changes, never at the top level, so a rule and its breakpoints sit together and the build flattens them with `postcss-nesting`. `@keyframes` come after the rules, alphabetical by name.
+
+A declaration never overrides another declaration for the same element. The browser devtools strike out an overridden style, and the struck lines hide which rule is in charge. Write each condition so only one rule can match. Split a value by breakpoint into bands such as `--phone-screen` and `--tablet-screen` instead of a base value and a wider override.
+
+Put a state on both sides, with `:not(...)` on one rule and the attribute or pseudo-class on the other, or with two different attribute values. Pair a hover rule with `:not(:hover)`, and give `:hover` a `(hover: none)` fallback, because a tap leaves touch screens in the hover state. Pair `prefers-reduced-motion: no-preference` with `reduce`.
+
+Cards placed side by side line up at the top and at the bottom. When one side holds a single card and the other a stack, the stack as a whole matches it. Let the shorter card stretch and center its content instead of leaving a gap. A decorative card that floats out of line on purpose sits inside an `aria-hidden` element.
 
 Custom properties in a style rule are alphabetical by name. Other properties in the same rule are alphabetical only while that order leaves the computed style the same. A shorthand stays before the longhand that follows it, and a repeated property keeps its place.
 
 ## Files
 
-Name files and folders in English, except the Portuguese route files in `src/pages`. Components are PascalCase. Every other file is kebab-case.
+Name files and folders in English, except the Portuguese route files in `src/pages`. Components in `src/components`, `src/layouts`, and `src/sections` are PascalCase. Every other file is kebab-case.
 
-Tracked text files use LF and end with a newline. `.gitattributes` keeps Git from converting them.
+Tracked text files use LF and end with a newline. Files stay under 1000 lines.
 
 An SVG in `public` holds one `svg` root and no comment.
+
+Pick the image format by what the image is:
+
+- SVG for icons, the logo and the favicon, since they are drawn shapes that stay sharp at any size. Icons are Astro components, not files.
+- WebP for page art and thumbnails, made by the Astro `Image` component or `getImage` at the size the page shows them.
+- JPEG for photos kept as sources in `src/assets`, which Astro serves as WebP, and for `public/share-image.jpg`, since some apps that build link previews do not read WebP.
+- PNG only where every pixel color must stay exact, such as the region maps of the game, which a lossy format would blur into wrong regions.
 
 ## Sorting
 
 Sort JSON keys, enum members, `type` fields, type aliases, constant string and path lists in `scripts`, `source`, and `src`, `.gitignore` entries, and the lists between sort markers in Markdown files. `package-lock.json` is generated and is not sorted by hand.
 
-`npm run check:sorted` enforces that order. Oxfmt sorts imports.
+Oxfmt sorts imports.
 
 ## Tests
 
-Use `test`, not `it`, for a test case. Vitest files end in `.test.ts`. Vitest fails when coverage of `source` is under 90%.
+Use `test`, not `it`, for a test case. Vitest files end in `.test.ts`. A Vitest file tests one module and mirrors its path, so `tests/checks/css-rules.test.ts` tests `source/checks/css-rules.ts`. Vitest fails when coverage of `source` is under 90%.
 
-Browser tests end in `.spec.ts` and use `getByRole`, `getByLabel`, and `getByText`. Drive the page with clicks, keys, dragging, and hover. Do not force a pointer action or dispatch a synthetic event. A test may read `getAnimations()`, `getComputedStyle()`, `scrollWidth`, `clientWidth`, or `getBoundingClientRect()` to check motion or layout. It may not use that read to click, dispatch an event, or change state.
+Browser tests end in `.spec.ts`, one file per feature, named after the script in `src/scripts` it exercises where there is one, as in `tests/browser/faq.spec.ts`. They use `getByRole`, `getByLabel`, and `getByText`. Drive the page with clicks, keys, dragging, and hover. Do not force a pointer action or dispatch a synthetic event.
+
+A test may read `getAnimations()`, `getComputedStyle()`, `scrollWidth`, `clientWidth`, or `getBoundingClientRect()` to check motion or layout. It may not use that read to click, dispatch an event, or change state.
 
 ## Verification
 
-Run `npm run check` before handing off a change. For a reported UI regression, add a browser test that reproduces the behavior. After changing visible layout or interaction, inspect the affected page in a browser at the relevant viewport and theme. Check both themes when the changed styles are shared. Review the browser console and the final diff. If a browser check cannot run, report the blocker and do not claim visual verification.
+Run `npm run check` before handing off a change. When the page changes, also run `npm run build` and `npm run test:browser`, and update the screenshots only for an intended visual change. For a reported UI regression, add a browser test that reproduces the behavior.
 
-GitHub Actions skips a draft pull request. A workflow that listens to `pull_request` uses `opened`, `synchronize`, `reopened`, and `ready_for_review`. Each job checks `github.event.pull_request.draft == false`, so the run starts when the pull request leaves draft. A push to `main` still runs. Concurrency cancels the older run for that pull request.
-
-Oxlint sets `correctness`, `suspicious`, `perf`, `pedantic`, and `style` to error. The plugins are `eslint`, `typescript`, `unicorn`, `import`, `oxc`, `vitest`, and `jest`. `no-magic-numbers` ignores only `0`, `1`, and `-1`, array indexes, enum values, and the initializer of a named `const`. Every other number is a named constant. Files stay under 1000 lines.
+After changing visible layout or interaction, inspect the affected page in a browser at the relevant viewport and theme. Check both themes when the changed styles are shared. Review the browser console and the final diff. If a browser check cannot run, report the blocker and do not claim visual verification.
 
 ## Dependencies and commits
 
 Pin every direct dependency to an exact version in `package.json`. A range such as `^1.2.3` fails the check. Commit `package-lock.json`.
 
-Commit subjects follow Conventional Commits. The allowed types are listed in the README.
+Pull requests are squash merged, and the squash commit takes the pull request title. So the title follows Conventional Commits with one of these types. Commits inside a branch can say anything.
 
-## Automated checks
+<!-- sort:commit-types -->
 
-<!-- sort:automated-checks -->
+- build
+- ci
+- docs
+- feat
+- fix
+- perf
+- refactor
+- revert
+- style
+- test
 
-| Check                                   | Rule                                                                                                                                                                                                                                                                                                                                         |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.oxlintrc.json`                        | Lint categories, plugins, magic numbers, nesting, file length, and the named identifier deny list                                                                                                                                                                                                                                            |
-| `source/checks/abbreviation-rules.ts`   | Names are written in full                                                                                                                                                                                                                                                                                                                    |
-| `source/checks/astro-format.ts`         | Astro markup has no blank line and its style blocks keep CSS spacing                                                                                                                                                                                                                                                                         |
-| `source/checks/blank-line-rules.ts`     | Blank lines after imports, between functions, and never inside a function body                                                                                                                                                                                                                                                               |
-| `source/checks/boolean-prefix-rules.ts` | A boolean starts with `is`, `has`, `can`, or `should`                                                                                                                                                                                                                                                                                        |
-| `source/checks/breakpoint-rules.ts`     | A media query uses a named `@custom-media` breakpoint                                                                                                                                                                                                                                                                                        |
-| `source/checks/browser-test-rules.ts`   | Browser tests act like a person                                                                                                                                                                                                                                                                                                              |
-| `source/checks/class-rules.ts`          | State is a data attribute instead of an `is-` or `has-` class                                                                                                                                                                                                                                                                                |
-| `source/checks/commit-message.ts`       | A commit subject is a Conventional Commit                                                                                                                                                                                                                                                                                                    |
-| `source/checks/commit-range.ts`         | Every commit since `origin/main` is a Conventional Commit                                                                                                                                                                                                                                                                                    |
-| `source/checks/control-flow-rules.ts`   | Equality on one value is a `switch`, and exclusive tests use `else if`                                                                                                                                                                                                                                                                       |
-| `source/checks/convention-rules.ts`     | Loops skip with `continue`, lists use `as const`, callbacks use `one`, `other`, and `accumulator`, a single generic is `T`, array chains are fused, two spreads use `flat()`, indexes use destructuring, empty strings use `.length`, switches are sorted without `default`, no public static readonly field, and no `max` or `min` in names |
-| `source/checks/copy-rules.ts`           | Copy keys are English camelCase, used, free of icons, and never concatenated or interpolated                                                                                                                                                                                                                                                 |
-| `source/checks/css-order-rules.ts`      | Custom properties are alphabetical, and other properties are alphabetical where safe                                                                                                                                                                                                                                                         |
-| `source/checks/css-rules.ts`            | Selectors, `rem` lengths, color and font variables, borders, comments, and keyframes                                                                                                                                                                                                                                                         |
-| `source/checks/css-spacing-rules.ts`    | One blank line between CSS rules, and the formatter leaves it alone                                                                                                                                                                                                                                                                          |
-| `source/checks/css-variable-rules.ts`   | Every custom property in use is declared                                                                                                                                                                                                                                                                                                     |
-| `source/checks/depth-rules.ts`          | Selectors and folders nest at most 3 levels                                                                                                                                                                                                                                                                                                  |
-| `source/checks/file-extension-rules.ts` | Checks use the helpers in `file-kinds.ts` instead of raw extension tests                                                                                                                                                                                                                                                                     |
-| `source/checks/filename-rules.ts`       | Components are PascalCase, other files and folders are kebab-case, and file names in `public` and `src` are English except route files in `src/pages`                                                                                                                                                                                        |
-| `source/checks/global-rules.ts`         | Astro `:global` escapes stay on `:root` and `[data-*]` state                                                                                                                                                                                                                                                                                 |
-| `source/checks/hex-color-rules.ts`      | A hex color lives only in a style sheet                                                                                                                                                                                                                                                                                                      |
-| `source/checks/href-rules.ts`           | Internal links are root relative and only the skip link uses a hash                                                                                                                                                                                                                                                                          |
-| `source/checks/identifier-rules.ts`     | An `id` is the skip target or the target of a reference                                                                                                                                                                                                                                                                                      |
-| `source/checks/import-rules.ts`         | Imports use `#` subpaths and do not form a cycle                                                                                                                                                                                                                                                                                             |
-| `source/checks/language-rules.ts`       | Code and docs are American English outside `source/copy.ts` and the route names                                                                                                                                                                                                                                                              |
-| `source/checks/line-ending-rules.ts`    | Text files use LF and end with a newline                                                                                                                                                                                                                                                                                                     |
-| `source/checks/markup-rules.ts`         | Markup has no comment, inline style, literal copy, blank line, unsorted attribute, `img`, or undescribed disabled control                                                                                                                                                                                                                    |
-| `source/checks/motion-rules.ts`         | Styles that animate have a `prefers-reduced-motion: reduce` rule                                                                                                                                                                                                                                                                             |
-| `source/checks/oxlint-rules.ts`         | Recommended lint settings stay on, and every disabled rule has a row in `lint-exceptions.md`                                                                                                                                                                                                                                                 |
-| `source/checks/package-rules.ts`        | Direct dependencies are pinned to exact versions                                                                                                                                                                                                                                                                                             |
-| `source/checks/polarity-rules.ts`       | Names and classes are positive                                                                                                                                                                                                                                                                                                               |
-| `source/checks/quantity-rules.ts`       | A numeric constant names its concept and its unit                                                                                                                                                                                                                                                                                            |
-| `source/checks/sorted.ts`               | JSON keys, enum members, type fields, type aliases, lists, and marked Markdown lists are sorted                                                                                                                                                                                                                                              |
-| `source/checks/svg-rules.ts`            | A public SVG has one root and no comment                                                                                                                                                                                                                                                                                                     |
-| `source/checks/typescript-rules.ts`     | Types, uppercase enums, no comments, no inline style, and no literal copy                                                                                                                                                                                                                                                                    |
-| `source/checks/value-rules.ts`          | Absent values are `null`, object types are named, and `const` declarations stay together                                                                                                                                                                                                                                                     |
-| `source/checks/workflow-rules.ts`       | Pull request workflows skip drafts and cancel older runs                                                                                                                                                                                                                                                                                     |
-
-<!-- /sort:automated-checks -->
+<!-- /sort:commit-types -->

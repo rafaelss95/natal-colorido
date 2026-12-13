@@ -1,7 +1,7 @@
-import typescript from "typescript";
+import typescript from 'typescript';
 
-const FRONTMATTER_CLOSING_FENCE = "\n---";
-const FRONTMATTER_FENCE = "---";
+const FRONTMATTER_CLOSING_FENCE = '\n---';
+const FRONTMATTER_FENCE = '---';
 const scriptPattern = /<script\b([^>]*)>([\s\S]*?)<\/script>/giu;
 const stylePattern = /<style\b[^>]*>([\s\S]*?)<\/style>/giu;
 
@@ -28,11 +28,11 @@ export function hasUnclosedFrontmatter(text: string): boolean {
 export function scriptSections(text: string): ReadonlyArray<ScriptSection> {
   const sections: ScriptSection[] = [];
   for (const match of text.matchAll(scriptPattern)) {
-    const [whole, attributes = "", body = ""] = match;
-    const start = match.index + whole.indexOf(">") + 1;
+    const [whole, attributes = '', body = ''] = match;
+    const start = match.index + whole.indexOf('>') + 1;
     sections.push({
       end: start + body.length,
-      kind: attributes.includes("tsx") ? typescript.ScriptKind.TSX : typescript.ScriptKind.TS,
+      kind: attributes.includes('tsx') ? typescript.ScriptKind.TSX : typescript.ScriptKind.TS,
       start,
       text: body,
     });
@@ -42,7 +42,7 @@ export function scriptSections(text: string): ReadonlyArray<ScriptSection> {
 
 export function styleSections(text: string): ReadonlyArray<string> {
   const sections: string[] = [];
-  for (const [, body = ""] of text.matchAll(stylePattern)) {
+  for (const [, body = ''] of text.matchAll(stylePattern)) {
     sections.push(body);
   }
   return sections;
@@ -54,16 +54,16 @@ export function templateText(text: string): string {
   }
   const frontmatter = frontmatterSection(text);
   if (frontmatter == null) {
-    return "";
+    return '';
   }
   const body = text.slice(frontmatter.end + FRONTMATTER_CLOSING_FENCE.length);
-  return body.startsWith("\n") ? body.slice(1) : body;
+  return body.startsWith('\n') ? body.slice(1) : body;
 }
 
 export function withoutEmbeddedBlocks(text: string): string {
   return text
-    .replaceAll(/<script\b[^>]*>[\s\S]*?<\/script>/giu, "")
-    .replaceAll(/<style\b[^>]*>[\s\S]*?<\/style>/giu, "");
+    .replaceAll(/<script\b[^>]*>[\s\S]*?<\/script>/giu, '')
+    .replaceAll(/<style\b[^>]*>[\s\S]*?<\/style>/giu, '');
 }
 
 export type ScriptSection = {

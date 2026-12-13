@@ -1,0 +1,146 @@
+---
+import { Image } from 'astro:assets';
+import { gameFiles } from '#assets/game-files';
+import BuyButton from '#components/BuyButton.astro';
+import CloseButton from '#components/CloseButton.astro';
+import Dialog from '#components/Dialog.astro';
+import OfferCountdown from '#components/OfferCountdown.astro';
+import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
+import { ButtonVariant } from '#source/button-variant';
+import { copy, formatCopyText } from '#source/copy';
+import { DialogSize } from '#source/dialog-size';
+import { gameDrawings } from '#source/game-drawings';
+
+const SHOWN_DRAWING_COUNT = 12;
+const shownDrawings = gameDrawings
+  .slice(0, SHOWN_DRAWING_COUNT)
+  .map(({ id }) => gameFiles(id).thumb);
+const title = formatCopyText(copy.text.exitOfferTitle, {
+  drawingCount: gameDrawings.length,
+});
+---
+<Dialog
+  aria-labelledby="exit-offer-title"
+  part="exit-offer"
+  size={DialogSize.LARGE}
+>
+  <div class="exit-offer-body">
+    <div class="exit-offer-art">
+      <ul class="exit-offer-drawings">
+        {shownDrawings.map((thumb) => (
+          <li class="exit-offer-drawing">
+            <Image
+              alt=""
+              class="exit-offer-image"
+              loading="lazy"
+              quality={ART_IMAGE_QUALITY_PERCENT}
+              src={thumb}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="exit-offer-main">
+      <div class="exit-offer-content">
+        <div class="exit-offer-text">
+          <p class="exit-offer-eyebrow">{copy.text.exitOfferEyebrow}</p>
+          <h2 class="exit-offer-title" id="exit-offer-title">
+            {title}
+          </h2>
+          <p class="exit-offer-description">{copy.text.exitOfferText}</p>
+        </div>
+        <OfferCountdown />
+      </div>
+      <BuyButton variant={ButtonVariant.BAR} />
+    </div>
+    <div class="exit-offer-close">
+      <CloseButton
+        label={copy.text.exitOfferCloseLabel}
+        part="exit-offer-close"
+      />
+    </div>
+  </div>
+</Dialog>
+<script>
+  import '#scripts/exit-offer-trigger';
+</script>
+<style>
+  .exit-offer-art {
+    display: grid;
+  }
+
+  .exit-offer-body {
+    clip-path: inset(0 round var(--dialog-radius));
+    display: grid;
+    grid-template-columns: 17rem 1fr;
+    position: relative;
+  }
+
+  .exit-offer-close {
+    inset: 0.75rem 0.75rem auto auto;
+    position: absolute;
+  }
+
+  .exit-offer-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 1.75rem;
+    justify-content: center;
+    padding: 2.5rem 2.5rem 2rem 2rem;
+  }
+
+  .exit-offer-description {
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+    line-height: 1.625;
+  }
+
+  .exit-offer-drawing {
+    background-color: var(--paper-white);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .exit-offer-drawings {
+    background-color: var(--frost);
+    display: grid;
+    gap: 0.125rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+  }
+
+  .exit-offer-eyebrow {
+    color: var(--cranberry);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .exit-offer-image {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .exit-offer-main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .exit-offer-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .exit-offer-title {
+    color: var(--text);
+    font-family: var(--font-festive);
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+</style>

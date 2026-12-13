@@ -1,11 +1,14 @@
-import typescript from "typescript";
+import typescript from 'typescript';
+import { isExit } from '#source/checks/syntax-tree';
 
-const ABBREVIATED_LIMIT_WORDS = new Set<string>(["max", "min"]);
+const ABBREVIATED_LIMIT_WORDS = new Set<string>(['max', 'min']);
 const MINIMUM_SPREAD_COUNT = 2;
-const comparatorMethodNames = new Set<string>(["sort", "toSorted"]);
-const comparatorParameterNames = ["one", "other"] as const;
-const iterationMethodNames = new Set<string>(["filter", "flatMap", "map"]);
-const reduceMethodNames = new Set<string>(["reduce", "reduceRight"]);
+const comparatorMethodNames = new Set<string>(['sort', 'toSorted']);
+const comparatorParameterNames = ['one', 'other'] as const;
+const identifierPattern = /^[A-Za-z_$][\w$]*$/u;
+const iterationMethodNames = new Set<string>(['filter', 'flatMap', 'map']);
+const reduceMethodNames = new Set<string>(['reduce', 'reduceRight']);
+const thirdPartyOptionNames = new Set<string>(['maxDiffPixels']);
 const wordPattern = /[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+/gu;
 
 export function conventionProblems(
@@ -50,16 +53,16 @@ function callProblems(
   const isComparator =
     comparatorMethodNames.has(methodName) &&
     parameterNames.length === comparatorParameterNames.length;
-  if (isComparator && parameterNames.join(",") !== comparatorParameterNames.join(",")) {
+  if (isComparator && parameterNames.join(',') !== comparatorParameterNames.join(',')) {
     problems.push(
-      `${filePath} names the comparator parameters ${parameterNames.join(" and ")} instead of one and other`,
+      `${filePath} names the comparator parameters ${parameterNames.join(' and ')} instead of one and other`,
     );
   }
   const [firstParameter] = parameterNames;
   if (
     reduceMethodNames.has(methodName) &&
     firstParameter != null &&
-    firstParameter !== "accumulator"
+    firstParameter !== 'accumulator'
   ) {
     problems.push(
       `${filePath} names the reduce accumulator ${firstParameter} instead of accumulator`,
@@ -136,18 +139,6 @@ function isEqualityOperator(kind: typescript.SyntaxKind): boolean {
   );
 }
 
-function isExit(statement: typescript.Statement): boolean {
-  if (typescript.isBlock(statement)) {
-    return statement.statements.length > 0 && statement.statements.every((entry) => isExit(entry));
-  }
-  return (
-    typescript.isBreakStatement(statement) ||
-    typescript.isContinueStatement(statement) ||
-    typescript.isReturnStatement(statement) ||
-    typescript.isThrowStatement(statement)
-  );
-}
-
 function isLoop(node: typescript.Node): node is typescript.IterationStatement {
   return (
     typescript.isDoStatement(node) ||
@@ -160,7 +151,7 @@ function isLoop(node: typescript.Node): node is typescript.IterationStatement {
 
 function isReadonlyArrayType(type: typescript.TypeNode): boolean {
   if (typescript.isTypeReferenceNode(type)) {
-    return type.typeName.getText() === "ReadonlyArray";
+    return type.typeName.getText() === 'ReadonlyArray';
   }
   return (
     typescript.isTypeOperatorNode(type) &&
@@ -197,7 +188,7 @@ function loopProblems(
 
 function nameProblems(filePath: string, node: typescript.Node): ReadonlyArray<string> {
   const name = declaredName(node);
-  if (name == null) {
+  if (name == null || thirdPartyOptionNames.has(name)) {
     return [];
   }
   for (const [word] of name.matchAll(wordPattern)) {
@@ -258,7 +249,7 @@ function declarationShapeProblems(
       ? (node.typeParameters ?? [])
       : [];
   const [typeParameter] = typeParameters;
-  if (typeParameters.length === 1 && typeParameter?.name.text !== "T") {
+  if (typeParameters.length === 1 && typeParameter?.name.text !== 'T') {
     problems.push(
       `${filePath} names a single type parameter at line ${String(lineNumber(source, node))} instead of T`,
     );
@@ -288,6 +279,13 @@ function expressionShapeProblems(
     problems.push(`${filePath} reads ${node.getText(source)} at line ${line}, use destructuring`);
   }
   if (
+    typescript.isElementAccessExpression(node) &&
+    typescript.isStringLiteralLike(node.argumentExpression) &&
+    identifierPattern.test(node.argumentExpression.text)
+  ) {
+    problems.push(`${filePath} reads ${node.getText(source)} at line ${line}, use dot notation`);
+  }
+  if (
     typescript.isBinaryExpression(node) &&
     isEqualityOperator(node.operatorToken.kind) &&
     (isEmptyString(node.left) || isEmptyString(node.right))
@@ -315,7 +313,7 @@ function switchProblems(
       typescript.isStringLiteral(expression) ? expression.text : expression.getText(source),
     );
   }
-  if (labels.some((label, index) => index > 0 && (labels[index - 1] ?? "") > label)) {
+  if (labels.some((label, index) => index > 0 && (labels[index - 1] ?? '') > label)) {
     problems.push(`${filePath} does not sort the cases of the switch at line ${line}`);
   }
   return problems;

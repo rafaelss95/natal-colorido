@@ -1,0 +1,32 @@
+{
+  "book": {
+    "command": "npm run book:build",
+    "files": [
+      "book/out/natal-colorido.pdf",
+      "public/jogo/ks58zsgarhndfkrw/pinte-por-numero.pdf",
+      "src/assets/game/",
+      "src/assets/pages/",
+      "src/assets/samples/"
+    ],
+    "inputDigest": "01bb6d641e41a4bce4a8d458da04e0111fffc506fcadccac93dc6c4790beba35",
+    "outputDigest": "4fc16a75930954687d09a24631c55d2296cd5b0acbe8446090e50fe64e12cdf3"
+  },
+  "drawing": {
+    "command": "npm run book:draw",
+    "files": ["book/art/"],
+    "inputDigest": "06109ff0251374c14fcbf91ba4bb1df1794a7c1a60aa8be506289c03e724e8c5",
+    "outputDigest": "5e9c5b82b853d6cad91f6699b1c4ac269bbeed37806cb6c2e77df4b0c3fc5a1f"
+  },
+  "gift": {
+    "command": "npm run book:gift",
+    "files": ["book/out/correio-do-crispim-cartao.png", "book/out/correio-do-crispim.pdf"],
+    "inputDigest": "c7174a2cc4deb6ffd230faf4fd1194f571564e7a8d78a8980257e15f1dddd3dc",
+    "outputDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "video": {
+    "command": "npm run record:video",
+    "files": ["public/videos/game-preview.mp4", "src/assets/videos/game-preview-poster.jpg"],
+    "inputDigest": "8dc90b3251a16249f02d2dc40606dc8669a65ce8b711496babe5a6f9abdfb9f9",
+    "outputDigest": "b533d35307e850aae888c61db2099836c39905679c91420e9f34a0cf83b7ee1f"
+  }
+}

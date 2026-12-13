@@ -1,15 +1,15 @@
-import { parse } from "@astrojs/compiler-rs";
-import typescript from "typescript";
-import type { SourceText } from "#source/checks/files.ts";
-import { templateText } from "#source/checks/astro-sections.ts";
-import { isAstroFile, isCopyFile, isScriptFile, relativePath } from "#source/checks/file-kinds.ts";
-import { parsedSource, scriptTexts } from "#source/checks/syntax-tree.ts";
+import { parse } from '@astrojs/compiler-rs';
+import typescript from 'typescript';
+import type { SourceText } from '#source/checks/files';
+import { templateText } from '#source/checks/astro-sections';
+import { isAstroFile, isCopyFile, isScriptFile, relativePath } from '#source/checks/file-kinds';
+import { parsedSource, scriptTexts } from '#source/checks/syntax-tree';
 
 const copyKeyPattern = /^[a-z][a-zA-Z0-9]*$/u;
-const copyReferencePattern = /\bcopy\.text\.([A-Za-z_]\w*)/gu;
-const copyTextPrefix = "copy.text.";
+const copyReferencePattern = /\b(?:bookCopy|copy)\.text\.([A-Za-z_]\w*)/gu;
+const copyTextPrefixes = ['bookCopy.text.', 'copy.text.'] as const;
 const iconCharacterPattern = /[\p{Extended_Pictographic}★☆]/u;
-const skippedConsumerFolders = ["source/checks/", "tests/"] as const;
+const skippedConsumerFolders = ['source/checks/', 'tests/'] as const;
 
 export function copyProblems(
   root: string,
@@ -22,12 +22,12 @@ export function copyProblems(
     return problems;
   }
   const keys = copyTextKeys(copyFile.text);
-  const consumerText = consumers.map(({ text }) => text).join("\n");
+  const consumerText = consumers.map(({ text }) => text).join('\n');
   for (const key of keys) {
     if (!copyKeyPattern.test(key)) {
       problems.push(`source/copy.ts text key ${key} must be English camelCase`);
     }
-    if (!consumerText.includes(`${copyTextPrefix}${key}`) && !isQuotedKey(consumerText, key)) {
+    if (!isReferencedKey(consumerText, key) && !isQuotedKey(consumerText, key)) {
       problems.push(`source/copy.ts has unreferenced text key ${key}`);
     }
   }
@@ -36,9 +36,9 @@ export function copyProblems(
     if (definedKeys.has(key)) {
       continue;
     }
-    problems.push(`source/copy.ts is missing text key ${key} referenced in ${paths.join(", ")}`);
+    problems.push(`source/copy.ts is missing text key ${key} referenced in ${paths.join(', ')}`);
   }
-  for (const [lineIndex, line] of copyFile.text.split("\n").entries()) {
+  for (const [lineIndex, line] of copyFile.text.split('\n').entries()) {
     if (!iconCharacterPattern.test(line)) {
       continue;
     }
@@ -61,15 +61,15 @@ function astroCompositionLineNumbers(text: string): ReadonlyArray<number> {
     if (!isAstroNode(value) || isEmbeddedBlock(value)) {
       return;
     }
-    const type = stringProperty(value, "type");
-    const isPlus = type === "BinaryExpression" && stringProperty(value, "operator") === "+";
-    const isTemplate = type === "TemplateLiteral";
+    const type = stringProperty(value, 'type');
+    const isPlus = type === 'BinaryExpression' && stringProperty(value, 'operator') === '+';
+    const isTemplate = type === 'TemplateLiteral';
     if ((isTemplate || (isPlus && !isInsidePlus)) && hasAstroCopyText(value)) {
-      const start = typeof value["start"] === "number" ? value["start"] : 0;
-      lineNumbers.push(text.slice(0, templateOffset + start).split("\n").length);
+      const start = typeof value.start === 'number' ? value.start : 0;
+      lineNumbers.push(text.slice(0, templateOffset + start).split('\n').length);
     }
     for (const [key, child] of Object.entries(value)) {
-      if (key === "parent") {
+      if (key === 'parent') {
         continue;
       }
       visit(child, isPlus);
@@ -81,13 +81,13 @@ function astroCompositionLineNumbers(text: string): ReadonlyArray<number> {
 
 function astroMemberPath(value: unknown): string {
   if (!isAstroNode(value)) {
-    return "";
+    return '';
   }
-  if (stringProperty(value, "type") === "Identifier") {
-    return stringProperty(value, "name");
+  if (stringProperty(value, 'type') === 'Identifier') {
+    return stringProperty(value, 'name');
   }
-  const property = stringProperty(value["property"], "name");
-  return `${astroMemberPath(value["object"])}.${property}`;
+  const property = stringProperty(value.property, 'name');
+  return `${astroMemberPath(value.object)}.${property}`;
 }
 
 function compositionProblems(root: string, file: SourceText): ReadonlyArray<string> {
@@ -95,7 +95,7 @@ function compositionProblems(root: string, file: SourceText): ReadonlyArray<stri
   const lineNumbers = scriptTexts(file.filePath, file.text).flatMap((script) => {
     const source = parsedSource(file.filePath, script.text, script.kind);
     return scriptCompositionOffsets(source).map(
-      (offset) => file.text.slice(0, script.start + offset).split("\n").length,
+      (offset) => file.text.slice(0, script.start + offset).split('\n').length,
     );
   });
   if (isAstroFile(file.filePath)) {
@@ -108,7 +108,7 @@ function compositionProblems(root: string, file: SourceText): ReadonlyArray<stri
 }
 
 function copyTextKeys(text: string): ReadonlyArray<string> {
-  const source = parsedSource("copy.ts", text);
+  const source = parsedSource('copy.ts', text);
   const keys: string[] = [];
   const visit = (node: typescript.Node): void => {
     const textObject = textObjectLiteral(node);
@@ -135,26 +135,23 @@ function hasAstroCopyText(value: unknown): boolean {
     return false;
   }
   if (
-    stringProperty(value, "type") === "MemberExpression" &&
-    `${astroMemberPath(value)}.`.startsWith(copyTextPrefix)
+    stringProperty(value, 'type') === 'MemberExpression' &&
+    isCopyTextPath(astroMemberPath(value))
   ) {
     return true;
   }
-  return Object.entries(value).some(([key, child]) => key !== "parent" && hasAstroCopyText(child));
+  return Object.entries(value).some(([key, child]) => key !== 'parent' && hasAstroCopyText(child));
 }
 
 function hasScriptCopyText(node: typescript.Node, source: typescript.SourceFile): boolean {
-  if (
-    typescript.isPropertyAccessExpression(node) &&
-    `${node.getText(source)}.`.startsWith(copyTextPrefix)
-  ) {
+  if (typescript.isPropertyAccessExpression(node) && isCopyTextPath(node.getText(source))) {
     return true;
   }
   return typescript.forEachChild(node, (child) => hasScriptCopyText(child, source)) === true;
 }
 
 function isAstroNode(value: unknown): value is AstroNode {
-  return typeof value === "object" && value != null;
+  return typeof value === 'object' && value != null;
 }
 
 function isCopyConsumer(root: string, filePath: string): boolean {
@@ -166,12 +163,22 @@ function isCopyConsumer(root: string, filePath: string): boolean {
   );
 }
 
+function isCopyTextPath(path: string): boolean {
+  return copyTextPrefixes.some((prefix) => `${path}.`.startsWith(prefix));
+}
+
 function isEmbeddedBlock(value: AstroNode): boolean {
-  if (stringProperty(value, "type") !== "JSXElement" || !isAstroNode(value["openingElement"])) {
+  if (stringProperty(value, 'type') !== 'JSXElement' || !isAstroNode(value.openingElement)) {
     return false;
   }
-  const name = stringProperty(value["openingElement"]["name"], "name").toLowerCase();
-  return name === "script" || name === "style";
+  const name = stringProperty(value.openingElement.name, 'name').toLowerCase();
+  return name === 'script' || name === 'style';
+}
+
+function isReferencedKey(text: string, key: string): boolean {
+  return [...text.matchAll(copyReferencePattern)].some(
+    ([, referencedKey]) => referencedKey === key,
+  );
 }
 
 function isQuotedKey(text: string, key: string): boolean {
@@ -191,7 +198,7 @@ function referencedKeys(
 ): ReadonlyMap<string, ReadonlyArray<string>> {
   const references = new Map<string, string[]>();
   for (const { filePath, text } of consumers) {
-    for (const [, key = ""] of text.matchAll(copyReferencePattern)) {
+    for (const [, key = ''] of text.matchAll(copyReferencePattern)) {
       const paths = references.get(key) ?? [];
       const path = relativePath(root, filePath);
       if (!paths.includes(path)) {
@@ -232,14 +239,14 @@ function isPlusOperand(node: typescript.Node): boolean {
 
 function stringProperty(value: unknown, property: string): string {
   if (!isAstroNode(value)) {
-    return "";
+    return '';
   }
   const result = value[property];
-  return typeof result === "string" ? result : "";
+  return typeof result === 'string' ? result : '';
 }
 
 function textObjectLiteral(node: typescript.Node): typescript.ObjectLiteralExpression | null {
-  if (!typescript.isPropertyAssignment(node) || propertyNameText(node.name) !== "text") {
+  if (!typescript.isPropertyAssignment(node) || propertyNameText(node.name) !== 'text') {
     return null;
   }
   let { initializer } = node;

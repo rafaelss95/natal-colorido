@@ -16,33 +16,67 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
+  browser:
     if: github.event_name == 'push' || github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - desktop
+          - phone
+          - tablet
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           cache: npm
           node-version-file: .node-version
       - run: npm ci
-      - run: git fetch origin main
-      - run: npm run check:commits
-      - run: npm run lint
+      - uses: actions/cache@v4
+        with:
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          path: ~/.cache/ms-playwright
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - if: matrix.project == 'desktop'
+        run: npm run check:built-assets
+      - if: matrix.project == 'desktop'
+        run: npm run check:lighthouse
+      - run: npm run test:browser -- --project=${{ matrix.project }}
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-test-report-${{ matrix.project }}
+          path: playwright-report/
+          retention-days: 7
+
+  check:
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version-file: .node-version
+      - run: npm ci
       - run: npm run check:dead-code
-      - run: npm run format:check
-      - run: npm run typecheck
-      - run: npm run check:sorted
+      - run: npm run check:generated
       - run: npm run check:line-endings
+      - run: npm run check:sorted
       - run: npm run check:source
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run lint:styles
+      - run: npm run typecheck
       - run: npm test
 
   pull-request-title:
     if: github.event_name == 'pull_request' && github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pull-requests: read
     steps:
       - uses: actions/checkout@v4

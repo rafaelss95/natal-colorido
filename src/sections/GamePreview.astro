@@ -1,0 +1,161 @@
+---
+import posterImage from '#assets/videos/game-preview-poster.jpg';
+import BrushIcon from '#components/icons/BrushIcon.astro';
+import PointerIcon from '#components/icons/PointerIcon.astro';
+import PrinterIcon from '#components/icons/PrinterIcon.astro';
+import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
+import LoopVideo from '#components/LoopVideo.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import { copy } from '#source/copy';
+import { IconSize } from '#source/icons';
+
+const PLAYBACK_SPEED_RATIO = 0.65;
+const POSTER_WIDTH_IN_PIXELS = 500;
+const VIDEO_HEIGHT_IN_PIXELS = 960;
+const VIDEO_WIDTH_IN_PIXELS = 720;
+const points = [
+  { icon: PointerIcon, label: copy.text.gamePreviewTap },
+  { icon: ZoomInIcon, label: copy.text.gamePreviewZoom },
+  { icon: BrushIcon, label: copy.text.gamePreviewFree },
+  { icon: PrinterIcon, label: copy.text.gamePreviewPaper },
+];
+---
+<section class="section">
+  <div class="container paint-grid">
+    <div class="paint-heading">
+      <SectionHeading
+        shouldReveal
+        eyebrow={copy.text.gamePreviewEyebrow}
+        title={copy.text.gamePreviewTitle}
+      >
+        {copy.text.gamePreviewText}
+      </SectionHeading>
+    </div>
+    <div class="hover-lift paint-stage reveal">
+      <div class="paint-tablet">
+        <LoopVideo
+          captionsPath="/videos/game-preview.vtt"
+          height={VIDEO_HEIGHT_IN_PIXELS}
+          label={copy.text.gamePreviewVideoLabel}
+          playbackRatio={PLAYBACK_SPEED_RATIO}
+          poster={posterImage}
+          posterWidth={POSTER_WIDTH_IN_PIXELS}
+          sourcePath="/videos/game-preview.mp4"
+          width={VIDEO_WIDTH_IN_PIXELS}
+        />
+      </div>
+    </div>
+    <ul class="paint-points reveal">
+      {points.map((point) => (
+        <li class="hover-group paint-point">
+          <span class="hover-tilt paint-point-icon">
+            <point.icon size={IconSize.EXTRA_LARGE} />
+          </span>
+          {point.label}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .paint-grid {
+    display: grid;
+    row-gap: 2rem;
+
+    @media (--below-laptop-screen) {
+      column-gap: 2rem;
+    }
+
+    @media (--laptop-screen) {
+      column-gap: 3.5rem;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+  }
+
+  .paint-heading {
+    @media (--laptop-screen) {
+      align-self: end;
+      grid-column: 2;
+    }
+  }
+
+  .paint-point {
+    align-items: center;
+    color: var(--text);
+    display: flex;
+    font-size: 0.9375rem;
+    gap: 0.75rem;
+  }
+
+  .paint-point-icon {
+    align-items: center;
+    background-color: var(--pine-soft);
+    border-radius: 0.75rem;
+    color: var(--pine-ink);
+    display: flex;
+    flex-shrink: 0;
+    height: 2.5rem;
+    justify-content: center;
+    width: 2.5rem;
+  }
+
+  .paint-points {
+    display: grid;
+    gap: 0.75rem;
+
+    @media (--tablet-screen) and (--below-laptop-screen) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--laptop-screen) {
+      align-self: start;
+      grid-column: 2;
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .paint-stage {
+    --card-shadow: inset 0 0 0 0.0625rem var(--line);
+    background-color: var(--stage-background);
+    background-image: repeating-linear-gradient(
+      172deg,
+      transparent 0 2.5rem,
+      color-mix(in oklab, var(--snow) 6%, transparent) 2.5rem 2.625rem
+    );
+    border-radius: 1.5rem;
+    display: grid;
+    justify-items: center;
+
+    @media (--below-laptop-screen) {
+      padding: 2rem 1rem;
+    }
+
+    @media (--laptop-screen) {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      padding: 2.5rem;
+    }
+  }
+
+  .paint-tablet {
+    --loop-video-radius: 1rem;
+    --tooltip-background: var(--text);
+    --tooltip-text: var(--background);
+    --video-toggle-inset: -0.75rem;
+    aspect-ratio: 3 / 4;
+    background-color: var(--device-frame);
+    border-radius: 1.5rem;
+    box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 55%);
+    padding: 0.625rem;
+    position: relative;
+    rotate: -2deg;
+
+    @media (--below-laptop-screen) {
+      width: min(20rem, 88%);
+    }
+
+    @media (--laptop-screen) {
+      width: min(24rem, 90%);
+    }
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+import TimerIcon from '#components/icons/TimerIcon.astro';
+import PhaseContent from '#components/PhaseContent.astro';
+import { copy } from '#source/copy';
+import { IconSize } from '#source/icons';
+import { offerPhases } from '#source/price-phase';
+
+const units = [
+  { key: 'days', label: copy.text.daysUnit },
+  { key: 'hours', label: copy.text.hoursUnit },
+  { key: 'minutes', label: copy.text.minutesUnit },
+  { key: 'seconds', label: copy.text.secondsUnit },
+] as const;
+---
+<PhaseContent phases={offerPhases}>
+  <span class="countdown hover-group" data-part="countdown">
+    <span class="countdown-label">
+      <span class="countdown-icon hover-tilt">
+        <TimerIcon size={IconSize.MEDIUM} />
+      </span>
+      {copy.text.countdownLabel}
+    </span>
+    <span class="countdown-units">
+      {units.map((unit) => (
+        <span class="countdown-unit">
+          <span
+            class="countdown-digit"
+            data-part="countdown-digit"
+            data-unit={unit.key}
+          >
+            --
+          </span>
+          <span class="countdown-unit-label">{unit.label}</span>
+        </span>
+      ))}
+    </span>
+  </span>
+</PhaseContent>
+<script>
+  import '#scripts/countdown';
+</script>
+<style>
+  .countdown {
+    align-items: center;
+    background-color: color-mix(
+      in oklab,
+      var(--cranberry) 8%,
+      var(--card-background)
+    );
+    border-radius: 1rem;
+    box-shadow: inset 0 0 0 0.0625rem
+      color-mix(in oklab, var(--cranberry) 25%, transparent);
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding: 0.5rem 0.875rem;
+
+    @media (--phone-screen) {
+      justify-content: center;
+    }
+
+    @media (--tablet-screen) {
+      justify-content: space-between;
+    }
+  }
+
+  .countdown-digit {
+    color: var(--cranberry-ink);
+    font-family: var(--font-festive);
+    font-size: 1.125rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .countdown-icon {
+    display: flex;
+  }
+
+  .countdown-label {
+    align-items: center;
+    color: var(--text);
+    display: flex;
+    font-size: 0.875rem;
+    font-weight: 600;
+    gap: 0.5rem;
+  }
+
+  .countdown-unit {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 2.75rem;
+  }
+
+  .countdown-unit-label {
+    color: var(--text-soft);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.03125rem;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .countdown-units {
+    display: flex;
+    flex: 1 1 auto;
+    gap: 0.25rem;
+    justify-content: space-between;
+    max-width: 22rem;
+  }
+
+  .countdown:not([hidden]) {
+    display: flex;
+  }
+</style>

@@ -1,0 +1,95 @@
+# Product requirements
+
+## Summary
+
+Natal Colorido sells a printable Christmas coloring book for children as a PDF. The site is one page in Brazilian Portuguese. It shows the pages, answers the usual questions, and sends the visitor to the checkout platform. The Christmas price runs until December 24.
+
+## Goal
+
+Sell the book before Christmas. Success is the share of site visits that end in a sale, measured as described in [Conversion](conversion.md).
+
+## Audience
+
+Parents and relatives of children from 2 to 8 who want a cheap activity for the holidays that keeps the child away from the screen. Most visits are expected to come from links shared on WhatsApp and Instagram and to open on a phone, so the phone layout comes first.
+
+## Product
+
+- 48 drawings to paint in one PDF, sized for A4 paper, with an Advent calendar, an artist certificate, and every page already colored as ideas
+- Bonus: the same pages numbered for color by number, as a PDF to print and as a game in the browser, both at a hidden address printed in the numbered PDF
+- The child colors on paper from any printer, or on a tablet or phone in a drawing app
+- Three recurring characters: Santa (Crispim), the reindeer (Rubi), and the snowman
+- R$ 14,97 until December 24, then R$ 29,90
+- The checkout platform sends an email that leads the buyer to the book
+- 7 day money back guarantee
+- Pix or credit card, as the checkout offers, and both deliver right away
+
+## Page
+
+The sections run in this order.
+
+1. Hero with the title, the price, and the buy button
+2. Drawings, a grid of three marked samples with zoom, a switch between line art and colored pages, and a card with the remaining drawing count and a buy button
+3. Advent grid, one drawing a day for the 24 days of December
+4. Who it is for
+5. Offer with the details, the price, the buy button, and the guarantee and delivery notes
+6. How it works, from buying to coloring
+7. Questions about format, delivery, printing, tablets, apps, what comes in the book, access time, price, and the guarantee
+8. Final call with the countdown to Christmas, the buy button, and a link to share the site on WhatsApp
+
+## Words
+
+The site counts the book in drawings, not in pages, since the PDF also holds the Advent calendar and the certificate. What the child does uses the verb pintar, as in pinte and pintado. The verb colorir appears only in the product category, livro de colorir, which is the term people search for. The word colorido is the brand name and also names the colored version of the samples.
+
+## Requirements
+
+### Buying
+
+- The price and a buy button show before any scrolling, on phones and computers
+- Every buy button leads to the same checkout over https
+- Phones keep a buy bar with the price at the bottom of the screen
+- Every checkout link carries `src=site` and the campaign of the visit
+
+### Trust
+
+- Urgency comes only from the real December 24 deadline
+- The guarantee and the instant delivery are stated next to the buy button
+- No page names the payment platform, and the privacy page calls it a partner platform
+
+### Exit offer
+
+- Only on a computer with a mouse, never on phones
+- Only after five seconds on the page, when the mouse leaves through the top
+- Once per visitor, and never after a click on buy
+- It shows a grid of the game drawings that fills its whole side, the countdown, one buy bar with the price attached to the foot of its text side, and a close button in the top corner. Escape or a click outside also closes it
+- Typing `oferta` anywhere on the store page opens it at once, even in production, without marking it as seen, so the owner can check it. Outside production the footer also has a button that opens it
+
+### Quality
+
+- Light and dark themes, following the device on the first visit and remembering the choice after
+- Motion stops when the device asks for reduced motion
+- Zero axe violations in both themes
+- Lighthouse scores 100 for accessibility, best practices, and SEO, and performance stays at 90 or more in CI
+- The first load stays under 28 requests and 550 KB, all from the site itself
+
+## Game
+
+The game page lives at the address in `GAME_PATH` in `source/game-drawings.ts`. In production nothing on the site links to it, and only the numbered PDF prints it. Builds outside production, such as the previews, add a Jogo link to the store footer so the game is easy to reach while testing. The code in the address is random and stays fixed, since buyers keep the PDF.
+
+- It uses the site header, with the logo leading back to the drawing list and the theme toggle
+- The list shows every drawing with its level and color count, filters by level, and fills the last row with a card for the other level
+- Started drawings come first with a continue badge, and finished drawings go last with a done badge
+- A drawing opens in color by number mode, where tapping a striped part paints it, or in free mode, with every paint and an eraser
+- Peek shows the finished drawing until the visitor goes back to painting or taps the drawing
+- The end of a drawing says how many minutes it took
+- Progress stays on the device, in local storage
+
+## Out of scope
+
+- Selling anything other than the book and its order bump
+- Accounts, carts, or payments on the site itself, since the checkout platform handles them
+
+## Open items
+
+- The order bump, the gift kit, set up in the checkout
+- Whether to collect leads with a free product on the checkout platform
+- When to merge to `main` and publish

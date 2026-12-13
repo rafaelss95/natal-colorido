@@ -1,4 +1,14 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["scripts/*.ts"]
+  "entry": [
+    "book/build/build-book.ts",
+    "book/build/build-crispim-mail.ts",
+    "book/drawing/build-sprites.ts",
+    "book/drawing/compare-art.ts",
+    "book/drawing/draw-book.ts",
+    "scripts/*.ts",
+    "source/worker.ts"
+  ],
+  "ignoreBinaries": ["ffmpeg", "rsvg-convert"],
+  "ignoreDependencies": ["wrangler"]
 }

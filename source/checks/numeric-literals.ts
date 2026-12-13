@@ -1,4 +1,4 @@
-import typescript from "typescript";
+import typescript from 'typescript';
 
 export function isNumericLiteralExpression(expression: typescript.Expression | undefined): boolean {
   if (expression == null) {

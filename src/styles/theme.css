@@ -1,0 +1,81 @@
+.store {
+  --gold-on-pine: #e8b54d;
+  --hover-background: color-mix(in oklab, var(--pine-soft) 50%, var(--card-background));
+  --paint-beige: #e8c497;
+  --paint-black: #2d3540;
+  --paint-blue: #3d8fd6;
+  --paint-brown: #8a5428;
+  --paint-dark-green: #1f5c3d;
+  --paint-gray: #aab4c0;
+  --paint-green: #36a13c;
+  --paint-light-blue: #a9d3ee;
+  --paint-light-green: #5cc05a;
+  --paint-light-yellow: #fde27a;
+  --paint-navy: #2c3e6b;
+  --paint-orange: #f6891f;
+  --paint-peach: #f6cfaa;
+  --paint-pink: #f59aaa;
+  --paint-purple: #8e5cc9;
+  --paint-red: #e3262d;
+  --paint-yellow: #f7c42a;
+  --scrollbar-thumb: color-mix(in oklab, var(--text) 30%, transparent);
+  --scrollbar-thumb-hover: color-mix(in oklab, var(--text) 55%, transparent);
+  --selected-background: var(--pine-soft);
+  --snow: #fcf6ec;
+}
+
+.store[data-theme="dark"] {
+  --background: #101a16;
+  --book-ink: #f3eadf;
+  --book-paper-background: #24382e;
+  --book-paper-shadow: 0 0 0 0.0625rem rgb(243 234 223 / 10%);
+  --book-under-shade: rgb(0 0 0 / 60%);
+  --card-background: #17241f;
+  --cranberry: #c73a4a;
+  --cranberry-dark: #8f2331;
+  --cranberry-ink: #ef7a86;
+  --gold: #e8b54d;
+  --gold-ink: #e8b54d;
+  --line: #24342d;
+  --page-photo-filter: brightness(0.8);
+  --pending-background: rgb(251 191 36 / 10%);
+  --pending-border: rgb(251 191 36 / 70%);
+  --pending-text: #fde68a;
+  --pine: #1d4a38;
+  --pine-dark: #0b1612;
+  --pine-ink: #a7d7bb;
+  --pine-soft: #1f3a2f;
+  --stage-background: #0f1c17;
+  --swatch-ring: #5f7a6c;
+  --text: #edf3ee;
+  --text-soft: #b3c6ba;
+  color-scheme: dark;
+}
+
+.store[data-theme="light"] {
+  --background: #fcf6ec;
+  --book-ink: #2e221c;
+  --book-paper-background: #fff;
+  --book-paper-shadow: 0 0 0 0.0625rem rgb(46 34 28 / 8%);
+  --book-under-shade: rgb(46 34 28 / 30%);
+  --card-background: #fff;
+  --cranberry: #b3313e;
+  --cranberry-dark: #922431;
+  --cranberry-ink: #b3313e;
+  --gold: #d9a23f;
+  --gold-ink: #8a6417;
+  --line: #f1e4cf;
+  --page-photo-filter: none;
+  --pending-background: #fffbeb;
+  --pending-border: #f59e0b;
+  --pending-text: #78350f;
+  --pine: #1f4a39;
+  --pine-dark: #15362a;
+  --pine-ink: #1f4a39;
+  --pine-soft: #e3eee7;
+  --stage-background: var(--pine);
+  --swatch-ring: #d6c4a6;
+  --text: #2e221c;
+  --text-soft: #6b5a4f;
+  color-scheme: light;
+}

@@ -1,0 +1,63 @@
+.container {
+  margin-inline: auto;
+  max-width: 72rem;
+
+  @media (--phone-screen) {
+    padding-inline: 1rem;
+  }
+
+  @media (--tablet-screen) {
+    padding-inline: 1.5rem;
+  }
+}
+
+.page-scroller {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: none;
+
+  @media (--touch-screen) {
+    scrollbar-width: none;
+  }
+}
+
+.page-scroller::-webkit-scrollbar {
+  @media (--touch-screen) {
+    display: none;
+  }
+}
+
+.page-scroller::-webkit-scrollbar-track {
+  margin-bottom: var(--footer-height);
+}
+
+.section {
+  @media (--phone-screen) {
+    padding-block: 2rem;
+  }
+
+  @media (--tablet-screen) {
+    padding-block: 2.5rem;
+  }
+}
+
+.section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.section-tint {
+  background-color: color-mix(in oklab, var(--card-background) 60%, transparent);
+}
+
+:root {
+  @media (--phone-screen) {
+    --footer-height: 9.5rem;
+  }
+
+  @media (--tablet-screen) {
+    --footer-height: 6rem;
+  }
+}

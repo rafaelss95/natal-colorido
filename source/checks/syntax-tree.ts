@@ -1,7 +1,19 @@
-import typescript from "typescript";
-import type { ScriptSection } from "#source/checks/astro-sections.ts";
-import { frontmatterSection, scriptSections } from "#source/checks/astro-sections.ts";
-import { isAstroFile, isScriptFile, isTsxFile } from "#source/checks/file-kinds.ts";
+import typescript from 'typescript';
+import type { ScriptSection } from '#source/checks/astro-sections';
+import { frontmatterSection, scriptSections } from '#source/checks/astro-sections';
+import { isAstroFile, isScriptFile, isTsxFile } from '#source/checks/file-kinds';
+
+export function isExit(statement: typescript.Statement): boolean {
+  if (typescript.isBlock(statement)) {
+    return statement.statements.length > 0 && statement.statements.every((entry) => isExit(entry));
+  }
+  return (
+    typescript.isBreakStatement(statement) ||
+    typescript.isContinueStatement(statement) ||
+    typescript.isReturnStatement(statement) ||
+    typescript.isThrowStatement(statement)
+  );
+}
 
 export function parsedSource(
   filePath: string,

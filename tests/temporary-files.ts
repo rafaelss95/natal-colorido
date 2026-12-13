@@ -1,7 +1,7 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
-import { afterEach } from "vitest";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { afterEach } from 'vitest';
 
 const directories: string[] = [];
 
@@ -12,7 +12,7 @@ afterEach(() => {
 });
 
 export function writeTree(files: Readonly<Record<string, string>>): string {
-  const root = mkdtempSync(join(tmpdir(), "christmas-"));
+  const root = mkdtempSync(join(tmpdir(), 'christmas-'));
   directories.push(root);
   for (const [path, text] of Object.entries(files)) {
     const fullPath = join(root, path);

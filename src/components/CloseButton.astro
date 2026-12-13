@@ -1,0 +1,39 @@
+---
+import CloseIcon from '#components/icons/CloseIcon.astro';
+import { IconSize } from '#source/icons';
+
+type Props = { label: string; part: string };
+
+const { label, part } = Astro.props;
+---
+<button
+  aria-label={label}
+  class="close-button tooltip tooltip-end"
+  data-part={part}
+  data-tooltip={label}
+  type="button"
+>
+  <CloseIcon size={IconSize.LARGE} />
+</button>
+<style>
+  .close-button {
+    --tooltip-background: var(--text);
+    --tooltip-text: var(--background);
+    align-items: center;
+    border-radius: 624.9375rem;
+    color: var(--text-soft);
+    display: flex;
+    flex-shrink: 0;
+    height: 2.5rem;
+    justify-content: center;
+    position: relative;
+    transition: background-color 0.15s var(--ease-standard);
+    width: 2.5rem;
+  }
+
+  .close-button:hover {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+    }
+  }
+</style>

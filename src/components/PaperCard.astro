@@ -1,0 +1,97 @@
+---
+import { PaperCardElement } from '#source/paper-card-element';
+
+type Props = {
+  caption: string;
+  captionPart?: string;
+  element?: PaperCardElement;
+  isFullBleed?: boolean;
+  part?: string;
+};
+
+const {
+  caption,
+  captionPart,
+  element = PaperCardElement.DIV,
+  isFullBleed = false,
+  part,
+} = Astro.props;
+const hasDetails = Astro.slots.has('details');
+const cardClasses = [
+  'hover-lift',
+  'paper-card',
+  isFullBleed ? 'paper-card-full-bleed' : 'paper-card-framed',
+];
+---
+{element === PaperCardElement.BUTTON && (
+  <button class:list={cardClasses} data-part={part} type="button">
+    <slot />
+    <span class="paper-card-caption" data-part={captionPart}>
+      {caption}
+    </span>
+    {hasDetails && (
+      <span class="paper-card-details">
+        <slot name="details" />
+      </span>
+    )}
+  </button>
+)}
+{element === PaperCardElement.DIV && (
+  <div class:list={cardClasses} data-part={part}>
+    <slot />
+    <p class="paper-card-caption" data-part={captionPart}>
+      {caption}
+    </p>
+    {hasDetails && (
+      <div class="paper-card-details">
+        <slot name="details" />
+      </div>
+    )}
+  </div>
+)}
+<style>
+  .paper-card {
+    --card-shadow:
+      0 0 0 0.0625rem var(--line), 0 0.75rem 1.5rem -1rem rgb(46 34 28 / 35%);
+    background-color: var(--book-paper-background);
+    border-radius: 1.25rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .paper-card-caption {
+    color: var(--book-ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .paper-card-caption:not(:last-child),
+  .paper-card-full-bleed .paper-card-caption {
+    flex-grow: 1;
+  }
+
+  .paper-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .paper-card-framed {
+    gap: 0.5rem;
+    justify-content: center;
+    padding: 0.75rem;
+  }
+
+  .paper-card-full-bleed {
+    overflow: hidden;
+  }
+
+  .paper-card-full-bleed .paper-card-caption {
+    padding: 0.625rem 0.75rem;
+  }
+
+  .paper-card-full-bleed .paper-card-details {
+    padding: 0 0.75rem 0.75rem;
+  }
+</style>

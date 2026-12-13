@@ -1,0 +1,75 @@
+---
+import MoonIcon from '#components/icons/MoonIcon.astro';
+import SunIcon from '#components/icons/SunIcon.astro';
+import { copy } from '#source/copy';
+import { IconSize } from '#source/icons';
+---
+<button
+  aria-label={copy.text.themeDarkLabel}
+  class="theme-toggle tooltip"
+  data-part="theme-toggle"
+  data-tooltip={copy.text.themeDarkTitle}
+  type="button"
+>
+  <span class="theme-icons">
+    <span class="theme-icon theme-icon-moon">
+      <MoonIcon size={IconSize.LARGE} />
+    </span>
+    <span class="theme-icon theme-icon-sun">
+      <SunIcon size={IconSize.LARGE} />
+    </span>
+  </span>
+</button>
+<style>
+  .theme-icons {
+    display: flex;
+    overflow: hidden;
+    padding: 0.25rem;
+  }
+
+  .theme-toggle {
+    --tooltip-background: var(--text);
+    --tooltip-text: var(--background);
+    align-items: center;
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    color: var(--pine-ink);
+    display: flex;
+    flex-shrink: 0;
+    height: 2.5rem;
+    justify-content: center;
+    position: relative;
+    transition:
+      background-color 0.15s var(--ease-standard),
+      color 0.15s var(--ease-standard);
+    width: 2.5rem;
+  }
+
+  .theme-toggle:hover {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+    }
+  }
+
+  .theme-toggle[data-switching] .theme-icon {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: icon-in 0.22s var(--ease-out) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: fade-in 0.22s var(--ease-out) both;
+    }
+  }
+
+  :global([data-part='store'][data-theme='light']) .theme-icon-sun,
+  :global([data-part='store'][data-theme='dark']) .theme-icon-moon {
+    display: none;
+  }
+
+  @keyframes icon-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.875rem) rotate(-40deg);
+    }
+  }
+</style>

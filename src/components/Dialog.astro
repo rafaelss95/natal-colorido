@@ -1,0 +1,72 @@
+---
+import type { DialogSize } from '#source/dialog-size';
+
+type Props = {
+  'aria-labelledby': string;
+  id?: string;
+  part: string;
+  size: DialogSize;
+};
+
+const { 'aria-labelledby': titleId, id, part, size } = Astro.props;
+---
+<dialog
+  aria-labelledby={titleId}
+  class:list={['dialog', `dialog-${size}`]}
+  data-part={part}
+  id={id}
+  tabindex="-1"
+>
+  <slot />
+</dialog>
+<style>
+  .dialog {
+    --dialog-radius: 1.5rem;
+    background-color: var(--card-background);
+    border-radius: var(--dialog-radius);
+    box-shadow: 0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 35%);
+    color: var(--text);
+    inset: 50% auto auto 50%;
+    max-width: calc(100% - 2rem);
+    overflow: hidden;
+    position: fixed;
+    translate: -50% -50%;
+  }
+
+  .dialog-large {
+    width: 47rem;
+  }
+
+  .dialog-medium {
+    width: 36rem;
+  }
+
+  .dialog-small {
+    width: 26.5rem;
+  }
+
+  .dialog::backdrop {
+    background-color: var(--backdrop);
+  }
+
+  .dialog:focus-visible {
+    outline: none;
+  }
+
+  .dialog[open] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: dialog-in 0.25s var(--ease-out);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: fade-in 0.25s var(--ease-out);
+    }
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+</style>
