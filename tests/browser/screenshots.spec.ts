@@ -6,6 +6,7 @@ import { ColorScheme } from '#tests/browser/color-scheme';
 
 const SCREENSHOT_DAY = new Date('2026-12-15T12:00:00-03:00');
 const SCREENSHOT_DAY_START = new Date('2026-12-15T11:59:59-03:00');
+const SECTION_NAME_PATTERN = /^[a-z]+(?:-[a-z]+)*$/u;
 
 test('every section keeps its look in the light theme', async ({ page }) => {
   await compareSections(page, ColorScheme.LIGHT);
@@ -42,9 +43,12 @@ async function compareSections(page: Page, colorScheme: ColorScheme): Promise<vo
   const sections = page.locator('main > section');
   const sectionCount = await sections.count();
   for (let index = 0; index < sectionCount; index += 1) {
-    await sections.nth(index).scrollIntoViewIfNeeded();
+    const section = sections.nth(index);
+    const name = String(await section.getAttribute('data-part'));
+    expect(name).toMatch(SECTION_NAME_PATTERN);
+    await section.scrollIntoViewIfNeeded();
     await waitForPageAssets(page);
-    await expect(page).toHaveScreenshot(`${colorScheme}-${String(index + 1)}.png`);
+    await expect(page).toHaveScreenshot(`${colorScheme}-${name}.png`);
   }
 }
 

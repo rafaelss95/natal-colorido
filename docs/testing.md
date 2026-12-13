@@ -24,7 +24,9 @@ The project checks read TypeScript with `createSourceFile` from the TypeScript 5
 
 ## Browser tests
 
-`npm run build` and then `npm run test:browser` open the built site in Chromium at 1440 by 900 and at 390 by 844. The tests click through the theme, the questions, the book, the color mode, the offer, and the exit offer, check the console, and compare every section with the screenshots in `tests/browser/screenshots`.
+`npm run build` and then `npm run test:browser` open the built site in Chromium at 1440 by 900, at 820 by 1180, and at 390 by 844. The tests click through the theme, the questions, the book, the color mode, the offer, and the exit offer, check the console, and compare every section with the screenshots in `tests/browser/screenshots`.
+
+Each section screenshot is named after the `data-part` of its section, such as `light-offer.png`, so adding or moving a section changes only that section's screenshot.
 
 They also run axe on both themes, keep the first load within a request and byte budget on one origin, and check that the price and the buy button show before scrolling and lead to the checkout. `card-heights.spec.ts` treats as a card any rounded surface of at least 140 by 100 pixels outside an `aria-hidden` element, and checks at every width from phone to desktop that cards side by side line up. The first run needs `npx playwright install chromium`.
 
@@ -34,7 +36,7 @@ CI runs the same steps in parallel jobs. The check job runs the static checks an
 
 CI skips a draft pull request. A workflow that listens to `pull_request` uses `opened`, `synchronize`, `reopened`, and `ready_for_review`, and each job checks `github.event.pull_request.draft == false`, so the run starts when the pull request leaves draft. A push to `main` still runs. Concurrency cancels the older run for that pull request. CI also checks that the pull request title is a Conventional Commit.
 
-When a visual change is intended, run `npm run test:browser:update` on Ubuntu 24.04, or run the Update screenshots workflow on the branch in GitHub Actions. The workflow commits the new screenshots. A commit made by the workflow does not start CI, so push again or rerun CI afterwards.
+When a visual change is intended, run the Update screenshots workflow on the branch in GitHub Actions. Screenshots updated on another machine differ from the ones CI takes by about 1% of the pixels, even on Ubuntu 24.04 with the same packages, so CI would reject them. The workflow commits the new screenshots. A commit made by the workflow does not start CI, so push again or rerun CI afterwards.
 
 ## What each check enforces
 
