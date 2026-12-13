@@ -45,13 +45,19 @@ import { IconSize } from '#source/icons';
     position: relative;
     transition:
       background-color 0.15s var(--ease-standard),
-      color 0.15s var(--ease-standard);
+      color 0.15s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
     width: 2.5rem;
   }
 
-  .theme-toggle:hover {
+  .theme-toggle:active {
+    transform: translateY(0.1875rem);
+  }
+
+  .theme-toggle:hover:not(:active) {
     @media (hover: hover) {
       background-color: var(--hover-background);
+      transform: translateY(-0.125rem);
     }
   }
 

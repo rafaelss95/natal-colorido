@@ -212,7 +212,9 @@ const navigationItems = [
     height: 2.5rem;
     justify-content: center;
     position: relative;
-    transition: background-color 0.15s var(--ease-standard);
+    transition:
+      background-color 0.15s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
     width: 2.5rem;
 
     @media (--below-laptop-screen) {
@@ -237,6 +239,16 @@ const navigationItems = [
       box-shadow 0.28s var(--ease-spring),
       transform 0.28s var(--ease-spring);
     width: 1.25rem;
+  }
+
+  .menu-button:active {
+    transform: translateY(0.1875rem);
+  }
+
+  .menu-button:hover:not(:active) {
+    @media (hover: hover) {
+      transform: translateY(-0.125rem);
+    }
   }
 
   .menu-button[aria-expanded='false']::after {

@@ -81,12 +81,19 @@ const footerSignatureText = formatCopyText(copy.text.footerSignature, {
     padding: 0;
     text-decoration: underline;
     text-underline-offset: 0.1875rem;
-    transition: color 0.15s var(--ease-standard);
+    transition:
+      color 0.15s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
   }
 
-  .footer-link:hover {
+  .footer-link:active {
+    transform: translateY(0.1875rem);
+  }
+
+  .footer-link:hover:not(:active) {
     @media (hover: hover) {
       color: var(--text);
+      transform: translateY(-0.125rem);
     }
 
     @media (hover: none) {

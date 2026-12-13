@@ -43,7 +43,6 @@ const elementAttributes = href == null ? { type: 'button' } : { href };
     box-shadow:
       var(--button-ring),
       0 0.1875rem 0 0 var(--button-edge);
-    transform: translateY(0.1875rem);
   }
 
   .button-danger:hover:not(:active),
@@ -52,7 +51,6 @@ const elementAttributes = href == null ? { type: 'button' } : { href };
       box-shadow:
         var(--button-ring),
         0 0.5rem 0 0 var(--button-edge);
-      transform: translateY(-0.125rem);
     }
 
     @media (hover: none) {
@@ -82,5 +80,15 @@ const elementAttributes = href == null ? { type: 'button' } : { href };
     background-color: var(--card-background);
     box-shadow: var(--button-ring);
     color: var(--pine-ink);
+  }
+
+  .button:active {
+    transform: translateY(0.1875rem);
+  }
+
+  .button:hover:not(:active) {
+    @media (hover: hover) {
+      transform: translateY(-0.125rem);
+    }
   }
 </style>

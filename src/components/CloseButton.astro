@@ -27,13 +27,20 @@ const { label, part } = Astro.props;
     height: 2.5rem;
     justify-content: center;
     position: relative;
-    transition: background-color 0.15s var(--ease-standard);
+    transition:
+      background-color 0.15s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
     width: 2.5rem;
   }
 
-  .close-button:hover {
+  .close-button:active {
+    transform: translateY(0.1875rem);
+  }
+
+  .close-button:hover:not(:active) {
     @media (hover: hover) {
       background-color: var(--hover-background);
+      transform: translateY(-0.125rem);
     }
   }
 </style>

@@ -452,13 +452,20 @@ const flowSteps = [
     height: 2.75rem;
     justify-content: center;
     position: relative;
-    transition: background-color 0.15s var(--ease-standard);
+    transition:
+      background-color 0.15s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
     width: 2.75rem;
   }
 
-  .share-button:hover {
+  .share-button:active {
+    transform: translateY(0.1875rem);
+  }
+
+  .share-button:hover:not(:active) {
     @media (hover: hover) {
       background-color: color-mix(in oklab, var(--snow) 12%, transparent);
+      transform: translateY(-0.125rem);
     }
   }
 

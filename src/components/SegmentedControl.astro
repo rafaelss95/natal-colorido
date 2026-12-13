@@ -64,14 +64,23 @@ const isTablist = role === SegmentedControlRole.TABLIST;
     gap: 0.375rem;
     justify-content: center;
     position: relative;
-    transition: color 0.15s var(--ease-standard);
+    transition:
+      color 0.15s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
     white-space: nowrap;
     z-index: 1;
   }
 
-  .segment:is([aria-pressed='false'], [aria-selected='false']):hover {
+  .segment:active {
+    transform: translateY(0.1875rem);
+  }
+
+  .segment:is([aria-pressed='false'], [aria-selected='false']):hover:not(
+      :active
+    ) {
     @media (hover: hover) {
       color: var(--pine-ink);
+      transform: translateY(-0.125rem);
     }
 
     @media (hover: none) {

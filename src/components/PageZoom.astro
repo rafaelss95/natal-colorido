@@ -72,6 +72,7 @@ const titleId = `${dialogId}-title`;
     cursor: zoom-in;
     inset: 0;
     position: absolute;
+    transition: transform 0.15s var(--ease-standard);
   }
 
   .page-zoom-hint {
@@ -94,8 +95,18 @@ const titleId = `${dialogId}-title`;
     white-space: nowrap;
   }
 
+  .page-zoom:active {
+    transform: translateY(0.1875rem);
+  }
+
   .page-zoom:focus-visible .page-zoom-hint {
     opacity: 1;
+  }
+
+  .page-zoom:hover:not(:active) {
+    @media (hover: hover) {
+      transform: translateY(-0.125rem);
+    }
   }
 
   .page-zoom:hover:not(:focus-visible) .page-zoom-hint {

@@ -310,7 +310,9 @@ const freePaints = [
     gap: 0.375rem;
     height: 2.5rem;
     pointer-events: auto;
-    transition: background-color 0.15s var(--ease-standard);
+    transition:
+      background-color 0.15s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
 
     @media (--phone-screen) {
       padding-inline: 0.625rem;
@@ -321,9 +323,14 @@ const freePaints = [
     }
   }
 
-  .back:hover {
+  .back:active {
+    transform: translateY(0.1875rem);
+  }
+
+  .back:hover:not(:active) {
     @media (hover: hover) {
       background-color: var(--hover-background);
+      transform: translateY(-0.125rem);
     }
   }
 
@@ -849,6 +856,7 @@ const freePaints = [
 
     @media (--card-layout) and (hover: hover) {
       background-color: var(--hover-background);
+      transform: translateY(-0.125rem);
     }
   }
 
@@ -931,8 +939,9 @@ const freePaints = [
     position: relative;
     transition:
       background-color 0.15s var(--ease-standard),
+      border-color 0.15s var(--ease-standard),
       color 0.15s var(--ease-standard),
-      border-color 0.15s var(--ease-standard);
+      transform 0.15s var(--ease-standard);
     white-space: nowrap;
 
     @media (--phone-screen) {
@@ -959,9 +968,10 @@ const freePaints = [
     color: var(--pine-ink);
   }
 
-  .tool-peek:not([aria-pressed='true']):hover {
+  .tool-peek:not([aria-pressed='true']):hover:not(:active) {
     @media (hover: hover) {
       background-color: var(--hover-background);
+      transform: translateY(-0.125rem);
     }
   }
 
@@ -976,13 +986,14 @@ const freePaints = [
     color: var(--cranberry-ink);
   }
 
-  .tool-restart:hover {
+  .tool-restart:hover:not(:active) {
     @media (hover: hover) {
       background-color: color-mix(
         in oklab,
         var(--cranberry-ink) 12%,
         transparent
       );
+      transform: translateY(-0.125rem);
     }
   }
 
@@ -1004,6 +1015,10 @@ const freePaints = [
       white-space: nowrap;
       width: 0.0625rem;
     }
+  }
+
+  .tool:active {
+    transform: translateY(0.1875rem);
   }
 
   .tool[aria-pressed='false'] .tool-peek-on,
@@ -1086,17 +1101,23 @@ const freePaints = [
     position: relative;
     transition:
       background-color 0.15s var(--ease-standard),
-      color 0.2s var(--ease-standard);
+      color 0.2s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
     width: 3rem;
+  }
+
+  .zoom-button:active:not(:disabled) {
+    transform: translateY(0.1875rem);
   }
 
   .zoom-button:disabled {
     color: color-mix(in oklab, var(--text) 35%, transparent);
   }
 
-  .zoom-button:hover:not(:disabled) {
+  .zoom-button:hover:not(:active, :disabled) {
     @media (hover: hover) {
       background-color: var(--hover-background);
+      transform: translateY(-0.125rem);
     }
   }
 

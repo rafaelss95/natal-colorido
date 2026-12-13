@@ -112,13 +112,20 @@ const posterImage = await getImage({
     justify-content: center;
     position: absolute;
     right: var(--video-toggle-inset, 0.75rem);
-    transition: background-color 0.15s var(--ease-standard);
+    transition:
+      background-color 0.15s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
     width: 2.75rem;
   }
 
-  .video-toggle:hover {
+  .video-toggle:active {
+    transform: translateY(0.1875rem);
+  }
+
+  .video-toggle:hover:not(:active) {
     @media (hover: hover) {
       background-color: var(--hover-background);
+      transform: translateY(-0.125rem);
     }
 
     @media (hover: none) {

@@ -123,7 +123,19 @@ const answerId = `faq-${slug(question)}-answer`;
     justify-content: space-between;
     padding: 1rem 1.25rem;
     text-align: left;
-    transition: background-color 0.15s var(--ease-standard);
+    transition:
+      background-color 0.15s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
     width: 100%;
+  }
+
+  .faq-question:active {
+    transform: translateY(0.1875rem);
+  }
+
+  .faq-question:hover:not(:active) {
+    @media (hover: hover) {
+      transform: translateY(-0.125rem);
+    }
   }
 </style>
