@@ -231,29 +231,18 @@ const widthClasses = {
     padding-inline: 1rem;
     transition:
       background-color 0.15s var(--ease-standard),
-      box-shadow 0.15s var(--ease-standard),
       transform 0.15s var(--ease-standard);
     white-space: nowrap;
   }
 
   .buy-compact:active {
-    box-shadow: 0 0 0 0 var(--cranberry-dark);
     transform: translateY(0.1875rem);
   }
 
   .buy-compact:hover:not(:active) {
     @media (hover: hover) {
-      box-shadow: 0 0.3125rem 0 0 var(--cranberry-dark);
       transform: translateY(-0.125rem);
     }
-
-    @media (hover: none) {
-      box-shadow: 0 0.1875rem 0 0 var(--cranberry-dark);
-    }
-  }
-
-  .buy-compact:not(:active, :hover) {
-    box-shadow: 0 0.1875rem 0 0 var(--cranberry-dark);
   }
 
   .buy-full {
@@ -263,29 +252,18 @@ const widthClasses = {
     min-height: 3.25rem;
     padding: 0.625rem 1.25rem;
     transition:
-      transform 0.15s var(--ease-standard),
-      box-shadow 0.15s var(--ease-standard),
-      background-color 0.15s var(--ease-standard);
+      background-color 0.15s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
   }
 
   .buy-full:active {
-    box-shadow: 0 0.1875rem 0 0 var(--cranberry-dark);
     transform: translateY(0.1875rem);
   }
 
-  .buy-full:not(.buy-flush):hover:not(:active) {
+  .buy-full:hover:not(.buy-flush, :active) {
     @media (hover: hover) {
-      box-shadow: 0 0.5rem 0 0 var(--cranberry-dark);
       transform: translateY(-0.125rem);
     }
-
-    @media (hover: none) {
-      box-shadow: 0 0.375rem 0 0 var(--cranberry-dark);
-    }
-  }
-
-  .buy-full:not(:active, :hover) {
-    box-shadow: 0 0.375rem 0 0 var(--cranberry-dark);
   }
 
   .buy-label {
@@ -348,7 +326,6 @@ const widthClasses = {
   [data-buy-face].buy-button.buy-flush {
     border-radius: 0 0 var(--buy-flush-radius, 1.25rem)
       var(--buy-flush-radius, 1.25rem);
-    box-shadow: none;
     height: calc(0.0625rem + 2rem + 0.875rem * 1.4);
     transform: none;
   }
@@ -356,7 +333,6 @@ const widthClasses = {
   [data-part='buy-button'].buy-button.buy-flush {
     border-radius: 0 0 var(--buy-flush-radius, 1.25rem)
       var(--buy-flush-radius, 1.25rem);
-    box-shadow: none;
     transform: none;
   }
 
