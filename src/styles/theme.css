@@ -1,7 +1,6 @@
 .store {
   --cocoa: #2e221c;
   --cover-ground: color-mix(in srgb, var(--snow) 12%, var(--pine));
-  --gold-on-pine: #e8b54d;
   --hover-background: color-mix(in oklab, var(--pine-soft) 50%, var(--card-background));
   --paint-beige: #e8c497;
   --paint-black: #2d3540;

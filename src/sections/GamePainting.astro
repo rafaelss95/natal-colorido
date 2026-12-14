@@ -811,11 +811,15 @@ type Props = { openTitle?: string | null };
   }
 
   .swatch-number {
+    aspect-ratio: 1;
     background-color: color-mix(in oklab, var(--paper-white) 88%, transparent);
     border-radius: 624.9375rem;
     color: var(--base-text);
+    display: grid;
+    line-height: 1;
     min-width: 1.625rem;
     padding-inline: 0.3125rem;
+    place-items: center;
   }
 
   .swatch-tooltip {
