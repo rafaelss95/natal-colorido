@@ -85,10 +85,11 @@ const slides = [
         title={copy.text.ebookTitle}
       />
     </div>
-    <div class="offer-col offer-media reveal">
+    <div class="hover-lift offer-col offer-media reveal">
       <div class="offer-stage">
         <PaperCard
           isFullBleed
+          isNested
           caption={copy.text.slideCover}
           captionPart="offer-label"
           part="offer-stage"
@@ -116,7 +117,9 @@ const slides = [
                     />
                   </div>
                 ) : (
-                  <EbookCover isFlush />
+                  <div class="offer-cover-frame">
+                    <EbookCover isFlush />
+                  </div>
                 )}
               </div>
             ))}
@@ -182,17 +185,19 @@ const slides = [
             </ul>
           </div>
         </div>
-        <div class="buy-block">
-          <OfferCountdown />
-          <TrustNotes />
-          <GiftLink />
+        <div class="buy-zone">
+          <div class="buy-block">
+            <OfferCountdown />
+            <TrustNotes />
+            <GiftLink />
+          </div>
+          <BuyButton
+            hasShine
+            isFlush
+            variant={ButtonVariant.FULL}
+            width={ButtonWidth.FULL}
+          />
         </div>
-        <BuyButton
-          hasShine
-          isFlush
-          variant={ButtonVariant.FULL}
-          width={ButtonWidth.FULL}
-        />
       </div>
     </div>
   </div>
@@ -216,6 +221,23 @@ const slides = [
 
     @media (--desktop-screen) and (--tall-screen) {
       gap: 0.75rem;
+    }
+  }
+
+  .buy-zone {
+    display: flex;
+    flex-direction: column;
+
+    @media (--below-desktop-screen) {
+      gap: 1.125rem;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: 0.75rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: 1.125rem;
     }
   }
 
@@ -364,21 +386,38 @@ const slides = [
     }
   }
 
-  .offer-grid {
-    display: grid;
-
+  .offer-cover-frame {
     @media (--below-desktop-screen) {
-      gap: 2rem;
+      width: 100%;
     }
 
     @media (--desktop-screen) and (--short-screen) {
-      gap: 0.75rem 2.5rem;
-      grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+      width: min(100cqw, 75cqh);
     }
 
     @media (--desktop-screen) and (--tall-screen) {
-      gap: 1.5rem 2.5rem;
-      grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+      width: 100%;
+    }
+  }
+
+  .offer-grid {
+    column-gap: var(--split-gap);
+    display: grid;
+
+    @media (--below-desktop-screen) {
+      row-gap: var(--split-gap);
+    }
+
+    @media (--desktop-screen) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      row-gap: 0.75rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      row-gap: 1.5rem;
     }
   }
 
@@ -389,10 +428,14 @@ const slides = [
   }
 
   .offer-media {
+    --card-shadow: 0 0 0 0.0625rem var(--line);
+    background-color: var(--card-background);
+    border-radius: 1.5rem;
+    overflow: hidden;
+
     @media (--below-desktop-screen) {
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
     }
 
     @media (--tablet-screen) and (--below-desktop-screen) {
@@ -403,8 +446,7 @@ const slides = [
 
     @media (--desktop-screen) {
       display: grid;
-      gap: 0.5rem;
-      grid-template-columns: 3.5rem minmax(0, 1fr);
+      grid-template-columns: 5rem minmax(0, 1fr);
     }
 
     @media (--desktop-screen) and (--short-screen) {
@@ -420,12 +462,20 @@ const slides = [
   }
 
   .offer-slide-cover {
-    background-image: linear-gradient(var(--pine) 50%, var(--cover-ground) 50%);
+    background-image: linear-gradient(
+      var(--pine) 82.5%,
+      var(--cover-ground) 82.5%
+    );
+
+    @media (--desktop-screen) and (--short-screen) {
+      container-type: size;
+    }
   }
 
   .offer-slide-cover:not([hidden]) {
     align-content: end;
     display: grid;
+    justify-items: center;
   }
 
   .offer-slide[data-entering] {
@@ -529,8 +579,10 @@ const slides = [
 
   .offer-thumbs {
     display: grid;
+    padding: 0.75rem;
 
     @media (--below-desktop-screen) {
+      border-top: 0.0625rem solid var(--line);
       gap: 0.5rem;
       grid-auto-columns: minmax(0, 1fr);
       grid-auto-flow: column;
@@ -538,6 +590,7 @@ const slides = [
 
     @media (--desktop-screen) {
       align-self: stretch;
+      border-right: 0.0625rem solid var(--line);
       contain: size;
       gap: 0.4375rem;
       grid-auto-rows: minmax(0, 1fr);

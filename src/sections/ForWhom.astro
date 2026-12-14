@@ -95,10 +95,10 @@ const benefits = [
 
   .for-whom-body {
     display: grid;
-    gap: 2rem;
+    gap: var(--split-gap);
 
     @media (--desktop-screen) {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 

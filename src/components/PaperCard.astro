@@ -7,6 +7,7 @@ type Props = {
   element?: PaperCardElement;
   isCompact?: boolean;
   isFullBleed?: boolean;
+  isNested?: boolean;
   part?: string;
 };
 
@@ -16,6 +17,7 @@ const {
   element = PaperCardElement.DIV,
   isCompact = false,
   isFullBleed = false,
+  isNested = false,
   part,
 } = Astro.props;
 const detailsContent = await Astro.slots.render('details');
@@ -25,8 +27,9 @@ const captionClasses = [
   isCompact && 'paper-card-caption-compact',
 ];
 const cardClasses = [
-  'hover-lift',
+  !isNested && 'hover-lift',
   'paper-card',
+  isNested && 'paper-card-nested',
   isCompact && 'paper-card-compact',
   isFullBleed ? 'paper-card-full-bleed' : 'paper-card-framed',
 ];
@@ -66,7 +69,6 @@ const detailsClasses = [
     --card-shadow:
       0 0 0 0.0625rem var(--line), 0 0.75rem 1.5rem -1rem rgb(46 34 28 / 35%);
     background-color: var(--book-paper-background);
-    border-radius: 1.25rem;
     display: flex;
     flex-direction: column;
   }
@@ -132,6 +134,10 @@ const detailsClasses = [
   .paper-card-full-bleed:not([data-part='offer-stage']) .paper-card-caption {
     border-top: 0.0625rem solid var(--line);
     font-size: 1rem;
+  }
+
+  .paper-card:not(.paper-card-nested) {
+    border-radius: 1.25rem;
   }
 
   [data-part='offer-stage'] {
