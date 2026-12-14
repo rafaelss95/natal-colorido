@@ -23,7 +23,7 @@ import {
 } from '#scripts/game-effects';
 import { loadProgress, saveDrawingProgress } from '#scripts/game-storage';
 import { fitSheet, onSheetTap } from '#scripts/game-view';
-import { colorNameText } from '#source/color-name';
+import { capitalizedColorNameText, colorNameText } from '#source/color-name';
 import { copy, formatCopyText } from '#source/copy';
 import { shownColorNumbers } from '#source/drawing-data';
 import { ERASER_INDEX, PaintMode, coveredRatio, savedMode } from '#source/paint-progress';
@@ -454,6 +454,7 @@ function renderSwatches(): void {
         number: shownNumber,
       }),
     );
+    swatch.dataset.colorName = capitalizedColorNameText(entry.name);
     swatch.setAttribute('aria-pressed', String(entry.number === state.selectedNumber));
     swatch.toggleAttribute('data-done', isColorDone(drawing, entry.number));
     const number = swatch.querySelector('.swatch-number');

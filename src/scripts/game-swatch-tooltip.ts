@@ -39,7 +39,7 @@ function shownText(target: HTMLElement): string {
 }
 
 function showTooltip(target: HTMLElement): void {
-  const label = target.getAttribute('aria-label') ?? shownText(target);
+  const label = target.dataset.colorName ?? target.getAttribute('aria-label') ?? shownText(target);
   if (label.length === 0) {
     hideTooltip();
     return;
