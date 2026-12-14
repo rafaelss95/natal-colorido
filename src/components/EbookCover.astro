@@ -145,7 +145,7 @@ const cornerClasses = {
 
   .cover-kicker {
     color: color-mix(in oklab, var(--gold) 42%, var(--snow));
-    font-size: clamp(0.3125rem, 3.8cqw, 0.75rem);
+    font-size: max(0.3125rem, 3.8cqw);
     font-weight: 600;
     letter-spacing: 0.22em;
     text-transform: uppercase;
@@ -153,7 +153,7 @@ const cornerClasses = {
 
   .cover-lead {
     color: color-mix(in oklab, var(--snow) 82%, transparent);
-    font-size: clamp(0.3125rem, 4.4cqw, 0.9375rem);
+    font-size: max(0.3125rem, 4.4cqw);
     font-weight: 500;
     line-height: 1.3;
 
@@ -181,7 +181,7 @@ const cornerClasses = {
       0 1.5cqw 3cqw -1cqw rgb(0 0 0 / 35%);
     color: var(--pine-dark);
     display: flex;
-    font-size: clamp(0.3125rem, 3.8cqw, 0.8125rem);
+    font-size: max(0.3125rem, 3.8cqw);
     font-weight: 800;
     justify-content: center;
     line-height: 1.1;
@@ -199,7 +199,7 @@ const cornerClasses = {
   }
 
   .cover-title {
-    --logo-font-size: clamp(0.5625rem, 13cqw, 2.75rem);
+    --logo-font-size: max(0.5625rem, 12cqw);
     --logo-mark-ratio: 0.85;
     font-family: var(--font-festive);
     font-size: var(--logo-font-size);
@@ -212,7 +212,7 @@ const cornerClasses = {
   .cover-top {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 1cqw;
     left: 0;
     padding-inline: 8%;
     padding-top: 8%;
@@ -224,7 +224,7 @@ const cornerClasses = {
   .cover-top-row {
     align-items: center;
     display: flex;
-    gap: 0.5rem;
+    gap: 2cqw;
     justify-content: space-between;
     padding-bottom: 7cqw;
   }
