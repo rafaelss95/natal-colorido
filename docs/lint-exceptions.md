@@ -59,7 +59,6 @@ Remove the row in the same change that turns the rule back on.
 - `no-descending-specificity` is off, because rules are alphabetical and `natal-colorido/unique-declaration` already keeps two rules from setting the same property on one element.
 - `property-no-vendor-prefix` allows `-webkit-text-size-adjust`, which Safari on iPhone still needs.
 - `selector-no-qualifying-type` allows a type with an attribute, as in `a[href]`.
-- `selector-pseudo-class-no-unknown` allows `:global`, the Astro escape that `natal-colorido/global-escape` limits.
 - `value-keyword-case` skips the font stack tokens, whose family names keep their capitals.
 
 <!-- /sort:stylelint-exceptions -->

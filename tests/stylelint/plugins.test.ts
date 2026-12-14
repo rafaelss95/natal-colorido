@@ -61,7 +61,12 @@ test('a problem with a line number points at that line of the Astro style block'
     {
       line: 9,
       rule: 'natal-colorido/global-escape',
-      text: ':global is not approved for .page (natal-colorido/global-escape)',
+      text: 'uses :global, read an inherited custom property or take a prop instead (natal-colorido/global-escape)',
+    },
+    {
+      line: 9,
+      rule: 'selector-pseudo-class-no-unknown',
+      text: 'Unknown pseudo-class selector ":global" (selector-pseudo-class-no-unknown)',
     },
   ]);
 });
