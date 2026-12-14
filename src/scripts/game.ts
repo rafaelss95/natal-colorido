@@ -2,34 +2,69 @@ import { requiredElement } from '#scripts/elements';
 import { hideDrawings, scrollDrawingsToTop, showDrawings } from '#scripts/game-drawings';
 import { closePainting, openDrawing, showLoadError } from '#scripts/game-painting';
 import '#scripts/game-swatch-tip';
+import { GAME_PATH, drawingRoutes } from '#source/game-drawings';
 
 const logoLink = requiredElement<HTMLAnchorElement>('[data-part="logo"]');
+const grid = requiredElement<HTMLElement>('[data-part="game-grid"]');
+const { history, location } = globalThis;
+
+function returnToList(): void {
+  history.replaceState(null, '', GAME_PATH + location.search);
+  closePainting();
+  showDrawings();
+}
 
 async function route(): Promise<void> {
-  const id = decodeURIComponent(globalThis.location.hash.slice(1));
-  if (id.length === 0) {
+  const legacyId = location.hash.slice(1);
+  const path = location.pathname.replace(/\/$/u, '');
+  const drawing =
+    drawingRoutes.find(({ id }) => id === legacyId) ??
+    drawingRoutes.find(({ slug }) => GAME_PATH + slug === path);
+  if (drawing == null) {
+    if (location.pathname !== GAME_PATH) {
+      returnToList();
+      return;
+    }
     closePainting();
     showDrawings();
     return;
   }
-  hideDrawings();
-  const isOpen = await openDrawing(id).catch(() => false);
-  if (isOpen) {
-    return;
+  const drawingPath = GAME_PATH + drawing.slug;
+  if (location.pathname !== drawingPath || legacyId === drawing.id) {
+    history.replaceState(null, '', drawingPath + location.search);
   }
-  showLoadError();
-  globalThis.location.hash = '';
+  hideDrawings();
+  const isOpen = await openDrawing(drawing.id).catch(() => false);
+  if (!isOpen && location.pathname === drawingPath) {
+    showLoadError();
+    returnToList();
+  }
 }
 
+function updateRoute(): void {
+  route().catch(() => null);
+}
+
+grid.addEventListener('click', (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  const item = target
+    ?.closest('[data-part="game-drawing"]')
+    ?.closest<HTMLElement>('[data-part="game-item"]');
+  const drawing = drawingRoutes.find(({ id }) => id === item?.dataset.id);
+  if (drawing != null) {
+    history.pushState(null, '', GAME_PATH + drawing.slug + location.search);
+    updateRoute();
+  }
+});
 logoLink.addEventListener('click', (event) => {
   event.preventDefault();
-  if (globalThis.location.hash.length > 0) {
-    globalThis.location.hash = '';
+  if (location.pathname !== GAME_PATH) {
+    returnToList();
     return;
   }
   scrollDrawingsToTop();
 });
-globalThis.addEventListener('hashchange', () => {
-  route().catch(() => null);
-});
+requiredElement('[data-part="game-back"]').addEventListener('click', returnToList);
+requiredElement('[data-part="game-done-next"]').addEventListener('click', returnToList);
+globalThis.addEventListener('popstate', updateRoute);
 await route();

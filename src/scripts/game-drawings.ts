@@ -147,13 +147,6 @@ for (const button of filterButtons) {
 }
 grid.addEventListener('click', (event) => {
   const target = event.target instanceof Element ? event.target : null;
-  const item = target
-    ?.closest('[data-part="game-drawing"]')
-    ?.closest<HTMLElement>('[data-part="game-item"]');
-  if (item != null) {
-    globalThis.location.hash = item.dataset.id ?? '';
-    return;
-  }
   if (target?.closest('[data-part="game-more-button"]') != null) {
     setFilter(moreItem.dataset.target ?? ALL_LEVELS_FILTER);
   }

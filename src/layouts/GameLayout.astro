@@ -4,6 +4,8 @@ import SiteHeader from '#components/SiteHeader.astro';
 import SkipLink from '#components/SkipLink.astro';
 import ThemeToggle from '#components/ThemeToggle.astro';
 import BaseLayout from '#layouts/BaseLayout.astro';
+import GameDrawings from '#sections/GameDrawings.astro';
+import GamePainting from '#sections/GamePainting.astro';
 import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
 ---
@@ -17,7 +19,8 @@ import { GAME_PATH } from '#source/game-drawings';
     <ThemeToggle />
   </SiteHeader>
   <main class="game-main" id="content" tabindex="-1">
-    <slot />
+    <GameDrawings />
+    <GamePainting />
   </main>
   <CookieBanner />
 </BaseLayout>

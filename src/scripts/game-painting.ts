@@ -700,13 +700,6 @@ requiredElement<HTMLButtonElement>('[data-part="game-restart-confirm"]').addEven
 requiredElement<HTMLButtonElement>('[data-part="game-done-view"]').addEventListener('click', () => {
   doneDialog.close();
 });
-requiredElement<HTMLButtonElement>('[data-part="game-done-next"]').addEventListener('click', () => {
-  doneDialog.close();
-  globalThis.location.hash = '';
-});
-requiredElement<HTMLButtonElement>('[data-part="game-back"]').addEventListener('click', () => {
-  globalThis.location.hash = '';
-});
 fullscreenButton.hidden = !document.fullscreenEnabled;
 fullscreenButton.addEventListener('click', () => {
   const request =

@@ -2,11 +2,13 @@ import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { DrawingLevel, GAME_PATH, gameDrawings } from '#source/game-drawings';
+import { slug } from '#source/slug';
 import { screenAccessibilityViolations } from '#tests/browser/accessibility-steps';
 import { ColorScheme } from '#tests/browser/color-scheme';
 import { paintNextPart, paintWholeDrawing } from '#tests/browser/game-steps';
 import { securityViolations } from '#tests/browser/security-steps';
 
+const housePath = GAME_PATH + slug(copy.text.drawingGingerbreadHouse);
 const THUMBNAIL_SHAPE_RATIO = 1.25;
 const simpleDrawingCount = gameDrawings.filter(({ level }) => level === DrawingLevel.SIMPLE).length;
 
@@ -31,11 +33,56 @@ test('the drawings lists every drawing and filters by level', async ({ page }) =
 test('a drawing opens below the site header and goes back to the drawings', async ({ page }) => {
   await page.goto(GAME_PATH);
   await page.getByRole('button', { name: copy.text.drawingRubi }).click();
-  await expect(page).toHaveURL(/#rubi$/u);
+  await expect(page).toHaveURL(GAME_PATH + slug(copy.text.drawingRubi));
   await expect(page.getByRole('heading', { name: copy.text.drawingRubi })).toBeVisible();
   await expect(page.getByRole('button', { name: copy.text.themeDarkLabel })).toBeVisible();
   await page.getByRole('button', { name: copy.text.gameBackLabel }).click();
   await expect(page.getByRole('heading', { level: 1, name: copy.text.gameTitle })).toBeVisible();
+});
+
+test('drawing paths support back and forward without a document request', async ({ page }) => {
+  await page.goto(GAME_PATH);
+  const navigations: string[] = [];
+  page.on('request', (request) => {
+    if (request.isNavigationRequest()) {
+      navigations.push(request.url());
+    }
+  });
+  await page.getByRole('button', { name: copy.text.drawingGingerbreadHouse }).click();
+  await expect(page).toHaveURL(housePath);
+  await expect(
+    page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse }),
+  ).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(GAME_PATH);
+  await expect(page.getByRole('heading', { name: copy.text.gameTitle })).toBeVisible();
+  await page.goForward();
+  await expect(page).toHaveURL(housePath);
+  await expect(
+    page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse }),
+  ).toBeVisible();
+  expect(navigations).toEqual([]);
+});
+
+test('a shared drawing path opens directly and survives a reload', async ({ page }) => {
+  const response = await page.goto(housePath);
+  expect(response?.ok()).toBe(true);
+  const heading = page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse });
+  await expect(heading).toBeVisible();
+  await expect(page).toHaveURL(housePath);
+  const reload = await page.reload();
+  expect(reload?.ok()).toBe(true);
+  await expect(heading).toBeVisible();
+  await expect(page).toHaveURL(housePath);
+  await expect(page.getByText(copy.text.gameLoading)).toBeHidden();
+});
+
+test('a legacy drawing hash becomes a title path and preserves the query', async ({ page }) => {
+  await page.goto(`${GAME_PATH}?from=book#gingerbread-house`);
+  await expect(page).toHaveURL(`${housePath}?from=book`);
+  await expect(
+    page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse }),
+  ).toBeVisible();
 });
 
 test('painting every part ends with a summary and marks the drawing done', async ({ page }) => {
