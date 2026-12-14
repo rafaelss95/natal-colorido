@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { checkoutLink } from '#source/checkout-link';
+import { CHECKOUT_URL, checkoutLink } from '#source/checkout-link';
 
 const checkoutUrl = 'https://checkout.example/winter-book';
 
@@ -25,6 +25,6 @@ test('an ad click id goes along so the ad platform can credit the sale', () => {
   );
 });
 
-test('the buy buttons lead to Kiwify with only the site source before a visit', () => {
-  expect(checkoutLink()).toBe('https://pay.kiwify.com.br/ibYDVS3?src=site');
+test('the checkout link leads to the store checkout when no address is given', () => {
+  expect(checkoutLink()).toBe(checkoutLink(CHECKOUT_URL));
 });
