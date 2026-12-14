@@ -5,26 +5,15 @@ import { discountPercentNumber, offerPhases } from '#source/price-phase';
 ---
 <PhaseContent phases={offerPhases}>
   <span class="discount-seal">
-    <span class="discount-percent">
+    <span class="discount-seal-percent">
       {formatCopyText(copy.text.discountPercent, {
         percent: discountPercentNumber,
       })}
     </span>
-    <span class="discount-off">{copy.text.discountOff}</span>
+    <span class="discount-seal-off">{copy.text.discountOff}</span>
   </span>
 </PhaseContent>
 <style>
-  .discount-off {
-    font-size: 0.6875rem;
-    letter-spacing: 0.0625rem;
-  }
-
-  .discount-percent {
-    font-family: var(--font-festive);
-    font-size: 1.375rem;
-    letter-spacing: -0.03125rem;
-  }
-
   .discount-seal {
     align-items: center;
     background-color: var(--gold);
@@ -53,5 +42,16 @@ import { discountPercentNumber, offerPhases } from '#source/price-phase';
       height: 4.5rem;
       width: 4.5rem;
     }
+  }
+
+  .discount-seal-off {
+    font-size: 0.6875rem;
+    letter-spacing: 0.0625rem;
+  }
+
+  .discount-seal-percent {
+    font-family: var(--font-festive);
+    font-size: 1.375rem;
+    letter-spacing: -0.03125rem;
   }
 </style>

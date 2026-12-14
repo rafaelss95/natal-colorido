@@ -1,6 +1,6 @@
 ---
 import CookieBanner from '#components/CookieBanner.astro';
-import SiteHeader from '#components/SiteHeader.astro';
+import Header from '#components/Header.astro';
 import SkipLink from '#components/SkipLink.astro';
 import ThemeToggle from '#components/ThemeToggle.astro';
 import BaseLayout from '#layouts/BaseLayout.astro';
@@ -22,14 +22,14 @@ type Props = { openDrawingId?: string };
   <meta content="noindex, nofollow" name="robots" slot="head" />
   <SkipLink />
   <div
-    class="game-shell"
+    class="game-layout-shell"
     data-painting={openDrawing == null ? undefined : ''}
     data-part="game-shell"
   >
-    <SiteHeader logoHref={GAME_PATH}>
+    <Header logoHref={GAME_PATH}>
       <ThemeToggle />
-    </SiteHeader>
-    <main class="game-main" id="content" tabindex="-1">
+    </Header>
+    <main class="game-layout-main" id="content" tabindex="-1">
       <GameDrawings isHidden={openDrawing != null} />
       <GamePainting openTitle={openDrawing?.title ?? null} />
     </main>
@@ -40,14 +40,14 @@ type Props = { openDrawingId?: string };
   import '#scripts/game';
 </script>
 <style>
-  .game-main {
+  .game-layout-main {
     display: flex;
     flex: 1 1 0%;
     flex-direction: column;
     min-height: 0;
   }
 
-  .game-shell {
+  .game-layout-shell {
     display: flex;
     flex: 1 1 0%;
     flex-direction: column;
@@ -55,12 +55,12 @@ type Props = { openDrawingId?: string };
     position: relative;
   }
 
-  .game-shell[data-painting] {
+  .game-layout-shell[data-painting] {
     @media (--desktop-screen) and (--card-layout) {
-      --site-header-background: transparent;
-      --site-header-layer: 1;
-      --site-header-line: transparent;
-      --site-header-position: absolute;
+      --header-background: transparent;
+      --header-layer: 1;
+      --header-line: transparent;
+      --header-position: absolute;
     }
   }
 </style>

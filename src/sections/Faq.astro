@@ -28,11 +28,12 @@ const contentsAnswer = formatCopyText(copy.text.faqContentsAnswer, {
       </FaqItem>
       <FaqItem question={copy.text.faqPriceQuestion}>
         <PhaseContent phases={offerPhases}>
-          <span class="nowrap">{offerPriceText}</span> {copy.text.faqPriceUntil}{' '}
-          <span class="nowrap">{regularPriceText}</span>
+          <span class="faq-nowrap">{offerPriceText}</span>{' '}
+          {copy.text.faqPriceUntil}{' '}
+          <span class="faq-nowrap">{regularPriceText}</span>
         </PhaseContent>
         <PhaseContent phases={[PricePhase.REGULAR]}>
-          <span class="nowrap">{regularPriceText}</span>
+          <span class="faq-nowrap">{regularPriceText}</span>
         </PhaseContent>
         {copy.text.faqPaymentLead} {ebook.paymentMethods}
         {copy.text.faqPaymentTiming}
@@ -110,7 +111,7 @@ const contentsAnswer = formatCopyText(copy.text.faqContentsAnswer, {
     overflow: hidden;
   }
 
-  .nowrap {
+  .faq-nowrap {
     white-space: nowrap;
   }
 </style>

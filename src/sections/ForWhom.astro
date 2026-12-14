@@ -45,10 +45,10 @@ const benefits = [
           widths={[...photoWidthsInPixels]}
         />
       </div>
-      <ul class="benefit-list">
+      <ul class="for-whom-benefit-list">
         {benefits.map((benefit) => (
           <FeatureCard text={benefit.text} title={benefit.title}>
-            <span class="benefit-mark hover-tilt" slot="visual">
+            <span class="for-whom-benefit-mark hover-tilt" slot="visual">
               <CheckIcon
                 size={IconSize.MEDIUM}
                 strokeWidth={CHECK_STROKE_WIDTH_IN_PIXELS}
@@ -61,7 +61,7 @@ const benefits = [
   </div>
 </section>
 <style>
-  .benefit-list {
+  .for-whom-benefit-list {
     display: grid;
     gap: 1.25rem 0.75rem;
 
@@ -75,7 +75,7 @@ const benefits = [
     }
   }
 
-  .benefit-mark {
+  .for-whom-benefit-mark {
     align-items: center;
     background-color: var(--cranberry);
     border-radius: 624.9375rem;

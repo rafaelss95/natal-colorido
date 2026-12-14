@@ -185,7 +185,10 @@ function sheetCenter(): Point {
 }
 
 function startGesture(event: PointerEvent): void {
-  if (event.target instanceof Element && event.target.closest('.zoom, .stage-bar') != null) {
+  if (
+    event.target instanceof Element &&
+    event.target.closest('.game-painting-zoom, .game-painting-stage-bar') != null
+  ) {
     return;
   }
   sheet.toggleAttribute('data-gliding', false);

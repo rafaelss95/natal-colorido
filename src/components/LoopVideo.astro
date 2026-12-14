@@ -61,17 +61,17 @@ const posterImage = await getImage({
   </div>
   <button
     aria-label={copy.text.videoPlay}
-    class="tooltip video-toggle"
+    class="tooltip loop-video-toggle"
     data-part="loop-video-toggle"
     data-pause-label={copy.text.videoPause}
     data-play-label={copy.text.videoPlay}
     data-tooltip={copy.text.videoPlay}
     type="button"
   >
-    <span class="video-toggle-pause">
+    <span class="loop-video-toggle-pause">
       <PauseIcon size={IconSize.LARGE} />
     </span>
-    <span class="video-toggle-play">
+    <span class="loop-video-toggle-play">
       <PlayIcon size={IconSize.LARGE} />
     </span>
   </button>
@@ -99,7 +99,7 @@ const posterImage = await getImage({
     overflow: hidden;
   }
 
-  .video-toggle {
+  .loop-video-toggle {
     align-items: center;
     border-radius: 624.9375rem;
     bottom: var(--video-toggle-inset, 0.75rem);
@@ -118,11 +118,11 @@ const posterImage = await getImage({
     width: 2.75rem;
   }
 
-  .video-toggle:active {
+  .loop-video-toggle:active {
     transform: translateY(0.1875rem);
   }
 
-  .video-toggle:hover:not(:active) {
+  .loop-video-toggle:hover:not(:active) {
     @media (hover: hover) {
       background-color: var(--hover-background);
       transform: translateY(-0.125rem);
@@ -133,17 +133,17 @@ const posterImage = await getImage({
     }
   }
 
-  .video-toggle:not(:hover) {
+  .loop-video-toggle:not(:hover) {
     background-color: var(--card-background);
   }
 
-  .video-toggle:not([data-playing]) .video-toggle-pause,
-  .video-toggle[data-playing] .video-toggle-play {
+  .loop-video-toggle:not([data-playing]) .loop-video-toggle-pause,
+  .loop-video-toggle[data-playing] .loop-video-toggle-play {
     display: none;
   }
 
-  .video-toggle:not([data-playing]) .video-toggle-play,
-  .video-toggle[data-playing] .video-toggle-pause {
+  .loop-video-toggle:not([data-playing]) .loop-video-toggle-play,
+  .loop-video-toggle[data-playing] .loop-video-toggle-pause {
     display: flex;
   }
 </style>

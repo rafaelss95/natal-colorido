@@ -51,54 +51,54 @@ type Props = { openTitle?: string | null };
 ---
 <section
   aria-label={copy.text.gameStageLabel}
-  class="painting"
+  class="game-painting"
   data-part="game-painting"
   hidden={openTitle == null}
 >
-  <div class="stage" data-part="game-stage">
-    <div aria-hidden="true" class="card"></div>
-    <div class="sheet-frame">
-      <div class="sheet" data-part="game-sheet">
+  <div class="game-painting-stage" data-part="game-stage">
+    <div aria-hidden="true" class="game-painting-card"></div>
+    <div class="game-painting-sheet-frame">
+      <div class="game-painting-sheet" data-part="game-sheet">
         <canvas
-          class="sheet-layer"
+          class="game-painting-sheet-layer"
           data-part="game-paint"
           height="900"
           width="720"
         ></canvas>
         <canvas
-          class="sheet-layer sheet-peek"
+          class="game-painting-sheet-layer game-painting-sheet-peek"
           data-part="game-peek"
           height="900"
           width="720"
         ></canvas>
         <canvas
-          class="sheet-layer sheet-ink"
+          class="game-painting-sheet-layer game-painting-sheet-ink"
           data-part="game-ink"
           height="1350"
           width="1080"
         ></canvas>
         <svg
           aria-hidden="true"
-          class="sheet-layer sheet-labels"
+          class="game-painting-sheet-layer game-painting-sheet-labels"
           data-part="game-labels"
           viewBox="0 0 720 900"
         ></svg>
       </div>
     </div>
-    <p class="stage-loading" data-part="game-loading">
+    <p class="game-painting-stage-loading" data-part="game-loading">
       {copy.text.gameLoading}
     </p>
-    <div class="stage-bar">
+    <div class="game-painting-stage-bar">
       <button
         aria-label={copy.text.gameBackLabel}
-        class="back"
+        class="game-painting-back"
         data-part="game-back"
         type="button"
       >
         <ArrowLeftIcon size={IconSize.EXTRA_LARGE} />
         <span>{copy.text.gameBackText}</span>
       </button>
-      <div class="modes">
+      <div class="game-painting-modes">
         <SegmentedControl
           label={copy.text.gameModesLabel}
           modes={[
@@ -121,17 +121,17 @@ type Props = { openTitle?: string | null };
         />
       </div>
     </div>
-    <h2 class="stage-title" data-part="game-title">
+    <h2 class="game-painting-stage-title" data-part="game-title">
       {openTitle}
     </h2>
     <p hidden id="game-zoom-fit-hint">
       {copy.text.gameZoomFitHint}
     </p>
-    <div class="zoom" data-part="game-zoom">
+    <div class="game-painting-zoom" data-part="game-zoom">
       <button
         aria-describedby="game-zoom-fit-hint"
         aria-label={copy.text.gameZoomOut}
-        class="zoom-button tooltip"
+        class="game-painting-zoom-button tooltip"
         data-part="game-zoom-out"
         data-tooltip={copy.text.gameZoomFitHint}
         disabled
@@ -141,7 +141,7 @@ type Props = { openTitle?: string | null };
       </button>
       <button
         aria-label={copy.text.gameZoomIn}
-        class="zoom-button tooltip"
+        class="game-painting-zoom-button tooltip"
         data-part="game-zoom-in"
         data-tooltip={copy.text.gameZoomIn}
         type="button"
@@ -151,7 +151,7 @@ type Props = { openTitle?: string | null };
       <button
         aria-describedby="game-zoom-fit-hint"
         aria-label={copy.text.gameZoomFit}
-        class="zoom-button tooltip"
+        class="game-painting-zoom-button tooltip"
         data-part="game-zoom-fit"
         data-tooltip={copy.text.gameZoomFitHint}
         disabled
@@ -161,40 +161,43 @@ type Props = { openTitle?: string | null };
       </button>
       <button
         aria-label={copy.text.gameFullscreenEnter}
-        class="zoom-button tooltip"
+        class="game-painting-zoom-button tooltip"
         data-part="game-fullscreen"
         data-tooltip={copy.text.gameFullscreenEnter}
         hidden
         type="button"
       >
-        <span class="fullscreen-enter">
+        <span class="game-painting-fullscreen-enter">
           <MaximizeIcon size={IconSize.EXTRA_LARGE} />
         </span>
-        <span class="fullscreen-exit">
+        <span class="game-painting-fullscreen-exit">
           <MinimizeIcon size={IconSize.EXTRA_LARGE} />
         </span>
       </button>
     </div>
   </div>
-  <div class="panel" data-part="game-panel">
-    <p class="coach" data-part="game-coach" role="status"></p>
-    <div class="palette" data-part="game-palette">
+  <div class="game-painting-panel" data-part="game-panel">
+    <p class="game-painting-coach" data-part="game-coach" role="status"></p>
+    <div class="game-painting-palette" data-part="game-palette">
       <span
         aria-hidden="true"
-        class="swatch-tooltip"
+        class="game-painting-swatch-tooltip"
         data-part="game-swatch-tooltip"
       ></span>
-      <div class="swatches" data-part="game-number-swatches"></div>
-      <div class="swatches" data-part="game-free-swatches" hidden>
+      <div
+        class="game-painting-swatches"
+        data-part="game-number-swatches"
+      ></div>
+      <div class="game-painting-swatches" data-part="game-free-swatches" hidden>
         <button
           aria-label={copy.text.gameEraserLabel}
           aria-pressed="false"
-          class="swatch swatch-eraser"
+          class="game-painting-swatch game-painting-swatch-eraser"
           data-free="-1"
           data-part="game-free-swatch"
           type="button"
         >
-          <span class="swatch-dot">
+          <span class="game-painting-swatch-dot">
             <EraserIcon size={IconSize.EXTRA_LARGE} />
           </span>
         </button>
@@ -202,45 +205,51 @@ type Props = { openTitle?: string | null };
           <button
             aria-label={colorNameText(color)}
             aria-pressed={String(savedNumber === 0)}
-            class="swatch"
+            class="game-painting-swatch"
             data-free={String(savedNumber)}
             data-paint={color}
             data-part="game-free-swatch"
             type="button"
           >
-            <span class="swatch-dot"></span>
+            <span class="game-painting-swatch-dot"></span>
           </button>
         ))}
       </div>
-      <div class="tools">
+      <div class="game-painting-tools">
         <button
           aria-pressed="false"
-          class="tool tool-peek"
+          class="game-painting-tool game-painting-tool-peek"
           data-part="game-peek-button"
           type="button"
         >
           <EyeIcon size={IconSize.LARGE} />
-          <span class="tool-labels">
-            <span class="tool-text tool-peek-off">{copy.text.gamePeek}</span>
-            <span class="tool-text tool-peek-on">{copy.text.gamePeekBack}</span>
+          <span class="game-painting-tool-labels">
+            <span class="game-painting-tool-text game-painting-tool-peek-off">
+              {copy.text.gamePeek}
+            </span>
+            <span class="game-painting-tool-text game-painting-tool-peek-on">
+              {copy.text.gamePeekBack}
+            </span>
           </span>
         </button>
         <button
-          class="tool tool-restart"
+          class="game-painting-tool game-painting-tool-restart"
           data-part="game-restart-open"
           type="button"
         >
           <RotateCcwIcon size={IconSize.LARGE} />
-          <span class="tool-text">{copy.text.gameRestart}</span>
+          <span class="game-painting-tool-text">{copy.text.gameRestart}</span>
         </button>
         <TestingOnly>
           <button
-            class="tool tool-complete"
+            class="game-painting-tool game-painting-tool-complete"
             data-part="game-complete"
             type="button"
           >
             <CheckIcon size={IconSize.LARGE} />
-            <span class="tool-text">{copy.text.gameComplete}</span>
+            <span class="game-painting-tool-text">
+              {copy.text.gameComplete}
+            </span>
           </button>
         </TestingOnly>
       </div>
@@ -249,54 +258,54 @@ type Props = { openTitle?: string | null };
   <template data-part="game-swatch-template">
     <button
       aria-pressed="false"
-      class="swatch"
+      class="game-painting-swatch"
       data-part="game-swatch"
       type="button"
     >
-      <span class="swatch-dot">
-        <span class="swatch-number"></span>
+      <span class="game-painting-swatch-dot">
+        <span class="game-painting-swatch-number"></span>
       </span>
     </button>
   </template>
   <template data-part="game-label-template">
     <svg>
-      <text class="sheet-label"></text>
+      <text class="game-painting-sheet-label"></text>
     </svg>
   </template>
   <template data-part="game-coach-swatch-template">
-    <span class="coach-swatch">
-      <span class="coach-swatch-number"></span>
+    <span class="game-painting-coach-swatch">
+      <span class="game-painting-coach-swatch-number"></span>
     </span>
   </template>
   <template data-part="game-ripple-template">
-    <span class="ripple"></span>
+    <span class="game-painting-ripple"></span>
   </template>
   <template data-part="game-confetti-template">
-    <span class="confetti-piece"></span>
+    <span class="game-painting-confetti-piece"></span>
   </template>
   <Dialog
     aria-labelledby="game-done-title"
     part="game-done"
     size={DialogSize.MEDIUM}
   >
-    <div aria-hidden="true" class="game-done-art">
+    <div aria-hidden="true" class="game-painting-done-art">
       <canvas
-        class="game-done-image"
+        class="game-painting-done-image"
         data-part="game-done-image"
         height="600"
         width="960"
       ></canvas>
-      <span class="game-done-badge">
+      <span class="game-painting-done-badge">
         <StarIcon fill={IconFill.SOLID} size={IconSize.LARGE} />
       </span>
     </div>
-    <div class="game-dialog-body">
-      <p class="game-done-name" data-part="game-done-name"></p>
-      <h2 class="game-dialog-title" id="game-done-title">
+    <div class="game-painting-dialog-body">
+      <p class="game-painting-done-name" data-part="game-done-name"></p>
+      <h2 class="game-painting-dialog-title" id="game-done-title">
         {copy.text.gameDoneTitle}
       </h2>
-      <p class="game-dialog-text" data-part="game-done-summary"></p>
-      <div class="game-dialog-actions">
+      <p class="game-painting-dialog-text" data-part="game-done-summary"></p>
+      <div class="game-painting-dialog-actions">
         <Button part="game-done-view" tone={ButtonTone.SECONDARY}>
           {copy.text.gameDoneView}
         </Button>
@@ -311,12 +320,12 @@ type Props = { openTitle?: string | null };
     part="game-restart"
     size={DialogSize.MEDIUM}
   >
-    <div class="game-dialog-body">
-      <h2 class="game-dialog-title" id="game-restart-title">
+    <div class="game-painting-dialog-body">
+      <h2 class="game-painting-dialog-title" id="game-restart-title">
         {copy.text.gameRestartTitle}
       </h2>
-      <p class="game-dialog-text">{copy.text.gameRestartText}</p>
-      <div class="game-dialog-actions">
+      <p class="game-painting-dialog-text">{copy.text.gameRestartText}</p>
+      <div class="game-painting-dialog-actions">
         <Button part="game-restart-cancel" tone={ButtonTone.SECONDARY}>
           {copy.text.gameRestartCancel}
         </Button>
@@ -328,7 +337,7 @@ type Props = { openTitle?: string | null };
   </Dialog>
 </section>
 <style>
-  .back {
+  .game-painting-back {
     align-items: center;
     border-radius: 0.75rem;
     box-shadow: 0 0 0 0.0625rem var(--line);
@@ -352,18 +361,18 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .back:active {
+  .game-painting-back:active {
     transform: translateY(0.1875rem);
   }
 
-  .back:hover:not(:active) {
+  .game-painting-back:hover:not(:active) {
     @media (hover: hover) {
       background-color: var(--hover-background);
       transform: translateY(-0.125rem);
     }
   }
 
-  .card {
+  .game-painting-card {
     @media (--card-layout) {
       background-color: var(--card-background);
       background-image: linear-gradient(var(--line), var(--line));
@@ -386,7 +395,7 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .coach {
+  .game-painting-coach {
     font-size: clamp(0.8125rem, 3.9vw, 0.9375rem);
     font-weight: 600;
     gap: 0.5rem;
@@ -417,7 +426,7 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .coach-swatch {
+  .game-painting-coach-swatch {
     align-items: center;
     background-color: var(--swatch-color);
     border-radius: 624.9375rem;
@@ -429,7 +438,7 @@ type Props = { openTitle?: string | null };
     width: 1.625rem;
   }
 
-  .coach-swatch-number {
+  .game-painting-coach-swatch-number {
     align-items: center;
     background-color: var(--paper-white);
     border-radius: 624.9375rem;
@@ -442,7 +451,7 @@ type Props = { openTitle?: string | null };
     width: 1.0625rem;
   }
 
-  .coach[data-flash] {
+  .game-painting-coach[data-flash] {
     color: var(--pine-ink);
 
     @media (prefers-reduced-motion: no-preference) {
@@ -450,7 +459,7 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .confetti-piece {
+  .game-painting-confetti-piece {
     background-color: var(--confetti-color);
     border-radius: 0.125rem;
     height: 0.875rem;
@@ -465,7 +474,7 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .game-dialog-actions {
+  .game-painting-dialog-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
@@ -473,7 +482,7 @@ type Props = { openTitle?: string | null };
     padding-top: 0.75rem;
   }
 
-  .game-dialog-body {
+  .game-painting-dialog-body {
     display: grid;
     gap: 0.75rem;
 
@@ -486,11 +495,11 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .game-dialog-text {
+  .game-painting-dialog-text {
     color: var(--text-soft);
   }
 
-  .game-dialog-title {
+  .game-painting-dialog-title {
     color: var(--pine-ink);
     font-family: var(--font-festive);
     line-height: 1.15;
@@ -504,13 +513,13 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .game-done-art {
+  .game-painting-done-art {
     background-color: var(--sample-paper-background);
     box-shadow: inset 0 -0.0625rem 0 var(--line);
     position: relative;
   }
 
-  .game-done-badge {
+  .game-painting-done-badge {
     align-items: center;
     background-color: var(--gold);
     border-radius: 624.9375rem;
@@ -530,13 +539,13 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .game-done-image {
+  .game-painting-done-image {
     aspect-ratio: 8 / 5;
     display: block;
     width: 100%;
   }
 
-  .game-done-name {
+  .game-painting-done-name {
     color: var(--cranberry-ink);
     font-size: 0.75rem;
     font-weight: 700;
@@ -544,59 +553,12 @@ type Props = { openTitle?: string | null };
     text-transform: uppercase;
   }
 
-  .modes {
+  .game-painting-modes {
     flex: none;
     pointer-events: auto;
   }
 
-  .painting:fullscreen {
-    background-color: var(--background);
-  }
-
-  .painting:fullscreen .coach {
-    @media (--card-layout) {
-      visibility: hidden;
-    }
-  }
-
-  .painting:fullscreen .stage {
-    --bar-room-ratio: 0;
-  }
-
-  .painting:fullscreen .stage-bar {
-    visibility: hidden;
-  }
-
-  .painting:fullscreen .stage-title {
-    @media (--stacked-layout) {
-      visibility: hidden;
-    }
-  }
-
-  .painting:not([data-ready])
-    :is(.card, .modes, .panel, .sheet-frame, .stage-title, .zoom) {
-    visibility: hidden;
-  }
-
-  .painting:not([hidden]) {
-    display: flex;
-    flex: 1;
-    min-height: 0;
-
-    @media (--card-layout) {
-      position: relative;
-    }
-
-    @media (--stacked-layout) {
-      flex-direction: column;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation: fade-in 0.3s var(--ease-standard);
-    }
-  }
-
-  .palette {
+  .game-painting-palette {
     background-color: var(--card-background);
     display: flex;
     position: relative;
@@ -624,7 +586,7 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .panel {
+  .game-painting-panel {
     flex: none;
 
     @media (--card-layout) {
@@ -635,7 +597,7 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .ripple {
+  .game-painting-ripple {
     background-color: var(--swatch-color);
     border-radius: 50%;
     height: 4rem;
@@ -650,7 +612,7 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .sheet {
+  .game-painting-sheet {
     background-color: var(--paper-white);
     left: 0;
     overflow: hidden;
@@ -664,7 +626,7 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .sheet-frame {
+  .game-painting-sheet-frame {
     @media (--card-layout) {
       border-bottom-right-radius: 1.125rem;
       height: var(--fit-height);
@@ -680,33 +642,33 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .sheet-ink,
-  .sheet-labels {
+  .game-painting-sheet-ink,
+  .game-painting-sheet-labels {
     pointer-events: none;
   }
 
-  .sheet-label {
+  .game-painting-sheet-label {
     dominant-baseline: central;
     font-family: var(--font-sans);
     text-anchor: middle;
     transition: opacity 0.25s var(--ease-standard);
   }
 
-  .sheet-label:not([data-current]) {
+  .game-painting-sheet-label:not([data-current]) {
     fill: var(--number-ink);
     font-weight: 600;
   }
 
-  .sheet-label[data-current] {
+  .game-painting-sheet-label[data-current] {
     fill: var(--base-text);
     font-weight: 700;
   }
 
-  .sheet-label[data-painted] {
+  .game-painting-sheet-label[data-painted] {
     opacity: 0;
   }
 
-  .sheet-layer {
+  .game-painting-sheet-layer {
     display: block;
     height: 100%;
     left: 0;
@@ -715,34 +677,34 @@ type Props = { openTitle?: string | null };
     width: 100%;
   }
 
-  .sheet-peek {
+  .game-painting-sheet-peek {
     pointer-events: none;
     transition: opacity 0.25s var(--ease-standard);
   }
 
-  .sheet:not([data-peeking]) .sheet-peek {
+  .game-painting-sheet:not([data-peeking]) .game-painting-sheet-peek {
     opacity: 0;
   }
 
-  .sheet[data-gliding] {
+  .game-painting-sheet[data-gliding] {
     transition: transform 0.3s var(--ease-out);
   }
 
-  .sheet[data-peeking] .sheet-labels {
+  .game-painting-sheet[data-peeking] .game-painting-sheet-labels {
     visibility: hidden;
   }
 
-  .sheet[data-peeking] .sheet-peek {
+  .game-painting-sheet[data-peeking] .game-painting-sheet-peek {
     opacity: 1;
   }
 
-  .sheet[data-refreshing] {
+  .game-painting-sheet[data-refreshing] {
     @media (prefers-reduced-motion: no-preference) {
       animation: refresh 0.35s var(--ease-standard);
     }
   }
 
-  .stage {
+  .game-painting-stage {
     -webkit-user-select: none;
     flex: 1;
     overflow: hidden;
@@ -765,7 +727,7 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .stage-bar {
+  .game-painting-stage-bar {
     align-items: center;
     display: flex;
     justify-content: space-between;
@@ -783,7 +745,7 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .stage-loading {
+  .game-painting-stage-loading {
     color: var(--text-soft);
     left: 50%;
     position: absolute;
@@ -791,7 +753,7 @@ type Props = { openTitle?: string | null };
     translate: -50% 0;
   }
 
-  .stage-title {
+  .game-painting-stage-title {
     color: var(--book-ink);
     font-family: var(--font-festive);
     font-weight: 600;
@@ -829,13 +791,13 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .stage-title[data-away] {
+  .game-painting-stage-title[data-away] {
     @media (--stacked-layout) {
       opacity: 0;
     }
   }
 
-  .swatch {
+  .game-painting-swatch {
     align-items: center;
     border-radius: 624.9375rem;
     display: flex;
@@ -852,7 +814,7 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .swatch-dot {
+  .game-painting-swatch-dot {
     align-items: center;
     background-color: var(--swatch-color);
     border: 0.1875rem solid;
@@ -877,16 +839,16 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .swatch-eraser {
+  .game-painting-swatch-eraser {
     --swatch-color: var(--paper-white);
   }
 
-  .swatch-eraser .swatch-dot {
+  .game-painting-swatch-eraser .game-painting-swatch-dot {
     box-shadow: 0 0 0 0.0625rem var(--swatch-ring);
     color: var(--base-text);
   }
 
-  .swatch-number {
+  .game-painting-swatch-number {
     aspect-ratio: 1;
     background-color: color-mix(in oklab, var(--paper-white) 88%, transparent);
     border-radius: 624.9375rem;
@@ -898,7 +860,7 @@ type Props = { openTitle?: string | null };
     place-items: center;
   }
 
-  .swatch-tooltip {
+  .game-painting-swatch-tooltip {
     border-radius: 0.5rem;
     box-shadow:
       0 0 0 0.0625rem color-mix(in oklab, currentcolor 30%, transparent),
@@ -917,31 +879,32 @@ type Props = { openTitle?: string | null };
     z-index: 5;
   }
 
-  .swatch-tooltip:not([data-backdrop='light']) {
+  .game-painting-swatch-tooltip:not([data-backdrop='light']) {
     background-color: var(--text);
     color: var(--background);
   }
 
-  .swatch-tooltip:not([data-shown]) {
+  .game-painting-swatch-tooltip:not([data-shown]) {
     opacity: 0;
   }
 
-  .swatch-tooltip[data-backdrop='light'] {
+  .game-painting-swatch-tooltip[data-backdrop='light'] {
     background-color: var(--tooltip-on-light-background);
     color: var(--tooltip-on-light-text);
   }
 
-  .swatch:not(.swatch-eraser) .swatch-dot {
+  .game-painting-swatch:not(.game-painting-swatch-eraser)
+    .game-painting-swatch-dot {
     box-shadow:
       0 0 0 0.0625rem var(--swatch-ring),
       inset 0 0 0 0.09375rem rgb(0 0 0 / 18%);
   }
 
-  .swatch[aria-pressed='false'] .swatch-dot {
+  .game-painting-swatch[aria-pressed='false'] .game-painting-swatch-dot {
     border-color: transparent;
   }
 
-  .swatch[aria-pressed='false']:hover {
+  .game-painting-swatch[aria-pressed='false']:hover {
     @media (--card-layout) and (hover: hover) {
       background-color: var(--hover-background);
       transform: translateY(-0.125rem);
@@ -952,7 +915,7 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .swatch[aria-pressed='true'] {
+  .game-painting-swatch[aria-pressed='true'] {
     @media (--card-layout) {
       background-color: color-mix(
         in oklab,
@@ -966,31 +929,31 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .swatch[aria-pressed='true'] .swatch-dot {
+  .game-painting-swatch[aria-pressed='true'] .game-painting-swatch-dot {
     --selected-ring: color-mix(in oklab, var(--swatch-color) 55%, var(--text));
     border-color: var(--selected-ring);
   }
 
-  .swatch[data-done] {
+  .game-painting-swatch[data-done] {
     opacity: 0.45;
   }
 
-  .swatch[data-done] .swatch-number {
+  .game-painting-swatch[data-done] .game-painting-swatch-number {
     font-size: 0;
   }
 
-  .swatch[data-done] .swatch-number::after {
+  .game-painting-swatch[data-done] .game-painting-swatch-number::after {
     content: '\2713';
     font-size: var(--swatch-font-size);
   }
 
-  .swatch[data-just-done] {
+  .game-painting-swatch[data-just-done] {
     @media (prefers-reduced-motion: no-preference) {
       animation: swatch-done 0.55s var(--ease-out);
     }
   }
 
-  .swatches {
+  .game-painting-swatches {
     --tooltip-shown: 1;
 
     @media (--card-layout) {
@@ -1015,14 +978,15 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .swatches[data-entering] .swatch:not([data-just-done]) {
+  .game-painting-swatches[data-entering]
+    .game-painting-swatch:not([data-just-done]) {
     @media (prefers-reduced-motion: no-preference) {
       --entry-delay: calc(var(--entry-index, 0) * 35ms);
       animation: rise 0.4s var(--ease-out) var(--entry-delay) backwards;
     }
   }
 
-  .tool {
+  .game-painting-tool {
     align-items: center;
     border-radius: 624.9375rem;
     border-style: solid;
@@ -1058,19 +1022,19 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .tool-complete {
+  .game-painting-tool-complete {
     border-color: var(--pine-ink);
     color: var(--pine-ink);
   }
 
-  .tool-complete:hover:not(:active) {
+  .game-painting-tool-complete:hover:not(:active) {
     @media (hover: hover) {
       background-color: var(--hover-background);
       transform: translateY(-0.125rem);
     }
   }
 
-  .tool-labels {
+  .game-painting-tool-labels {
     display: grid;
     justify-items: center;
 
@@ -1083,34 +1047,34 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .tool-labels > .tool-text {
+  .game-painting-tool-labels > .game-painting-tool-text {
     grid-area: 1 / 1;
   }
 
-  .tool-peek:hover:not(:active, [aria-pressed='true']) {
+  .game-painting-tool-peek:hover:not(:active, [aria-pressed='true']) {
     @media (hover: hover) {
       background-color: var(--hover-background);
       transform: translateY(-0.125rem);
     }
   }
 
-  .tool-peek:not([aria-pressed='true']) {
+  .game-painting-tool-peek:not([aria-pressed='true']) {
     border-color: var(--pine-ink);
     color: var(--pine-ink);
   }
 
-  .tool-peek[aria-pressed='true'] {
+  .game-painting-tool-peek[aria-pressed='true'] {
     background-color: var(--pine);
     border-color: var(--pine);
     color: var(--snow);
   }
 
-  .tool-restart {
+  .game-painting-tool-restart {
     border-color: var(--cranberry-ink);
     color: var(--cranberry-ink);
   }
 
-  .tool-restart:hover:not(:active) {
+  .game-painting-tool-restart:hover:not(:active) {
     @media (hover: hover) {
       background-color: color-mix(
         in oklab,
@@ -1121,7 +1085,7 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .tool-text {
+  .game-painting-tool-text {
     @media (--card-layout) {
       clip-path: inset(50%);
       height: 0.0625rem;
@@ -1141,16 +1105,16 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .tool:active {
+  .game-painting-tool:active {
     transform: translateY(0.1875rem);
   }
 
-  .tool[aria-pressed='false'] .tool-peek-on,
-  .tool[aria-pressed='true'] .tool-peek-off {
+  .game-painting-tool[aria-pressed='false'] .game-painting-tool-peek-on,
+  .game-painting-tool[aria-pressed='true'] .game-painting-tool-peek-off {
     visibility: hidden;
   }
 
-  .tools {
+  .game-painting-tools {
     display: flex;
     flex: none;
 
@@ -1175,7 +1139,7 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .zoom {
+  .game-painting-zoom {
     display: flex;
     gap: 0.125rem;
     position: absolute;
@@ -1212,7 +1176,7 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .zoom-button {
+  .game-painting-zoom-button {
     --tooltip-background: var(--text);
     --tooltip-text: var(--background);
     align-items: center;
@@ -1228,28 +1192,82 @@ type Props = { openTitle?: string | null };
     width: 3rem;
   }
 
-  .zoom-button:active:not(:disabled) {
+  .game-painting-zoom-button:active:not(:disabled) {
     transform: translateY(0.1875rem);
   }
 
-  .zoom-button:disabled {
+  .game-painting-zoom-button:disabled {
     color: color-mix(in oklab, var(--text) 35%, transparent);
   }
 
-  .zoom-button:hover:not(:active, :disabled) {
+  .game-painting-zoom-button:hover:not(:active, :disabled) {
     @media (hover: hover) {
       background-color: var(--hover-background);
       transform: translateY(-0.125rem);
     }
   }
 
-  .zoom-button:not(:disabled) {
+  .game-painting-zoom-button:not(:disabled) {
     color: var(--text);
   }
 
-  .zoom-button[data-full] .fullscreen-enter,
-  .zoom-button:not([data-full]) .fullscreen-exit {
+  .game-painting-zoom-button[data-full] .game-painting-fullscreen-enter,
+  .game-painting-zoom-button:not([data-full]) .game-painting-fullscreen-exit {
     display: none;
+  }
+
+  .game-painting:fullscreen {
+    background-color: var(--background);
+  }
+
+  .game-painting:fullscreen .game-painting-coach {
+    @media (--card-layout) {
+      visibility: hidden;
+    }
+  }
+
+  .game-painting:fullscreen .game-painting-stage {
+    --bar-room-ratio: 0;
+  }
+
+  .game-painting:fullscreen .game-painting-stage-bar {
+    visibility: hidden;
+  }
+
+  .game-painting:fullscreen .game-painting-stage-title {
+    @media (--stacked-layout) {
+      visibility: hidden;
+    }
+  }
+
+  .game-painting:not([data-ready])
+    :is(
+      .game-painting-card,
+      .game-painting-modes,
+      .game-painting-panel,
+      .game-painting-sheet-frame,
+      .game-painting-stage-title,
+      .game-painting-zoom
+    ) {
+    visibility: hidden;
+  }
+
+  .game-painting:not([hidden]) {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+
+    @media (--card-layout) {
+      position: relative;
+    }
+
+    @media (--stacked-layout) {
+      flex-direction: column;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fade-in 0.3s var(--ease-standard);
+    }
   }
 
   @keyframes coach-pop {

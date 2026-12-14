@@ -5,23 +5,23 @@ type Props = { logoHref: string };
 
 const { logoHref } = Astro.props;
 ---
-<header class="site-header">
-  <div class="container site-header-inner">
+<header class="header">
+  <div class="container header-inner">
     <Logo href={logoHref} />
     <slot />
   </div>
 </header>
 <style>
-  .site-header {
-    background-color: var(--site-header-background, var(--background));
-    border-bottom: 0.0625rem solid var(--site-header-line, var(--line));
+  .header {
+    background-color: var(--header-background, var(--background));
+    border-bottom: 0.0625rem solid var(--header-line, var(--line));
     flex-shrink: 0;
     inset: 0 0 auto;
-    position: var(--site-header-position, relative);
-    z-index: var(--site-header-layer, 30);
+    position: var(--header-position, relative);
+    z-index: var(--header-layer, 30);
   }
 
-  .site-header-inner {
+  .header-inner {
     align-items: center;
     display: flex;
     gap: 0.75rem;

@@ -21,8 +21,8 @@ const points = [
 ];
 ---
 <section class="section" data-part="game-preview" id="bonus">
-  <div class="container paint-grid">
-    <div class="paint-heading">
+  <div class="container game-preview-grid">
+    <div class="game-preview-heading">
       <SectionHeading
         shouldReveal
         eyebrow={copy.text.navigationBonus}
@@ -31,8 +31,8 @@ const points = [
         {copy.text.gamePreviewText}
       </SectionHeading>
     </div>
-    <div class="hover-lift paint-stage reveal">
-      <div class="paint-tablet">
+    <div class="hover-lift game-preview-stage reveal">
+      <div class="game-preview-tablet">
         <LoopVideo
           captionsPath="/videos/game-preview.vtt"
           height={VIDEO_HEIGHT_IN_PIXELS}
@@ -45,10 +45,10 @@ const points = [
         />
       </div>
     </div>
-    <ul class="paint-points reveal">
+    <ul class="game-preview-points reveal">
       {points.map((point) => (
-        <li class="hover-group paint-point">
-          <span class="hover-tilt paint-point-icon">
+        <li class="hover-group game-preview-point">
+          <span class="hover-tilt game-preview-point-icon">
             <point.icon size={IconSize.EXTRA_LARGE} />
           </span>
           {point.label}
@@ -58,7 +58,7 @@ const points = [
   </div>
 </section>
 <style>
-  .paint-grid {
+  .game-preview-grid {
     display: grid;
     gap: var(--split-gap);
 
@@ -67,14 +67,14 @@ const points = [
     }
   }
 
-  .paint-heading {
+  .game-preview-heading {
     @media (--laptop-screen) {
       align-self: end;
       grid-column: 2;
     }
   }
 
-  .paint-point {
+  .game-preview-point {
     align-items: center;
     color: var(--text);
     display: flex;
@@ -82,7 +82,7 @@ const points = [
     gap: 0.75rem;
   }
 
-  .paint-point-icon {
+  .game-preview-point-icon {
     align-items: center;
     background-color: var(--pine-soft);
     border-radius: 0.75rem;
@@ -94,7 +94,7 @@ const points = [
     width: 2.5rem;
   }
 
-  .paint-points {
+  .game-preview-points {
     display: grid;
     gap: 0.75rem;
 
@@ -109,7 +109,7 @@ const points = [
     }
   }
 
-  .paint-stage {
+  .game-preview-stage {
     --card-shadow: inset 0 0 0 0.0625rem var(--line);
     background-color: var(--stage-background);
     background-image: repeating-linear-gradient(
@@ -132,7 +132,7 @@ const points = [
     }
   }
 
-  .paint-tablet {
+  .game-preview-tablet {
     --loop-video-radius: 1rem;
     --tooltip-background: var(--text);
     --tooltip-text: var(--background);

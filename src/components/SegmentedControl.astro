@@ -20,31 +20,31 @@ const { label, modes, role, segmentPart, selectedMode, size, width } =
   Astro.props;
 const isTablist = role === SegmentedControlRole.TABLIST;
 const sizeClasses = {
-  [SegmentedControlSize.LARGE]: 'segmented-large',
-  [SegmentedControlSize.MEDIUM]: 'segmented-medium',
+  [SegmentedControlSize.LARGE]: 'segmented-control-large',
+  [SegmentedControlSize.MEDIUM]: 'segmented-control-medium',
 } satisfies Record<SegmentedControlSize, string>;
 const widthClasses = {
-  [SegmentedControlWidth.CONTENT]: 'segmented-content',
-  [SegmentedControlWidth.EQUAL]: 'segmented-equal',
-  [SegmentedControlWidth.FULL_ON_PHONE]: 'segmented-full-on-phone',
+  [SegmentedControlWidth.CONTENT]: 'segmented-control-content',
+  [SegmentedControlWidth.EQUAL]: 'segmented-control-equal',
+  [SegmentedControlWidth.FULL_ON_PHONE]: 'segmented-control-full-on-phone',
 } satisfies Record<SegmentedControlWidth, string>;
 ---
 <div
   aria-label={label}
-  class:list={['segmented', sizeClasses[size], widthClasses[width]]}
+  class:list={['segmented-control', sizeClasses[size], widthClasses[width]]}
   data-part="segmented-control"
   role={role}
 >
   <span
     aria-hidden="true"
-    class="segmented-pill"
+    class="segmented-control-pill"
     data-part="segmented-pill"
   ></span>
   {modes.map(({ hint, label: modeLabel, mode }) => (
     <button
       aria-pressed={isTablist ? null : String(mode === selectedMode)}
       aria-selected={isTablist ? String(mode === selectedMode) : null}
-      class:list={['segment', { tooltip: hint != null }]}
+      class:list={['segmented-control-segment', { tooltip: hint != null }]}
       data-mode={mode}
       data-part={segmentPart}
       data-tooltip={hint ?? null}
@@ -60,7 +60,92 @@ const widthClasses = {
   import '#scripts/segmented-control';
 </script>
 <style>
-  .segment {
+  .segmented-control {
+    background-color: var(--card-background);
+    border-radius: 624.9375rem;
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    padding: 0.25rem;
+    position: relative;
+  }
+
+  .segmented-control-content .segmented-control-segment {
+    flex: none;
+  }
+
+  .segmented-control-equal {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    width: max-content;
+  }
+
+  .segmented-control-full-on-phone {
+    @media (--phone-screen) {
+      width: 100%;
+    }
+  }
+
+  .segmented-control-full-on-phone .segmented-control-segment {
+    @media (--phone-screen) {
+      flex: 1 1 0%;
+    }
+
+    @media (--tablet-screen) {
+      flex: none;
+    }
+  }
+
+  .segmented-control-large .segmented-control-segment {
+    font-size: 0.875rem;
+    height: 2.5rem;
+
+    @media (--phone-screen) {
+      padding-inline: 0.5rem;
+    }
+
+    @media (--tablet-screen) {
+      padding-inline: 1rem;
+    }
+  }
+
+  .segmented-control-medium .segmented-control-segment {
+    height: 2rem;
+
+    @media (--phone-screen) {
+      font-size: 0.8125rem;
+      padding-inline: 0.75rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 0.875rem;
+      padding-inline: 0.875rem;
+    }
+  }
+
+  .segmented-control-pill {
+    background-color: var(--pine);
+    border-radius: 624.9375rem;
+    bottom: 0.25rem;
+    box-shadow:
+      0 0.0625rem 0.1875rem 0 rgb(0 0 0 / 10%),
+      0 0.0625rem 0.125rem -0.0625rem rgb(0 0 0 / 10%);
+    left: 0;
+    position: absolute;
+    top: 0.25rem;
+    translate: var(--pill-left, 0) 0;
+    width: var(--pill-width, 0);
+    z-index: 0;
+  }
+
+  .segmented-control-pill[data-placed] {
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        translate 0.35s var(--ease-out),
+        width 0.35s var(--ease-out);
+    }
+  }
+
+  .segmented-control-segment {
     --tooltip-background: var(--text);
     --tooltip-text: var(--background);
     align-items: center;
@@ -77,13 +162,14 @@ const widthClasses = {
     z-index: 1;
   }
 
-  .segment:active {
+  .segmented-control-segment:active {
     transform: translateY(0.1875rem);
   }
 
-  .segment:hover:is([aria-pressed='false'], [aria-selected='false']):not(
-      :active
-    ) {
+  .segmented-control-segment:hover:is(
+      [aria-pressed='false'],
+      [aria-selected='false']
+    ):not(:active) {
     @media (hover: hover) {
       color: var(--pine-ink);
       transform: translateY(-0.125rem);
@@ -94,105 +180,26 @@ const widthClasses = {
     }
   }
 
-  .segment:is([aria-pressed='false'], [aria-selected='false']):not(:hover) {
+  .segmented-control-segment:is(
+      [aria-pressed='false'],
+      [aria-selected='false']
+    ):not(:hover) {
     color: var(--text-soft);
   }
 
-  .segment:is([aria-pressed='true'], [aria-selected='true']) {
+  .segmented-control-segment:is([aria-pressed='true'], [aria-selected='true']) {
     color: var(--snow);
   }
 
-  .segmented {
-    background-color: var(--card-background);
-    border-radius: 624.9375rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
-    padding: 0.25rem;
-    position: relative;
-  }
-
-  .segmented-content .segment {
-    flex: none;
-  }
-
-  .segmented-equal {
-    display: grid;
-    grid-auto-columns: 1fr;
-    grid-auto-flow: column;
-    width: max-content;
-  }
-
-  .segmented-full-on-phone {
-    @media (--phone-screen) {
-      width: 100%;
-    }
-  }
-
-  .segmented-full-on-phone .segment {
-    @media (--phone-screen) {
-      flex: 1 1 0%;
-    }
-
-    @media (--tablet-screen) {
-      flex: none;
-    }
-  }
-
-  .segmented-large .segment {
-    font-size: 0.875rem;
-    height: 2.5rem;
-
-    @media (--phone-screen) {
-      padding-inline: 0.5rem;
-    }
-
-    @media (--tablet-screen) {
-      padding-inline: 1rem;
-    }
-  }
-
-  .segmented-medium .segment {
-    height: 2rem;
-
-    @media (--phone-screen) {
-      font-size: 0.8125rem;
-      padding-inline: 0.75rem;
-    }
-
-    @media (--tablet-screen) {
-      font-size: 0.875rem;
-      padding-inline: 0.875rem;
-    }
-  }
-
-  .segmented-pill {
-    background-color: var(--pine);
-    border-radius: 624.9375rem;
-    bottom: 0.25rem;
-    box-shadow:
-      0 0.0625rem 0.1875rem 0 rgb(0 0 0 / 10%),
-      0 0.0625rem 0.125rem -0.0625rem rgb(0 0 0 / 10%);
-    left: 0;
-    position: absolute;
-    top: 0.25rem;
-    translate: var(--pill-left, 0) 0;
-    width: var(--pill-width, 0);
-    z-index: 0;
-  }
-
-  .segmented-pill[data-placed] {
-    @media (prefers-reduced-motion: no-preference) {
-      transition:
-        translate 0.35s var(--ease-out),
-        width 0.35s var(--ease-out);
-    }
-  }
-
-  .segmented:has(> .segmented-pill:not([data-placed]))
-    .segment:is([aria-pressed='true'], [aria-selected='true']) {
+  .segmented-control:has(> .segmented-control-pill:not([data-placed]))
+    .segmented-control-segment:is(
+      [aria-pressed='true'],
+      [aria-selected='true']
+    ) {
     background-color: var(--pine);
   }
 
-  .segmented:not(.segmented-equal) {
+  .segmented-control:not(.segmented-control-equal) {
     display: flex;
   }
 </style>

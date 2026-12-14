@@ -11,7 +11,7 @@ for (const indicator of document.querySelectorAll<HTMLElement>(
 
 function followScroller(indicator: HTMLElement): void {
   const scroller = indicator.parentElement;
-  const footer = scroller?.querySelector<HTMLElement>('[data-part="site-footer"]');
+  const footer = scroller?.querySelector<HTMLElement>('[data-part="footer"]');
   if (scroller == null || footer == null) {
     return;
   }

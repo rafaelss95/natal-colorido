@@ -10,7 +10,7 @@ test('the discount seal stays inside the price card and clear of the title', asy
   await expect(seal).toHaveCount(1);
   const layout = await seal.evaluate((offElement) => {
     const sealElement = offElement.parentElement;
-    const card = sealElement?.closest('.price-card');
+    const card = sealElement?.closest('.offer-price-card');
     const title = card?.querySelector('h3');
     if (sealElement == null || card == null || title == null) {
       return null;

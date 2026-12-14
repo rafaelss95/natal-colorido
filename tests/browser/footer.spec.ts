@@ -20,7 +20,7 @@ const footerSignatureText = formatCopyText(copy.text.footerSignature, {
 for (const path of ['/', GAME_PATH]) {
   test(`the footer links on ${path} are at least 44 px tall on phones`, async ({ page }) => {
     await page.goto(path);
-    const footer = page.locator('[data-part="site-footer"]');
+    const footer = page.locator('[data-part="footer"]');
     await footer.scrollIntoViewIfNeeded();
     const controls = await footer.getByRole('link').or(footer.getByRole('button')).all();
     expect(controls.length).toBeGreaterThan(0);
@@ -32,7 +32,7 @@ for (const path of ['/', GAME_PATH]) {
 
   test(`the footer on ${path} fits its links and text on phones`, async ({ page }) => {
     await page.goto(path);
-    const footer = page.locator('[data-part="site-footer"]');
+    const footer = page.locator('[data-part="footer"]');
     await footer.scrollIntoViewIfNeeded();
     const footerBox = await footer.boundingBox();
     const footerTop = footerBox?.y ?? 0;

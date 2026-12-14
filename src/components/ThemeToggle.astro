@@ -15,30 +15,16 @@ import { IconSize } from '#source/icons';
   data-tooltip={copy.text.themeDarkTitle}
   type="button"
 >
-  <span class="theme-icons">
-    <span class="theme-icon theme-icon-moon">
+  <span class="theme-toggle-icons">
+    <span class="theme-toggle-icon theme-toggle-icon-moon">
       <MoonIcon size={IconSize.LARGE} />
     </span>
-    <span class="theme-icon theme-icon-sun">
+    <span class="theme-toggle-icon theme-toggle-icon-sun">
       <SunIcon size={IconSize.LARGE} />
     </span>
   </span>
 </button>
 <style>
-  .theme-icon-moon {
-    display: var(--moon-icon-display);
-  }
-
-  .theme-icon-sun {
-    display: var(--sun-icon-display);
-  }
-
-  .theme-icons {
-    display: flex;
-    overflow: hidden;
-    padding: 0.25rem;
-  }
-
   .theme-toggle {
     --tooltip-background: var(--text);
     --tooltip-text: var(--background);
@@ -58,6 +44,20 @@ import { IconSize } from '#source/icons';
     width: 2.5rem;
   }
 
+  .theme-toggle-icon-moon {
+    display: var(--moon-icon-display);
+  }
+
+  .theme-toggle-icon-sun {
+    display: var(--sun-icon-display);
+  }
+
+  .theme-toggle-icons {
+    display: flex;
+    overflow: hidden;
+    padding: 0.25rem;
+  }
+
   .theme-toggle:active {
     transform: translateY(0.1875rem);
   }
@@ -69,7 +69,7 @@ import { IconSize } from '#source/icons';
     }
   }
 
-  .theme-toggle[data-switching] .theme-icon {
+  .theme-toggle[data-switching] .theme-toggle-icon {
     @media (prefers-reduced-motion: no-preference) {
       animation: icon-in 0.22s var(--ease-out) both;
     }

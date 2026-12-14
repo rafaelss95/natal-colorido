@@ -14,41 +14,41 @@ const answerId = `faq-${slug(question)}-answer`;
     <button
       aria-controls={answerId}
       aria-expanded={isOpen ? 'true' : 'false'}
-      class="faq-question"
+      class="faq-item-question"
       data-part="faq-button"
       id={questionId}
       type="button"
     >
       <span>{question}</span>
-      <span class="faq-chevron">
+      <span class="faq-item-chevron">
         <ChevronDownIcon size={IconSize.EXTRA_LARGE} />
       </span>
     </button>
   </h3>
   <div
     aria-labelledby={questionId}
-    class="faq-panel"
+    class="faq-item-panel"
     data-part="faq-panel"
     id={answerId}
     inert={!isOpen}
     role="region"
   >
-    <div class="faq-clip">
-      <div class="faq-answer">
+    <div class="faq-item-clip">
+      <div class="faq-item-answer">
         <slot />
       </div>
     </div>
   </div>
 </div>
 <style>
-  .faq-answer {
+  .faq-item-answer {
     color: var(--text-soft);
     font-size: 0.9375rem;
     line-height: 1.625;
     padding: 0 1.25rem 1.25rem;
   }
 
-  .faq-chevron {
+  .faq-item-chevron {
     color: var(--pine-ink);
     flex-shrink: 0;
 
@@ -57,56 +57,12 @@ const answerId = `faq-${slug(question)}-answer`;
     }
   }
 
-  .faq-clip {
+  .faq-item-clip {
     min-height: 0;
     overflow: hidden;
   }
 
-  .faq-item:not(:last-child) {
-    border-bottom: 0.0625rem solid var(--line);
-  }
-
-  .faq-item:not([data-open]) .faq-clip {
-    opacity: 0;
-    transition: opacity 0.2s var(--ease-standard);
-  }
-
-  .faq-item:not([data-open]) .faq-panel {
-    grid-template-rows: 0fr;
-  }
-
-  .faq-item:not([data-open]) .faq-question {
-    color: var(--text);
-  }
-
-  .faq-item:not([data-open]) .faq-question:hover {
-    @media (hover: hover) {
-      background-color: var(--hover-background);
-    }
-  }
-
-  .faq-item[data-open] {
-    background-color: var(--selected-background);
-  }
-
-  .faq-item[data-open] .faq-chevron {
-    transform: rotate(180deg);
-  }
-
-  .faq-item[data-open] .faq-clip {
-    opacity: 1;
-    transition: opacity 0.35s var(--ease-standard) 0.1s;
-  }
-
-  .faq-item[data-open] .faq-panel {
-    grid-template-rows: 1fr;
-  }
-
-  .faq-item[data-open] .faq-question {
-    color: var(--pine-ink);
-  }
-
-  .faq-panel {
+  .faq-item-panel {
     display: grid;
 
     @media (prefers-reduced-motion: no-preference) {
@@ -114,7 +70,7 @@ const answerId = `faq-${slug(question)}-answer`;
     }
   }
 
-  .faq-question {
+  .faq-item-question {
     align-items: center;
     display: flex;
     font-size: 1rem;
@@ -129,13 +85,57 @@ const answerId = `faq-${slug(question)}-answer`;
     width: 100%;
   }
 
-  .faq-question:active {
+  .faq-item-question:active {
     transform: translateY(0.1875rem);
   }
 
-  .faq-question:hover:not(:active) {
+  .faq-item-question:hover:not(:active) {
     @media (hover: hover) {
       transform: translateY(-0.125rem);
     }
+  }
+
+  .faq-item:not(:last-child) {
+    border-bottom: 0.0625rem solid var(--line);
+  }
+
+  .faq-item:not([data-open]) .faq-item-clip {
+    opacity: 0;
+    transition: opacity 0.2s var(--ease-standard);
+  }
+
+  .faq-item:not([data-open]) .faq-item-panel {
+    grid-template-rows: 0fr;
+  }
+
+  .faq-item:not([data-open]) .faq-item-question {
+    color: var(--text);
+  }
+
+  .faq-item:not([data-open]) .faq-item-question:hover {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+    }
+  }
+
+  .faq-item[data-open] {
+    background-color: var(--selected-background);
+  }
+
+  .faq-item[data-open] .faq-item-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-item[data-open] .faq-item-clip {
+    opacity: 1;
+    transition: opacity 0.35s var(--ease-standard) 0.1s;
+  }
+
+  .faq-item[data-open] .faq-item-panel {
+    grid-template-rows: 1fr;
+  }
+
+  .faq-item[data-open] .faq-item-question {
+    color: var(--pine-ink);
   }
 </style>

@@ -31,7 +31,7 @@ function layoutBox(target: HTMLElement): DOMRect {
 }
 
 function shownText(target: HTMLElement): string {
-  for (const text of target.querySelectorAll('.tool-text')) {
+  for (const text of target.querySelectorAll('.game-painting-tool-text')) {
     if (text.getClientRects().length > 0 && getComputedStyle(text).visibility === 'visible') {
       return text.textContent.trim();
     }

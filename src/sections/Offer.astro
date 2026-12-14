@@ -172,28 +172,28 @@ const slides = [
       </div>
     </div>
     <div class="offer-col offer-content reveal">
-      <div class="hover-lift price-card reveal" data-part="price-card">
-        <div class="price-body">
-          <h3 class="price-title">{copy.text.offerSubtitle}</h3>
-          <div class="price-main">
+      <div class="hover-lift offer-price-card reveal" data-part="price-card">
+        <div class="offer-price-body">
+          <h3 class="offer-price-title">{copy.text.offerSubtitle}</h3>
+          <div class="offer-price-main">
             <div>
-              <div class="price-line">
+              <div class="offer-price-line">
                 <Price size={PriceSize.OFFER} />
                 <PricePerPage />
               </div>
               <DiscountSeal />
             </div>
           </div>
-          <div class="included">
-            <h3 class="included-title">{copy.text.includedTitle}</h3>
-            <ul class="included-list">
+          <div class="offer-included">
+            <h3 class="offer-included-title">{copy.text.includedTitle}</h3>
+            <ul class="offer-included-list">
               {includedItems.map((item) => (
-                <li class="hover-group included-item">
-                  <span class="hover-tilt included-icon">
+                <li class="hover-group offer-included-item">
+                  <span class="hover-tilt offer-included-icon">
                     <item.icon size={IconSize.LARGE} />
                   </span>
-                  <span class="included-label">{item.label}</span>
-                  <span class="included-tag" data-tag={item.tag}>
+                  <span class="offer-included-label">{item.label}</span>
+                  <span class="offer-included-tag" data-tag={item.tag}>
                     {tagLabels[item.tag]}
                   </span>
                 </li>
@@ -201,8 +201,8 @@ const slides = [
             </ul>
           </div>
         </div>
-        <div class="buy-zone">
-          <div class="buy-block">
+        <div class="offer-buy-zone">
+          <div class="offer-buy-block">
             <OfferCountdown />
             <TrustNotes />
             <GiftLink />
@@ -222,126 +222,6 @@ const slides = [
   import '#scripts/offer-gallery';
 </script>
 <style>
-  .buy-block {
-    display: flex;
-    flex-direction: column;
-    padding-inline: var(--offer-pad);
-
-    @media (--below-desktop-screen) {
-      gap: 0.75rem;
-    }
-
-    @media (--desktop-screen) and (--short-screen) {
-      gap: 0.5rem;
-    }
-
-    @media (--desktop-screen) and (--tall-screen) {
-      gap: 0.75rem;
-    }
-  }
-
-  .buy-zone {
-    display: flex;
-    flex-direction: column;
-
-    @media (--below-desktop-screen) {
-      gap: 1.125rem;
-    }
-
-    @media (--desktop-screen) and (--short-screen) {
-      gap: 0.75rem;
-    }
-
-    @media (--desktop-screen) and (--tall-screen) {
-      gap: 1.125rem;
-    }
-  }
-
-  .included {
-    display: flex;
-    flex-direction: column;
-
-    @media (--below-desktop-screen) {
-      gap: 0.75rem;
-    }
-
-    @media (--desktop-screen) and (--short-screen) {
-      gap: 0.5rem;
-    }
-
-    @media (--desktop-screen) and (--tall-screen) {
-      gap: 0.75rem;
-    }
-  }
-
-  .included-icon {
-    color: var(--cranberry);
-    display: flex;
-    flex-shrink: 0;
-  }
-
-  .included-item {
-    align-items: center;
-    color: var(--text);
-    display: flex;
-    font-size: 0.9375rem;
-    gap: 0.75rem;
-    line-height: 1.35;
-
-    @media (--below-desktop-screen) {
-      padding-block: 0.4375rem;
-    }
-
-    @media (--desktop-screen) and (--short-screen) {
-      padding-block: 0.1875rem;
-    }
-
-    @media (--desktop-screen) and (--tall-screen) {
-      padding-block: 0.4375rem;
-    }
-  }
-
-  .included-item:not(:first-child) {
-    border-top: 0.0625rem solid var(--line);
-  }
-
-  .included-label {
-    flex-grow: 1;
-  }
-
-  .included-list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .included-tag {
-    border-radius: 624.9375rem;
-    flex-shrink: 0;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.03125rem;
-    padding: 0.25rem 0.625rem;
-    text-transform: uppercase;
-  }
-
-  .included-tag[data-tag='bonus'] {
-    background-color: var(--gold);
-    color: color-mix(in oklab, var(--pine) 70%, var(--black));
-  }
-
-  .included-tag[data-tag='included'] {
-    background-color: var(--pine-soft);
-    color: var(--pine-ink);
-  }
-
-  .included-title {
-    color: var(--text-soft);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.125rem;
-    text-transform: uppercase;
-  }
-
   .offer {
     @media (--desktop-screen) and (--short-screen) {
       padding-block: 0.5rem;
@@ -376,6 +256,41 @@ const slides = [
     height: 100%;
     object-fit: contain;
     width: 100%;
+  }
+
+  .offer-buy-block {
+    display: flex;
+    flex-direction: column;
+    padding-inline: var(--offer-pad);
+
+    @media (--below-desktop-screen) {
+      gap: 0.75rem;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: 0.5rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: 0.75rem;
+    }
+  }
+
+  .offer-buy-zone {
+    display: flex;
+    flex-direction: column;
+
+    @media (--below-desktop-screen) {
+      gap: 1.125rem;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: 0.75rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: 1.125rem;
+    }
   }
 
   .offer-col {
@@ -435,6 +350,91 @@ const slides = [
     }
   }
 
+  .offer-included {
+    display: flex;
+    flex-direction: column;
+
+    @media (--below-desktop-screen) {
+      gap: 0.75rem;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: 0.5rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: 0.75rem;
+    }
+  }
+
+  .offer-included-icon {
+    color: var(--cranberry);
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .offer-included-item {
+    align-items: center;
+    color: var(--text);
+    display: flex;
+    font-size: 0.9375rem;
+    gap: 0.75rem;
+    line-height: 1.35;
+
+    @media (--below-desktop-screen) {
+      padding-block: 0.4375rem;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      padding-block: 0.1875rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      padding-block: 0.4375rem;
+    }
+  }
+
+  .offer-included-item:not(:first-child) {
+    border-top: 0.0625rem solid var(--line);
+  }
+
+  .offer-included-label {
+    flex-grow: 1;
+  }
+
+  .offer-included-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .offer-included-tag {
+    border-radius: 624.9375rem;
+    flex-shrink: 0;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.03125rem;
+    padding: 0.25rem 0.625rem;
+    text-transform: uppercase;
+  }
+
+  .offer-included-tag[data-tag='bonus'] {
+    background-color: var(--gold);
+    color: color-mix(in oklab, var(--pine) 70%, var(--black));
+  }
+
+  .offer-included-tag[data-tag='included'] {
+    background-color: var(--pine-soft);
+    color: var(--pine-ink);
+  }
+
+  .offer-included-title {
+    color: var(--text-soft);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.125rem;
+    text-transform: uppercase;
+  }
+
   .offer-media {
     --card-shadow: 0 0 0 0.0625rem var(--line);
     background-color: var(--card-background);
@@ -457,6 +457,83 @@ const slides = [
       margin-inline: auto;
       max-width: 28rem;
       width: 100%;
+    }
+  }
+
+  .offer-price-body {
+    display: flex;
+    flex-direction: column;
+    padding: var(--offer-pad) var(--offer-pad) 0;
+
+    @media (--below-desktop-screen) {
+      gap: 1.125rem;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: 0.75rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: 1.125rem;
+    }
+  }
+
+  .offer-price-card {
+    --buy-flush-radius: 1.5rem;
+    --card-shadow: 0 0 0 0.0625rem var(--line);
+    --discount-seal-inset: var(--offer-pad);
+    background-color: var(--card-background);
+    border-radius: var(--buy-flush-radius);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+
+    @media (--below-desktop-screen) {
+      gap: 1.125rem;
+    }
+
+    @media (--desktop-screen) {
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: 0.75rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: 1.125rem;
+    }
+  }
+
+  .offer-price-line {
+    align-items: baseline;
+    column-gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    padding-right: 3rem;
+  }
+
+  .offer-price-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .offer-price-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+
+    @media (--phone-screen) {
+      padding-right: 5.5rem;
+    }
+
+    @media (--tablet-screen) {
+      padding-right: 6rem;
     }
   }
 
@@ -571,83 +648,6 @@ const slides = [
       grid-auto-rows: minmax(0, 1fr);
       grid-column: 1;
       grid-row: 1;
-    }
-  }
-
-  .price-body {
-    display: flex;
-    flex-direction: column;
-    padding: var(--offer-pad) var(--offer-pad) 0;
-
-    @media (--below-desktop-screen) {
-      gap: 1.125rem;
-    }
-
-    @media (--desktop-screen) and (--short-screen) {
-      gap: 0.75rem;
-    }
-
-    @media (--desktop-screen) and (--tall-screen) {
-      gap: 1.125rem;
-    }
-  }
-
-  .price-card {
-    --buy-flush-radius: 1.5rem;
-    --card-shadow: 0 0 0 0.0625rem var(--line);
-    --discount-seal-inset: var(--offer-pad);
-    background-color: var(--card-background);
-    border-radius: var(--buy-flush-radius);
-    display: flex;
-    flex-direction: column;
-    position: relative;
-
-    @media (--below-desktop-screen) {
-      gap: 1.125rem;
-    }
-
-    @media (--desktop-screen) {
-      flex-grow: 1;
-      justify-content: space-between;
-    }
-
-    @media (--desktop-screen) and (--short-screen) {
-      gap: 0.75rem;
-    }
-
-    @media (--desktop-screen) and (--tall-screen) {
-      gap: 1.125rem;
-    }
-  }
-
-  .price-line {
-    align-items: baseline;
-    column-gap: 0.5rem;
-    display: flex;
-    flex-wrap: wrap;
-    padding-right: 3rem;
-  }
-
-  .price-main {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
-  .price-title {
-    color: var(--pine-ink);
-    font-family: var(--font-festive);
-    font-size: 1.125rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.3;
-
-    @media (--phone-screen) {
-      padding-right: 5.5rem;
-    }
-
-    @media (--tablet-screen) {
-      padding-right: 6rem;
     }
   }
 </style>

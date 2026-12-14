@@ -38,17 +38,17 @@ const titleId = `${dialogId}-title`;
   part="page-zoom-dialog"
   size={DialogSize.MEDIUM}
 >
-  <div class="zoom-body">
-    <div class="zoom-header">
-      <h3 class="zoom-title" id={titleId}>
+  <div class="page-zoom-body">
+    <div class="page-zoom-header">
+      <h3 class="page-zoom-title" id={titleId}>
         {title}
       </h3>
       <CloseButton label={copy.text.zoomCloseLabel} part="page-zoom-close" />
     </div>
-    <div class="zoom-art">
+    <div class="page-zoom-art">
       <Image
         alt={title}
-        class:list={['zoom-image', { 'zoom-line': color != null }]}
+        class:list={['page-zoom-image', { 'page-zoom-line': color != null }]}
         loading="lazy"
         quality={ART_IMAGE_QUALITY_PERCENT}
         src={line}
@@ -56,14 +56,14 @@ const titleId = `${dialogId}-title`;
       {color != null && (
         <Image
           alt={title}
-          class="zoom-image zoom-color"
+          class="page-zoom-image page-zoom-color"
           loading="lazy"
           quality={ART_IMAGE_QUALITY_PERCENT}
           src={color}
         />
       )}
     </div>
-    <p class="zoom-note">{copy.text.zoomNote}</p>
+    <p class="page-zoom-note">{copy.text.zoomNote}</p>
   </div>
 </Dialog>
 <script>
@@ -75,6 +75,31 @@ const titleId = `${dialogId}-title`;
     inset: 0;
     position: absolute;
     transition: transform 0.15s var(--ease-standard);
+  }
+
+  .page-zoom-art {
+    display: flex;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .page-zoom-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: calc(100dvh - 2rem);
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .page-zoom-color {
+    display: var(--color-page-display);
+  }
+
+  .page-zoom-header {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
   }
 
   .page-zoom-hint {
@@ -95,6 +120,32 @@ const titleId = `${dialogId}-title`;
     transition: opacity 0.15s var(--ease-standard);
     translate: -50% 0;
     white-space: nowrap;
+  }
+
+  .page-zoom-image {
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    height: auto;
+    max-height: calc(100dvh - 10rem);
+    max-width: 100%;
+    width: auto;
+  }
+
+  .page-zoom-line {
+    display: var(--line-page-display);
+  }
+
+  .page-zoom-note {
+    color: var(--text-soft);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .page-zoom-title {
+    color: var(--book-ink);
+    font-family: var(--font-festive);
+    font-size: 1.25rem;
   }
 
   .page-zoom:active {
@@ -123,56 +174,5 @@ const titleId = `${dialogId}-title`;
 
   .page-zoom:not(:focus-visible, :hover) .page-zoom-hint {
     opacity: 0;
-  }
-
-  .zoom-art {
-    display: flex;
-    justify-content: center;
-    min-height: 0;
-  }
-
-  .zoom-body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    max-height: calc(100dvh - 2rem);
-    padding: 1rem 1.25rem 1.25rem;
-  }
-
-  .zoom-color {
-    display: var(--color-page-display);
-  }
-
-  .zoom-header {
-    align-items: center;
-    display: flex;
-    gap: 1rem;
-    justify-content: space-between;
-  }
-
-  .zoom-image {
-    border-radius: 0.75rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
-    height: auto;
-    max-height: calc(100dvh - 10rem);
-    max-width: 100%;
-    width: auto;
-  }
-
-  .zoom-line {
-    display: var(--line-page-display);
-  }
-
-  .zoom-note {
-    color: var(--text-soft);
-    font-size: 0.8125rem;
-    line-height: 1.5;
-    text-align: center;
-  }
-
-  .zoom-title {
-    color: var(--book-ink);
-    font-family: var(--font-festive);
-    font-size: 1.25rem;
   }
 </style>

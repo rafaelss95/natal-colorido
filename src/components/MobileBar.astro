@@ -1,0 +1,20 @@
+---
+import BuyButton from '#components/BuyButton.astro';
+import { ButtonVariant } from '#source/button-variant';
+import { copy } from '#source/copy';
+---
+<aside aria-label={copy.text.mobileBarLabel} class="mobile-bar">
+  <BuyButton variant={ButtonVariant.BAR} />
+</aside>
+<style>
+  .mobile-bar {
+    box-shadow: 0 -0.5rem 1.5rem -0.75rem rgb(46 34 28 / 25%);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 30;
+
+    @media (--tablet-screen) {
+      display: none;
+    }
+  }
+</style>

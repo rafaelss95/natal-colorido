@@ -30,10 +30,10 @@ const cornerClasses = {
 } satisfies Record<CoverCorners, string | null>;
 ---
 <div class:list={['ebook-cover', cornerClasses[corners]]}>
-  <svg aria-hidden="true" class="cover-art" viewBox="0 0 300 400">
+  <svg aria-hidden="true" class="ebook-cover-art" viewBox="0 0 300 400">
     {stars.map((star) => (
       <path
-        class="cover-star"
+        class="ebook-cover-star"
         d={starPath(
           star.centerX,
           star.centerY,
@@ -46,20 +46,20 @@ const cornerClasses = {
         )}
       />
     ))}
-    <path class="cover-snow" d="M0 330 Q150 300 300 330 V400 H0 Z" />
+    <path class="ebook-cover-snow" d="M0 330 Q150 300 300 330 V400 H0 Z" />
   </svg>
-  <div class="cover-top">
-    <div class="cover-top-row">
-      <p class="cover-kicker">{copy.text.coverKicker}</p>
+  <div class="ebook-cover-top">
+    <div class="ebook-cover-top-row">
+      <p class="ebook-cover-kicker">{copy.text.coverKicker}</p>
     </div>
-    <p class="cover-title">
+    <p class="ebook-cover-title">
       <LogoMark />
       {copy.text.ebookTitle}
     </p>
-    <p class="cover-lead">{copy.text.coverLead}</p>
+    <p class="ebook-cover-lead">{copy.text.coverLead}</p>
   </div>
-  <div class="cover-cards">
-    <div class="cover-card cover-card-left">
+  <div class="ebook-cover-cards">
+    <div class="ebook-cover-card ebook-cover-card-left">
       <Image
         alt=""
         class="art"
@@ -70,7 +70,7 @@ const cornerClasses = {
         widths={[...ART_CARD_WIDTHS_IN_PIXELS]}
       />
     </div>
-    <div class="cover-card cover-card-right">
+    <div class="ebook-cover-card ebook-cover-card-right">
       <Image
         alt=""
         class="art"
@@ -81,7 +81,7 @@ const cornerClasses = {
         widths={[...ART_CARD_WIDTHS_IN_PIXELS]}
       />
     </div>
-    <div class="cover-card cover-card-center">
+    <div class="ebook-cover-card ebook-cover-card-center">
       <Image
         alt=""
         class="art"
@@ -93,17 +93,27 @@ const cornerClasses = {
       />
     </div>
   </div>
-  <span class="cover-sticker">{copy.text.coverBadge}</span>
+  <span class="ebook-cover-sticker">{copy.text.coverBadge}</span>
 </div>
 <style>
-  .cover-art {
+  .ebook-cover {
+    aspect-ratio: 3 / 4;
+    background-image: linear-gradient(var(--pine) 85%, var(--cover-ground) 85%);
+    color: var(--snow);
+    container-type: inline-size;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+
+  .ebook-cover-art {
     height: 100%;
     inset: 0;
     position: absolute;
     width: 100%;
   }
 
-  .cover-card {
+  .ebook-cover-card {
     background-color: var(--paper-white);
     border-radius: 0.5rem;
     box-shadow:
@@ -114,28 +124,28 @@ const cornerClasses = {
     position: absolute;
   }
 
-  .cover-card-center {
+  .ebook-cover-card-center {
     bottom: 12%;
     left: 26%;
     rotate: -1deg;
     width: 48%;
   }
 
-  .cover-card-left {
+  .ebook-cover-card-left {
     bottom: 5%;
     left: 4%;
     rotate: -9deg;
     width: 39%;
   }
 
-  .cover-card-right {
+  .ebook-cover-card-right {
     bottom: 3%;
     right: 4%;
     rotate: 8deg;
     width: 39%;
   }
 
-  .cover-cards {
+  .ebook-cover-cards {
     bottom: 5%;
     height: 50%;
     left: 0;
@@ -143,7 +153,7 @@ const cornerClasses = {
     right: 0;
   }
 
-  .cover-kicker {
+  .ebook-cover-kicker {
     color: color-mix(in oklab, var(--gold) 42%, var(--snow));
     font-size: max(0.3125rem, 3.8cqw);
     font-weight: 600;
@@ -151,7 +161,7 @@ const cornerClasses = {
     text-transform: uppercase;
   }
 
-  .cover-lead {
+  .ebook-cover-lead {
     color: color-mix(in oklab, var(--snow) 82%, transparent);
     font-size: max(0.3125rem, 4.4cqw);
     font-weight: 500;
@@ -162,16 +172,23 @@ const cornerClasses = {
     }
   }
 
-  .cover-snow {
+  .ebook-cover-rounded {
+    border-radius: 1.125rem;
+    box-shadow:
+      0 0 0 0.0625rem rgb(0 0 0 / 5%),
+      0 1.5rem 3.75rem -1.25rem rgb(21 54 42 / 55%);
+  }
+
+  .ebook-cover-snow {
     fill: var(--cover-ground);
   }
 
-  .cover-star {
+  .ebook-cover-star {
     fill: var(--cover-star-gold);
     opacity: 0.9;
   }
 
-  .cover-sticker {
+  .ebook-cover-sticker {
     align-items: center;
     aspect-ratio: 1;
     background-color: var(--gold);
@@ -198,7 +215,7 @@ const cornerClasses = {
     }
   }
 
-  .cover-title {
+  .ebook-cover-title {
     --logo-font-size: max(0.5625rem, 12cqw);
     --logo-mark-ratio: 0.85;
     font-family: var(--font-festive);
@@ -209,7 +226,7 @@ const cornerClasses = {
     position: relative;
   }
 
-  .cover-top {
+  .ebook-cover-top {
     display: flex;
     flex-direction: column;
     gap: 1cqw;
@@ -221,28 +238,11 @@ const cornerClasses = {
     top: 0;
   }
 
-  .cover-top-row {
+  .ebook-cover-top-row {
     align-items: center;
     display: flex;
     gap: 2cqw;
     justify-content: space-between;
     padding-bottom: 7cqw;
-  }
-
-  .ebook-cover {
-    aspect-ratio: 3 / 4;
-    background-image: linear-gradient(var(--pine) 85%, var(--cover-ground) 85%);
-    color: var(--snow);
-    container-type: inline-size;
-    overflow: hidden;
-    position: relative;
-    width: 100%;
-  }
-
-  .ebook-cover-rounded {
-    border-radius: 1.125rem;
-    box-shadow:
-      0 0 0 0.0625rem rgb(0 0 0 / 5%),
-      0 1.5rem 3.75rem -1.25rem rgb(21 54 42 / 55%);
   }
 </style>

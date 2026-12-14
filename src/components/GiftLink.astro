@@ -5,16 +5,12 @@ import { copy } from '#source/copy';
 import { IconSize } from '#source/icons';
 ---
 <a class="gift-link hover-group" data-part="buy-button" href={checkoutLink()}>
-  <span class="gift-icon hover-tilt">
+  <span class="gift-link-icon hover-tilt">
     <GiftIcon size={IconSize.MEDIUM} />
   </span>
   {copy.text.giftLinkLabel}
 </a>
 <style>
-  .gift-icon {
-    display: flex;
-  }
-
   .gift-link {
     align-items: center;
     align-self: center;
@@ -26,6 +22,10 @@ import { IconSize } from '#source/icons';
     text-decoration: underline;
     text-underline-offset: 0.1875rem;
     transition: color 0.15s var(--ease-standard);
+  }
+
+  .gift-link-icon {
+    display: flex;
   }
 
   .gift-link:hover {

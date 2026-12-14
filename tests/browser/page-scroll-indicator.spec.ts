@@ -23,7 +23,7 @@ test('the game scrollbar stops above the footer', async ({ page }) => {
 async function scrollToFooter(page: Page): Promise<void> {
   await page.getByRole('heading', { level: 1 }).hover();
   await page.mouse.wheel(0, SCROLL_DISTANCE_IN_PIXELS);
-  const footer = page.locator('[data-part="site-footer"]');
+  const footer = page.locator('[data-part="footer"]');
   await expect(footer).toBeInViewport();
   const thumb = page.locator('[data-part="page-scroll-thumb"]');
   await expect(thumb).toHaveCSS('opacity', '1');

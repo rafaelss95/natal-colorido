@@ -31,22 +31,22 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
   data-part="cookie-banner"
   role="region"
 >
-  <div class="cookie-inner">
-    <div class="cookie-copy">
-      <h2 class="cookie-title" id="cookie-banner-title">
+  <div class="cookie-banner-inner">
+    <div class="cookie-banner-copy">
+      <h2 class="cookie-banner-title" id="cookie-banner-title">
         {copy.text.cookieBannerTitle}
       </h2>
-      <p class="cookie-text">
+      <p class="cookie-banner-text">
         {copy.text.cookieBannerText}{' '}
-        <a class="cookie-link" href="/privacidade/">
+        <a class="cookie-banner-link" href="/privacidade/">
           {copy.text.cookiePrivacyLink}
         </a>
       </p>
       {hasAdPixel && (
-        <p class="cookie-text">{copy.text.cookieBannerPixelText}</p>
+        <p class="cookie-banner-text">{copy.text.cookieBannerPixelText}</p>
       )}
     </div>
-    <div class="cookie-actions">
+    <div class="cookie-banner-actions">
       <Button part="cookie-refuse" tone={ButtonTone.SECONDARY}>
         {copy.text.cookieRefuseLabel}
       </Button>
@@ -58,12 +58,6 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 </div>
 <script is:inline set:html={bannerScript} />
 <style>
-  .cookie-actions {
-    display: grid;
-    gap: 0.5rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .cookie-banner {
     background-color: var(--card-background);
     border: 0.0625rem solid var(--line);
@@ -73,6 +67,18 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     @media (prefers-reduced-motion: no-preference) {
       animation: cookie-in 0.4s var(--ease-out) 0.3s backwards;
     }
+  }
+
+  .cookie-banner-actions {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cookie-banner-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
   }
 
   .cookie-banner-game {
@@ -93,6 +99,19 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     }
   }
 
+  .cookie-banner-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .cookie-banner-link {
+    color: var(--pine-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
+  }
+
   .cookie-banner-store {
     padding: 1.125rem 1.25rem;
 
@@ -111,32 +130,13 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     }
   }
 
-  .cookie-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-
-  .cookie-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 0.875rem;
-  }
-
-  .cookie-link {
-    color: var(--pine-ink);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.1875rem;
-  }
-
-  .cookie-text {
+  .cookie-banner-text {
     color: var(--text-soft);
     font-size: 0.875rem;
     line-height: 1.5;
   }
 
-  .cookie-title {
+  .cookie-banner-title {
     color: var(--text);
     font-size: 1rem;
     font-weight: 600;

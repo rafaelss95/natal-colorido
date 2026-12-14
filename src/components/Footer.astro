@@ -14,7 +14,7 @@ const footerSignatureText = formatCopyText(copy.text.footerSignature, {
   year: new Date().getFullYear(),
 });
 ---
-<footer class="site-footer" data-part="site-footer">
+<footer class="footer" data-part="footer">
   <div class="container footer-inner">
     <div class="footer-row">
       <p class="footer-text">{copy.text.footerText}</p>
@@ -57,6 +57,11 @@ const footerSignatureText = formatCopyText(copy.text.footerSignature, {
   </div>
 </footer>
 <style>
+  .footer {
+    border-top: 0.0625rem solid var(--line);
+    height: var(--footer-height);
+  }
+
   .footer-fine {
     color: var(--text-soft);
     font-size: 0.75rem;
@@ -145,10 +150,5 @@ const footerSignatureText = formatCopyText(copy.text.footerSignature, {
     color: var(--text-soft);
     font-size: 0.875rem;
     line-height: 1.625;
-  }
-
-  .site-footer {
-    border-top: 0.0625rem solid var(--line);
-    height: var(--footer-height);
   }
 </style>

@@ -36,7 +36,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 - `PageScrollIndicator.astro` for the scroll indicator of touch screens
 - `PaperCard.astro` for the paper surface under a drawing and under the book viewer, full bleed in both, so the drawing and the book reach the top and the sides of the card
 - `SegmentedControl.astro` for a choice between modes, tabs, or filters
-- `SiteFooter.astro` and `SiteHeader.astro` for the footer and the header of both pages
+- `Footer.astro` and `Header.astro` for the footer and the header of both pages, with `StoreNavigation.astro` for the store links, theme toggle, buy button and phone menu inside the header, and `MobileBar.astro` for the buy bar on phones
 - `SkipLink.astro` for the link that jumps to the main content of both pages
 
 ## Scripts
