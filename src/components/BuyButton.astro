@@ -27,74 +27,83 @@ const {
 } = Astro.props;
 const href = checkoutLink();
 ---
-{variant === ButtonVariant.BAR && (
-  <a class="buy-button buy-bar" data-part="buy-button" href={href}>
-    <span class="buy-text">
-      <span class="buy-title">{copy.text.buyFullTitle}</span>
-      <span class="buy-subtitle">
-        <Price size={PriceSize.BAR} />
-      </span>
-    </span>
-    <span class="buy-arrow">
-      <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
-    </span>
-  </a>
-)}
-{variant === ButtonVariant.COMPACT && isFace && (
-  <span
-    class:list={[
-      'buy-button',
-      'buy-compact',
-      `buy-width-${width}`,
-      { 'buy-flush': isFlush },
-    ]}
-    data-buy-face=""
-  >
-    <span class="buy-label">{label}</span>
-    <span class="buy-arrow">
-      <ArrowRightIcon size={IconSize.LARGE} />
-    </span>
-  </span>
-)}
-{variant === ButtonVariant.COMPACT && !isFace && (
-  <a
-    class:list={[
-      'buy-button',
-      'buy-compact',
-      `buy-width-${width}`,
-      { 'buy-flush': isFlush },
-    ]}
-    data-part="buy-button"
-    data-press="own"
-    href={href}
-  >
-    <span class="buy-label">{label}</span>
-    <span class="buy-arrow">
-      <ArrowRightIcon size={IconSize.LARGE} />
-    </span>
-  </a>
-)}
-{variant === ButtonVariant.FULL && (
-  <a
-    class:list={[
-      'buy-button',
-      'buy-full',
-      `buy-width-${width}`,
-      { 'buy-flush': isFlush },
-      { 'buy-shine': hasShine },
-    ]}
-    data-part="buy-button"
-    data-press="own"
-    href={href}
-  >
-    <span class="buy-text">
-      <span class="buy-title">{copy.text.buyFullTitle}</span>
-    </span>
-    <span class="buy-arrow">
-      <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
-    </span>
-  </a>
-)}
+{(() => {
+  switch (variant) {
+    case ButtonVariant.BAR: {
+      return (
+        <a class="buy-button buy-bar" data-part="buy-button" href={href}>
+          <span class="buy-text">
+            <span class="buy-title">{copy.text.buyFullTitle}</span>
+            <span class="buy-subtitle">
+              <Price size={PriceSize.BAR} />
+            </span>
+          </span>
+          <span class="buy-arrow">
+            <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
+          </span>
+        </a>
+      );
+    }
+    case ButtonVariant.COMPACT: {
+      return isFace ? (
+        <span
+          class:list={[
+            'buy-button',
+            'buy-compact',
+            `buy-width-${width}`,
+            { 'buy-flush': isFlush },
+          ]}
+          data-buy-face=""
+        >
+          <span class="buy-label">{label}</span>
+          <span class="buy-arrow">
+            <ArrowRightIcon size={IconSize.LARGE} />
+          </span>
+        </span>
+      ) : (
+        <a
+          class:list={[
+            'buy-button',
+            'buy-compact',
+            `buy-width-${width}`,
+            { 'buy-flush': isFlush },
+          ]}
+          data-part="buy-button"
+          data-press="own"
+          href={href}
+        >
+          <span class="buy-label">{label}</span>
+          <span class="buy-arrow">
+            <ArrowRightIcon size={IconSize.LARGE} />
+          </span>
+        </a>
+      );
+    }
+    case ButtonVariant.FULL: {
+      return (
+        <a
+          class:list={[
+            'buy-button',
+            'buy-full',
+            `buy-width-${width}`,
+            { 'buy-flush': isFlush },
+            { 'buy-shine': hasShine },
+          ]}
+          data-part="buy-button"
+          data-press="own"
+          href={href}
+        >
+          <span class="buy-text">
+            <span class="buy-title">{copy.text.buyFullTitle}</span>
+          </span>
+          <span class="buy-arrow">
+            <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
+          </span>
+        </a>
+      );
+    }
+  }
+})()}
 <script>
   import '#scripts/checkout-links';
 </script>

@@ -41,6 +41,7 @@ import { oxlintConfigurationProblems } from '#source/checks/oxlint-rules';
 import { packageProblems } from '#source/checks/package-rules';
 import { polarityScriptProblems, polarityStyleProblems } from '#source/checks/polarity-rules';
 import { quantityNameProblems } from '#source/checks/quantity-rules';
+import { renderProblems } from '#source/checks/render-rules';
 import { svgProblems } from '#source/checks/svg-rules';
 import { parsedSource, scriptTexts } from '#source/checks/syntax-tree';
 import { testFileProblems } from '#source/checks/test-file-rules';
@@ -93,6 +94,7 @@ function fileProblems(root: string, { filePath, text }: SourceText): ReadonlyArr
     languageProblems(filePath, text),
     markupProblems(filePath, text),
     packageProblems(filePath, text),
+    renderProblems(filePath, text),
     svgProblems(root, filePath, text),
     workflowProblems(filePath, text),
     isCssFile(filePath) || isMarkupFile(filePath) ? polarityStyleProblems(filePath, text) : [],

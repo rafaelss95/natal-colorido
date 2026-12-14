@@ -103,7 +103,7 @@ const navigationItems = [
     <meta content={copy.text.shareImageAlt} property="og:image:alt" />
     <meta content="summary_large_image" name="twitter:card" />
     <link href={canonicalUrl} rel="canonical" />
-    {productData && (
+    {productData != null && (
       <script is:inline set:html={productData} type="application/ld+json" />
     )}
     <script is:inline set:html={inlineScripts.enhancement} />

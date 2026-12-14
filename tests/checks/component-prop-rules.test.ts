@@ -46,3 +46,19 @@ test('a dynamic HTML tag chosen between two elements takes a class like any elem
   ].join('\n');
   expect(componentPropProblems('src/components/Button.astro', text)).toEqual([]);
 });
+
+test('HTML tags picked by a tags function take a class like any element', () => {
+  const text = [
+    '---',
+    'const {',
+    '  block: DetailsTag,',
+    '  card: CardTag,',
+    '} = paperCardTags(element);',
+    '---',
+    '<CardTag class:list={["card"]}><DetailsTag class="details" /></CardTag>',
+    '<Panel class="panel" />',
+  ].join('\n');
+  expect(componentPropProblems('src/components/Card.astro', text)).toEqual([
+    'src/components/Card.astro passes a class to Panel, give it a prop instead',
+  ]);
+});

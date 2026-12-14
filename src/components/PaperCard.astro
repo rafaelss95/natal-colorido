@@ -1,5 +1,5 @@
 ---
-import { PaperCardElement } from '#source/paper-card-element';
+import { PaperCardElement, paperCardTags } from '#source/paper-card-element';
 
 type Props = {
   caption: string;
@@ -37,33 +37,24 @@ const detailsClasses = [
   'paper-card-details',
   isCompact && 'paper-card-details-compact',
 ];
+const {
+  block: DetailsTag,
+  caption: CaptionTag,
+  card: CardTag,
+  type,
+} = paperCardTags(element);
 ---
-{element === PaperCardElement.BUTTON && (
-  <button class:list={cardClasses} data-part={part} type="button">
-    <slot />
-    <span class:list={captionClasses} data-part={captionPart}>
-      {caption}
-    </span>
-    {hasDetails && (
-      <span class:list={detailsClasses}>
-        <slot name="details" />
-      </span>
-    )}
-  </button>
-)}
-{element === PaperCardElement.DIV && (
-  <div class:list={cardClasses} data-part={part}>
-    <slot />
-    <p class:list={captionClasses} data-part={captionPart}>
-      {caption}
-    </p>
-    {hasDetails && (
-      <div class:list={detailsClasses}>
-        <slot name="details" />
-      </div>
-    )}
-  </div>
-)}
+<CardTag class:list={cardClasses} data-part={part} type={type}>
+  <slot />
+  <CaptionTag class:list={captionClasses} data-part={captionPart}>
+    {caption}
+  </CaptionTag>
+  {hasDetails && (
+    <DetailsTag class:list={detailsClasses}>
+      <slot name="details" />
+    </DetailsTag>
+  )}
+</CardTag>
 <style>
   .paper-card {
     --card-shadow:

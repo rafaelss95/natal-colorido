@@ -88,6 +88,8 @@ An internal `href` starts with `/`. External links stay absolute. A `#` in an in
 
 A disabled control uses `cursor: not-allowed` and explains why it is disabled through `aria-describedby`.
 
+A condition before `&&` in markup is a boolean, a comparison, or a negation, as in `{items.length > 0 && <List />}`, because a number such as `0` would print itself. Markup that picks between members of one enum uses a `switch`, in the frontmatter or in the template, instead of comparing the value twice.
+
 ## Components
 
 A component does not accept a `class` prop. It takes props that name the choice, such as `width={ButtonWidth.FULL}` or `isInline`, and sets its own classes from them. A parent that needs to place a component wraps it in its own element. The Astro `Image` component is the exception, because it renders a single `img`.
