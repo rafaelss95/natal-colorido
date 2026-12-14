@@ -365,16 +365,20 @@ const navigationItems = [
   }
 
   .navigation-link {
+    border-radius: 0.375rem;
     font-size: 0.9375rem;
     font-weight: 500;
     padding-block: 0.25rem;
     position: relative;
-    transition: color 0.15s var(--ease-standard);
+    transition:
+      background-color 0.15s var(--ease-standard),
+      color 0.15s var(--ease-standard);
   }
 
   .navigation-link:hover:not([aria-current='true']) {
     @media (hover: hover) {
-      color: var(--pine-ink);
+      background-color: var(--navigation-hover);
+      color: var(--navigation-hover-ink);
     }
 
     @media (hover: none) {

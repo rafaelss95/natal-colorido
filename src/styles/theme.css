@@ -37,6 +37,8 @@
   --gold: #e8b54d;
   --gold-ink: #e8b54d;
   --line: #24342d;
+  --navigation-hover: transparent;
+  --navigation-hover-ink: var(--pine-ink);
   --page-photo-filter: brightness(0.8);
   --pending-background: rgb(251 191 36 / 10%);
   --pending-border: rgb(251 191 36 / 70%);
@@ -62,9 +64,11 @@
   --cranberry: #b3313e;
   --cranberry-dark: #922431;
   --cranberry-ink: #b3313e;
-  --gold: #d9a23f;
-  --gold-ink: #8a6417;
+  --gold: #e8b54d;
+  --gold-ink: #e8b54d;
   --line: #f1e4cf;
+  --navigation-hover: #f2dad4;
+  --navigation-hover-ink: var(--text-soft);
   --page-photo-filter: none;
   --pending-background: #fffbeb;
   --pending-border: #f59e0b;
