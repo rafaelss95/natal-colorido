@@ -152,12 +152,6 @@ const widthClasses = {
     }
   }
 
-  .buy-bar:hover:not(:active) {
-    @media (hover: hover) {
-      transform: translateY(-0.125rem);
-    }
-  }
-
   .buy-bar:not(:hover),
   .buy-compact:not(:hover),
   .buy-full:not(:hover) {
@@ -279,7 +273,7 @@ const widthClasses = {
     transform: translateY(0.1875rem);
   }
 
-  .buy-full:hover:not(:active) {
+  .buy-full:not(.buy-flush):hover:not(:active) {
     @media (hover: hover) {
       box-shadow: 0 0.5rem 0 0 var(--cranberry-dark);
       transform: translateY(-0.125rem);
