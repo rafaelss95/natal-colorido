@@ -353,8 +353,15 @@ const slides = [
   .offer-art-image {
     display: block;
     height: 100%;
-    object-fit: cover;
     width: 100%;
+
+    @media (--below-desktop-screen) {
+      object-fit: cover;
+    }
+
+    @media (--desktop-screen) {
+      object-fit: contain;
+    }
   }
 
   .offer-col {
@@ -499,6 +506,7 @@ const slides = [
 
     @media (--desktop-screen) {
       flex-grow: 1;
+      grid-template-rows: minmax(0, 1fr);
       min-height: 0;
     }
   }
