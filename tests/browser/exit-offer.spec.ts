@@ -70,7 +70,7 @@ test('a visitor who just arrived is not interrupted', async ({ page }) => {
 test('a visitor who already went to checkout is not interrupted', async ({ page }) => {
   await openPage(page);
   await page.route(
-    (url) => CHECKOUT_URL != null && url.href.startsWith(CHECKOUT_URL),
+    (url) => url.href.startsWith(CHECKOUT_URL),
     (route) => route.fulfill({ status: 204 }),
   );
   await page.getByRole('link', { name: copy.text.buyShortTitle }).first().click();

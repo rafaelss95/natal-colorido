@@ -1,4 +1,4 @@
-export const CHECKOUT_URL: string | null = 'https://pay.kiwify.com.br/ibYDVS3';
+export const CHECKOUT_URL = 'https://pay.kiwify.com.br/ibYDVS3';
 const sourceParameterName = 'src';
 const siteSourceName = 'site';
 const visitParameterNames = [
@@ -11,8 +11,8 @@ const visitParameterNames = [
   'utm_term',
 ] as const;
 
-export function buyHref(checkoutUrl: string | null): string {
-  return checkoutUrl == null ? '/#livro' : checkoutLink(checkoutUrl, '');
+export function buyHref(checkoutUrl: string): string {
+  return checkoutLink(checkoutUrl, '');
 }
 
 export function checkoutLink(checkoutUrl: string, visitSearch: string): string {

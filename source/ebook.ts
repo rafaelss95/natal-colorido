@@ -50,9 +50,9 @@ export const ebook: Ebook = {
 };
 
 export type Ebook = {
-  drawingCount: number | null;
+  drawingCount: number;
   offerPriceInCents: number;
-  paymentMethods: string | null;
+  paymentMethods: string;
   regularPriceInCents: number;
   supportEmail: string;
 };

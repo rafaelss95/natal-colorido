@@ -40,9 +40,6 @@
   --navigation-hover: transparent;
   --navigation-hover-ink: var(--pine-ink);
   --page-photo-filter: brightness(0.8);
-  --pending-background: rgb(251 191 36 / 10%);
-  --pending-border: rgb(251 191 36 / 70%);
-  --pending-text: #fde68a;
   --pine: #1d4a38;
   --pine-dark: #0b1612;
   --pine-ink: #a7d7bb;
@@ -70,9 +67,6 @@
   --navigation-hover: #f2dad4;
   --navigation-hover-ink: var(--text-soft);
   --page-photo-filter: none;
-  --pending-background: #fffbeb;
-  --pending-border: #f59e0b;
-  --pending-text: #78350f;
   --pine: #1f4a39;
   --pine-dark: #15362a;
   --pine-ink: #1f4a39;

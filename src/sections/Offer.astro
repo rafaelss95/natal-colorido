@@ -13,12 +13,10 @@ import PaintBucketIcon from '#components/icons/PaintBucketIcon.astro';
 import PaletteIcon from '#components/icons/PaletteIcon.astro';
 import OfferCountdown from '#components/OfferCountdown.astro';
 import PaperCard from '#components/PaperCard.astro';
-import Pending from '#components/Pending.astro';
 import PhaseContent from '#components/PhaseContent.astro';
 import Price from '#components/Price.astro';
 import PricePerPage from '#components/PricePerPage.astro';
 import TrustNotes from '#components/TrustNotes.astro';
-import ValueOrPending from '#components/ValueOrPending.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import {
   ART_IMAGE_QUALITY_PERCENT,
@@ -27,7 +25,6 @@ import {
 } from '#source/art-image';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
-import { CHECKOUT_URL } from '#source/checkout-link';
 import { copy, formatCopyText } from '#source/copy';
 import { ebook, offerExamples } from '#source/ebook';
 import { IconSize } from '#source/icons';
@@ -40,7 +37,7 @@ const includedItems = [
   {
     icon: BookOpenIcon,
     label: formatCopyText(copy.text.includedPages, {
-      count: ebook.drawingCount ?? 0,
+      count: ebook.drawingCount,
     }),
     tag: IncludedTag.INCLUDED,
   },
@@ -196,11 +193,6 @@ const slides = [
         <OfferCountdown />
         <TrustNotes />
         <GiftLink />
-        {CHECKOUT_URL == null && (
-          <p class="pending-note">
-            <Pending>{copy.text.pendingCheckout}</Pending>
-          </p>
-        )}
       </div>
     </div>
   </div>
@@ -546,11 +538,6 @@ const slides = [
       grid-column: 1;
       grid-row: 1;
     }
-  }
-
-  .pending-note {
-    font-size: 0.8125rem;
-    text-align: center;
   }
 
   .price-body {
