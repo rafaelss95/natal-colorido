@@ -100,13 +100,19 @@ const isTablist = role === SegmentedControlRole.TABLIST;
     background-color: var(--card-background);
     border-radius: 624.9375rem;
     box-shadow: 0 0 0 0.0625rem var(--line);
-    display: flex;
     padding: 0.25rem;
     position: relative;
   }
 
   .segmented-content .segment {
     flex: none;
+  }
+
+  .segmented-equal {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    width: max-content;
   }
 
   .segmented-full-on-phone {
@@ -173,5 +179,9 @@ const isTablist = role === SegmentedControlRole.TABLIST;
         translate 0.35s var(--ease-out),
         width 0.35s var(--ease-out);
     }
+  }
+
+  .segmented:not(.segmented-equal) {
+    display: flex;
   }
 </style>
