@@ -21,17 +21,17 @@ const footerSignatureText = formatCopyText(copy.text.footerSignature, {
       <nav aria-label={copy.text.footerNavigationLabel} class="footer-links">
         <TestingOnly>
           {isGame ? (
-            <a class="footer-link" href="/">
+            <a class="footer-link footer-link-testing" href="/">
               {copy.text.footerHomeLink}
             </a>
           ) : (
-            <a class="footer-link" href={GAME_PATH}>
+            <a class="footer-link footer-link-testing" href={GAME_PATH}>
               {copy.text.footerGameLink}
             </a>
           )}
           {hasExitOffer && (
             <button
-              class="footer-link"
+              class="footer-link footer-link-testing"
               data-part="exit-offer-preview"
               type="button"
             >
@@ -92,6 +92,14 @@ const footerSignatureText = formatCopyText(copy.text.footerSignature, {
     }
   }
 
+  .footer-link-testing {
+    text-decoration-style: dashed;
+  }
+
+  .footer-link-testing:not(:hover) {
+    color: var(--pine-ink);
+  }
+
   .footer-link:active {
     transform: translateY(0.1875rem);
   }
@@ -107,7 +115,7 @@ const footerSignatureText = formatCopyText(copy.text.footerSignature, {
     }
   }
 
-  .footer-link:not(:hover) {
+  .footer-link:not(:hover, .footer-link-testing) {
     color: var(--text-soft);
   }
 

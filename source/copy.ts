@@ -175,7 +175,7 @@ export const copy = {
     gameCoachPeek: 'Assim fica o desenho pronto',
     gameColorCount: '{count} cores',
     gameColorNameLabel: 'Cor {number}: {name}',
-    gameComplete: 'Completar',
+    gameComplete: 'Completar (teste)',
     gameDescription: 'Os desenhos do Natal Colorido para pintar por número na tela.',
     gameDoneNext: 'Outro desenho',
     gameDoneSummary: 'Sua obra de arte ficou pronta em {minutes} minutos.',
