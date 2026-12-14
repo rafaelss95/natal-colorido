@@ -158,7 +158,7 @@ const slides = [
     <div class="offer-col offer-content reveal">
       <div class="hover-lift price-card reveal">
         <div class="price-body">
-          <h3 class="price-title price-title-fit">{copy.text.offerSubtitle}</h3>
+          <h3 class="price-title">{copy.text.offerSubtitle}</h3>
           <div class="price-main">
             <div>
               <div class="price-line">
@@ -619,12 +619,13 @@ const slides = [
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.3;
-    padding-right: 3.5rem;
-  }
 
-  .price-title-fit {
     @media (--phone-screen) {
-      padding-right: 3rem;
+      padding-right: 5.5rem;
+    }
+
+    @media (--tablet-screen) {
+      padding-right: 6rem;
     }
   }
 </style>
