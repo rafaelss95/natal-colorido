@@ -888,12 +888,17 @@ type Props = { openTitle?: string | null };
     }
 
     @media (--card-layout) {
-      background-color: var(--selected-background);
+      background-color: color-mix(
+        in oklab,
+        var(--swatch-color) 18%,
+        transparent
+      );
     }
   }
 
   .swatch[aria-pressed='true'] .swatch-dot {
-    border-color: var(--pine-ink);
+    --selected-ring: color-mix(in oklab, var(--swatch-color) 55%, var(--text));
+    border-color: var(--selected-ring);
   }
 
   .swatch[data-done] {
