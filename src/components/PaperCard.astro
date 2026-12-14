@@ -127,7 +127,18 @@ const detailsClasses = [
     font-size: 1rem;
   }
 
+  [data-part='offer-stage'] {
+    @media (--desktop-screen) and (--short-screen) {
+      height: 100%;
+      min-height: 0;
+    }
+  }
+
   [data-part='offer-stage'] .paper-card-caption {
     font-size: 0.875rem;
+
+    @media (--desktop-screen) and (--short-screen) {
+      flex-shrink: 0;
+    }
   }
 </style>
