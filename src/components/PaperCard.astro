@@ -1,10 +1,7 @@
 ---
 import { PaperCardElement, paperCardTags } from '#source/paper-card-element';
 import { PaperCardSize } from '#source/paper-card-size';
-import {
-  PaperCardSurface,
-  paperCardSurfaceClasses,
-} from '#source/paper-card-surface';
+import { PaperCardSurface } from '#source/paper-card-surface';
 
 type Props = {
   caption: string;
@@ -25,13 +22,20 @@ const {
 } = Astro.props;
 const detailsContent = await Astro.slots.render('details');
 const hasDetails = detailsContent != null && detailsContent.trim().length > 0;
-const captionClasses = ['paper-card-caption', `paper-card-caption-${size}`];
+const sizeClasses = {
+  [PaperCardSize.COMPACT]: 'paper-card-compact',
+  [PaperCardSize.REGULAR]: 'paper-card-regular',
+} satisfies Record<PaperCardSize, string>;
+const surfaceClasses = {
+  [PaperCardSurface.FRAMED]: ['hover-lift', 'paper-card-framed'],
+  [PaperCardSurface.FULL_BLEED]: ['hover-lift', 'paper-card-full-bleed'],
+  [PaperCardSurface.INSET]: ['paper-card-full-bleed', 'paper-card-inset'],
+} satisfies Record<PaperCardSurface, ReadonlyArray<string>>;
 const cardClasses = [
   'paper-card',
-  `paper-card-${size}`,
-  ...paperCardSurfaceClasses(surface),
+  sizeClasses[size],
+  ...surfaceClasses[surface],
 ];
-const detailsClasses = ['paper-card-details', `paper-card-details-${size}`];
 const {
   block: DetailsTag,
   caption: CaptionTag,
@@ -41,11 +45,11 @@ const {
 ---
 <CardTag class:list={cardClasses} data-part={part} type={type}>
   <slot />
-  <CaptionTag class:list={captionClasses} data-part={captionPart}>
+  <CaptionTag class="paper-card-caption" data-part={captionPart}>
     {caption}
   </CaptionTag>
   {hasDetails && (
-    <DetailsTag class:list={detailsClasses}>
+    <DetailsTag class="paper-card-details">
       <slot name="details" />
     </DetailsTag>
   )}
@@ -85,28 +89,44 @@ const {
   }
 
   .paper-card-full-bleed .paper-card-caption:last-child {
-    padding: 1rem 0.75rem;
+    padding-block: 1rem;
   }
 
   .paper-card-full-bleed .paper-card-caption:not(:last-child) {
-    padding: 0.625rem 0.75rem;
+    padding-block: 0.625rem;
   }
 
   .paper-card-full-bleed .paper-card-details {
-    padding: 0 0.75rem 0.625rem;
+    padding-bottom: 0.625rem;
   }
 
-  .paper-card-full-bleed.paper-card-compact .paper-card-caption-compact {
+  .paper-card-full-bleed.paper-card-compact .paper-card-caption {
     @media (--phone-screen) {
       overflow-wrap: break-word;
       padding-inline: 0.25rem;
     }
+
+    @media (--tablet-screen) {
+      padding-inline: 0.75rem;
+    }
   }
 
-  .paper-card-full-bleed.paper-card-compact .paper-card-details-compact {
+  .paper-card-full-bleed.paper-card-compact .paper-card-details {
     @media (--phone-screen) {
       padding-inline: 0;
     }
+
+    @media (--tablet-screen) {
+      padding-inline: 0.75rem;
+    }
+  }
+
+  .paper-card-full-bleed:not(.paper-card-compact) .paper-card-caption {
+    padding-inline: 0.75rem;
+  }
+
+  .paper-card-full-bleed:not(.paper-card-compact) .paper-card-details {
+    padding-inline: 0.75rem;
   }
 
   .paper-card-full-bleed:not([data-part='offer-stage']) .paper-card-caption {

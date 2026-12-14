@@ -40,6 +40,7 @@ import { reducedMotionProblems } from '#source/checks/motion-rules';
 import { oxlintConfigurationProblems } from '#source/checks/oxlint-rules';
 import { packageProblems } from '#source/checks/package-rules';
 import { polarityScriptProblems, polarityStyleProblems } from '#source/checks/polarity-rules';
+import { priceProblems } from '#source/checks/price-rules';
 import { quantityNameProblems } from '#source/checks/quantity-rules';
 import { renderProblems } from '#source/checks/render-rules';
 import { svgProblems } from '#source/checks/svg-rules';
@@ -94,6 +95,7 @@ function fileProblems(root: string, { filePath, text }: SourceText): ReadonlyArr
     languageProblems(filePath, text),
     markupProblems(filePath, text),
     packageProblems(filePath, text),
+    priceProblems(filePath, text),
     renderProblems(filePath, text),
     svgProblems(root, filePath, text),
     workflowProblems(filePath, text),

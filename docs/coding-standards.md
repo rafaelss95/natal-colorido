@@ -92,7 +92,7 @@ A condition before `&&` in markup is a boolean, a comparison, or a negation, as 
 
 ## Components
 
-A component does not accept a `class` prop. It takes props that name the choice, such as `width={ButtonWidth.FULL}`, and sets its own classes from them. A prop that picks a look is an enum, so two choices can never contradict each other. A boolean prop only turns a state on or off, such as `isOpen`, and a component takes at most one. A parent that needs to place a component wraps it in its own element. The Astro `Image` component is the exception, because it renders a single `img`.
+A component does not accept a `class` prop. It takes props that name the choice, such as `width={ButtonWidth.FULL}`, and sets its own classes from them. It maps each enum member to its class by name, as in `const widthClasses = { [ButtonWidth.FULL]: 'buy-width-full' } satisfies Record<ButtonWidth, string>`, and never builds a class name from the value, so a search for the class finds where it is set and a new member fails the type check until it has a class. A prop that picks a look is an enum, so two choices can never contradict each other. A boolean prop only turns a state on or off, such as `isOpen`, and a component takes at most one. A parent that needs to place a component wraps it in its own element. The Astro `Image` component is the exception, because it renders a single `img`.
 
 Repeated UI has one component, and a page or section uses it instead of styling its own copy.
 
@@ -165,7 +165,7 @@ Oxfmt sorts imports.
 
 ## Tests
 
-Use `test`, not `it`, for a test case. Vitest files end in `.test.ts`. A Vitest file tests one module and mirrors its path, so `tests/checks/css-rules.test.ts` tests `source/checks/css-rules.ts`. Vitest fails when coverage of `source` is under 90%.
+Use `test`, not `it`, for a test case. Vitest files end in `.test.ts`. A Vitest file tests one module and mirrors its path, so `tests/checks/css-rules.test.ts` tests `source/checks/css-rules.ts`. Vitest fails when coverage of `source` is under 90%. An enum that only lists its members needs no test of its own.
 
 Browser tests end in `.spec.ts`, one file per feature, named after the script in `src/scripts` it exercises where there is one, as in `tests/browser/faq.spec.ts`. They use `getByRole`, `getByLabel`, and `getByText`. Drive the page with clicks, keys, dragging, and hover. Do not force a pointer action or dispatch a synthetic event.
 

@@ -1,14 +1,18 @@
 ---
-import type { FeatureCardLayout } from '#source/feature-card-layout';
+import { FeatureCardLayout } from '#source/feature-card-layout';
 
 type Props = { layout: FeatureCardLayout; text: string; title: string };
 
 const { layout, text, title } = Astro.props;
+const layoutClasses = {
+  [FeatureCardLayout.COLUMN]: 'feature-card-column',
+  [FeatureCardLayout.ROW]: 'feature-card-row',
+} satisfies Record<FeatureCardLayout, string>;
 ---
 <li
   class:list={[
     'feature-card',
-    `feature-card-${layout}`,
+    layoutClasses[layout],
     'hover-group',
     'hover-lift',
     'reveal',

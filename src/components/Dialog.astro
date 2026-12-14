@@ -1,5 +1,5 @@
 ---
-import type { DialogSize } from '#source/dialog-size';
+import { DialogSize } from '#source/dialog-size';
 
 type Props = {
   'aria-labelledby': string;
@@ -9,10 +9,15 @@ type Props = {
 };
 
 const { 'aria-labelledby': titleId, id, part, size } = Astro.props;
+const sizeClasses = {
+  [DialogSize.LARGE]: 'dialog-large',
+  [DialogSize.MEDIUM]: 'dialog-medium',
+  [DialogSize.SMALL]: 'dialog-small',
+} satisfies Record<DialogSize, string>;
 ---
 <dialog
   aria-labelledby={titleId}
-  class:list={['dialog', `dialog-${size}`]}
+  class:list={['dialog', sizeClasses[size]]}
   data-part={part}
   id={id}
   tabindex="-1"

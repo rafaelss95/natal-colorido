@@ -1,15 +1,60 @@
 import { isCssFile, isMarkupFile, isScriptFile } from '#source/checks/file-kinds';
 
+const builtClassPatterns = [
+  /classList\.\w+\(\s*`[^`]*\$\{/u,
+  /className\s*=\s*`[^`]*\$\{/u,
+  /const \w*Class(?:es)?\s*=[^;]*`[^`]*\$\{/u,
+];
+const classExpressionPattern = /class(?::list)?=\{/gu;
+const interpolationPattern = /`[^`]*\$\{/u;
 const stateCallPattern =
   /classList\.(?:add|contains|remove|toggle)\(\s*["'`](?:has|is)-[a-z0-9-]+/u;
 const stateSelectorPattern = /\.(?:has|is)-[a-z0-9-]+/u;
 const stateTokenPattern = /^(?:has|is)-[a-z0-9-]+$/u;
 
 export function classProblems(filePath: string, text: string): ReadonlyArray<string> {
+  const problems: string[] = [];
   if (hasStateClass(filePath, text)) {
-    return [`${filePath} uses a state class`];
+    problems.push(`${filePath} uses a state class`);
   }
-  return [];
+  if (hasBuiltClassName(filePath, text)) {
+    problems.push(
+      `${filePath} builds a class name from a value, map each value to its own class instead`,
+    );
+  }
+  return problems;
+}
+
+function classExpressions(text: string): ReadonlyArray<string> {
+  const expressions: string[] = [];
+  for (const match of text.matchAll(classExpressionPattern)) {
+    const [opening] = match;
+    const start = match.index + opening.length;
+    expressions.push(text.slice(start, closingBraceIndex(text, start)));
+  }
+  return expressions;
+}
+
+function closingBraceIndex(text: string, start: number): number {
+  let depth = 1;
+  for (let index = start; index < text.length; index += 1) {
+    const character = text.charAt(index);
+    depth += Number(character === '{') - Number(character === '}');
+    if (depth === 0) {
+      return index;
+    }
+  }
+  return text.length;
+}
+
+function hasBuiltClassName(filePath: string, text: string): boolean {
+  if (!isMarkupFile(filePath) && !isScriptFile(filePath)) {
+    return false;
+  }
+  return (
+    builtClassPatterns.some((pattern) => pattern.test(text)) ||
+    classExpressions(text).some((expression) => interpolationPattern.test(expression))
+  );
 }
 
 function hasClassAttributeState(text: string): boolean {

@@ -32,6 +32,11 @@ const isFlush = placement === BuyButtonPlacement.CARD_EDGE;
 const hasShine = effect === BuyButtonEffect.SHINE;
 const isFace = element === BuyButtonElement.FACE;
 const href = checkoutLink();
+const widthClasses = {
+  [ButtonWidth.CONTENT]: 'buy-width-content',
+  [ButtonWidth.FULL]: 'buy-width-full',
+  [ButtonWidth.FULL_ON_PHONE]: 'buy-width-full-on-phone',
+} satisfies Record<ButtonWidth, string>;
 ---
 {(() => {
   switch (variant) {
@@ -56,7 +61,7 @@ const href = checkoutLink();
           class:list={[
             'buy-button',
             'buy-compact',
-            `buy-width-${width}`,
+            widthClasses[width],
             { 'buy-flush': isFlush },
           ]}
           data-buy-face=""
@@ -71,7 +76,7 @@ const href = checkoutLink();
           class:list={[
             'buy-button',
             'buy-compact',
-            `buy-width-${width}`,
+            widthClasses[width],
             { 'buy-flush': isFlush },
           ]}
           data-part="buy-button"
@@ -91,7 +96,7 @@ const href = checkoutLink();
           class:list={[
             'buy-button',
             'buy-full',
-            `buy-width-${width}`,
+            widthClasses[width],
             { 'buy-flush': isFlush },
             { 'buy-shine': hasShine },
           ]}

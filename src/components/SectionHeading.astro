@@ -27,14 +27,31 @@ const {
 } = Astro.props;
 const hasEyebrowSlot = Astro.slots.has('eyebrow');
 const hasText = Astro.slots.has('default');
+const sizeClasses = {
+  [HeadingSize.EXTRA_LARGE]: 'section-heading-extra-large',
+  [HeadingSize.LARGE]: 'section-heading-large',
+  [HeadingSize.MEDIUM]: 'section-heading-medium',
+} satisfies Record<HeadingSize, string>;
+const textWidthClasses = {
+  [SectionHeadingTextWidth.NARROW]: 'section-heading-narrow',
+  [SectionHeadingTextWidth.WIDE]: 'section-heading-wide',
+} satisfies Record<SectionHeadingTextWidth, string>;
+const titleAlignClasses = {
+  [SectionHeadingTitleAlign.JUSTIFIED]: 'section-heading-justified',
+  [SectionHeadingTitleAlign.START]: 'section-heading-start',
+} satisfies Record<SectionHeadingTitleAlign, string>;
+const toneClasses = {
+  [SectionHeadingTone.DEFAULT]: 'section-heading-default',
+  [SectionHeadingTone.ON_DARK]: 'section-heading-on-dark',
+} satisfies Record<SectionHeadingTone, string>;
 ---
 <div
   class:list={[
     'section-heading',
-    `section-heading-${size}`,
-    `section-heading-${textWidth}`,
-    `section-heading-${titleAlign}`,
-    `section-heading-${tone}`,
+    sizeClasses[size],
+    textWidthClasses[textWidth],
+    titleAlignClasses[titleAlign],
+    toneClasses[tone],
     { reveal: shouldReveal },
   ]}
 >

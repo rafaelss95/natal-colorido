@@ -19,10 +19,19 @@ type Props = {
 const { label, modes, role, segmentPart, selectedMode, size, width } =
   Astro.props;
 const isTablist = role === SegmentedControlRole.TABLIST;
+const sizeClasses = {
+  [SegmentedControlSize.LARGE]: 'segmented-large',
+  [SegmentedControlSize.MEDIUM]: 'segmented-medium',
+} satisfies Record<SegmentedControlSize, string>;
+const widthClasses = {
+  [SegmentedControlWidth.CONTENT]: 'segmented-content',
+  [SegmentedControlWidth.EQUAL]: 'segmented-equal',
+  [SegmentedControlWidth.FULL_ON_PHONE]: 'segmented-full-on-phone',
+} satisfies Record<SegmentedControlWidth, string>;
 ---
 <div
   aria-label={label}
-  class:list={['segmented', `segmented-${size}`, `segmented-${width}`]}
+  class:list={['segmented', sizeClasses[size], widthClasses[width]]}
   data-part="segmented-control"
   role={role}
 >

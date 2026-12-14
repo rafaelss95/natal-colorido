@@ -24,8 +24,12 @@ const stars = [
   { centerX: 24, centerY: 196, isSmall: false },
   { centerX: 86, centerY: 200, isSmall: false },
 ];
+const cornerClasses = {
+  [CoverCorners.ROUNDED]: 'ebook-cover-rounded',
+  [CoverCorners.SQUARE]: 'ebook-cover-square',
+} satisfies Record<CoverCorners, string>;
 ---
-<div class:list={['ebook-cover', `ebook-cover-${corners}`]}>
+<div class:list={['ebook-cover', cornerClasses[corners]]}>
   <svg aria-hidden="true" class="cover-art" viewBox="0 0 300 400">
     {stars.map((star) => (
       <path

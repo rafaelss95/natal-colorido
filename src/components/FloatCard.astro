@@ -6,14 +6,18 @@ import {
   ART_CARD_WIDTHS_IN_PIXELS,
   ART_IMAGE_QUALITY_PERCENT,
 } from '#source/art-image';
-import type { FloatCardVariant } from '#source/float-card-variant';
+import { FloatCardVariant } from '#source/float-card-variant';
 
 type Props = { image: ImageMetadata; variant: FloatCardVariant };
 
 const { image, variant } = Astro.props;
+const variantClasses = {
+  [FloatCardVariant.FINAL]: 'float-card-final',
+  [FloatCardVariant.HERO]: 'float-card-hero',
+} satisfies Record<FloatCardVariant, string>;
 ---
 <div aria-hidden="true" class="float">
-  <div class:list={['float-card', `float-card-${variant}`]}>
+  <div class:list={['float-card', variantClasses[variant]]}>
     <div class="float-frame">
       <Image
         alt=""

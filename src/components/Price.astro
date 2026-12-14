@@ -8,8 +8,15 @@ import { PriceSize } from '#source/price-size';
 type Props = { size?: PriceSize };
 
 const { size = PriceSize.HERO } = Astro.props;
+const sizeClasses = {
+  [PriceSize.BAR]: 'deal-bar',
+  [PriceSize.FINAL]: 'deal-final',
+  [PriceSize.HERO]: 'deal-hero',
+  [PriceSize.OFFER]: 'deal-offer',
+  [PriceSize.PREVIEWS]: 'deal-previews',
+} satisfies Record<PriceSize, string>;
 ---
-<span class:list={['deal', `deal-${size}`]}>
+<span class:list={['deal', sizeClasses[size]]}>
   <PhaseContent phases={offerPhases}>
     <CompareAtPrice size={size} />
   </PhaseContent>
@@ -23,13 +30,17 @@ const { size = PriceSize.HERO } = Astro.props;
     display: inline-flex;
   }
 
-  .deal-bar {
-    gap: 0.375rem;
+  .deal-bar .deal-now {
+    background-color: var(--gold);
+    border-radius: 0.375rem;
+    color: var(--cocoa);
+    font-size: 0.9375rem;
+    padding: 0.125rem 0.375rem;
   }
 
-  .deal-bar .deal-now {
-    color: var(--paper-white);
-    font-size: 0.9375rem;
+  .deal-bar,
+  .deal-previews {
+    gap: 0.375rem;
   }
 
   .deal-final .deal-now {
@@ -57,11 +68,23 @@ const { size = PriceSize.HERO } = Astro.props;
     font-size: 2.75rem;
   }
 
-  .deal:not(.deal-bar) {
-    gap: 0.6rem;
+  .deal-previews {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+    vertical-align: baseline;
   }
 
-  .deal:not(.deal-bar, .deal-final) .deal-now {
+  .deal-previews .deal-now {
+    color: var(--gold-on-pine);
+    font-size: 1.0625rem;
+  }
+
+  .deal:not(.deal-bar, .deal-final, .deal-previews) .deal-now {
     color: var(--cranberry-ink);
+  }
+
+  .deal:not(.deal-bar, .deal-previews) {
+    gap: 0.6rem;
   }
 </style>

@@ -1,14 +1,19 @@
 ---
-import type { ButtonTone } from '#source/button-tone';
+import { ButtonTone } from '#source/button-tone';
 
 type Props = { href?: string; part?: string; tone: ButtonTone };
 
 const { href, part, tone } = Astro.props;
 const Element = href == null ? 'button' : 'a';
 const elementAttributes = href == null ? { type: 'button' } : { href };
+const toneClasses = {
+  [ButtonTone.DANGER]: 'button-danger',
+  [ButtonTone.PRIMARY]: 'button-primary',
+  [ButtonTone.SECONDARY]: 'button-secondary',
+} satisfies Record<ButtonTone, string>;
 ---
 <Element
-  class:list={['button', `button-${tone}`]}
+  class:list={['button', toneClasses[tone]]}
   data-part={part}
   data-press="own"
   {...elementAttributes}

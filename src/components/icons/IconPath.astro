@@ -9,10 +9,17 @@ const {
   size = IconSize.MEDIUM,
   strokeWidth = DEFAULT_STROKE_WIDTH_IN_PIXELS,
 } = Astro.props;
+const sizeClasses = {
+  [IconSize.EXTRA_LARGE]: 'icon-20',
+  [IconSize.EXTRA_SMALL]: 'icon-12',
+  [IconSize.LARGE]: 'icon-18',
+  [IconSize.MEDIUM]: 'icon-16',
+  [IconSize.SMALL]: 'icon-14',
+} satisfies Record<IconSize, string>;
 ---
 <svg
   aria-hidden="true"
-  class:list={['icon', `icon-${size}`]}
+  class:list={['icon', sizeClasses[size]]}
   fill="none"
   stroke="currentColor"
   stroke-linecap="round"

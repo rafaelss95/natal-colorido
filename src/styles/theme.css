@@ -1,4 +1,5 @@
 .store {
+  --cocoa: #2e221c;
   --cover-ground: color-mix(in srgb, var(--snow) 12%, var(--pine));
   --gold-on-pine: #e8b54d;
   --hover-background: color-mix(in oklab, var(--pine-soft) 50%, var(--card-background));
@@ -23,7 +24,7 @@
   --scrollbar-thumb-hover: color-mix(in oklab, var(--text) 55%, transparent);
   --selected-background: var(--pine-soft);
   --snow: #fcf6ec;
-  --tooltip-on-light-background: #2e221c;
+  --tooltip-on-light-background: var(--cocoa);
   --tooltip-on-light-text: var(--snow);
 }
 
