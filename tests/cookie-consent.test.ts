@@ -31,12 +31,11 @@ test('a saved choice is accepted only when the visitor accepted', () => {
   expect(isCookieChoiceAccepted(CookieChoice.ACCEPTED)).toBe(true);
 });
 
-test('the banner stays hidden after a choice and on pages that do not ask yet', () => {
+test('the banner checks for both saved choices on every page', () => {
   const script = cookieBannerScript();
   expect(script).toContain(cookieChoiceStorageKey);
   expect(script).toContain(CookieChoice.ACCEPTED);
   expect(script).toContain(CookieChoice.REFUSED);
-  expect(script).toContain('promptsUntilChoice');
   expect(script).toContain('banner.hidden');
 });
 
@@ -45,7 +44,6 @@ const visibleConsentKeys = [
   'cookieBannerPixelText',
   'cookieBannerText',
   'cookieBannerTitle',
-  'cookieConfigureLabel',
   'cookieRefuseLabel',
   'privacyBackLabel',
   'privacyDescription',

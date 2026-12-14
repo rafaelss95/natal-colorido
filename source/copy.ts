@@ -49,7 +49,6 @@ export const copy = {
     cookieBannerPixelText: 'Gravação e pixel só se você aceitar.',
     cookieBannerText: 'Podemos gravar sua navegação no nosso site? A compra funciona igual.',
     cookieBannerTitle: 'Cookies de publicidade',
-    cookieConfigureLabel: 'Configurar',
     cookieRefuseLabel: 'Recusar',
     countdownLabel: 'A oferta acaba em',
     coverBadge: '+ pinte na tela',

@@ -4,10 +4,16 @@ import { ButtonTone } from '#source/button-tone';
 import { cookieBannerScript } from '#source/cookie-consent';
 import { copy } from '#source/copy';
 import { scriptHash } from '#source/inline-scripts';
+import {
+  isMetaPixelEnabled,
+  metaPixelEnvironmentFrom,
+  metaPixelIdentifier,
+} from '#source/meta-pixel';
 
-type Props = { hasAdPixel?: boolean; shouldPromptUntilChoice?: boolean };
-
-const { hasAdPixel = false, shouldPromptUntilChoice = false } = Astro.props;
+const environment = metaPixelEnvironmentFrom(process.env);
+const hasAdPixel =
+  isMetaPixelEnabled(environment.flag) &&
+  metaPixelIdentifier(environment.identifier) != null;
 const bannerScript = cookieBannerScript();
 Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 ---
@@ -15,8 +21,6 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
   aria-labelledby="cookie-banner-title"
   class="cookie-banner"
   data-part="cookie-banner"
-  data-prompt={shouldPromptUntilChoice ? '' : undefined}
-  hidden={shouldPromptUntilChoice ? undefined : true}
   role="region"
 >
   <div class="cookie-inner container">

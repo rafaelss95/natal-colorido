@@ -38,22 +38,6 @@ test('a drawing opens below the site header and goes back to the drawings', asyn
   await expect(page.getByRole('heading', { level: 1, name: copy.text.gameTitle })).toBeVisible();
 });
 
-test('the painting bar opens cookie settings without the footer', async ({ page }) => {
-  await page.goto(GAME_PATH);
-  await page.getByRole('button', { name: copy.text.drawingRubi }).click();
-  await expect(page.getByRole('heading', { name: copy.text.drawingRubi })).toBeVisible();
-  await expect(page.locator('[data-part="site-footer"]')).toBeHidden();
-  const configure = page.getByRole('button', { name: copy.text.cookieConfigureLabel });
-  const banner = page.getByRole('region', { name: copy.text.cookieBannerTitle });
-  await expect(configure).toBeInViewport({ ratio: 1 });
-  await expect(banner).toBeHidden();
-  await configure.click();
-  await expect(banner).toBeVisible();
-  await expect(banner.getByRole('button', { name: copy.text.cookieAcceptLabel })).toBeFocused();
-  await banner.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
-  await expect(banner).toBeHidden();
-});
-
 test('painting every part ends with a summary and marks the drawing done', async ({ page }) => {
   await page.goto(`${GAME_PATH}#snowman`);
   await expect(page.getByRole('heading', { name: copy.text.drawingSnowman })).toBeVisible();
