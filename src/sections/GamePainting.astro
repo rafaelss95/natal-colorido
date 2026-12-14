@@ -492,9 +492,14 @@ type Props = { openTitle?: string | null };
     --bar-room-ratio: 0;
   }
 
-  .painting:fullscreen .stage-bar,
-  .painting:fullscreen .stage-title {
+  .painting:fullscreen .stage-bar {
     visibility: hidden;
+  }
+
+  .painting:fullscreen .stage-title {
+    @media (--stacked-layout) {
+      visibility: hidden;
+    }
   }
 
   .painting:not([data-ready])
