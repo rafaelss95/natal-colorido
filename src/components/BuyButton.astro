@@ -273,6 +273,13 @@ const widthClasses = {
     grid-column: 2;
   }
 
+  .buy-shine::before {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: buy-shine 1.2s var(--ease-standard) 0.6s 2
+        var(--reveal-play-state);
+    }
+  }
+
   .buy-subtitle {
     color: color-mix(in oklab, var(--paper-white) 88%, transparent);
     font-size: 0.875rem;
@@ -314,12 +321,6 @@ const widthClasses = {
     @media (--tablet-screen) {
       display: inline-flex;
       width: max-content;
-    }
-  }
-
-  :global([data-visible]) .buy-shine::before {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: buy-shine 1.2s var(--ease-standard) 0.6s 2;
     }
   }
 

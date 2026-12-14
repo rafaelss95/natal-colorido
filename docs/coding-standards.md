@@ -106,7 +106,7 @@ A global style sheet in `src/styles` holds one concern. A global rule that would
 
 A global class never sets a property that a component sets on the same element. `scopedStyleStrategy: 'where'` gives a global class and a scoped class the same weight, so the CSS order would pick the winner, and that order changes when scripts or components change. So `.tooltip` leaves `position` to the element that carries it.
 
-A color that changes with the theme is a token with its light value on `.store[data-theme="light"]` and its dark value on `.store[data-theme="dark"]` in `theme.css`. A token that is the same in both themes sits on `.store`. Components use the token and do not add a dark theme rule.
+A color or another value that changes with the theme, such as the icon the theme toggle shows, is a token with its light value on `.store[data-theme="light"]` and its dark value on `.store[data-theme="dark"]` in `theme.css`. A token that is the same in both themes sits on `.store`. Components use the token and do not add a dark theme rule.
 
 Name a token by its role or by the color it holds, as in `--background`, `--text-soft`, or `--pine-ink`. Do not prefix tokens with the project name. Delete a token nothing reads.
 

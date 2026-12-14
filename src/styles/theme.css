@@ -41,6 +41,7 @@
   --gold: #e8b54d;
   --gold-ink: #e8b54d;
   --line: #33493f;
+  --moon-icon-display: none;
   --navigation-hover: transparent;
   --navigation-hover-ink: var(--pine-ink);
   --page-photo-filter: brightness(0.8);
@@ -49,6 +50,7 @@
   --pine-ink: #a7d7bb;
   --pine-soft: #1f3a2f;
   --stage-background: #0f1c17;
+  --sun-icon-display: block;
   --swatch-ring: #5f7a6c;
   --text: #edf3ee;
   --text-soft: #b3c6ba;
@@ -68,6 +70,7 @@
   --gold: #e8b54d;
   --gold-ink: #8a6417;
   --line: #f1e4cf;
+  --moon-icon-display: block;
   --navigation-hover: #f2dad4;
   --navigation-hover-ink: var(--text-soft);
   --page-photo-filter: none;
@@ -76,6 +79,7 @@
   --pine-ink: #1f4a39;
   --pine-soft: #e3eee7;
   --stage-background: var(--pine);
+  --sun-icon-display: none;
   --swatch-ring: #d6c4a6;
   --text: #2e221c;
   --text-soft: #6b5a4f;

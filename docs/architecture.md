@@ -76,7 +76,7 @@ On wide screens in landscape the drawing sits in a card, with the toolbar on top
 - `layout.css` holds the container, the section spacing, and `.page-scroller`, the scrolling area of both pages, whose scrollbar stops above the footer
 - `media.css` sizes page art
 - `reset.css` sets element defaults
-- `theme.css` holds the light and dark colors
+- `theme.css` holds the light and dark colors and the theme icon each theme shows
 - `tokens.css` holds the design tokens
 
 `main.css` only imports these files, in alphabetical order. That order is safe because the files do not compete. Each one styles its own selectors, and the reset uses only element selectors, which any class outweighs.

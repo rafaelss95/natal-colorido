@@ -25,6 +25,14 @@ import { IconSize } from '#source/icons';
   </span>
 </button>
 <style>
+  .theme-icon-moon {
+    display: var(--moon-icon-display);
+  }
+
+  .theme-icon-sun {
+    display: var(--sun-icon-display);
+  }
+
   .theme-icons {
     display: flex;
     overflow: hidden;
@@ -69,11 +77,6 @@ import { IconSize } from '#source/icons';
     @media (prefers-reduced-motion: reduce) {
       animation: fade-in 0.22s var(--ease-out) both;
     }
-  }
-
-  :global([data-part='store'][data-theme='light']) .theme-icon-sun,
-  :global([data-part='store'][data-theme='dark']) .theme-icon-moon {
-    display: none;
   }
 
   @keyframes icon-in {

@@ -93,6 +93,10 @@
   }
 }
 
+[data-visible] {
+  --reveal-play-state: running;
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;

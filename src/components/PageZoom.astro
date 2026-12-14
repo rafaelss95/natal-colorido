@@ -137,6 +137,10 @@ const titleId = `${dialogId}-title`;
     padding: 1rem 1.25rem 1.25rem;
   }
 
+  .zoom-color {
+    display: var(--color-page-display);
+  }
+
   .zoom-header {
     align-items: center;
     display: flex;
@@ -151,6 +155,10 @@ const titleId = `${dialogId}-title`;
     width: 100%;
   }
 
+  .zoom-line {
+    display: var(--line-page-display);
+  }
+
   .zoom-note {
     color: var(--text-soft);
     font-size: 0.8125rem;
@@ -162,17 +170,5 @@ const titleId = `${dialogId}-title`;
     color: var(--book-ink);
     font-family: var(--font-festive);
     font-size: 1.25rem;
-  }
-
-  :global([data-mode='color']) .zoom-color {
-    display: block;
-  }
-
-  :global([data-mode='color']) .zoom-line {
-    display: none;
-  }
-
-  :global([data-mode='line']) .zoom-color {
-    display: none;
   }
 </style>

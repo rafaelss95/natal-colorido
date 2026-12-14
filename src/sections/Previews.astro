@@ -120,6 +120,18 @@ const samplePhotoSizing = {
     gap: 1rem;
   }
 
+  .preview-gallery[data-mode='color'] {
+    --color-page-display: block;
+    --color-page-opacity: 1;
+    --line-page-display: none;
+  }
+
+  .preview-gallery[data-mode='line'] {
+    --color-page-display: none;
+    --color-page-opacity: 0;
+    --line-page-display: block;
+  }
+
   .preview-toolbar {
     align-items: center;
     display: flex;
