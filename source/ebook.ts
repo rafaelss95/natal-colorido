@@ -6,13 +6,11 @@ export enum SamplePage {
   TREE_FRIENDS = 'tree-friends',
 }
 
-export enum OfferExample {
-  COOKIES = 'cookies',
-  FOX_FOREST = 'fox-forest',
-  NUTCRACKER = 'nutcracker',
-  POLAR_BEAR = 'polar-bear',
-  SNOWMAN_FAMILY = 'snowman-family',
-  TRAIN = 'train',
+export enum BookPage {
+  ADVENT = 'advent',
+  CERTIFICATE = 'certificate',
+  COLOR_IDEAS = 'color-ideas',
+  NUMBERED = 'numbered',
 }
 
 export enum PageImage {
@@ -27,14 +25,10 @@ export enum PageImage {
 }
 
 const BOOK_DRAWING_COUNT = 48;
-export const offerExamples = [
-  { image: OfferExample.NUTCRACKER, isColored: false, title: copy.text.pageNutcracker },
-  { image: OfferExample.COOKIES, isColored: false, title: copy.text.pageCookies },
-  { image: OfferExample.POLAR_BEAR, isColored: false, title: copy.text.pagePolarBear },
-  { image: OfferExample.SNOWMAN_FAMILY, isColored: false, title: copy.text.pageSnowmanFamily },
-  { image: OfferExample.FOX_FOREST, isColored: false, title: copy.text.pageFoxForest },
-  { image: OfferExample.TRAIN, isColored: true, title: copy.text.pageTrain },
-] as const satisfies ReadonlyArray<OfferExampleEntry>;
+const OFFER_PRICE_PERCENT = 50.07;
+const PERCENT_COUNT = 100;
+const REGULAR_PRICE_IN_CENTS = 2990;
+export const OFFER_DRAWING = 'nutcracker';
 export const samplePages = [
   { image: SamplePage.SLEIGH, title: copy.text.pageSleigh },
   { image: SamplePage.GINGERBREAD_HOUSE, title: copy.text.pageGingerbreadHouse },
@@ -43,9 +37,9 @@ export const samplePages = [
 
 export const ebook: Ebook = {
   drawingCount: BOOK_DRAWING_COUNT,
-  offerPriceInCents: 1497,
+  offerPriceInCents: Math.round((REGULAR_PRICE_IN_CENTS * OFFER_PRICE_PERCENT) / PERCENT_COUNT),
   paymentMethods: copy.text.paymentMethods,
-  regularPriceInCents: 2990,
+  regularPriceInCents: REGULAR_PRICE_IN_CENTS,
   supportEmail: 'contato@natalcolorido.com.br',
 };
 
@@ -56,7 +50,5 @@ export type Ebook = {
   regularPriceInCents: number;
   supportEmail: string;
 };
-
-export type OfferExampleEntry = { image: OfferExample; isColored: boolean; title: string };
 
 export type SamplePageEntry = { image: SamplePage; title: string };
