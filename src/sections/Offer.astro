@@ -126,6 +126,13 @@ const slides = [
           </div>
         </PaperCard>
       </div>
+      <div class="offer-price">
+        <div class="price-line">
+          <Price size={PriceSize.OFFER} />
+          <PricePerPage />
+        </div>
+        <DiscountSeal />
+      </div>
       <div class="offer-thumbs">
         {slides.map((slide, index) => (
           <button
@@ -159,15 +166,6 @@ const slides = [
       <div class="hover-lift price-card">
         <div class="price-body">
           <h3 class="price-title">{copy.text.offerSubtitle}</h3>
-          <div class="price-main">
-            <div>
-              <div class="price-line">
-                <Price size={PriceSize.OFFER} />
-                <PricePerPage />
-              </div>
-              <DiscountSeal />
-            </div>
-          </div>
           <div class="included">
             <h3 class="included-title">{copy.text.includedTitle}</h3>
             <ul class="included-list">
@@ -393,9 +391,19 @@ const slides = [
     }
 
     @media (--desktop-screen) {
+      align-content: start;
       display: grid;
       gap: 0.5rem;
       grid-template-columns: 3.5rem minmax(0, 1fr);
+    }
+  }
+
+  .offer-price {
+    position: relative;
+
+    @media (--desktop-screen) {
+      grid-column: 2;
+      grid-row: 2;
     }
   }
 
@@ -578,12 +586,6 @@ const slides = [
     padding-right: 3rem;
   }
 
-  .price-main {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
   .price-title {
     color: var(--pine-ink);
     font-family: var(--font-festive);
@@ -591,6 +593,5 @@ const slides = [
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.3;
-    padding-right: 3.5rem;
   }
 </style>
