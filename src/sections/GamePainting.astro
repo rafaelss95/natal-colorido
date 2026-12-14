@@ -689,20 +689,12 @@ type Props = { openTitle?: string | null };
     justify-content: space-between;
     left: 0;
     margin-inline: auto;
-    max-width: 72rem;
     pointer-events: none;
     position: absolute;
     right: 0;
     top: 0.75rem;
+    width: min(100% - 2 * var(--page-gutter), 69rem);
     z-index: 3;
-
-    @media (--phone-screen) {
-      padding-inline: 1rem;
-    }
-
-    @media (--tablet-screen) {
-      padding-inline: 1.5rem;
-    }
   }
 
   .stage-loading {
