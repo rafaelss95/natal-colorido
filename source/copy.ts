@@ -1,7 +1,7 @@
 export const copy = {
   text: {
     benefitCastText:
-      'Crispim, Rubi, Algodão e mais 16 amigos com nome, como o ursinho Mel e o pinguim Picolé.',
+      'Crispim, Rubi, Algodão e a turma toda com nome, como o ursinho Mel e o pinguim Picolé.',
     benefitCastTitle: 'Uma turma com nome',
     benefitHomeText:
       'Os pequenos pintam pertinho de você, com tudo pronto ali mesmo, na mesa de casa.',
@@ -230,7 +230,7 @@ export const copy = {
     giftLinkLabel: 'Quero dar de presente',
     guaranteeNote: 'Garantia de 7 dias com devolução do seu dinheiro.',
     heroLead:
-      'O PDF chega no seu e-mail em minutos. Pinte com Crispim, Rubi, Algodão e mais 16 amigos, no papel ou no tablet.',
+      'O PDF chega no seu e-mail em minutos. Pinte com Crispim, Rubi, Algodão e a turma toda, no papel ou no tablet.',
     heroSeeDrawings: 'Ver desenhos',
     heroTitle: '{count} desenhos de Natal para imprimir hoje e',
     heroTitleAccent: 'pintar em família',
@@ -260,7 +260,7 @@ export const copy = {
     navigationQuestions: 'Dúvidas',
     offerLabelLastDay: 'Último dia da oferta',
     offerLabelLastDays: 'Últimos dias da oferta',
-    offerSubtitle: 'Livro digital com Crispim, Rubi, Algodão e mais 16 amigos.',
+    offerSubtitle: 'Livro digital com Crispim, Rubi, Algodão e a turma toda.',
     pageCookies: 'Biscoitos para o Crispim',
     pageFoxForest: 'Canela, a raposa',
     pageGingerbreadHouse: 'A casinha do Gengibrinho',
