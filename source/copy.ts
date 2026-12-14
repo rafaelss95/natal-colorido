@@ -49,6 +49,7 @@ export const copy = {
     cookieBannerText:
       'Tudo bem medirmos como você usa o site e de qual anúncio veio? A compra funciona igual.',
     cookieBannerTitle: 'Cookies de publicidade',
+    cookiePrivacyLink: 'Detalhes na política de privacidade',
     cookieRefuseLabel: 'Recusar',
     countdownLabel: 'A oferta acaba em',
     coverBadge: '+ pinte na tela',
@@ -148,6 +149,7 @@ export const copy = {
     finalFlowPaint: 'Pinte',
     finalText: 'Crispim, Rubi, Algodão e muito aconchego para pintar do seu jeito.',
     finalTitle: 'Um Natal para pintar, no seu tempo',
+    footerCookiesLink: 'Cookies',
     footerExitOfferLink: 'Oferta de saída',
     footerGameLink: 'Jogo',
     footerHomeLink: 'Início',

@@ -1,5 +1,6 @@
 import { requiredElement } from '#scripts/elements';
 import { startSessionReplay } from '#scripts/session-replay';
+import { onShortcut } from '#scripts/shortcuts';
 import {
   CookieChoice,
   cookieAcceptedEventName,
@@ -7,6 +8,7 @@ import {
   cookieChoiceStorageKey,
   isCookieChoiceAccepted,
 } from '#source/cookie-consent';
+import { Shortcut } from '#source/typed-shortcut';
 
 const acceptButton = requiredElement<HTMLButtonElement>('[data-part="cookie-accept"]');
 const banner = requiredElement<HTMLElement>('[data-part="cookie-banner"]');
@@ -69,4 +71,19 @@ globalThis.addEventListener('pageshow', (event) => {
 const savedChoice = readChoice();
 if (isCookieChoiceAccepted(savedChoice)) {
   startSessionReplay();
+}
+if (banner.dataset.preview != null) {
+  onShortcut(Shortcut.COOKIES, previewBanner);
+  document.addEventListener('click', (event) => {
+    if (
+      event.target instanceof Element &&
+      event.target.closest('[data-part="cookie-preview"]') != null
+    ) {
+      previewBanner();
+    }
+  });
+}
+
+function previewBanner(): void {
+  banner.hidden = false;
 }

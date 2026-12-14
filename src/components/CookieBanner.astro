@@ -10,6 +10,8 @@ import {
   metaPixelEnvironmentFrom,
   metaPixelIdentifier,
 } from '#source/meta-pixel';
+import { siteAddress } from '#source/site-address';
+import { isProductionBuild } from '#source/site-url';
 
 type Props = { placement: CookieBannerPlacement };
 
@@ -22,6 +24,7 @@ const environment = metaPixelEnvironmentFrom(process.env);
 const hasAdPixel =
   isMetaPixelEnabled(environment.flag) &&
   metaPixelIdentifier(environment.identifier) != null;
+const isProduction = isProductionBuild(siteAddress);
 const bannerScript = cookieBannerScript();
 Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 ---
@@ -29,6 +32,7 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
   aria-labelledby="cookie-banner-title"
   class:list={['cookie-banner', placementClasses[placement]]}
   data-part="cookie-banner"
+  data-preview={isProduction ? undefined : ''}
   role="region"
 >
   <div class="cookie-inner">
@@ -36,7 +40,12 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
       <h2 class="cookie-title" id="cookie-banner-title">
         {copy.text.cookieBannerTitle}
       </h2>
-      <p class="cookie-text">{copy.text.cookieBannerText}</p>
+      <p class="cookie-text">
+        {copy.text.cookieBannerText}{' '}
+        <a class="cookie-link" href="/privacidade/">
+          {copy.text.cookiePrivacyLink}
+        </a>
+      </p>
       {hasAdPixel && (
         <p class="cookie-text">{copy.text.cookieBannerPixelText}</p>
       )}
@@ -116,6 +125,13 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     display: flex;
     flex-direction: column;
     gap: 0.875rem;
+  }
+
+  .cookie-link {
+    color: var(--pine-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
   }
 
   .cookie-text {

@@ -40,6 +40,15 @@ const footerSignatureText = formatCopyText(copy.text.footerSignature, {
             {copy.text.footerExitOfferLink}
           </button>
         )}
+        {!isProduction && (
+          <button
+            class="footer-link"
+            data-part="cookie-preview"
+            type="button"
+          >
+            {copy.text.footerCookiesLink}
+          </button>
+        )}
         <a class="footer-link" href="/#duvidas">
           {copy.text.footerQuestionsLink}
         </a>
