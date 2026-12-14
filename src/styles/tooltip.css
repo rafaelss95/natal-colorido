@@ -4,7 +4,9 @@
 
 .tooltip::after {
   border-radius: 0.5rem;
-  box-shadow: 0 0.5rem 1rem -0.5rem rgb(0 0 0 / 45%);
+  box-shadow:
+    0 0 0 0.0625rem color-mix(in oklab, currentcolor 30%, transparent),
+    0 0.5rem 1rem -0.5rem rgb(0 0 0 / 45%);
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.4;

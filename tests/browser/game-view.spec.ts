@@ -1,11 +1,14 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import sharp from 'sharp';
 import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
 import { slug } from '#source/slug';
 import { ColorScheme } from '#tests/browser/color-scheme';
 
 const TOOLTIP_GAP_IN_PIXELS = 8;
+const TOOLTIP_EDGE_INSET_IN_PIXELS = 4;
+const COLOR_TOLERANCE_NUMBER = 3;
 const PIXEL_TOLERANCE_IN_PIXELS = 1;
 const HALF_RATIO = 0.5;
 const DARK_TOOLTIP_BACKGROUND = 'rgb(46, 34, 28)';
@@ -51,6 +54,16 @@ async function tooltipPlacement(button: Locator): Promise<TooltipPlacement> {
   };
 }
 
+async function shownColor(page: Page, left: number, top: number): Promise<ReadonlyArray<number>> {
+  const shot = await page.screenshot();
+  const { data } = await sharp(shot)
+    .extract({ height: 1, left: Math.round(left), top: Math.round(top), width: 1 })
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const [red = 0, green = 0, blue = 0] = data;
+  return [red, green, blue];
+}
+
 function tooltipStyle(button: Locator): Promise<TooltipStyle> {
   return button.evaluate((element) => {
     const box = element.getBoundingClientRect();
@@ -68,6 +81,7 @@ function tooltipStyle(button: Locator): Promise<TooltipStyle> {
       paddingBottom: tooltip.paddingBottom,
       paddingTop: tooltip.paddingTop,
       top: tooltip.top,
+      width: tooltip.width,
     };
   });
 }
@@ -121,6 +135,26 @@ test('a tooltip over the white drawing turns dark in the dark theme', async ({ p
   await expect.poll(() => tooltipBackground(freeMode)).not.toBe(DARK_TOOLTIP_BACKGROUND);
 });
 
+test('the zoom in tooltip shows above the colors beside the drawing', async ({ page }) => {
+  await openDrawing(page);
+  const zoomIn = page.getByRole('button', { exact: true, name: copy.text.gameZoomIn });
+  await zoomIn.hover();
+  await expect.poll(() => tooltipOpacity(zoomIn)).toBe('1');
+  const style = await tooltipStyle(zoomIn);
+  const placement = await tooltipPlacement(zoomIn);
+  const tooltipLeft = placement.center - pixelNumber(style.width) * HALF_RATIO;
+  const [red = 0, green = 0, blue = 0] = (style.background.match(/\d+/gu) ?? []).map(Number);
+  const color = await shownColor(
+    page,
+    tooltipLeft + TOOLTIP_EDGE_INSET_IN_PIXELS,
+    placement.top + pixelNumber(style.height) * HALF_RATIO,
+  );
+  const [shownRed = 0, shownGreen = 0, shownBlue = 0] = color;
+  expect(Math.abs(shownRed - red)).toBeLessThanOrEqual(COLOR_TOLERANCE_NUMBER);
+  expect(Math.abs(shownGreen - green)).toBeLessThanOrEqual(COLOR_TOLERANCE_NUMBER);
+  expect(Math.abs(shownBlue - blue)).toBeLessThanOrEqual(COLOR_TOLERANCE_NUMBER);
+});
+
 type TooltipPlacement = {
   buttonBottom: number;
   buttonCenter: number;
@@ -142,4 +176,5 @@ type TooltipStyle = {
   paddingBottom: string;
   paddingTop: string;
   top: string;
+  width: string;
 };
