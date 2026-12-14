@@ -5,7 +5,6 @@ import SectionHeading from '#components/SectionHeading.astro';
 import { Image } from 'astro:assets';
 import tablePhoto from '#assets/photos/table-coloring.jpg';
 import { copy } from '#source/copy';
-import { FeatureCardLayout } from '#source/feature-card-layout';
 import { IconSize } from '#source/icons';
 
 const CHECK_STROKE_WIDTH_IN_PIXELS = 2.75;
@@ -49,7 +48,6 @@ const benefits = [
       <ul class="benefit-list">
         {benefits.map((benefit) => (
           <FeatureCard
-            layout={FeatureCardLayout.ROW}
             text={benefit.text}
             title={benefit.title}
           >
