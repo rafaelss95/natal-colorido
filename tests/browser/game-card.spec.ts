@@ -16,3 +16,20 @@ test('the colors sit beside the drawing and the tools above it', async ({ page }
   expect(swatch?.x ?? 0).toBeLessThan(sheet?.x ?? 0);
   expect((peek?.y ?? 0) + (peek?.height ?? 0)).toBeLessThan(sheet?.y ?? 0);
 });
+
+test('the drawing card keeps its size when the mode changes', async ({ page }) => {
+  await page.goto(`${GAME_PATH}#gingerbread-house`);
+  await expect(
+    page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse }),
+  ).toBeVisible();
+  const sheet = page.locator('[data-part="game-sheet"]');
+  const panel = page.locator('[data-part="game-panel"]');
+  const numberSizes = [await sheet.boundingBox(), await panel.boundingBox()];
+  const modes = page.getByRole('group', { name: copy.text.gameModesLabel });
+  await modes.getByRole('button', { name: copy.text.gameModeFree }).click();
+  await expect(page.getByRole('button', { name: copy.text.gameEraserLabel })).toBeVisible();
+  expect([await sheet.boundingBox(), await panel.boundingBox()]).toEqual(numberSizes);
+  await modes.getByRole('button', { name: copy.text.gameModeNumber }).click();
+  await expect(page.getByRole('button', { name: copy.text.gameEraserLabel })).toBeHidden();
+  expect([await sheet.boundingBox(), await panel.boundingBox()]).toEqual(numberSizes);
+});

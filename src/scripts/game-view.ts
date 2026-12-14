@@ -141,10 +141,13 @@ function sizeSwatches(railHeight: number): void {
     Math.max(MINIMUM_SWATCH_DOT_IN_PIXELS, room / numberCount - SWATCH_ROOM_IN_PIXELS),
   );
   const rowCount = Math.max(1, Math.floor(room / (dotSize + SWATCH_ROOM_IN_PIXELS)));
-  for (const swatches of [numberSwatches, freeSwatches]) {
-    const swatchCount = swatches.children.length;
-    const columnCount = Math.max(1, Math.ceil(swatchCount / rowCount));
-    const balancedRowCount = Math.ceil(swatchCount / columnCount);
+  const swatchGroups = [numberSwatches, freeSwatches] as const;
+  let columnCount = 1;
+  for (const swatches of swatchGroups) {
+    columnCount = Math.max(columnCount, Math.ceil(swatches.children.length / rowCount));
+  }
+  for (const swatches of swatchGroups) {
+    const balancedRowCount = Math.max(1, Math.ceil(swatches.children.length / columnCount));
     swatches.style.setProperty('--swatch-row-count', String(balancedRowCount));
   }
   painting.style.setProperty('--swatch-dot-size', pixels(dotSize));
