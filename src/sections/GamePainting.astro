@@ -17,6 +17,7 @@ import { ColorName, capitalizedColorNameText } from '#source/color-name';
 import { copy } from '#source/copy';
 import { DialogSize } from '#source/dialog-size';
 import { IconSize } from '#source/icons';
+import { PaintMode } from '#source/paint-progress';
 import {
   SegmentedControlRole,
   SegmentedControlSize,
@@ -102,17 +103,17 @@ type Props = { openTitle?: string | null };
             {
               hint: copy.text.gameModeNumberHint,
               label: copy.text.gameModeNumber,
-              mode: 'number',
+              mode: PaintMode.NUMBER,
             },
             {
               hint: copy.text.gameModeFreeHint,
               label: copy.text.gameModeFree,
-              mode: 'free',
+              mode: PaintMode.FREE,
             },
           ]}
           role={SegmentedControlRole.GROUP}
           segmentPart="game-mode"
-          selectedMode="number"
+          selectedMode={PaintMode.NUMBER}
           size={SegmentedControlSize.MEDIUM}
           width={SegmentedControlWidth.EQUAL}
         />
@@ -503,7 +504,7 @@ type Props = { openTitle?: string | null };
   }
 
   .painting:not([data-ready])
-    :is(.card, .panel, .sheet-frame, .stage-title, .zoom) {
+    :is(.card, .modes, .panel, .sheet-frame, .stage-title, .zoom) {
     visibility: hidden;
   }
 

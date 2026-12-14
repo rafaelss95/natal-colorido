@@ -1,11 +1,11 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy';
+import { copy, formatCopyText } from '#source/copy';
 import { DrawingLevel, GAME_PATH, gameDrawings } from '#source/game-drawings';
 import { slug } from '#source/slug';
 import { screenAccessibilityViolations } from '#tests/browser/accessibility-steps';
 import { ColorScheme } from '#tests/browser/color-scheme';
-import { paintNextPart, paintWholeDrawing } from '#tests/browser/game-steps';
+import { labelCenters, paintNextPart, paintWholeDrawing } from '#tests/browser/game-steps';
 import { securityViolations } from '#tests/browser/security-steps';
 
 const housePath = GAME_PATH + slug(copy.text.drawingGingerbreadHouse);
@@ -111,6 +111,49 @@ test('a started drawing is saved and moves to the front', async ({ page }) => {
   await expect(village.getByText(copy.text.gameBadgeContinue)).toBeVisible();
   await expect(village).toHaveCSS('order', '0');
   await expect(village.locator('img')).toHaveAttribute('src', /^data:image\/jpeg/u);
+});
+
+test('a drawing painted in free mode reopens in free mode and its card shows that progress', async ({
+  page,
+}) => {
+  await page.goto(`${GAME_PATH}#village`);
+  await expect(page.getByRole('heading', { name: copy.text.drawingVillage })).toBeVisible();
+  const [center] = await labelCenters(page);
+  const freeMode = page.locator('[data-part="game-mode"][data-mode="free"]');
+  await freeMode.click();
+  await page.mouse.click(center?.left ?? 0, center?.top ?? 0);
+  await page.goto(GAME_PATH);
+  await page.reload();
+  const village = page.locator('[data-part="game-item"][data-id="village"]');
+  const meter = village.getByRole('progressbar', { name: copy.text.gameProgressLabel });
+  await expect(village).toHaveAttribute('data-state', 'going');
+  await expect
+    .poll(async () => Number(await meter.getAttribute('aria-valuenow')))
+    .toBeGreaterThan(0);
+  const percent = Number(await meter.getAttribute('aria-valuenow'));
+  await expect(meter).toHaveAttribute(
+    'aria-valuetext',
+    formatCopyText(copy.text.gameProgressText, { percent }),
+  );
+  await village.getByRole('button').click();
+  await expect(freeMode).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('covering every numbered part in free mode also finishes the drawing', async ({ page }) => {
+  await page.goto(`${GAME_PATH}#snowman`);
+  await expect(page.getByRole('heading', { name: copy.text.drawingSnowman })).toBeVisible();
+  const centers = await labelCenters(page);
+  await page.locator('[data-part="game-mode"][data-mode="free"]').click();
+  for (const { left, top } of centers) {
+    await page.mouse.click(left, top);
+  }
+  const doneDialog = page.getByRole('dialog', { name: copy.text.gameDoneTitle });
+  await expect(doneDialog).toBeVisible();
+  await doneDialog.getByRole('button', { name: copy.text.gameDoneNext }).click();
+  await expect(page.locator('[data-part="game-item"][data-id="snowman"]')).toHaveAttribute(
+    'data-state',
+    'done',
+  );
 });
 
 test('peeking stays on until the visitor goes back to painting', async ({ page }) => {

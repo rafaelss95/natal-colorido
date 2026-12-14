@@ -1,0 +1,110 @@
+import { expect, test } from 'vitest';
+import type { SavedProgress } from '#source/paint-progress';
+import {
+  ERASER_INDEX,
+  PaintMode,
+  coveredRatio,
+  hasPaint,
+  isFinished,
+  savedMode,
+  shownRatio,
+} from '#source/paint-progress';
+
+const FREE_RATIO = 0.25;
+const HALF_RATIO = 0.5;
+const NUMBER_RATIO = 0.75;
+const OPEN_RATIO = 0.9;
+const SOME_RATIO = 0.1;
+const label = { column: 0, row: 0, size: 1 } as const;
+const regions = [
+  { label, number: 1 },
+  { label, number: 2 },
+  { label: null, number: 1 },
+  { label, number: 0 },
+] as const;
+const colorIndex = 4;
+const secondRegion = 2;
+const unlabeledRegion = 3;
+const unnumberedRegion = 4;
+const emptyProgress: SavedProgress = { freeColors: [], numberColors: [], paintedRatio: 0 };
+const progressBook: Partial<Record<string, SavedProgress>> = {};
+const missingProgress = progressBook.missing;
+
+test('covered parts count only the numbered parts that hold a color', () => {
+  expect(coveredRatio(regions, new Map())).toBe(0);
+  expect(coveredRatio(regions, new Map([[1, colorIndex]]))).toBe(HALF_RATIO);
+  expect(
+    coveredRatio(
+      regions,
+      new Map([
+        [1, colorIndex],
+        [unlabeledRegion, colorIndex],
+        [unnumberedRegion, colorIndex],
+      ]),
+    ),
+  ).toBe(HALF_RATIO);
+  expect(
+    coveredRatio(
+      regions,
+      new Map([
+        [1, colorIndex],
+        [secondRegion, ERASER_INDEX],
+      ]),
+    ),
+  ).toBe(HALF_RATIO);
+  expect(
+    coveredRatio(
+      regions,
+      new Map([
+        [1, colorIndex],
+        [secondRegion, 0],
+      ]),
+    ),
+  ).toBe(1);
+  expect(coveredRatio([], new Map())).toBe(0);
+});
+
+test('a drawing reopens in the mode it was last painted in', () => {
+  expect(savedMode(missingProgress)).toBe(PaintMode.NUMBER);
+  expect(savedMode({ ...emptyProgress, lastMode: PaintMode.FREE })).toBe(PaintMode.FREE);
+  expect(
+    savedMode({ ...emptyProgress, freeColors: [[1, colorIndex]], lastMode: PaintMode.NUMBER }),
+  ).toBe(PaintMode.NUMBER);
+});
+
+test('an older save without a mode reopens in free mode only when only free mode holds paint', () => {
+  expect(savedMode({ ...emptyProgress, freeColors: [[1, colorIndex]] })).toBe(PaintMode.FREE);
+  expect(savedMode({ ...emptyProgress, freeColors: [[1, ERASER_INDEX]] })).toBe(PaintMode.NUMBER);
+  expect(
+    savedMode({
+      freeColors: [[1, colorIndex]],
+      numberColors: [[secondRegion, 1]],
+      paintedRatio: HALF_RATIO,
+    }),
+  ).toBe(PaintMode.NUMBER);
+  expect(savedMode(emptyProgress)).toBe(PaintMode.NUMBER);
+});
+
+test('the card shows the progress of the mode the drawing reopens in', () => {
+  const progress = { ...emptyProgress, freeRatio: FREE_RATIO, paintedRatio: NUMBER_RATIO };
+  expect(shownRatio(missingProgress)).toBe(0);
+  expect(shownRatio(progress)).toBe(NUMBER_RATIO);
+  expect(shownRatio({ ...progress, lastMode: PaintMode.FREE })).toBe(FREE_RATIO);
+  expect(shownRatio({ ...emptyProgress, lastMode: PaintMode.FREE })).toBe(0);
+});
+
+test('a drawing is finished when either mode covers every numbered part', () => {
+  expect(isFinished(missingProgress)).toBe(false);
+  expect(isFinished({ ...emptyProgress, paintedRatio: 1 })).toBe(true);
+  expect(isFinished({ ...emptyProgress, freeRatio: 1, lastMode: PaintMode.NUMBER })).toBe(true);
+  expect(isFinished({ ...emptyProgress, freeRatio: OPEN_RATIO, paintedRatio: OPEN_RATIO })).toBe(
+    false,
+  );
+});
+
+test('a drawing holds paint when either mode covers a numbered part', () => {
+  expect(hasPaint(missingProgress)).toBe(false);
+  expect(hasPaint(emptyProgress)).toBe(false);
+  expect(hasPaint({ ...emptyProgress, freeRatio: SOME_RATIO })).toBe(true);
+  expect(hasPaint({ ...emptyProgress, paintedRatio: SOME_RATIO })).toBe(true);
+});

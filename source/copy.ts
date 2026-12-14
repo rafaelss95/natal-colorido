@@ -211,6 +211,8 @@ export const copy = {
       'Sem som. O Mel, o ursinho, vai sendo pintado por número no tablet, uma parte de cada vez.',
     gamePreviewVideoLabel: 'Vídeo do Mel, o ursinho, sendo pintado por número no tablet',
     gamePreviewZoom: 'Aproxime para pintar as partes pequenas',
+    gameProgressLabel: 'Progresso',
+    gameProgressText: '{percent}% pintado',
     gameRestart: 'Recomeçar',
     gameRestartCancel: 'Cancelar',
     gameRestartConfirm: 'Confirmar',

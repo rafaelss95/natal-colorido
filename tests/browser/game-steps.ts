@@ -9,6 +9,18 @@ function paintableLabels(page: Page): Locator {
   return page.locator('[data-part="game-labels"] text[data-current]:not([data-painted])');
 }
 
+export async function labelCenters(page: Page): Promise<ReadonlyArray<Point>> {
+  const centers: Point[] = [];
+  for (const label of await page.locator('[data-part="game-labels"] text').all()) {
+    const box = await label.boundingBox();
+    if (box == null) {
+      continue;
+    }
+    centers.push({ left: box.x + box.width * HALF_RATIO, top: box.y + box.height * HALF_RATIO });
+  }
+  return centers;
+}
+
 export async function paintNextPart(page: Page): Promise<boolean> {
   const label = paintableLabels(page);
   if ((await label.count()) === 0) {
@@ -36,3 +48,5 @@ export async function paintWholeDrawing(page: Page): Promise<void> {
       .toBe(true);
   }
 }
+
+type Point = { left: number; top: number };

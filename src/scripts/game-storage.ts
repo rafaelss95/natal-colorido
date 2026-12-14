@@ -1,3 +1,5 @@
+import type { SavedProgress } from '#source/paint-progress';
+
 const progressStorageKey = 'natal-colorido:jogo';
 
 export function loadProgress(): ProgressBook {
@@ -18,15 +20,12 @@ export function saveDrawingProgress(id: string, progress: DrawingProgress): bool
   }
 }
 
-export type DrawingProgress = {
-  freeColors: ReadonlyArray<RegionColor>;
-  lastPaintedAt: number;
-  numberColors: ReadonlyArray<RegionColor>;
-  paintedRatio: number;
-  spentInMilliseconds: number;
-  thumbnailUrl: string | null;
-};
+export type DrawingProgress = ProgressDetails & SavedProgress;
 
 export type ProgressBook = Readonly<Record<string, DrawingProgress | undefined>>;
 
-type RegionColor = readonly [number, number];
+type ProgressDetails = {
+  lastPaintedAt: number;
+  spentInMilliseconds: number;
+  thumbnailUrl: string | null;
+};

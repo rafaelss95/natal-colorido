@@ -26,14 +26,9 @@ import { fitSheet, onSheetTap } from '#scripts/game-view';
 import { colorNameText } from '#source/color-name';
 import { copy, formatCopyText } from '#source/copy';
 import { shownColorNumbers } from '#source/drawing-data';
-
-enum PaintMode {
-  FREE = 'free',
-  NUMBER = 'number',
-}
+import { ERASER_INDEX, PaintMode, coveredRatio, savedMode } from '#source/paint-progress';
 
 const CUBIC_POWER_NUMBER = 3;
-const ERASER_INDEX = -1;
 const FILL_DURATION_IN_MILLISECONDS = 260;
 const LABEL_SCALE_NUMBER = 0.85;
 const MILLISECONDS_PER_MINUTE_COUNT = 60_000;
@@ -99,6 +94,7 @@ export async function openDrawing(id: string): Promise<boolean> {
     return false;
   }
   painting.hidden = false;
+  showMode(savedMode(loadProgress()[id]));
   title.textContent = drawingTitle;
   loading.hidden = false;
   sheet.style.visibility = 'hidden';
@@ -357,20 +353,20 @@ function persist(drawing: ActiveDrawing): void {
   const now = Date.now();
   drawing.spentInMilliseconds += now - drawing.since;
   drawing.since = now;
-  const labeled = drawing.data.regions.filter(
-    (region) => region.label != null && region.number > 0,
-  ).length;
-  const painted = [...drawing.numberColors.keys()].filter(
-    (region) => drawing.data.regions[region - 1]?.label != null,
-  ).length;
-  const paintedRatio = Math.min(1, painted / Math.max(1, labeled));
+  const paintedRatio = coveredRatio(drawing.data.regions, drawing.numberColors);
+  const isPainted =
+    state.mode === PaintMode.FREE
+      ? [...drawing.freeColors.values()].some((color) => color !== ERASER_INDEX)
+      : paintedRatio > 0;
   const progress: DrawingProgress = {
     freeColors: [...drawing.freeColors],
+    freeRatio: coveredRatio(drawing.data.regions, drawing.freeColors),
+    lastMode: state.mode,
     lastPaintedAt: now,
     numberColors: [...drawing.numberColors],
     paintedRatio,
     spentInMilliseconds: drawing.spentInMilliseconds,
-    thumbnailUrl: paintedRatio > 0 || drawing.freeColors.size > 0 ? thumbnailUrl() : null,
+    thumbnailUrl: isPainted ? thumbnailUrl() : null,
   };
   saveDrawingProgress(drawing.id, progress);
 }
@@ -473,15 +469,19 @@ function setMode(next: PaintMode): void {
   if (state.drawing != null && next !== state.mode) {
     showToast(copy.text.gameToastModes);
   }
-  state.mode = next;
+  showMode(next);
   setPeeking(false);
-  for (const button of modeButtons) {
-    button.setAttribute('aria-pressed', String(button.dataset.mode === next));
-  }
   drawAll();
   renderSwatches();
   fitSheet();
   refreshSheet();
+}
+
+function showMode(next: PaintMode): void {
+  state.mode = next;
+  for (const button of modeButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.mode === next));
+  }
 }
 
 function setPeeking(isPeeking: boolean): void {
@@ -529,10 +529,14 @@ function tapDrawing(clientX: number, clientY: number): void {
     if (region === 0) {
       return;
     }
+    const wasCovered = coveredRatio(drawing.data.regions, drawing.freeColors) >= 1;
     drawing.freeColors.set(region, state.freeIndex);
     showRipple(clientX, clientY, colorText(freeColor(state.freeIndex)));
     animateFill(drawing, region);
     persist(drawing);
+    if (!wasCovered && coveredRatio(drawing.data.regions, drawing.freeColors) >= 1) {
+      celebrate(drawing);
+    }
     return;
   }
   const reach = Math.max(
