@@ -30,6 +30,7 @@ import { shownColorNumbers } from '#source/drawing-data';
 import { ERASER_INDEX, PaintMode, coveredRatio, savedMode } from '#source/paint-progress';
 import { Shortcut } from '#source/typed-shortcut';
 
+const CENTER_DIVISOR = 2;
 const CUBIC_POWER_NUMBER = 3;
 const FILL_DURATION_IN_MILLISECONDS = 260;
 const LABEL_SCALE_NUMBER = 0.85;
@@ -407,8 +408,15 @@ function drawSnapshot(canvas: HTMLCanvasElement): boolean {
   if (context == null) {
     return false;
   }
-  context.drawImage(paintCanvas, 0, 0, canvas.width, canvas.height);
-  context.drawImage(inkCanvas, 0, 0, canvas.width, canvas.height);
+  const scale = Math.min(canvas.width / paintCanvas.width, canvas.height / paintCanvas.height);
+  const width = paintCanvas.width * scale;
+  const height = paintCanvas.height * scale;
+  const left = (canvas.width - width) / CENTER_DIVISOR;
+  const top = (canvas.height - height) / CENTER_DIVISOR;
+  context.fillStyle = colorText(whiteColor);
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(paintCanvas, left, top, width, height);
+  context.drawImage(inkCanvas, left, top, width, height);
   return true;
 }
 
