@@ -11,10 +11,6 @@ const visitParameterNames = [
   'utm_term',
 ] as const;
 
-export function buyHref(checkoutUrl: string): string {
-  return checkoutLink(checkoutUrl, '');
-}
-
 export function checkoutLink(checkoutUrl: string, visitSearch: string): string {
   const link = new URL(checkoutUrl);
   const visitParameters = new URLSearchParams(visitSearch);

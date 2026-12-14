@@ -13,7 +13,7 @@ import {
 } from '#source/art-image';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
-import { CHECKOUT_URL, buyHref } from '#source/checkout-link';
+import { CHECKOUT_URL, checkoutLink } from '#source/checkout-link';
 import { copy, formatCopyText } from '#source/copy';
 import { ebook, samplePages } from '#source/ebook';
 import { offerPhases, phaseTexts } from '#source/price-phase';
@@ -76,7 +76,7 @@ const samplePhotoSizing = {
           <a
             class="hover-lift sample-more"
             data-part="buy-button"
-            href={buyHref(CHECKOUT_URL)}
+            href={checkoutLink(CHECKOUT_URL, '')}
           >
             <div class="sample-more-body">
               <p class="sample-more-count">
