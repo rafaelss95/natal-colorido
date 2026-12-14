@@ -4,6 +4,7 @@
     { "customSyntax": "postcss-html", "files": ["**/*.astro"] },
     { "files": ["src/styles/reset.css"], "rules": { "declaration-no-important": null } }
   ],
+  "plugins": ["stylelint-plugin-use-baseline"],
   "reportDescriptionlessDisables": true,
   "reportInvalidScopeDisables": true,
   "reportNeedlessDisables": true,
@@ -18,7 +19,23 @@
     "max-nesting-depth": [3, { "ignore": ["blockless-at-rules"] }],
     "no-descending-specificity": null,
     "number-max-precision": 5,
-    "property-no-vendor-prefix": [true, { "ignoreProperties": ["-webkit-text-size-adjust"] }],
+    "plugin/use-baseline": [
+      true,
+      {
+        "available": "widely",
+        "ignoreAtRules": ["custom-media"],
+        "ignoreProperties": {
+          "overscroll-behavior": ["/^.+$/"],
+          "scrollbar-width": ["/^.+$/"],
+          "user-select": ["none"]
+        },
+        "ignoreSelectors": ["fullscreen", "selection"]
+      }
+    ],
+    "property-no-vendor-prefix": [
+      true,
+      { "ignoreProperties": ["-webkit-text-size-adjust", "-webkit-user-select"] }
+    ],
     "selector-max-compound-selectors": 3,
     "selector-max-id": 0,
     "selector-no-qualifying-type": [true, { "ignore": ["attribute"] }],

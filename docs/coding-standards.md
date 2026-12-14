@@ -100,6 +100,8 @@ A component keeps its own rules in its `<style>` block and imports its own behav
 
 ## Style sheets
 
+Style sheets use only features that are Baseline widely available, so every current browser of the last 30 months renders them. `plugin/use-baseline` in `.stylelintrc.json` reads that from the `web-features` data inside `stylelint-plugin-use-baseline`, so updating that package moves the line forward. Its exceptions are `@custom-media`, which the build compiles away, `:fullscreen`, because the game hides its fullscreen button where the browser cannot go fullscreen, and `::selection`, `overscroll-behavior`, `scrollbar-width` and `user-select: none`, which a browser without them ignores and keeps its default. `user-select` also carries `-webkit-user-select` for Safari.
+
 A global style sheet in `src/styles` holds one concern. A global rule that would override a rule in another sheet belongs in that sheet instead.
 
 A global class never sets a property that a component sets on the same element. `scopedStyleStrategy: 'where'` gives a global class and a scoped class the same weight, so the CSS order would pick the winner, and that order changes when scripts or components change. So `.tooltip` leaves `position` to the element that carries it.

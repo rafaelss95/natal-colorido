@@ -12,7 +12,7 @@ export function stylelintConfiguration(root: string): Config {
   ) as Config;
   return {
     ...rulesConfiguration,
-    plugins: [...stylelintPlugins],
+    plugins: [rulesConfiguration.plugins ?? [], stylelintPlugins].flat(),
     rules: { ...rulesConfiguration.rules, ...stylelintPluginRules },
   };
 }
