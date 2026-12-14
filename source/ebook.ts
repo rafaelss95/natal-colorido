@@ -10,6 +10,7 @@ export enum BookPage {
   ADVENT = 'advent',
   CERTIFICATE = 'certificate',
   COLOR_IDEAS = 'color-ideas',
+  COVER = 'cover',
   NUMBERED = 'numbered',
 }
 

@@ -31,7 +31,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 - `CloseButton.astro` for the close button of a dialog
 - `Dialog.astro` for the dialog shell
 - `DrawingCard.astro` for a drawing with its caption, on the store and in the game
-- `EbookCover.astro` for the book cover, and `EbookCoverMiniature.astro` for a thumbnail of it, which lays the cover out at full size and shrinks it to fit, so its text keeps its spacing
+- `EbookCover.astro` for the cover drawn on the hero. The offer gallery shows the real cover, captured from the book with its other pages
 - `LoopVideo.astro` for a silent video that loops while it is on screen, with its pause button and captions
 - `PageScrollIndicator.astro` for the scroll indicator of touch screens
 - `PaperCard.astro` for the paper surface under a drawing and under the book viewer, full bleed in both, so the drawing and the book reach the top and the sides of the card

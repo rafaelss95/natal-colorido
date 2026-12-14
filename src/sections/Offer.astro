@@ -2,8 +2,6 @@
 import { bookPageImages, offerDrawingImage } from '#assets/page-images';
 import BuyButton from '#components/BuyButton.astro';
 import DiscountSeal from '#components/DiscountSeal.astro';
-import EbookCover from '#components/EbookCover.astro';
-import EbookCoverMiniature from '#components/EbookCoverMiniature.astro';
 import GiftLink from '#components/GiftLink.astro';
 import AwardIcon from '#components/icons/AwardIcon.astro';
 import BookOpenIcon from '#components/icons/BookOpenIcon.astro';
@@ -11,6 +9,7 @@ import CalendarIcon from '#components/icons/CalendarIcon.astro';
 import PaintBucketIcon from '#components/icons/PaintBucketIcon.astro';
 import PaletteIcon from '#components/icons/PaletteIcon.astro';
 import OfferCountdown from '#components/OfferCountdown.astro';
+import PageZoom from '#components/PageZoom.astro';
 import PaperCard from '#components/PaperCard.astro';
 import PhaseContent from '#components/PhaseContent.astro';
 import Price from '#components/Price.astro';
@@ -33,7 +32,6 @@ import { PriceSize } from '#source/price-size';
 import { Image } from 'astro:assets';
 import { BuyButtonEffect } from '#source/buy-button-effect';
 import { BuyButtonPlacement } from '#source/buy-button-placement';
-import { CoverCorners } from '#source/cover-corners';
 import { PaperCardSurface } from '#source/paper-card-surface';
 
 const includedItems = [
@@ -71,18 +69,32 @@ const tagLabels = {
 } as const satisfies Readonly<Record<IncludedTag, string>>;
 const [drawingsItem] = includedItems;
 const slides = [
-  { image: null, label: copy.text.slideCover },
-  { image: offerDrawingImage, label: drawingsItem.label },
-  { image: bookPageImages[BookPage.ADVENT], label: copy.text.includedAdvent },
+  {
+    image: bookPageImages[BookPage.COVER],
+    label: copy.text.slideCover,
+    name: BookPage.COVER,
+  },
+  { image: offerDrawingImage, label: drawingsItem.label, name: 'drawing' },
+  {
+    image: bookPageImages[BookPage.ADVENT],
+    label: copy.text.includedAdvent,
+    name: BookPage.ADVENT,
+  },
   {
     image: bookPageImages[BookPage.CERTIFICATE],
     label: copy.text.includedCertificate,
+    name: BookPage.CERTIFICATE,
   },
   {
     image: bookPageImages[BookPage.COLOR_IDEAS],
     label: copy.text.includedColorIdeas,
+    name: BookPage.COLOR_IDEAS,
   },
-  { image: bookPageImages[BookPage.NUMBERED], label: copy.text.includedGame },
+  {
+    image: bookPageImages[BookPage.NUMBERED],
+    label: copy.text.includedGame,
+    name: BookPage.NUMBERED,
+  },
 ] as const;
 ---
 <section class="offer section-tint" data-part="offer" id="livro">
@@ -105,29 +117,30 @@ const slides = [
           <div class="offer-stage-inner">
             {slides.map((slide, index) => (
               <div
-                class:list={[
-                  'offer-slide',
-                  { 'offer-slide-cover': slide.image == null },
-                ]}
+                class="offer-slide"
                 data-label={slide.label}
                 data-part="offer-slide"
                 hidden={index !== 0}
               >
-                {slide.image ? (
-                  <div class="offer-art">
-                    <Image
-                      alt={slide.label}
-                      class="offer-art-image"
-                      loading="lazy"
-                      quality={ART_IMAGE_QUALITY_PERCENT}
-                      src={slide.image}
-                    />
-                  </div>
-                ) : (
-                  <div class="offer-cover-frame">
-                    <EbookCover corners={CoverCorners.SQUARE} />
-                  </div>
-                )}
+                <div
+                  class:list={[
+                    'offer-art',
+                    { 'offer-art-cover': slide.name === BookPage.COVER },
+                  ]}
+                >
+                  <Image
+                    alt={slide.label}
+                    class="offer-art-image"
+                    loading="lazy"
+                    quality={ART_IMAGE_QUALITY_PERCENT}
+                    src={slide.image}
+                  />
+                  <PageZoom
+                    line={slide.image}
+                    name={`offer-${slide.name}`}
+                    title={slide.label}
+                  />
+                </div>
               </div>
             ))}
           </div>
@@ -140,24 +153,20 @@ const slides = [
               label: slide.label,
             })}
             aria-pressed={index === 0 ? 'true' : 'false'}
-            class:list={['offer-thumb', { 'offer-thumb-cover': !slide.image }]}
+            class="offer-thumb"
             data-active={index === 0 ? '' : undefined}
             data-part="offer-thumb"
             type="button"
           >
-            {slide.image ? (
-              <Image
-                alt=""
-                class="offer-thumb-art"
-                loading="lazy"
-                quality={ART_IMAGE_QUALITY_PERCENT}
-                sizes={ART_THUMB_SIZES}
-                src={slide.image}
-                widths={[...ART_THUMB_WIDTHS_IN_PIXELS]}
-              />
-            ) : (
-              <EbookCoverMiniature />
-            )}
+            <Image
+              alt=""
+              class="offer-thumb-art"
+              loading="lazy"
+              quality={ART_IMAGE_QUALITY_PERCENT}
+              sizes={ART_THUMB_SIZES}
+              src={slide.image}
+              widths={[...ART_THUMB_WIDTHS_IN_PIXELS]}
+            />
           </button>
         ))}
       </div>
@@ -355,6 +364,11 @@ const slides = [
     background-color: var(--sample-paper-background);
     height: 100%;
     overflow: hidden;
+    position: relative;
+  }
+
+  .offer-art-cover {
+    background-color: var(--pine);
   }
 
   .offer-art-image {
@@ -391,16 +405,6 @@ const slides = [
 
     @media (--tablet-screen) and (--below-desktop-screen) {
       --offer-pad: 1.5rem;
-    }
-  }
-
-  .offer-cover-frame {
-    @media (--below-desktop-screen) {
-      width: 100%;
-    }
-
-    @media (--desktop-screen) {
-      width: min(100cqw, 75cqh);
     }
   }
 
@@ -462,23 +466,6 @@ const slides = [
     width: 100%;
   }
 
-  .offer-slide-cover {
-    background-image: linear-gradient(
-      var(--pine) 82.5%,
-      var(--cover-ground) 82.5%
-    );
-
-    @media (--desktop-screen) {
-      container-type: size;
-    }
-  }
-
-  .offer-slide-cover:not([hidden]) {
-    align-content: end;
-    display: grid;
-    justify-items: center;
-  }
-
   .offer-slide[data-entering] {
     animation: fade-in 0.25s var(--ease-out);
     z-index: 1;
@@ -527,12 +514,6 @@ const slides = [
     height: 100%;
     object-fit: cover;
     width: 100%;
-  }
-
-  .offer-thumb-cover {
-    align-content: end;
-    background-color: var(--pine);
-    display: grid;
   }
 
   .offer-thumb::after {

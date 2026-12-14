@@ -10,6 +10,7 @@ import wreathLine from '#assets/pages/wreath.webp';
 import adventSample from '#assets/samples/advent.webp';
 import certificateSample from '#assets/samples/certificate.webp';
 import colorIdeasSample from '#assets/samples/color-ideas.webp';
+import coverSample from '#assets/samples/cover.webp';
 import gingerbreadHouseColorSample from '#assets/samples/gingerbread-house-color.webp';
 import gingerbreadHouseLineSample from '#assets/samples/gingerbread-house.webp';
 import numberedSample from '#assets/samples/numbered.webp';
@@ -25,6 +26,7 @@ export const bookPageImages: Readonly<Record<BookPage, ImageMetadata>> = {
   [BookPage.ADVENT]: adventSample,
   [BookPage.CERTIFICATE]: certificateSample,
   [BookPage.COLOR_IDEAS]: colorIdeasSample,
+  [BookPage.COVER]: coverSample,
   [BookPage.NUMBERED]: numberedSample,
 };
 export const pageImages: Readonly<Record<PageImage, ImageMetadata>> = {

@@ -58,12 +58,14 @@ export async function writeBookPageImages(
     workFolder,
   );
   const watermark = Buffer.from(watermarkSvg(bookPageFrame));
-  for (const { page } of pages) {
-    await sharp(join(workFolder, `${page}.png`))
-      .resize(bookPageFrame.width, bookPageFrame.height, { fit: 'cover' })
-      .composite([{ input: watermark }])
-      .webp({ quality: SITE_WEBP_QUALITY })
-      .toFile(join(samplesFolder, `${page}.webp`));
+  for (const { hasWatermark, page } of pages) {
+    const image = sharp(join(workFolder, `${page}.png`)).resize(
+      bookPageFrame.width,
+      bookPageFrame.height,
+      { fit: 'cover' },
+    );
+    const marked = hasWatermark ? image.composite([{ input: watermark }]) : image;
+    await marked.webp({ quality: SITE_WEBP_QUALITY }).toFile(join(samplesFolder, `${page}.webp`));
   }
 }
 
@@ -89,6 +91,6 @@ async function renderCover(svgPath: string, frame: CoverFrame): Promise<RasterIm
   };
 }
 
-type BookPageDocument = { html: string; page: BookPage };
+export type BookPageDocument = { hasWatermark: boolean; html: string; page: BookPage };
 
 type CoverFrame = { height: number; width: number };

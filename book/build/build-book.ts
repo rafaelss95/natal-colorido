@@ -3,13 +3,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { BookAssets } from '#build/book-assets';
 import type { DrawingAnalysis } from '#build/drawing-analysis';
+import type { BookPageDocument } from '#build/site-images';
 import {
   bookDocument,
   bookPageDocument,
   numberedBookDocument,
   numberedPageDocument,
 } from '#build/book-document';
-import { ideasSheets } from '#build/book-sheets';
+import { coverSheet, ideasSheets } from '#build/book-sheets';
 import { analyzeDrawing } from '#build/drawing-analysis';
 import { writeGameFiles } from '#build/game-files';
 import { printDocuments } from '#build/pdf-printer';
@@ -79,22 +80,30 @@ async function buildBook(): Promise<void> {
     await printBooks(assets, [...analyses.values()], workFolder);
     logStep('books', startedAt);
     await writeSiteImages(artFolder, pagesFolder, samplesFolder);
-    await writeBookPageImages(
-      [
-        { html: bookPageDocument(adventSheet(assets)), page: BookPage.ADVENT },
-        { html: bookPageDocument(certificateSheet(assets)), page: BookPage.CERTIFICATE },
-        { html: bookPageDocument(ideasSheets(assets)), page: BookPage.COLOR_IDEAS },
-        { html: numberedPageDocument(assets, [...analyses.values()]), page: BookPage.NUMBERED },
-      ],
-      samplesFolder,
-      workFolder,
-    );
+    await writeBookPageImages(bookPages(assets, [...analyses.values()]), samplesFolder, workFolder);
     logStep('site images', startedAt);
     installSiteFiles();
     saveRepositoryDigest(repositoryFolder, GeneratedOutput.BOOK);
   } finally {
     rmSync(workFolder, { force: true, recursive: true });
   }
+}
+
+function bookPages(
+  assets: BookAssets,
+  analyses: ReadonlyArray<DrawingAnalysis>,
+): ReadonlyArray<BookPageDocument> {
+  return [
+    { hasWatermark: true, html: bookPageDocument(adventSheet(assets)), page: BookPage.ADVENT },
+    {
+      hasWatermark: true,
+      html: bookPageDocument(certificateSheet(assets)),
+      page: BookPage.CERTIFICATE,
+    },
+    { hasWatermark: true, html: bookPageDocument(ideasSheets(assets)), page: BookPage.COLOR_IDEAS },
+    { hasWatermark: false, html: bookPageDocument(coverSheet(assets)), page: BookPage.COVER },
+    { hasWatermark: true, html: numberedPageDocument(assets, analyses), page: BookPage.NUMBERED },
+  ];
 }
 
 function installSiteFiles(): void {
