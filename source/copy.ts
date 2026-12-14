@@ -45,7 +45,7 @@ export const copy = {
     colorTurquoise: 'Turquesa',
     colorYellow: 'Amarelo',
     cookieAcceptLabel: 'Aceitar',
-    cookieBannerPixelText: 'Gravação e pixel só se você aceitar.',
+    cookieBannerPixelText: 'Nada disso começa antes de você aceitar.',
     cookieBannerText:
       'Tudo bem medirmos como você usa o site e de qual anúncio veio? A compra funciona igual.',
     cookieBannerTitle: 'Cookies de publicidade',
