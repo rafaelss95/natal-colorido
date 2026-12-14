@@ -83,15 +83,24 @@ const freePaints = [
       {copy.text.gameLoading}
     </p>
     <div class="stage-bar">
-      <button
-        aria-label={copy.text.gameBackLabel}
-        class="back"
-        data-part="game-back"
-        type="button"
-      >
-        <ArrowLeftIcon size={IconSize.EXTRA_LARGE} />
-        <span class="back-text">{copy.text.gameBackText}</span>
-      </button>
+      <div class="stage-actions">
+        <button
+          aria-label={copy.text.gameBackLabel}
+          class="back"
+          data-part="game-back"
+          type="button"
+        >
+          <ArrowLeftIcon size={IconSize.EXTRA_LARGE} />
+          <span class="back-text">{copy.text.gameBackText}</span>
+        </button>
+        <button
+          class="cookie-settings"
+          data-part="cookie-settings"
+          type="button"
+        >
+          {copy.text.cookieConfigureLabel}
+        </button>
+      </div>
       <div class="modes">
         <SegmentedControl
           label={copy.text.gameModesLabel}
@@ -323,6 +332,12 @@ const freePaints = [
     }
   }
 
+  .back-text {
+    @media (--phone-screen) {
+      display: none;
+    }
+  }
+
   .back:active {
     transform: translateY(0.1875rem);
   }
@@ -434,6 +449,15 @@ const freePaints = [
     @media (prefers-reduced-motion: no-preference) {
       animation: fall 2.6s ease-in forwards;
     }
+  }
+
+  .cookie-settings {
+    color: var(--pine-ink);
+    font-size: 0.875rem;
+    min-height: 2.75rem;
+    pointer-events: auto;
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
   }
 
   .game-dialog-actions {
@@ -673,6 +697,18 @@ const freePaints = [
     @media (--card-layout) {
       --card-layout-ratio: 1;
       --zoom-room-ratio: 0;
+    }
+  }
+
+  .stage-actions {
+    @media (--stacked-layout) {
+      display: contents;
+    }
+
+    @media (--card-layout) {
+      align-items: center;
+      display: flex;
+      gap: 1rem;
     }
   }
 

@@ -10,7 +10,9 @@ import {
 
 const acceptButton = requiredElement<HTMLButtonElement>('[data-part="cookie-accept"]');
 const banner = requiredElement<HTMLElement>('[data-part="cookie-banner"]');
-const configureButton = requiredElement<HTMLButtonElement>('[data-part="cookie-settings"]');
+const configureButtons = document.querySelectorAll<HTMLButtonElement>(
+  '[data-part="cookie-settings"]',
+);
 const refuseButton = requiredElement<HTMLButtonElement>('[data-part="cookie-refuse"]');
 
 function applyChoice(choice: CookieChoice): void {
@@ -43,10 +45,12 @@ acceptButton.addEventListener('click', () => {
   saveChoice(CookieChoice.ACCEPTED);
   applyChoice(CookieChoice.ACCEPTED);
 });
-configureButton.addEventListener('click', () => {
-  banner.hidden = false;
-  acceptButton.focus();
-});
+for (const configureButton of configureButtons) {
+  configureButton.addEventListener('click', () => {
+    banner.hidden = false;
+    acceptButton.focus();
+  });
+}
 refuseButton.addEventListener('click', () => {
   saveChoice(CookieChoice.REFUSED);
   applyChoice(CookieChoice.REFUSED);
