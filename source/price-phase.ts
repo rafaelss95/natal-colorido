@@ -15,6 +15,8 @@ const LAST_DAY_NUMBER = 24;
 const LAST_DAYS_START_DAY_NUMBER = 21;
 const PERCENT_COUNT = 100;
 const priceFormat = new Intl.NumberFormat('pt-BR', { currency: 'BRL', style: 'currency' });
+export const offerPriceText = formattedPrice(ebook.offerPriceInCents);
+export const regularPriceText = formattedPrice(ebook.regularPriceInCents);
 export const discountPercentNumber = Math.round(
   (1 - ebook.offerPriceInCents / ebook.regularPriceInCents) * PERCENT_COUNT,
 );
@@ -27,10 +29,10 @@ export const phaseTexts = {
     [PricePhase.REGULAR]: copy.text.priceLabel,
   },
   price: {
-    [PricePhase.LAST_DAY]: copy.text.price,
-    [PricePhase.LAST_DAYS]: copy.text.price,
-    [PricePhase.OFFER]: copy.text.price,
-    [PricePhase.REGULAR]: copy.text.compareAtPrice,
+    [PricePhase.LAST_DAY]: offerPriceText,
+    [PricePhase.LAST_DAYS]: offerPriceText,
+    [PricePhase.OFFER]: offerPriceText,
+    [PricePhase.REGULAR]: regularPriceText,
   },
   priceNote: {
     [PricePhase.LAST_DAY]: copy.text.priceNoteLastDay,

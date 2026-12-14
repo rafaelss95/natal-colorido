@@ -1,5 +1,5 @@
 ---
-import { copy } from '#source/copy';
+import { regularPriceText } from '#source/price-phase';
 import { PriceSize } from '#source/price-size';
 
 type Props = { size: PriceSize };
@@ -13,9 +13,7 @@ const sizeClasses = {
   [PriceSize.PREVIEWS]: 'compare-at-price-previews',
 } satisfies Record<PriceSize, string>;
 ---
-<s class:list={['compare-at-price', sizeClasses[size]]}>
-  {copy.text.compareAtPrice}
-</s>
+<s class:list={['compare-at-price', sizeClasses[size]]}>{regularPriceText}</s>
 <style>
   .compare-at-price {
     color: var(--text-soft);

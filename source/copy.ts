@@ -44,7 +44,6 @@ export const copy = {
     colorRed: 'vermelho',
     colorTurquoise: 'turquesa',
     colorYellow: 'amarelo',
-    compareAtPrice: 'R$ 29,90',
     cookieAcceptLabel: 'Aceitar',
     cookieBannerPixelText: 'Gravação e pixel só se você aceitar.',
     cookieBannerText: 'Podemos gravar sua navegação no nosso site? A compra funciona igual.',
@@ -280,7 +279,6 @@ export const copy = {
     previewsText:
       'Crispim, Rubi, Algodão e cenas de Natal, em traço preto. O modo colorido mostra uma ideia de como pode ficar.',
     previewsTitle: 'O que os pequenos vão pintar',
-    price: 'R$ 14,97',
     priceLabel: 'Preço',
     priceNote: 'até 24 de dezembro',
     priceNoteLastDay: 'só até hoje',
