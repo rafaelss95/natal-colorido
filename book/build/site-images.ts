@@ -1,12 +1,12 @@
 import { join } from 'node:path';
 import sharp from 'sharp';
 import type { RasterImage } from '#build/raster-image';
+import type { BookPage } from '#source/ebook';
 import { colorVariant } from '#build/book-assets';
 import { rasterSharp } from '#build/image-files';
 import { captureImages } from '#build/pdf-printer';
 import { renderSvgAtWidth } from '#build/svg-raster';
 import { watermarkSvg } from '#build/watermark';
-import type { BookPage } from '#source/ebook';
 import { OFFER_DRAWING, PageImage, samplePages } from '#source/ebook';
 
 const CENTER_DIVISOR = 2;

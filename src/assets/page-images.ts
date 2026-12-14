@@ -13,12 +13,13 @@ import colorIdeasSample from '#assets/samples/color-ideas.webp';
 import gingerbreadHouseColorSample from '#assets/samples/gingerbread-house-color.webp';
 import gingerbreadHouseLineSample from '#assets/samples/gingerbread-house.webp';
 import numberedSample from '#assets/samples/numbered.webp';
-import nutcrackerLineSample from '#assets/samples/nutcracker.webp';
 import sleighColorSample from '#assets/samples/sleigh-color.webp';
 import sleighLineSample from '#assets/samples/sleigh.webp';
 import treeFriendsColorSample from '#assets/samples/tree-friends-color.webp';
 import treeFriendsLineSample from '#assets/samples/tree-friends.webp';
 import { BookPage, PageImage, SamplePage } from '#source/ebook';
+
+export { default as offerDrawingImage } from '#assets/samples/nutcracker.webp';
 
 export const bookPageImages: Readonly<Record<BookPage, ImageMetadata>> = {
   [BookPage.ADVENT]: adventSample,
@@ -26,7 +27,6 @@ export const bookPageImages: Readonly<Record<BookPage, ImageMetadata>> = {
   [BookPage.COLOR_IDEAS]: colorIdeasSample,
   [BookPage.NUMBERED]: numberedSample,
 };
-export const offerDrawingImage = nutcrackerLineSample;
 export const pageImages: Readonly<Record<PageImage, ImageMetadata>> = {
   [PageImage.COCOA_COLOR]: cocoaColor,
   [PageImage.CRISPIM_COLOR]: crispimColor,

@@ -7,4 +7,3 @@ test('every color name reads its own copy text', () => {
   expect(new Set(texts).size).toBe(Object.values(ColorName).length);
   expect(colorNameText(ColorName.PEACH)).toBe(copy.text.colorPeach);
 });
-
