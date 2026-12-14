@@ -33,17 +33,17 @@ const sizeClasses = {
   [HeadingSize.MEDIUM]: 'section-heading-medium',
 } satisfies Record<HeadingSize, string>;
 const textWidthClasses = {
-  [SectionHeadingTextWidth.NARROW]: 'section-heading-narrow',
+  [SectionHeadingTextWidth.NARROW]: null,
   [SectionHeadingTextWidth.WIDE]: 'section-heading-wide',
-} satisfies Record<SectionHeadingTextWidth, string>;
+} satisfies Record<SectionHeadingTextWidth, string | null>;
 const titleAlignClasses = {
   [SectionHeadingTitleAlign.JUSTIFIED]: 'section-heading-justified',
-  [SectionHeadingTitleAlign.START]: 'section-heading-start',
-} satisfies Record<SectionHeadingTitleAlign, string>;
+  [SectionHeadingTitleAlign.START]: null,
+} satisfies Record<SectionHeadingTitleAlign, string | null>;
 const toneClasses = {
-  [SectionHeadingTone.DEFAULT]: 'section-heading-default',
+  [SectionHeadingTone.DEFAULT]: null,
   [SectionHeadingTone.ON_DARK]: 'section-heading-on-dark',
-} satisfies Record<SectionHeadingTone, string>;
+} satisfies Record<SectionHeadingTone, string | null>;
 ---
 <div
   class:list={[

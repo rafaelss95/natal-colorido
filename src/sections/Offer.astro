@@ -101,7 +101,7 @@ const slides = [
               <div
                 class:list={[
                   'offer-slide',
-                  slide.image ? 'offer-slide-art' : 'offer-slide-cover',
+                  { 'offer-slide-cover': slide.image == null },
                 ]}
                 data-label={slide.label}
                 data-part="offer-slide"

@@ -26,8 +26,8 @@ const stars = [
 ];
 const cornerClasses = {
   [CoverCorners.ROUNDED]: 'ebook-cover-rounded',
-  [CoverCorners.SQUARE]: 'ebook-cover-square',
-} satisfies Record<CoverCorners, string>;
+  [CoverCorners.SQUARE]: null,
+} satisfies Record<CoverCorners, string | null>;
 ---
 <div class:list={['ebook-cover', cornerClasses[corners]]}>
   <svg aria-hidden="true" class="cover-art" viewBox="0 0 300 400">

@@ -24,8 +24,8 @@ const detailsContent = await Astro.slots.render('details');
 const hasDetails = detailsContent != null && detailsContent.trim().length > 0;
 const sizeClasses = {
   [PaperCardSize.COMPACT]: 'paper-card-compact',
-  [PaperCardSize.REGULAR]: 'paper-card-regular',
-} satisfies Record<PaperCardSize, string>;
+  [PaperCardSize.REGULAR]: null,
+} satisfies Record<PaperCardSize, string | null>;
 const surfaceClasses = {
   [PaperCardSurface.FRAMED]: ['hover-lift', 'paper-card-framed'],
   [PaperCardSurface.FULL_BLEED]: ['hover-lift', 'paper-card-full-bleed'],
