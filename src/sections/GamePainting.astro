@@ -706,6 +706,10 @@ type Props = { openTitle?: string | null };
     top: 0.75rem;
     width: min(100% - 2 * var(--page-gutter), 69rem);
     z-index: 3;
+
+    @media (--desktop-screen) and (--card-layout) {
+      padding-inline: 9.25rem 3.375rem;
+    }
   }
 
   .stage-loading {

@@ -6,12 +6,18 @@ import { GAME_PATH, drawingRoutes } from '#source/game-drawings';
 
 const logoLink = requiredElement<HTMLAnchorElement>('[data-part="logo"]');
 const grid = requiredElement<HTMLElement>('[data-part="game-grid"]');
+const shell = requiredElement<HTMLElement>('[data-part="game-shell"]');
 const { history, location } = globalThis;
 
 function returnToList(): void {
   history.replaceState(null, '', GAME_PATH + location.search);
+  showList();
+}
+
+function showList(): void {
   closePainting();
   showDrawings();
+  shell.toggleAttribute('data-painting', false);
 }
 
 async function route(): Promise<void> {
@@ -25,8 +31,7 @@ async function route(): Promise<void> {
       returnToList();
       return;
     }
-    closePainting();
-    showDrawings();
+    showList();
     return;
   }
   const drawingPath = GAME_PATH + drawing.slug;
@@ -34,6 +39,7 @@ async function route(): Promise<void> {
     history.replaceState(null, '', drawingPath + location.search);
   }
   hideDrawings();
+  shell.toggleAttribute('data-painting', true);
   const isOpen = await openDrawing(drawing.id).catch(() => false);
   if (!isOpen && location.pathname === drawingPath) {
     showLoadError();

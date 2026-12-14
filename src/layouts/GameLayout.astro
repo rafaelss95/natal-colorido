@@ -20,13 +20,19 @@ type Props = { openDrawingId?: string };
 >
   <meta content="noindex, nofollow" name="robots" slot="head" />
   <SkipLink />
-  <SiteHeader logoHref={GAME_PATH}>
-    <ThemeToggle />
-  </SiteHeader>
-  <main class="game-main" id="content" tabindex="-1">
-    <GameDrawings isHidden={openDrawing != null} />
-    <GamePainting openTitle={openDrawing?.title ?? null} />
-  </main>
+  <div
+    class="game-shell"
+    data-painting={openDrawing == null ? undefined : ''}
+    data-part="game-shell"
+  >
+    <SiteHeader logoHref={GAME_PATH}>
+      <ThemeToggle />
+    </SiteHeader>
+    <main class="game-main" id="content" tabindex="-1">
+      <GameDrawings isHidden={openDrawing != null} />
+      <GamePainting openTitle={openDrawing?.title ?? null} />
+    </main>
+  </div>
   <CookieBanner />
 </BaseLayout>
 <script>
@@ -38,5 +44,22 @@ type Props = { openDrawingId?: string };
     flex: 1 1 0%;
     flex-direction: column;
     min-height: 0;
+  }
+
+  .game-shell {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    min-height: 0;
+    position: relative;
+  }
+
+  .game-shell[data-painting] {
+    @media (--desktop-screen) and (--card-layout) {
+      --site-header-background: transparent;
+      --site-header-layer: 1;
+      --site-header-line: transparent;
+      --site-header-position: absolute;
+    }
   }
 </style>

@@ -13,11 +13,12 @@ const { logoHref } = Astro.props;
 </header>
 <style>
   .site-header {
-    background-color: var(--background);
-    border-bottom: 0.0625rem solid var(--line);
+    background-color: var(--site-header-background, var(--background));
+    border-bottom: 0.0625rem solid var(--site-header-line, var(--line));
     flex-shrink: 0;
-    position: relative;
-    z-index: 30;
+    inset: 0 0 auto;
+    position: var(--site-header-position, relative);
+    z-index: var(--site-header-layer, 30);
   }
 
   .site-header-inner {
