@@ -357,10 +357,10 @@ type Props = { openTitle?: string | null };
         0 0 0 0.0625rem var(--line),
         0 1rem 2rem -1.25rem rgb(0 0 0 / 40%);
       height: calc(var(--toolbar-height) + var(--fit-height));
-      left: var(--card-left);
+      left: calc(var(--fit-left) - var(--rail-width));
       position: absolute;
       top: calc(var(--fit-top) - var(--toolbar-height));
-      width: var(--card-width);
+      width: calc(var(--rail-width) + var(--fit-width));
     }
   }
 
@@ -391,7 +391,7 @@ type Props = { openTitle?: string | null };
       text-align: center;
       top: calc(0.625rem - var(--fit-top));
       white-space: nowrap;
-      width: var(--card-width);
+      width: calc(var(--rail-width) + var(--fit-width));
     }
   }
 
@@ -490,7 +490,6 @@ type Props = { openTitle?: string | null };
 
   .painting:fullscreen .stage {
     --bar-room-ratio: 0;
-    --card-fill-ratio: 1;
   }
 
   .painting:fullscreen .stage-bar {
@@ -559,8 +558,8 @@ type Props = { openTitle?: string | null };
 
     @media (--card-layout) {
       height: var(--fit-height);
-      left: var(--card-left);
       position: absolute;
+      right: calc(100% - var(--fit-left));
       top: var(--fit-top);
     }
   }
@@ -602,11 +601,11 @@ type Props = { openTitle?: string | null };
     @media (--card-layout) {
       border-bottom-right-radius: 1.125rem;
       height: var(--fit-height);
-      left: var(--frame-left);
+      left: var(--fit-left);
       overflow: hidden;
       position: absolute;
       top: var(--fit-top);
-      width: var(--frame-width);
+      width: var(--fit-width);
     }
   }
 
@@ -740,9 +739,9 @@ type Props = { openTitle?: string | null };
       font-size: 1rem;
       height: var(--toolbar-height);
       justify-content: center;
-      left: calc(var(--card-left) + 13.375rem);
+      left: calc(var(--fit-left) - var(--rail-width) + 13.375rem);
       top: calc(var(--fit-top) - var(--toolbar-height));
-      width: calc(var(--card-width) - 20rem);
+      width: calc(var(--rail-width) + var(--fit-width) - 20rem);
     }
 
     @media (--phone-screen) {
@@ -1070,7 +1069,7 @@ type Props = { openTitle?: string | null };
       gap: 0.125rem;
       height: var(--toolbar-height);
       position: absolute;
-      right: calc(0.5rem + var(--rail-width) - var(--card-width));
+      right: calc(0.5rem - var(--fit-width));
       top: calc(-1 * var(--toolbar-height));
     }
   }
@@ -1106,7 +1105,7 @@ type Props = { openTitle?: string | null };
     @media (--card-layout) {
       align-items: center;
       height: var(--toolbar-height);
-      left: var(--card-left);
+      left: calc(var(--fit-left) - var(--rail-width));
       padding-inline: 0.5rem;
       top: calc(var(--fit-top) - var(--toolbar-height));
     }
