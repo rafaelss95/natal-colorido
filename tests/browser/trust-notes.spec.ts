@@ -4,6 +4,8 @@ import { copy } from '#source/copy';
 const OFFER_PHASE_TIME = '2026-12-14T12:00:00-03:00';
 const PIXEL_TOLERANCE_IN_PIXELS = 1;
 
+test.use({ reducedMotion: 'reduce' });
+
 test('the countdown, trust notes and gift link sit in order above the buy button, which closes the price card', async ({
   page,
 }) => {

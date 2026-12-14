@@ -93,18 +93,18 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
   }
 
   .cookie-banner-store {
-    border-radius: 1.25rem;
     padding: 1.125rem 1.25rem;
-    position: fixed;
 
     @media (--phone-screen) {
-      bottom: calc(4.75rem + env(safe-area-inset-bottom));
-      left: 0.75rem;
-      right: 0.75rem;
+      border-radius: 1.25rem 1.25rem 0 0;
+      flex-shrink: 0;
+      position: relative;
     }
 
     @media (--tablet-screen) {
+      border-radius: 1.25rem;
       bottom: 1.5rem;
+      position: fixed;
       right: 1.5rem;
       width: 22rem;
     }
