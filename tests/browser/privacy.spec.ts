@@ -4,7 +4,7 @@ import { ebook } from '#source/ebook';
 
 test('the footer leads to the privacy policy with a contact email', async ({ page }) => {
   await page.goto('/');
-  const link = page.getByRole('link', { name: copy.text.privacyLink });
+  const link = page.getByRole('link', { exact: true, name: copy.text.privacyLink });
   await link.scrollIntoViewIfNeeded();
   await link.click();
   await expect(page.getByRole('heading', { level: 1, name: copy.text.privacyTitle })).toBeVisible();

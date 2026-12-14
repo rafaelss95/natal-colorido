@@ -12,5 +12,6 @@ test('on a 13-inch laptop the whole book offer fits one screen', async ({ page }
   await page.getByRole('link', { exact: true, name: copy.text.navigationBook }).first().click();
   await expect(page.getByText(copy.text.includedTitle, { exact: true })).toBeInViewport();
   await expect(page.getByText(copy.text.guaranteeNote).first()).toBeInViewport({ ratio: 1 });
-  await expect(page.getByText(copy.text.slideCover, { exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('[data-part="offer-label"]')).toHaveText(copy.text.slideCover);
+  await expect(page.locator('[data-part="offer-label"]')).toBeInViewport({ ratio: 1 });
 });
