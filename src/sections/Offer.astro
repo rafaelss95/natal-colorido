@@ -153,7 +153,7 @@ const slides = [
       </div>
     </div>
     <div class="offer-col offer-content reveal">
-      <div class="hover-lift price-card reveal">
+      <div class="hover-lift price-card reveal" data-part="price-card">
         <div class="price-body">
           <h3 class="price-title">{copy.text.offerSubtitle}</h3>
           <div class="price-main">
@@ -182,17 +182,17 @@ const slides = [
             </ul>
           </div>
         </div>
+        <div class="buy-block">
+          <OfferCountdown />
+          <TrustNotes />
+          <GiftLink />
+        </div>
         <BuyButton
           hasShine
           isFlush
           variant={ButtonVariant.FULL}
           width={ButtonWidth.FULL}
         />
-        <div class="buy-block">
-          <OfferCountdown />
-          <TrustNotes />
-          <GiftLink />
-        </div>
       </div>
     </div>
   </div>
@@ -204,7 +204,7 @@ const slides = [
   .buy-block {
     display: flex;
     flex-direction: column;
-    padding: 0 var(--offer-pad) var(--offer-pad);
+    padding-inline: var(--offer-pad);
 
     @media (--below-desktop-screen) {
       gap: 0.75rem;
