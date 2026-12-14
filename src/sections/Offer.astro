@@ -130,7 +130,7 @@ const slides = [
               label: slide.label,
             })}
             aria-pressed={index === 0 ? 'true' : 'false'}
-            class="offer-thumb"
+            class:list={['offer-thumb', { 'offer-thumb-cover': !slide.image }]}
             data-active={index === 0 ? '' : undefined}
             data-part="offer-thumb"
             type="button"
@@ -420,7 +420,7 @@ const slides = [
   }
 
   .offer-slide-cover {
-    background-color: var(--pine);
+    background-image: linear-gradient(var(--pine) 50%, var(--cover-ground) 50%);
   }
 
   .offer-slide-cover:not([hidden]) {
@@ -468,27 +468,36 @@ const slides = [
   }
 
   .offer-thumb {
-    background-color: var(--paper-white);
     border-radius: 0.5rem;
     overflow: hidden;
-    padding: 0.25rem;
-    transition:
-      box-shadow 0.2s var(--ease-standard),
-      transform 0.2s var(--ease-standard);
+    position: relative;
+    transition: transform 0.2s var(--ease-standard);
+
+    @media (--below-desktop-screen) {
+      aspect-ratio: 3 / 4;
+    }
   }
 
   .offer-thumb-art {
     display: block;
+    height: 100%;
+    object-fit: cover;
     width: 100%;
+  }
 
-    @media (--below-desktop-screen) {
-      height: auto;
-    }
+  .offer-thumb-cover {
+    align-content: end;
+    background-color: var(--pine);
+    display: grid;
+  }
 
-    @media (--desktop-screen) {
-      height: 100%;
-      object-fit: contain;
-    }
+  .offer-thumb::after {
+    border-radius: inherit;
+    content: '';
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    transition: box-shadow 0.2s var(--ease-standard);
   }
 
   .offer-thumb:hover {
@@ -497,23 +506,25 @@ const slides = [
     }
   }
 
-  .offer-thumb:not([data-active]):hover {
+  .offer-thumb:not([data-active]):hover::after {
     @media (hover: hover) {
-      box-shadow: 0 0 0 0.0625rem
+      box-shadow: inset 0 0 0 0.0625rem
         color-mix(in oklab, var(--pine) 40%, transparent);
     }
 
     @media (hover: none) {
-      box-shadow: 0 0 0 0.0625rem var(--line);
+      box-shadow: inset 0 0 0 0.0625rem var(--line);
     }
   }
 
-  .offer-thumb:not([data-active], :hover) {
-    box-shadow: 0 0 0 0.0625rem var(--line);
+  .offer-thumb:not([data-active], :hover)::after {
+    box-shadow: inset 0 0 0 0.0625rem var(--line);
   }
 
-  .offer-thumb[data-active] {
-    box-shadow: 0 0 0 0.125rem var(--pine-ink);
+  .offer-thumb[data-active]::after {
+    box-shadow:
+      inset 0 0 0 0.1875rem var(--pine-ink),
+      inset 0 0 0 0.3125rem var(--background);
   }
 
   .offer-thumbs {
