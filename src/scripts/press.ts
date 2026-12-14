@@ -11,7 +11,12 @@ function pressTarget(target: EventTarget | null): HTMLElement | null {
 }
 
 function press(element: HTMLElement | null): void {
-  if (element == null || reducedMotionPreference.matches || element.dataset.press === 'own') {
+  if (
+    element == null ||
+    reducedMotionPreference.matches ||
+    element.dataset.press === 'own' ||
+    element.matches(':disabled')
+  ) {
     return;
   }
   const { height, width } = element.getBoundingClientRect();
