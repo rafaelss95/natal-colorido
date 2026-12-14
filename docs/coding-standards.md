@@ -8,7 +8,7 @@ Write code, file names, test titles, docs, commits, and logs in American English
 
 Use `color`, not `colour`. Use `center`, not `centre`. Use `gray`, not `grey`. Use `-ize`, not `-ise`. Use `behavior`, not `behaviour`. Use `canceled`, not `cancelled`. Use `catalog`, not `catalogue`. Use `favorite`, not `favourite`. Use `license`, not `licence`.
 
-Text shown to visitors lives in `source/copy.ts` and may be Portuguese. Route files in `src/pages`, their dynamic segments, and the URLs they publish are Portuguese too. Everything else stays in English.
+Text shown to visitors lives in `source/copy.ts` and may be Portuguese. Route files in `src/pages` and the URLs they publish are Portuguese too. A dynamic segment such as `[drawing]` is a name in code, so it stays in English, like everything else.
 
 Do not abbreviate names. Write `configuration`, not `config`. Write `maximum` and `minimum`, not `max` and `min`. The allowed abbreviations are `alt`, `css`, `faq`, `href`, `html`, `id`, `json`, `og`, `src`, and `url`.
 
