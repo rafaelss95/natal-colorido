@@ -43,35 +43,6 @@ const toneClasses = {
     color: var(--paper-white);
   }
 
-  .button-danger:active,
-  .button-primary:active {
-    box-shadow:
-      var(--button-ring),
-      0 0.1875rem 0 0 var(--button-edge);
-  }
-
-  .button-danger:hover:not(:active),
-  .button-primary:hover:not(:active) {
-    @media (hover: hover) {
-      box-shadow:
-        var(--button-ring),
-        0 0.5rem 0 0 var(--button-edge);
-    }
-
-    @media (hover: none) {
-      box-shadow:
-        var(--button-ring),
-        0 0.375rem 0 0 var(--button-edge);
-    }
-  }
-
-  .button-danger:not(:active, :hover),
-  .button-primary:not(:active, :hover) {
-    box-shadow:
-      var(--button-ring),
-      0 0.375rem 0 0 var(--button-edge);
-  }
-
   .button-primary {
     --button-edge: var(--pine-dark);
     --button-ring: 0 0 transparent;
@@ -83,17 +54,34 @@ const toneClasses = {
     --button-edge: color-mix(in oklab, var(--pine-ink) 35%, transparent);
     --button-ring: inset 0 0 0 0.125rem var(--button-edge);
     background-color: var(--card-background);
-    box-shadow: var(--button-ring);
     color: var(--pine-ink);
   }
 
   .button:active {
+    box-shadow:
+      var(--button-ring),
+      0 0.1875rem 0 0 var(--button-edge);
     transform: translateY(0.1875rem);
   }
 
   .button:hover:not(:active) {
     @media (hover: hover) {
+      box-shadow:
+        var(--button-ring),
+        0 0.5rem 0 0 var(--button-edge);
       transform: translateY(-0.125rem);
     }
+
+    @media (hover: none) {
+      box-shadow:
+        var(--button-ring),
+        0 0.375rem 0 0 var(--button-edge);
+    }
+  }
+
+  .button:not(:active, :hover) {
+    box-shadow:
+      var(--button-ring),
+      0 0.375rem 0 0 var(--button-edge);
   }
 </style>
