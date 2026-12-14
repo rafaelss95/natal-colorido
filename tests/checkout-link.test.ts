@@ -26,7 +26,7 @@ test('an ad click id goes along so the ad platform can credit the sale', () => {
 });
 
 test('the buy buttons lead to Kiwify with only the site source before a visit', () => {
-  const href = checkoutLink(CHECKOUT_URL, '');
+  const href = checkoutLink(CHECKOUT_URL);
   expect(href.startsWith('https://pay.kiwify.com.br/')).toBe(true);
   expect(href).toBe(`${CHECKOUT_URL}?src=site`);
 });

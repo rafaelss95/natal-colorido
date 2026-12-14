@@ -25,7 +25,7 @@ const {
   variant = ButtonVariant.FULL,
   width = ButtonWidth.CONTENT,
 } = Astro.props;
-const href = checkoutLink(CHECKOUT_URL, '');
+const href = checkoutLink(CHECKOUT_URL);
 ---
 {variant === ButtonVariant.BAR && (
   <a class="buy-button buy-bar" data-part="buy-button" href={href}>

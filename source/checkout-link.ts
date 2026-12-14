@@ -11,7 +11,7 @@ const visitParameterNames = [
   'utm_term',
 ] as const;
 
-export function checkoutLink(checkoutUrl: string, visitSearch: string): string {
+export function checkoutLink(checkoutUrl: string, visitSearch = ''): string {
   const link = new URL(checkoutUrl);
   const visitParameters = new URLSearchParams(visitSearch);
   link.searchParams.set(sourceParameterName, siteSourceName);
