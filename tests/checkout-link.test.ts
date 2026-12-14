@@ -4,7 +4,7 @@ import { CHECKOUT_URL, checkoutLink } from '#source/checkout-link';
 const checkoutUrl = 'https://checkout.example/winter-book';
 
 test('every checkout link says the buyer came from the site', () => {
-  expect(checkoutLink(checkoutUrl, '')).toBe('https://checkout.example/winter-book?src=site');
+  expect(checkoutLink(checkoutUrl)).toBe('https://checkout.example/winter-book?src=site');
 });
 
 test('the campaign of the visit goes along to the checkout', () => {
