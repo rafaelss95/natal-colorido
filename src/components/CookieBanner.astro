@@ -13,13 +13,16 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 ---
 <div
   aria-labelledby="cookie-banner-title"
-  class="cookie-banner"
+  class:list={[
+    'cookie-banner',
+    { 'cookie-banner-floating': shouldPromptUntilChoice },
+  ]}
   data-part="cookie-banner"
   data-prompt={shouldPromptUntilChoice ? '' : undefined}
   hidden={shouldPromptUntilChoice ? undefined : true}
   role="region"
 >
-  <div class="cookie-inner container">
+  <div class:list={['cookie-inner', { container: !shouldPromptUntilChoice }]}>
     <div class="cookie-copy">
       <h2 class="cookie-title" id="cookie-banner-title">
         {copy.text.cookieBannerTitle}
@@ -30,11 +33,11 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
       )}
     </div>
     <div class="cookie-actions">
-      <Button part="cookie-accept" tone={ButtonTone.PRIMARY}>
-        {copy.text.cookieAcceptLabel}
-      </Button>
       <Button part="cookie-refuse" tone={ButtonTone.SECONDARY}>
         {copy.text.cookieRefuseLabel}
+      </Button>
+      <Button part="cookie-accept" tone={ButtonTone.PRIMARY}>
+        {copy.text.cookieAcceptLabel}
       </Button>
     </div>
   </div>
@@ -50,6 +53,29 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 
   .cookie-banner {
     background-color: var(--card-background);
+  }
+
+  .cookie-banner-floating {
+    @media (--phone-screen) {
+      border-top: 0.0625rem solid var(--line);
+      flex-shrink: 0;
+      padding: 0.75rem 1.25rem;
+    }
+
+    @media (--tablet-screen) {
+      border: 0.0625rem solid var(--line);
+      border-radius: 1.25rem;
+      bottom: 1.5rem;
+      filter: drop-shadow(0 1rem 1.25rem rgb(0 0 0 / 18%));
+      padding: 1.125rem 1.25rem;
+      position: fixed;
+      right: 1.5rem;
+      width: 22rem;
+      z-index: 50;
+    }
+  }
+
+  .cookie-banner:not(.cookie-banner-floating) {
     border-top: 0.0625rem solid var(--line);
     flex-shrink: 0;
     padding-block: 0.75rem;
