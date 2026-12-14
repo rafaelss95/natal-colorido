@@ -103,7 +103,7 @@ type Props = { openTitle?: string | null };
             {
               hint: copy.text.gameModeNumberHint,
               label: copy.text.gameModeNumber,
-              mode: PaintMode.NUMBER,
+              mode: PaintMode.BY_NUMBER,
             },
             {
               hint: copy.text.gameModeFreeHint,
@@ -113,7 +113,7 @@ type Props = { openTitle?: string | null };
           ]}
           role={SegmentedControlRole.GROUP}
           segmentPart="game-mode"
-          selectedMode={PaintMode.NUMBER}
+          selectedMode={PaintMode.BY_NUMBER}
           size={SegmentedControlSize.MEDIUM}
           width={SegmentedControlWidth.EQUAL}
         />

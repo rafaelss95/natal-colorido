@@ -65,24 +65,26 @@ test('covered parts count only the numbered parts that hold a color', () => {
 });
 
 test('a drawing reopens in the mode it was last painted in', () => {
-  expect(savedMode(missingProgress)).toBe(PaintMode.NUMBER);
+  expect(savedMode(missingProgress)).toBe(PaintMode.BY_NUMBER);
   expect(savedMode({ ...emptyProgress, lastMode: PaintMode.FREE })).toBe(PaintMode.FREE);
   expect(
-    savedMode({ ...emptyProgress, freeColors: [[1, colorIndex]], lastMode: PaintMode.NUMBER }),
-  ).toBe(PaintMode.NUMBER);
+    savedMode({ ...emptyProgress, freeColors: [[1, colorIndex]], lastMode: PaintMode.BY_NUMBER }),
+  ).toBe(PaintMode.BY_NUMBER);
 });
 
 test('an older save without a mode reopens in free mode only when only free mode holds paint', () => {
   expect(savedMode({ ...emptyProgress, freeColors: [[1, colorIndex]] })).toBe(PaintMode.FREE);
-  expect(savedMode({ ...emptyProgress, freeColors: [[1, ERASER_INDEX]] })).toBe(PaintMode.NUMBER);
+  expect(savedMode({ ...emptyProgress, freeColors: [[1, ERASER_INDEX]] })).toBe(
+    PaintMode.BY_NUMBER,
+  );
   expect(
     savedMode({
       freeColors: [[1, colorIndex]],
       numberColors: [[secondRegion, 1]],
       paintedRatio: HALF_RATIO,
     }),
-  ).toBe(PaintMode.NUMBER);
-  expect(savedMode(emptyProgress)).toBe(PaintMode.NUMBER);
+  ).toBe(PaintMode.BY_NUMBER);
+  expect(savedMode(emptyProgress)).toBe(PaintMode.BY_NUMBER);
 });
 
 test('the card shows the progress of the mode the drawing reopens in', () => {
@@ -96,7 +98,7 @@ test('the card shows the progress of the mode the drawing reopens in', () => {
 test('a drawing is finished when either mode covers every numbered part', () => {
   expect(isFinished(missingProgress)).toBe(false);
   expect(isFinished({ ...emptyProgress, paintedRatio: 1 })).toBe(true);
-  expect(isFinished({ ...emptyProgress, freeRatio: 1, lastMode: PaintMode.NUMBER })).toBe(true);
+  expect(isFinished({ ...emptyProgress, freeRatio: 1, lastMode: PaintMode.BY_NUMBER })).toBe(true);
   expect(isFinished({ ...emptyProgress, freeRatio: OPEN_RATIO, paintedRatio: OPEN_RATIO })).toBe(
     false,
   );

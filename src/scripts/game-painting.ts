@@ -72,7 +72,7 @@ const state: PaintingState = {
   drawing: null,
   freeIndex: 0,
   isPeeking: false,
-  mode: PaintMode.NUMBER,
+  mode: PaintMode.BY_NUMBER,
   selectedNumber: 1,
 };
 const timers: PaintingTimers = { toast: null };
@@ -322,7 +322,7 @@ function nearestOpenRegion(drawing: ActiveDrawing, point: SheetPoint, reach: num
 function paintShownRegion(drawing: ActiveDrawing, region: number): void {
   const { number = 0 } = drawing.data.regions[region - 1] ?? {};
   const isHinted =
-    state.mode === PaintMode.NUMBER &&
+    state.mode === PaintMode.BY_NUMBER &&
     !state.isPeeking &&
     number > 0 &&
     number === state.selectedNumber &&
@@ -429,8 +429,8 @@ function renderLabels(drawing: ActiveDrawing): void {
 function renderSwatches(): void {
   const { drawing } = state;
   freeSwatches.hidden = state.mode !== PaintMode.FREE;
-  numberSwatches.hidden = state.mode !== PaintMode.NUMBER;
-  peekButton.hidden = state.mode !== PaintMode.NUMBER;
+  numberSwatches.hidden = state.mode !== PaintMode.BY_NUMBER;
+  peekButton.hidden = state.mode !== PaintMode.BY_NUMBER;
   for (const button of freeSwatchButtons) {
     button.setAttribute('aria-pressed', String(Number(button.dataset.free) === state.freeIndex));
   }
@@ -664,7 +664,7 @@ for (const button of freeSwatchButtons) {
 }
 for (const button of modeButtons) {
   button.addEventListener('click', () => {
-    setMode(button.dataset.mode === PaintMode.FREE ? PaintMode.FREE : PaintMode.NUMBER);
+    setMode(button.dataset.mode === PaintMode.FREE ? PaintMode.FREE : PaintMode.BY_NUMBER);
   });
 }
 peekButton.addEventListener('click', () => {

@@ -3,8 +3,8 @@ import type { DrawingRegion } from '#source/drawing-data';
 export const ERASER_INDEX = -1;
 
 export enum PaintMode {
+  BY_NUMBER = 'by-number',
   FREE = 'free',
-  NUMBER = 'number',
 }
 
 export function coveredRatio(
@@ -37,7 +37,7 @@ export function savedMode(progress?: SavedProgress): PaintMode {
     return progress.lastMode;
   }
   const hasFreeColor = progress?.freeColors.some(([, color]) => color !== ERASER_INDEX) ?? false;
-  return hasFreeColor && progress?.paintedRatio === 0 ? PaintMode.FREE : PaintMode.NUMBER;
+  return hasFreeColor && progress?.paintedRatio === 0 ? PaintMode.FREE : PaintMode.BY_NUMBER;
 }
 
 export function shownRatio(progress?: SavedProgress): number {
