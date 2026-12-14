@@ -6,6 +6,7 @@ const TOOLTIP_GAP_IN_PIXELS = 8;
 const palette = requiredElement<HTMLElement>('[data-part="game-palette"]');
 const tooltip = requiredElement<HTMLElement>('[data-part="game-swatch-tooltip"]');
 const targetSelector = [
+  '[data-part="game-complete"]',
   '[data-part="game-free-swatch"]',
   '[data-part="game-peek-button"]',
   '[data-part="game-restart-open"]',
