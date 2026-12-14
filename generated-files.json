@@ -8,7 +8,7 @@
       "src/assets/pages/",
       "src/assets/samples/"
     ],
-    "inputDigest": "1b4b4e90ca890533cccd4de440e337bb7e4dce17b54b3b3460ee2da847c0de85",
+    "inputDigest": "ee43caec36ff06ab063caed04afa24b63681d22c7cc7388b3e367a22cd2bb296",
     "outputDigest": "3910daee5399999e1f65feeb8f0a7d445b7c1d8e1c65b02a95691934bbc672d7"
   },
   "drawing": {
@@ -20,13 +20,13 @@
   "gift": {
     "command": "npm run book:gift",
     "files": ["book/out/correio-do-crispim-cartao.png", "book/out/correio-do-crispim.pdf"],
-    "inputDigest": "0c42bc051adc6eb41d0006eafdd6e819f3164641d361ee085c700817fe23c313",
+    "inputDigest": "796d34faa1286774af90d1df31674c6c7cc8880ad26dad875ea6895503078abb",
     "outputDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "video": {
     "command": "npm run record:video",
     "files": ["public/videos/game-preview.mp4", "src/assets/videos/game-preview-poster.jpg"],
-    "inputDigest": "50525612fcdc884a15cdd15fe3db541e0a4ea8d9e711f7bc11abb8c4641c03f0",
-    "outputDigest": "4a94f9761bf0bcf1501521678fe732ff902b52f073cb7477062a8fe0a1becaf6"
+    "inputDigest": "4399f7d84ff8708dca7ff09ed40b5ef0757f64463442f57f3bd2b452bd05dd4b",
+    "outputDigest": "49c2bf306d4268d1172df5faf5d04d8004ea08bf7004cf4e132a9f492c5cfc8e"
   }
 }
