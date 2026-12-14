@@ -12,6 +12,7 @@ type Props = {
   image: ImageMetadata;
   imagePart?: string;
   imageSizing?: ImageSizing;
+  isCompact?: boolean;
   part?: string;
 };
 
@@ -22,12 +23,19 @@ const {
   image,
   imagePart,
   imageSizing,
+  isCompact = false,
   part,
 } = Astro.props;
 const art = { colorImage, image, imagePart, imageSizing };
 const hasDetails = Astro.slots.has('details');
 ---
-<PaperCard isFullBleed caption={caption} element={element} part={part}>
+<PaperCard
+  caption={caption}
+  element={element}
+  isCompact={isCompact}
+  isFullBleed
+  part={part}
+>
   {element === PaperCardElement.BUTTON && (
     <span class="drawing-card-art">
       <DrawingArt {...art} />

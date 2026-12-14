@@ -5,6 +5,7 @@ type Props = {
   caption: string;
   captionPart?: string;
   element?: PaperCardElement;
+  isCompact?: boolean;
   isFullBleed?: boolean;
   part?: string;
 };
@@ -13,25 +14,35 @@ const {
   caption,
   captionPart,
   element = PaperCardElement.DIV,
+  isCompact = false,
   isFullBleed = false,
   part,
 } = Astro.props;
 const detailsContent = await Astro.slots.render('details');
 const hasDetails = detailsContent != null && detailsContent.trim().length > 0;
+const captionClasses = [
+  'paper-card-caption',
+  isCompact && 'paper-card-caption-compact',
+];
 const cardClasses = [
   'hover-lift',
   'paper-card',
+  isCompact && 'paper-card-compact',
   isFullBleed ? 'paper-card-full-bleed' : 'paper-card-framed',
+];
+const detailsClasses = [
+  'paper-card-details',
+  isCompact && 'paper-card-details-compact',
 ];
 ---
 {element === PaperCardElement.BUTTON && (
   <button class:list={cardClasses} data-part={part} type="button">
     <slot />
-    <span class="paper-card-caption" data-part={captionPart}>
+    <span class:list={captionClasses} data-part={captionPart}>
       {caption}
     </span>
     {hasDetails && (
-      <span class="paper-card-details">
+      <span class:list={detailsClasses}>
         <slot name="details" />
       </span>
     )}
@@ -40,11 +51,11 @@ const cardClasses = [
 {element === PaperCardElement.DIV && (
   <div class:list={cardClasses} data-part={part}>
     <slot />
-    <p class="paper-card-caption" data-part={captionPart}>
+    <p class:list={captionClasses} data-part={captionPart}>
       {caption}
     </p>
     {hasDetails && (
-      <div class="paper-card-details">
+      <div class:list={detailsClasses}>
         <slot name="details" />
       </div>
     )}
@@ -97,6 +108,20 @@ const cardClasses = [
 
   .paper-card-full-bleed .paper-card-details {
     padding: 0 0.75rem 0.75rem;
+  }
+
+  .paper-card-full-bleed.paper-card-compact .paper-card-caption-compact {
+    @media (--phone-screen) {
+      font-size: 0.6875rem;
+      overflow-wrap: break-word;
+      padding-inline: 0.25rem;
+    }
+  }
+
+  .paper-card-full-bleed.paper-card-compact .paper-card-details-compact {
+    @media (--phone-screen) {
+      padding-inline: 0;
+    }
   }
 
   .paper-card-full-bleed:not([data-part='offer-stage']) .paper-card-caption {
