@@ -72,7 +72,7 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
   .exit-offer-body {
     clip-path: inset(0 round var(--dialog-radius));
     display: grid;
-    grid-template-columns: 17rem 1fr;
+    grid-template-columns: 15rem 1fr;
     position: relative;
   }
 
@@ -85,9 +85,9 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
-    gap: 1.75rem;
+    gap: 2rem;
     justify-content: center;
-    padding: 2.5rem 2.5rem 2rem 2rem;
+    padding: 2rem 2.5rem 2rem 2rem;
   }
 
   .exit-offer-description {
@@ -100,6 +100,7 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
     background-color: var(--paper-white);
     min-height: 0;
     overflow: hidden;
+    position: relative;
   }
 
   .exit-offer-drawings {
@@ -121,7 +122,9 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
   .exit-offer-image {
     display: block;
     height: 100%;
+    inset: 0;
     object-fit: cover;
+    position: absolute;
     width: 100%;
   }
 
