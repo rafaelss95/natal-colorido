@@ -222,3 +222,23 @@ test('pressing Espiar twice leaves the tools in place', async ({ page }) => {
   const releasedBox = await peek.boundingBox();
   expect([releasedBox?.x, releasedBox?.width]).toEqual(firstEdges);
 });
+
+test('a reloaded drawing shows only steady controls until the card is measured', async ({
+  page,
+}) => {
+  const { promise: scriptsReleased, resolve: releaseScripts } = Promise.withResolvers<void>();
+  await page.route(/\/_astro\/.+\.js$/u, async (route) => {
+    await scriptsReleased;
+    await route.continue();
+  });
+  await page.goto(housePath, { waitUntil: 'commit' });
+  const back = page.getByRole('button', { name: copy.text.gameBackLabel });
+  await expect(page.getByText(copy.text.gameLoading)).toBeVisible();
+  await expect(page.getByRole('button', { name: copy.text.gameZoomIn })).toBeHidden();
+  await expect(page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse })).toBeHidden();
+  const backBox = await back.boundingBox();
+  releaseScripts();
+  await expect(page.getByRole('button', { name: copy.text.gameZoomIn })).toBeVisible();
+  await expect(page.getByText(copy.text.gameLoading)).toBeHidden();
+  expect(await back.boundingBox()).toEqual(backBox);
+});

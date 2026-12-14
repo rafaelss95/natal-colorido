@@ -7,12 +7,10 @@ const housePath = GAME_PATH + slug(copy.text.drawingGingerbreadHouse);
 
 test.use({ javaScriptEnabled: false });
 
-test('a drawing page arrives with the drawing open and loading, not the list', async ({ page }) => {
+test('a drawing page arrives loading the drawing, not showing the list', async ({ page }) => {
   await page.goto(housePath);
   await expect(page.getByRole('heading', { level: 1, name: copy.text.gameTitle })).toBeHidden();
-  await expect(
-    page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse }),
-  ).toBeVisible();
+  await expect(page.getByRole('button', { name: copy.text.gameBackLabel })).toBeVisible();
   await expect(page.getByText(copy.text.gameLoading)).toBeVisible();
 });
 

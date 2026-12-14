@@ -497,6 +497,11 @@ type Props = { openTitle?: string | null };
     visibility: hidden;
   }
 
+  .painting:not([data-ready])
+    :is(.card, .panel, .sheet-frame, .stage-title, .zoom) {
+    visibility: hidden;
+  }
+
   .painting:not([hidden]) {
     display: flex;
     flex: 1;

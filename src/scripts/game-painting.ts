@@ -85,6 +85,7 @@ const timers: PaintingTimers = { toast: null };
 export function closePainting(): void {
   state.drawing = null;
   painting.hidden = true;
+  painting.toggleAttribute('data-ready', false);
   restartDialog.close();
   doneDialog.close();
 }
@@ -114,6 +115,7 @@ export async function openDrawing(id: string): Promise<boolean> {
   renderSwatches();
   fitSheet();
   enterSwatches();
+  painting.toggleAttribute('data-ready', true);
   return true;
 }
 
