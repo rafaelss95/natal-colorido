@@ -164,6 +164,7 @@ export const copy = {
     gameBackText: 'Desenhos',
     gameBadgeContinue: 'Continuar',
     gameBadgeDone: 'Pintado',
+    gameBookDownloadName: 'Natal Colorido - Pinte por numero.pdf',
     gameBookLabel: 'Baixar o livro digital',
     gameBookLink: 'Livro digital',
     gameCloseLabel: 'Fechar',
