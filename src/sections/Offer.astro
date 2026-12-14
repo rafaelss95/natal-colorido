@@ -83,13 +83,10 @@ const slides = [
   <div class="container offer-grid">
     <div class="offer-heading">
       <SectionHeading
-        isInline
         shouldReveal
         eyebrow={copy.text.navigationBook}
         title={copy.text.ebookTitle}
-      >
-        {copy.text.offerSubtitle}
-      </SectionHeading>
+      />
     </div>
     <div class="offer-col offer-media reveal">
       <div class="offer-stage">
@@ -161,6 +158,7 @@ const slides = [
     <div class="offer-col offer-content reveal">
       <div class="hover-lift price-card">
         <div class="price-body">
+          <h3 class="price-title">{copy.text.offerSubtitle}</h3>
           <div class="price-main">
             <div>
               <div class="price-line">
@@ -584,5 +582,15 @@ const slides = [
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
+  }
+
+  .price-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    padding-right: 3.5rem;
   }
 </style>
