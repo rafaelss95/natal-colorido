@@ -3,10 +3,7 @@ type Props = { text: string; title: string };
 
 const { text, title } = Astro.props;
 ---
-<li
-  class="feature-card hover-group hover-lift reveal"
-  data-part="feature-card"
->
+<li class="feature-card hover-group hover-lift reveal" data-part="feature-card">
   <slot name="visual" />
   <div class="feature-card-body">
     <p class="feature-card-title">{title}</p>

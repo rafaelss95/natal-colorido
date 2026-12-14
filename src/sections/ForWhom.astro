@@ -47,10 +47,7 @@ const benefits = [
       </div>
       <ul class="benefit-list">
         {benefits.map((benefit) => (
-          <FeatureCard
-            text={benefit.text}
-            title={benefit.title}
-          >
+          <FeatureCard text={benefit.text} title={benefit.title}>
             <span class="benefit-mark hover-tilt" slot="visual">
               <CheckIcon
                 size={IconSize.MEDIUM}
