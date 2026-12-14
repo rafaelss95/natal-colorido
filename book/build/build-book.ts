@@ -3,13 +3,21 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { BookAssets } from '#build/book-assets';
 import type { DrawingAnalysis } from '#build/drawing-analysis';
-import { bookDocument, numberedBookDocument } from '#build/book-document';
+import {
+  bookDocument,
+  bookPageDocument,
+  numberedBookDocument,
+  numberedPageDocument,
+} from '#build/book-document';
+import { ideasSheets } from '#build/book-sheets';
 import { analyzeDrawing } from '#build/drawing-analysis';
 import { writeGameFiles } from '#build/game-files';
 import { printDocuments } from '#build/pdf-printer';
 import { writeSolvedImage, writeThumbnails } from '#build/print-images';
-import { writeSiteImages } from '#build/site-images';
+import { adventSheet, certificateSheet } from '#build/shared-sheets';
+import { writeBookPageImages, writeSiteImages } from '#build/site-images';
 import { creamBackground, grayscale, renderPage, whiteBackground } from '#build/svg-raster';
+import { BookPage } from '#source/ebook';
 import { NUMBERED_BOOK_PATH, gameDrawings } from '#source/game-drawings';
 import { GeneratedOutput, saveRepositoryDigest } from '#source/generated-files';
 
@@ -71,6 +79,16 @@ async function buildBook(): Promise<void> {
     await printBooks(assets, [...analyses.values()], workFolder);
     logStep('books', startedAt);
     await writeSiteImages(artFolder, pagesFolder, samplesFolder);
+    await writeBookPageImages(
+      [
+        { html: bookPageDocument(adventSheet(assets)), page: BookPage.ADVENT },
+        { html: bookPageDocument(certificateSheet(assets)), page: BookPage.CERTIFICATE },
+        { html: bookPageDocument(ideasSheets(assets)), page: BookPage.COLOR_IDEAS },
+        { html: numberedPageDocument(assets, [...analyses.values()]), page: BookPage.NUMBERED },
+      ],
+      samplesFolder,
+      workFolder,
+    );
     logStep('site images', startedAt);
     installSiteFiles();
     saveRepositoryDigest(repositoryFolder, GeneratedOutput.BOOK);

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { copy, formatCopyText } from '#source/copy';
 import { ColorScheme } from '#tests/browser/color-scheme';
 
-const trainLabel = formatCopyText(copy.text.slideColorTitle, { title: copy.text.pageTrain });
+const adventLabel = copy.text.includedAdvent;
 const LIGHT_SELECTION_RING = /rgb\(31, 74, 57\)/u;
 const DARK_SELECTION_RING = /rgb\(167, 215, 187\)/u;
 
@@ -16,11 +16,11 @@ function ringOf(thumbnail: Locator): Promise<string> {
 test('a thumbnail shows its slide', async ({ page }) => {
   await page.goto('/');
   const thumbnail = page.getByRole('button', {
-    name: formatCopyText(copy.text.viewSlide, { label: trainLabel }),
+    name: formatCopyText(copy.text.viewSlide, { label: adventLabel }),
   });
   await thumbnail.click();
   await expect(thumbnail).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('img', { name: trainLabel })).toBeVisible();
+  await expect(page.getByRole('img', { name: adventLabel })).toBeVisible();
 });
 
 test('the cover thumbnail shows the whole cover shrunk to its width', async ({ page }) => {

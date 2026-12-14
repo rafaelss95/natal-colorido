@@ -66,3 +66,27 @@ export function numberedBookDocument(
     title: bookCopy.text.numberedBookTitle,
   });
 }
+
+export function bookPageDocument(sheet: string): string {
+  return htmlDocument({
+    body: sheet,
+    styles: [styleSheet('book.css'), castStyles()],
+    title: bookCopy.text.bookName,
+  });
+}
+
+export function numberedPageDocument(
+  assets: BookAssets,
+  analyses: ReadonlyArray<DrawingAnalysis>,
+): string {
+  return htmlDocument({
+    body: numberedPageSheets(assets, analyses),
+    styles: [
+      styleSheet('book.css'),
+      styleSheet('numbered-book.css'),
+      castStyles(),
+      legendStyles(analyses),
+    ],
+    title: bookCopy.text.numberedBookTitle,
+  });
+}

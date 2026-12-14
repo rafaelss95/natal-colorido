@@ -1,5 +1,5 @@
 ---
-import { offerExampleImages } from '#assets/page-images';
+import { bookPageImages, offerDrawingImage } from '#assets/page-images';
 import BuyButton from '#components/BuyButton.astro';
 import DiscountSeal from '#components/DiscountSeal.astro';
 import EbookCover from '#components/EbookCover.astro';
@@ -25,7 +25,7 @@ import {
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
 import { copy, formatCopyText } from '#source/copy';
-import { ebook, offerExamples } from '#source/ebook';
+import { BookPage, ebook } from '#source/ebook';
 import { IconSize } from '#source/icons';
 import type { IncludedItem } from '#source/included-tag';
 import { IncludedTag } from '#source/included-tag';
@@ -69,14 +69,14 @@ const tagLabels = {
   [IncludedTag.BONUS]: copy.text.includedBonusTag,
   [IncludedTag.INCLUDED]: copy.text.includedTag,
 } as const satisfies Readonly<Record<IncludedTag, string>>;
+const [drawingsItem] = includedItems;
 const slides = [
   { image: null, label: copy.text.slideCover },
-  ...offerExamples.map((example) => ({
-    image: offerExampleImages[example.image],
-    label: example.isColored
-      ? formatCopyText(copy.text.slideColorTitle, { title: example.title })
-      : example.title,
-  })),
+  { image: offerDrawingImage, label: drawingsItem.label },
+  { image: bookPageImages[BookPage.ADVENT], label: copy.text.includedAdvent },
+  { image: bookPageImages[BookPage.CERTIFICATE], label: copy.text.includedCertificate },
+  { image: bookPageImages[BookPage.COLOR_IDEAS], label: copy.text.includedColorIdeas },
+  { image: bookPageImages[BookPage.NUMBERED], label: copy.text.includedGame },
 ] as const;
 ---
 <section class="offer section-tint" data-part="offer" id="livro">
