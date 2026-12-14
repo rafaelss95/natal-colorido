@@ -72,9 +72,10 @@ function placeSheet(cardRatio: number, railWidth: number): void {
   const height = stage.clientHeight;
   const toolbarHeight = CARD_TOOLBAR_HEIGHT_IN_PIXELS * cardRatio;
   const barRatio = layoutRatio('--bar-room-ratio', 1);
+  const titleSpace = cardRatio > 0 ? SHEET_PADDING_IN_PIXELS : TITLE_SPACE_IN_PIXELS;
   const bottomSpace =
     CONTROLS_SPACE_IN_PIXELS * layoutRatio('--zoom-room-ratio', 1) +
-    (barRatio > 0 ? TITLE_SPACE_IN_PIXELS : SHEET_PADDING_IN_PIXELS * HALF_NUMBER);
+    (barRatio > 0 ? titleSpace : SHEET_PADDING_IN_PIXELS * HALF_NUMBER);
   const room = (top: number): number =>
     Math.min(
       height - top - toolbarHeight - bottomSpace,
@@ -95,7 +96,11 @@ function placeSheet(cardRatio: number, railWidth: number): void {
   fitted.width = sheetWidth;
   sheet.style.width = pixels(sheetWidth);
   sheet.style.height = pixels(sheetHeight);
-  title.style.top = pixels(fitted.top + sheetHeight + TITLE_GAP_IN_PIXELS);
+  if (cardRatio > 0) {
+    title.style.removeProperty('top');
+  } else {
+    title.style.top = pixels(fitted.top + sheetHeight + TITLE_GAP_IN_PIXELS);
+  }
   painting.style.setProperty('--fit-height', pixels(fitted.height));
   painting.style.setProperty('--fit-left', pixels(fitted.left));
   painting.style.setProperty('--fit-top', pixels(fitted.top));

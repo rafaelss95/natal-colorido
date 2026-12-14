@@ -719,31 +719,39 @@ type Props = { openTitle?: string | null };
     pointer-events: none;
     position: absolute;
     text-align: center;
-    text-overflow: ellipsis;
     transition: opacity 0.25s var(--ease-standard);
-    white-space: nowrap;
 
     @media (--stacked-layout) {
       left: 1rem;
       right: 1rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     @media (--card-layout) {
-      left: calc(var(--fit-left) - var(--rail-width));
-      width: calc(var(--rail-width) + var(--fit-width));
+      align-items: center;
+      display: flex;
+      font-size: 1rem;
+      height: var(--toolbar-height);
+      justify-content: center;
+      left: calc(var(--fit-left) - var(--rail-width) + 13.375rem);
+      top: calc(var(--fit-top) - var(--toolbar-height));
+      width: calc(var(--rail-width) + var(--fit-width) - 20rem);
     }
 
     @media (--phone-screen) {
       font-size: 1rem;
     }
 
-    @media (--tablet-screen) {
+    @media (--tablet-screen) and (--stacked-layout) {
       font-size: 1.125rem;
     }
   }
 
   .stage-title[data-away] {
-    opacity: 0;
+    @media (--stacked-layout) {
+      opacity: 0;
+    }
   }
 
   .swatch {
