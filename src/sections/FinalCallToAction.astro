@@ -21,6 +21,10 @@ import { IconSize } from '#source/icons';
 import { offerPhases, phaseTexts } from '#source/price-phase';
 import { PriceSize } from '#source/price-size';
 import { starPath } from '#source/star-path';
+import { BuyButtonEffect } from '#source/buy-button-effect';
+import { SectionHeadingTextWidth } from '#source/section-heading-text-width';
+import { SectionHeadingTitleAlign } from '#source/section-heading-title-align';
+import { SectionHeadingTone } from '#source/section-heading-tone';
 
 const INNER_POINT_SCALE = 0.42;
 const stars = [
@@ -67,11 +71,11 @@ const flowSteps = [
         <div class="final-copy">
           <div class="final-intro">
             <SectionHeading
-              isOnDarkBackground
-              isTextWide
-              isTitleJustified
               size={HeadingSize.EXTRA_LARGE}
+              textWidth={SectionHeadingTextWidth.WIDE}
               title={copy.text.finalTitle}
+              titleAlign={SectionHeadingTitleAlign.JUSTIFIED}
+              tone={SectionHeadingTone.ON_DARK}
             >
               <p class="final-eyebrow" slot="eyebrow">
                 <span aria-hidden="true" class="final-dot" />
@@ -105,7 +109,7 @@ const flowSteps = [
             </div>
             <div class="final-buy">
               <BuyButton
-                hasShine
+                effect={BuyButtonEffect.SHINE}
                 variant={ButtonVariant.FULL}
                 width={ButtonWidth.FULL}
               />

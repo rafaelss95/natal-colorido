@@ -1,42 +1,37 @@
 ---
 import { PaperCardElement, paperCardTags } from '#source/paper-card-element';
+import { PaperCardSize } from '#source/paper-card-size';
+import {
+  PaperCardSurface,
+  paperCardSurfaceClasses,
+} from '#source/paper-card-surface';
 
 type Props = {
   caption: string;
   captionPart?: string;
   element?: PaperCardElement;
-  isCompact?: boolean;
-  isFullBleed?: boolean;
-  isNested?: boolean;
   part?: string;
+  size?: PaperCardSize;
+  surface?: PaperCardSurface;
 };
 
 const {
   caption,
   captionPart,
   element = PaperCardElement.DIV,
-  isCompact = false,
-  isFullBleed = false,
-  isNested = false,
   part,
+  size = PaperCardSize.REGULAR,
+  surface = PaperCardSurface.FRAMED,
 } = Astro.props;
 const detailsContent = await Astro.slots.render('details');
 const hasDetails = detailsContent != null && detailsContent.trim().length > 0;
-const captionClasses = [
-  'paper-card-caption',
-  isCompact && 'paper-card-caption-compact',
-];
+const captionClasses = ['paper-card-caption', `paper-card-caption-${size}`];
 const cardClasses = [
-  !isNested && 'hover-lift',
   'paper-card',
-  isNested && 'paper-card-nested',
-  isCompact && 'paper-card-compact',
-  isFullBleed ? 'paper-card-full-bleed' : 'paper-card-framed',
+  `paper-card-${size}`,
+  ...paperCardSurfaceClasses(surface),
 ];
-const detailsClasses = [
-  'paper-card-details',
-  isCompact && 'paper-card-details-compact',
-];
+const detailsClasses = ['paper-card-details', `paper-card-details-${size}`];
 const {
   block: DetailsTag,
   caption: CaptionTag,
@@ -119,11 +114,11 @@ const {
     font-size: 0.9rem;
   }
 
-  .paper-card-nested {
+  .paper-card-inset {
     background-color: var(--card-background);
   }
 
-  .paper-card:not(.paper-card-nested) {
+  .paper-card:not(.paper-card-inset) {
     background-color: var(--book-paper-background);
     border-radius: 1.25rem;
   }

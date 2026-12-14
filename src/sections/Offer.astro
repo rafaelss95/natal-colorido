@@ -32,6 +32,10 @@ import type { IncludedItem } from '#source/included-tag';
 import { IncludedTag } from '#source/included-tag';
 import { PriceSize } from '#source/price-size';
 import { Image } from 'astro:assets';
+import { BuyButtonEffect } from '#source/buy-button-effect';
+import { BuyButtonPlacement } from '#source/buy-button-placement';
+import { CoverCorners } from '#source/cover-corners';
+import { PaperCardSurface } from '#source/paper-card-surface';
 
 const includedItems = [
   {
@@ -88,11 +92,10 @@ const slides = [
     <div class="hover-lift offer-col offer-media reveal">
       <div class="offer-stage">
         <PaperCard
-          isFullBleed
-          isNested
           caption={copy.text.slideCover}
           captionPart="offer-label"
           part="offer-stage"
+          surface={PaperCardSurface.INSET}
         >
           <div class="offer-stage-inner">
             {slides.map((slide, index) => (
@@ -117,7 +120,7 @@ const slides = [
                   </div>
                 ) : (
                   <div class="offer-cover-frame">
-                    <EbookCover isFlush />
+                    <EbookCover corners={CoverCorners.SQUARE} />
                   </div>
                 )}
               </div>
@@ -191,8 +194,8 @@ const slides = [
             <GiftLink />
           </div>
           <BuyButton
-            hasShine
-            isFlush
+            effect={BuyButtonEffect.SHINE}
+            placement={BuyButtonPlacement.CARD_EDGE}
             variant={ButtonVariant.FULL}
             width={ButtonWidth.FULL}
           />

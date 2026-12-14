@@ -4,6 +4,8 @@ import DrawingArt from '#components/DrawingArt.astro';
 import PaperCard from '#components/PaperCard.astro';
 import type { ImageSizing } from '#source/art-image';
 import { PaperCardElement, paperCardTags } from '#source/paper-card-element';
+import { PaperCardSize } from '#source/paper-card-size';
+import { PaperCardSurface } from '#source/paper-card-surface';
 
 type Props = {
   caption: string;
@@ -12,8 +14,8 @@ type Props = {
   image: ImageMetadata;
   imagePart?: string;
   imageSizing?: ImageSizing;
-  isCompact?: boolean;
   part?: string;
+  size?: PaperCardSize;
 };
 
 const {
@@ -23,8 +25,8 @@ const {
   image,
   imagePart,
   imageSizing,
-  isCompact = false,
   part,
+  size = PaperCardSize.REGULAR,
 } = Astro.props;
 const art = { colorImage, image, imagePart, imageSizing };
 const hasDetails = Astro.slots.has('details');
@@ -33,9 +35,9 @@ const { block: ArtTag } = paperCardTags(element);
 <PaperCard
   caption={caption}
   element={element}
-  isCompact={isCompact}
-  isFullBleed
   part={part}
+  size={size}
+  surface={PaperCardSurface.FULL_BLEED}
 >
   <ArtTag class="drawing-card-art">
     <DrawingArt {...art} />

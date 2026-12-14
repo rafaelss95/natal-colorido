@@ -1,9 +1,10 @@
 ---
 import EbookCover from '#components/EbookCover.astro';
+import { CoverCorners } from '#source/cover-corners';
 ---
 <div class="cover-miniature" data-part="cover-miniature">
   <div class="cover-miniature-scale" data-part="cover-miniature-scale">
-    <EbookCover isFlush />
+    <EbookCover corners={CoverCorners.SQUARE} />
   </div>
 </div>
 <script>

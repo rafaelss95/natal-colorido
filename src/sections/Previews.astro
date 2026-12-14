@@ -22,6 +22,8 @@ import {
   SegmentedControlSize,
   SegmentedControlWidth,
 } from '#source/segmented-control';
+import { BuyButtonElement } from '#source/buy-button-element';
+import { BuyButtonPlacement } from '#source/buy-button-placement';
 
 const drawingCount = ebook.drawingCount;
 const previewModes = [
@@ -99,8 +101,8 @@ const samplePhotoSizing = {
               </span>
             </p>
             <BuyButton
-              isFace
-              isFlush
+              element={BuyButtonElement.FACE}
+              placement={BuyButtonPlacement.CARD_EDGE}
               variant={ButtonVariant.COMPACT}
               width={ButtonWidth.FULL}
             />

@@ -22,6 +22,7 @@ import {
   SegmentedControlSize,
   SegmentedControlWidth,
 } from '#source/segmented-control';
+import { PaperCardSize } from '#source/paper-card-size';
 
 const { isHidden = false } = Astro.props;
 const filterModes = [
@@ -93,8 +94,8 @@ type Props = { isHidden?: boolean };
               element={PaperCardElement.BUTTON}
               image={files.thumb}
               imagePart="game-thumb"
-              isCompact
               part="game-drawing"
+              size={PaperCardSize.COMPACT}
             >
               <span class="badge badge-going">
                 {copy.text.gameBadgeContinue}

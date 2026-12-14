@@ -8,12 +8,13 @@ import {
   ART_IMAGE_QUALITY_PERCENT,
 } from '#source/art-image';
 import { copy } from '#source/copy';
+import { CoverCorners } from '#source/cover-corners';
 import { PageImage } from '#source/ebook';
 import { starPath } from '#source/star-path';
 
-type Props = { isFlush?: boolean };
+type Props = { corners?: CoverCorners };
 
-const { isFlush = false } = Astro.props;
+const { corners = CoverCorners.ROUNDED } = Astro.props;
 const LARGE_STAR_INNER_RADIUS_IN_PIXELS = 2.4;
 const LARGE_STAR_OUTER_RADIUS_IN_PIXELS = 6;
 const SMALL_STAR_INNER_RADIUS_IN_PIXELS = 1.6;
@@ -24,7 +25,7 @@ const stars = [
   { centerX: 86, centerY: 200, isSmall: false },
 ];
 ---
-<div class:list={['ebook-cover', { 'ebook-cover-rounded': !isFlush }]}>
+<div class:list={['ebook-cover', `ebook-cover-${corners}`]}>
   <svg aria-hidden="true" class="cover-art" viewBox="0 0 300 400">
     {stars.map((star) => (
       <path

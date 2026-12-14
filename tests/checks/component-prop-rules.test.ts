@@ -1,6 +1,10 @@
 import { expect, test } from 'vitest';
 import { componentPropProblems } from '#source/checks/component-prop-rules';
 
+function props(fields: ReadonlyArray<string>): string {
+  return ['---', 'type Props = {', ...fields, '};', '---', '<div />'].join('\n');
+}
+
 test('a component takes props that name the choice instead of a class', () => {
   const button = [
     '---',
@@ -60,5 +64,22 @@ test('tags picked by a tags function take a class like any HTML element', () => 
   ].join('\n');
   expect(componentPropProblems('src/components/Card.astro', text)).toEqual([
     'src/components/Card.astro passes a class to Panel, give it a prop instead',
+  ]);
+});
+
+test('a component keeps at most one boolean prop and picks its look with enums', () => {
+  expect(
+    componentPropProblems(
+      'src/components/Card.astro',
+      props(['  isOpen?: boolean;', '  size: Size;']),
+    ),
+  ).toEqual([]);
+  expect(
+    componentPropProblems(
+      'src/components/Card.astro',
+      props(['  isCompact?: boolean;', '  isNested?: boolean;']),
+    ),
+  ).toEqual([
+    'src/components/Card.astro takes 2 boolean props, pick the look with an enum and keep at most one boolean for a state',
   ]);
 });

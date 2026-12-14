@@ -1,28 +1,29 @@
 ---
 import { HeadingSize } from '#source/heading-size';
+import { SectionHeadingTextWidth } from '#source/section-heading-text-width';
+import { SectionHeadingTitleAlign } from '#source/section-heading-title-align';
+import { SectionHeadingTone } from '#source/section-heading-tone';
 
 type Props = {
   eyebrow?: string;
-  isInline?: boolean;
-  isOnDarkBackground?: boolean;
-  isTextWide?: boolean;
-  isTitleJustified?: boolean;
   shouldReveal?: boolean;
   size?: HeadingSize;
+  textWidth?: SectionHeadingTextWidth;
   title: string;
+  titleAlign?: SectionHeadingTitleAlign;
   titlePart?: string;
+  tone?: SectionHeadingTone;
 };
 
 const {
   eyebrow,
-  isInline = false,
-  isOnDarkBackground = false,
-  isTextWide = false,
-  isTitleJustified = false,
   shouldReveal = false,
   size = HeadingSize.MEDIUM,
+  textWidth = SectionHeadingTextWidth.NARROW,
   title,
+  titleAlign = SectionHeadingTitleAlign.START,
   titlePart,
+  tone = SectionHeadingTone.DEFAULT,
 } = Astro.props;
 const hasEyebrowSlot = Astro.slots.has('eyebrow');
 const hasText = Astro.slots.has('default');
@@ -31,13 +32,10 @@ const hasText = Astro.slots.has('default');
   class:list={[
     'section-heading',
     `section-heading-${size}`,
-    {
-      'section-heading-inline': isInline,
-      'section-heading-justified': isTitleJustified,
-      'section-heading-on-dark': isOnDarkBackground,
-      'section-heading-wide': isTextWide,
-      reveal: shouldReveal,
-    },
+    `section-heading-${textWidth}`,
+    `section-heading-${titleAlign}`,
+    `section-heading-${tone}`,
+    { reveal: shouldReveal },
   ]}
 >
   <div class="heading-top">
@@ -71,6 +69,12 @@ const hasText = Astro.slots.has('default');
     flex-direction: column;
   }
 
+  .section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
   .section-heading-extra-large .heading-top {
     gap: 1rem;
   }
@@ -84,22 +88,6 @@ const hasText = Astro.slots.has('default');
 
     @media (--tablet-screen) {
       font-size: 3rem;
-    }
-  }
-
-  .section-heading-inline {
-    @media (--below-desktop-screen) {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    @media (--desktop-screen) {
-      align-items: end;
-      column-gap: 3rem;
-      display: grid;
-      grid-template-columns: auto minmax(0, 36rem);
-      justify-content: space-between;
     }
   }
 
@@ -125,6 +113,10 @@ const hasText = Astro.slots.has('default');
     }
   }
 
+  .section-heading-medium {
+    max-width: 42rem;
+  }
+
   .section-heading-medium .section-title {
     line-height: 1.1;
 
@@ -135,10 +127,6 @@ const hasText = Astro.slots.has('default');
     @media (--tablet-screen) {
       font-size: 2.5rem;
     }
-  }
-
-  .section-heading-medium:not(.section-heading-inline) {
-    max-width: 42rem;
   }
 
   .section-heading-on-dark .eyebrow {
@@ -162,12 +150,6 @@ const hasText = Astro.slots.has('default');
 
   .section-heading:not(.section-heading-extra-large) .heading-top {
     gap: 0.5rem;
-  }
-
-  .section-heading:not(.section-heading-inline) {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
   }
 
   .section-heading:not(.section-heading-large) .section-text {

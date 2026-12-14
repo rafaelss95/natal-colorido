@@ -17,6 +17,7 @@ import { FloatCardVariant } from '#source/float-card-variant';
 import { IconSize } from '#source/icons';
 import { phaseTexts } from '#source/price-phase';
 import { PriceSize } from '#source/price-size';
+import { BuyButtonEffect } from '#source/buy-button-effect';
 
 const SNOWFLAKE_COUNT = 22;
 const snowflakes = Array.from(
@@ -55,7 +56,7 @@ const snowflakes = Array.from(
             <ArrowDownIcon size={IconSize.MEDIUM} />
           </Button>
           <BuyButton
-            hasShine
+            effect={BuyButtonEffect.SHINE}
             variant={ButtonVariant.FULL}
             width={ButtonWidth.FULL_ON_PHONE}
           />

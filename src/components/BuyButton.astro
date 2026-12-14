@@ -1,6 +1,9 @@
 ---
 import ArrowRightIcon from '#components/icons/ArrowRightIcon.astro';
 import Price from '#components/Price.astro';
+import { BuyButtonEffect } from '#source/buy-button-effect';
+import { BuyButtonElement } from '#source/buy-button-element';
+import { BuyButtonPlacement } from '#source/buy-button-placement';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
 import { checkoutLink } from '#source/checkout-link';
@@ -9,22 +12,25 @@ import { IconSize } from '#source/icons';
 import { PriceSize } from '#source/price-size';
 
 type Props = {
-  hasShine?: boolean;
-  isFace?: boolean;
-  isFlush?: boolean;
+  effect?: BuyButtonEffect;
+  element?: BuyButtonElement;
   label?: string;
+  placement?: BuyButtonPlacement;
   variant?: ButtonVariant;
   width?: ButtonWidth;
 };
 
 const {
-  hasShine = false,
-  isFace = false,
-  isFlush = false,
+  effect = BuyButtonEffect.NONE,
+  element = BuyButtonElement.LINK,
   label = copy.text.buyShortTitle,
+  placement = BuyButtonPlacement.STANDALONE,
   variant = ButtonVariant.FULL,
   width = ButtonWidth.CONTENT,
 } = Astro.props;
+const isFlush = placement === BuyButtonPlacement.CARD_EDGE;
+const hasShine = effect === BuyButtonEffect.SHINE;
+const isFace = element === BuyButtonElement.FACE;
 const href = checkoutLink();
 ---
 {(() => {
