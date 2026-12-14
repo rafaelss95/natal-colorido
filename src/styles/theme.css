@@ -24,6 +24,7 @@
   --scrollbar-thumb-hover: color-mix(in oklab, var(--text) 55%, transparent);
   --selected-background: var(--pine-soft);
   --snow: #fcf6ec;
+  --star: #ffb92a;
   --tooltip-on-light-background: var(--cocoa);
   --tooltip-on-light-text: var(--snow);
 }

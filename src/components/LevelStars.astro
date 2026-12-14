@@ -8,13 +8,12 @@ type Props = { level: DrawingLevel; size: IconSize };
 const { level, size } = Astro.props;
 ---
 <span class="level-stars">
-  <StarIcon size={size} />
-  {level === DrawingLevel.DETAILED && <StarIcon size={size} />}
+  <StarIcon isFilled size={size} />
+  {level === DrawingLevel.DETAILED && <StarIcon isFilled size={size} />}
 </span>
 <style>
   .level-stars {
-    color: var(--gold);
+    color: var(--star);
     display: inline-flex;
-    fill: currentcolor;
   }
 </style>

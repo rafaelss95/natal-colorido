@@ -8,4 +8,4 @@ export enum IconSize {
 
 export type IconComponent = (props: IconProps) => unknown;
 
-export type IconProps = { size?: IconSize; strokeWidth?: number };
+export type IconProps = { isFilled?: boolean; size?: IconSize; strokeWidth?: number };
