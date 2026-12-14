@@ -424,7 +424,7 @@ const slides = [
   }
 
   .offer-slide-cover:not([hidden]) {
-    align-content: center;
+    align-content: end;
     display: grid;
   }
 
@@ -460,6 +460,11 @@ const slides = [
       flex-grow: 1;
       min-height: 0;
     }
+  }
+
+  .offer-stage:has(.offer-slide-cover:not([hidden])) {
+    --paper-card-caption-background: var(--cover-ground);
+    --paper-card-caption-ink: var(--snow);
   }
 
   .offer-thumb {

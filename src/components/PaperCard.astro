@@ -72,9 +72,16 @@ const detailsClasses = [
   }
 
   .paper-card-caption {
-    color: var(--book-ink);
+    background-color: var(--paper-card-caption-background, transparent);
+    color: var(--paper-card-caption-ink, var(--book-ink));
     font-weight: 500;
     text-align: center;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color 0.25s var(--ease-standard),
+        color 0.25s var(--ease-standard);
+    }
   }
 
   .paper-card-caption:not(:last-child) {
