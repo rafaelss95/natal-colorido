@@ -72,7 +72,7 @@ const savedChoice = readChoice();
 if (isCookieChoiceAccepted(savedChoice)) {
   startSessionReplay();
 }
-if (banner.dataset.preview != null) {
+if (document.querySelector('[data-part="cookie-preview"]') != null) {
   onShortcut(Shortcut.COOKIES, previewBanner);
   document.addEventListener('click', (event) => {
     if (

@@ -1,8 +1,8 @@
 ---
-import { IconSize } from '#source/icons';
+import { IconFill, IconSize } from '#source/icons';
 
 type Props = {
-  isFilled?: boolean;
+  fill?: IconFill;
   path: string;
   size?: IconSize;
   strokeWidth?: number;
@@ -10,7 +10,7 @@ type Props = {
 
 const DEFAULT_STROKE_WIDTH_IN_PIXELS = 2;
 const {
-  isFilled = false,
+  fill = IconFill.OUTLINE,
   path,
   size = IconSize.MEDIUM,
   strokeWidth = DEFAULT_STROKE_WIDTH_IN_PIXELS,
@@ -22,11 +22,15 @@ const sizeClasses = {
   [IconSize.MEDIUM]: 'icon-16',
   [IconSize.SMALL]: 'icon-14',
 } satisfies Record<IconSize, string>;
+const fillValues = {
+  [IconFill.OUTLINE]: 'none',
+  [IconFill.SOLID]: 'currentColor',
+} satisfies Record<IconFill, string>;
 ---
 <svg
   aria-hidden="true"
   class:list={['icon', sizeClasses[size]]}
-  fill={isFilled ? 'currentColor' : 'none'}
+  fill={fillValues[fill]}
   stroke="currentColor"
   stroke-linecap="round"
   stroke-linejoin="round"

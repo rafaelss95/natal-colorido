@@ -13,22 +13,20 @@ import StarIcon from '#components/icons/StarIcon.astro';
 import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
 import ZoomOutIcon from '#components/icons/ZoomOutIcon.astro';
 import SegmentedControl from '#components/SegmentedControl.astro';
+import TestingOnly from '#components/TestingOnly.astro';
 import { ButtonTone } from '#source/button-tone';
 import { ColorName, colorNameText } from '#source/color-name';
 import { copy } from '#source/copy';
 import { DialogSize } from '#source/dialog-size';
-import { IconSize } from '#source/icons';
+import { IconFill, IconSize } from '#source/icons';
 import { PaintMode } from '#source/paint-progress';
 import {
   SegmentedControlRole,
   SegmentedControlSize,
   SegmentedControlWidth,
 } from '#source/segmented-control';
-import { siteAddress } from '#source/site-address';
-import { isProductionBuild } from '#source/site-url';
 
 const { openTitle = null } = Astro.props;
-const isProduction = isProductionBuild(siteAddress);
 const freePaints = [
   { color: ColorName.RED, savedNumber: 0 },
   { color: ColorName.ORANGE, savedNumber: 1 },
@@ -235,7 +233,7 @@ type Props = { openTitle?: string | null };
           <RotateCcwIcon size={IconSize.LARGE} />
           <span class="tool-text">{copy.text.gameRestart}</span>
         </button>
-        {!isProduction && (
+        <TestingOnly>
           <button
             class="tool tool-complete"
             data-part="game-complete"
@@ -244,7 +242,7 @@ type Props = { openTitle?: string | null };
             <CheckIcon size={IconSize.LARGE} />
             <span class="tool-text">{copy.text.gameComplete}</span>
           </button>
-        )}
+        </TestingOnly>
       </div>
     </div>
   </div>
@@ -291,7 +289,7 @@ type Props = { openTitle?: string | null };
         ></canvas>
         <p class="game-done-name" data-part="game-done-name"></p>
         <span class="game-done-badge">
-          <StarIcon isFilled size={IconSize.MEDIUM} />
+          <StarIcon fill={IconFill.SOLID} size={IconSize.MEDIUM} />
         </span>
       </div>
     </div>
@@ -490,6 +488,24 @@ type Props = { openTitle?: string | null };
     }
   }
 
+  .game-dialog-text {
+    color: var(--text-soft);
+  }
+
+  .game-dialog-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    line-height: 1.15;
+
+    @media (--phone-screen) {
+      font-size: 1.75rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 2rem;
+    }
+  }
+
   .game-done-art {
     background-color: var(--pine);
     background-image:
@@ -559,24 +575,6 @@ type Props = { openTitle?: string | null };
     font-size: 0.9375rem;
     line-height: 1.2;
     text-align: center;
-  }
-
-  .game-dialog-text {
-    color: var(--text-soft);
-  }
-
-  .game-dialog-title {
-    color: var(--pine-ink);
-    font-family: var(--font-festive);
-    line-height: 1.15;
-
-    @media (--phone-screen) {
-      font-size: 1.75rem;
-    }
-
-    @media (--tablet-screen) {
-      font-size: 2rem;
-    }
   }
 
   .modes {

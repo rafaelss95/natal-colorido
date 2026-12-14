@@ -10,8 +10,6 @@ import {
   metaPixelEnvironmentFrom,
   metaPixelIdentifier,
 } from '#source/meta-pixel';
-import { siteAddress } from '#source/site-address';
-import { isProductionBuild } from '#source/site-url';
 
 type Props = { placement: CookieBannerPlacement };
 
@@ -24,7 +22,6 @@ const environment = metaPixelEnvironmentFrom(process.env);
 const hasAdPixel =
   isMetaPixelEnabled(environment.flag) &&
   metaPixelIdentifier(environment.identifier) != null;
-const isProduction = isProductionBuild(siteAddress);
 const bannerScript = cookieBannerScript();
 Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 ---
@@ -32,7 +29,6 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
   aria-labelledby="cookie-banner-title"
   class:list={['cookie-banner', placementClasses[placement]]}
   data-part="cookie-banner"
-  data-preview={isProduction ? undefined : ''}
   role="region"
 >
   <div class="cookie-inner">

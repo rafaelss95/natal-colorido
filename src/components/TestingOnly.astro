@@ -1,0 +1,7 @@
+---
+import { siteAddress } from '#source/site-address';
+import { isProductionBuild } from '#source/site-url';
+
+const isTestingBuild = !isProductionBuild(siteAddress);
+---
+{isTestingBuild && <slot />}
