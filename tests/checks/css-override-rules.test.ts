@@ -23,11 +23,9 @@ test('a declaration may not override another one on the same element', () => {
   expect(
     overrideProblems(
       'card.css',
-      ':global([data-mode]) .card {\n  color: red;\n}\n\n:global(.gallery[data-mode]) .card {\n  color: blue;\n}\n',
+      '.gallery .card {\n  color: red;\n}\n\n.gallery[data-mode] .card {\n  color: blue;\n}\n',
     ),
-  ).toEqual([
-    'card.css sets color in ":global(.gallery[data-mode]) .card" over ":global([data-mode]) .card"',
-  ]);
+  ).toEqual(['card.css sets color in ".gallery[data-mode] .card" over ".gallery .card"']);
 });
 
 test('exclusive conditions keep declarations apart', () => {

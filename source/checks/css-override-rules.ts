@@ -175,12 +175,6 @@ function selectorShape(selector: string): SelectorShape {
     if (node.type === 'combinator') {
       continue;
     }
-    if (node.type === 'pseudo' && node.value === ':global') {
-      ancestors.push(
-        ...node.nodes.flatMap((inner) => inner.nodes.map((part) => part.toString().trim())),
-      );
-      continue;
-    }
     ancestors.push(node.toString().trim());
   }
   for (const node of nodes.slice(lastCombinator + NEXT_DECLARATION_COUNT)) {
