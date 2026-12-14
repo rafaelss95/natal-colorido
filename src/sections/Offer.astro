@@ -96,63 +96,65 @@ const slides = [
           captionPart="offer-label"
           part="offer-stage"
         >
-          <div class="offer-stage-inner">
-            {slides.map((slide, index) => (
-              <div
-                class:list={[
-                  'hover-zoom',
-                  'offer-slide',
-                  slide.image ? 'offer-slide-art' : 'offer-slide-cover',
-                ]}
-                data-label={slide.label}
-                data-part="offer-slide"
-                hidden={index !== 0}
-              >
-                {slide.image ? (
-                  <div class="offer-art">
+          <div class="offer-stage-body">
+            <div class="offer-stage-inner">
+              {slides.map((slide, index) => (
+                <div
+                  class:list={[
+                    'hover-zoom',
+                    'offer-slide',
+                    slide.image ? 'offer-slide-art' : 'offer-slide-cover',
+                  ]}
+                  data-label={slide.label}
+                  data-part="offer-slide"
+                  hidden={index !== 0}
+                >
+                  {slide.image ? (
+                    <div class="offer-art">
+                      <Image
+                        alt={slide.label}
+                        class="offer-art-image"
+                        loading="lazy"
+                        quality={ART_IMAGE_QUALITY_PERCENT}
+                        src={slide.image}
+                      />
+                    </div>
+                  ) : (
+                    <EbookCover isFlush />
+                  )}
+                </div>
+              ))}
+            </div>
+            <div class="offer-thumbs">
+              {slides.map((slide, index) => (
+                <button
+                  aria-label={formatCopyText(copy.text.viewSlide, {
+                    label: slide.label,
+                  })}
+                  aria-pressed={index === 0 ? 'true' : 'false'}
+                  class="offer-thumb"
+                  data-active={index === 0 ? '' : undefined}
+                  data-part="offer-thumb"
+                  type="button"
+                >
+                  {slide.image ? (
                     <Image
-                      alt={slide.label}
-                      class="offer-art-image"
+                      alt=""
+                      class="offer-thumb-art"
                       loading="lazy"
                       quality={ART_IMAGE_QUALITY_PERCENT}
+                      sizes={ART_THUMB_SIZES}
                       src={slide.image}
+                      widths={[...ART_THUMB_WIDTHS_IN_PIXELS]}
                     />
-                  </div>
-                ) : (
-                  <EbookCover isFlush />
-                )}
-              </div>
-            ))}
+                  ) : (
+                    <EbookCoverMiniature />
+                  )}
+                </button>
+              ))}
+            </div>
           </div>
         </PaperCard>
-      </div>
-      <div class="offer-thumbs">
-        {slides.map((slide, index) => (
-          <button
-            aria-label={formatCopyText(copy.text.viewSlide, {
-              label: slide.label,
-            })}
-            aria-pressed={index === 0 ? 'true' : 'false'}
-            class="offer-thumb"
-            data-active={index === 0 ? '' : undefined}
-            data-part="offer-thumb"
-            type="button"
-          >
-            {slide.image ? (
-              <Image
-                alt=""
-                class="offer-thumb-art"
-                loading="lazy"
-                quality={ART_IMAGE_QUALITY_PERCENT}
-                sizes={ART_THUMB_SIZES}
-                src={slide.image}
-                widths={[...ART_THUMB_WIDTHS_IN_PIXELS]}
-              />
-            ) : (
-              <EbookCoverMiniature />
-            )}
-          </button>
-        ))}
       </div>
     </div>
     <div class="offer-col offer-content reveal">
@@ -380,22 +382,10 @@ const slides = [
   }
 
   .offer-media {
-    @media (--below-desktop-screen) {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
     @media (--tablet-screen) and (--below-desktop-screen) {
       margin-inline: auto;
       max-width: 28rem;
       width: 100%;
-    }
-
-    @media (--desktop-screen) {
-      display: grid;
-      gap: 0.5rem;
-      grid-template-columns: 3.5rem minmax(0, 1fr);
     }
   }
 
@@ -421,9 +411,23 @@ const slides = [
 
   .offer-stage {
     display: grid;
+    height: 100%;
+  }
+
+  .offer-stage-body {
+    min-height: 0;
+    min-width: 0;
+
+    @media (--below-desktop-screen) {
+      display: flex;
+      flex-direction: column;
+    }
 
     @media (--desktop-screen) {
-      grid-column: 2;
+      display: grid;
+      flex-grow: 1;
+      grid-template-columns: 3.5rem minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
     }
   }
 
@@ -437,8 +441,10 @@ const slides = [
     }
 
     @media (--desktop-screen) {
-      flex-grow: 1;
+      grid-column: 2;
+      grid-row: 1;
       min-height: 0;
+      min-width: 0;
     }
   }
 
@@ -447,9 +453,7 @@ const slides = [
     border-radius: 0.5rem;
     overflow: hidden;
     padding: 0.25rem;
-    transition:
-      box-shadow 0.2s var(--ease-standard),
-      transform 0.2s var(--ease-standard);
+    transition: box-shadow 0.2s var(--ease-standard);
   }
 
   .offer-thumb-art {
@@ -463,12 +467,6 @@ const slides = [
     @media (--desktop-screen) {
       height: 100%;
       object-fit: contain;
-    }
-  }
-
-  .offer-thumb:hover {
-    @media (hover: hover) {
-      transform: translateY(-0.125rem);
     }
   }
 
@@ -501,12 +499,11 @@ const slides = [
     }
 
     @media (--desktop-screen) {
-      align-self: stretch;
-      contain: size;
       gap: 0.4375rem;
       grid-auto-rows: minmax(0, 1fr);
       grid-column: 1;
       grid-row: 1;
+      min-height: 0;
     }
   }
 
