@@ -19,3 +19,15 @@ test('the game home arrives with the list and no drawing', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: copy.text.gameTitle })).toBeVisible();
   await expect(page.getByText(copy.text.gameLoading)).toBeHidden();
 });
+
+test('the chosen level is filled before any script places the pill', async ({ page }) => {
+  await page.goto(GAME_PATH);
+  const filter = page.getByRole('group', { name: copy.text.gameFiltersLabel });
+  const chosen = filter.getByRole('button', { pressed: true });
+  await expect(chosen).toHaveCount(1);
+  await expect(chosen).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(filter.getByRole('button', { pressed: false }).first()).toHaveCSS(
+    'background-color',
+    'rgba(0, 0, 0, 0)',
+  );
+});

@@ -23,6 +23,7 @@ test('the game level filter slides the shared pill under the chosen level', asyn
       );
     })
     .toBeLessThan(PILL_TOLERANCE_IN_PIXELS);
+  await expect(detailed).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 });
 
 test('the game level filter works with the keyboard', async ({ page }) => {

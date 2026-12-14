@@ -187,6 +187,11 @@ const widthClasses = {
     }
   }
 
+  .segmented:has(> .segmented-pill:not([data-placed]))
+    .segment:is([aria-pressed='true'], [aria-selected='true']) {
+    background-color: var(--pine);
+  }
+
   .segmented:not(.segmented-equal) {
     display: flex;
   }
