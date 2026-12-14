@@ -47,7 +47,7 @@ test('a dynamic HTML tag chosen between two elements takes a class like any elem
   expect(componentPropProblems('src/components/Button.astro', text)).toEqual([]);
 });
 
-test('HTML tags picked by a tags function take a class like any element', () => {
+test('tags picked by a tags function take a class like any HTML element', () => {
   const text = [
     '---',
     'const {',
