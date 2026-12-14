@@ -1,0 +1,9 @@
+---
+import GameLayout from '#layouts/GameLayout.astro';
+import { drawingRoutes } from '#source/game-drawings';
+
+export function getStaticPaths() {
+  return drawingRoutes.map(({ slug }) => ({ params: { drawing: slug } }));
+}
+---
+<GameLayout />

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { CHECKOUT_URL, checkoutLink } from '#source/checkout-link';
+import { checkoutLink } from '#source/checkout-link';
 
 const checkoutUrl = 'https://checkout.example/winter-book';
 
@@ -26,7 +26,5 @@ test('an ad click id goes along so the ad platform can credit the sale', () => {
 });
 
 test('the buy buttons lead to Kiwify with only the site source before a visit', () => {
-  const href = checkoutLink(CHECKOUT_URL);
-  expect(href.startsWith('https://pay.kiwify.com.br/')).toBe(true);
-  expect(href).toBe(`${CHECKOUT_URL}?src=site`);
+  expect(checkoutLink()).toBe('https://pay.kiwify.com.br/ibYDVS3?src=site');
 });
