@@ -260,8 +260,7 @@ export const copy = {
     navigationQuestions: 'Dúvidas',
     offerLabelLastDay: 'Último dia da oferta',
     offerLabelLastDays: 'Últimos dias da oferta',
-    offerSubtitle:
-      'Livro de colorir 100% digital com Crispim, a rena Rubi, o boneco Algodão e mais 16 amigos de Natal.',
+    offerSubtitle: 'Livro digital com Crispim, Rubi, Algodão e mais 16 amigos.',
     pageCookies: 'Biscoitos para o Crispim',
     pageFoxForest: 'Canela, a raposa',
     pageGingerbreadHouse: 'A casinha do Gengibrinho',

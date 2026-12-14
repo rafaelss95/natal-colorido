@@ -96,71 +96,69 @@ const slides = [
           captionPart="offer-label"
           part="offer-stage"
         >
-          <div class="offer-stage-body">
-            <div class="offer-stage-inner">
-              {slides.map((slide, index) => (
-                <div
-                  class:list={[
-                    'hover-zoom',
-                    'offer-slide',
-                    slide.image ? 'offer-slide-art' : 'offer-slide-cover',
-                  ]}
-                  data-label={slide.label}
-                  data-part="offer-slide"
-                  hidden={index !== 0}
-                >
-                  {slide.image ? (
-                    <div class="offer-art">
-                      <Image
-                        alt={slide.label}
-                        class="offer-art-image"
-                        loading="lazy"
-                        quality={ART_IMAGE_QUALITY_PERCENT}
-                        src={slide.image}
-                      />
-                    </div>
-                  ) : (
-                    <EbookCover isFlush />
-                  )}
-                </div>
-              ))}
-            </div>
-            <div class="offer-thumbs">
-              {slides.map((slide, index) => (
-                <button
-                  aria-label={formatCopyText(copy.text.viewSlide, {
-                    label: slide.label,
-                  })}
-                  aria-pressed={index === 0 ? 'true' : 'false'}
-                  class="offer-thumb"
-                  data-active={index === 0 ? '' : undefined}
-                  data-part="offer-thumb"
-                  type="button"
-                >
-                  {slide.image ? (
+          <div class="offer-stage-inner">
+            {slides.map((slide, index) => (
+              <div
+                class:list={[
+                  'hover-zoom',
+                  'offer-slide',
+                  slide.image ? 'offer-slide-art' : 'offer-slide-cover',
+                ]}
+                data-label={slide.label}
+                data-part="offer-slide"
+                hidden={index !== 0}
+              >
+                {slide.image ? (
+                  <div class="offer-art">
                     <Image
-                      alt=""
-                      class="offer-thumb-art"
+                      alt={slide.label}
+                      class="offer-art-image"
                       loading="lazy"
                       quality={ART_IMAGE_QUALITY_PERCENT}
-                      sizes={ART_THUMB_SIZES}
                       src={slide.image}
-                      widths={[...ART_THUMB_WIDTHS_IN_PIXELS]}
                     />
-                  ) : (
-                    <EbookCoverMiniature />
-                  )}
-                </button>
-              ))}
-            </div>
+                  </div>
+                ) : (
+                  <EbookCover isFlush />
+                )}
+              </div>
+            ))}
           </div>
         </PaperCard>
+      </div>
+      <div class="offer-thumbs">
+        {slides.map((slide, index) => (
+          <button
+            aria-label={formatCopyText(copy.text.viewSlide, {
+              label: slide.label,
+            })}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+            class="offer-thumb"
+            data-active={index === 0 ? '' : undefined}
+            data-part="offer-thumb"
+            type="button"
+          >
+            {slide.image ? (
+              <Image
+                alt=""
+                class="offer-thumb-art"
+                loading="lazy"
+                quality={ART_IMAGE_QUALITY_PERCENT}
+                sizes={ART_THUMB_SIZES}
+                src={slide.image}
+                widths={[...ART_THUMB_WIDTHS_IN_PIXELS]}
+              />
+            ) : (
+              <EbookCoverMiniature />
+            )}
+          </button>
+        ))}
       </div>
     </div>
     <div class="offer-col offer-content reveal">
       <div class="hover-lift price-card">
         <div class="price-body">
-          <h3 class="price-title">{copy.text.offerSubtitle}</h3>
+          <h3 class="price-title price-title-fit">{copy.text.offerSubtitle}</h3>
           <div class="price-main">
             <div>
               <div class="price-line">
@@ -186,23 +184,22 @@ const slides = [
               ))}
             </ul>
           </div>
-          <OfferCountdown />
-          <div class="buy-block">
-            <GiftLink />
-            <TrustNotes />
-            {CHECKOUT_URL == null && (
-              <p class="pending-note">
-                <Pending>{copy.text.pendingCheckout}</Pending>
-              </p>
-            )}
-          </div>
         </div>
-        <BuyButton
-          hasShine
-          isFlush
-          variant={ButtonVariant.FULL}
-          width={ButtonWidth.FULL}
-        />
+        <div class="buy-block">
+          <BuyButton
+            hasShine
+            variant={ButtonVariant.FULL}
+            width={ButtonWidth.FULL}
+          />
+          <OfferCountdown />
+          <TrustNotes />
+          <GiftLink />
+          {CHECKOUT_URL == null && (
+            <p class="pending-note">
+              <Pending>{copy.text.pendingCheckout}</Pending>
+            </p>
+          )}
+        </div>
       </div>
     </div>
   </div>
@@ -214,6 +211,7 @@ const slides = [
   .buy-block {
     display: flex;
     flex-direction: column;
+    padding: 0 var(--offer-pad) var(--offer-pad);
 
     @media (--below-desktop-screen) {
       gap: 0.75rem;
@@ -382,10 +380,22 @@ const slides = [
   }
 
   .offer-media {
+    @media (--below-desktop-screen) {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
     @media (--tablet-screen) and (--below-desktop-screen) {
       margin-inline: auto;
       max-width: 28rem;
       width: 100%;
+    }
+
+    @media (--desktop-screen) {
+      display: grid;
+      gap: 0.5rem;
+      grid-template-columns: 3.5rem minmax(0, 1fr);
     }
   }
 
@@ -412,22 +422,9 @@ const slides = [
   .offer-stage {
     display: grid;
     height: 100%;
-  }
-
-  .offer-stage-body {
-    min-height: 0;
-    min-width: 0;
-
-    @media (--below-desktop-screen) {
-      display: flex;
-      flex-direction: column;
-    }
 
     @media (--desktop-screen) {
-      display: grid;
-      flex-grow: 1;
-      grid-template-columns: 3.5rem minmax(0, 1fr);
-      grid-template-rows: minmax(0, 1fr);
+      grid-column: 2;
     }
   }
 
@@ -441,10 +438,8 @@ const slides = [
     }
 
     @media (--desktop-screen) {
-      grid-column: 2;
-      grid-row: 1;
+      flex-grow: 1;
       min-height: 0;
-      min-width: 0;
     }
   }
 
@@ -453,7 +448,9 @@ const slides = [
     border-radius: 0.5rem;
     overflow: hidden;
     padding: 0.25rem;
-    transition: box-shadow 0.2s var(--ease-standard);
+    transition:
+      box-shadow 0.2s var(--ease-standard),
+      transform 0.2s var(--ease-standard);
   }
 
   .offer-thumb-art {
@@ -467,6 +464,12 @@ const slides = [
     @media (--desktop-screen) {
       height: 100%;
       object-fit: contain;
+    }
+  }
+
+  .offer-thumb:hover {
+    @media (hover: hover) {
+      transform: translateY(-0.125rem);
     }
   }
 
@@ -499,11 +502,12 @@ const slides = [
     }
 
     @media (--desktop-screen) {
+      align-self: stretch;
+      contain: size;
       gap: 0.4375rem;
       grid-auto-rows: minmax(0, 1fr);
       grid-column: 1;
       grid-row: 1;
-      min-height: 0;
     }
   }
 
@@ -522,21 +526,11 @@ const slides = [
     }
 
     @media (--desktop-screen) and (--short-screen) {
-      --offer-pad: 1rem;
       gap: 0.75rem;
     }
 
     @media (--desktop-screen) and (--tall-screen) {
-      --offer-pad: 1.5rem;
       gap: 1.125rem;
-    }
-
-    @media (--phone-screen) {
-      --offer-pad: 1.25rem;
-    }
-
-    @media (--tablet-screen) and (--below-desktop-screen) {
-      --offer-pad: 1.5rem;
     }
   }
 
@@ -559,11 +553,21 @@ const slides = [
     }
 
     @media (--desktop-screen) and (--short-screen) {
+      --offer-pad: 1rem;
       gap: 0.75rem;
     }
 
     @media (--desktop-screen) and (--tall-screen) {
+      --offer-pad: 1.5rem;
       gap: 1.125rem;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      --offer-pad: 1.5rem;
+    }
+
+    @media (--phone-screen) {
+      --offer-pad: 1.25rem;
     }
   }
 
@@ -584,10 +588,16 @@ const slides = [
   .price-title {
     color: var(--pine-ink);
     font-family: var(--font-festive);
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.3;
     padding-right: 3.5rem;
+  }
+
+  .price-title-fit {
+    @media (--phone-screen) {
+      padding-right: 3rem;
+    }
   }
 </style>

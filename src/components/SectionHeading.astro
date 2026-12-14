@@ -5,6 +5,7 @@ type Props = {
   eyebrow?: string;
   isInline?: boolean;
   isOnDarkBackground?: boolean;
+  isTextWide?: boolean;
   isTitleJustified?: boolean;
   shouldReveal?: boolean;
   size?: HeadingSize;
@@ -16,6 +17,7 @@ const {
   eyebrow,
   isInline = false,
   isOnDarkBackground = false,
+  isTextWide = false,
   isTitleJustified = false,
   shouldReveal = false,
   size = HeadingSize.MEDIUM,
@@ -33,6 +35,7 @@ const hasText = Astro.slots.has('default');
       'section-heading-inline': isInline,
       'section-heading-justified': isTitleJustified,
       'section-heading-on-dark': isOnDarkBackground,
+      'section-heading-wide': isTextWide,
       reveal: shouldReveal,
     },
   ]}
@@ -149,6 +152,12 @@ const hasText = Astro.slots.has('default');
 
   .section-heading-on-dark .section-title {
     color: var(--snow);
+  }
+
+  .section-heading-wide .section-text {
+    @media (--desktop-screen) {
+      max-width: none;
+    }
   }
 
   .section-heading:not(.section-heading-extra-large) .heading-top {

@@ -13,6 +13,7 @@ import {
 } from '#source/art-image';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
+import { CHECKOUT_URL, buyHref } from '#source/checkout-link';
 import { copy, formatCopyText } from '#source/copy';
 import { ebook, samplePages } from '#source/ebook';
 import { offerPhases, phaseTexts } from '#source/price-phase';
@@ -71,32 +72,39 @@ const samplePhotoSizing = {
             </DrawingCard>
           </li>
         ))}
-        <li class="hover-lift sample-more">
-          <div class="sample-more-body">
-            <p class="sample-more-count">
-              {formatCopyText(copy.text.samplesMoreCount, {
-                count: drawingCount - samplePages.length,
-              })}
-            </p>
-            <p class="sample-more-text">{copy.text.samplesMoreText}</p>
-            <p class="sample-more-detail">{copy.text.samplesMoreDetail}</p>
-          </div>
-          <p class="sample-more-price">
-            {copy.text.samplesMorePriceLead}{' '}
-            <span class="sample-more-deal">
-              <PhaseContent phases={offerPhases}>
-                <s class="sample-more-compare">{copy.text.compareAtPrice}</s>
-              </PhaseContent>
-              <span class="sample-more-now">
-                <PhaseText texts={phaseTexts.price} />
+        <li>
+          <a
+            class="hover-lift sample-more"
+            data-part="buy-button"
+            href={buyHref(CHECKOUT_URL)}
+          >
+            <div class="sample-more-body">
+              <p class="sample-more-count">
+                {formatCopyText(copy.text.samplesMoreCount, {
+                  count: drawingCount - samplePages.length,
+                })}
+              </p>
+              <p class="sample-more-text">{copy.text.samplesMoreText}</p>
+              <p class="sample-more-detail">{copy.text.samplesMoreDetail}</p>
+            </div>
+            <p class="sample-more-price">
+              {copy.text.samplesMorePriceLead}{' '}
+              <span class="sample-more-deal">
+                <PhaseContent phases={offerPhases}>
+                  <s class="sample-more-compare">{copy.text.compareAtPrice}</s>
+                </PhaseContent>
+                <span class="sample-more-now">
+                  <PhaseText texts={phaseTexts.price} />
+                </span>
               </span>
-            </span>
-          </p>
-          <BuyButton
-            isFlush
-            variant={ButtonVariant.COMPACT}
-            width={ButtonWidth.FULL}
-          />
+            </p>
+            <BuyButton
+              isFace
+              isFlush
+              variant={ButtonVariant.COMPACT}
+              width={ButtonWidth.FULL}
+            />
+          </a>
         </li>
       </ul>
       <p class="sample-note">
@@ -149,17 +157,14 @@ const samplePhotoSizing = {
       0 0 0 0.0625rem var(--line), 0 0.75rem 1.5rem -1rem rgb(46 34 28 / 35%);
     background-color: var(--pine);
     border-radius: var(--buy-flush-radius);
+    color: inherit;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+    height: 100%;
     overflow: hidden;
     text-align: center;
-  }
-
-  .sample-more :global([data-part='buy-button'].buy-button.buy-compact) {
-    box-shadow: none;
-    height: calc(0.0625rem + 2rem + 0.875rem * 1.4);
-    transform: none;
+    text-decoration: none;
   }
 
   .sample-more-body {
@@ -210,11 +215,12 @@ const samplePhotoSizing = {
   }
 
   .sample-more-now {
+    color: color-mix(in oklab, var(--gold) 70%, var(--snow));
     white-space: nowrap;
   }
 
   .sample-more-price {
-    color: color-mix(in oklab, var(--gold) 70%, var(--snow));
+    color: color-mix(in oklab, var(--snow) 85%, transparent);
     font-size: 0.9375rem;
     font-weight: 700;
     padding-inline: 0.75rem;
