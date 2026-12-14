@@ -240,7 +240,7 @@ test('a dialog opens with focus on itself, not on a button', async ({ page }) =>
   const dialog = page.getByRole('dialog', { name: copy.text.gameRestartTitle });
   await expect(dialog).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(dialog.getByRole('button', { name: copy.text.gameCloseLabel })).toBeFocused();
+  await expect(dialog.getByRole('button', { name: copy.text.gameRestartCancel })).toBeFocused();
 });
 
 test('the drawing thumbnails keep their shape', async ({ page }) => {

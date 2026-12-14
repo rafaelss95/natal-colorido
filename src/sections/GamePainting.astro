@@ -1,14 +1,15 @@
 ---
 import Button from '#components/Button.astro';
-import CloseButton from '#components/CloseButton.astro';
 import Dialog from '#components/Dialog.astro';
 import ArrowLeftIcon from '#components/icons/ArrowLeftIcon.astro';
+import CheckIcon from '#components/icons/CheckIcon.astro';
 import EraserIcon from '#components/icons/EraserIcon.astro';
 import EyeIcon from '#components/icons/EyeIcon.astro';
 import MaximizeIcon from '#components/icons/MaximizeIcon.astro';
 import MinimizeIcon from '#components/icons/MinimizeIcon.astro';
 import RotateCcwIcon from '#components/icons/RotateCcwIcon.astro';
 import ShrinkIcon from '#components/icons/ShrinkIcon.astro';
+import StarIcon from '#components/icons/StarIcon.astro';
 import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
 import ZoomOutIcon from '#components/icons/ZoomOutIcon.astro';
 import SegmentedControl from '#components/SegmentedControl.astro';
@@ -23,8 +24,11 @@ import {
   SegmentedControlSize,
   SegmentedControlWidth,
 } from '#source/segmented-control';
+import { siteAddress } from '#source/site-address';
+import { isProductionBuild } from '#source/site-url';
 
 const { openTitle = null } = Astro.props;
+const isProduction = isProductionBuild(siteAddress);
 const freePaints = [
   { color: ColorName.RED, savedNumber: 0 },
   { color: ColorName.ORANGE, savedNumber: 1 },
@@ -231,6 +235,16 @@ type Props = { openTitle?: string | null };
           <RotateCcwIcon size={IconSize.LARGE} />
           <span class="tool-text">{copy.text.gameRestart}</span>
         </button>
+        {!isProduction && (
+          <button
+            class="tool tool-complete"
+            data-part="game-complete"
+            type="button"
+          >
+            <CheckIcon size={IconSize.LARGE} />
+            <span class="tool-text">{copy.text.gameComplete}</span>
+          </button>
+        )}
       </div>
     </div>
   </div>
@@ -265,8 +279,22 @@ type Props = { openTitle?: string | null };
   <Dialog
     aria-labelledby="game-done-title"
     part="game-done"
-    size={DialogSize.SMALL}
+    size={DialogSize.MEDIUM}
   >
+    <div aria-hidden="true" class="game-done-art">
+      <div class="game-done-frame">
+        <canvas
+          class="game-done-image"
+          data-part="game-done-image"
+          height="300"
+          width="240"
+        ></canvas>
+        <p class="game-done-name" data-part="game-done-name"></p>
+        <span class="game-done-badge">
+          <StarIcon isFilled size={IconSize.MEDIUM} />
+        </span>
+      </div>
+    </div>
     <div class="game-dialog-body">
       <h2 class="game-dialog-title" id="game-done-title">
         {copy.text.gameDoneTitle}
@@ -285,18 +313,12 @@ type Props = { openTitle?: string | null };
   <Dialog
     aria-labelledby="game-restart-title"
     part="game-restart"
-    size={DialogSize.SMALL}
+    size={DialogSize.MEDIUM}
   >
     <div class="game-dialog-body">
-      <div class="game-dialog-header">
-        <h2 class="game-dialog-title" id="game-restart-title">
-          {copy.text.gameRestartTitle}
-        </h2>
-        <CloseButton
-          label={copy.text.gameCloseLabel}
-          part="game-restart-close"
-        />
-      </div>
+      <h2 class="game-dialog-title" id="game-restart-title">
+        {copy.text.gameRestartTitle}
+      </h2>
       <p class="game-dialog-text">{copy.text.gameRestartText}</p>
       <div class="game-dialog-actions">
         <Button part="game-restart-cancel" tone={ButtonTone.SECONDARY}>
@@ -450,21 +472,93 @@ type Props = { openTitle?: string | null };
   .game-dialog-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.625rem;
+    gap: 0.75rem;
     justify-content: flex-end;
+    padding-top: 0.75rem;
   }
 
   .game-dialog-body {
     display: grid;
-    gap: 0.875rem;
-    padding: 1.625rem;
+    gap: 0.75rem;
+
+    @media (--phone-screen) {
+      padding: 1.5rem;
+    }
+
+    @media (--tablet-screen) {
+      padding: 2rem;
+    }
   }
 
-  .game-dialog-header {
-    align-items: flex-start;
+  .game-done-art {
+    background-color: var(--pine);
+    background-image:
+      radial-gradient(
+        circle at 18% 30%,
+        color-mix(in oklab, var(--gold) 45%, transparent) 0 0.125rem,
+        transparent 0.1875rem
+      ),
+      radial-gradient(
+        circle at 82% 22%,
+        color-mix(in oklab, var(--snow) 60%, transparent) 0 0.125rem,
+        transparent 0.1875rem
+      ),
+      radial-gradient(
+        circle at 74% 78%,
+        color-mix(in oklab, var(--gold) 45%, transparent) 0 0.09375rem,
+        transparent 0.15625rem
+      ),
+      radial-gradient(
+        circle at 26% 82%,
+        color-mix(in oklab, var(--snow) 60%, transparent) 0 0.09375rem,
+        transparent 0.15625rem
+      );
+    display: grid;
+    justify-items: center;
+    padding: 1.75rem 1.5rem 1.5rem;
+  }
+
+  .game-done-badge {
+    align-items: center;
+    background-color: var(--gold);
+    border-radius: 624.9375rem;
+    box-shadow: 0 0.375rem 0.75rem -0.375rem rgb(0 0 0 / 45%);
+    color: var(--cocoa);
     display: flex;
-    gap: 1rem;
-    justify-content: space-between;
+    height: 2.5rem;
+    justify-content: center;
+    position: absolute;
+    right: -0.875rem;
+    rotate: 12deg;
+    top: -0.875rem;
+    width: 2.5rem;
+  }
+
+  .game-done-frame {
+    background-color: var(--sample-paper-background);
+    border-radius: 0.75rem;
+    box-shadow: 0 1rem 1.5rem -0.75rem rgb(0 0 0 / 55%);
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.5rem 0.5rem 0.625rem;
+    position: relative;
+    rotate: -3deg;
+    width: 9.5rem;
+  }
+
+  .game-done-image {
+    aspect-ratio: 4 / 5;
+    border-radius: 0.5rem;
+    display: block;
+    width: 100%;
+  }
+
+  .game-done-name {
+    color: var(--cocoa);
+    font-family: var(--font-festive);
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    text-align: center;
   }
 
   .game-dialog-text {
@@ -474,7 +568,15 @@ type Props = { openTitle?: string | null };
   .game-dialog-title {
     color: var(--pine-ink);
     font-family: var(--font-festive);
-    font-size: 2rem;
+    line-height: 1.15;
+
+    @media (--phone-screen) {
+      font-size: 1.75rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 2rem;
+    }
   }
 
   .modes {
@@ -988,6 +1090,18 @@ type Props = { openTitle?: string | null };
       border-width: 0.0625rem;
       min-height: 2.75rem;
       padding-inline: 0.875rem;
+    }
+  }
+
+  .tool-complete {
+    border-color: var(--pine-ink);
+    color: var(--pine-ink);
+  }
+
+  .tool-complete:hover:not(:active) {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+      transform: translateY(-0.125rem);
     }
   }
 

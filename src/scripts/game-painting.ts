@@ -23,10 +23,12 @@ import {
 } from '#scripts/game-effects';
 import { loadProgress, saveDrawingProgress } from '#scripts/game-storage';
 import { fitSheet, onSheetTap } from '#scripts/game-view';
+import { onShortcut } from '#scripts/shortcuts';
 import { colorNameText } from '#source/color-name';
 import { copy, formatCopyText } from '#source/copy';
 import { shownColorNumbers } from '#source/drawing-data';
 import { ERASER_INDEX, PaintMode, coveredRatio, savedMode } from '#source/paint-progress';
+import { Shortcut } from '#source/typed-shortcut';
 
 const CUBIC_POWER_NUMBER = 3;
 const FILL_DURATION_IN_MILLISECONDS = 260;
@@ -57,6 +59,8 @@ const freeSwatchButtons = [
 const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-part="game-mode"]')];
 const peekButton = requiredElement<HTMLButtonElement>('[data-part="game-peek-button"]');
 const doneDialog = requiredElement<HTMLDialogElement>('[data-part="game-done"]');
+const doneImage = requiredElement<HTMLCanvasElement>('[data-part="game-done-image"]');
+const doneName = requiredElement<HTMLElement>('[data-part="game-done-name"]');
 const doneSummary = requiredElement<HTMLElement>('[data-part="game-done-summary"]');
 const restartDialog = requiredElement<HTMLDialogElement>('[data-part="game-restart"]');
 const fullscreenButton = requiredElement<HTMLButtonElement>('[data-part="game-fullscreen"]');
@@ -203,9 +207,36 @@ function celebrate(drawing: ActiveDrawing): void {
     minuteCount === 1
       ? copy.text.gameDoneSummaryOneMinute
       : formatCopyText(copy.text.gameDoneSummary, { minutes: minuteCount });
+  doneName.textContent = title.textContent;
+  drawSnapshot(doneImage);
   showConfetti();
   doneDialog.showModal();
   doneDialog.focus();
+}
+
+function completeDrawing(): void {
+  const { drawing } = state;
+  if (drawing == null) {
+    return;
+  }
+  for (const [position, region] of drawing.data.regions.entries()) {
+    if (region.number === 0) {
+      continue;
+    }
+    if (state.mode === PaintMode.BY_NUMBER) {
+      drawing.numberColors.set(position + 1, region.number);
+      continue;
+    }
+    if (!drawing.freeColors.has(position + 1)) {
+      drawing.freeColors.set(position + 1, state.freeIndex);
+    }
+  }
+  state.selectedNumber = firstOpenNumber(drawing);
+  drawAll();
+  renderSwatches();
+  refreshSheet();
+  persist(drawing);
+  celebrate(drawing);
 }
 
 function drawAll(): void {
@@ -371,17 +402,21 @@ function persist(drawing: ActiveDrawing): void {
   saveDrawingProgress(drawing.id, progress);
 }
 
+function drawSnapshot(canvas: HTMLCanvasElement): boolean {
+  const context = canvas.getContext('2d');
+  if (context == null) {
+    return false;
+  }
+  context.drawImage(paintCanvas, 0, 0, canvas.width, canvas.height);
+  context.drawImage(inkCanvas, 0, 0, canvas.width, canvas.height);
+  return true;
+}
+
 function thumbnailUrl(): string | null {
   const canvas = document.createElement('canvas');
   canvas.width = THUMBNAIL_WIDTH_IN_PIXELS;
   canvas.height = THUMBNAIL_HEIGHT_IN_PIXELS;
-  const context = canvas.getContext('2d');
-  if (context == null) {
-    return null;
-  }
-  context.drawImage(paintCanvas, 0, 0, canvas.width, canvas.height);
-  context.drawImage(inkCanvas, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL('image/jpeg', THUMBNAIL_QUALITY_RATIO);
+  return drawSnapshot(canvas) ? canvas.toDataURL('image/jpeg', THUMBNAIL_QUALITY_RATIO) : null;
 }
 
 function pointerVerbText(clickText: string, touchText: string): string {
@@ -679,11 +714,12 @@ requiredElement<HTMLButtonElement>('[data-part="game-restart-open"]').addEventLi
     restartDialog.focus();
   },
 );
-for (const part of ['game-restart-cancel', 'game-restart-close']) {
-  requiredElement<HTMLButtonElement>(`[data-part="${part}"]`).addEventListener('click', () => {
+requiredElement<HTMLButtonElement>('[data-part="game-restart-cancel"]').addEventListener(
+  'click',
+  () => {
     restartDialog.close();
-  });
-}
+  },
+);
 requiredElement<HTMLButtonElement>('[data-part="game-restart-confirm"]').addEventListener(
   'click',
   () => {
@@ -704,6 +740,11 @@ requiredElement<HTMLButtonElement>('[data-part="game-restart-confirm"]').addEven
     persist(drawing);
   },
 );
+const completeButton = document.querySelector<HTMLButtonElement>('[data-part="game-complete"]');
+if (completeButton != null) {
+  completeButton.addEventListener('click', completeDrawing);
+  onShortcut(Shortcut.COMPLETE, completeDrawing);
+}
 requiredElement<HTMLButtonElement>('[data-part="game-done-view"]').addEventListener('click', () => {
   doneDialog.close();
 });
