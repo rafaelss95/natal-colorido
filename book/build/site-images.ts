@@ -13,6 +13,7 @@ const CENTER_DIVISOR = 2;
 const RGB_CHANNEL_COUNT = 3;
 const SITE_WEBP_QUALITY = 70;
 const a4Viewport = { height: 1123, width: 794 } as const;
+const bookPageFrame = { height: 800, width: 566 } as const;
 const pageFrame = { height: 500, width: 400 } as const;
 const sampleFrame = { height: 800, width: 640 } as const;
 
@@ -56,10 +57,10 @@ export async function writeBookPageImages(
     })),
     workFolder,
   );
-  const watermark = Buffer.from(watermarkSvg(sampleFrame));
+  const watermark = Buffer.from(watermarkSvg(bookPageFrame));
   for (const { page } of pages) {
     await sharp(join(workFolder, `${page}.png`))
-      .resize(sampleFrame.width, sampleFrame.height, { fit: 'cover' })
+      .resize(bookPageFrame.width, bookPageFrame.height, { fit: 'cover' })
       .composite([{ input: watermark }])
       .webp({ quality: SITE_WEBP_QUALITY })
       .toFile(join(samplesFolder, `${page}.webp`));

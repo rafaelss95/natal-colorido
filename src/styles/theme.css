@@ -19,6 +19,7 @@
   --paint-purple: #8e5cc9;
   --paint-red: #e3262d;
   --paint-yellow: #f7c42a;
+  --sample-paper-background: #fff;
   --scrollbar-thumb: color-mix(in oklab, var(--text) 30%, transparent);
   --scrollbar-thumb-hover: color-mix(in oklab, var(--text) 55%, transparent);
   --selected-background: var(--pine-soft);
