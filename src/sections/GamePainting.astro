@@ -1106,6 +1106,10 @@ const freePaints = [
     width: 3rem;
   }
 
+  .zoom-button.tooltip-start::after {
+    translate: var(--tooltip-shift) 0;
+  }
+
   .zoom-button:active:not(:disabled) {
     transform: translateY(0.1875rem);
   }

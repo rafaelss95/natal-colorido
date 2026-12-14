@@ -1,4 +1,4 @@
-import { pixels, requiredElement } from '#scripts/elements';
+import { pixelNumber, pixels, requiredElement } from '#scripts/elements';
 import { copy } from '#source/copy';
 
 enum GestureKind {
@@ -28,6 +28,7 @@ const SIDE_SPACE_IN_PIXELS = 200;
 const TITLE_GAP_IN_PIXELS = 8;
 const TITLE_SPACE_IN_PIXELS = BAR_SPACE_IN_PIXELS;
 const WHEEL_ZOOM_FACTOR_NUMBER = 1.15;
+const ZOOM_TIP_GAP_IN_PIXELS = 8;
 const reducedMotionPreference = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 const painting = requiredElement<HTMLElement>('[data-part="game-painting"]');
 const rail = requiredElement<HTMLElement>('[data-part="game-panel"]');
@@ -65,12 +66,33 @@ export function fitSheet(): void {
     railWidth = measuredWidth;
   }
   for (const button of zoomButtons) {
-    button.classList.toggle('tooltip-above', !isCardLayout);
+    placeZoomTip(button);
   }
   view.scale = 1;
   view.left = fitted.left;
   view.top = fitted.top;
   applyView();
+}
+
+function placeZoomTip(button: HTMLButtonElement): void {
+  const isBelow = isCardLayout && !button.hidden;
+  button.classList.toggle('tooltip-above', !isCardLayout);
+  if (!isBelow) {
+    button.classList.remove('tooltip-end', 'tooltip-start');
+    button.style.removeProperty('--tooltip-shift');
+    return;
+  }
+  const buttonBox = button.getBoundingClientRect();
+  const tipWidth = pixelNumber(getComputedStyle(button, '::after').width);
+  const drawingRight = stage.getBoundingClientRect().left + fitted.left + fitted.width;
+  const tipLeft = Math.max(
+    buttonBox.left,
+    rail.getBoundingClientRect().right + ZOOM_TIP_GAP_IN_PIXELS,
+  );
+  const isPastDrawing = tipLeft + tipWidth > drawingRight;
+  button.classList.toggle('tooltip-end', isPastDrawing);
+  button.classList.toggle('tooltip-start', !isPastDrawing);
+  button.style.setProperty('--tooltip-shift', pixels(isPastDrawing ? 0 : tipLeft - buttonBox.left));
 }
 
 function placeSheet(cardRatio: number, railWidth: number): void {
@@ -297,6 +319,18 @@ zoomOutButton.addEventListener('click', () => {
 fitButton.addEventListener('click', () => {
   glideSheet();
   fitSheet();
+});
+new MutationObserver((records) => {
+  for (const { oldValue, target } of records) {
+    if (!(target instanceof HTMLButtonElement) || target.dataset.tooltip === oldValue) {
+      continue;
+    }
+    placeZoomTip(target);
+  }
+}).observe(requiredElement('[data-part="game-zoom"]'), {
+  attributeFilter: ['data-tooltip'],
+  attributeOldValue: true,
+  subtree: true,
 });
 new ResizeObserver(() => {
   if (stage.closest('[hidden]') == null) {
