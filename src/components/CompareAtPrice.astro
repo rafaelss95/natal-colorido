@@ -12,9 +12,11 @@ const { size } = Astro.props;
 <style>
   .compare-at-price {
     color: var(--text-soft);
+    display: inline-block;
     font-family: var(--font-festive);
     font-weight: 600;
-    text-decoration: line-through;
+    position: relative;
+    text-decoration: none;
     white-space: nowrap;
   }
 
@@ -34,5 +36,16 @@ const { size } = Astro.props;
 
   .compare-at-price-offer {
     font-size: 1.125rem;
+  }
+
+  .compare-at-price::after {
+    border-top: 0.125rem solid currentcolor;
+    content: '';
+    left: -0.125rem;
+    pointer-events: none;
+    position: absolute;
+    right: -0.125rem;
+    rotate: -12deg;
+    top: 50%;
   }
 </style>

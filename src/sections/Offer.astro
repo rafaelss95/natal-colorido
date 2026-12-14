@@ -98,7 +98,6 @@ const slides = [
             {slides.map((slide, index) => (
               <div
                 class:list={[
-                  'hover-zoom',
                   'offer-slide',
                   slide.image ? 'offer-slide-art' : 'offer-slide-cover',
                 ]}
@@ -506,15 +505,14 @@ const slides = [
       aspect-ratio: 3 / 4;
     }
 
-    @media (--desktop-screen) {
+    @media (--desktop-screen) and (--short-screen) {
       flex-grow: 1;
       min-height: 0;
     }
-  }
 
-  .offer-stage:has(.offer-slide-cover:not([hidden])) {
-    --paper-card-caption-background: var(--cover-ground);
-    --paper-card-caption-ink: var(--snow);
+    @media (--desktop-screen) and (--tall-screen) {
+      aspect-ratio: 3 / 4;
+    }
   }
 
   .offer-thumb {
@@ -558,8 +556,8 @@ const slides = [
 
   .offer-thumb:not([data-active]):hover::after {
     @media (hover: hover) {
-      box-shadow: inset 0 0 0 0.0625rem
-        color-mix(in oklab, var(--pine) 40%, transparent);
+      box-shadow: inset 0 0 0 0.125rem
+        color-mix(in oklab, var(--pine-ink) 60%, transparent);
     }
 
     @media (hover: none) {
