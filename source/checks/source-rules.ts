@@ -28,6 +28,7 @@ import {
 } from '#source/checks/file-kinds';
 import { filenameProblems } from '#source/checks/filename-rules';
 import { readSourceTexts } from '#source/checks/files';
+import { flakyTestProblems } from '#source/checks/flaky-test-rules';
 import { formatterOptionProblems } from '#source/checks/formatter-rules';
 import { hexColorProblems } from '#source/checks/hex-color-rules';
 import { hrefProblems } from '#source/checks/href-rules';
@@ -87,6 +88,7 @@ function fileProblems(root: string, { filePath, text }: SourceText): ReadonlyArr
     classProblems(filePath, text),
     componentPropProblems(filePath, text),
     fileExtensionProblems(filePath, text),
+    flakyTestProblems(filePath, text),
     hrefProblems(filePath, text),
     languageProblems(filePath, text),
     markupProblems(filePath, text),

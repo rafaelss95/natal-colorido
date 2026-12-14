@@ -1,6 +1,7 @@
 import type { Page, Request } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
+import { gotoAndSettle } from '#tests/browser/network-steps';
 
 const videos = [
   { label: copy.text.gamePreviewVideoLabel, path: '/videos/game-preview.mp4' },
@@ -9,7 +10,7 @@ const videos = [
 for (const { label, path } of videos) {
   test(`the video "${label}" loads only once the visitor reaches it`, async ({ page }) => {
     const videoRequests = watchRequests(page, path);
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await gotoAndSettle(page, '/');
     expect(videoRequests).toEqual([]);
     const videoRequest = page.waitForRequest((request) => isVideoRequest(request, path));
     await page.getByLabel(label).scrollIntoViewIfNeeded();

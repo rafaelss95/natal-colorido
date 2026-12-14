@@ -1,5 +1,6 @@
 import type { Response } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import { gotoAndSettle } from '#tests/browser/network-steps';
 
 const BYTES_PER_KILOBYTE = 1024;
 const MAXIMUM_REQUEST_COUNT = 32;
@@ -8,7 +9,7 @@ const kilobyteBudgets = { document: 32, font: 110, image: 400, script: 15, total
 test('the first load stays within its request and byte budget on one origin', async ({ page }) => {
   const responses: Response[] = [];
   page.on('response', (response) => responses.push(response));
-  await page.goto('/', { waitUntil: 'networkidle' });
+  await gotoAndSettle(page, '/');
   const byteCounts = new Map<string, number>();
   for (const response of responses) {
     const { responseBodySize } = await response.request().sizes();

@@ -50,6 +50,7 @@ const scriptWithCommonModuleExtensions = new Set<string>(['.cjs', '.js', '.mjs',
 const typeScriptExtensions = new Set<string>(['.ts', '.tsx']);
 const workflowExtensions = new Set<string>(['.yaml', '.yml']);
 const browserTestPattern = /\.spec\.[jt]s$/u;
+const testFilePattern = /(?:^|\/)tests\/|\.(?:spec|test)\.[jt]s$/u;
 
 export function isAbbreviationCheckedFile(filePath: string): boolean {
   return abbreviationCheckedExtensions.has(extname(filePath));
@@ -129,6 +130,10 @@ export function isScriptWithCommonModuleFile(filePath: string): boolean {
 
 export function isSvgFile(filePath: string): boolean {
   return extname(filePath) === '.svg';
+}
+
+export function isTestFile(filePath: string): boolean {
+  return testFilePattern.test(normalizedPath(filePath));
 }
 
 export function isTsxFile(filePath: string): boolean {

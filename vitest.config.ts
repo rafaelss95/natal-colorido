@@ -17,5 +17,6 @@ export default defineConfig({
     },
     exclude: ['**/dist/**', '**/node_modules/**'],
     include: ['book/**/*.test.ts', 'tests/**/*.test.ts'],
+    sequence: { shuffle: true },
   },
 });

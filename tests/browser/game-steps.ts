@@ -1,12 +1,16 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { copy } from '#source/copy';
 
 const HALF_RATIO = 0.5;
 const MAXIMUM_TAP_COUNT = 200;
-const SETTLE_PAUSE_IN_MILLISECONDS = 100;
+
+function paintableLabels(page: Page): Locator {
+  return page.locator('[data-part="game-labels"] text[data-current]:not([data-painted])');
+}
 
 export async function paintNextPart(page: Page): Promise<boolean> {
-  const label = page.locator('[data-part="game-labels"] text[data-current]:not([data-painted])');
+  const label = paintableLabels(page);
   if ((await label.count()) === 0) {
     return false;
   }
@@ -24,8 +28,11 @@ export async function paintWholeDrawing(page: Page): Promise<void> {
     if (await doneDialog.isVisible()) {
       return;
     }
-    if (!(await paintNextPart(page))) {
-      await page.waitForTimeout(SETTLE_PAUSE_IN_MILLISECONDS);
+    if (await paintNextPart(page)) {
+      continue;
     }
+    await expect
+      .poll(async () => (await doneDialog.isVisible()) || (await paintableLabels(page).count()) > 0)
+      .toBe(true);
   }
 }

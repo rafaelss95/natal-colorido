@@ -76,6 +76,7 @@
     "record:video": "tsx scripts/record-game-video.ts",
     "test": "vitest run --coverage",
     "test:browser": "playwright test",
+    "test:browser:repeat": "playwright test --only-changed=origin/main --pass-with-no-tests --repeat-each=3",
     "test:browser:update": "playwright test --update-snapshots",
     "typecheck": "astro sync && tsc --noEmit"
   },
