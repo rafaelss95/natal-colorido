@@ -46,7 +46,8 @@ export const copy = {
     colorYellow: 'amarelo',
     cookieAcceptLabel: 'Aceitar',
     cookieBannerPixelText: 'Gravação e pixel só se você aceitar.',
-    cookieBannerText: 'Podemos gravar sua navegação no nosso site? A compra funciona igual.',
+    cookieBannerText:
+      'Tudo bem gravarmos como você usa o site e de qual anúncio veio? A compra funciona igual.',
     cookieBannerTitle: 'Cookies de publicidade',
     cookieRefuseLabel: 'Recusar',
     countdownLabel: 'A oferta acaba em',
