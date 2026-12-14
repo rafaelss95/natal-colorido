@@ -353,15 +353,8 @@ const slides = [
   .offer-art-image {
     display: block;
     height: 100%;
+    object-fit: cover;
     width: 100%;
-
-    @media (--below-desktop-screen) {
-      object-fit: cover;
-    }
-
-    @media (--desktop-screen) {
-      object-fit: contain;
-    }
   }
 
   .offer-col {
