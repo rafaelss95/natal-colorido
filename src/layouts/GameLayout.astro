@@ -7,7 +7,12 @@ import BaseLayout from '#layouts/BaseLayout.astro';
 import GameDrawings from '#sections/GameDrawings.astro';
 import GamePainting from '#sections/GamePainting.astro';
 import { copy } from '#source/copy';
-import { GAME_PATH } from '#source/game-drawings';
+import { GAME_PATH, gameDrawings } from '#source/game-drawings';
+
+const { openDrawingId = null } = Astro.props;
+const openDrawing = gameDrawings.find(({ id }) => id === openDrawingId) ?? null;
+
+type Props = { openDrawingId?: string };
 ---
 <BaseLayout
   description={copy.text.gameDescription}
@@ -19,8 +24,8 @@ import { GAME_PATH } from '#source/game-drawings';
     <ThemeToggle />
   </SiteHeader>
   <main class="game-main" id="content" tabindex="-1">
-    <GameDrawings />
-    <GamePainting />
+    <GameDrawings isHidden={openDrawing != null} />
+    <GamePainting openTitle={openDrawing?.title ?? null} />
   </main>
   <CookieBanner />
 </BaseLayout>

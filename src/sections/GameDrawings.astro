@@ -23,13 +23,16 @@ import {
   SegmentedControlWidth,
 } from '#source/segmented-control';
 
+const { isHidden = false } = Astro.props;
 const filterModes = [
   { label: copy.text.gameFilterAll, mode: ALL_LEVELS_FILTER },
   { label: copy.text.gameFilterSimple, mode: DrawingLevel.SIMPLE },
   { label: copy.text.gameFilterDetailed, mode: DrawingLevel.DETAILED },
 ] as const;
+
+type Props = { isHidden?: boolean };
 ---
-<div class="drawings page-scroller" data-part="game-drawings">
+<div class="drawings page-scroller" data-part="game-drawings" hidden={isHidden}>
   <PageScrollIndicator />
   <section aria-labelledby="game-title" class="container drawings-inner">
     <div class="drawings-heading">

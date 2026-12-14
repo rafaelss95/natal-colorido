@@ -23,6 +23,7 @@ import {
   SegmentedControlWidth,
 } from '#source/segmented-control';
 
+const { openTitle = null } = Astro.props;
 const freePaints = [
   { color: ColorName.RED, savedNumber: 0 },
   { color: ColorName.ORANGE, savedNumber: 1 },
@@ -42,12 +43,14 @@ const freePaints = [
   { color: ColorName.GRAY, savedNumber: 15 },
   { color: ColorName.BLACK, savedNumber: 16 },
 ] as const;
+
+type Props = { openTitle?: string | null };
 ---
 <section
   aria-label={copy.text.gameStageLabel}
   class="painting"
   data-part="game-painting"
-  hidden
+  hidden={openTitle == null}
 >
   <div class="stage" data-part="game-stage">
     <div aria-hidden="true" class="card"></div>
@@ -115,7 +118,9 @@ const freePaints = [
         />
       </div>
     </div>
-    <h2 class="stage-title" data-part="game-title"></h2>
+    <h2 class="stage-title" data-part="game-title">
+      {openTitle}
+    </h2>
     <p hidden id="game-zoom-fit-hint">
       {copy.text.gameZoomFitHint}
     </p>
