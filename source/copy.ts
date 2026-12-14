@@ -45,6 +45,13 @@ export const copy = {
     colorTurquoise: 'turquesa',
     colorYellow: 'amarelo',
     compareAtPrice: 'R$ 29,90',
+    cookieAcceptLabel: 'Aceitar',
+    cookieBannerPixelText: 'Nada disso começa antes de você aceitar.',
+    cookieBannerText:
+      'Tudo bem medirmos como você usa o site e de qual anúncio veio? A compra funciona igual.',
+    cookieBannerTitle: 'Cookies nesta loja',
+    cookieConfigureLabel: 'Configurar',
+    cookieRefuseLabel: 'Recusar',
     countdownLabel: 'A oferta acaba em',
     coverBadge: '+ pinte na tela',
     coverKicker: 'Livro de colorir',
@@ -285,7 +292,7 @@ export const copy = {
     pricePerPage: '({price} por desenho)',
     privacyBackLabel: 'Voltar para o livro',
     privacyDescription:
-      'Como o Natal Colorido trata seus dados: contagem de visitas sem cookies, compra por uma plataforma de pagamento parceira e contato por e-mail.',
+      'Como o Natal Colorido trata seus dados: medição de visitas sem cookies, gravação da navegação e anúncios só com o seu aceite, pagamento e entrega por uma plataforma parceira e contato por e-mail.',
     privacyDeviceText:
       'O navegador guarda o tema que você escolheu, claro ou escuro, e se o aviso de saída já apareceu. Essas informações não saem do seu dispositivo.',
     privacyDeviceTitle: 'O que fica no seu dispositivo',
@@ -293,23 +300,26 @@ export const copy = {
       'Esta página explica quais dados o site do Natal Colorido usa e por quê. O site não tem cadastro nem formulário.',
     privacyLink: 'Política de privacidade',
     privacyLinksText:
-      'Os botões de compra informam à plataforma de pagamento que a pessoa veio do site e de qual anúncio ou campanha, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam.',
+      'Os botões de compra informam à plataforma de pagamento e entrega que a pessoa veio do site e de qual anúncio ou campanha, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam.',
     privacyLinksTitle: 'Origem das vendas',
+    privacyMetaText:
+      'O pixel de anúncios só carrega se você clicar em Aceitar. Se você recusar, ele não carrega. Quando carrega, registra que a pessoa abriu a loja. A compra é avisada pela plataforma de pagamento quando o pagamento é aprovado. Serve para medir anúncios e achar pessoas parecidas com quem compra. A loja não envia e-mail nem telefone para o serviço de anúncios.',
+    privacyMetaTitle: 'Anúncios com pixel de terceiros',
     privacyPageTitle: 'Política de privacidade | Natal Colorido',
     privacyPurchaseText:
-      'A compra acontece numa plataforma de pagamento parceira, que trata nome, e-mail e pagamento conforme a política de privacidade dela. Ela nos repassa só o nome e o e-mail de quem compra, para entregar o livro e dar suporte.',
-    privacyPurchaseTitle: 'Compra e entrega',
+      'A plataforma de pagamento e entrega fica com o nome, o e-mail, o CPF ou CNPJ, o telefone e os dados de pagamento. Ela usa esses dados para cobrar, emitir o pedido e enviar o PDF e o jogo. Para recusar, não compre.',
+    privacyPurchaseTitle: 'Pagamento e entrega',
     privacyRightsLead:
-      'Pela Lei Geral de Proteção de Dados, você pode pedir acesso, correção ou exclusão dos seus dados. Escreva para',
+      'Pela Lei Geral de Proteção de Dados, artigo 18, você pode pedir confirmação, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre o compartilhamento, revogação do consentimento e oposição. Escreva para',
     privacyRightsTitle: 'Seus direitos',
     privacySessionText:
-      'Usamos uma ferramenta de análise que grava como as pessoas navegam pelo site, como cliques, rolagem e telas vistas, sem identificar ninguém. Os campos digitados ficam ocultos, nada fica guardado no seu dispositivo e as gravações servem só para melhorar a página.',
-    privacySessionTitle: 'Gravação da navegação',
+      'Registra as páginas, os cliques, a rolagem e o tamanho da tela, para entendermos onde a pessoa se confunde. Isso vale só na loja, não na página do jogo. Para recusar, clique em Recusar no aviso de cookies.',
+    privacySessionTitle: 'Análise e gravação de navegação',
     privacyTitle: 'Política de privacidade',
-    privacyUpdated: 'Atualizada em 12 de dezembro de 2026.',
+    privacyUpdated: 'Atualizada em 13 de dezembro de 2026.',
     privacyVisitsText:
-      'Usamos uma ferramenta de estatística que não usa cookies e não identifica ninguém. Ela mostra só números somados, como páginas vistas, país e tipo de dispositivo.',
-    privacyVisitsTitle: 'Contagem de visitas',
+      'Mostra quantas pessoas visitam a loja e quais páginas abrem. Os números vêm somados, sem identificar ninguém e sem cookie. Para recusar, não é preciso fazer nada.',
+    privacyVisitsTitle: 'Medição de visitas',
     sampleNote:
       'Você está vendo {sampleCount} dos {drawingCount} desenhos, em tamanho reduzido. Abra um desenho para ampliar. As cores do modo colorido são só ilustrativas.',
     samplesMoreCount: '+{count}',

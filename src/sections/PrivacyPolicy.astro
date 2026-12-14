@@ -3,29 +3,16 @@ import ArrowLeftIcon from '#components/icons/ArrowLeftIcon.astro';
 import { copy } from '#source/copy';
 import { ebook } from '#source/ebook';
 import { IconSize } from '#source/icons';
-import { isSessionReplayActive, sessionReplay } from '#source/session-replay';
-import { siteAddress } from '#source/site-address';
-import { isProductionBuild } from '#source/site-url';
 
-const replayTopics = isSessionReplayActive(
-  sessionReplay,
-  isProductionBuild(siteAddress),
-)
-  ? [
-      {
-        text: copy.text.privacySessionText,
-        title: copy.text.privacySessionTitle,
-      },
-    ]
-  : [];
 const topics = [
   { text: copy.text.privacyVisitsText, title: copy.text.privacyVisitsTitle },
-  ...replayTopics,
-  { text: copy.text.privacyDeviceText, title: copy.text.privacyDeviceTitle },
+  { text: copy.text.privacySessionText, title: copy.text.privacySessionTitle },
+  { text: copy.text.privacyMetaText, title: copy.text.privacyMetaTitle },
   {
     text: copy.text.privacyPurchaseText,
     title: copy.text.privacyPurchaseTitle,
   },
+  { text: copy.text.privacyDeviceText, title: copy.text.privacyDeviceTitle },
   { text: copy.text.privacyLinksText, title: copy.text.privacyLinksTitle },
 ];
 ---

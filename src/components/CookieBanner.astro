@@ -1,0 +1,110 @@
+---
+import Button from '#components/Button.astro';
+import { ButtonTone } from '#source/button-tone';
+import { cookieBannerScript } from '#source/cookie-consent';
+import { copy } from '#source/copy';
+import { scriptHash } from '#source/inline-scripts';
+
+type Props = { hasAdPixel?: boolean; shouldPromptUntilChoice?: boolean };
+
+const { hasAdPixel = false, shouldPromptUntilChoice = false } = Astro.props;
+const bannerScript = cookieBannerScript();
+Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
+---
+<div
+  aria-labelledby="cookie-banner-title"
+  class:list={[
+    'cookie-banner',
+    { 'cookie-banner-floating': shouldPromptUntilChoice },
+  ]}
+  data-part="cookie-banner"
+  data-prompt={shouldPromptUntilChoice ? '' : undefined}
+  hidden={shouldPromptUntilChoice ? undefined : true}
+  role="region"
+>
+  <div class:list={['cookie-inner', { container: !shouldPromptUntilChoice }]}>
+    <div class="cookie-copy">
+      <h2 class="cookie-title" id="cookie-banner-title">
+        {copy.text.cookieBannerTitle}
+      </h2>
+      <p class="cookie-text">{copy.text.cookieBannerText}</p>
+      {hasAdPixel && (
+        <p class="cookie-text">{copy.text.cookieBannerPixelText}</p>
+      )}
+    </div>
+    <div class="cookie-actions">
+      <Button part="cookie-refuse" tone={ButtonTone.SECONDARY}>
+        {copy.text.cookieRefuseLabel}
+      </Button>
+      <Button part="cookie-accept" tone={ButtonTone.PRIMARY}>
+        {copy.text.cookieAcceptLabel}
+      </Button>
+    </div>
+  </div>
+</div>
+<script is:inline set:html={bannerScript} />
+<style>
+  .cookie-actions {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .cookie-banner {
+    background-color: var(--card-background);
+  }
+
+  .cookie-banner-floating {
+    @media (--phone-screen) {
+      border-top: 0.0625rem solid var(--line);
+      flex-shrink: 0;
+      padding: 0.75rem 1.25rem;
+    }
+
+    @media (--tablet-screen) {
+      border: 0.0625rem solid var(--line);
+      border-radius: 1.25rem;
+      bottom: 1.5rem;
+      filter: drop-shadow(0 1rem 1.25rem rgb(0 0 0 / 18%));
+      padding: 1.125rem 1.25rem;
+      position: fixed;
+      right: 1.5rem;
+      width: 22rem;
+      z-index: 50;
+    }
+  }
+
+  .cookie-banner:not(.cookie-banner-floating) {
+    border-top: 0.0625rem solid var(--line);
+    flex-shrink: 0;
+    padding-block: 0.75rem;
+  }
+
+  .cookie-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-width: 40rem;
+  }
+
+  .cookie-inner {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    justify-content: space-between;
+  }
+
+  .cookie-text {
+    color: var(--text-soft);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .cookie-title {
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+</style>

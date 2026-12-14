@@ -55,6 +55,7 @@ Astro.csp?.insertScriptHash(await scriptHash(inlineScripts.theme));
     </div>
     <slot name="after" />
     <script>
+      import '#scripts/cookie-consent';
       import '#scripts/game-shortcut';
       import '#scripts/press';
       import '#scripts/theme';
