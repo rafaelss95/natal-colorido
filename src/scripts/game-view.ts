@@ -39,6 +39,7 @@ const title = requiredElement<HTMLElement>('[data-part="game-title"]');
 const fitButton = requiredElement<HTMLButtonElement>('[data-part="game-zoom-fit"]');
 const zoomOutButton = requiredElement<HTMLButtonElement>('[data-part="game-zoom-out"]');
 const fitted: Box = { height: 0, left: 0, top: 0, width: 0 };
+const frame: Box = { height: 0, left: 0, top: 0, width: 0 };
 const pointers = new Map<number, Point>();
 const tapListeners: TapListener[] = [];
 const view: View = { left: 0, scale: 1, top: 0 };
@@ -90,10 +91,17 @@ function placeSheet(cardRatio: number, railWidth: number): void {
   }
   const sheetWidth = sheetHeight / PAGE_RATIO_NUMBER;
   const free = height - top - toolbarHeight - bottomSpace - sheetHeight;
+  const isFilling = layoutRatio('--card-fill-ratio', 0) * cardRatio > 0;
+  const cardLeft = isFilling ? top : (width - sheetWidth - railWidth) * HALF_NUMBER;
+  const cardWidth = isFilling ? width - top - top : railWidth + sheetWidth;
   fitted.height = sheetHeight;
-  fitted.left = (width - sheetWidth - railWidth) * HALF_NUMBER + railWidth;
+  fitted.left = cardLeft + railWidth + (cardWidth - railWidth - sheetWidth) * HALF_NUMBER;
   fitted.top = top + toolbarHeight + Math.max(0, free * HALF_NUMBER);
   fitted.width = sheetWidth;
+  frame.height = sheetHeight;
+  frame.left = cardLeft + railWidth;
+  frame.top = fitted.top;
+  frame.width = cardWidth - railWidth;
   sheet.style.width = pixels(sheetWidth);
   sheet.style.height = pixels(sheetHeight);
   if (cardRatio > 0) {
@@ -101,13 +109,27 @@ function placeSheet(cardRatio: number, railWidth: number): void {
   } else {
     title.style.top = pixels(fitted.top + sheetHeight + TITLE_GAP_IN_PIXELS);
   }
+  showLayout({
+    cardLeft,
+    cardWidth,
+    railWidth,
+    sheetGap: height - fitted.top - sheetHeight,
+    toolbarHeight,
+  });
+}
+
+function showLayout({ cardLeft, cardWidth, railWidth, sheetGap, toolbarHeight }: Layout): void {
+  painting.style.setProperty('--card-left', pixels(cardLeft));
+  painting.style.setProperty('--card-width', pixels(cardWidth));
   painting.style.setProperty('--fit-height', pixels(fitted.height));
   painting.style.setProperty('--fit-left', pixels(fitted.left));
   painting.style.setProperty('--fit-top', pixels(fitted.top));
   painting.style.setProperty('--fit-width', pixels(fitted.width));
+  painting.style.setProperty('--frame-left', pixels(frame.left));
+  painting.style.setProperty('--frame-width', pixels(frame.width));
   painting.style.setProperty('--rail-width', pixels(railWidth));
   painting.style.setProperty('--toolbar-height', pixels(toolbarHeight));
-  stage.style.setProperty('--sheet-gap', pixels(height - fitted.top - sheetHeight));
+  stage.style.setProperty('--sheet-gap', pixels(sheetGap));
 }
 
 function sizeSwatches(railHeight: number): void {
@@ -164,8 +186,8 @@ function zoomAround(factor: number, center: Point): void {
 }
 
 function applyView(): void {
-  const frameLeft = isCardLayout ? fitted.left : 0;
-  const frameTop = isCardLayout ? fitted.top : 0;
+  const frameLeft = isCardLayout ? frame.left : 0;
+  const frameTop = isCardLayout ? frame.top : 0;
   sheet.style.transform = `translate(${pixels(view.left - frameLeft)}, ${pixels(view.top - frameTop)}) scale(${String(view.scale)})`;
   showZoomedOutState(fitButton, copy.text.gameZoomFit);
   showZoomedOutState(zoomOutButton, copy.text.gameZoomOut);
@@ -309,6 +331,14 @@ new ResizeObserver(() => {
 type Box = { height: number; left: number; top: number; width: number };
 
 type Gesture = PinchGesture | PointerGesture;
+
+type Layout = {
+  cardLeft: number;
+  cardWidth: number;
+  railWidth: number;
+  sheetGap: number;
+  toolbarHeight: number;
+};
 
 type PinchGesture = { center: Point; distance: number; kind: GestureKind.PINCH; view: View };
 
