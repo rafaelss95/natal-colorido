@@ -991,6 +991,14 @@ type Props = { openTitle?: string | null };
   .tool-labels {
     display: grid;
     justify-items: center;
+
+    @media (--phone-screen) {
+      position: absolute;
+    }
+
+    @media (--card-layout) {
+      position: absolute;
+    }
   }
 
   .tool-labels > .tool-text {
