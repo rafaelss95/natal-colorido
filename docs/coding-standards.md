@@ -134,7 +134,9 @@ CSS, including a `<style>` block, keeps one blank line between sibling rules and
 
 Do not use `!important` outside the reset, and do not use a named color.
 
-Rules in a style sheet or `<style>` block are alphabetical by selector, and numbers in a selector sort by value, so `:nth-child(2)` comes before `:nth-child(10)`. A media query goes inside the rule it changes, never at the top level, so a rule and its breakpoints sit together and the build flattens them with `postcss-nesting`. The media queries inside a rule come after its nested rules and are alphabetical too. Pseudo-classes chained on one selector are alphabetical, so write `:hover:not(:active)` and not `:not(:active):hover`. `@keyframes` come after the rules, alphabetical by name.
+Rules in a style sheet or `<style>` block are alphabetical by selector, and numbers in a selector sort by value, so `:nth-child(2)` comes before `:nth-child(10)`. A media query goes inside the rule it changes, never at the top level, so a rule and its breakpoints sit together and the build flattens them with `postcss-nesting`. The media queries inside a rule come after its nested rules and are alphabetical too. Pseudo-classes chained on one selector are alphabetical, so write `:hover:not(:active)` and not `:not(:active):hover`.
+
+Every class a component styles is named after its file in kebab case, alone or as a prefix: `Footer.astro` styles `footer` and `footer-*`, and `BuyButton.astro` styles `buy-button` and `buy-button-*`. The shared style sheets in `src/styles` keep their own class names. `@keyframes` come after the rules, alphabetical by name.
 
 A declaration never overrides another declaration for the same element. The browser devtools strike out an overridden style, and the struck lines hide which rule is in charge. Write each condition so only one rule can match. Split a value by breakpoint into bands such as `--phone-screen` and `--tablet-screen` instead of a base value and a wider override.
 
