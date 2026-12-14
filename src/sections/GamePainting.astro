@@ -287,13 +287,16 @@ type Props = { openTitle?: string | null };
     part="game-restart"
     size={DialogSize.SMALL}
   >
-    <div class="game-dialog-close">
-      <CloseButton label={copy.text.gameCloseLabel} part="game-restart-close" />
-    </div>
     <div class="game-dialog-body">
-      <h2 class="game-dialog-title" id="game-restart-title">
-        {copy.text.gameRestartTitle}
-      </h2>
+      <div class="game-dialog-header">
+        <h2 class="game-dialog-title" id="game-restart-title">
+          {copy.text.gameRestartTitle}
+        </h2>
+        <CloseButton
+          label={copy.text.gameCloseLabel}
+          part="game-restart-close"
+        />
+      </div>
       <p class="game-dialog-text">{copy.text.gameRestartText}</p>
       <div class="game-dialog-actions">
         <Button part="game-restart-cancel" tone={ButtonTone.SECONDARY}>
@@ -448,20 +451,20 @@ type Props = { openTitle?: string | null };
     display: flex;
     flex-wrap: wrap;
     gap: 0.625rem;
-    justify-content: center;
+    justify-content: flex-end;
   }
 
   .game-dialog-body {
     display: grid;
     gap: 0.875rem;
-    padding: 3.25rem 1.625rem 1.625rem;
-    text-align: center;
+    padding: 1.625rem;
   }
 
-  .game-dialog-close {
-    position: absolute;
-    right: 0.75rem;
-    top: 0.75rem;
+  .game-dialog-header {
+    align-items: flex-start;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
   }
 
   .game-dialog-text {
