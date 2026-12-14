@@ -253,20 +253,20 @@ type Props = { isHidden?: boolean };
     display: grid;
     gap: 1rem;
 
-    @media (--phone-screen) {
+    @media (--desktop-screen) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    @media (--tablet-screen) and (--below-laptop-screen) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     @media (--laptop-screen) and (--below-desktop-screen) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    @media (--desktop-screen) {
+    @media (--phone-screen) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @media (--tablet-screen) and (--below-laptop-screen) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 

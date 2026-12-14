@@ -343,10 +343,6 @@ type Props = { openTitle?: string | null };
   }
 
   .card {
-    @media (--stacked-layout) {
-      display: none;
-    }
-
     @media (--card-layout) {
       background-color: var(--card-background);
       background-image: linear-gradient(var(--line), var(--line));
@@ -363,6 +359,10 @@ type Props = { openTitle?: string | null };
       top: calc(var(--fit-top) - var(--toolbar-height));
       width: calc(var(--rail-width) + var(--fit-width));
     }
+
+    @media (--stacked-layout) {
+      display: none;
+    }
   }
 
   .coach {
@@ -371,17 +371,6 @@ type Props = { openTitle?: string | null };
     gap: 0.5rem;
     line-height: 1.3;
     min-height: 2.75rem;
-
-    @media (--stacked-layout) {
-      align-items: center;
-      background-color: var(--card-background);
-      border-top: 0.0625rem solid var(--line);
-      display: flex;
-      justify-content: center;
-      padding-top: 0.75rem;
-      text-align: center;
-      white-space: nowrap;
-    }
 
     @media (--card-layout) {
       align-items: center;
@@ -393,6 +382,17 @@ type Props = { openTitle?: string | null };
       top: calc(0.625rem - var(--fit-top));
       white-space: nowrap;
       width: calc(var(--rail-width) + var(--fit-width));
+    }
+
+    @media (--stacked-layout) {
+      align-items: center;
+      background-color: var(--card-background);
+      border-top: 0.0625rem solid var(--line);
+      display: flex;
+      justify-content: center;
+      padding-top: 0.75rem;
+      text-align: center;
+      white-space: nowrap;
     }
   }
 
@@ -513,12 +513,12 @@ type Props = { openTitle?: string | null };
     flex: 1;
     min-height: 0;
 
-    @media (--stacked-layout) {
-      flex-direction: column;
-    }
-
     @media (--card-layout) {
       position: relative;
+    }
+
+    @media (--stacked-layout) {
+      flex-direction: column;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -530,6 +530,12 @@ type Props = { openTitle?: string | null };
     background-color: var(--card-background);
     display: flex;
     position: relative;
+
+    @media (--card-layout) {
+      border-bottom-left-radius: 1.125rem;
+      border-right: 0.0625rem solid var(--line);
+      height: 100%;
+    }
 
     @media (--phone-screen) {
       align-items: center;
@@ -545,12 +551,6 @@ type Props = { openTitle?: string | null };
       padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
       padding-inline: max(1.5rem, calc((100% - 69rem) / 2));
       padding-top: 0.375rem;
-    }
-
-    @media (--card-layout) {
-      border-bottom-left-radius: 1.125rem;
-      border-right: 0.0625rem solid var(--line);
-      height: 100%;
     }
   }
 
@@ -595,10 +595,6 @@ type Props = { openTitle?: string | null };
   }
 
   .sheet-frame {
-    @media (--stacked-layout) {
-      display: contents;
-    }
-
     @media (--card-layout) {
       border-bottom-right-radius: 1.125rem;
       height: var(--fit-height);
@@ -607,6 +603,10 @@ type Props = { openTitle?: string | null };
       position: absolute;
       top: var(--fit-top);
       width: var(--fit-width);
+    }
+
+    @media (--stacked-layout) {
+      display: contents;
     }
   }
 
@@ -681,17 +681,17 @@ type Props = { openTitle?: string | null };
     touch-action: none;
     user-select: none;
 
+    @media (--card-layout) {
+      --card-layout-ratio: 1;
+      --zoom-room-ratio: 0;
+    }
+
     @media (--phone-screen) {
       --zoom-room-ratio: 0;
     }
 
     @media (--tablet-screen) and (--stacked-layout) {
       --zoom-room-ratio: 1;
-    }
-
-    @media (--card-layout) {
-      --card-layout-ratio: 1;
-      --zoom-room-ratio: 0;
     }
   }
 
@@ -732,13 +732,6 @@ type Props = { openTitle?: string | null };
     text-align: center;
     transition: opacity 0.25s var(--ease-standard);
 
-    @media (--stacked-layout) {
-      left: 1rem;
-      right: 1rem;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
     @media (--card-layout) {
       align-items: center;
       display: flex;
@@ -752,6 +745,13 @@ type Props = { openTitle?: string | null };
 
     @media (--phone-screen) {
       font-size: 1rem;
+    }
+
+    @media (--stacked-layout) {
+      left: 1rem;
+      right: 1rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     @media (--tablet-screen) and (--stacked-layout) {
@@ -794,16 +794,16 @@ type Props = { openTitle?: string | null };
     justify-content: center;
     transition: border-color 0.15s var(--ease-standard);
 
-    @media (--stacked-layout) {
-      --swatch-font-size: 1.0625rem;
-      height: 3.375rem;
-      width: 3.375rem;
-    }
-
     @media (--card-layout) {
       --swatch-font-size: calc(var(--swatch-dot-size, 2.625rem) * 0.36);
       height: var(--swatch-dot-size, 2.625rem);
       width: var(--swatch-dot-size, 2.625rem);
+    }
+
+    @media (--stacked-layout) {
+      --swatch-font-size: 1.0625rem;
+      height: 3.375rem;
+      width: 3.375rem;
     }
   }
 
@@ -872,27 +872,27 @@ type Props = { openTitle?: string | null };
   }
 
   .swatch[aria-pressed='false']:hover {
-    @media (--stacked-layout) and (hover: hover) {
+    @media (--card-layout) and (hover: hover) {
+      background-color: var(--hover-background);
       transform: translateY(-0.125rem);
     }
 
-    @media (--card-layout) and (hover: hover) {
-      background-color: var(--hover-background);
+    @media (--stacked-layout) and (hover: hover) {
       transform: translateY(-0.125rem);
     }
   }
 
   .swatch[aria-pressed='true'] {
-    @media (--stacked-layout) {
-      transform: translateY(-0.25rem) scale(1.06);
-    }
-
     @media (--card-layout) {
       background-color: color-mix(
         in oklab,
         var(--swatch-color) 18%,
         transparent
       );
+    }
+
+    @media (--stacked-layout) {
+      transform: translateY(-0.25rem) scale(1.06);
     }
   }
 
@@ -923,6 +923,16 @@ type Props = { openTitle?: string | null };
   .swatches {
     --tooltip-shown: 1;
 
+    @media (--card-layout) {
+      display: grid;
+      gap: 0.125rem 0.25rem;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(var(--swatch-row-count, 1), auto);
+      height: 100%;
+      padding: 0.625rem 0.5rem;
+      place-content: start center;
+    }
+
     @media (--stacked-layout) {
       display: flex;
       flex: 1;
@@ -932,16 +942,6 @@ type Props = { openTitle?: string | null };
       padding: 0.5rem 0.25rem 0.25rem;
       scroll-snap-type: x proximity;
       scrollbar-width: none;
-    }
-
-    @media (--card-layout) {
-      display: grid;
-      gap: 0.125rem 0.25rem;
-      grid-auto-flow: column;
-      grid-template-rows: repeat(var(--swatch-row-count, 1), auto);
-      height: 100%;
-      padding: 0.625rem 0.5rem;
-      place-content: start center;
     }
   }
 
@@ -969,6 +969,12 @@ type Props = { openTitle?: string | null };
       transform 0.15s var(--ease-standard);
     white-space: nowrap;
 
+    @media (--card-layout) {
+      border-width: 0;
+      height: 2.375rem;
+      width: 3rem;
+    }
+
     @media (--phone-screen) {
       border-width: 0.0625rem;
       min-height: 2.75rem;
@@ -980,23 +986,17 @@ type Props = { openTitle?: string | null };
       min-height: 2.75rem;
       padding-inline: 0.875rem;
     }
-
-    @media (--card-layout) {
-      border-width: 0;
-      height: 2.375rem;
-      width: 3rem;
-    }
   }
 
   .tool-labels {
     display: grid;
     justify-items: center;
 
-    @media (--phone-screen) {
+    @media (--card-layout) {
       position: absolute;
     }
 
-    @media (--card-layout) {
+    @media (--phone-screen) {
       position: absolute;
     }
   }
@@ -1005,16 +1005,16 @@ type Props = { openTitle?: string | null };
     grid-area: 1 / 1;
   }
 
-  .tool-peek:not([aria-pressed='true']) {
-    border-color: var(--pine-ink);
-    color: var(--pine-ink);
-  }
-
-  .tool-peek:not([aria-pressed='true']):hover:not(:active) {
+  .tool-peek:hover:not(:active, [aria-pressed='true']) {
     @media (hover: hover) {
       background-color: var(--hover-background);
       transform: translateY(-0.125rem);
     }
+  }
+
+  .tool-peek:not([aria-pressed='true']) {
+    border-color: var(--pine-ink);
+    color: var(--pine-ink);
   }
 
   .tool-peek[aria-pressed='true'] {
@@ -1040,7 +1040,7 @@ type Props = { openTitle?: string | null };
   }
 
   .tool-text {
-    @media (--phone-screen) {
+    @media (--card-layout) {
       clip-path: inset(50%);
       height: 0.0625rem;
       overflow: hidden;
@@ -1049,7 +1049,7 @@ type Props = { openTitle?: string | null };
       width: 0.0625rem;
     }
 
-    @media (--card-layout) {
+    @media (--phone-screen) {
       clip-path: inset(50%);
       height: 0.0625rem;
       overflow: hidden;
@@ -1072,16 +1072,6 @@ type Props = { openTitle?: string | null };
     display: flex;
     flex: none;
 
-    @media (--phone-screen) {
-      --tooltip-shown: 1;
-      gap: 0.5rem;
-    }
-
-    @media (--tablet-screen) and (--stacked-layout) {
-      --tooltip-shown: 0;
-      gap: 0.5rem;
-    }
-
     @media (--card-layout) {
       --tooltip-shown: 1;
       align-items: center;
@@ -1091,6 +1081,16 @@ type Props = { openTitle?: string | null };
       right: calc(0.5rem - var(--fit-width));
       top: calc(-1 * var(--toolbar-height));
     }
+
+    @media (--phone-screen) {
+      --tooltip-shown: 1;
+      gap: 0.5rem;
+    }
+
+    @media (--tablet-screen) and (--stacked-layout) {
+      --tooltip-shown: 0;
+      gap: 0.5rem;
+    }
   }
 
   .zoom {
@@ -1098,6 +1098,14 @@ type Props = { openTitle?: string | null };
     gap: 0.125rem;
     position: absolute;
     z-index: 4;
+
+    @media (--card-layout) {
+      align-items: center;
+      height: var(--toolbar-height);
+      left: calc(var(--fit-left) - var(--rail-width));
+      padding-inline: 0.5rem;
+      top: calc(var(--fit-top) - var(--toolbar-height));
+    }
 
     @media (--phone-screen) {
       background-color: var(--card-background);
@@ -1119,14 +1127,6 @@ type Props = { openTitle?: string | null };
       left: 50%;
       padding: 0.1875rem;
       translate: -50% 0;
-    }
-
-    @media (--card-layout) {
-      align-items: center;
-      height: var(--toolbar-height);
-      left: calc(var(--fit-left) - var(--rail-width));
-      padding-inline: 0.5rem;
-      top: calc(var(--fit-top) - var(--toolbar-height));
     }
   }
 

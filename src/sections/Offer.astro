@@ -436,17 +436,17 @@ const slides = [
       flex-direction: column;
     }
 
-    @media (--tablet-screen) and (--below-desktop-screen) {
-      margin-inline: auto;
-      max-width: 28rem;
-      width: 100%;
-    }
-
     @media (--desktop-screen) {
       contain: size;
       display: grid;
       grid-template-columns: 5rem minmax(0, 1fr);
       grid-template-rows: minmax(0, 1fr);
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      margin-inline: auto;
+      max-width: 28rem;
+      width: 100%;
     }
   }
 
@@ -544,7 +544,7 @@ const slides = [
     }
   }
 
-  .offer-thumb:not([data-active]):hover::after {
+  .offer-thumb:hover:not([data-active])::after {
     @media (hover: hover) {
       box-shadow: inset 0 0 0 0.125rem
         color-mix(in oklab, var(--pine-ink) 60%, transparent);

@@ -38,12 +38,12 @@
   outline-offset: 0.125rem;
 }
 
-:where(a[href], button, [role="tab"], label[for]):where(:not(:disabled)) {
-  cursor: pointer;
+:where(:disabled):where(button, input, select, textarea) {
+  cursor: not-allowed;
 }
 
-:where(button, input, select, textarea):where(:disabled) {
-  cursor: not-allowed;
+:where(:not(:disabled)):where(a[href], button, [role="tab"], label[for]) {
+  cursor: pointer;
 }
 
 [hidden] {

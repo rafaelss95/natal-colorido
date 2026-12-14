@@ -174,12 +174,12 @@ const snowflakes = Array.from(
     top: 1.5rem;
     width: 38%;
 
-    @media (--tablet-screen) and (--below-desktop-screen) {
-      left: -7.5rem;
-    }
-
     @media (--desktop-screen) {
       left: -3rem;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      left: -7.5rem;
     }
   }
 
@@ -188,12 +188,12 @@ const snowflakes = Array.from(
     bottom: 1.5rem;
     width: 36%;
 
-    @media (--tablet-screen) and (--below-desktop-screen) {
-      right: -7.5rem;
-    }
-
     @media (--desktop-screen) {
       right: -2.5rem;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      right: -7.5rem;
     }
   }
 
@@ -201,17 +201,9 @@ const snowflakes = Array.from(
     display: grid;
     position: relative;
 
-    @media (--phone-screen) {
-      padding-top: 2rem;
-    }
-
     @media (--below-desktop-screen) {
       gap: 2.5rem;
       padding-bottom: 3.5rem;
-    }
-
-    @media (--tablet-screen) {
-      padding-top: 3.5rem;
     }
 
     @media (--desktop-screen) {
@@ -219,6 +211,14 @@ const snowflakes = Array.from(
       gap: 4rem;
       grid-template-columns: 1.1fr 0.9fr;
       padding-bottom: 5rem;
+    }
+
+    @media (--phone-screen) {
+      padding-top: 2rem;
+    }
+
+    @media (--tablet-screen) {
+      padding-top: 3.5rem;
     }
   }
 
@@ -301,16 +301,16 @@ const snowflakes = Array.from(
     flex-direction: column;
     gap: 0.35rem;
 
+    @media (--desktop-screen) {
+      align-items: flex-start;
+    }
+
     @media (--phone-screen) {
       align-items: flex-start;
     }
 
     @media (--tablet-screen) and (--below-desktop-screen) {
       align-items: center;
-    }
-
-    @media (--desktop-screen) {
-      align-items: flex-start;
     }
   }
 
