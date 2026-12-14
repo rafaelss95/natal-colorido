@@ -1,6 +1,7 @@
 ---
 import Button from '#components/Button.astro';
 import { ButtonTone } from '#source/button-tone';
+import { CookieBannerPlacement } from '#source/cookie-banner-placement';
 import { cookieBannerScript } from '#source/cookie-consent';
 import { copy } from '#source/copy';
 import { scriptHash } from '#source/inline-scripts';
@@ -10,6 +11,13 @@ import {
   metaPixelIdentifier,
 } from '#source/meta-pixel';
 
+type Props = { placement: CookieBannerPlacement };
+
+const { placement } = Astro.props;
+const placementClasses = {
+  [CookieBannerPlacement.GAME]: 'cookie-banner-game',
+  [CookieBannerPlacement.STORE]: 'cookie-banner-store',
+} satisfies Record<CookieBannerPlacement, string>;
 const environment = metaPixelEnvironmentFrom(process.env);
 const hasAdPixel =
   isMetaPixelEnabled(environment.flag) &&
@@ -19,11 +27,11 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 ---
 <div
   aria-labelledby="cookie-banner-title"
-  class="cookie-banner"
+  class:list={['cookie-banner', placementClasses[placement]]}
   data-part="cookie-banner"
   role="region"
 >
-  <div class="cookie-inner container">
+  <div class="cookie-inner">
     <div class="cookie-copy">
       <h2 class="cookie-title" id="cookie-banner-title">
         {copy.text.cookieBannerTitle}
@@ -46,15 +54,9 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 <script is:inline set:html={bannerScript} />
 <style>
   .cookie-actions {
-    display: flex;
-    flex-shrink: 0;
-    flex-wrap: wrap;
+    display: grid;
     gap: 0.5rem;
-
-    @media (--phone-screen) {
-      align-items: flex-start;
-      flex-direction: column;
-    }
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cookie-actions :global([data-part='cookie-accept'].button.button-primary) {
@@ -63,40 +65,79 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 
   .cookie-banner {
     background-color: var(--card-background);
-    border-top: 0.0625rem solid var(--line);
-    flex-shrink: 0;
-    padding-block: 0.75rem;
+    border: 0.0625rem solid var(--line);
+    filter: drop-shadow(0 1rem 1.25rem rgb(0 0 0 / 18%));
+    z-index: 50;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: cookie-in 0.4s var(--ease-out) 0.3s backwards;
+    }
+  }
+
+  .cookie-banner-game {
+    @media (--stacked-layout) {
+      border-radius: 1.25rem 1.25rem 0 0;
+      flex-shrink: 0;
+      padding: 1.125rem 1.25rem calc(1.125rem + env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    @media (--card-layout) {
+      border-radius: 1.25rem;
+      bottom: 1.5rem;
+      padding: 1.125rem 1.25rem;
+      position: fixed;
+      right: 1.5rem;
+      width: 22rem;
+    }
+  }
+
+  .cookie-banner-store {
+    border-radius: 1.25rem;
+    padding: 1.125rem 1.25rem;
+    position: fixed;
+
+    @media (--phone-screen) {
+      bottom: calc(4.75rem + env(safe-area-inset-bottom));
+      left: 0.75rem;
+      right: 0.75rem;
+    }
+
+    @media (--tablet-screen) {
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 22rem;
+    }
   }
 
   .cookie-copy {
     display: flex;
-    flex: 1 1 auto;
     flex-direction: column;
     gap: 0.25rem;
-    min-width: 0;
   }
 
   .cookie-inner {
-    align-items: center;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1rem;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 0.875rem;
   }
 
   .cookie-text {
     color: var(--text-soft);
     font-size: 0.875rem;
     line-height: 1.5;
-
-    @media (--desktop-screen) {
-      white-space: nowrap;
-    }
   }
 
   .cookie-title {
     color: var(--text);
     font-size: 1rem;
     font-weight: 600;
+  }
+
+  @keyframes cookie-in {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
   }
 </style>
