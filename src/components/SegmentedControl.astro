@@ -81,7 +81,9 @@ const widthClasses = {
     transform: translateY(0.1875rem);
   }
 
-  .segment:hover:is([aria-pressed='false'], [aria-selected='false']):not(:active) {
+  .segment:hover:is([aria-pressed='false'], [aria-selected='false']):not(
+      :active
+    ) {
     @media (hover: hover) {
       color: var(--pine-ink);
       transform: translateY(-0.125rem);

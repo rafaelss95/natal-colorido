@@ -74,8 +74,14 @@ const slides = [
   { image: null, label: copy.text.slideCover },
   { image: offerDrawingImage, label: drawingsItem.label },
   { image: bookPageImages[BookPage.ADVENT], label: copy.text.includedAdvent },
-  { image: bookPageImages[BookPage.CERTIFICATE], label: copy.text.includedCertificate },
-  { image: bookPageImages[BookPage.COLOR_IDEAS], label: copy.text.includedColorIdeas },
+  {
+    image: bookPageImages[BookPage.CERTIFICATE],
+    label: copy.text.includedCertificate,
+  },
+  {
+    image: bookPageImages[BookPage.COLOR_IDEAS],
+    label: copy.text.includedColorIdeas,
+  },
   { image: bookPageImages[BookPage.NUMBERED], label: copy.text.includedGame },
 ] as const;
 ---
