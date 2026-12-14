@@ -39,7 +39,7 @@ const sizeClasses = {
   }
 
   .dialog-large {
-    width: 47rem;
+    width: 48rem;
   }
 
   .dialog-medium {
@@ -60,7 +60,7 @@ const sizeClasses = {
 
   .dialog[open] {
     @media (prefers-reduced-motion: no-preference) {
-      animation: dialog-in 0.25s var(--ease-out);
+      animation: dialog-in 0.45s var(--ease-spring);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -68,10 +68,15 @@ const sizeClasses = {
     }
   }
 
+  .dialog[open]::backdrop {
+    animation: fade-in 0.3s var(--ease-out);
+  }
+
   @keyframes dialog-in {
     from {
       opacity: 0;
-      scale: 0.96;
+      scale: 0.92;
+      transform: translateY(1.5rem);
     }
   }
 </style>
