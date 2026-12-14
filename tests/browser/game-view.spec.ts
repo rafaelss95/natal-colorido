@@ -3,18 +3,18 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
 import { slug } from '#source/slug';
+import { ColorScheme } from '#tests/browser/color-scheme';
 
-const TIP_GAP_IN_PIXELS = 8;
+const TOOLTIP_GAP_IN_PIXELS = 8;
 const PIXEL_TOLERANCE_IN_PIXELS = 1;
+const HALF_RATIO = 0.5;
+const DARK_TOOLTIP_BACKGROUND = 'rgb(46, 34, 28)';
 const housePath = GAME_PATH + slug(copy.text.drawingGingerbreadHouse);
 const zoomLabels = [copy.text.gameZoomFit, copy.text.gameZoomIn, copy.text.gameZoomOut] as const;
 
 test.use({ reducedMotion: 'reduce' });
 
-test.skip(
-  ({ isMobile }) => isMobile,
-  'the drawing card and a resting pointer exist only on wide screens',
-);
+test.skip(({ isMobile }) => isMobile, 'a resting pointer exists only on wide screens');
 
 function pixelNumber(text: string): number {
   return Number(text.replace(/px$/u, ''));
@@ -28,61 +28,64 @@ async function openDrawing(page: Page): Promise<void> {
   ).toBeVisible();
 }
 
-async function tipOpacity(button: Locator): Promise<string> {
-  const { opacity } = await tipStyle(button);
+async function tooltipBackground(button: Locator): Promise<string> {
+  const { background } = await tooltipStyle(button);
+  return background;
+}
+
+async function tooltipOpacity(button: Locator): Promise<string> {
+  const { opacity } = await tooltipStyle(button);
   return opacity;
 }
 
-async function tipPlacement(button: Locator): Promise<TipPlacement> {
-  const style = await tipStyle(button);
-  const [shift = '0px'] = style.translate.split(' ');
-  const shiftInPixels = style.translate === 'none' ? 0 : pixelNumber(shift);
+async function tooltipPlacement(button: Locator): Promise<TooltipPlacement> {
+  const style = await tooltipStyle(button);
   const textHeight =
     pixelNumber(style.height) - pixelNumber(style.paddingTop) - pixelNumber(style.paddingBottom);
   return {
     buttonBottom: style.buttonBottom,
-    buttonLeft: style.buttonLeft,
-    left: style.buttonLeft + pixelNumber(style.left) + shiftInPixels,
+    buttonCenter: style.buttonLeft + style.buttonWidth * HALF_RATIO,
+    center: style.buttonLeft + pixelNumber(style.left),
     lineCount: Math.round(textHeight / pixelNumber(style.lineHeight)),
     top: style.buttonTop + pixelNumber(style.top),
   };
 }
 
-function tipStyle(button: Locator): Promise<TipStyle> {
+function tooltipStyle(button: Locator): Promise<TooltipStyle> {
   return button.evaluate((element) => {
     const box = element.getBoundingClientRect();
-    const tip = getComputedStyle(element, '::after');
+    const tooltip = getComputedStyle(element, '::after');
     return {
+      background: tooltip.backgroundColor,
       buttonBottom: box.bottom,
       buttonLeft: box.left,
       buttonTop: box.top,
-      height: tip.height,
-      left: tip.left,
-      lineHeight: tip.lineHeight,
-      opacity: tip.opacity,
-      paddingBottom: tip.paddingBottom,
-      paddingTop: tip.paddingTop,
-      top: tip.top,
-      translate: tip.translate,
+      buttonWidth: box.width,
+      height: tooltip.height,
+      left: tooltip.left,
+      lineHeight: tooltip.lineHeight,
+      opacity: tooltip.opacity,
+      paddingBottom: tooltip.paddingBottom,
+      paddingTop: tooltip.paddingTop,
+      top: tooltip.top,
     };
   });
 }
 
-test('a zoom tooltip opens to the right, below its button, on the drawing', async ({ page }) => {
+test('a zoom tooltip opens below its button, centered on it', async ({ page }) => {
   await openDrawing(page);
-  const panelBox = await page.locator('[data-part="game-panel"]').boundingBox();
-  const panelRight = (panelBox?.x ?? 0) + (panelBox?.width ?? 0);
   for (const label of zoomLabels) {
     const button = page.getByRole('button', { exact: true, name: label });
     await button.hover();
-    await expect.poll(() => tipOpacity(button)).toBe('1');
-    const placement = await tipPlacement(button);
+    await expect.poll(() => tooltipOpacity(button)).toBe('1');
+    const placement = await tooltipPlacement(button);
     expect(placement.lineCount).toBe(1);
-    expect(Math.abs(placement.top - placement.buttonBottom - TIP_GAP_IN_PIXELS)).toBeLessThan(
+    expect(Math.abs(placement.top - placement.buttonBottom - TOOLTIP_GAP_IN_PIXELS)).toBeLessThan(
       PIXEL_TOLERANCE_IN_PIXELS,
     );
-    const expectedLeft = Math.max(placement.buttonLeft, panelRight + TIP_GAP_IN_PIXELS);
-    expect(Math.abs(placement.left - expectedLeft)).toBeLessThan(PIXEL_TOLERANCE_IN_PIXELS);
+    expect(Math.abs(placement.center - placement.buttonCenter)).toBeLessThan(
+      PIXEL_TOLERANCE_IN_PIXELS,
+    );
   }
 });
 
@@ -93,27 +96,45 @@ test('the tooltip of a disabled zoom button stays through a click until the poin
   const zoomOut = page.getByRole('button', { exact: true, name: copy.text.gameZoomOut });
   await expect(zoomOut).toBeDisabled();
   await zoomOut.hover();
-  await expect.poll(() => tipOpacity(zoomOut)).toBe('1');
+  await expect.poll(() => tooltipOpacity(zoomOut)).toBe('1');
   await page.mouse.down();
-  expect(await tipOpacity(zoomOut)).toBe('1');
+  expect(await tooltipOpacity(zoomOut)).toBe('1');
   await page.mouse.up();
-  expect(await tipOpacity(zoomOut)).toBe('1');
+  expect(await tooltipOpacity(zoomOut)).toBe('1');
   await page.getByRole('button', { name: copy.text.gameBackLabel }).hover();
-  await expect.poll(() => tipOpacity(zoomOut)).toBe('0');
+  await expect.poll(() => tooltipOpacity(zoomOut)).toBe('0');
 });
 
-type TipPlacement = {
+test('a tooltip over the white drawing turns dark in the dark theme', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: ColorScheme.DARK });
+  await openDrawing(page);
+  const fullscreen = page.getByRole('button', { name: copy.text.gameFullscreenEnter });
+  await fullscreen.hover();
+  await expect(fullscreen).toHaveAttribute('data-tooltip-backdrop', 'light');
+  await expect.poll(() => tooltipBackground(fullscreen)).toBe(DARK_TOOLTIP_BACKGROUND);
+  const back = page.getByRole('button', { name: copy.text.gameBackLabel });
+  const modes = page.getByRole('group', { name: copy.text.gameModesLabel });
+  const freeMode = modes.getByRole('button', { name: copy.text.gameModeFree });
+  await back.hover();
+  await freeMode.hover();
+  await expect(freeMode).toHaveAttribute('data-tooltip-backdrop', 'dark');
+  await expect.poll(() => tooltipBackground(freeMode)).not.toBe(DARK_TOOLTIP_BACKGROUND);
+});
+
+type TooltipPlacement = {
   buttonBottom: number;
-  buttonLeft: number;
-  left: number;
+  buttonCenter: number;
+  center: number;
   lineCount: number;
   top: number;
 };
 
-type TipStyle = {
+type TooltipStyle = {
+  background: string;
   buttonBottom: number;
   buttonLeft: number;
   buttonTop: number;
+  buttonWidth: number;
   height: string;
   left: string;
   lineHeight: string;
@@ -121,5 +142,4 @@ type TipStyle = {
   paddingBottom: string;
   paddingTop: string;
   top: string;
-  translate: string;
 };

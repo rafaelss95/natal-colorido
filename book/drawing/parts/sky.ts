@@ -85,9 +85,9 @@ export function snowflake(drawing: Drawing, options: SnowflakeOptions): void {
   let path = '';
   for (let index = 0; index < 6; index += 1) {
     const angle = degreesToRadians(index * 60 - 90);
-    const tipX = centerX + size * Math.cos(angle);
-    const tipY = centerY + size * Math.sin(angle);
-    path += `M${fixed(centerX)} ${fixed(centerY)}L${fixed(tipX)} ${fixed(tipY)}`;
+    const rayEndX = centerX + size * Math.cos(angle);
+    const rayEndY = centerY + size * Math.sin(angle);
+    path += `M${fixed(centerX)} ${fixed(centerY)}L${fixed(rayEndX)} ${fixed(rayEndY)}`;
     for (const side of [-1, 1] as const) {
       const branch = angle + side * degreesToRadians(40);
       const branchX = centerX + size * 0.58 * Math.cos(angle);

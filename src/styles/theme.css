@@ -23,6 +23,8 @@
   --scrollbar-thumb-hover: color-mix(in oklab, var(--text) 55%, transparent);
   --selected-background: var(--pine-soft);
   --snow: #fcf6ec;
+  --tooltip-on-light-background: #2e221c;
+  --tooltip-on-light-text: var(--snow);
 }
 
 .store[data-theme="dark"] {

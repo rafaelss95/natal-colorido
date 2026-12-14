@@ -1,7 +1,7 @@
 import { requiredElement } from '#scripts/elements';
 import { hideDrawings, scrollDrawingsToTop, showDrawings } from '#scripts/game-drawings';
 import { closePainting, openDrawing, showLoadError } from '#scripts/game-painting';
-import '#scripts/game-swatch-tip';
+import '#scripts/game-swatch-tooltip';
 import { GAME_PATH, drawingRoutes } from '#source/game-drawings';
 
 const logoLink = requiredElement<HTMLAnchorElement>('[data-part="logo"]');

@@ -19,7 +19,7 @@ The site is an Astro app that builds static pages, served by Cloudflare Workers 
 
 ## Layouts
 
-Both pages build on `BaseLayout.astro`, which holds the document head, the fonts, the theme script, the `.store` shell, and the scripts every page needs: the game shortcut, the press spring, and the theme.
+Both pages build on `BaseLayout.astro`, which holds the document head, the fonts, the theme script, the `.store` shell, and the scripts every page needs: the game shortcut, the press spring, the theme, and the tooltip backdrop.
 
 - `GameLayout.astro` adds the game script and wraps the game screens in the main landmark. The game shows the shared footer at the end of the drawing list
 - `StoreLayout.astro` adds the navigation, the buy bar, the exit offer, and the scripts of the store page: lazy images, mobile menu, navigation, reveal, and session replay
@@ -45,6 +45,8 @@ Each script in `src/scripts` handles one feature and is named after it, such as 
 
 `press.ts` gives every button and link a short spring when it is pressed, by mouse, touch, or keyboard. A raised button that already sinks when pressed carries `data-press="own"`, so it keeps only its own press.
 
+`tooltip-backdrop.ts` gives a tooltip its dark version when the surface under it is light, such as the drawing, so it never fades into the page. Every tooltip opens below its control, centered on it, except one pinned to the edge of a dialog.
+
 `shortcuts.ts` runs an action when a word is typed on the page, such as `jogo` for the game and `oferta` for the exit offer.
 
 The mobile menu is a native popover, so the browser handles closing it with Escape or a tap outside.
@@ -58,7 +60,7 @@ The game scripts split by concern.
 - `game-effects.ts` holds the celebrations
 - `game-painting.ts` runs a drawing
 - `game-storage.ts` saves progress
-- `game-swatch-tip.ts` names a color or tool under the mouse when its name is not on screen
+- `game-swatch-tooltip.ts` names a color or tool under the mouse when its name is not on screen
 - `game-view.ts` handles zoom and gestures
 
 On wide screens in landscape the drawing sits in a card, with the toolbar on top and the colors at its side. `game-view.ts` places that card from the fitted size of the drawing.

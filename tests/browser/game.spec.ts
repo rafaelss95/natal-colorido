@@ -207,3 +207,18 @@ test('the drawing thumbnails keep their shape', async ({ page }) => {
     .poll(() => thumbnail.evaluate((image) => image.clientHeight / image.clientWidth))
     .toBeCloseTo(THUMBNAIL_SHAPE_RATIO, 1);
 });
+
+test('pressing Espiar twice leaves the tools in place', async ({ page }) => {
+  await page.goto(housePath);
+  await expect(page.getByRole('button', { name: copy.text.gamePeek })).toBeVisible();
+  const peek = page.getByRole('button', { name: copy.text.gamePeek });
+  const pressedPeek = page.getByRole('button', { name: copy.text.gamePeekBack });
+  const firstBox = await peek.boundingBox();
+  const firstEdges = [firstBox?.x, firstBox?.width];
+  await peek.click();
+  const pressedBox = await pressedPeek.boundingBox();
+  expect([pressedBox?.x, pressedBox?.width]).toEqual(firstEdges);
+  await pressedPeek.click();
+  const releasedBox = await peek.boundingBox();
+  expect([releasedBox?.x, releasedBox?.width]).toEqual(firstEdges);
+});

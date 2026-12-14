@@ -1,26 +1,17 @@
-.tooltip-above::after {
-  bottom: calc(100% + 0.5rem);
-}
-
 .tooltip-end::after {
   right: 0;
 }
 
-.tooltip-start::after {
-  left: 0;
-}
-
 .tooltip::after {
-  background-color: var(--tooltip-background);
   border-radius: 0.5rem;
   box-shadow: 0 0.5rem 1rem -0.5rem rgb(0 0 0 / 45%);
-  color: var(--tooltip-text);
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.4;
   padding: 0.3125rem 0.625rem;
   pointer-events: none;
   position: absolute;
+  top: calc(100% + 0.5rem);
   transition: opacity 0.15s var(--ease-standard);
   white-space: nowrap;
   z-index: 40;
@@ -32,13 +23,14 @@
   }
 }
 
-.tooltip:not(.tooltip-above)::after {
-  top: calc(100% + 0.5rem);
-}
-
-.tooltip:not(.tooltip-end, .tooltip-start)::after {
+.tooltip:not(.tooltip-end)::after {
   left: 50%;
   translate: -50% 0;
+}
+
+.tooltip:not([data-tooltip-backdrop='light'])::after {
+  background-color: var(--tooltip-background);
+  color: var(--tooltip-text);
 }
 
 .tooltip:not([data-tooltip-shown], [data-tooltip-dismissed])::after {
@@ -47,6 +39,11 @@
 
 .tooltip:not([data-tooltip-shown], [data-tooltip-dismissed], :focus-visible, :hover)::after {
   opacity: 0;
+}
+
+.tooltip[data-tooltip-backdrop='light']::after {
+  background-color: var(--tooltip-on-light-background);
+  color: var(--tooltip-on-light-text);
 }
 
 .tooltip[data-tooltip-dismissed]:not([data-tooltip-shown])::after {

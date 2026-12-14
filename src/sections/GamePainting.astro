@@ -128,7 +128,7 @@ type Props = { openTitle?: string | null };
       <button
         aria-describedby="game-zoom-fit-hint"
         aria-label={copy.text.gameZoomOut}
-        class="zoom-button tooltip tooltip-above"
+        class="zoom-button tooltip"
         data-part="game-zoom-out"
         data-tooltip={copy.text.gameZoomFitHint}
         disabled
@@ -138,7 +138,7 @@ type Props = { openTitle?: string | null };
       </button>
       <button
         aria-label={copy.text.gameZoomIn}
-        class="zoom-button tooltip tooltip-above"
+        class="zoom-button tooltip"
         data-part="game-zoom-in"
         data-tooltip={copy.text.gameZoomIn}
         type="button"
@@ -148,7 +148,7 @@ type Props = { openTitle?: string | null };
       <button
         aria-describedby="game-zoom-fit-hint"
         aria-label={copy.text.gameZoomFit}
-        class="zoom-button tooltip tooltip-above"
+        class="zoom-button tooltip"
         data-part="game-zoom-fit"
         data-tooltip={copy.text.gameZoomFitHint}
         disabled
@@ -158,7 +158,7 @@ type Props = { openTitle?: string | null };
       </button>
       <button
         aria-label={copy.text.gameFullscreenEnter}
-        class="zoom-button tooltip tooltip-above"
+        class="zoom-button tooltip"
         data-part="game-fullscreen"
         data-tooltip={copy.text.gameFullscreenEnter}
         hidden
@@ -178,8 +178,8 @@ type Props = { openTitle?: string | null };
     <div class="palette" data-part="game-palette">
       <span
         aria-hidden="true"
-        class="swatch-tip"
-        data-part="game-swatch-tip"
+        class="swatch-tooltip"
+        data-part="game-swatch-tooltip"
       ></span>
       <div class="swatches" data-part="game-number-swatches"></div>
       <div class="swatches" data-part="game-free-swatches" hidden>
@@ -217,8 +217,10 @@ type Props = { openTitle?: string | null };
           type="button"
         >
           <EyeIcon size={IconSize.LARGE} />
-          <span class="tool-text tool-peek-off">{copy.text.gamePeek}</span>
-          <span class="tool-text tool-peek-on">{copy.text.gamePeekBack}</span>
+          <span class="tool-labels">
+            <span class="tool-text tool-peek-off">{copy.text.gamePeek}</span>
+            <span class="tool-text tool-peek-on">{copy.text.gamePeekBack}</span>
+          </span>
         </button>
         <button
           class="tool tool-restart"
@@ -806,42 +808,35 @@ type Props = { openTitle?: string | null };
     padding-inline: 0.3125rem;
   }
 
-  .swatch-tip {
-    background-color: var(--text);
+  .swatch-tooltip {
     border-radius: 0.5rem;
     box-shadow: 0 0.5rem 1rem -0.5rem rgb(0 0 0 / 45%);
-    color: var(--background);
     font-size: 0.75rem;
     font-weight: 600;
+    left: var(--tooltip-center-x, 0);
     line-height: 1.4;
     padding: 0.3125rem 0.625rem;
     pointer-events: none;
     position: fixed;
+    top: var(--tooltip-bottom-y, 0);
     transition: opacity 0.15s var(--ease-standard);
+    translate: -50% 0;
     white-space: nowrap;
     z-index: 5;
   }
 
-  .swatch-tip:not([data-shown]) {
+  .swatch-tooltip:not([data-backdrop='light']) {
+    background-color: var(--text);
+    color: var(--background);
+  }
+
+  .swatch-tooltip:not([data-shown]) {
     opacity: 0;
   }
 
-  .swatch-tip[data-side='above'] {
-    left: var(--tip-center-x, 0);
-    top: var(--tip-top-y, 0);
-    translate: -50% -100%;
-  }
-
-  .swatch-tip[data-side='below'] {
-    left: var(--tip-center-x, 0);
-    top: var(--tip-bottom-y, 0);
-    translate: -50% 0;
-  }
-
-  .swatch-tip[data-side='start'] {
-    left: var(--tip-start-x, 0);
-    top: var(--tip-middle-y, 0);
-    translate: -100% -50%;
+  .swatch-tooltip[data-backdrop='light'] {
+    background-color: var(--tooltip-on-light-background);
+    color: var(--tooltip-on-light-text);
   }
 
   .swatch:not(.swatch-eraser) .swatch-dot {
@@ -899,10 +894,9 @@ type Props = { openTitle?: string | null };
   }
 
   .swatches {
-    --tip-shown: 1;
+    --tooltip-shown: 1;
 
     @media (--stacked-layout) {
-      --tip-side: above;
       display: flex;
       flex: 1;
       gap: 0.625rem;
@@ -914,7 +908,6 @@ type Props = { openTitle?: string | null };
     }
 
     @media (--card-layout) {
-      --tip-side: start;
       display: grid;
       gap: 0.125rem 0.25rem;
       grid-auto-flow: column;
@@ -966,6 +959,15 @@ type Props = { openTitle?: string | null };
       height: 2.375rem;
       width: 3rem;
     }
+  }
+
+  .tool-labels {
+    display: grid;
+    justify-items: center;
+  }
+
+  .tool-labels > .tool-text {
+    grid-area: 1 / 1;
   }
 
   .tool-peek:not([aria-pressed='true']) {
@@ -1028,7 +1030,7 @@ type Props = { openTitle?: string | null };
 
   .tool[aria-pressed='false'] .tool-peek-on,
   .tool[aria-pressed='true'] .tool-peek-off {
-    display: none;
+    visibility: hidden;
   }
 
   .tools {
@@ -1036,20 +1038,17 @@ type Props = { openTitle?: string | null };
     flex: none;
 
     @media (--phone-screen) {
-      --tip-shown: 1;
-      --tip-side: above;
+      --tooltip-shown: 1;
       gap: 0.5rem;
     }
 
     @media (--tablet-screen) and (--stacked-layout) {
-      --tip-shown: 0;
-      --tip-side: above;
+      --tooltip-shown: 0;
       gap: 0.5rem;
     }
 
     @media (--card-layout) {
-      --tip-shown: 1;
-      --tip-side: below;
+      --tooltip-shown: 1;
       align-items: center;
       gap: 0.125rem;
       height: var(--toolbar-height);
@@ -1109,10 +1108,6 @@ type Props = { openTitle?: string | null };
       color 0.2s var(--ease-standard),
       transform 0.15s var(--ease-standard);
     width: 3rem;
-  }
-
-  .zoom-button.tooltip-start::after {
-    translate: var(--tooltip-shift) 0;
   }
 
   .zoom-button:active:not(:disabled) {

@@ -35,10 +35,7 @@ const isTablist = role === SegmentedControlRole.TABLIST;
     <button
       aria-pressed={isTablist ? null : String(mode === selectedMode)}
       aria-selected={isTablist ? String(mode === selectedMode) : null}
-      class:list={[
-        'segment',
-        { tooltip: hint != null, 'tooltip-end': hint != null },
-      ]}
+      class:list={['segment', { tooltip: hint != null }]}
       data-mode={mode}
       data-part={segmentPart}
       data-tooltip={hint ?? null}
