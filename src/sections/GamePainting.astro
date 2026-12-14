@@ -13,7 +13,7 @@ import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
 import ZoomOutIcon from '#components/icons/ZoomOutIcon.astro';
 import SegmentedControl from '#components/SegmentedControl.astro';
 import { ButtonTone } from '#source/button-tone';
-import { ColorName, capitalizedColorNameText } from '#source/color-name';
+import { ColorName, colorNameText } from '#source/color-name';
 import { copy } from '#source/copy';
 import { DialogSize } from '#source/dialog-size';
 import { IconSize } from '#source/icons';
@@ -198,7 +198,7 @@ type Props = { openTitle?: string | null };
         </button>
         {freePaints.map(({ color, savedNumber }) => (
           <button
-            aria-label={capitalizedColorNameText(color)}
+            aria-label={colorNameText(color)}
             aria-pressed={String(savedNumber === 0)}
             class="swatch"
             data-free={String(savedNumber)}

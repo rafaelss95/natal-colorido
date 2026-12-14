@@ -64,11 +64,6 @@ const colorNameTexts = {
   [ColorName.YELLOW]: copy.text.colorYellow,
 } as const satisfies Readonly<Record<ColorName, string>>;
 
-export function capitalizedColorNameText(name: ColorName): string {
-  const text = colorNameText(name);
-  return `${text.charAt(0).toLocaleUpperCase()}${text.slice(1)}`;
-}
-
 export function colorNameText(name: ColorName): string {
   return colorNameTexts[name];
 }
