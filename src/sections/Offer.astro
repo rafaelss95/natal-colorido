@@ -1,7 +1,6 @@
 ---
 import { offerExampleImages } from '#assets/page-images';
 import BuyButton from '#components/BuyButton.astro';
-import CompareAtPrice from '#components/CompareAtPrice.astro';
 import DiscountSeal from '#components/DiscountSeal.astro';
 import EbookCover from '#components/EbookCover.astro';
 import EbookCoverMiniature from '#components/EbookCoverMiniature.astro';
@@ -393,12 +392,8 @@ const slides = [
       width: 100%;
     }
 
-    @media (--desktop-screen) and (--short-screen) {
+    @media (--desktop-screen) {
       width: min(100cqw, 75cqh);
-    }
-
-    @media (--desktop-screen) and (--tall-screen) {
-      width: 100%;
     }
   }
 
@@ -447,12 +442,9 @@ const slides = [
     }
 
     @media (--desktop-screen) {
+      contain: size;
       display: grid;
       grid-template-columns: 5rem minmax(0, 1fr);
-    }
-
-    @media (--desktop-screen) and (--short-screen) {
-      contain: size;
       grid-template-rows: minmax(0, 1fr);
     }
   }
@@ -469,7 +461,7 @@ const slides = [
       var(--cover-ground) 82.5%
     );
 
-    @media (--desktop-screen) and (--short-screen) {
+    @media (--desktop-screen) {
       container-type: size;
     }
   }
@@ -491,9 +483,6 @@ const slides = [
 
     @media (--desktop-screen) {
       grid-column: 2;
-    }
-
-    @media (--desktop-screen) and (--short-screen) {
       min-height: 0;
       overflow: hidden;
     }
@@ -508,13 +497,9 @@ const slides = [
       aspect-ratio: 3 / 4;
     }
 
-    @media (--desktop-screen) and (--short-screen) {
+    @media (--desktop-screen) {
       flex-grow: 1;
       min-height: 0;
-    }
-
-    @media (--desktop-screen) and (--tall-screen) {
-      aspect-ratio: 3 / 4;
     }
   }
 
