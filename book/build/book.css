@@ -8,6 +8,7 @@
   --cranberry: #b3313e;
   --cream: #fcf6ec;
   --gold: #e8b54d;
+  --gold-ink: #8a6417;
   --gold-light: #e6c98a;
   --ink: #1b1b1b;
   --peach: #fff4e0;
@@ -56,7 +57,7 @@
 }
 
 .bullets li::before {
-  color: var(--gold);
+  color: var(--gold-ink);
   content: "•";
   left: 0;
   position: absolute;
@@ -408,7 +409,7 @@
 .level {
   align-items: center;
   align-self: flex-start;
-  color: var(--gold);
+  color: var(--gold-ink);
   display: flex;
   flex: none;
   gap: 0.3em;
@@ -424,7 +425,7 @@
 
 .level-stars {
   align-items: center;
-  color: var(--gold);
+  color: var(--gold-ink);
   display: inline-flex;
   gap: 0.3em;
   margin-right: 1mm;
