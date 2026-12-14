@@ -11,7 +11,7 @@ const copyText = [
   "    lights_label: 'Luzes',",
   "    snowLabel: 'Neve ❄',",
   "    starLabel: 'Estrela',",
-  "    treeLabel: 'Árvore',",
+  "    treeLabel: 'Árvore © ®',",
   '  } as const,',
   '};',
   '',

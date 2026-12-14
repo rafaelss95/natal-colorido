@@ -156,7 +156,7 @@ export const copy = {
     footerNavigationLabel: 'Links do rodapé',
     footerPayment: 'Pagamento seguro por {methods}. Garantia de 7 dias.',
     footerQuestionsLink: 'Dúvidas',
-    footerSignature: 'Natal Colorido, {year}',
+    footerSignature: '© {year} Natal Colorido',
     footerText: 'Livro de colorir 100% digital. Baixe, imprima e pinte.',
     forWhomEyebrow: 'Para a família',
     forWhomTitle: 'Férias em casa, com lápis na mão',

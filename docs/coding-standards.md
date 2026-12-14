@@ -20,7 +20,7 @@ Do not use an em dash in prose. Do not use a semicolon in prose. Do not use bold
 
 Do not concatenate or interpolate copy text. A text that needs a value is a parameterized key with placeholders such as `{count}`.
 
-Copy has no emoji or icon characters. An icon is an SVG component.
+Copy has no emoji or icon characters. An icon is an SVG component. The legal marks © and ® are text, not icons, so they are allowed.
 
 What the copy says, and the words it uses, follow [Product requirements](product.md).
 
