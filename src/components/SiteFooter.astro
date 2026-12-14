@@ -77,13 +77,20 @@ const footerSignatureText = formatCopyText(copy.text.footerSignature, {
     border: 0;
     display: inline-flex;
     font-size: 0.875rem;
-    min-height: 1.5rem;
     padding: 0;
     text-decoration: underline;
     text-underline-offset: 0.1875rem;
     transition:
       color 0.15s var(--ease-standard),
       transform 0.15s var(--ease-standard);
+
+    @media (--phone-screen) {
+      min-height: 2.75rem;
+    }
+
+    @media (--tablet-screen) {
+      min-height: 1.5rem;
+    }
   }
 
   .footer-link:active {

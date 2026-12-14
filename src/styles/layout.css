@@ -54,7 +54,7 @@
 
 :root {
   @media (--phone-screen) {
-    --footer-height: 9.5rem;
+    --footer-height: 12.5rem;
   }
 
   @media (--tablet-screen) {
