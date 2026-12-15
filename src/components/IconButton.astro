@@ -1,0 +1,210 @@
+---
+import { IconButtonVariant } from '#source/icon-button-variant';
+import { TooltipAlign } from '#source/tooltip-align';
+
+type Props = {
+  [attribute: `aria-${string}`]: string;
+  [attribute: `data-${string}`]: string;
+  href?: string;
+  isDisabled?: boolean;
+  label: string;
+  part?: string;
+  popovertarget?: string;
+  rel?: string;
+  target?: string;
+  tooltip?: string;
+  tooltipAlign?: TooltipAlign;
+  variant: IconButtonVariant;
+};
+
+const {
+  href,
+  isDisabled,
+  label,
+  part,
+  tooltip = label,
+  tooltipAlign = TooltipAlign.CENTER,
+  variant,
+  ...attributes
+} = Astro.props;
+const Element = href == null ? 'button' : 'a';
+const tagAttributes =
+  href == null ? { disabled: isDisabled, type: 'button' } : { href };
+const hasToggledIcon = Astro.slots.has('toggled');
+const tooltipAlignClasses = {
+  [TooltipAlign.CENTER]: null,
+  [TooltipAlign.END]: 'tooltip-end',
+} satisfies Record<TooltipAlign, string | null>;
+const variantClasses = {
+  [IconButtonVariant.CLOSE]: 'icon-button-close',
+  [IconButtonVariant.FLOATING]: 'icon-button-floating',
+  [IconButtonVariant.ON_DARK]: 'icon-button-on-dark',
+  [IconButtonVariant.OUTLINED]: 'icon-button-outlined',
+  [IconButtonVariant.TOOLBAR_CRANBERRY]: 'icon-button-toolbar-cranberry',
+  [IconButtonVariant.TOOLBAR_PINE]: 'icon-button-toolbar-pine',
+  [IconButtonVariant.TOOLBAR_TEXT]: 'icon-button-toolbar-text',
+} satisfies Record<IconButtonVariant, string>;
+---
+<Element
+  aria-label={label}
+  class:list={[
+    'icon-button',
+    variantClasses[variant],
+    'tooltip',
+    tooltipAlignClasses[tooltipAlign],
+  ]}
+  data-part={part}
+  data-tooltip={tooltip}
+  {...tagAttributes}
+  {...attributes}
+>
+  <span class="icon-button-icon">
+    <slot />
+  </span>
+  {hasToggledIcon && (
+    <span class="icon-button-toggled-icon">
+      <slot name="toggled" />
+    </span>
+  )}
+</Element>
+<style>
+  .icon-button {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    position: relative;
+    transition:
+      background-color 0.15s var(--ease-standard),
+      color 0.15s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
+  }
+
+  .icon-button-close {
+    border-radius: 624.9375rem;
+    color: var(--text-soft);
+    height: 2.5rem;
+    width: 2.5rem;
+  }
+
+  .icon-button-close:hover:not(:active),
+  .icon-button-outlined:hover:not(:active, [aria-expanded='true']),
+  .icon-button-toolbar-pine:hover:not(:active, [aria-pressed='true']),
+  .icon-button-toolbar-text:hover:not(:active, :disabled) {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+    }
+  }
+
+  .icon-button-floating {
+    border-radius: 624.9375rem;
+    box-shadow:
+      0 0 0 0.0625rem var(--line),
+      0 0.75rem 1.5rem -0.75rem rgb(0 0 0 / 50%);
+    color: var(--text);
+    height: 2.75rem;
+    width: 2.75rem;
+  }
+
+  .icon-button-floating:hover {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+    }
+
+    @media (hover: none) {
+      background-color: var(--card-background);
+    }
+  }
+
+  .icon-button-floating:not(:hover) {
+    background-color: var(--card-background);
+  }
+
+  .icon-button-on-dark {
+    --tooltip-background: var(--snow);
+    --tooltip-text: var(--pine-dark);
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 0.0625rem
+      color-mix(in oklab, var(--snow) 30%, transparent);
+    color: var(--snow);
+    height: 2.75rem;
+    width: 2.75rem;
+  }
+
+  .icon-button-on-dark:hover:not(:active) {
+    @media (hover: hover) {
+      background-color: color-mix(in oklab, var(--snow) 12%, transparent);
+    }
+  }
+
+  .icon-button-outlined {
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    color: var(--pine-ink);
+    height: 2.5rem;
+    width: 2.5rem;
+  }
+
+  .icon-button-outlined[aria-expanded='true'] {
+    background-color: var(--selected-background);
+  }
+
+  .icon-button-toolbar-cranberry {
+    color: var(--cranberry-ink);
+  }
+
+  .icon-button-toolbar-cranberry,
+  .icon-button-toolbar-pine,
+  .icon-button-toolbar-text {
+    border-radius: 624.9375rem;
+    height: var(--toolbar-button-height);
+    width: var(--toolbar-button-width);
+  }
+
+  .icon-button-toolbar-cranberry:hover:not(:active) {
+    @media (hover: hover) {
+      background-color: color-mix(
+        in oklab,
+        var(--cranberry-ink) 12%,
+        transparent
+      );
+    }
+  }
+
+  .icon-button-toolbar-pine:not([aria-pressed='true']) {
+    color: var(--pine-ink);
+  }
+
+  .icon-button-toolbar-pine[aria-pressed='true'] {
+    background-color: var(--pine);
+    color: var(--snow);
+  }
+
+  .icon-button-toolbar-text:disabled {
+    color: color-mix(in oklab, var(--text) 35%, transparent);
+  }
+
+  .icon-button-toolbar-text:not(:disabled) {
+    color: var(--text);
+  }
+
+  .icon-button:active:not(:disabled) {
+    transform: translateY(0.1875rem);
+  }
+
+  .icon-button:hover:not(:active, :disabled, [aria-pressed='true']) {
+    @media (hover: hover) {
+      transform: translateY(-0.125rem);
+    }
+  }
+
+  .icon-button:not([data-toggled]) .icon-button-icon,
+  .icon-button[data-toggled] .icon-button-toggled-icon {
+    display: flex;
+  }
+
+  .icon-button:not([data-toggled]) .icon-button-toggled-icon,
+  .icon-button[data-toggled] .icon-button-icon {
+    display: none;
+  }
+</style>

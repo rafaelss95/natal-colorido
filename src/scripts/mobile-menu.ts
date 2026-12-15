@@ -2,6 +2,7 @@ import { requiredElement } from '#scripts/elements';
 
 const laptopQuery = globalThis.matchMedia('(min-width: 48rem)');
 const menu = requiredElement<HTMLElement>('[data-part="mobile-menu"]');
+const menuBars = requiredElement<HTMLElement>('[data-part="menu-bars"]');
 const menuButton = requiredElement<HTMLButtonElement>('[data-part="menu-button"]');
 
 function closeMenu(): void {
@@ -11,7 +12,9 @@ function closeMenu(): void {
 }
 
 menu.addEventListener('toggle', (event) => {
-  menuButton.setAttribute('aria-expanded', String(event.newState === 'open'));
+  const isOpen = event.newState === 'open';
+  menuBars.toggleAttribute('data-open', isOpen);
+  menuButton.setAttribute('aria-expanded', String(isOpen));
 });
 menu.addEventListener('click', (event) => {
   if (event.target instanceof Element && event.target.closest('a') != null) {

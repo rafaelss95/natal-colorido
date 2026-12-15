@@ -28,10 +28,12 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 - `Button.astro` for a raised button
 - `BuyButton.astro` for the checkout button
-- `CloseButton.astro` for the close button of a dialog
+- `CloseButton.astro` for the close button of a dialog, an `IconButton` with the close look
 - `Dialog.astro` for the dialog shell
 - `DrawingCard.astro` for a drawing with its caption, on the store and in the game
 - `EbookCover.astro` for the cover drawn on the hero. The offer gallery shows the real cover, captured from the book with its other pages
+- `FooterLink.astro` for a link or a button in the footer, dashed for the links that only a build outside production shows
+- `IconButton.astro` for a button or a link that shows only an icon, with a tooltip that names it. Its variant picks the look: the close button, the outlined header buttons, the button floating over a video, the buttons on the dark share card, and the three tones of the game toolbar, whose size the toolbar sets in `--toolbar-button-height` and `--toolbar-button-width`. An icon in its `toggled` slot replaces the first one while the button carries `data-toggled`, as the pause of the video and the fullscreen exit of the game do
 - `LoopVideo.astro` for a silent video that loops while it is on screen, with its pause button and captions
 - `PageScrollIndicator.astro` for the scroll indicator of touch screens
 - `PaperCard.astro` for the paper surface under a drawing and under the book viewer, full bleed in both, so the drawing and the book reach the top and the sides of the card
