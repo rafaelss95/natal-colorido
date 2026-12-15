@@ -43,6 +43,10 @@ jobs:
         run: npm run check:built-assets
       - if: matrix.project == 'desktop'
         run: npm run check:lighthouse
+      - if: github.event_name == 'pull_request'
+        run: git fetch --depth=1 --no-tags origin main:refs/remotes/origin/main
+      - if: github.event_name == 'pull_request'
+        run: npm run test:browser:repeat -- --project=${{ matrix.project }}
       - run: npm run test:browser -- --project=${{ matrix.project }}
       - if: failure()
         uses: actions/upload-artifact@v4

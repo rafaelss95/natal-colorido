@@ -13,24 +13,24 @@ const units = [
 ] as const;
 ---
 <PhaseContent phases={offerPhases}>
-  <span class="countdown hover-group" data-part="countdown">
-    <span class="countdown-label">
-      <span class="countdown-icon hover-tilt">
+  <span class="offer-countdown hover-group" data-part="countdown">
+    <span class="offer-countdown-label">
+      <span class="offer-countdown-icon hover-tilt">
         <TimerIcon size={IconSize.MEDIUM} />
       </span>
       {copy.text.countdownLabel}
     </span>
-    <span class="countdown-units">
+    <span class="offer-countdown-units">
       {units.map((unit) => (
-        <span class="countdown-unit">
+        <span class="offer-countdown-unit">
           <span
-            class="countdown-digit"
+            class="offer-countdown-digit"
             data-part="countdown-digit"
             data-unit={unit.key}
           >
             --
           </span>
-          <span class="countdown-unit-label">{unit.label}</span>
+          <span class="offer-countdown-unit-label">{unit.label}</span>
         </span>
       ))}
     </span>
@@ -40,16 +40,16 @@ const units = [
   import '#scripts/countdown';
 </script>
 <style>
-  .countdown {
+  .offer-countdown {
     align-items: center;
     background-color: color-mix(
       in oklab,
-      var(--cranberry) 8%,
+      var(--cranberry-ink) 8%,
       var(--card-background)
     );
     border-radius: 1rem;
     box-shadow: inset 0 0 0 0.0625rem
-      color-mix(in oklab, var(--cranberry) 25%, transparent);
+      color-mix(in oklab, var(--cranberry-ink) 25%, transparent);
     flex-wrap: wrap;
     gap: 0.5rem 1rem;
     padding: 0.5rem 0.875rem;
@@ -63,7 +63,7 @@ const units = [
     }
   }
 
-  .countdown-digit {
+  .offer-countdown-digit {
     color: var(--cranberry-ink);
     font-family: var(--font-festive);
     font-size: 1.125rem;
@@ -72,11 +72,11 @@ const units = [
     line-height: 1;
   }
 
-  .countdown-icon {
+  .offer-countdown-icon {
     display: flex;
   }
 
-  .countdown-label {
+  .offer-countdown-label {
     align-items: center;
     color: var(--text);
     display: flex;
@@ -85,7 +85,7 @@ const units = [
     gap: 0.5rem;
   }
 
-  .countdown-unit {
+  .offer-countdown-unit {
     align-items: center;
     display: flex;
     flex-direction: column;
@@ -93,7 +93,7 @@ const units = [
     min-width: 2.75rem;
   }
 
-  .countdown-unit-label {
+  .offer-countdown-unit-label {
     color: var(--text-soft);
     font-size: 0.6875rem;
     font-weight: 600;
@@ -102,7 +102,7 @@ const units = [
     text-transform: uppercase;
   }
 
-  .countdown-units {
+  .offer-countdown-units {
     display: flex;
     flex: 1 1 auto;
     gap: 0.25rem;
@@ -110,7 +110,7 @@ const units = [
     max-width: 22rem;
   }
 
-  .countdown:not([hidden]) {
+  .offer-countdown:not([hidden]) {
     display: flex;
   }
 </style>

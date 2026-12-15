@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { GAME_PATH } from '#source/game-drawings';
 import worker, { homeRedirect, missingFileResponse } from '#source/worker';
 
 const NOT_FOUND_STATUS_NUMBER = 404;
@@ -14,6 +15,13 @@ test('a missing file under .well-known answers not found, so tools do not read t
   const response = missingFileResponse('https://giftshop.example/.well-known/ard.json');
   expect(response.status).toBe(NOT_FOUND_STATUS_NUMBER);
   expect(response.headers.get('location')).toBeNull();
+});
+
+test('an unknown drawing returns to the list and keeps the query', () => {
+  const base = `https://giftshop.example${GAME_PATH}`;
+  const response = worker.fetch(new Request(`${base}unknown?from=link`));
+  expect(response.status).toBe(REDIRECT_STATUS_NUMBER);
+  expect(response.headers.get('location')).toBe(`${base}?from=link`);
 });
 
 test('the Worker answers every other request it receives with the redirect', () => {

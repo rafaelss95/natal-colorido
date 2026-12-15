@@ -1,73 +1,74 @@
 ---
-import { PaperCardElement } from '#source/paper-card-element';
+import { PaperCardElement, paperCardTags } from '#source/paper-card-element';
+import { PaperCardSize } from '#source/paper-card-size';
+import { PaperCardSurface } from '#source/paper-card-surface';
 
 type Props = {
   caption: string;
   captionPart?: string;
   element?: PaperCardElement;
-  isFullBleed?: boolean;
   part?: string;
+  size?: PaperCardSize;
+  surface?: PaperCardSurface;
 };
 
 const {
   caption,
   captionPart,
   element = PaperCardElement.DIV,
-  isFullBleed = false,
   part,
+  size = PaperCardSize.REGULAR,
+  surface = PaperCardSurface.FRAMED,
 } = Astro.props;
-const hasDetails = Astro.slots.has('details');
+const detailsContent = await Astro.slots.render('details');
+const hasDetails = detailsContent != null && detailsContent.trim().length > 0;
+const sizeClasses = {
+  [PaperCardSize.COMPACT]: 'paper-card-compact',
+  [PaperCardSize.REGULAR]: null,
+} satisfies Record<PaperCardSize, string | null>;
+const surfaceClasses = {
+  [PaperCardSurface.FRAMED]: ['hover-lift', 'paper-card-framed'],
+  [PaperCardSurface.FULL_BLEED]: ['hover-lift', 'paper-card-full-bleed'],
+  [PaperCardSurface.INSET]: ['paper-card-full-bleed', 'paper-card-inset'],
+} satisfies Record<PaperCardSurface, ReadonlyArray<string>>;
 const cardClasses = [
-  'hover-lift',
   'paper-card',
-  isFullBleed ? 'paper-card-full-bleed' : 'paper-card-framed',
+  sizeClasses[size],
+  ...surfaceClasses[surface],
 ];
+const {
+  block: DetailsTag,
+  caption: CaptionTag,
+  card: CardTag,
+  type,
+} = paperCardTags(element);
 ---
-{element === PaperCardElement.BUTTON && (
-  <button class:list={cardClasses} data-part={part} type="button">
-    <slot />
-    <span class="paper-card-caption" data-part={captionPart}>
-      {caption}
-    </span>
-    {hasDetails && (
-      <span class="paper-card-details">
-        <slot name="details" />
-      </span>
-    )}
-  </button>
-)}
-{element === PaperCardElement.DIV && (
-  <div class:list={cardClasses} data-part={part}>
-    <slot />
-    <p class="paper-card-caption" data-part={captionPart}>
-      {caption}
-    </p>
-    {hasDetails && (
-      <div class="paper-card-details">
-        <slot name="details" />
-      </div>
-    )}
-  </div>
-)}
+<CardTag class:list={cardClasses} data-part={part} type={type}>
+  <slot />
+  <CaptionTag class="paper-card-caption" data-part={captionPart}>
+    {caption}
+  </CaptionTag>
+  {hasDetails && (
+    <DetailsTag class="paper-card-details">
+      <slot name="details" />
+    </DetailsTag>
+  )}
+</CardTag>
 <style>
   .paper-card {
     --card-shadow:
       0 0 0 0.0625rem var(--line), 0 0.75rem 1.5rem -1rem rgb(46 34 28 / 35%);
-    background-color: var(--book-paper-background);
-    border-radius: 1.25rem;
     display: flex;
     flex-direction: column;
   }
 
   .paper-card-caption {
     color: var(--book-ink);
-    font-size: 0.875rem;
     font-weight: 500;
     text-align: center;
   }
 
-  .paper-card-caption:not(:last-child),
-  .paper-card-full-bleed .paper-card-caption {
+  .paper-card-caption:not(:last-child) {
     flex-grow: 1;
   }
 
@@ -87,11 +88,95 @@ const cardClasses = [
     overflow: hidden;
   }
 
-  .paper-card-full-bleed .paper-card-caption {
-    padding: 0.625rem 0.75rem;
+  .paper-card-full-bleed .paper-card-caption:last-child {
+    padding-block: 1rem;
+  }
+
+  .paper-card-full-bleed .paper-card-caption:not(:last-child) {
+    padding-block: 0.625rem;
   }
 
   .paper-card-full-bleed .paper-card-details {
-    padding: 0 0.75rem 0.75rem;
+    padding-bottom: 0.625rem;
+  }
+
+  .paper-card-full-bleed.paper-card-compact .paper-card-caption {
+    @media (--phone-screen) {
+      overflow-wrap: break-word;
+      padding-inline: 0.25rem;
+    }
+
+    @media (--tablet-screen) {
+      padding-inline: 0.75rem;
+    }
+  }
+
+  .paper-card-full-bleed.paper-card-compact .paper-card-details {
+    @media (--phone-screen) {
+      padding-inline: 0;
+    }
+
+    @media (--tablet-screen) {
+      padding-inline: 0.75rem;
+    }
+  }
+
+  .paper-card-full-bleed:not(.paper-card-compact) .paper-card-caption {
+    @media (--phone-screen) {
+      padding-inline: 0.375rem;
+    }
+
+    @media (--tablet-screen) {
+      padding-inline: 0.75rem;
+    }
+  }
+
+  .paper-card-full-bleed:not(.paper-card-compact) .paper-card-details {
+    padding-inline: 0.75rem;
+  }
+
+  .paper-card-full-bleed:not([data-part='offer-stage']) .paper-card-caption {
+    border-top: 0.0625rem solid var(--line);
+
+    @media (--phone-screen) {
+      font-size: 0.8125rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 0.9rem;
+    }
+  }
+
+  .paper-card-inset {
+    background-color: var(--card-background);
+  }
+
+  .paper-card:not(.paper-card-inset) {
+    background-color: var(--book-paper-background);
+    border-radius: 1.25rem;
+  }
+
+  [data-part='offer-stage'] {
+    @media (--desktop-screen) and (--short-screen) {
+      height: 100%;
+      min-height: 0;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
+      height: 100%;
+      min-height: 0;
+    }
+  }
+
+  [data-part='offer-stage'] .paper-card-caption {
+    font-size: 0.875rem;
+
+    @media (--desktop-screen) and (--short-screen) {
+      flex-shrink: 0;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
+      flex-shrink: 0;
+    }
   }
 </style>

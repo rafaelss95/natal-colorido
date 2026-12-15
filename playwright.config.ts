@@ -1,5 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
+const CONTINUOUS_INTEGRATION_RETRY_COUNT = 2;
 const PREVIEW_PORT_NUMBER = 4321;
 const isContinuousIntegration = process.env.CI != null;
 
@@ -12,7 +13,8 @@ export default defineConfig({
       threshold: 0.02,
     },
   },
-  forbidOnly: isContinuousIntegration,
+  failOnFlakyTests: true,
+  forbidOnly: true,
   fullyParallel: true,
   projects: [
     { name: 'desktop', use: { deviceScaleFactor: 1, viewport: { height: 900, width: 1440 } } },
@@ -27,7 +29,7 @@ export default defineConfig({
       },
     },
     {
-      grepInvert: /dark theme/u,
+      grepInvert: /dark theme|on its side/u,
       name: 'tablet',
       use: {
         deviceScaleFactor: 1,
@@ -38,6 +40,7 @@ export default defineConfig({
     },
   ],
   reporter: isContinuousIntegration ? [['github'], ['html', { open: 'never' }]] : 'list',
+  retries: isContinuousIntegration ? CONTINUOUS_INTEGRATION_RETRY_COUNT : 0,
   snapshotPathTemplate: 'tests/browser/screenshots/{projectName}/{arg}{ext}',
   testDir: 'tests/browser',
   use: {

@@ -23,17 +23,16 @@ import {
 } from '#scripts/game-effects';
 import { loadProgress, saveDrawingProgress } from '#scripts/game-storage';
 import { fitSheet, onSheetTap } from '#scripts/game-view';
+import { onShortcut } from '#scripts/shortcuts';
 import { colorNameText } from '#source/color-name';
 import { copy, formatCopyText } from '#source/copy';
 import { shownColorNumbers } from '#source/drawing-data';
+import { DrawingLevel, gameDrawings } from '#source/game-drawings';
+import { ERASER_INDEX, PaintMode, coveredRatio, savedMode } from '#source/paint-progress';
+import { Shortcut } from '#source/typed-shortcut';
 
-enum PaintMode {
-  FREE = 'free',
-  NUMBER = 'number',
-}
-
+const CENTER_DIVISOR = 2;
 const CUBIC_POWER_NUMBER = 3;
-const ERASER_INDEX = -1;
 const FILL_DURATION_IN_MILLISECONDS = 260;
 const LABEL_SCALE_NUMBER = 0.85;
 const MILLISECONDS_PER_MINUTE_COUNT = 60_000;
@@ -62,6 +61,9 @@ const freeSwatchButtons = [
 const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-part="game-mode"]')];
 const peekButton = requiredElement<HTMLButtonElement>('[data-part="game-peek-button"]');
 const doneDialog = requiredElement<HTMLDialogElement>('[data-part="game-done"]');
+const doneImage = requiredElement<HTMLCanvasElement>('[data-part="game-done-image"]');
+const doneLevel = requiredElement<HTMLElement>('[data-part="game-done-level"]');
+const doneName = requiredElement<HTMLElement>('[data-part="game-done-name"]');
 const doneSummary = requiredElement<HTMLElement>('[data-part="game-done-summary"]');
 const restartDialog = requiredElement<HTMLDialogElement>('[data-part="game-restart"]');
 const fullscreenButton = requiredElement<HTMLButtonElement>('[data-part="game-fullscreen"]');
@@ -77,7 +79,7 @@ const state: PaintingState = {
   drawing: null,
   freeIndex: 0,
   isPeeking: false,
-  mode: PaintMode.NUMBER,
+  mode: PaintMode.BY_NUMBER,
   selectedNumber: 1,
 };
 const timers: PaintingTimers = { toast: null };
@@ -85,6 +87,7 @@ const timers: PaintingTimers = { toast: null };
 export function closePainting(): void {
   state.drawing = null;
   painting.hidden = true;
+  painting.toggleAttribute('data-ready', false);
   restartDialog.close();
   doneDialog.close();
 }
@@ -98,6 +101,7 @@ export async function openDrawing(id: string): Promise<boolean> {
     return false;
   }
   painting.hidden = false;
+  showMode(savedMode(loadProgress()[id]));
   title.textContent = drawingTitle;
   loading.hidden = false;
   sheet.style.visibility = 'hidden';
@@ -114,6 +118,7 @@ export async function openDrawing(id: string): Promise<boolean> {
   renderSwatches();
   fitSheet();
   enterSwatches();
+  painting.toggleAttribute('data-ready', true);
   return true;
 }
 
@@ -205,9 +210,38 @@ function celebrate(drawing: ActiveDrawing): void {
     minuteCount === 1
       ? copy.text.gameDoneSummaryOneMinute
       : formatCopyText(copy.text.gameDoneSummary, { minutes: minuteCount });
+  doneName.textContent = title.textContent;
+  doneLevel.dataset.level =
+    gameDrawings.find(({ id }) => id === drawing.id)?.level ?? DrawingLevel.SIMPLE;
+  drawSnapshot(doneImage);
   showConfetti();
   doneDialog.showModal();
   doneDialog.focus();
+}
+
+function completeDrawing(): void {
+  const { drawing } = state;
+  if (drawing == null) {
+    return;
+  }
+  for (const [position, region] of drawing.data.regions.entries()) {
+    if (region.number === 0) {
+      continue;
+    }
+    if (state.mode === PaintMode.BY_NUMBER) {
+      drawing.numberColors.set(position + 1, region.number);
+      continue;
+    }
+    if (!drawing.freeColors.has(position + 1)) {
+      drawing.freeColors.set(position + 1, state.freeIndex);
+    }
+  }
+  state.selectedNumber = firstOpenNumber(drawing);
+  drawAll();
+  renderSwatches();
+  refreshSheet();
+  persist(drawing);
+  celebrate(drawing);
 }
 
 function drawAll(): void {
@@ -324,7 +358,7 @@ function nearestOpenRegion(drawing: ActiveDrawing, point: SheetPoint, reach: num
 function paintShownRegion(drawing: ActiveDrawing, region: number): void {
   const { number = 0 } = drawing.data.regions[region - 1] ?? {};
   const isHinted =
-    state.mode === PaintMode.NUMBER &&
+    state.mode === PaintMode.BY_NUMBER &&
     !state.isPeeking &&
     number > 0 &&
     number === state.selectedNumber &&
@@ -355,35 +389,46 @@ function persist(drawing: ActiveDrawing): void {
   const now = Date.now();
   drawing.spentInMilliseconds += now - drawing.since;
   drawing.since = now;
-  const labeled = drawing.data.regions.filter(
-    (region) => region.label != null && region.number > 0,
-  ).length;
-  const painted = [...drawing.numberColors.keys()].filter(
-    (region) => drawing.data.regions[region - 1]?.label != null,
-  ).length;
-  const paintedRatio = Math.min(1, painted / Math.max(1, labeled));
+  const paintedRatio = coveredRatio(drawing.data.regions, drawing.numberColors);
+  const isPainted =
+    state.mode === PaintMode.FREE
+      ? [...drawing.freeColors.values()].some((color) => color !== ERASER_INDEX)
+      : paintedRatio > 0;
   const progress: DrawingProgress = {
     freeColors: [...drawing.freeColors],
+    freeRatio: coveredRatio(drawing.data.regions, drawing.freeColors),
+    lastMode: state.mode,
     lastPaintedAt: now,
     numberColors: [...drawing.numberColors],
     paintedRatio,
     spentInMilliseconds: drawing.spentInMilliseconds,
-    thumbnailUrl: paintedRatio > 0 || drawing.freeColors.size > 0 ? thumbnailUrl() : null,
+    thumbnailUrl: isPainted ? thumbnailUrl() : null,
   };
   saveDrawingProgress(drawing.id, progress);
+}
+
+function drawSnapshot(canvas: HTMLCanvasElement): boolean {
+  const context = canvas.getContext('2d');
+  if (context == null) {
+    return false;
+  }
+  const scale = Math.min(canvas.width / paintCanvas.width, canvas.height / paintCanvas.height);
+  const width = paintCanvas.width * scale;
+  const height = paintCanvas.height * scale;
+  const left = (canvas.width - width) / CENTER_DIVISOR;
+  const top = (canvas.height - height) / CENTER_DIVISOR;
+  context.fillStyle = colorText(whiteColor);
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(paintCanvas, left, top, width, height);
+  context.drawImage(inkCanvas, left, top, width, height);
+  return true;
 }
 
 function thumbnailUrl(): string | null {
   const canvas = document.createElement('canvas');
   canvas.width = THUMBNAIL_WIDTH_IN_PIXELS;
   canvas.height = THUMBNAIL_HEIGHT_IN_PIXELS;
-  const context = canvas.getContext('2d');
-  if (context == null) {
-    return null;
-  }
-  context.drawImage(paintCanvas, 0, 0, canvas.width, canvas.height);
-  context.drawImage(inkCanvas, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL('image/jpeg', THUMBNAIL_QUALITY_RATIO);
+  return drawSnapshot(canvas) ? canvas.toDataURL('image/jpeg', THUMBNAIL_QUALITY_RATIO) : null;
 }
 
 function pointerVerbText(clickText: string, touchText: string): string {
@@ -431,8 +476,8 @@ function renderLabels(drawing: ActiveDrawing): void {
 function renderSwatches(): void {
   const { drawing } = state;
   freeSwatches.hidden = state.mode !== PaintMode.FREE;
-  numberSwatches.hidden = state.mode !== PaintMode.NUMBER;
-  peekButton.hidden = state.mode !== PaintMode.NUMBER;
+  numberSwatches.hidden = state.mode !== PaintMode.BY_NUMBER;
+  peekButton.hidden = state.mode !== PaintMode.BY_NUMBER;
   for (const button of freeSwatchButtons) {
     button.setAttribute('aria-pressed', String(Number(button.dataset.free) === state.freeIndex));
   }
@@ -456,9 +501,10 @@ function renderSwatches(): void {
         number: shownNumber,
       }),
     );
+    swatch.dataset.colorName = colorNameText(entry.name);
     swatch.setAttribute('aria-pressed', String(entry.number === state.selectedNumber));
     swatch.toggleAttribute('data-done', isColorDone(drawing, entry.number));
-    const number = swatch.querySelector('.swatch-number');
+    const number = swatch.querySelector('.game-painting-swatch-number');
     if (number != null) {
       number.textContent = String(shownNumber);
     }
@@ -471,15 +517,19 @@ function setMode(next: PaintMode): void {
   if (state.drawing != null && next !== state.mode) {
     showToast(copy.text.gameToastModes);
   }
-  state.mode = next;
+  showMode(next);
   setPeeking(false);
-  for (const button of modeButtons) {
-    button.setAttribute('aria-pressed', String(button.dataset.mode === next));
-  }
   drawAll();
   renderSwatches();
   fitSheet();
   refreshSheet();
+}
+
+function showMode(next: PaintMode): void {
+  state.mode = next;
+  for (const button of modeButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.mode === next));
+  }
 }
 
 function setPeeking(isPeeking: boolean): void {
@@ -490,6 +540,9 @@ function setPeeking(isPeeking: boolean): void {
   }
   sheet.toggleAttribute('data-peeking', state.isPeeking);
   peekButton.setAttribute('aria-pressed', String(state.isPeeking));
+  const peekLabel = state.isPeeking ? copy.text.gamePeekBack : copy.text.gamePeek;
+  peekButton.setAttribute('aria-label', peekLabel);
+  peekButton.dataset.tooltip = peekLabel;
   endToast();
 }
 
@@ -527,10 +580,14 @@ function tapDrawing(clientX: number, clientY: number): void {
     if (region === 0) {
       return;
     }
+    const wasCovered = coveredRatio(drawing.data.regions, drawing.freeColors) >= 1;
     drawing.freeColors.set(region, state.freeIndex);
     showRipple(clientX, clientY, colorText(freeColor(state.freeIndex)));
     animateFill(drawing, region);
     persist(drawing);
+    if (!wasCovered && coveredRatio(drawing.data.regions, drawing.freeColors) >= 1) {
+      celebrate(drawing);
+    }
     return;
   }
   const reach = Math.max(
@@ -608,7 +665,7 @@ function updateCoach(): void {
   }
   const swatch = templateElement(coachSwatchTemplate);
   const entry = drawing.data.palette.find((candidate) => candidate.number === state.selectedNumber);
-  const number = swatch?.querySelector('.coach-swatch-number');
+  const number = swatch?.querySelector('.game-painting-coach-swatch-number');
   if (swatch == null || number == null) {
     return;
   }
@@ -636,12 +693,14 @@ onSheetTap((point) => {
 });
 numberSwatches.addEventListener('click', (event) => {
   const swatch =
-    event.target instanceof Element ? event.target.closest<HTMLElement>('.swatch') : null;
+    event.target instanceof Element
+      ? event.target.closest<HTMLElement>('.game-painting-swatch')
+      : null;
   if (swatch == null) {
     return;
   }
   state.selectedNumber = Number(swatch.dataset.number);
-  for (const other of numberSwatches.querySelectorAll('.swatch')) {
+  for (const other of numberSwatches.querySelectorAll('.game-painting-swatch')) {
     other.setAttribute('aria-pressed', String(other === swatch));
   }
   setPeeking(false);
@@ -658,7 +717,7 @@ for (const button of freeSwatchButtons) {
 }
 for (const button of modeButtons) {
   button.addEventListener('click', () => {
-    setMode(button.dataset.mode === PaintMode.FREE ? PaintMode.FREE : PaintMode.NUMBER);
+    setMode(button.dataset.mode === PaintMode.FREE ? PaintMode.FREE : PaintMode.BY_NUMBER);
   });
 }
 peekButton.addEventListener('click', () => {
@@ -672,11 +731,12 @@ requiredElement<HTMLButtonElement>('[data-part="game-restart-open"]').addEventLi
     restartDialog.focus();
   },
 );
-for (const part of ['game-restart-cancel', 'game-restart-close']) {
-  requiredElement<HTMLButtonElement>(`[data-part="${part}"]`).addEventListener('click', () => {
+requiredElement<HTMLButtonElement>('[data-part="game-restart-cancel"]').addEventListener(
+  'click',
+  () => {
     restartDialog.close();
-  });
-}
+  },
+);
 requiredElement<HTMLButtonElement>('[data-part="game-restart-confirm"]').addEventListener(
   'click',
   () => {
@@ -697,15 +757,13 @@ requiredElement<HTMLButtonElement>('[data-part="game-restart-confirm"]').addEven
     persist(drawing);
   },
 );
+const completeButton = document.querySelector<HTMLButtonElement>('[data-part="game-complete"]');
+if (completeButton != null) {
+  completeButton.addEventListener('click', completeDrawing);
+  onShortcut(Shortcut.COMPLETE, completeDrawing);
+}
 requiredElement<HTMLButtonElement>('[data-part="game-done-view"]').addEventListener('click', () => {
   doneDialog.close();
-});
-requiredElement<HTMLButtonElement>('[data-part="game-done-next"]').addEventListener('click', () => {
-  doneDialog.close();
-  globalThis.location.hash = '';
-});
-requiredElement<HTMLButtonElement>('[data-part="game-back"]').addEventListener('click', () => {
-  globalThis.location.hash = '';
 });
 fullscreenButton.hidden = !document.fullscreenEnabled;
 fullscreenButton.addEventListener('click', () => {

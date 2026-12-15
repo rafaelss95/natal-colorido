@@ -8,7 +8,7 @@ Write code, file names, test titles, docs, commits, and logs in American English
 
 Use `color`, not `colour`. Use `center`, not `centre`. Use `gray`, not `grey`. Use `-ize`, not `-ise`. Use `behavior`, not `behaviour`. Use `canceled`, not `cancelled`. Use `catalog`, not `catalogue`. Use `favorite`, not `favourite`. Use `license`, not `licence`.
 
-Text shown to visitors lives in `source/copy.ts` and may be Portuguese. Route files in `src/pages`, their dynamic segments, and the URLs they publish are Portuguese too. Everything else stays in English.
+Text shown to visitors lives in `source/copy.ts` and may be Portuguese. Route files in `src/pages` and the URLs they publish are Portuguese too. A dynamic segment such as `[drawing]` is a name in code, so it stays in English, like everything else.
 
 Do not abbreviate names. Write `configuration`, not `config`. Write `maximum` and `minimum`, not `max` and `min`. The allowed abbreviations are `alt`, `css`, `faq`, `href`, `html`, `id`, `json`, `og`, `src`, and `url`.
 
@@ -20,7 +20,7 @@ Do not use an em dash in prose. Do not use a semicolon in prose. Do not use bold
 
 Do not concatenate or interpolate copy text. A text that needs a value is a parameterized key with placeholders such as `{count}`.
 
-Copy has no emoji or icon characters. An icon is an SVG component.
+Copy has no emoji or icon characters. An icon is an SVG component. The legal marks © and ® are text, not icons, so they are allowed.
 
 What the copy says, and the words it uses, follow [Product requirements](product.md).
 
@@ -88,9 +88,11 @@ An internal `href` starts with `/`. External links stay absolute. A `#` in an in
 
 A disabled control uses `cursor: not-allowed` and explains why it is disabled through `aria-describedby`.
 
+A condition before `&&` in markup is a boolean, a comparison, or a negation, as in `{items.length > 0 && <List />}`, because a number such as `0` would print itself. Markup that picks between members of one enum uses a `switch`, in the frontmatter or in the template, instead of comparing the value twice.
+
 ## Components
 
-A component does not accept a `class` prop. It takes props that name the choice, such as `width={ButtonWidth.FULL}` or `isInline`, and sets its own classes from them. A parent that needs to place a component wraps it in its own element. The Astro `Image` component is the exception, because it renders a single `img`.
+A component does not accept a `class` prop. It takes props that name the choice, such as `width={ButtonWidth.FULL}`, and sets its own classes from them. It maps each enum member to its class by name, as in `const widthClasses = { [ButtonWidth.FULL]: 'buy-width-full' } satisfies Record<ButtonWidth, string>`, and never builds a class name from the value, so a search for the class finds where it is set and a new member fails the type check until it has a class. A member that keeps the base look maps to `null`, so the page carries no class without a style. A prop that picks a look is an enum, so two choices can never contradict each other. A boolean prop only turns a state on or off, such as `isOpen`, and a component takes at most one. A parent that needs to place a component wraps it in its own element. The Astro `Image` component is the exception, because it renders a single `img`.
 
 Repeated UI has one component, and a page or section uses it instead of styling its own copy.
 
@@ -98,11 +100,13 @@ A component keeps its own rules in its `<style>` block and imports its own behav
 
 ## Style sheets
 
+Style sheets use only features that are Baseline widely available, so every current browser of the last 30 months renders them. `plugin/use-baseline` in `.stylelintrc.json` reads that from the `web-features` data inside `stylelint-plugin-use-baseline`, so updating that package moves the line forward. Its exceptions are `@custom-media`, which the build compiles away, `:fullscreen`, because the game hides its fullscreen button where the browser cannot go fullscreen, and `::selection`, `overscroll-behavior`, `scrollbar-width` and `user-select: none`, which a browser without them ignores and keeps its default. `user-select` also carries `-webkit-user-select` for Safari.
+
 A global style sheet in `src/styles` holds one concern. A global rule that would override a rule in another sheet belongs in that sheet instead.
 
 A global class never sets a property that a component sets on the same element. `scopedStyleStrategy: 'where'` gives a global class and a scoped class the same weight, so the CSS order would pick the winner, and that order changes when scripts or components change. So `.tooltip` leaves `position` to the element that carries it.
 
-A color that changes with the theme is a token with its light value on `.store[data-theme="light"]` and its dark value on `.store[data-theme="dark"]` in `theme.css`. A token that is the same in both themes sits on `.store`. Components use the token and do not add a dark theme rule.
+A color or another value that changes with the theme, such as the icon the theme toggle shows, is a token with its light value on `.store[data-theme="light"]` and its dark value on `.store[data-theme="dark"]` in `theme.css`. A token that is the same in both themes sits on `.store`. Components use the token and do not add a dark theme rule.
 
 Name a token by its role or by the color it holds, as in `--background`, `--text-soft`, or `--pine-ink`. Do not prefix tokens with the project name. Delete a token nothing reads.
 
@@ -120,17 +124,19 @@ Define `@keyframes` for every animation name. Choose animation behavior by inter
 
 Hover motion comes from the shared classes in `animations.css`, and a component does not write its own. A card, any surface that groups content, carries `hover-lift`, so on hover it rises 0.375rem and gains a soft shadow over 0.25s. The card sets its resting shadow in `--card-shadow` and leaves `box-shadow` to `hover-lift`.
 
-A photo, drawing, cover, or video inside a card carries `hover-zoom` and scales to 1.04 inside a frame that clips it while the card is hovered. An icon that marks a card or a row carries `hover-tilt` and tilts while the `hover-group` around it is hovered. A surface inside a card moves with its card and does not lift on its own.
+A photo, drawing, cover, or video inside a card carries `hover-zoom` and scales to 1.04 inside a frame that clips it while the card is hovered. A slide that thumbnails switch, such as the book viewer of the offer, stays still, so a pointer on a thumbnail moves only that thumbnail. An icon that marks a card or a row carries `hover-tilt` and tilts while the `hover-group` around it is hovered. A surface inside a card moves with its card and does not lift on its own.
 
 Buttons, links, tabs, and thumbnails are controls, not cards. They keep their own hover color and the press spring. The motion runs only where `hover: hover` matches. With reduced motion nothing moves, and a hovered card only gains its shadow.
 
-Do not use Astro `:global` escapes by default. Only `:root` and `[data-*]` state may cross into a component. Each new exception must name the runtime or component boundary that prevents a local selector. A shared visual style is not, by itself, a reason to add `:global`.
+Do not use Astro `:global` escapes. A component that follows the state of an element outside it reads an inherited custom property that the state sets, as the pages of the preview gallery read `--color-page-opacity` from its mode and the shine of the buy button reads `--reveal-play-state` from `[data-visible]`. A parent that needs another look of a component gives it a prop.
 
 CSS, including a `<style>` block, keeps one blank line between sibling rules and at-rules. The first rule in a block has none before it. Two blank lines in a row are not allowed.
 
 Do not use `!important` outside the reset, and do not use a named color.
 
-Rules in a style sheet or `<style>` block are alphabetical by selector, and numbers in a selector sort by value, so `:nth-child(2)` comes before `:nth-child(10)`. A media query goes inside the rule it changes, never at the top level, so a rule and its breakpoints sit together and the build flattens them with `postcss-nesting`. `@keyframes` come after the rules, alphabetical by name.
+Rules in a style sheet or `<style>` block are alphabetical by selector, and numbers in a selector sort by value, so `:nth-child(2)` comes before `:nth-child(10)`. A media query goes inside the rule it changes, never at the top level, so a rule and its breakpoints sit together and the build flattens them with `postcss-nesting`. The media queries inside a rule come after its nested rules and are alphabetical too. Pseudo-classes chained on one selector are alphabetical, so write `:hover:not(:active)` and not `:not(:active):hover`.
+
+Every class a component styles is named after its file in kebab case, alone or as a prefix: `Footer.astro` styles `footer` and `footer-*`, and `BuyButton.astro` styles `buy-button` and `buy-button-*`. The shared style sheets in `src/styles` keep their own class names. `@keyframes` come after the rules, alphabetical by name.
 
 A declaration never overrides another declaration for the same element. The browser devtools strike out an overridden style, and the struck lines hide which rule is in charge. Write each condition so only one rule can match. Split a value by breakpoint into bands such as `--phone-screen` and `--tablet-screen` instead of a base value and a wider override.
 
@@ -163,7 +169,7 @@ Oxfmt sorts imports.
 
 ## Tests
 
-Use `test`, not `it`, for a test case. Vitest files end in `.test.ts`. A Vitest file tests one module and mirrors its path, so `tests/checks/css-rules.test.ts` tests `source/checks/css-rules.ts`. Vitest fails when coverage of `source` is under 90%.
+Use `test`, not `it`, for a test case. Vitest files end in `.test.ts`. A Vitest file tests one module and mirrors its path, so `tests/checks/css-rules.test.ts` tests `source/checks/css-rules.ts`. Vitest fails when coverage of `source` is under 90%. An enum that only lists its members needs no test of its own.
 
 Browser tests end in `.spec.ts`, one file per feature, named after the script in `src/scripts` it exercises where there is one, as in `tests/browser/faq.spec.ts`. They use `getByRole`, `getByLabel`, and `getByText`. Drive the page with clicks, keys, dragging, and hover. Do not force a pointer action or dispatch a synthetic event.
 

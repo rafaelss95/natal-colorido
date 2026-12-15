@@ -20,6 +20,9 @@ export function startExitOffer(storage: ExitOfferStorage): void {
     return;
   }
   exitOffer = dialog;
+  for (const image of dialog.querySelectorAll('img')) {
+    image.loading = 'eager';
+  }
   const closeExitOffer = (): void => {
     if (dialog.open) {
       dialog.close();

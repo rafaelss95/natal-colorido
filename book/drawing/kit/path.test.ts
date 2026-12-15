@@ -79,7 +79,7 @@ test('scallopsAlong bulges between points and can stay open', () => {
 test('lens draws a pointed leaf along its angle', () => {
   const leaf = lens({ angle: 30, centerX: 10, centerY: 10, length: 20, width: 4 });
   expect(leaf.path).toBe('M1.3 5.0Q8.0 13.5 18.7 15.0Q12.0 6.5 1.3 5.0Z');
-  expect(pointsText([leaf.base, leaf.tip])).toBe('1.3,5.0 18.7,15.0');
+  expect(pointsText([leaf.base, leaf.apex])).toBe('1.3,5.0 18.7,15.0');
 });
 
 test('ellipsePoints and rectanglePoints walk around the shape', () => {

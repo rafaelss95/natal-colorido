@@ -1,40 +1,47 @@
 ---
 import { Image } from 'astro:assets';
-import { gameFiles } from '#assets/game-files';
+import { pageImages } from '#assets/page-images';
 import BuyButton from '#components/BuyButton.astro';
 import CloseButton from '#components/CloseButton.astro';
 import Dialog from '#components/Dialog.astro';
 import OfferCountdown from '#components/OfferCountdown.astro';
-import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
+import { ART_IMAGE_QUALITY_PERCENT, artCardSizing } from '#source/art-image';
 import { ButtonVariant } from '#source/button-variant';
+import { CheckoutLocation } from '#source/checkout-location';
 import { copy, formatCopyText } from '#source/copy';
 import { DialogSize } from '#source/dialog-size';
+import { PageImage } from '#source/ebook';
 import { gameDrawings } from '#source/game-drawings';
 
-const SHOWN_DRAWING_COUNT = 12;
-const shownDrawings = gameDrawings
-  .slice(0, SHOWN_DRAWING_COUNT)
-  .map(({ id }) => gameFiles(id).thumb);
+const shownDrawings = [
+  pageImages[PageImage.COOKIES_COLOR],
+  pageImages[PageImage.TRAIN_LINE],
+  pageImages[PageImage.POLAR_BEAR_LINE],
+  pageImages[PageImage.GINGERBREAD_FAMILY_COLOR],
+] as const;
 const title = formatCopyText(copy.text.exitOfferTitle, {
   drawingCount: gameDrawings.length,
 });
+const checkoutLocation = CheckoutLocation.EXIT_OFFER;
 ---
 <Dialog
   aria-labelledby="exit-offer-title"
   part="exit-offer"
   size={DialogSize.LARGE}
 >
-  <div class="exit-offer-body">
+  <div class="exit-offer-body" data-checkout-location={checkoutLocation}>
     <div class="exit-offer-art">
       <ul class="exit-offer-drawings">
-        {shownDrawings.map((thumb) => (
+        {shownDrawings.map((image) => (
           <li class="exit-offer-drawing">
             <Image
               alt=""
               class="exit-offer-image"
               loading="lazy"
               quality={ART_IMAGE_QUALITY_PERCENT}
-              src={thumb}
+              sizes={artCardSizing.sizes}
+              src={image}
+              widths={[...artCardSizing.widths]}
             />
           </li>
         ))}
@@ -66,14 +73,29 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
 </script>
 <style>
   .exit-offer-art {
-    display: grid;
+    border-right: 0.125rem solid var(--frost);
+
+    @media (--phone-screen) {
+      display: none;
+    }
+
+    @media (--tablet-screen) {
+      display: grid;
+    }
   }
 
   .exit-offer-body {
     clip-path: inset(0 round var(--dialog-radius));
     display: grid;
-    grid-template-columns: 17rem 1fr;
     position: relative;
+
+    @media (--phone-screen) {
+      grid-template-columns: 1fr;
+    }
+
+    @media (--tablet-screen) {
+      grid-template-columns: 16rem 1fr;
+    }
   }
 
   .exit-offer-close {
@@ -85,9 +107,8 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
-    gap: 1.75rem;
-    justify-content: center;
-    padding: 2.5rem 2.5rem 2rem 2rem;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
   }
 
   .exit-offer-description {
@@ -100,14 +121,15 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
     background-color: var(--paper-white);
     min-height: 0;
     overflow: hidden;
+    position: relative;
   }
 
   .exit-offer-drawings {
     background-color: var(--frost);
     display: grid;
     gap: 0.125rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
   }
 
   .exit-offer-eyebrow {
@@ -121,7 +143,9 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
   .exit-offer-image {
     display: block;
     height: 100%;
+    inset: 0;
     object-fit: cover;
+    position: absolute;
     width: 100%;
   }
 
@@ -139,7 +163,7 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
   .exit-offer-title {
     color: var(--text);
     font-family: var(--font-festive);
-    font-size: 1.75rem;
+    font-size: 1.5rem;
     font-weight: 600;
     line-height: 1.15;
   }

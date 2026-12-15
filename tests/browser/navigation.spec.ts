@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
-import { Shortcut } from '#source/typed-shortcut';
+import { Shortcut, shortcutWord } from '#source/typed-shortcut';
 
 const LAPTOP_WIDTH_IN_PIXELS = 768;
 const SCROLL_DISTANCE_IN_PIXELS = 4000;
@@ -60,7 +60,7 @@ test('a build outside production links back home in the game footer', async ({ p
 
 test('typing the game shortcut opens the game', async ({ page }) => {
   await page.goto('/privacidade/');
-  await page.keyboard.type(Shortcut.GAME);
+  await page.keyboard.type(shortcutWord(Shortcut.GAME));
   await expect(page).toHaveURL(GAME_PATH);
 });
 

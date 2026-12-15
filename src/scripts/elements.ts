@@ -14,6 +14,10 @@ export function setText(element: HTMLElement, text: string): boolean {
   return true;
 }
 
+export function pixelNumber(text: string): number {
+  return Number(text.replace(/px$/u, ''));
+}
+
 export function pixels(value: number): string {
   return `${String(value)}px`;
 }

@@ -1,10 +1,10 @@
 import { expect, test } from 'vitest';
-import { CHECKOUT_URL, buyHref, checkoutLink } from '#source/checkout-link';
+import { CHECKOUT_URL, checkoutLink } from '#source/checkout-link';
 
 const checkoutUrl = 'https://checkout.example/winter-book';
 
 test('every checkout link says the buyer came from the site', () => {
-  expect(checkoutLink(checkoutUrl, '')).toBe('https://checkout.example/winter-book?src=site');
+  expect(checkoutLink(checkoutUrl)).toBe('https://checkout.example/winter-book?src=site');
 });
 
 test('the campaign of the visit goes along to the checkout', () => {
@@ -25,6 +25,6 @@ test('an ad click id goes along so the ad platform can credit the sale', () => {
   );
 });
 
-test('the buy buttons lead to the checkout over https', () => {
-  expect(buyHref(CHECKOUT_URL).startsWith('https://pay.kiwify.com.br/')).toBe(true);
+test('the checkout link leads to the store checkout when no address is given', () => {
+  expect(checkoutLink()).toBe(checkoutLink(CHECKOUT_URL));
 });

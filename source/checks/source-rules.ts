@@ -28,6 +28,7 @@ import {
 } from '#source/checks/file-kinds';
 import { filenameProblems } from '#source/checks/filename-rules';
 import { readSourceTexts } from '#source/checks/files';
+import { flakyTestProblems } from '#source/checks/flaky-test-rules';
 import { formatterOptionProblems } from '#source/checks/formatter-rules';
 import { hexColorProblems } from '#source/checks/hex-color-rules';
 import { hrefProblems } from '#source/checks/href-rules';
@@ -39,7 +40,9 @@ import { reducedMotionProblems } from '#source/checks/motion-rules';
 import { oxlintConfigurationProblems } from '#source/checks/oxlint-rules';
 import { packageProblems } from '#source/checks/package-rules';
 import { polarityScriptProblems, polarityStyleProblems } from '#source/checks/polarity-rules';
+import { priceProblems } from '#source/checks/price-rules';
 import { quantityNameProblems } from '#source/checks/quantity-rules';
+import { renderProblems } from '#source/checks/render-rules';
 import { svgProblems } from '#source/checks/svg-rules';
 import { parsedSource, scriptTexts } from '#source/checks/syntax-tree';
 import { testFileProblems } from '#source/checks/test-file-rules';
@@ -87,10 +90,13 @@ function fileProblems(root: string, { filePath, text }: SourceText): ReadonlyArr
     classProblems(filePath, text),
     componentPropProblems(filePath, text),
     fileExtensionProblems(filePath, text),
+    flakyTestProblems(filePath, text),
     hrefProblems(filePath, text),
     languageProblems(filePath, text),
     markupProblems(filePath, text),
     packageProblems(filePath, text),
+    priceProblems(filePath, text),
+    renderProblems(filePath, text),
     svgProblems(root, filePath, text),
     workflowProblems(filePath, text),
     isCssFile(filePath) || isMarkupFile(filePath) ? polarityStyleProblems(filePath, text) : [],

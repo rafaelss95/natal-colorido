@@ -6,7 +6,7 @@ import { logoHtml } from '#build/logo';
 import { qrCodeSvg } from '#build/qr-code';
 import { coverStarsSvg } from '#build/shared-sheets';
 import { bookCopy, copy } from '#source/copy';
-import { ebook } from '#source/ebook';
+import { coverPages, ebook, OFFER_DRAWING } from '#source/ebook';
 import { DrawingLevel, GAME_PATH, gameDrawings, NUMBERED_BOOK_PATH } from '#source/game-drawings';
 import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
@@ -54,24 +54,25 @@ const gameSteps = [
 ] as const;
 
 export function coloringSheets(assets: BookAssets): string {
-  return gameDrawings
-    .map(
-      ({ id, level, title }, index) =>
-        `<section class="sheet page coloring-page"><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"></div>${pageFooterHtml({ level, number: index + 1, title })}</section>`,
-    )
-    .join('');
+  return gameDrawings.map((drawing, index) => coloringSheet(assets, drawing, index + 1)).join('');
+}
+
+export function offerDrawingSheet(assets: BookAssets): string {
+  const drawing = gameDrawings.find(({ id }) => id === OFFER_DRAWING);
+  if (drawing == null) {
+    throw new Error(`Missing offer drawing ${OFFER_DRAWING}`);
+  }
+  return coloringSheet(assets, drawing, null);
 }
 
 export function coverSheet(assets: BookAssets): string {
   const coverKickerHtml = escapeHtml(copy.text.coverKicker);
   const bookCoverTitleFirstLineHtml = logoHtml(bookCopy.text.bookCoverTitleFirstLine);
   const bookCoverTitleSecondLineHtml = escapeHtml(bookCopy.text.bookCoverTitleSecondLine);
-  const bookCoverLeadHtml = copyHtml(bookCopy.text.bookCoverLead, {
-    count: String(gameDrawings.length),
-  });
+  const bookCoverLeadHtml = copyHtml(copy.text.coverLead, { count: String(gameDrawings.length) });
   const bookCoverBadgeHtml = escapeHtml(bookCopy.text.bookCoverBadge);
   const bookCoverBonusHtml = escapeHtml(bookCopy.text.bookCoverBonus);
-  return `<section class="sheet cover">${coverStarsSvg(coverStars)}<div class="cover-top"><p class="cover-kicker">${coverKickerHtml}</p><h1 class="cover-title">${bookCoverTitleFirstLineHtml}<br>${bookCoverTitleSecondLineHtml}</h1><p class="cover-lead">${bookCoverLeadHtml}</p></div><div class="cover-cards"><img alt="" class="cover-card cover-card-left" src="${thumbnailUrl(assets, colorVariant('crispim'))}"><img alt="" class="cover-card cover-card-center" src="${artUrl(assets, colorVariant('tree-friends'))}"><img alt="" class="cover-card cover-card-right" src="${thumbnailUrl(assets, colorVariant('gingerbread-house'))}"></div><div class="cover-bottom"><p class="cover-badge">${bookCoverBadgeHtml}</p><p class="cover-bonus">${bookCoverBonusHtml}</p></div></section>`;
+  return `<section class="sheet cover">${coverStarsSvg(coverStars)}<div class="cover-top"><p class="cover-kicker">${coverKickerHtml}</p><h1 class="cover-title cover-title-single">${bookCoverTitleFirstLineHtml} ${bookCoverTitleSecondLineHtml}</h1><p class="cover-lead cover-lead-single">${bookCoverLeadHtml}</p></div><div class="cover-cards"><img alt="" class="cover-card cover-card-left" src="${artUrl(assets, coverPages.left)}"><img alt="" class="cover-card cover-card-center" src="${artUrl(assets, coverPages.center)}"><img alt="" class="cover-card cover-card-right" src="${artUrl(assets, coverPages.right)}"></div><div class="cover-bottom"><p class="cover-badge">${bookCoverBadgeHtml}</p><p class="cover-bonus">${bookCoverBonusHtml}</p></div></section>`;
 }
 
 export function gameSheet(assets: BookAssets): string {
@@ -145,7 +146,7 @@ export function pagedGrid(pageSize: number, sheet: (start: number) => string): s
 }
 
 export function pageFooterHtml({ level, number, title }: PageFooter): string {
-  return `<div class="page-footer"><p class="page-meta">${levelStarsHtml(level, 'level-stars')} ${escapeHtml(levelName(level))}</p><p class="page-title">${escapeHtml(title)}</p><span class="page-number">${String(number)}</span></div>`;
+  return `<div class="page-footer"><p class="page-meta">${levelStarsHtml(level, 'level-stars')} ${escapeHtml(levelName(level))}</p><p class="page-title">${escapeHtml(title)}</p>${number == null ? '' : `<span class="page-number">${String(number)}</span>`}</div>`;
 }
 
 export function bulletListHtml(items: ReadonlyArray<string>): string {
@@ -156,4 +157,14 @@ export function howToCardHtml(title: string, content: string): string {
   return `<div class="how-card"><h3>${escapeHtml(title)}</h3>${content}</div>`;
 }
 
-type PageFooter = { level: DrawingLevel; number: number; title: string };
+function coloringSheet(
+  assets: BookAssets,
+  { id, level, title }: ColoringDrawing,
+  number: number | null,
+): string {
+  return `<section class="sheet page coloring-page"><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"></div>${pageFooterHtml({ level, number, title })}</section>`;
+}
+
+type ColoringDrawing = { id: string; level: DrawingLevel; title: string };
+
+type PageFooter = { level: DrawingLevel; number: number | null; title: string };

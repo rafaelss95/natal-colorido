@@ -1,13 +1,16 @@
 import { expect, test } from 'vitest';
 import { copy, formatCopyText } from '#source/copy';
+import { ebook } from '#source/ebook';
 import {
   PricePhase,
   discountPercentNumber,
   formattedPrice,
   offerLastDayText,
+  offerPriceText,
   phaseGroups,
   phaseTexts,
   pricePhaseOn,
+  regularPriceText,
 } from '#source/price-phase';
 
 const OFFER_PRICE_IN_CENTS = 1497;
@@ -16,9 +19,11 @@ const THIRTY_ONE_CENTS = 31;
 const FIFTY_PERCENT = 50;
 const SIXTY_TWO_CENTS = 62;
 
-test('the numeric prices match the prices in the copy', () => {
-  expect(formattedPrice(OFFER_PRICE_IN_CENTS)).toBe(copy.text.price);
-  expect(formattedPrice(REGULAR_PRICE_IN_CENTS)).toBe(copy.text.compareAtPrice);
+test('every shown price comes from the price in cents', () => {
+  expect(offerPriceText).toBe(formattedPrice(ebook.offerPriceInCents));
+  expect(regularPriceText).toBe(formattedPrice(ebook.regularPriceInCents));
+  expect(formattedPrice(OFFER_PRICE_IN_CENTS)).toMatch(/^R\$ \d+,\d{2}$/u);
+  expect(formattedPrice(REGULAR_PRICE_IN_CENTS)).toMatch(/^R\$ \d+,\d{2}$/u);
 });
 
 test('the discount seal rounds the saving to a whole percent', () => {

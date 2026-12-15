@@ -10,7 +10,7 @@ import { siteUrl } from '#source/site-url';
 const isMetaPixelOn = isMetaPixelEnabled(metaPixelEnvironmentFrom(process.env).flag);
 
 export default defineConfig({
-  build: { inlineStylesheets: 'always' },
+  build: { inlineStylesheets: 'never' },
   devToolbar: { enabled: false },
   output: 'static',
   redirects: { '/natal': '/', '/natal/ebook': '/#oferta' },

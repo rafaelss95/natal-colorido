@@ -37,6 +37,7 @@ const forbiddenWords = new Set<string>([
   'qty',
   'sm',
   'str',
+  'tip',
   'tmp',
   'val',
 ]);

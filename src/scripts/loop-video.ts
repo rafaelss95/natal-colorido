@@ -1,5 +1,4 @@
 import { requiredElement } from '#scripts/elements';
-import { copy } from '#source/copy';
 
 const VISIBLE_RATIO = 0.4;
 const reducedMotionQuery = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
@@ -57,8 +56,11 @@ function playVideo(playback: VideoPlayback): void {
 
 function showPlaybackState({ toggle, video }: VideoPlayback): void {
   const isPlaying = !video.paused;
-  const label = isPlaying ? copy.text.videoPause : copy.text.videoPlay;
+  const label = isPlaying ? toggle.dataset.pauseLabel : toggle.dataset.playLabel;
   toggle.toggleAttribute('data-playing', isPlaying);
+  if (label == null) {
+    return;
+  }
   toggle.setAttribute('aria-label', label);
   toggle.dataset.tooltip = label;
 }

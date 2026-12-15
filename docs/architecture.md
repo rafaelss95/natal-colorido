@@ -19,7 +19,7 @@ The site is an Astro app that builds static pages, served by Cloudflare Workers 
 
 ## Layouts
 
-Both pages build on `BaseLayout.astro`, which holds the document head, the fonts, the theme script, the `.store` shell, and the scripts every page needs: the game shortcut, the press spring, and the theme.
+Both pages build on `BaseLayout.astro`, which holds the document head, the fonts, the theme script, the `.store` shell, and the scripts every page needs: the game shortcut, the press spring, the theme, and the tooltip backdrop.
 
 - `GameLayout.astro` adds the game script and wraps the game screens in the main landmark. The game shows the shared footer at the end of the drawing list
 - `StoreLayout.astro` adds the navigation, the buy bar, the exit offer, and the scripts of the store page: lazy images, mobile menu, navigation, reveal, and session replay
@@ -31,12 +31,12 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 - `CloseButton.astro` for the close button of a dialog
 - `Dialog.astro` for the dialog shell
 - `DrawingCard.astro` for a drawing with its caption, on the store and in the game
-- `EbookCover.astro` for the book cover, and `EbookCoverMiniature.astro` for a thumbnail of it, which lays the cover out at full size and shrinks it to fit, so its text keeps its spacing
+- `EbookCover.astro` for the cover drawn on the hero. The offer gallery shows the real cover, captured from the book with its other pages
 - `LoopVideo.astro` for a silent video that loops while it is on screen, with its pause button and captions
 - `PageScrollIndicator.astro` for the scroll indicator of touch screens
 - `PaperCard.astro` for the paper surface under a drawing and under the book viewer, full bleed in both, so the drawing and the book reach the top and the sides of the card
 - `SegmentedControl.astro` for a choice between modes, tabs, or filters
-- `SiteFooter.astro` and `SiteHeader.astro` for the footer and the header of both pages
+- `Footer.astro` and `Header.astro` for the footer and the header of both pages, with `StoreNavigation.astro` for the store links, theme toggle, buy button and phone menu inside the header, and `MobileBar.astro` for the buy bar on phones
 - `SkipLink.astro` for the link that jumps to the main content of both pages
 
 ## Scripts
@@ -44,6 +44,8 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 Each script in `src/scripts` handles one feature and is named after it, such as `faq.ts` or `loop-video.ts`. `elements.ts` holds the helpers they share.
 
 `press.ts` gives every button and link a short spring when it is pressed, by mouse, touch, or keyboard. A raised button that already sinks when pressed carries `data-press="own"`, so it keeps only its own press.
+
+`tooltip-backdrop.ts` gives a tooltip its dark version when the surface under it is light, such as the drawing, so it never fades into the page. Every tooltip opens below its control, centered on it, except one pinned to the edge of a dialog.
 
 `shortcuts.ts` runs an action when a word is typed on the page, such as `jogo` for the game and `oferta` for the exit offer.
 
@@ -58,10 +60,10 @@ The game scripts split by concern.
 - `game-effects.ts` holds the celebrations
 - `game-painting.ts` runs a drawing
 - `game-storage.ts` saves progress
-- `game-swatch-tip.ts` names a color or tool under the mouse when its name is not on screen
+- `game-swatch-tooltip.ts` names a color under the mouse when its name is not on screen
 - `game-view.ts` handles zoom and gestures
 
-On wide screens in landscape the drawing sits in a card, with the toolbar on top and the colors at its side. `game-view.ts` places that card from the fitted size of the drawing.
+The drawing always sits in a card with the toolbar attached to it. On wide screens in landscape and on screens in portrait the toolbar is the top row of the card. On wide screens the colors sit at its side, and on phones and in portrait they get the whole bar at the bottom. A phone on its side has too little height, so the page hides its header and the card holds the colors on the left and the toolbar on the right of a full-height drawing. The colors take as many columns as the drawing's own colors need, and the free colors scroll when they need more room. A short phone also hides the drawing name to give the drawing more width. `game-view.ts` places the card from the fitted size of the drawing.
 
 `src/assets/game-files.ts` finds the drawing files with `import.meta.glob`, so the page links each file and fetches it only when the drawing opens. `src/assets/game-data.ts` imports the data module of a drawing the same way.
 
@@ -74,7 +76,7 @@ On wide screens in landscape the drawing sits in a card, with the toolbar on top
 - `layout.css` holds the container, the section spacing, and `.page-scroller`, the scrolling area of both pages, whose scrollbar stops above the footer
 - `media.css` sizes page art
 - `reset.css` sets element defaults
-- `theme.css` holds the light and dark colors
+- `theme.css` holds the light and dark colors and the theme icon each theme shows
 - `tokens.css` holds the design tokens
 
 `main.css` only imports these files, in alphabetical order. That order is safe because the files do not compete. Each one styles its own selectors, and the reset uses only element selectors, which any class outweighs.

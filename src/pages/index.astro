@@ -4,17 +4,16 @@ import Faq from '#sections/Faq.astro';
 import FinalCallToAction from '#sections/FinalCallToAction.astro';
 import ForWhom from '#sections/ForWhom.astro';
 import Hero from '#sections/Hero.astro';
-import HowItWorks from '#sections/HowItWorks.astro';
 import Offer from '#sections/Offer.astro';
 import GamePreview from '#sections/GamePreview.astro';
 import Previews from '#sections/Previews.astro';
+import { StorePage } from '#source/store-page';
 ---
-<StoreLayout hasProductData>
+<StoreLayout page={StorePage.HOME}>
   <Hero />
   <Previews />
-  <GamePreview />
   <ForWhom />
-  <HowItWorks />
+  <GamePreview />
   <Offer />
   <Faq />
   <FinalCallToAction />

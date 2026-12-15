@@ -23,11 +23,9 @@ test('a declaration may not override another one on the same element', () => {
   expect(
     overrideProblems(
       'card.css',
-      ':global([data-mode]) .card {\n  color: red;\n}\n\n:global(.gallery[data-mode]) .card {\n  color: blue;\n}\n',
+      '.gallery .card {\n  color: red;\n}\n\n.gallery[data-mode] .card {\n  color: blue;\n}\n',
     ),
-  ).toEqual([
-    'card.css sets color in ":global(.gallery[data-mode]) .card" over ":global([data-mode]) .card"',
-  ]);
+  ).toEqual(['card.css sets color in ".gallery[data-mode] .card" over ".gallery .card"']);
 });
 
 test('exclusive conditions keep declarations apart', () => {
@@ -45,6 +43,21 @@ test('exclusive conditions keep declarations apart', () => {
     '@keyframes fade {\n  from {\n    opacity: 0;\n  }\n\n  to {\n    opacity: 1;\n  }\n}',
   ].join('\n\n');
   expect(overrideProblems('card.css', exclusive)).toEqual([]);
+});
+
+test('a short screen and a tall screen never overlap', () => {
+  expect(
+    overrideProblems(
+      'offer.css',
+      '.card {\n  @media (--desktop-screen) and (--short-screen) {\n    gap: 0.5rem;\n  }\n\n  @media (--desktop-screen) and (--tall-screen) {\n    gap: 1.5rem;\n  }\n}\n',
+    ),
+  ).toEqual([]);
+  expect(
+    overrideProblems(
+      'offer.css',
+      '.card {\n  gap: 1rem;\n\n  @media (--short-screen) {\n    gap: 0.5rem;\n  }\n}\n',
+    ),
+  ).toEqual(['offer.css sets gap in ".card" over ".card"']);
 });
 
 test('the card and stacked layouts never overlap', () => {
@@ -66,4 +79,25 @@ test('the card and stacked layouts never overlap', () => {
       '.panel {\n  @media (--phone-screen) {\n    gap: 1rem;\n  }\n\n  @media (--stacked-layout) {\n    gap: 2rem;\n  }\n}\n',
     ),
   ).toEqual(['player.css sets gap in ".panel" over ".panel"']);
+});
+
+test('the side layout shares the rail with the card layout but not its toolbar', () => {
+  expect(
+    overrideProblems(
+      'player.css',
+      '.bar {\n  @media (--card-layout) {\n    top: 0;\n  }\n\n  @media (--side-layout) {\n    top: 1rem;\n  }\n\n  @media (--stacked-layout) {\n    top: 2rem;\n  }\n}\n',
+    ),
+  ).toEqual([]);
+  expect(
+    overrideProblems(
+      'player.css',
+      '.rail {\n  @media (--rail-layout) {\n    gap: 1rem;\n  }\n\n  @media (--stacked-layout) {\n    gap: 2rem;\n  }\n}\n',
+    ),
+  ).toEqual([]);
+  expect(
+    overrideProblems(
+      'player.css',
+      '.rail {\n  @media (--rail-layout) {\n    gap: 1rem;\n  }\n\n  @media (--side-layout) {\n    gap: 2rem;\n  }\n}\n',
+    ),
+  ).toEqual(['player.css sets gap in ".rail" over ".rail"']);
 });

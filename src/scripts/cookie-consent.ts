@@ -1,5 +1,6 @@
 import { requiredElement } from '#scripts/elements';
 import { startSessionReplay } from '#scripts/session-replay';
+import { onShortcut } from '#scripts/shortcuts';
 import {
   CookieChoice,
   cookieAcceptedEventName,
@@ -7,10 +8,10 @@ import {
   cookieChoiceStorageKey,
   isCookieChoiceAccepted,
 } from '#source/cookie-consent';
+import { Shortcut } from '#source/typed-shortcut';
 
 const acceptButton = requiredElement<HTMLButtonElement>('[data-part="cookie-accept"]');
 const banner = requiredElement<HTMLElement>('[data-part="cookie-banner"]');
-const configureButton = requiredElement<HTMLButtonElement>('[data-part="cookie-settings"]');
 const refuseButton = requiredElement<HTMLButtonElement>('[data-part="cookie-refuse"]');
 
 function applyChoice(choice: CookieChoice): void {
@@ -43,15 +44,46 @@ acceptButton.addEventListener('click', () => {
   saveChoice(CookieChoice.ACCEPTED);
   applyChoice(CookieChoice.ACCEPTED);
 });
-configureButton.addEventListener('click', () => {
-  banner.hidden = false;
-  acceptButton.focus();
-});
 refuseButton.addEventListener('click', () => {
   saveChoice(CookieChoice.REFUSED);
   applyChoice(CookieChoice.REFUSED);
 });
+
+function syncChoice(): void {
+  const choice = readChoice();
+  if (choice == null) {
+    banner.hidden = false;
+  } else if (!banner.hidden) {
+    applyChoice(choice);
+  }
+}
+
+globalThis.addEventListener('storage', (event) => {
+  if (event.key == null || event.key === cookieChoiceStorageKey) {
+    syncChoice();
+  }
+});
+globalThis.addEventListener('pageshow', (event) => {
+  if (event.persisted) {
+    syncChoice();
+  }
+});
 const savedChoice = readChoice();
 if (isCookieChoiceAccepted(savedChoice)) {
   startSessionReplay();
+}
+if (document.querySelector('[data-part="cookie-preview"]') != null) {
+  onShortcut(Shortcut.COOKIES, previewBanner);
+  document.addEventListener('click', (event) => {
+    if (
+      event.target instanceof Element &&
+      event.target.closest('[data-part="cookie-preview"]') != null
+    ) {
+      previewBanner();
+    }
+  });
+}
+
+function previewBanner(): void {
+  banner.hidden = false;
 }

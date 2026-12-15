@@ -2,13 +2,17 @@
 import FaqItem from '#components/FaqItem.astro';
 import PhaseContent from '#components/PhaseContent.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import ValueOrPending from '#components/ValueOrPending.astro';
 import { copy, formatCopyText } from '#source/copy';
 import { ebook } from '#source/ebook';
-import { PricePhase, offerPhases } from '#source/price-phase';
+import {
+  PricePhase,
+  offerPhases,
+  offerPriceText,
+  regularPriceText,
+} from '#source/price-phase';
 
 const contentsAnswer = formatCopyText(copy.text.faqContentsAnswer, {
-  count: ebook.drawingCount ?? 0,
+  count: ebook.drawingCount,
 });
 ---
 <section class="section" data-part="faq" id="duvidas">
@@ -24,18 +28,14 @@ const contentsAnswer = formatCopyText(copy.text.faqContentsAnswer, {
       </FaqItem>
       <FaqItem question={copy.text.faqPriceQuestion}>
         <PhaseContent phases={offerPhases}>
-          <span class="nowrap">{copy.text.price}</span>{' '}
+          <span class="faq-nowrap">{offerPriceText}</span>{' '}
           {copy.text.faqPriceUntil}{' '}
-          <span class="nowrap">{copy.text.compareAtPrice}</span>
+          <span class="faq-nowrap">{regularPriceText}</span>
         </PhaseContent>
         <PhaseContent phases={[PricePhase.REGULAR]}>
-          <span class="nowrap">{copy.text.compareAtPrice}</span>
+          <span class="faq-nowrap">{regularPriceText}</span>
         </PhaseContent>
-        {copy.text.faqPaymentLead}{' '}
-        <ValueOrPending
-          label={copy.text.pendingPayment}
-          value={ebook.paymentMethods}
-        />
+        {copy.text.faqPaymentLead} {ebook.paymentMethods}
         {copy.text.faqPaymentTiming}
       </FaqItem>
       <FaqItem question={copy.text.faqPrintQuestion}>
@@ -111,7 +111,7 @@ const contentsAnswer = formatCopyText(copy.text.faqContentsAnswer, {
     overflow: hidden;
   }
 
-  .nowrap {
+  .faq-nowrap {
     white-space: nowrap;
   }
 </style>

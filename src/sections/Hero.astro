@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { pageImages } from '#assets/page-images';
 import Button from '#components/Button.astro';
 import BuyButton from '#components/BuyButton.astro';
@@ -8,6 +9,7 @@ import ArrowDownIcon from '#components/icons/ArrowDownIcon.astro';
 import PhaseText from '#components/PhaseText.astro';
 import Price from '#components/Price.astro';
 import PricePerPage from '#components/PricePerPage.astro';
+import { artStripSizing } from '#source/art-image';
 import { ButtonTone } from '#source/button-tone';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
@@ -17,63 +19,87 @@ import { FloatCardVariant } from '#source/float-card-variant';
 import { IconSize } from '#source/icons';
 import { phaseTexts } from '#source/price-phase';
 import { PriceSize } from '#source/price-size';
+import { BuyButtonEffect } from '#source/buy-button-effect';
+import { CheckoutLocation } from '#source/checkout-location';
 
 const SNOWFLAKE_COUNT = 22;
+const stripImages = [
+  pageImages[PageImage.SNOWMAN_LINE],
+  pageImages[PageImage.WORKSHOP_COLOR],
+  pageImages[PageImage.VILLAGE_LINE],
+] as const;
 const snowflakes = Array.from(
   { length: SNOWFLAKE_COUNT },
   (_value, index) => index,
 );
+const checkoutLocation = CheckoutLocation.HERO;
 ---
-<section class="hero" data-part="hero">
-  <div aria-hidden="true" class="snowfall">
+<section
+  class="hero"
+  data-checkout-location={checkoutLocation}
+  data-part="hero"
+>
+  <div aria-hidden="true" class="hero-snowfall">
     {snowflakes.map(() => (
-      <span class="snowflake" />
+      <span class="hero-snowflake" />
     ))}
   </div>
   <div class="container hero-grid">
     <div class="hero-copy">
       <div class="hero-text">
+        <p class="hero-age">{copy.text.heroAgeNote}</p>
         <h1 class="hero-title">
-          {formatCopyText(copy.text.heroTitle, {
-            count: ebook.drawingCount ?? 0,
-          })}{' '}
+          {formatCopyText(copy.text.heroTitle, { count: ebook.drawingCount })}{' '}
           <span class="hero-accent">{copy.text.heroTitleAccent}</span>
         </h1>
+        <div aria-hidden="true" class="hero-strip" data-part="hero-strip">
+          {stripImages.map((image) => (
+            <Image
+              alt=""
+              class="hero-strip-image"
+              loading="lazy"
+              sizes={artStripSizing.sizes}
+              src={image}
+              widths={[...artStripSizing.widths]}
+            />
+          ))}
+        </div>
         <p class="hero-lead">{copy.text.heroLead}</p>
       </div>
       <div class="hero-buy">
-        <div class="price-row">
-          <div class="price-line">
+        <div class="hero-price-row">
+          <div class="hero-price-line">
             <Price size={PriceSize.HERO} />
             <PricePerPage />
           </div>
-          <span class="price-note">
+          <span class="hero-price-note">
             <PhaseText texts={phaseTexts.priceNote} />
           </span>
         </div>
         <div class="hero-actions" data-visible>
-          <BuyButton
-            hasShine
-            variant={ButtonVariant.FULL}
-            width={ButtonWidth.FULL_ON_PHONE}
-          />
           <Button href="/#desenhos" tone={ButtonTone.SECONDARY}>
             {copy.text.heroSeeDrawings}
             <ArrowDownIcon size={IconSize.MEDIUM} />
           </Button>
+          <BuyButton
+            effect={BuyButtonEffect.SHINE}
+            variant={ButtonVariant.FULL}
+            width={ButtonWidth.FULL_ON_PHONE}
+          />
         </div>
+        <p class="hero-trust">{copy.text.paymentSummary}</p>
       </div>
     </div>
     <div class="hero-visual">
       <div class="hero-float hero-float-left">
         <FloatCard
-          image={pageImages[PageImage.SNOWMAN_LINE]}
+          image={pageImages[PageImage.VILLAGE_LINE]}
           variant={FloatCardVariant.HERO}
         />
       </div>
       <div class="hero-float hero-float-right">
         <FloatCard
-          image={pageImages[PageImage.COCOA_COLOR]}
+          image={pageImages[PageImage.COCOA_TABLE_COLOR]}
           variant={FloatCardVariant.HERO}
         />
       </div>
@@ -89,7 +115,7 @@ const snowflakes = Array.from(
     overflow: hidden;
     position: relative;
 
-    @media (--tablet-screen) and (--below-desktop-screen) {
+    @media (--tablet-screen) {
       align-content: center;
       display: grid;
     }
@@ -103,7 +129,7 @@ const snowflakes = Array.from(
     display: flex;
 
     @media (--phone-screen) {
-      flex-direction: column;
+      flex-direction: column-reverse;
       gap: 1rem;
     }
 
@@ -115,6 +141,27 @@ const snowflakes = Array.from(
 
     @media (--tablet-screen) and (--below-desktop-screen) {
       justify-content: center;
+    }
+  }
+
+  .hero-age {
+    background-color: var(--pine-soft);
+    border-radius: 624.9375rem;
+    color: var(--pine-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+
+    @media (--desktop-screen) {
+      align-self: flex-start;
+    }
+
+    @media (--phone-screen) {
+      align-self: flex-start;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      align-self: center;
     }
   }
 
@@ -171,12 +218,12 @@ const snowflakes = Array.from(
     top: 1.5rem;
     width: 38%;
 
-    @media (--tablet-screen) and (--below-desktop-screen) {
-      left: -7.5rem;
-    }
-
     @media (--desktop-screen) {
       left: -3rem;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      left: -7.5rem;
     }
   }
 
@@ -185,12 +232,12 @@ const snowflakes = Array.from(
     bottom: 1.5rem;
     width: 36%;
 
-    @media (--tablet-screen) and (--below-desktop-screen) {
-      right: -7.5rem;
-    }
-
     @media (--desktop-screen) {
       right: -2.5rem;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      right: -7.5rem;
     }
   }
 
@@ -198,17 +245,9 @@ const snowflakes = Array.from(
     display: grid;
     position: relative;
 
-    @media (--phone-screen) {
-      padding-top: 2rem;
-    }
-
     @media (--below-desktop-screen) {
       gap: 2.5rem;
       padding-bottom: 3.5rem;
-    }
-
-    @media (--tablet-screen) {
-      padding-top: 3.5rem;
     }
 
     @media (--desktop-screen) {
@@ -216,6 +255,14 @@ const snowflakes = Array.from(
       gap: 4rem;
       grid-template-columns: 1.1fr 0.9fr;
       padding-bottom: 5rem;
+    }
+
+    @media (--phone-screen) {
+      padding-top: 2rem;
+    }
+
+    @media (--tablet-screen) {
+      padding-top: 3.5rem;
     }
   }
 
@@ -237,6 +284,263 @@ const snowflakes = Array.from(
     }
   }
 
+  .hero-price-line {
+    align-items: baseline;
+    column-gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      justify-content: center;
+    }
+  }
+
+  .hero-price-note {
+    color: var(--text-soft);
+    font-size: 0.875rem;
+  }
+
+  .hero-price-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+
+    @media (--desktop-screen) {
+      align-items: flex-start;
+    }
+
+    @media (--phone-screen) {
+      align-items: flex-start;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      align-items: center;
+    }
+  }
+
+  .hero-snowfall {
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .hero-snowflake {
+    animation: snow-fall var(--duration) linear var(--delay) infinite;
+    background-color: color-mix(in oklab, var(--snow) 80%, transparent);
+    border-radius: 624.9375rem;
+    height: var(--size);
+    left: var(--left);
+    position: absolute;
+    top: 0;
+    width: var(--size);
+
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+  }
+
+  .hero-snowflake:nth-child(1) {
+    --delay: 0s;
+    --drift: -1.75rem;
+    --duration: 9s;
+    --left: 0%;
+    --size: 0.25rem;
+  }
+
+  .hero-snowflake:nth-child(2) {
+    --delay: -1.7s;
+    --drift: -0.875rem;
+    --duration: 14s;
+    --left: 37%;
+    --size: 0.3125rem;
+  }
+
+  .hero-snowflake:nth-child(3) {
+    --delay: -3.4s;
+    --drift: 0rem;
+    --duration: 11s;
+    --left: 74%;
+    --size: 0.375rem;
+  }
+
+  .hero-snowflake:nth-child(4) {
+    --delay: -5.1s;
+    --drift: 0.875rem;
+    --duration: 16s;
+    --left: 11%;
+    --size: 0.4375rem;
+  }
+
+  .hero-snowflake:nth-child(5) {
+    --delay: -6.8s;
+    --drift: 1.75rem;
+    --duration: 13s;
+    --left: 48%;
+    --size: 0.5rem;
+  }
+
+  .hero-snowflake:nth-child(6) {
+    --delay: -8.5s;
+    --drift: -1.75rem;
+    --duration: 10s;
+    --left: 85%;
+    --size: 0.5625rem;
+  }
+
+  .hero-snowflake:nth-child(7) {
+    --delay: -10.2s;
+    --drift: -0.875rem;
+    --duration: 15s;
+    --left: 22%;
+    --size: 0.25rem;
+  }
+
+  .hero-snowflake:nth-child(8) {
+    --delay: -11.9s;
+    --drift: 0rem;
+    --duration: 12s;
+    --left: 59%;
+    --size: 0.3125rem;
+  }
+
+  .hero-snowflake:nth-child(9) {
+    --delay: -1.6s;
+    --drift: 0.875rem;
+    --duration: 9s;
+    --left: 96%;
+    --size: 0.375rem;
+  }
+
+  .hero-snowflake:nth-child(10) {
+    --delay: -3.3s;
+    --drift: 1.75rem;
+    --duration: 14s;
+    --left: 33%;
+    --size: 0.4375rem;
+  }
+
+  .hero-snowflake:nth-child(11) {
+    --delay: -5s;
+    --drift: -1.75rem;
+    --duration: 11s;
+    --left: 70%;
+    --size: 0.5rem;
+  }
+
+  .hero-snowflake:nth-child(12) {
+    --delay: -6.7s;
+    --drift: -0.875rem;
+    --duration: 16s;
+    --left: 7%;
+    --size: 0.5625rem;
+  }
+
+  .hero-snowflake:nth-child(13) {
+    --delay: -8.4s;
+    --drift: 0rem;
+    --duration: 13s;
+    --left: 44%;
+    --size: 0.25rem;
+  }
+
+  .hero-snowflake:nth-child(14) {
+    --delay: -10.1s;
+    --drift: 0.875rem;
+    --duration: 10s;
+    --left: 81%;
+    --size: 0.3125rem;
+  }
+
+  .hero-snowflake:nth-child(15) {
+    --delay: -11.8s;
+    --drift: 1.75rem;
+    --duration: 15s;
+    --left: 18%;
+    --size: 0.375rem;
+  }
+
+  .hero-snowflake:nth-child(16) {
+    --delay: -1.5s;
+    --drift: -1.75rem;
+    --duration: 12s;
+    --left: 55%;
+    --size: 0.4375rem;
+  }
+
+  .hero-snowflake:nth-child(17) {
+    --delay: -3.2s;
+    --drift: -0.875rem;
+    --duration: 9s;
+    --left: 92%;
+    --size: 0.5rem;
+  }
+
+  .hero-snowflake:nth-child(18) {
+    --delay: -4.9s;
+    --drift: 0rem;
+    --duration: 14s;
+    --left: 29%;
+    --size: 0.5625rem;
+  }
+
+  .hero-snowflake:nth-child(19) {
+    --delay: -6.6s;
+    --drift: 0.875rem;
+    --duration: 11s;
+    --left: 66%;
+    --size: 0.25rem;
+  }
+
+  .hero-snowflake:nth-child(20) {
+    --delay: -8.3s;
+    --drift: 1.75rem;
+    --duration: 16s;
+    --left: 3%;
+    --size: 0.3125rem;
+  }
+
+  .hero-snowflake:nth-child(21) {
+    --delay: -10s;
+    --drift: -1.75rem;
+    --duration: 13s;
+    --left: 40%;
+    --size: 0.375rem;
+  }
+
+  .hero-snowflake:nth-child(22) {
+    --delay: -11.7s;
+    --drift: -0.875rem;
+    --duration: 10s;
+    --left: 77%;
+    --size: 0.4375rem;
+  }
+
+  .hero-strip {
+    gap: 0.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    @media (--phone-screen) {
+      display: grid;
+    }
+
+    @media (--tablet-screen) {
+      display: none;
+    }
+  }
+
+  .hero-strip-image {
+    aspect-ratio: 4 / 5;
+    border-radius: 0.75rem;
+    box-shadow:
+      0 0 0 0.0625rem var(--line),
+      0 0.5rem 1rem -0.5rem rgb(0 0 0 / 25%);
+    display: block;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+
   .hero-text {
     display: flex;
     flex-direction: column;
@@ -251,12 +555,17 @@ const snowflakes = Array.from(
     line-height: 1.02;
 
     @media (--phone-screen) {
-      font-size: 2.625rem;
+      font-size: 2.25rem;
     }
 
     @media (--tablet-screen) {
       font-size: 3.625rem;
     }
+  }
+
+  .hero-trust {
+    color: var(--text-soft);
+    font-size: 0.8125rem;
   }
 
   .hero-visual {
@@ -275,238 +584,6 @@ const snowflakes = Array.from(
     @media (prefers-reduced-motion: reduce) {
       animation: fade-in 0.8s var(--ease-out) 0.15s both;
     }
-  }
-
-  .price-line {
-    align-items: baseline;
-    column-gap: 0.5rem;
-    display: flex;
-    flex-wrap: wrap;
-
-    @media (--tablet-screen) and (--below-desktop-screen) {
-      justify-content: center;
-    }
-  }
-
-  .price-note {
-    color: var(--text-soft);
-    font-size: 0.875rem;
-  }
-
-  .price-row {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-
-    @media (--phone-screen) {
-      align-items: flex-start;
-    }
-
-    @media (--tablet-screen) and (--below-desktop-screen) {
-      align-items: center;
-    }
-
-    @media (--desktop-screen) {
-      align-items: flex-start;
-    }
-  }
-
-  .snowfall {
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    position: absolute;
-  }
-
-  .snowflake {
-    animation: snow-fall var(--duration) linear var(--delay) infinite;
-    background-color: color-mix(in oklab, var(--snow) 80%, transparent);
-    border-radius: 624.9375rem;
-    height: var(--size);
-    left: var(--left);
-    position: absolute;
-    top: 0;
-    width: var(--size);
-
-    @media (prefers-reduced-motion: reduce) {
-      display: none;
-    }
-  }
-
-  .snowflake:nth-child(1) {
-    --delay: 0s;
-    --drift: -1.75rem;
-    --duration: 9s;
-    --left: 0%;
-    --size: 0.25rem;
-  }
-
-  .snowflake:nth-child(2) {
-    --delay: -1.7s;
-    --drift: -0.875rem;
-    --duration: 14s;
-    --left: 37%;
-    --size: 0.3125rem;
-  }
-
-  .snowflake:nth-child(3) {
-    --delay: -3.4s;
-    --drift: 0rem;
-    --duration: 11s;
-    --left: 74%;
-    --size: 0.375rem;
-  }
-
-  .snowflake:nth-child(4) {
-    --delay: -5.1s;
-    --drift: 0.875rem;
-    --duration: 16s;
-    --left: 11%;
-    --size: 0.4375rem;
-  }
-
-  .snowflake:nth-child(5) {
-    --delay: -6.8s;
-    --drift: 1.75rem;
-    --duration: 13s;
-    --left: 48%;
-    --size: 0.5rem;
-  }
-
-  .snowflake:nth-child(6) {
-    --delay: -8.5s;
-    --drift: -1.75rem;
-    --duration: 10s;
-    --left: 85%;
-    --size: 0.5625rem;
-  }
-
-  .snowflake:nth-child(7) {
-    --delay: -10.2s;
-    --drift: -0.875rem;
-    --duration: 15s;
-    --left: 22%;
-    --size: 0.25rem;
-  }
-
-  .snowflake:nth-child(8) {
-    --delay: -11.9s;
-    --drift: 0rem;
-    --duration: 12s;
-    --left: 59%;
-    --size: 0.3125rem;
-  }
-
-  .snowflake:nth-child(9) {
-    --delay: -1.6s;
-    --drift: 0.875rem;
-    --duration: 9s;
-    --left: 96%;
-    --size: 0.375rem;
-  }
-
-  .snowflake:nth-child(10) {
-    --delay: -3.3s;
-    --drift: 1.75rem;
-    --duration: 14s;
-    --left: 33%;
-    --size: 0.4375rem;
-  }
-
-  .snowflake:nth-child(11) {
-    --delay: -5s;
-    --drift: -1.75rem;
-    --duration: 11s;
-    --left: 70%;
-    --size: 0.5rem;
-  }
-
-  .snowflake:nth-child(12) {
-    --delay: -6.7s;
-    --drift: -0.875rem;
-    --duration: 16s;
-    --left: 7%;
-    --size: 0.5625rem;
-  }
-
-  .snowflake:nth-child(13) {
-    --delay: -8.4s;
-    --drift: 0rem;
-    --duration: 13s;
-    --left: 44%;
-    --size: 0.25rem;
-  }
-
-  .snowflake:nth-child(14) {
-    --delay: -10.1s;
-    --drift: 0.875rem;
-    --duration: 10s;
-    --left: 81%;
-    --size: 0.3125rem;
-  }
-
-  .snowflake:nth-child(15) {
-    --delay: -11.8s;
-    --drift: 1.75rem;
-    --duration: 15s;
-    --left: 18%;
-    --size: 0.375rem;
-  }
-
-  .snowflake:nth-child(16) {
-    --delay: -1.5s;
-    --drift: -1.75rem;
-    --duration: 12s;
-    --left: 55%;
-    --size: 0.4375rem;
-  }
-
-  .snowflake:nth-child(17) {
-    --delay: -3.2s;
-    --drift: -0.875rem;
-    --duration: 9s;
-    --left: 92%;
-    --size: 0.5rem;
-  }
-
-  .snowflake:nth-child(18) {
-    --delay: -4.9s;
-    --drift: 0rem;
-    --duration: 14s;
-    --left: 29%;
-    --size: 0.5625rem;
-  }
-
-  .snowflake:nth-child(19) {
-    --delay: -6.6s;
-    --drift: 0.875rem;
-    --duration: 11s;
-    --left: 66%;
-    --size: 0.25rem;
-  }
-
-  .snowflake:nth-child(20) {
-    --delay: -8.3s;
-    --drift: 1.75rem;
-    --duration: 16s;
-    --left: 3%;
-    --size: 0.3125rem;
-  }
-
-  .snowflake:nth-child(21) {
-    --delay: -10s;
-    --drift: -1.75rem;
-    --duration: 13s;
-    --left: 40%;
-    --size: 0.375rem;
-  }
-
-  .snowflake:nth-child(22) {
-    --delay: -11.7s;
-    --drift: -0.875rem;
-    --duration: 10s;
-    --left: 77%;
-    --size: 0.4375rem;
   }
 
   @keyframes rise-in {

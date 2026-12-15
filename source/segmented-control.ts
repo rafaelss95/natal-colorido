@@ -10,6 +10,7 @@ export enum SegmentedControlSize {
 
 export enum SegmentedControlWidth {
   CONTENT = 'content',
+  EQUAL = 'equal',
   FULL_ON_PHONE = 'full-on-phone',
 }
 

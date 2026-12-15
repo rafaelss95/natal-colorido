@@ -1,6 +1,11 @@
+import type { DrawingProgress } from '#scripts/game-storage';
 import { requiredElement } from '#scripts/elements';
 import { loadProgress } from '#scripts/game-storage';
+import { copy, formatCopyText } from '#source/copy';
 import { ALL_LEVELS_FILTER, DrawingLevel } from '#source/game-drawings';
+import { hasPaint, isFinished, shownRatio } from '#source/paint-progress';
+
+const PERCENT_COUNT = 100;
 
 enum DrawingState {
   DONE = 'done',
@@ -39,15 +44,11 @@ export function showDrawings(): void {
   const shown: ShownItem[] = [];
   for (const item of items) {
     const progress = book[item.dataset.id ?? ''];
-    const ratio = progress?.paintedRatio ?? 0;
-    const paintedUrl = progress?.thumbnailUrl ?? null;
-    const drawingState = stateOfProgress(ratio, paintedUrl != null);
-    showThumbnail(item, paintedUrl);
+    const drawingState = stateOfProgress(progress);
+    showThumbnail(item, progress?.thumbnailUrl ?? null);
+    showRatio(item, shownRatio(progress));
     item.dataset.state = drawingState;
     item.hidden = currentFilter !== ALL_LEVELS_FILTER && item.dataset.level !== currentFilter;
-    item
-      .querySelector<HTMLElement>('[data-part="game-progress"]')
-      ?.style.setProperty('--progress-ratio', String(ratio));
     if (item.hidden) {
       continue;
     }
@@ -65,6 +66,7 @@ export function showDrawings(): void {
   fillLastRow();
   if (!hasShownDrawings) {
     hasShownDrawings = true;
+    grid.toggleAttribute('data-sorting', false);
     revealItems();
   }
 }
@@ -133,11 +135,24 @@ function showThumbnail(item: HTMLElement, paintedUrl: string | null): void {
   image.src = paintedUrl ?? image.dataset.blankSource;
 }
 
-function stateOfProgress(ratio: number, isPainted: boolean): DrawingState {
-  if (ratio >= 1) {
+function showRatio(item: HTMLElement, ratio: number): void {
+  const meter = item.querySelector<HTMLElement>('[data-part="game-progress"]');
+  const percent = Math.round(ratio * PERCENT_COUNT);
+  if (meter == null) {
+    return;
+  }
+  meter.style.setProperty('--progress-ratio', String(ratio));
+  meter.setAttribute('aria-valuenow', String(percent));
+  meter.setAttribute('aria-valuetext', formatCopyText(copy.text.gameProgressText, { percent }));
+}
+
+function stateOfProgress(progress: DrawingProgress | undefined): DrawingState {
+  if (isFinished(progress)) {
     return DrawingState.DONE;
   }
-  return ratio > 0 || isPainted ? DrawingState.GOING : DrawingState.NEW;
+  return hasPaint(progress) || progress?.thumbnailUrl != null
+    ? DrawingState.GOING
+    : DrawingState.NEW;
 }
 
 for (const button of filterButtons) {
@@ -147,13 +162,6 @@ for (const button of filterButtons) {
 }
 grid.addEventListener('click', (event) => {
   const target = event.target instanceof Element ? event.target : null;
-  const item = target
-    ?.closest('[data-part="game-drawing"]')
-    ?.closest<HTMLElement>('[data-part="game-item"]');
-  if (item != null) {
-    globalThis.location.hash = item.dataset.id ?? '';
-    return;
-  }
   if (target?.closest('[data-part="game-more-button"]') != null) {
     setFilter(moreItem.dataset.target ?? ALL_LEVELS_FILTER);
   }

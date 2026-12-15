@@ -17,46 +17,46 @@ const topics = [
 ];
 ---
 <section class="section">
-  <div class="container privacy">
-    <a class="privacy-back" href="/">
+  <div class="container privacy-policy">
+    <a class="privacy-policy-back" href="/">
       <ArrowLeftIcon size={IconSize.MEDIUM} />
       {copy.text.privacyBackLabel}
     </a>
-    <div class="privacy-heading">
-      <h1 class="privacy-title">{copy.text.privacyTitle}</h1>
-      <p class="privacy-text">{copy.text.privacyIntro}</p>
+    <div class="privacy-policy-heading">
+      <h1 class="privacy-policy-title">{copy.text.privacyTitle}</h1>
+      <p class="privacy-policy-text">{copy.text.privacyIntro}</p>
     </div>
     {topics.map((topic) => (
-      <div class="privacy-topic">
-        <h2 class="privacy-topic-title">{topic.title}</h2>
-        <p class="privacy-text">{topic.text}</p>
+      <div class="privacy-policy-topic">
+        <h2 class="privacy-policy-topic-title">{topic.title}</h2>
+        <p class="privacy-policy-text">{topic.text}</p>
       </div>
     ))}
-    <div class="privacy-topic">
-      <h2 class="privacy-topic-title">{copy.text.privacyRightsTitle}</h2>
-      <p class="privacy-text">
+    <div class="privacy-policy-topic">
+      <h2 class="privacy-policy-topic-title">{copy.text.privacyRightsTitle}</h2>
+      <p class="privacy-policy-text">
         {copy.text.privacyRightsLead}{' '}
-        <a class="privacy-link" href={`mailto:${ebook.supportEmail}`}>
+        <a class="privacy-policy-link" href={`mailto:${ebook.supportEmail}`}>
           {ebook.supportEmail}
         </a>
       </p>
     </div>
-    <p class="privacy-updated">{copy.text.privacyUpdated}</p>
-    <a class="privacy-back" href="/">
+    <p class="privacy-policy-updated">{copy.text.privacyUpdated}</p>
+    <a class="privacy-policy-back" href="/">
       <ArrowLeftIcon size={IconSize.MEDIUM} />
       {copy.text.privacyBackLabel}
     </a>
   </div>
 </section>
 <style>
-  .privacy {
+  .privacy-policy {
     display: flex;
     flex-direction: column;
     gap: 2rem;
-    max-width: 42rem;
+    max-width: 39rem;
   }
 
-  .privacy-back {
+  .privacy-policy-back {
     align-items: center;
     align-self: flex-start;
     display: inline-flex;
@@ -65,7 +65,7 @@ const topics = [
     transition: color 0.15s var(--ease-standard);
   }
 
-  .privacy-back:hover {
+  .privacy-policy-back:hover {
     @media (hover: hover) {
       color: var(--text);
     }
@@ -75,17 +75,17 @@ const topics = [
     }
   }
 
-  .privacy-back:not(:hover) {
+  .privacy-policy-back:not(:hover) {
     color: var(--pine-ink);
   }
 
-  .privacy-heading {
+  .privacy-policy-heading {
     display: flex;
     flex-direction: column;
     gap: 1rem;
   }
 
-  .privacy-link {
+  .privacy-policy-link {
     font-weight: 600;
     overflow-wrap: anywhere;
     text-decoration: underline;
@@ -93,7 +93,7 @@ const topics = [
     transition: color 0.15s var(--ease-standard);
   }
 
-  .privacy-link:hover {
+  .privacy-policy-link:hover {
     @media (hover: hover) {
       color: var(--text);
     }
@@ -103,35 +103,35 @@ const topics = [
     }
   }
 
-  .privacy-link:not(:hover) {
+  .privacy-policy-link:not(:hover) {
     color: var(--pine-ink);
   }
 
-  .privacy-text {
+  .privacy-policy-text {
     color: var(--text-soft);
     font-size: 1rem;
     line-height: 1.625;
   }
 
-  .privacy-title {
+  .privacy-policy-title {
     color: var(--pine-ink);
     font-family: var(--font-festive);
     font-size: 2.25rem;
     line-height: 1.1;
   }
 
-  .privacy-topic {
+  .privacy-policy-topic {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
   }
 
-  .privacy-topic-title {
+  .privacy-policy-topic-title {
     color: var(--text);
     font-size: 1.125rem;
   }
 
-  .privacy-updated {
+  .privacy-policy-updated {
     color: var(--text-soft);
     font-size: 0.875rem;
   }

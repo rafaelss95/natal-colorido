@@ -1,62 +1,68 @@
 import { copy } from '#source/copy';
 
 export enum SamplePage {
+  CRISPIM = 'crispim',
   GINGERBREAD_HOUSE = 'gingerbread-house',
   SLEIGH = 'sleigh',
-  TREE_FRIENDS = 'tree-friends',
 }
 
-export enum OfferExample {
-  COOKIES = 'cookies',
-  FOX_FOREST = 'fox-forest',
-  NUTCRACKER = 'nutcracker',
-  POLAR_BEAR = 'polar-bear',
-  SNOWMAN_FAMILY = 'snowman-family',
-  TRAIN = 'train',
+export enum BookPage {
+  ADVENT = 'advent',
+  CERTIFICATE = 'certificate',
+  COLOR_IDEAS = 'color-ideas',
+  COVER = 'cover',
+  DRAWING = 'drawing',
+  NUMBERED = 'numbered',
 }
 
 export enum PageImage {
-  COCOA_COLOR = 'cocoa-color',
-  CRISPIM_COLOR = 'crispim-color',
-  ORNAMENT_COLOR = 'ornament-color',
-  RUBI_LINE = 'rubi',
-  SNOWMAN_COLOR = 'snowman-color',
+  COCOA_TABLE_COLOR = 'cocoa-table-color',
+  COOKIES_COLOR = 'cookies-color',
+  GINGERBREAD_FAMILY_COLOR = 'gingerbread-family-color',
+  LIVING_ROOM_COLOR = 'living-room-color',
+  OWL_MOON_LINE = 'owl-moon',
+  POLAR_BEAR_LINE = 'polar-bear',
+  REINDEER_FOREST_LINE = 'reindeer-forest',
+  SANTA_LETTERS_COLOR = 'santa-letters-color',
+  SNOWMAN_FAMILY_COLOR = 'snowman-family-color',
   SNOWMAN_LINE = 'snowman',
-  TREE_COLOR = 'tree-color',
-  WREATH_LINE = 'wreath',
+  TRAIN_LINE = 'train',
+  VILLAGE_LINE = 'village',
+  WORKSHOP_COLOR = 'workshop-color',
 }
 
 const BOOK_DRAWING_COUNT = 48;
-export const offerExamples = [
-  { image: OfferExample.NUTCRACKER, isColored: false, title: copy.text.pageNutcracker },
-  { image: OfferExample.COOKIES, isColored: false, title: copy.text.pageCookies },
-  { image: OfferExample.POLAR_BEAR, isColored: false, title: copy.text.pagePolarBear },
-  { image: OfferExample.SNOWMAN_FAMILY, isColored: false, title: copy.text.pageSnowmanFamily },
-  { image: OfferExample.FOX_FOREST, isColored: false, title: copy.text.pageFoxForest },
-  { image: OfferExample.TRAIN, isColored: true, title: copy.text.pageTrain },
-] as const satisfies ReadonlyArray<OfferExampleEntry>;
+const OFFER_PRICE_PERCENT = 50.07;
+const PERCENT_COUNT = 100;
+const REGULAR_PRICE_IN_CENTS = 2990;
+export const OFFER_DRAWING = 'fireplace';
+export const coverPages = {
+  center: PageImage.WORKSHOP_COLOR,
+  left: PageImage.SNOWMAN_FAMILY_COLOR,
+  right: PageImage.REINDEER_FOREST_LINE,
+} as const satisfies CoverPages;
 export const samplePages = [
+  { image: SamplePage.CRISPIM, title: copy.text.drawingCrispim },
   { image: SamplePage.SLEIGH, title: copy.text.pageSleigh },
   { image: SamplePage.GINGERBREAD_HOUSE, title: copy.text.pageGingerbreadHouse },
-  { image: SamplePage.TREE_FRIENDS, title: copy.text.pageTreeFriends },
 ] as const satisfies ReadonlyArray<SamplePageEntry>;
 
 export const ebook: Ebook = {
   drawingCount: BOOK_DRAWING_COUNT,
-  offerPriceInCents: 1497,
+  offerPriceInCents: Math.round((REGULAR_PRICE_IN_CENTS * OFFER_PRICE_PERCENT) / PERCENT_COUNT),
   paymentMethods: copy.text.paymentMethods,
-  regularPriceInCents: 2990,
+  regularPriceInCents: REGULAR_PRICE_IN_CENTS,
   supportEmail: 'contato@natalcolorido.com.br',
 };
 
+export type CoverPages = { center: PageImage; left: PageImage; right: PageImage };
+
 export type Ebook = {
-  drawingCount: number | null;
+  drawingCount: number;
   offerPriceInCents: number;
-  paymentMethods: string | null;
+  paymentMethods: string;
   regularPriceInCents: number;
   supportEmail: string;
 };
-
-export type OfferExampleEntry = { image: OfferExample; isColored: boolean; title: string };
 
 export type SamplePageEntry = { image: SamplePage; title: string };

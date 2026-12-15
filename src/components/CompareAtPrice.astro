@@ -1,20 +1,27 @@
 ---
-import { copy } from '#source/copy';
-import type { PriceSize } from '#source/price-size';
+import { regularPriceText } from '#source/price-phase';
+import { PriceSize } from '#source/price-size';
 
-type Props = { size?: PriceSize };
+type Props = { size: PriceSize };
 
 const { size } = Astro.props;
+const sizeClasses = {
+  [PriceSize.BAR]: 'compare-at-price-bar',
+  [PriceSize.FINAL]: 'compare-at-price-final',
+  [PriceSize.HERO]: 'compare-at-price-hero',
+  [PriceSize.OFFER]: 'compare-at-price-offer',
+  [PriceSize.PREVIEWS]: 'compare-at-price-previews',
+} satisfies Record<PriceSize, string>;
 ---
-<s class:list={['compare-at-price', size && `compare-at-price-${size}`]}>
-  {copy.text.compareAtPrice}
-</s>
+<s class:list={['compare-at-price', sizeClasses[size]]}>{regularPriceText}</s>
 <style>
   .compare-at-price {
     color: var(--text-soft);
+    display: inline-block;
     font-family: var(--font-festive);
     font-weight: 600;
-    text-decoration: line-through;
+    position: relative;
+    text-decoration: none;
     white-space: nowrap;
   }
 
@@ -34,5 +41,21 @@ const { size } = Astro.props;
 
   .compare-at-price-offer {
     font-size: 1.125rem;
+  }
+
+  .compare-at-price-previews {
+    color: color-mix(in oklab, var(--snow) 65%, transparent);
+    font-size: 0.9375rem;
+  }
+
+  .compare-at-price::after {
+    border-top: 0.09375rem solid currentcolor;
+    content: '';
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    rotate: -8deg;
+    top: 50%;
   }
 </style>

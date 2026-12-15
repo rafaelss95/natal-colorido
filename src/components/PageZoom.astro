@@ -8,15 +8,21 @@ import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
 import { copy, formatCopyText } from '#source/copy';
 import { DialogSize } from '#source/dialog-size';
 import { IconSize } from '#source/icons';
+import { PageShape } from '#source/page-shape';
 
 type Props = {
-  color: ImageMetadata;
+  color?: ImageMetadata | null;
   line: ImageMetadata;
   name: string;
+  shape: PageShape;
   title: string;
 };
 
-const { color, line, name, title } = Astro.props;
+const { color = null, line, name, shape, title } = Astro.props;
+const shapeClasses = {
+  [PageShape.PAGE]: 'page-zoom-body-page',
+  [PageShape.SAMPLE]: 'page-zoom-body-sample',
+} satisfies Record<PageShape, string>;
 const dialogId = `page-zoom-${name}`;
 const titleId = `${dialogId}-title`;
 ---
@@ -36,32 +42,35 @@ const titleId = `${dialogId}-title`;
   aria-labelledby={titleId}
   id={dialogId}
   part="page-zoom-dialog"
-  size={DialogSize.MEDIUM}
+  size={DialogSize.FIT}
 >
-  <div class="zoom-body">
-    <div class="zoom-header">
-      <h3 class="zoom-title" id={titleId}>
+  <div class:list={['page-zoom-body', shapeClasses[shape]]}>
+    <div class="page-zoom-header">
+      <h3 class="page-zoom-title" id={titleId}>
         {title}
       </h3>
       <CloseButton label={copy.text.zoomCloseLabel} part="page-zoom-close" />
     </div>
-    <div class="zoom-art">
+    <div class="page-zoom-art">
+      <p class="page-zoom-loading">{copy.text.gameLoading}</p>
       <Image
         alt={title}
-        class="zoom-image zoom-line"
+        class:list={['page-zoom-image', { 'page-zoom-line': color != null }]}
         loading="lazy"
         quality={ART_IMAGE_QUALITY_PERCENT}
         src={line}
       />
-      <Image
-        alt={title}
-        class="zoom-image zoom-color"
-        loading="lazy"
-        quality={ART_IMAGE_QUALITY_PERCENT}
-        src={color}
-      />
+      {color != null && (
+        <Image
+          alt={title}
+          class="page-zoom-image page-zoom-color"
+          loading="lazy"
+          quality={ART_IMAGE_QUALITY_PERCENT}
+          src={color}
+        />
+      )}
     </div>
-    <p class="zoom-note">{copy.text.zoomNote}</p>
+    <p class="page-zoom-note">{copy.text.zoomNote}</p>
   </div>
 </Dialog>
 <script>
@@ -72,6 +81,52 @@ const titleId = `${dialogId}-title`;
     cursor: zoom-in;
     inset: 0;
     position: absolute;
+    transition: transform 0.15s var(--ease-standard);
+  }
+
+  .page-zoom-art {
+    background-color: var(--book-paper-background);
+    border-block: 0.0625rem solid var(--line);
+    display: grid;
+    place-items: center;
+    position: relative;
+    width: 100%;
+  }
+
+  .page-zoom-body {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 2rem);
+  }
+
+  .page-zoom-body-page {
+    width: min(36rem, calc(100vw - 2rem), calc((100dvh - 11rem) * 3 / 4));
+  }
+
+  .page-zoom-body-page .page-zoom-art {
+    aspect-ratio: 3 / 4;
+  }
+
+  .page-zoom-body-sample {
+    width: min(36rem, calc(100vw - 2rem), calc((100dvh - 11rem) * 4 / 5));
+  }
+
+  .page-zoom-body-sample .page-zoom-art {
+    aspect-ratio: 4 / 5;
+  }
+
+  .page-zoom-color {
+    display: var(--color-page-display);
+  }
+
+  .page-zoom-header {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding: 1rem 1rem 0.75rem 1.25rem;
+    position: relative;
+    z-index: 1;
   }
 
   .page-zoom-hint {
@@ -94,8 +149,57 @@ const titleId = `${dialogId}-title`;
     white-space: nowrap;
   }
 
+  .page-zoom-image {
+    height: 100%;
+    inset: 0;
+    object-fit: contain;
+    position: absolute;
+    width: 100%;
+  }
+
+  .page-zoom-line {
+    display: var(--line-page-display);
+  }
+
+  .page-zoom-loading {
+    color: var(--text-soft);
+    font-size: 0.875rem;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: page-zoom-pulse 1.2s var(--ease-standard) infinite alternate;
+    }
+  }
+
+  .page-zoom-note {
+    color: var(--text-soft);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    padding: 0.75rem 1.25rem 1.25rem;
+    text-align: center;
+  }
+
+  .page-zoom-title {
+    color: var(--book-ink);
+    font-family: var(--font-festive);
+    font-size: 1.0625rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .page-zoom:active {
+    transform: translateY(0.1875rem);
+  }
+
   .page-zoom:focus-visible .page-zoom-hint {
     opacity: 1;
+  }
+
+  .page-zoom:hover:not(:active) {
+    @media (hover: hover) {
+      transform: translateY(-0.125rem);
+    }
   }
 
   .page-zoom:hover:not(:focus-visible) .page-zoom-hint {
@@ -112,56 +216,9 @@ const titleId = `${dialogId}-title`;
     opacity: 0;
   }
 
-  .zoom-art {
-    display: flex;
-    justify-content: center;
-    min-height: 0;
-  }
-
-  .zoom-body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    max-height: calc(100dvh - 2rem);
-    padding: 1rem 1.25rem 1.25rem;
-  }
-
-  .zoom-header {
-    align-items: center;
-    display: flex;
-    gap: 1rem;
-    justify-content: space-between;
-  }
-
-  .zoom-image {
-    height: auto;
-    max-height: calc(100dvh - 10rem);
-    object-fit: contain;
-    width: 100%;
-  }
-
-  .zoom-note {
-    color: var(--text-soft);
-    font-size: 0.8125rem;
-    line-height: 1.5;
-    text-align: center;
-  }
-
-  .zoom-title {
-    color: var(--text);
-    font-family: var(--font-festive);
-    font-size: 1.25rem;
-  }
-
-  :global([data-mode='color']) .zoom-color {
-    display: block;
-  }
-
-  :global([data-mode='color']) .zoom-line {
-    display: none;
-  }
-
-  :global([data-mode='line']) .zoom-color {
-    display: none;
+  @keyframes page-zoom-pulse {
+    from {
+      opacity: 0.45;
+    }
   }
 </style>

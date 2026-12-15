@@ -18,7 +18,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 2mm 2.4mm;
-  margin-top: 3mm;
+  justify-content: center;
+  margin-bottom: 3mm;
 }
 
 .legend-dot {

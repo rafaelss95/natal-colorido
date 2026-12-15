@@ -1,5 +1,6 @@
 .store {
-  --gold-on-pine: #e8b54d;
+  --cocoa: #2e221c;
+  --cover-ground: color-mix(in srgb, var(--snow) 12%, var(--pine));
   --hover-background: color-mix(in oklab, var(--pine-soft) 50%, var(--card-background));
   --paint-beige: #e8c497;
   --paint-black: #2d3540;
@@ -18,10 +19,14 @@
   --paint-purple: #8e5cc9;
   --paint-red: #e3262d;
   --paint-yellow: #f7c42a;
+  --sample-paper-background: #fff;
   --scrollbar-thumb: color-mix(in oklab, var(--text) 30%, transparent);
   --scrollbar-thumb-hover: color-mix(in oklab, var(--text) 55%, transparent);
   --selected-background: var(--pine-soft);
   --snow: #fcf6ec;
+  --star: #ffb92a;
+  --tooltip-on-light-background: var(--cocoa);
+  --tooltip-on-light-text: var(--snow);
 }
 
 .store[data-theme="dark"] {
@@ -36,16 +41,16 @@
   --cranberry-ink: #ef7a86;
   --gold: #e8b54d;
   --gold-ink: #e8b54d;
-  --line: #24342d;
+  --line: #33493f;
+  --moon-icon-display: none;
+  --navigation-hover-line: color-mix(in oklab, var(--cranberry-ink) 60%, transparent);
   --page-photo-filter: brightness(0.8);
-  --pending-background: rgb(251 191 36 / 10%);
-  --pending-border: rgb(251 191 36 / 70%);
-  --pending-text: #fde68a;
   --pine: #1d4a38;
   --pine-dark: #0b1612;
   --pine-ink: #a7d7bb;
   --pine-soft: #1f3a2f;
   --stage-background: #0f1c17;
+  --sun-icon-display: block;
   --swatch-ring: #5f7a6c;
   --text: #edf3ee;
   --text-soft: #b3c6ba;
@@ -62,20 +67,28 @@
   --cranberry: #b3313e;
   --cranberry-dark: #922431;
   --cranberry-ink: #b3313e;
-  --gold: #d9a23f;
+  --gold: #e8b54d;
   --gold-ink: #8a6417;
   --line: #f1e4cf;
+  --moon-icon-display: block;
+  --navigation-hover-line: color-mix(in oklab, var(--cranberry) 40%, transparent);
   --page-photo-filter: none;
-  --pending-background: #fffbeb;
-  --pending-border: #f59e0b;
-  --pending-text: #78350f;
   --pine: #1f4a39;
   --pine-dark: #15362a;
   --pine-ink: #1f4a39;
   --pine-soft: #e3eee7;
   --stage-background: var(--pine);
+  --sun-icon-display: none;
   --swatch-ring: #d6c4a6;
   --text: #2e221c;
   --text-soft: #6b5a4f;
   color-scheme: light;
+}
+
+html:has(> body > .store[data-theme="dark"]) {
+  --base-background: #101a16;
+}
+
+html:has(> body > .store[data-theme="light"]) {
+  --base-background: #fcf6ec;
 }

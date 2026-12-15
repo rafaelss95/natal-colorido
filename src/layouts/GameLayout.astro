@@ -1,11 +1,19 @@
 ---
 import CookieBanner from '#components/CookieBanner.astro';
-import SiteHeader from '#components/SiteHeader.astro';
+import Header from '#components/Header.astro';
 import SkipLink from '#components/SkipLink.astro';
 import ThemeToggle from '#components/ThemeToggle.astro';
 import BaseLayout from '#layouts/BaseLayout.astro';
+import GameDrawings from '#sections/GameDrawings.astro';
+import GamePainting from '#sections/GamePainting.astro';
+import { CookieBannerPlacement } from '#source/cookie-banner-placement';
 import { copy } from '#source/copy';
-import { GAME_PATH } from '#source/game-drawings';
+import { GAME_PATH, gameDrawings } from '#source/game-drawings';
+
+const { openDrawingId = null } = Astro.props;
+const openDrawing = gameDrawings.find(({ id }) => id === openDrawingId) ?? null;
+
+type Props = { openDrawingId?: string };
 ---
 <BaseLayout
   description={copy.text.gameDescription}
@@ -13,22 +21,50 @@ import { GAME_PATH } from '#source/game-drawings';
 >
   <meta content="noindex, nofollow" name="robots" slot="head" />
   <SkipLink />
-  <SiteHeader logoHref={GAME_PATH}>
-    <ThemeToggle />
-  </SiteHeader>
-  <main class="game-main" id="content" tabindex="-1">
-    <slot />
-  </main>
-  <CookieBanner />
+  <div
+    class="game-layout-shell"
+    data-painting={openDrawing == null ? undefined : ''}
+    data-part="game-shell"
+  >
+    <Header logoHref={GAME_PATH}>
+      <ThemeToggle />
+    </Header>
+    <main class="game-layout-main" id="content" tabindex="-1">
+      <GameDrawings isHidden={openDrawing != null} />
+      <GamePainting openTitle={openDrawing?.title ?? null} />
+    </main>
+  </div>
+  <CookieBanner placement={CookieBannerPlacement.GAME} />
 </BaseLayout>
 <script>
   import '#scripts/game';
 </script>
 <style>
-  .game-main {
+  .game-layout-main {
     display: flex;
     flex: 1 1 0%;
     flex-direction: column;
     min-height: 0;
+  }
+
+  .game-layout-shell {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    min-height: 0;
+    position: relative;
+  }
+
+  .game-layout-shell[data-painting] {
+    @media (--desktop-screen) and (--card-layout) {
+      --header-background: transparent;
+      --header-layer: 1;
+      --header-line: transparent;
+      --header-position: absolute;
+    }
+
+    @media (--side-layout) {
+      --header-display: none;
+    }
   }
 </style>

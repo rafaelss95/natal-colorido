@@ -8,7 +8,7 @@ import {
   isMetaPixelEnabled,
   metaPixelEnvironmentFrom,
   metaPixelIdentifier,
-  metaPixelPageViewScript,
+  metaPixelScript,
 } from '#source/meta-pixel';
 
 const sampleIdentifier = '123456789012345';
@@ -30,7 +30,7 @@ test('the page view script reads a numeric id and ignores anything else', () => 
   expect(metaPixelIdentifier('')).toBeNull();
   expect(metaPixelIdentifier('not-a-number')).toBeNull();
   expect(metaPixelIdentifier(sampleIdentifier)).toBe(sampleIdentifier);
-  const script = metaPixelPageViewScript(sampleIdentifier);
+  const script = metaPixelScript(sampleIdentifier);
   const startCommand = ['in', 'it'].join('');
   expect(script).toContain(sampleIdentifier);
   expect(script).toContain('PageView');
@@ -42,4 +42,27 @@ test('the page view script reads a numeric id and ignores anything else', () => 
   expect(script).toContain(CookieChoice.ACCEPTED);
   expect(script).toContain(cookieAcceptedEventName);
   expect(script).not.toContain(CookieChoice.REFUSED);
+});
+
+test('the store events go out only after the pixel starts and carry the product', () => {
+  const script = metaPixelScript(sampleIdentifier);
+  const startIndex = script.indexOf('const start = ');
+  expect(startIndex).toBeGreaterThan(-1);
+  expect(script.indexOf('trackStore();', startIndex)).toBeGreaterThan(startIndex);
+  expect(script.match(/trackStore\(\);/gu)).toHaveLength(1);
+  for (const eventName of [
+    'BuyButtonClick',
+    'OpenSample',
+    'ViewContent',
+    'ViewOffer',
+    'ViewSamples',
+  ] as const) {
+    expect(script).toContain(`'${eventName}'`);
+  }
+  expect(script).toContain('"content_ids":["natal-colorido"]');
+  expect(script).toContain('"currency":"BRL"');
+  expect(script).toContain('14.97');
+  expect(script).toContain('29.9');
+  expect(script).toContain('dataset.checkoutLocation');
+  expect(script).not.toContain("'InitiateCheckout'");
 });

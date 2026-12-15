@@ -1,4 +1,5 @@
 import { copy } from '#source/copy';
+import { slug } from '#source/slug';
 
 export enum DrawingLevel {
   DETAILED = 'detailed',
@@ -70,3 +71,5 @@ export const gameDrawings = [
     title: copy.text.drawingSnowflakeMandala,
   },
 ] as const;
+
+export const drawingRoutes = gameDrawings.map(({ id, title }) => ({ id, slug: slug(title) }));

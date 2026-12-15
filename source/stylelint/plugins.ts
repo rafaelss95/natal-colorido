@@ -3,6 +3,7 @@ import type { Plugin, PostcssResult, Rule } from 'stylelint';
 import { relative } from 'node:path';
 import stylelint from 'stylelint';
 import { breakpointProblems } from '#source/checks/breakpoint-rules';
+import { componentClassProblems } from '#source/checks/component-class-rules';
 import { customPropertyOrderProblems, propertyOrderProblems } from '#source/checks/css-order-rules';
 import { overrideProblems } from '#source/checks/css-override-rules';
 import { cssProblems } from '#source/checks/css-rules';
@@ -18,6 +19,7 @@ const RULE_DOCUMENTATION_URL =
   'https://github.com/rafaelss95/natal-colorido/blob/main/docs/coding-standards.md#style-sheets';
 const styleChecks = [
   { check: breakpointProblems, name: 'breakpoint' },
+  { check: componentClassProblems, name: 'component-class' },
   { check: customPropertyOrderProblems, name: 'custom-property-order' },
   { check: cssDepthProblems, name: 'depth' },
   { check: globalProblems, name: 'global-escape' },

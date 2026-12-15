@@ -54,6 +54,7 @@ const responsiveImage =
 
   .drawing-art-color {
     inset: 0;
+    opacity: var(--color-page-opacity);
     position: absolute;
     transition: opacity 0.5s var(--ease-out);
   }
@@ -65,13 +66,5 @@ const responsiveImage =
     object-fit: contain;
     position: absolute;
     width: 100%;
-  }
-
-  :global([data-mode='color']) .drawing-art-color {
-    opacity: 1;
-  }
-
-  :global([data-mode='line']) .drawing-art-color {
-    opacity: 0;
   }
 </style>

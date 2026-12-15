@@ -1,0 +1,57 @@
+---
+import BuyButton from '#components/BuyButton.astro';
+import { ButtonVariant } from '#source/button-variant';
+import { CheckoutLocation } from '#source/checkout-location';
+import { copy } from '#source/copy';
+
+type Props = { shouldWaitForHero?: boolean };
+
+const { shouldWaitForHero = false } = Astro.props;
+const checkoutLocation = CheckoutLocation.MOBILE_BAR;
+---
+<aside
+  aria-label={copy.text.mobileBarLabel}
+  class="mobile-bar"
+  data-checkout-location={checkoutLocation}
+  data-part="mobile-bar"
+  hidden={shouldWaitForHero ? true : undefined}
+>
+  <BuyButton variant={ButtonVariant.BAR} />
+</aside>
+<script>
+  import '#scripts/mobile-bar';
+</script>
+<style>
+  .mobile-bar {
+    box-shadow: 0 -0.5rem 1.5rem -0.75rem rgb(46 34 28 / 25%);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 30;
+
+    @media (--tablet-screen) {
+      display: none;
+    }
+  }
+
+  .mobile-bar:not([data-state='leaving']) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mobile-bar-in 0.3s var(--ease-out);
+    }
+  }
+
+  .mobile-bar[data-state='leaving'] {
+    animation: mobile-bar-out 0.2s var(--ease-standard) forwards;
+  }
+
+  @keyframes mobile-bar-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes mobile-bar-out {
+    to {
+      transform: translateY(100%);
+    }
+  }
+</style>

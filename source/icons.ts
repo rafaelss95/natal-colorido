@@ -1,3 +1,8 @@
+export enum IconFill {
+  OUTLINE = 'outline',
+  SOLID = 'solid',
+}
+
 export enum IconSize {
   EXTRA_LARGE = 20,
   EXTRA_SMALL = 12,
@@ -8,4 +13,4 @@ export enum IconSize {
 
 export type IconComponent = (props: IconProps) => unknown;
 
-export type IconProps = { size?: IconSize; strokeWidth?: number };
+export type IconProps = { fill?: IconFill; size?: IconSize; strokeWidth?: number };

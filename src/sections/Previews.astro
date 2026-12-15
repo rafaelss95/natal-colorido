@@ -2,36 +2,50 @@
 import { sampleImages } from '#assets/page-images';
 import BuyButton from '#components/BuyButton.astro';
 import DrawingCard from '#components/DrawingCard.astro';
+import DrawingMeta from '#components/DrawingMeta.astro';
 import PageZoom from '#components/PageZoom.astro';
-import PhaseText from '#components/PhaseText.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import SegmentedControl from '#components/SegmentedControl.astro';
-import {
-  SAMPLE_PHOTO_SIZES,
-  SAMPLE_PHOTO_WIDTHS_IN_PIXELS,
-} from '#source/art-image';
+import { samplePhotoSizing } from '#source/art-image';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
+import { checkoutLink } from '#source/checkout-link';
+import { CheckoutLocation } from '#source/checkout-location';
 import { copy, formatCopyText } from '#source/copy';
 import { ebook, samplePages } from '#source/ebook';
-import { phaseTexts } from '#source/price-phase';
+import { DrawingLevel, gameDrawings } from '#source/game-drawings';
+import { PageShape } from '#source/page-shape';
 import {
   SegmentedControlRole,
   SegmentedControlSize,
   SegmentedControlWidth,
 } from '#source/segmented-control';
+import { BuyButtonElement } from '#source/buy-button-element';
+import { BuyButtonPlacement } from '#source/buy-button-placement';
 
-const drawingCount = ebook.drawingCount ?? samplePages.length;
+const drawingCount = ebook.drawingCount;
+const levelLabels = {
+  [DrawingLevel.DETAILED]: copy.text.drawingLevelDetailed,
+  [DrawingLevel.SIMPLE]: copy.text.drawingLevelSimple,
+} satisfies Record<DrawingLevel, string>;
+const samples = samplePages.map(({ image, title }) => ({
+  image,
+  level:
+    gameDrawings.find(({ id }) => id === image)?.level ?? DrawingLevel.SIMPLE,
+  title,
+}));
 const previewModes = [
   { label: copy.text.previewLineTab, mode: 'line' },
   { label: copy.text.previewColorTab, mode: 'color' },
 ] as const;
-const samplePhotoSizing = {
-  sizes: SAMPLE_PHOTO_SIZES,
-  widths: SAMPLE_PHOTO_WIDTHS_IN_PIXELS,
-};
+const checkoutLocation = CheckoutLocation.PREVIEWS;
 ---
-<section class="section section-tint" data-part="previews" id="desenhos">
+<section
+  class="section section-tint"
+  data-checkout-location={checkoutLocation}
+  data-part="previews"
+  id="desenhos"
+>
   <div class="container section-stack">
     <SectionHeading
       shouldReveal
@@ -40,8 +54,8 @@ const samplePhotoSizing = {
     >
       {copy.text.previewsText}
     </SectionHeading>
-    <div class="preview-gallery" data-mode="line" data-part="preview-gallery">
-      <div class="preview-toolbar">
+    <div class="previews-gallery" data-mode="line" data-part="preview-gallery">
+      <div class="previews-toolbar">
         <SegmentedControl
           label={copy.text.previewModeLabel}
           modes={previewModes}
@@ -52,9 +66,9 @@ const samplePhotoSizing = {
           width={SegmentedControlWidth.FULL_ON_PHONE}
         />
       </div>
-      <ul class="sample-grid">
-        {samplePages.map((page) => (
-          <li class="sample-item" data-part="sample-card">
+      <ul class="previews-sample-grid">
+        {samples.map((page) => (
+          <li class="previews-sample-item" data-part="sample-card">
             <DrawingCard
               caption={page.title}
               colorImage={sampleImages[page.image].color}
@@ -65,31 +79,47 @@ const samplePhotoSizing = {
                 color={sampleImages[page.image].color}
                 line={sampleImages[page.image].line}
                 name={page.image}
+                shape={PageShape.SAMPLE}
                 title={page.title}
+              />
+              <DrawingMeta
+                level={page.level}
+                slot="details"
+                text={levelLabels[page.level]}
               />
             </DrawingCard>
           </li>
         ))}
-        <li class="hover-lift sample-more">
-          <div class="sample-more-body">
-            <p class="sample-more-count">
-              {formatCopyText(copy.text.samplesMoreCount, {
-                count: drawingCount - samplePages.length,
-              })}
-            </p>
-            <p class="sample-more-text">{copy.text.samplesMoreText}</p>
-            <p class="sample-more-detail">{copy.text.samplesMoreDetail}</p>
-            <p class="sample-more-price">
-              {copy.text.samplesMorePriceLead}{' '}
-              <span class="nowrap">
-                <PhaseText texts={phaseTexts.price} />
-              </span>
-            </p>
-          </div>
-          <BuyButton variant={ButtonVariant.COMPACT} width={ButtonWidth.FULL} />
+        <li>
+          <a
+            class="hover-lift previews-sample-more"
+            data-part="buy-button"
+            href={checkoutLink()}
+          >
+            <div class="previews-sample-more-body">
+              <p class="previews-sample-more-count">
+                {formatCopyText(copy.text.samplesMoreCount, {
+                  count: drawingCount - samplePages.length,
+                })}
+              </p>
+              <p class="previews-sample-more-text">
+                {copy.text.samplesMoreText}
+              </p>
+              <p class="previews-sample-more-detail">
+                {copy.text.samplesMoreDetail}
+              </p>
+            </div>
+            <BuyButton
+              element={BuyButtonElement.FACE}
+              hasPrice
+              placement={BuyButtonPlacement.CARD_EDGE}
+              variant={ButtonVariant.COMPACT}
+              width={ButtonWidth.FULL}
+            />
+          </a>
         </li>
       </ul>
-      <p class="sample-note">
+      <p class="previews-sample-note">
         {formatCopyText(copy.text.sampleNote, {
           drawingCount,
           sampleCount: samplePages.length,
@@ -102,20 +132,25 @@ const samplePhotoSizing = {
   import '#scripts/preview-mode';
 </script>
 <style>
-  .preview-gallery {
+  .previews-gallery {
     display: flex;
     flex-direction: column;
     gap: 1rem;
   }
 
-  .preview-toolbar {
-    align-items: center;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
+  .previews-gallery[data-mode='color'] {
+    --color-page-display: block;
+    --color-page-opacity: 1;
+    --line-page-display: none;
   }
 
-  .sample-grid {
+  .previews-gallery[data-mode='line'] {
+    --color-page-display: none;
+    --color-page-opacity: 0;
+    --line-page-display: block;
+  }
+
+  .previews-sample-grid {
     display: grid;
 
     @media (--below-laptop-screen) {
@@ -129,33 +164,36 @@ const samplePhotoSizing = {
     }
   }
 
-  .sample-item {
+  .previews-sample-item {
     display: grid;
   }
 
-  .sample-more {
+  .previews-sample-more {
+    --buy-flush-radius: 1.25rem;
     --card-shadow:
       0 0 0 0.0625rem var(--line), 0 0.75rem 1.5rem -1rem rgb(46 34 28 / 35%);
     background-color: var(--pine);
-    border-radius: 1.25rem;
+    border-radius: var(--buy-flush-radius);
+    color: inherit;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 0.75rem;
+    height: 100%;
+    overflow: hidden;
     text-align: center;
+    text-decoration: none;
   }
 
-  .sample-more-body {
+  .previews-sample-more-body {
     align-items: center;
+    aspect-ratio: 4 / 5;
     display: flex;
-    flex: 1;
     flex-direction: column;
     gap: 0.5rem;
     justify-content: center;
-    padding-top: 0.5rem;
+    padding: 1.25rem 0.75rem;
   }
 
-  .sample-more-count {
+  .previews-sample-more-count {
     color: var(--snow);
     font-family: var(--font-festive);
     font-size: 3rem;
@@ -163,7 +201,7 @@ const samplePhotoSizing = {
     line-height: 1;
   }
 
-  .sample-more-detail {
+  .previews-sample-more-detail {
     color: color-mix(in oklab, var(--snow) 75%, transparent);
     font-size: 0.8125rem;
     line-height: 1.4;
@@ -177,22 +215,23 @@ const samplePhotoSizing = {
     }
   }
 
-  .sample-more-price {
-    color: color-mix(in oklab, var(--gold) 70%, var(--snow));
-    font-size: 0.9375rem;
-    font-weight: 700;
-  }
-
-  .sample-more-text {
+  .previews-sample-more-text {
     color: color-mix(in oklab, var(--snow) 85%, transparent);
     font-size: 0.9375rem;
     line-height: 1.4;
   }
 
-  .sample-note {
+  .previews-sample-note {
     color: var(--text-soft);
     font-size: 0.875rem;
     line-height: 1.5;
     text-align: center;
+  }
+
+  .previews-toolbar {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
   }
 </style>

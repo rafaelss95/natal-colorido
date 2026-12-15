@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { CHECKOUT_URL } from '#source/checkout-link';
 import { copy, formatCopyText } from '#source/copy';
 import { gameDrawings } from '#source/game-drawings';
-import { Shortcut } from '#source/typed-shortcut';
+import { Shortcut, shortcutWord } from '#source/typed-shortcut';
 import { accessibilityViolations } from '#tests/browser/accessibility-steps';
 import {
   SETTLED_VISIT_IN_MILLISECONDS,
@@ -70,7 +70,7 @@ test('a visitor who just arrived is not interrupted', async ({ page }) => {
 test('a visitor who already went to checkout is not interrupted', async ({ page }) => {
   await openPage(page);
   await page.route(
-    (url) => CHECKOUT_URL != null && url.href.startsWith(CHECKOUT_URL),
+    (url) => url.href.startsWith(CHECKOUT_URL),
     (route) => route.fulfill({ status: 204 }),
   );
   await page.getByRole('link', { name: copy.text.buyShortTitle }).first().click();
@@ -92,7 +92,7 @@ test('typing the offer shortcut opens the exit offer at once without marking it 
   page,
 }) => {
   await page.goto('/');
-  await page.keyboard.type(Shortcut.EXIT_OFFER);
+  await page.keyboard.type(shortcutWord(Shortcut.EXIT_OFFER));
   const offer = page.getByRole('dialog', { name: offerTitle });
   await expect(offer).toBeVisible();
   await offer.getByRole('button', { name: copy.text.exitOfferCloseLabel }).click();

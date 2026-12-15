@@ -1,5 +1,5 @@
 ---
-import type { DialogSize } from '#source/dialog-size';
+import { DialogSize } from '#source/dialog-size';
 
 type Props = {
   'aria-labelledby': string;
@@ -9,10 +9,16 @@ type Props = {
 };
 
 const { 'aria-labelledby': titleId, id, part, size } = Astro.props;
+const sizeClasses = {
+  [DialogSize.FIT]: 'dialog-fit',
+  [DialogSize.LARGE]: 'dialog-large',
+  [DialogSize.MEDIUM]: 'dialog-medium',
+  [DialogSize.SMALL]: 'dialog-small',
+} satisfies Record<DialogSize, string>;
 ---
 <dialog
   aria-labelledby={titleId}
-  class:list={['dialog', `dialog-${size}`]}
+  class:list={['dialog', sizeClasses[size]]}
   data-part={part}
   id={id}
   tabindex="-1"
@@ -33,8 +39,12 @@ const { 'aria-labelledby': titleId, id, part, size } = Astro.props;
     translate: -50% -50%;
   }
 
+  .dialog-fit {
+    width: fit-content;
+  }
+
   .dialog-large {
-    width: 47rem;
+    width: 48rem;
   }
 
   .dialog-medium {
@@ -55,7 +65,7 @@ const { 'aria-labelledby': titleId, id, part, size } = Astro.props;
 
   .dialog[open] {
     @media (prefers-reduced-motion: no-preference) {
-      animation: dialog-in 0.25s var(--ease-out);
+      animation: dialog-in 0.45s var(--ease-spring);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -63,10 +73,15 @@ const { 'aria-labelledby': titleId, id, part, size } = Astro.props;
     }
   }
 
+  .dialog[open]::backdrop {
+    animation: fade-in 0.3s var(--ease-out);
+  }
+
   @keyframes dialog-in {
     from {
       opacity: 0;
-      scale: 0.96;
+      scale: 0.92;
+      transform: translateY(1.5rem);
     }
   }
 </style>

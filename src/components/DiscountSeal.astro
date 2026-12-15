@@ -5,26 +5,15 @@ import { discountPercentNumber, offerPhases } from '#source/price-phase';
 ---
 <PhaseContent phases={offerPhases}>
   <span class="discount-seal">
-    <span class="discount-percent">
+    <span class="discount-seal-percent">
       {formatCopyText(copy.text.discountPercent, {
         percent: discountPercentNumber,
       })}
     </span>
-    <span class="discount-off">{copy.text.discountOff}</span>
+    <span class="discount-seal-off">{copy.text.discountOff}</span>
   </span>
 </PhaseContent>
 <style>
-  .discount-off {
-    font-size: 0.6875rem;
-    letter-spacing: 0.0625rem;
-  }
-
-  .discount-percent {
-    font-family: var(--font-festive);
-    font-size: 1.375rem;
-    letter-spacing: -0.03125rem;
-  }
-
   .discount-seal {
     align-items: center;
     background-color: var(--gold);
@@ -40,20 +29,43 @@ import { discountPercentNumber, offerPhases } from '#source/price-phase';
     justify-content: center;
     line-height: 1;
     position: absolute;
+    right: var(--discount-seal-inset, 1rem);
     rotate: 12deg;
+    top: var(--discount-seal-inset, 1rem);
 
     @media (--phone-screen) {
-      height: 4rem;
-      right: -0.5rem;
-      top: -0.75rem;
-      width: 4rem;
+      height: 3.5rem;
+      width: 3.5rem;
     }
 
     @media (--tablet-screen) {
       height: 4.5rem;
-      right: -0.75rem;
-      top: -1rem;
       width: 4.5rem;
+    }
+  }
+
+  .discount-seal-off {
+    letter-spacing: 0.0625rem;
+
+    @media (--phone-screen) {
+      font-size: 0.5625rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 0.6875rem;
+    }
+  }
+
+  .discount-seal-percent {
+    font-family: var(--font-festive);
+    letter-spacing: -0.03125rem;
+
+    @media (--phone-screen) {
+      font-size: 1.125rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 1.375rem;
     }
   }
 </style>

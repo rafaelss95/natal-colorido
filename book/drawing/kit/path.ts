@@ -45,7 +45,7 @@ export function lens(options: LensOptions): LensShape {
   const unitY = Math.sin(radians);
   const normalX = -unitY;
   const normalY = unitX;
-  const tip: Point = [
+  const apex: Point = [
     centerX + (unitX * length) / HALVING_DIVISOR,
     centerY + (unitY * length) / HALVING_DIVISOR,
   ];
@@ -55,8 +55,8 @@ export function lens(options: LensOptions): LensShape {
   ];
   const sideOne: Point = [centerX + normalX * width, centerY + normalY * width];
   const sideTwo: Point = [centerX - normalX * width, centerY - normalY * width];
-  const path = `M${pair(base)}Q${pair(sideOne)} ${pair(tip)}Q${pair(sideTwo)} ${pair(base)}Z`;
-  return { base, path, tip };
+  const path = `M${pair(base)}Q${pair(sideOne)} ${pair(apex)}Q${pair(sideTwo)} ${pair(base)}Z`;
+  return { apex, base, path };
 }
 
 export function polygon(points: ReadonlyArray<Point>): string {
@@ -182,7 +182,7 @@ export type LensOptions = {
   width: number;
 };
 
-export type LensShape = { base: Point; path: string; tip: Point };
+export type LensShape = { apex: Point; base: Point; path: string };
 
 export type Point = readonly [number, number];
 

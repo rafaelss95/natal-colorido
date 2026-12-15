@@ -1,20 +1,9 @@
 ---
-import type { FeatureCardLayout } from '#source/feature-card-layout';
+type Props = { text: string; title: string };
 
-type Props = { layout: FeatureCardLayout; text: string; title: string };
-
-const { layout, text, title } = Astro.props;
+const { text, title } = Astro.props;
 ---
-<li
-  class:list={[
-    'feature-card',
-    `feature-card-${layout}`,
-    'hover-group',
-    'hover-lift',
-    'reveal',
-  ]}
-  data-part="feature-card"
->
+<li class="feature-card hover-group hover-lift reveal" data-part="feature-card">
   <slot name="visual" />
   <div class="feature-card-body">
     <p class="feature-card-title">{title}</p>
@@ -27,6 +16,8 @@ const { layout, text, title } = Astro.props;
     --card-shadow: 0 0 0 0.0625rem var(--line);
     background-color: var(--card-background);
     border-radius: 1rem;
+    display: flex;
+    gap: 1rem;
     padding: 1.25rem;
   }
 
@@ -34,26 +25,6 @@ const { layout, text, title } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-  }
-
-  .feature-card-column {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    position: relative;
-  }
-
-  .feature-card-column .feature-card-body {
-    flex-grow: 1;
-  }
-
-  .feature-card-column .feature-card-text {
-    min-height: 2lh;
-  }
-
-  .feature-card-row {
-    display: flex;
-    gap: 1rem;
   }
 
   .feature-card-text {

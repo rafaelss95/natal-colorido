@@ -18,7 +18,7 @@ test.use({ reducedMotion: 'reduce' });
 
 test('a drawing card looks the same on the store and in the game', async ({ page }) => {
   await page.goto('/');
-  const storeCard = page.locator('[data-part="sample-card"] > *').first();
+  const storeCard = page.locator('[data-part="sample-card"] > :not(script)').first();
   const [firstSample] = samplePages;
   const storeCaption = storeCard
     .getByText(firstSample.title, { exact: true })
@@ -40,7 +40,7 @@ test('a hovered drawing card in the game keeps the store look without a colored 
   page,
 }) => {
   await page.goto('/');
-  const storeCard = page.locator('[data-part="sample-card"] > *').first();
+  const storeCard = page.locator('[data-part="sample-card"] > :not(script)').first();
   await storeCard.hover();
   const hoveredShadow = await settledStyle(storeCard, 'box-shadow');
   const hoveredLook = await computedStyles(storeCard, cardProperties);

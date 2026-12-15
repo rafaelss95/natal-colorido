@@ -1,14 +1,6 @@
 .container {
   margin-inline: auto;
-  max-width: 72rem;
-
-  @media (--phone-screen) {
-    padding-inline: 1rem;
-  }
-
-  @media (--tablet-screen) {
-    padding-inline: 1.5rem;
-  }
+  width: min(100% - 2 * var(--page-gutter), 69rem);
 }
 
 .page-scroller {
@@ -54,10 +46,12 @@
 
 :root {
   @media (--phone-screen) {
-    --footer-height: 9.5rem;
+    --footer-height: 12.5rem;
+    --page-gutter: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
   }
 
   @media (--tablet-screen) {
     --footer-height: 6rem;
+    --page-gutter: max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
   }
 }

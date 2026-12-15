@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
+import { offerPriceText, regularPriceText } from '#source/price-phase';
 
 async function openOn(page: Page, time: string): Promise<void> {
   await page.clock.install({ time: new Date(time) });
@@ -40,9 +41,9 @@ test('from December 25 the page shows the regular price only', async ({ page }) 
     page.getByText(copy.text.priceNote, { exact: true }).filter({ visible: true }),
   ).toHaveCount(0);
   await expect(
-    page.getByText(copy.text.price, { exact: true }).filter({ visible: true }),
+    page.getByText(offerPriceText, { exact: true }).filter({ visible: true }),
   ).toHaveCount(0);
   await expect(
-    page.getByText(copy.text.compareAtPrice, { exact: true }).filter({ visible: true }).first(),
+    page.getByText(regularPriceText, { exact: true }).filter({ visible: true }).first(),
   ).toBeVisible();
 });

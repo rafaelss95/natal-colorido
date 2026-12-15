@@ -1,44 +1,46 @@
 ---
-import BuyButton from '#components/BuyButton.astro';
 import CookieBanner from '#components/CookieBanner.astro';
 import ExitOffer from '#components/ExitOffer.astro';
+import Footer from '#components/Footer.astro';
+import Header from '#components/Header.astro';
+import MobileBar from '#components/MobileBar.astro';
 import PageScrollIndicator from '#components/PageScrollIndicator.astro';
-import SiteFooter from '#components/SiteFooter.astro';
-import SiteHeader from '#components/SiteHeader.astro';
 import SkipLink from '#components/SkipLink.astro';
-import ThemeToggle from '#components/ThemeToggle.astro';
+import StoreNavigation from '#components/StoreNavigation.astro';
 import BaseLayout from '#layouts/BaseLayout.astro';
-import { ButtonVariant } from '#source/button-variant';
+import { CookieBannerPlacement } from '#source/cookie-banner-placement';
 import { copy } from '#source/copy';
 import { inlineScripts, scriptHash } from '#source/inline-scripts';
 import {
   isMetaPixelEnabled,
   metaPixelEnvironmentFrom,
   metaPixelIdentifier,
-  metaPixelPageViewScript,
+  metaPixelScript,
 } from '#source/meta-pixel';
 import { pricePhaseOn } from '#source/price-phase';
 import { sessionReplay, sessionReplayOptions } from '#source/session-replay';
+import { StorePage } from '#source/store-page';
 import { siteAddress } from '#source/site-address';
 import { isProductionBuild, productionUrl } from '#source/site-url';
 import { productStructuredData } from '#source/structured-data';
 
-type Props = { description?: string; hasProductData?: boolean; title?: string };
+type Props = { description?: string; page: StorePage; title?: string };
 
 const SHARE_IMAGE_HEIGHT_IN_PIXELS = 630;
 const SHARE_IMAGE_WIDTH_IN_PIXELS = 1200;
 const {
   description = copy.text.metaDescription,
-  hasProductData = false,
+  page,
   title = copy.text.pageTitle,
 } = Astro.props;
+const isHome = page === StorePage.HOME;
 const isProduction = isProductionBuild(siteAddress);
 const metaPixelEnvironment = metaPixelEnvironmentFrom(process.env);
 const pixelIdentifier = isMetaPixelEnabled(metaPixelEnvironment.flag)
   ? metaPixelIdentifier(metaPixelEnvironment.identifier)
   : null;
 const pixelScript =
-  pixelIdentifier == null ? null : metaPixelPageViewScript(pixelIdentifier);
+  pixelIdentifier == null ? null : metaPixelScript(pixelIdentifier);
 const replayOptions = sessionReplayOptions(sessionReplay, isProduction);
 const canonicalUrl = new URL(Astro.url.pathname, productionUrl(siteAddress))
   .href;
@@ -52,31 +54,13 @@ const inlineScriptHashes = await Promise.all(
 for (const hash of inlineScriptHashes) {
   Astro.csp?.insertScriptHash(hash);
 }
-const productData = hasProductData
+const productData = isHome
   ? productStructuredData({
       imageUrl: new URL('/share-image.jpg', productionUrl(siteAddress)).href,
       now: new Date(),
       pageUrl: canonicalUrl,
     })
   : null;
-const navigationItems = [
-  {
-    href: '/#desenhos',
-    label: copy.text.navigationDrawings,
-    section: 'desenhos',
-  },
-  {
-    href: '/#como-funciona',
-    label: copy.text.navigationHowItWorks,
-    section: 'como-funciona',
-  },
-  { href: '/#livro', label: copy.text.navigationBook, section: 'livro' },
-  {
-    href: '/#duvidas',
-    label: copy.text.navigationQuestions,
-    section: 'duvidas',
-  },
-];
 ---
 <BaseLayout
   description={description}
@@ -103,7 +87,7 @@ const navigationItems = [
     <meta content={copy.text.shareImageAlt} property="og:image:alt" />
     <meta content="summary_large_image" name="twitter:card" />
     <link href={canonicalUrl} rel="canonical" />
-    {productData && (
+    {productData != null && (
       <script is:inline set:html={productData} type="application/ld+json" />
     )}
     <script is:inline set:html={inlineScripts.enhancement} />
@@ -111,65 +95,18 @@ const navigationItems = [
   </Fragment>
   <script is:inline set:html={inlineScripts.pricePhase} />
   <SkipLink />
-  <SiteHeader logoHref="/">
-    <nav aria-label={copy.text.navigationLabel} class="store-navigation">
-      {navigationItems.map((item) => (
-        <a
-          class="navigation-link"
-          data-part="navigation-link"
-          data-section={item.section}
-          href={item.href}
-        >
-          {item.label}
-        </a>
-      ))}
-      <span class="navigation-bar" data-part="navigation-bar" hidden />
-    </nav>
-    <div class="header-actions">
-      <ThemeToggle />
-      <div class="header-buy">
-        <BuyButton variant={ButtonVariant.COMPACT} />
-      </div>
-      <button
-        aria-controls="mobile-menu"
-        aria-expanded="false"
-        aria-label={copy.text.menuButtonLabel}
-        class="menu-button"
-        data-part="menu-button"
-        popovertarget="mobile-menu"
-        type="button"
-      ></button>
-    </div>
-  </SiteHeader>
-  <nav
-    aria-label={copy.text.navigationLabel}
-    class="mobile-menu"
-    data-part="mobile-menu"
-    id="mobile-menu"
-    popover
-  >
-    {navigationItems.map((item) => (
-      <a
-        class="mobile-menu-link"
-        data-part="mobile-menu-link"
-        data-section={item.section}
-        href={item.href}
-      >
-        {item.label}
-      </a>
-    ))}
-  </nav>
-  <div class="page-scroller scroller" data-part="scroll-root">
+  <Header logoHref="/">
+    <StoreNavigation />
+  </Header>
+  <div class="page-scroller store-layout-scroller" data-part="scroll-root">
     <PageScrollIndicator />
     <main id="content" tabindex="-1">
       <slot />
     </main>
-    <SiteFooter hasExitOffer />
+    <Footer hasExitOffer />
   </div>
-  <CookieBanner hasAdPixel={pixelIdentifier != null} shouldPromptUntilChoice />
-  <aside aria-label={copy.text.mobileBarLabel} class="mobile-bar">
-    <BuyButton variant={ButtonVariant.BAR} />
-  </aside>
+  <CookieBanner placement={CookieBannerPlacement.STORE} />
+  <MobileBar shouldWaitForHero={isHome} />
   <ExitOffer />
   <script is:inline set:html={inlineScripts.phaseTexts} />
   {replayOptions != null && (
@@ -188,220 +125,9 @@ const navigationItems = [
   import '#scripts/reveal';
 </script>
 <style>
-  .header-actions {
-    align-items: center;
-    display: flex;
-    gap: 0.5rem;
-  }
-
-  .header-buy {
-    @media (--phone-screen) {
-      display: none;
-    }
-
-    @media (--tablet-screen) {
-      display: block;
-    }
-  }
-
-  .menu-button {
-    align-items: center;
-    border-radius: 0.75rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
-    flex-shrink: 0;
-    height: 2.5rem;
-    justify-content: center;
-    position: relative;
-    transition: background-color 0.15s var(--ease-standard);
-    width: 2.5rem;
-
-    @media (--below-laptop-screen) {
-      display: flex;
-    }
-
-    @media (--laptop-screen) {
-      display: none;
-    }
-  }
-
-  .menu-button::after,
-  .menu-button::before {
-    background-color: var(--pine-ink);
-    border-radius: 0.125rem;
-    content: '';
-    height: 0.125rem;
-    left: calc(50% - 0.625rem);
-    position: absolute;
-    top: calc(50% - 0.0625rem);
-    transition:
-      box-shadow 0.28s var(--ease-spring),
-      transform 0.28s var(--ease-spring);
-    width: 1.25rem;
-  }
-
-  .menu-button[aria-expanded='false']::after {
-    transform: translateY(0.4375rem);
-  }
-
-  .menu-button[aria-expanded='false']::before {
-    box-shadow: 0 0.4375rem 0 var(--pine-ink);
-    transform: translateY(-0.4375rem);
-  }
-
-  .menu-button[aria-expanded='false']:hover {
-    @media (hover: hover) {
-      background-color: var(--hover-background);
-    }
-  }
-
-  .menu-button[aria-expanded='true'] {
-    background-color: var(--selected-background);
-  }
-
-  .menu-button[aria-expanded='true']::after {
-    transform: rotate(-45deg);
-  }
-
-  .menu-button[aria-expanded='true']::before {
-    box-shadow: 0 0 0 transparent;
-    transform: rotate(45deg);
-  }
-
-  .mobile-bar {
-    box-shadow: 0 -0.5rem 1.5rem -0.75rem rgb(46 34 28 / 25%);
-    flex-shrink: 0;
-    position: relative;
-    z-index: 30;
-
-    @media (--tablet-screen) {
-      display: none;
-    }
-  }
-
-  .mobile-menu {
-    background-color: var(--background);
-    border-color: var(--line);
-    border-style: solid;
-    border-width: 0 0 0.0625rem;
-    box-shadow: 0 1.5rem 2rem -1.5rem rgb(46 34 28 / 35%);
-    color: var(--text);
-    flex-direction: column;
-    gap: 0.25rem;
-    inset: 4.0625rem 0 auto;
-    padding: 0.5rem 1rem 1rem;
-    width: 100%;
-  }
-
-  .mobile-menu-link {
-    align-items: center;
-    border-radius: 0.75rem;
-    display: flex;
-    font-size: 1.0625rem;
-    font-weight: 500;
-    min-height: 3rem;
-    padding-inline: 1rem;
-    transition:
-      background-color 0.15s var(--ease-standard),
-      color 0.15s var(--ease-standard);
-  }
-
-  .mobile-menu-link:hover:not([aria-current='true']) {
-    @media (hover: hover) {
-      background-color: var(--hover-background);
-      color: var(--pine-ink);
-    }
-
-    @media (hover: none) {
-      color: var(--text);
-    }
-  }
-
-  .mobile-menu-link:not(:hover, [aria-current='true']) {
-    color: var(--text);
-  }
-
-  .mobile-menu-link[aria-current='true'] {
-    background-color: var(--selected-background);
-    color: var(--pine-ink);
-  }
-
-  .mobile-menu::backdrop {
-    background-color: color-mix(in oklab, var(--pine-dark) 30%, transparent);
-    inset: 4.0625rem 0 0;
-  }
-
-  .mobile-menu:popover-open {
-    display: flex;
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation: menu-in 0.25s var(--ease-out);
-    }
-  }
-
-  .navigation-bar {
-    background-color: var(--cranberry);
-    border-radius: 624.9375rem;
-    height: 0.125rem;
-    position: absolute;
-
-    @media (prefers-reduced-motion: no-preference) {
-      transition:
-        left 0.35s var(--ease-out),
-        width 0.35s var(--ease-out),
-        top 0.35s var(--ease-out);
-    }
-  }
-
-  .navigation-link {
-    font-size: 0.9375rem;
-    font-weight: 500;
-    padding-block: 0.25rem;
-    position: relative;
-    transition: color 0.15s var(--ease-standard);
-  }
-
-  .navigation-link:hover:not([aria-current='true']) {
-    @media (hover: hover) {
-      color: var(--pine-ink);
-    }
-
-    @media (hover: none) {
-      color: var(--text-soft);
-    }
-  }
-
-  .navigation-link:not(:hover, [aria-current='true']) {
-    color: var(--text-soft);
-  }
-
-  .navigation-link[aria-current='true'] {
-    color: var(--pine-ink);
-  }
-
-  .scroller {
+  .store-layout-scroller {
     container-name: store;
     container-type: size;
     scroll-behavior: smooth;
-  }
-
-  .store-navigation {
-    align-items: center;
-    gap: 1.75rem;
-    position: relative;
-
-    @media (--below-laptop-screen) {
-      display: none;
-    }
-
-    @media (--laptop-screen) {
-      display: flex;
-    }
-  }
-
-  @keyframes menu-in {
-    from {
-      opacity: 0;
-      translate: 0 -0.75rem;
-    }
   }
 </style>

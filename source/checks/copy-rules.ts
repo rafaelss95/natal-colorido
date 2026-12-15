@@ -8,7 +8,7 @@ import { parsedSource, scriptTexts } from '#source/checks/syntax-tree';
 const copyKeyPattern = /^[a-z][a-zA-Z0-9]*$/u;
 const copyReferencePattern = /\b(?:bookCopy|copy)\.text\.([A-Za-z_]\w*)/gu;
 const copyTextPrefixes = ['bookCopy.text.', 'copy.text.'] as const;
-const iconCharacterPattern = /[\p{Extended_Pictographic}★☆]/u;
+const iconCharacterPattern = /(?![©®])[\p{Extended_Pictographic}★☆]/u;
 const skippedConsumerFolders = ['source/checks/', 'tests/'] as const;
 
 export function copyProblems(

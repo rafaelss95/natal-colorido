@@ -1,3 +1,5 @@
+import type { Selector } from 'postcss-selector-parser';
+import selectorParser from 'postcss-selector-parser';
 import { matchingBrace, readUntilBraceOrSemicolon, skipGap } from '#source/checks/css-text';
 
 const conditionalAtRulePattern = /^@(?:container|media|supports)\b/u;
@@ -41,10 +43,8 @@ function headerProblems(
   order: OrderState,
   isTopLevel: boolean,
 ): ReadonlyArray<string> {
-  if (conditionalAtRulePattern.test(header)) {
-    return isTopLevel
-      ? [`${filePath} has a top-level ${header}, nest it in the rule it changes`]
-      : [];
+  if (conditionalAtRulePattern.test(header) && isTopLevel) {
+    return [`${filePath} has a top-level ${header}, nest it in the rule it changes`];
   }
   const problems: string[] = [];
   if (header.startsWith('@')) {
@@ -61,6 +61,7 @@ function headerProblems(
     problems.push(`${filePath} rules are not alphabetical at ${header}`);
   }
   order.selector = header;
+  problems.push(...pseudoClassProblems(filePath, header));
   return problems;
 }
 
@@ -81,6 +82,38 @@ function naturalOrder(one: string, other: string): number {
     return oneChunk < otherChunk ? -1 : 1;
   }
   return oneChunks.length === otherChunks.length ? 0 : -1;
+}
+
+function pseudoClassProblems(filePath: string, header: string): ReadonlyArray<string> {
+  const problems: string[] = [];
+  selectorParser((root) => {
+    root.walk((node) => {
+      if (node.type !== 'selector') {
+        return;
+      }
+      for (const compound of compoundPseudoClasses(node)) {
+        for (const [index, pseudoClass] of compound.entries()) {
+          const previous = compound[index - 1];
+          if (previous != null && naturalOrder(previous, pseudoClass) > 0) {
+            problems.push(`${filePath} pseudo-classes are not alphabetical at ${pseudoClass}`);
+          }
+        }
+      }
+    });
+  }).processSync(header);
+  return problems;
+}
+
+function compoundPseudoClasses(selector: Selector): ReadonlyArray<ReadonlyArray<string>> {
+  const compounds: string[][] = [[]];
+  for (const node of selector.nodes) {
+    if (node.type === 'combinator') {
+      compounds.push([]);
+    } else if (node.type === 'pseudo' && !node.value.startsWith('::')) {
+      compounds.at(-1)?.push(node.toString().replaceAll(/\s+/gu, ''));
+    }
+  }
+  return compounds;
 }
 
 function statementProblems(

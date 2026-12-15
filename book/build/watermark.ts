@@ -9,7 +9,7 @@ const TEXT_ASCENT_IN_PIXELS = 38;
 const TEXT_SIZE_IN_PIXELS = 40;
 const TILE_HEIGHT_IN_PIXELS = 150;
 const TILE_WIDTH_IN_PIXELS = 270;
-const watermarkInk = { alpha: 55, blue: 120, green: 120, maximum: 255, red: 120 } as const;
+const watermarkInk = { alpha: 36, blue: 120, green: 120, maximum: 255, red: 120 } as const;
 
 export function watermarkSvg({ height, width }: WatermarkFrame): string {
   const layerWidth = width * LAYER_SCALE;

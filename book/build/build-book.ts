@@ -3,13 +3,22 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { BookAssets } from '#build/book-assets';
 import type { DrawingAnalysis } from '#build/drawing-analysis';
-import { bookDocument, numberedBookDocument } from '#build/book-document';
+import type { BookPageDocument } from '#build/site-images';
+import {
+  bookDocument,
+  bookPageDocument,
+  numberedBookDocument,
+  numberedPageDocument,
+} from '#build/book-document';
+import { coverSheet, ideasSheets, offerDrawingSheet } from '#build/book-sheets';
 import { analyzeDrawing } from '#build/drawing-analysis';
 import { writeGameFiles } from '#build/game-files';
 import { printDocuments } from '#build/pdf-printer';
 import { writeSolvedImage, writeThumbnails } from '#build/print-images';
-import { writeSiteImages } from '#build/site-images';
+import { adventSheet, certificateSheet } from '#build/shared-sheets';
+import { PageFit, writeBookPageImages, writeSiteImages } from '#build/site-images';
 import { creamBackground, grayscale, renderPage, whiteBackground } from '#build/svg-raster';
+import { BookPage } from '#source/ebook';
 import { NUMBERED_BOOK_PATH, gameDrawings } from '#source/game-drawings';
 import { GeneratedOutput, saveRepositoryDigest } from '#source/generated-files';
 
@@ -71,12 +80,39 @@ async function buildBook(): Promise<void> {
     await printBooks(assets, [...analyses.values()], workFolder);
     logStep('books', startedAt);
     await writeSiteImages(artFolder, pagesFolder, samplesFolder);
+    await writeBookPageImages(bookPages(assets, [...analyses.values()]), samplesFolder, workFolder);
     logStep('site images', startedAt);
     installSiteFiles();
     saveRepositoryDigest(repositoryFolder, GeneratedOutput.BOOK);
   } finally {
     rmSync(workFolder, { force: true, recursive: true });
   }
+}
+
+function bookPages(
+  assets: BookAssets,
+  analyses: ReadonlyArray<DrawingAnalysis>,
+): ReadonlyArray<BookPageDocument> {
+  return [
+    { fit: PageFit.FRAMED, html: bookPageDocument(adventSheet(assets)), page: BookPage.ADVENT },
+    {
+      fit: PageFit.FRAMED,
+      html: bookPageDocument(certificateSheet(assets)),
+      page: BookPage.CERTIFICATE,
+    },
+    {
+      fit: PageFit.FRAMED,
+      html: bookPageDocument(ideasSheets(assets)),
+      page: BookPage.COLOR_IDEAS,
+    },
+    { fit: PageFit.BLEED, html: bookPageDocument(coverSheet(assets)), page: BookPage.COVER },
+    {
+      fit: PageFit.FRAMED,
+      html: bookPageDocument(offerDrawingSheet(assets)),
+      page: BookPage.DRAWING,
+    },
+    { fit: PageFit.FRAMED, html: numberedPageDocument(assets, analyses), page: BookPage.NUMBERED },
+  ];
 }
 
 function installSiteFiles(): void {

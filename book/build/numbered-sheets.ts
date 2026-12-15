@@ -1,5 +1,6 @@
 import type { BookAssets } from '#build/book-assets';
 import type { DrawingAnalysis } from '#build/drawing-analysis';
+import type { DrawingLevel } from '#source/game-drawings';
 import { artUrl, colorVariant, solvedUrl, thumbnailUrl } from '#build/book-assets';
 import { pagedGrid, pageFooterHtml } from '#build/book-sheets';
 import { copyHtml, escapeHtml } from '#build/html-text';
@@ -82,14 +83,32 @@ export function numberedPageSheets(
   analyses: ReadonlyArray<DrawingAnalysis>,
 ): string {
   return gameDrawings
-    .map(({ id, level, title }, index) => {
-      const analysis = analyses[index];
-      if (analysis == null) {
-        throw new Error(`Missing analysis for ${id}`);
-      }
-      return `<section class="sheet page numbered-page"><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"><svg class="numbers-overlay" viewBox="${drawingViewBox}" xmlns="http://www.w3.org/2000/svg">${labelsSvg(analysis)}</svg></div>${pageFooterHtml({ level, number: index + 1, title })}<div class="legend">${legendHtml(analysis)}</div></section>`;
-    })
+    .map((drawing, index) => numberedSheet(assets, drawing, analyses[index], index + 1))
     .join('');
+}
+
+export function numberedSampleSheet(
+  assets: BookAssets,
+  analyses: ReadonlyArray<DrawingAnalysis>,
+): string {
+  const [drawing] = gameDrawings;
+  const [analysis] = analyses;
+  if (drawing == null) {
+    throw new Error('Missing the first drawing');
+  }
+  return numberedSheet(assets, drawing, analysis, null);
+}
+
+function numberedSheet(
+  assets: BookAssets,
+  { id, level, title }: NumberedDrawing,
+  analysis: DrawingAnalysis | undefined,
+  number: number | null,
+): string {
+  if (analysis == null) {
+    throw new Error(`Missing analysis for ${id}`);
+  }
+  return `<section class="sheet page numbered-page"><div class="legend">${legendHtml(analysis)}</div><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"><svg class="numbers-overlay" viewBox="${drawingViewBox}" xmlns="http://www.w3.org/2000/svg">${labelsSvg(analysis)}</svg></div>${pageFooterHtml({ level, number, title })}</section>`;
 }
 
 function labelsSvg({ palette, regions }: DrawingAnalysis): string {
@@ -122,3 +141,5 @@ function legendHtml({ palette, regions }: DrawingAnalysis): string {
   }
   return items.join('');
 }
+
+type NumberedDrawing = { id: string; level: DrawingLevel; title: string };

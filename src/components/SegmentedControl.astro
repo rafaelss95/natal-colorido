@@ -19,26 +19,32 @@ type Props = {
 const { label, modes, role, segmentPart, selectedMode, size, width } =
   Astro.props;
 const isTablist = role === SegmentedControlRole.TABLIST;
+const sizeClasses = {
+  [SegmentedControlSize.LARGE]: 'segmented-control-large',
+  [SegmentedControlSize.MEDIUM]: 'segmented-control-medium',
+} satisfies Record<SegmentedControlSize, string>;
+const widthClasses = {
+  [SegmentedControlWidth.CONTENT]: 'segmented-control-content',
+  [SegmentedControlWidth.EQUAL]: 'segmented-control-equal',
+  [SegmentedControlWidth.FULL_ON_PHONE]: 'segmented-control-full-on-phone',
+} satisfies Record<SegmentedControlWidth, string>;
 ---
 <div
   aria-label={label}
-  class:list={['segmented', `segmented-${size}`, `segmented-${width}`]}
+  class:list={['segmented-control', sizeClasses[size], widthClasses[width]]}
   data-part="segmented-control"
   role={role}
 >
   <span
     aria-hidden="true"
-    class="segmented-pill"
+    class="segmented-control-pill"
     data-part="segmented-pill"
   ></span>
   {modes.map(({ hint, label: modeLabel, mode }) => (
     <button
       aria-pressed={isTablist ? null : String(mode === selectedMode)}
       aria-selected={isTablist ? String(mode === selectedMode) : null}
-      class:list={[
-        'segment',
-        { tooltip: hint != null, 'tooltip-end': hint != null },
-      ]}
+      class:list={['segmented-control-segment', { tooltip: hint != null }]}
       data-mode={mode}
       data-part={segmentPart}
       data-tooltip={hint ?? null}
@@ -54,59 +60,32 @@ const isTablist = role === SegmentedControlRole.TABLIST;
   import '#scripts/segmented-control';
 </script>
 <style>
-  .segment {
-    --tooltip-background: var(--text);
-    --tooltip-text: var(--background);
-    align-items: center;
-    border-radius: 624.9375rem;
-    display: flex;
-    font-weight: 600;
-    gap: 0.375rem;
-    justify-content: center;
-    position: relative;
-    transition: color 0.15s var(--ease-standard);
-    white-space: nowrap;
-    z-index: 1;
-  }
-
-  .segment:is([aria-pressed='false'], [aria-selected='false']):hover {
-    @media (hover: hover) {
-      color: var(--pine-ink);
-    }
-
-    @media (hover: none) {
-      color: var(--text-soft);
-    }
-  }
-
-  .segment:is([aria-pressed='false'], [aria-selected='false']):not(:hover) {
-    color: var(--text-soft);
-  }
-
-  .segment:is([aria-pressed='true'], [aria-selected='true']) {
-    color: var(--snow);
-  }
-
-  .segmented {
+  .segmented-control {
     background-color: var(--card-background);
     border-radius: 624.9375rem;
     box-shadow: 0 0 0 0.0625rem var(--line);
-    display: flex;
     padding: 0.25rem;
     position: relative;
   }
 
-  .segmented-content .segment {
+  .segmented-control-content .segmented-control-segment {
     flex: none;
   }
 
-  .segmented-full-on-phone {
+  .segmented-control-equal {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    width: max-content;
+  }
+
+  .segmented-control-full-on-phone {
     @media (--phone-screen) {
       width: 100%;
     }
   }
 
-  .segmented-full-on-phone .segment {
+  .segmented-control-full-on-phone .segmented-control-segment {
     @media (--phone-screen) {
       flex: 1 1 0%;
     }
@@ -116,7 +95,7 @@ const isTablist = role === SegmentedControlRole.TABLIST;
     }
   }
 
-  .segmented-large .segment {
+  .segmented-control-large .segmented-control-segment {
     font-size: 0.875rem;
     height: 2.5rem;
 
@@ -129,7 +108,7 @@ const isTablist = role === SegmentedControlRole.TABLIST;
     }
   }
 
-  .segmented-medium .segment {
+  .segmented-control-medium .segmented-control-segment {
     height: 2rem;
 
     @media (--phone-screen) {
@@ -143,7 +122,7 @@ const isTablist = role === SegmentedControlRole.TABLIST;
     }
   }
 
-  .segmented-pill {
+  .segmented-control-pill {
     background-color: var(--pine);
     border-radius: 624.9375rem;
     bottom: 0.25rem;
@@ -158,11 +137,69 @@ const isTablist = role === SegmentedControlRole.TABLIST;
     z-index: 0;
   }
 
-  .segmented-pill[data-placed] {
+  .segmented-control-pill[data-placed] {
     @media (prefers-reduced-motion: no-preference) {
       transition:
         translate 0.35s var(--ease-out),
         width 0.35s var(--ease-out);
     }
+  }
+
+  .segmented-control-segment {
+    --tooltip-background: var(--text);
+    --tooltip-text: var(--background);
+    align-items: center;
+    border-radius: 624.9375rem;
+    display: flex;
+    font-weight: 600;
+    gap: 0.375rem;
+    justify-content: center;
+    position: relative;
+    transition:
+      color 0.15s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
+    white-space: nowrap;
+    z-index: 1;
+  }
+
+  .segmented-control-segment:active {
+    transform: translateY(0.1875rem);
+  }
+
+  .segmented-control-segment:hover:is(
+      [aria-pressed='false'],
+      [aria-selected='false']
+    ):not(:active) {
+    @media (hover: hover) {
+      color: var(--pine-ink);
+      transform: translateY(-0.125rem);
+    }
+
+    @media (hover: none) {
+      color: var(--text-soft);
+    }
+  }
+
+  .segmented-control-segment:is(
+      [aria-pressed='false'],
+      [aria-selected='false']
+    ):not(:hover) {
+    color: var(--text-soft);
+  }
+
+  .segmented-control-segment:is([aria-pressed='true'], [aria-selected='true']) {
+    color: var(--snow);
+  }
+
+  .segmented-control:has(> .segmented-control-pill:not([data-placed]))
+    .segmented-control-segment:is(
+      [aria-pressed='true'],
+      [aria-selected='true']
+    ) {
+    background-color: var(--pine);
+  }
+
+  .segmented-control:not(.segmented-control-equal) {
+    display: flex;
   }
 </style>

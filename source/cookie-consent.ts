@@ -15,9 +15,7 @@ export function cookieBannerScript(): string {
   if (banner == null) return;
   let choice = null;
   try { choice = localStorage.getItem(${storageKey}); } catch { choice = null; }
-  const hasChoice = choice === ${acceptedChoice} || choice === ${refusedChoice};
-  const promptsUntilChoice = banner.dataset.prompt != null;
-  banner.hidden = hasChoice || !promptsUntilChoice;
+  banner.hidden = choice === ${acceptedChoice} || choice === ${refusedChoice};
 })();`;
 }
 
