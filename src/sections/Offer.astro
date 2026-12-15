@@ -353,7 +353,6 @@ const checkoutLocation = CheckoutLocation.OFFER;
     }
 
     @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
-      align-items: start;
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
@@ -476,6 +475,10 @@ const checkoutLocation = CheckoutLocation.OFFER;
       max-width: 28rem;
       width: 100%;
     }
+
+    @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
+      contain: size;
+    }
   }
 
   .offer-price-body {
@@ -575,6 +578,11 @@ const checkoutLocation = CheckoutLocation.OFFER;
       min-height: 0;
       overflow: hidden;
     }
+
+    @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
+      flex: 1 1 0%;
+      min-height: 0;
+    }
   }
 
   .offer-stage-inner {
@@ -582,14 +590,24 @@ const checkoutLocation = CheckoutLocation.OFFER;
     isolation: isolate;
     overflow: hidden;
 
-    @media (--below-desktop-screen) {
-      aspect-ratio: 3 / 4;
-    }
-
     @media (--desktop-screen) {
       flex-grow: 1;
       grid-template-rows: minmax(0, 1fr);
       min-height: 0;
+    }
+
+    @media (--phone-screen) {
+      aspect-ratio: 3 / 4;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
+      flex-grow: 1;
+      grid-template-rows: minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) and (orientation: portrait) {
+      aspect-ratio: 3 / 4;
     }
   }
 

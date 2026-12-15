@@ -161,12 +161,21 @@ const {
       height: 100%;
       min-height: 0;
     }
+
+    @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
+      height: 100%;
+      min-height: 0;
+    }
   }
 
   [data-part='offer-stage'] .paper-card-caption {
     font-size: 0.875rem;
 
     @media (--desktop-screen) and (--short-screen) {
+      flex-shrink: 0;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
       flex-shrink: 0;
     }
   }
