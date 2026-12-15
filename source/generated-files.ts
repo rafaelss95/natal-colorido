@@ -57,18 +57,14 @@ export enum GeneratedOutput {
 
 export function generatedCommand(output: GeneratedOutput): string {
   switch (output) {
-    case GeneratedOutput.BOOK: {
+    case GeneratedOutput.BOOK:
       return 'npm run book:build';
-    }
-    case GeneratedOutput.DRAWING: {
+    case GeneratedOutput.DRAWING:
       return 'npm run book:draw';
-    }
-    case GeneratedOutput.GIFT: {
+    case GeneratedOutput.GIFT:
       return 'npm run book:gift';
-    }
-    case GeneratedOutput.VIDEO: {
+    case GeneratedOutput.VIDEO:
       return 'npm run record:video';
-    }
   }
 }
 
@@ -124,7 +120,7 @@ export function generatedAttributeProblems(gitAttributesText: string): ReadonlyA
 
 export function generatedFiles(output: GeneratedOutput): ReadonlyArray<string> {
   switch (output) {
-    case GeneratedOutput.BOOK: {
+    case GeneratedOutput.BOOK:
       return [
         'book/out/natal-colorido.pdf',
         `public${NUMBERED_BOOK_PATH}`,
@@ -132,16 +128,12 @@ export function generatedFiles(output: GeneratedOutput): ReadonlyArray<string> {
         'src/assets/pages/',
         'src/assets/samples/',
       ];
-    }
-    case GeneratedOutput.DRAWING: {
+    case GeneratedOutput.DRAWING:
       return ['book/art/'];
-    }
-    case GeneratedOutput.GIFT: {
+    case GeneratedOutput.GIFT:
       return ['book/out/correio-do-crispim-cartao.png', 'book/out/correio-do-crispim.pdf'];
-    }
-    case GeneratedOutput.VIDEO: {
+    case GeneratedOutput.VIDEO:
       return ['public/videos/game-preview.mp4', 'src/assets/videos/game-preview-poster.jpg'];
-    }
   }
 }
 
@@ -238,35 +230,27 @@ export function staleOutputProblems(
 
 function inputPrefixes(output: GeneratedOutput): ReadonlyArray<string> {
   switch (output) {
-    case GeneratedOutput.BOOK: {
+    case GeneratedOutput.BOOK:
       return bookInputPrefixes;
-    }
-    case GeneratedOutput.DRAWING: {
+    case GeneratedOutput.DRAWING:
       return ['book/drawing/', 'book/originals/'];
-    }
-    case GeneratedOutput.GIFT: {
+    case GeneratedOutput.GIFT:
       return giftInputPrefixes;
-    }
-    case GeneratedOutput.VIDEO: {
+    case GeneratedOutput.VIDEO:
       return ['src/assets/game/teddy/', 'src/styles/'];
-    }
   }
 }
 
 function entryPaths(output: GeneratedOutput): ReadonlyArray<string> {
   switch (output) {
-    case GeneratedOutput.BOOK: {
+    case GeneratedOutput.BOOK:
       return bookEntryPaths;
-    }
-    case GeneratedOutput.DRAWING: {
+    case GeneratedOutput.DRAWING:
       return [];
-    }
-    case GeneratedOutput.GIFT: {
+    case GeneratedOutput.GIFT:
       return giftEntryPaths;
-    }
-    case GeneratedOutput.VIDEO: {
+    case GeneratedOutput.VIDEO:
       return videoEntryPaths;
-    }
   }
 }
 

@@ -12,12 +12,10 @@ const starSvg = `<svg aria-hidden="true" class="level-star" viewBox="0 0 ${Strin
 
 export function levelName(level: DrawingLevel): string {
   switch (level) {
-    case DrawingLevel.DETAILED: {
+    case DrawingLevel.DETAILED:
       return bookCopy.text.bookLevelDetailed;
-    }
-    case DrawingLevel.SIMPLE: {
+    case DrawingLevel.SIMPLE:
       return bookCopy.text.bookLevelSimple;
-    }
   }
 }
 
@@ -27,11 +25,9 @@ export function levelStarsHtml(level: DrawingLevel, className: string): string {
 
 function levelStarCount(level: DrawingLevel): number {
   switch (level) {
-    case DrawingLevel.DETAILED: {
+    case DrawingLevel.DETAILED:
       return DETAILED_STAR_COUNT;
-    }
-    case DrawingLevel.SIMPLE: {
+    case DrawingLevel.SIMPLE:
       return SIMPLE_STAR_COUNT;
-    }
   }
 }

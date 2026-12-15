@@ -67,15 +67,12 @@ function firstDifferentLineNumber(original: string, normalized: string): number 
 function formattedGap(gap: string, mode: GapMode): string {
   const [, indent = ''] = /\n([ \t]*)$/u.exec(gap) ?? [];
   switch (mode) {
-    case GapMode.KEEP: {
+    case GapMode.KEEP:
       break;
-    }
-    case GapMode.NONE: {
+    case GapMode.NONE:
       return `\n${indent}`;
-    }
-    case GapMode.ONE: {
+    case GapMode.ONE:
       return `\n\n${indent}`;
-    }
   }
   if (emptyLineCount(gap) > 0) {
     return `\n\n${indent}`;

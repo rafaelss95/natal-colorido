@@ -42,7 +42,7 @@ const widthClasses = {
 ---
 {(() => {
   switch (variant) {
-    case ButtonVariant.BAR: {
+    case ButtonVariant.BAR:
       return (
         <a class="buy-button buy-button-bar" data-part="buy-button" href={href}>
           <span class="buy-button-text">
@@ -56,8 +56,7 @@ const widthClasses = {
           </span>
         </a>
       );
-    }
-    case ButtonVariant.COMPACT: {
+    case ButtonVariant.COMPACT:
       if (isFace && hasPrice) {
         return (
           <span
@@ -117,8 +116,7 @@ const widthClasses = {
           </span>
         </a>
       );
-    }
-    case ButtonVariant.FULL: {
+    case ButtonVariant.FULL:
       return (
         <a
           class:list={[
@@ -140,7 +138,6 @@ const widthClasses = {
           </span>
         </a>
       );
-    }
   }
 })()}
 <script>

@@ -19,10 +19,9 @@ export function cssDepthProblems(filePath: string, style: string): ReadonlyArray
   let buffer = '';
   for (const character of withoutComments(blankedStrings(style))) {
     switch (character) {
-      case ';': {
+      case ';':
         buffer = '';
         continue;
-      }
       case '{': {
         const selector = buffer.trim();
         const ownDepth = selector.startsWith('@') ? 0 : deepestSelectorDepth(selector);
@@ -37,11 +36,10 @@ export function cssDepthProblems(filePath: string, style: string): ReadonlyArray
         buffer = '';
         continue;
       }
-      case '}': {
+      case '}':
         parentDepths.pop();
         buffer = '';
         continue;
-      }
     }
     buffer += character;
   }

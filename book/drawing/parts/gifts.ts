@@ -164,20 +164,17 @@ function giftRibbon(drawing: Drawing, options: GiftOptions): void {
 function giftMark(drawing: Drawing, { centerX, centerY, pattern }: GiftMark): void {
   const style = { colorWidth: 3.5, fill: Color.WHITE, lineWidth: 3 };
   switch (pattern) {
-    case GiftPattern.DOTS: {
+    case GiftPattern.DOTS:
       drawing.shape(circle(centerX, centerY, 6), style);
       return;
-    }
-    case GiftPattern.HEARTS: {
+    case GiftPattern.HEARTS:
       drawing.shape(
         `M${fixed(centerX)} ${fixed(centerY + 8)}C${fixed(centerX - 14)} ${fixed(centerY - 2)} ${fixed(centerX - 6)} ${fixed(centerY - 13)} ${fixed(centerX)} ${fixed(centerY - 5)}C${fixed(centerX + 6)} ${fixed(centerY - 13)} ${fixed(centerX + 14)} ${fixed(centerY - 2)} ${fixed(centerX)} ${fixed(centerY + 8)}Z`,
         style,
       );
       return;
-    }
-    case GiftPattern.STARS: {
+    case GiftPattern.STARS:
       drawing.shape(star(centerX, centerY, 10, 4.5), style);
-    }
   }
 }
 

@@ -236,10 +236,9 @@ export function windowNight(drawing: Drawing, options: WindowNightOptions): void
 function blockSymbol(drawing: Drawing, { centerX, centerY, index, size }: BlockSymbol): void {
   const style = { colorWidth: 4, fill: Color.WHITE, lineWidth: 3.5 };
   switch (cycleItem(blockSymbols, index)) {
-    case BlockSymbolKind.CIRCLE: {
+    case BlockSymbolKind.CIRCLE:
       drawing.shape(circle(centerX, centerY, size * 0.22), style);
       return;
-    }
     case BlockSymbolKind.HEART: {
       const unit = size * 0.22;
       drawing.shape(
@@ -248,15 +247,14 @@ function blockSymbol(drawing: Drawing, { centerX, centerY, index, size }: BlockS
       );
       return;
     }
-    case BlockSymbolKind.STAR: {
+    case BlockSymbolKind.STAR:
       drawing.shape(star(centerX, centerY, size * 0.3, size * 0.13), style);
-    }
   }
 }
 
 function mugDecoration(drawing: Drawing, pattern: MugPattern): void {
   switch (pattern) {
-    case MugPattern.HEARTS: {
+    case MugPattern.HEARTS:
       for (const [heartX, heartY] of mugHearts) {
         drawing.shape(
           svgPath`M${heartX} ${heartY + 12}C${heartX - 22} ${heartY - 4} ${heartX - 10} ${heartY - 20} ${heartX} ${heartY - 8}C${heartX + 10} ${heartY - 20} ${heartX + 22} ${heartY - 4} ${heartX} ${heartY + 12}Z`,
@@ -264,12 +262,10 @@ function mugDecoration(drawing: Drawing, pattern: MugPattern): void {
         );
       }
       return;
-    }
-    case MugPattern.SNOWFLAKE: {
+    case MugPattern.SNOWFLAKE:
       snowflake(drawing, { centerX: -4, centerY: -84, size: 34, strokeWidth: 5 });
       return;
-    }
-    case MugPattern.STARS: {
+    case MugPattern.STARS:
       for (const [starX, starY] of mugStars) {
         drawing.shape(star(starX, starY, 14, 6), {
           colorWidth: 4,
@@ -277,7 +273,6 @@ function mugDecoration(drawing: Drawing, pattern: MugPattern): void {
           lineWidth: 3.5,
         });
       }
-    }
   }
 }
 

@@ -121,6 +121,7 @@
     "unicorn/filename-case": ["error", { "cases": { "kebabCase": true, "pascalCase": true } }],
     "unicorn/no-nested-ternary": "error",
     "unicorn/no-null": "off",
+    "unicorn/switch-case-braces": ["error", "avoid"],
     "vitest/consistent-test-filename": "off",
     "vitest/consistent-test-it": ["error", { "fn": "test", "withinDescribe": "test" }],
     "vitest/max-expects": "off",

@@ -44,6 +44,7 @@ import { priceProblems } from '#source/checks/price-rules';
 import { quantityNameProblems } from '#source/checks/quantity-rules';
 import { renderProblems } from '#source/checks/render-rules';
 import { svgProblems } from '#source/checks/svg-rules';
+import { switchCaseBraceProblems } from '#source/checks/switch-case-rules';
 import { parsedSource, scriptTexts } from '#source/checks/syntax-tree';
 import { testFileProblems } from '#source/checks/test-file-rules';
 import { typescriptProblems } from '#source/checks/typescript-rules';
@@ -98,6 +99,7 @@ function fileProblems(root: string, { filePath, text }: SourceText): ReadonlyArr
     priceProblems(filePath, text),
     renderProblems(filePath, text),
     svgProblems(root, filePath, text),
+    switchCaseBraceProblems(filePath, text),
     workflowProblems(filePath, text),
     isCssFile(filePath) || isMarkupFile(filePath) ? polarityStyleProblems(filePath, text) : [],
     scriptTexts(filePath, text).flatMap((script) => scriptProblems(filePath, script)),

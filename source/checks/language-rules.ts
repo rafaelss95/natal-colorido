@@ -217,15 +217,12 @@ function templateExpressionStep(character: string, index: number): ScanStep {
   switch (character) {
     case '"':
     case "'":
-    case '`': {
+    case '`':
       return scanStep({ index, opening: character, output: ' ' });
-    }
-    case '{': {
+    case '{':
       return scanStep({ index, isPassthrough: true, opening: '{' });
-    }
-    case '}': {
+    case '}':
       return scanStep({ index, isClosing: true, output: ' ' });
-    }
   }
   return scanStep({ index, isPassthrough: true });
 }

@@ -103,36 +103,29 @@ function drawDots(drawing: Drawing, options: OrnamentOptions): void {
 function drawPattern(drawing: Drawing, options: OrnamentOptions, body: string): void {
   const { centerX, centerY, radius } = options;
   switch (options.pattern ?? OrnamentPattern.BAND) {
-    case OrnamentPattern.BAND: {
+    case OrnamentPattern.BAND:
       drawBand(drawing, options, body);
       break;
-    }
-    case OrnamentPattern.DOTS: {
+    case OrnamentPattern.DOTS:
       drawDots(drawing, options);
       break;
-    }
-    case OrnamentPattern.PLAIN: {
+    case OrnamentPattern.PLAIN:
       break;
-    }
-    case OrnamentPattern.SNOWFLAKE: {
+    case OrnamentPattern.SNOWFLAKE:
       snowflake(drawing, { centerX, centerY, size: radius * 0.6, strokeWidth: 5 });
       break;
-    }
-    case OrnamentPattern.STAR: {
+    case OrnamentPattern.STAR:
       drawing.shape(star(centerX, centerY, radius * 0.55, radius * 0.24), {
         colorWidth: 4.5,
         fill: options.accent ?? Color.WHITE,
         lineWidth: 4,
       });
       break;
-    }
-    case OrnamentPattern.STRIPES: {
+    case OrnamentPattern.STRIPES:
       drawStripes(drawing, options, body);
       break;
-    }
-    case OrnamentPattern.ZIGZAG: {
+    case OrnamentPattern.ZIGZAG:
       drawZigzag(drawing, options, body);
-    }
   }
 }
 
