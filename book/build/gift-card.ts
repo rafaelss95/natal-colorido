@@ -6,7 +6,7 @@ import { copyHtml, escapeHtml } from '#build/html-text';
 import { logoHtml } from '#build/logo';
 import { starShapesSvg } from '#build/shared-sheets';
 import { SpriteName } from '#drawing/sprites/sprite';
-import { bookCopy } from '#source/copy';
+import { bookCopy, copy } from '#source/copy';
 import { gameDrawings } from '#source/game-drawings';
 
 const CARD_HEIGHT_IN_PIXELS = 750;
@@ -43,7 +43,7 @@ export function giftCardHtml(assets: CrispimMailAssets): string {
   const crispimMailGiftCardKickerHtml = escapeHtml(bookCopy.text.crispimMailGiftCardKicker);
   const crispimMailGiftCardTitleHtml = escapeHtml(bookCopy.text.crispimMailGiftCardTitle);
   const bookNameHtml = logoHtml(bookCopy.text.bookName);
-  const bookCoverLeadHtml = copyHtml(bookCopy.text.bookCoverLead, {
+  const bookCoverLeadHtml = copyHtml(copy.text.coverLead, {
     count: String(gameDrawings.length),
   });
   const heading = `<div class="card-heading"><p class="kit-kicker">${crispimMailGiftCardKickerHtml}</p><h1 class="card-title">${crispimMailGiftCardTitleHtml}</h1></div>`;

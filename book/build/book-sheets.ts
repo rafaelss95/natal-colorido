@@ -71,7 +71,7 @@ export function coverSheet(assets: BookAssets): string {
   const coverKickerHtml = escapeHtml(copy.text.coverKicker);
   const bookCoverTitleFirstLineHtml = logoHtml(bookCopy.text.bookCoverTitleFirstLine);
   const bookCoverTitleSecondLineHtml = escapeHtml(bookCopy.text.bookCoverTitleSecondLine);
-  const bookCoverLeadHtml = copyHtml(bookCopy.text.bookCoverLead, {
+  const bookCoverLeadHtml = copyHtml(copy.text.coverLead, {
     count: String(gameDrawings.length),
   });
   const bookCoverBadgeHtml = escapeHtml(bookCopy.text.bookCoverBadge);

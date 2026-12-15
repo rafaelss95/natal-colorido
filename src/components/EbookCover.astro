@@ -7,9 +7,9 @@ import {
   ART_CARD_WIDTHS_IN_PIXELS,
   ART_IMAGE_QUALITY_PERCENT,
 } from '#source/art-image';
-import { copy } from '#source/copy';
+import { copy, formatCopyText } from '#source/copy';
 import { CoverCorners } from '#source/cover-corners';
-import { coverPages } from '#source/ebook';
+import { coverPages, ebook } from '#source/ebook';
 import { starPath } from '#source/star-path';
 
 type Props = { corners?: CoverCorners };
@@ -56,7 +56,9 @@ const cornerClasses = {
       <LogoMark />
       {copy.text.ebookTitle}
     </p>
-    <p class="ebook-cover-lead">{copy.text.coverLead}</p>
+    <p class="ebook-cover-lead">
+      {formatCopyText(copy.text.coverLead, { count: ebook.drawingCount })}
+    </p>
   </div>
   <div class="ebook-cover-cards">
     <div class="ebook-cover-card ebook-cover-card-left">

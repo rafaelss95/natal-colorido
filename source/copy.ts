@@ -56,7 +56,7 @@ export const copy = {
     countdownLabel: 'A oferta acaba em',
     coverBadge: 'Inclui jogo de pintar',
     coverKicker: 'Livro de colorir',
-    coverLead: 'Crispim, Rubi, Algodão e a turma toda',
+    coverLead: '{count} desenhos de Natal com Crispim, Rubi, Algodão e a turma toda',
     daysUnit: 'dias',
     discountOff: 'OFF',
     discountPercent: '{percent}%',
@@ -398,7 +398,6 @@ export const bookCopy = {
     bookClosingTitle: 'Feliz Natal!',
     bookCoverBadge: 'Para crianças de 2 a 8 anos',
     bookCoverBonus: 'Com calendário do Advento, certificado e ideias de cores',
-    bookCoverLead: '{count} desenhos de Natal com Crispim, Rubi, Algodão e a turma toda',
     bookCoverTitleFirstLine: 'Natal',
     bookCoverTitleSecondLine: 'Colorido',
     bookGameHelp:
