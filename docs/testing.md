@@ -24,7 +24,7 @@ The project checks read TypeScript with `createSourceFile` from the TypeScript 5
 
 ## Browser tests
 
-`npm run build` and then `npm run test:browser` open the built site in Chromium at 1440 by 900, at 820 by 1180, and at 390 by 844. The tests click through the theme, the questions, the book, the color mode, the offer, and the exit offer, check the console, and compare every section with the screenshots in `tests/browser/screenshots`. Each section screenshot starts at the top of its section, after the animations end, so a section that changes height moves no other screenshot.
+`npm run build` and then `npm run test:browser` open the built site in Chromium at 1440 by 900, at 820 by 1180, and at 390 by 844. The tests click through the theme, the questions, the book, the color mode, the offer, and the exit offer, check the console, and compare every section with the screenshots in `tests/browser/screenshots`. Each section screenshot starts at the top of its section, after the animations end, so a section that changes height moves no other screenshot. The last frame of each finished animation is then written to its element and the animation is removed, because Chromium can keep drawing an element with a finished animation on a layer of its own, where text comes out a little different from one run to the next.
 
 Each section screenshot is named after the `data-part` of its section, such as `light-offer.png`, so adding or moving a section changes only that section's screenshot.
 
