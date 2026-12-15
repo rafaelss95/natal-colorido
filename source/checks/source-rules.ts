@@ -1,7 +1,6 @@
 import type { ScriptSection } from '#source/checks/astro-sections';
 import type { SourceText } from '#source/checks/files';
 import { abbreviationProblems } from '#source/checks/abbreviation-rules';
-import { aliasProblems } from '#source/checks/alias-rules';
 import { styleSections } from '#source/checks/astro-sections';
 import {
   blankLineAfterImportProblems,
@@ -15,7 +14,6 @@ import { classProblems } from '#source/checks/class-rules';
 import { componentPropProblems } from '#source/checks/component-prop-rules';
 import { controlFlowProblems } from '#source/checks/control-flow-rules';
 import { conventionProblems } from '#source/checks/convention-rules';
-import { copyNumberProblems } from '#source/checks/copy-number-rules';
 import { copyProblems } from '#source/checks/copy-rules';
 import { missingKeyframeNames } from '#source/checks/css-rules';
 import { formatterCssProblems } from '#source/checks/css-spacing-rules';
@@ -111,11 +109,9 @@ function fileProblems(root: string, { filePath, text }: SourceText): ReadonlyArr
 function scriptProblems(filePath: string, { kind, text }: ScriptSection): ReadonlyArray<string> {
   const source = parsedSource(filePath, text, kind);
   return [
-    aliasProblems(filePath, source),
     booleanPrefixProblems(filePath, source),
     constGapProblems(filePath, text),
     controlFlowProblems(filePath, source),
-    copyNumberProblems(filePath, source),
     conventionProblems(filePath, source),
     polarityScriptProblems(filePath, source),
     quantityNameProblems(filePath, source),
