@@ -234,6 +234,7 @@ export const copy = {
     gameZoomOut: 'Diminuir zoom',
     giftLinkLabel: 'Quero dar de presente',
     guaranteeNote: 'Garantia de 7 dias com devolução do seu dinheiro.',
+    heroAgeNote: 'Para crianças de 2 a 8 anos',
     heroLead:
       'O PDF chega no seu e-mail em minutos. Imprima quantas vezes quiser ou pinte no celular e no tablet.',
     heroSeeDrawings: 'Ver desenhos',
