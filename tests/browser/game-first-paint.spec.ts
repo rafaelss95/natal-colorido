@@ -32,11 +32,14 @@ test('the chosen level is filled before any script places the pill', async ({ pa
   );
 });
 
-test('the game list arrives hidden so the script can sort it before it shows', async ({ page }) => {
+test('the game list arrives loading so the script can sort it before it shows', async ({
+  page,
+}) => {
   await page.goto(GAME_PATH);
+  await expect(page.getByText(copy.text.gameListLoading)).toBeVisible();
   const items = await page.locator('[data-part="game-item"]').all();
   expect(items.length).toBeGreaterThan(0);
   for (const item of items) {
-    await expect(item).toHaveCSS('opacity', '0');
+    await expect(item).toBeHidden();
   }
 });

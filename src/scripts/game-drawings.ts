@@ -66,6 +66,7 @@ export function showDrawings(): void {
   fillLastRow();
   if (!hasShownDrawings) {
     hasShownDrawings = true;
+    grid.toggleAttribute('data-sorting', false);
     revealItems();
   }
 }
@@ -103,9 +104,6 @@ function revealEntries(entries: ReadonlyArray<IntersectionObserverEntry>): void 
 
 function revealItems(): void {
   if (reducedMotionQuery.matches) {
-    for (const item of items) {
-      delete item.dataset.waiting;
-    }
     return;
   }
   for (const item of [...items, moreItem]) {

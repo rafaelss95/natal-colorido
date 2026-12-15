@@ -80,7 +80,10 @@ type Props = { isHidden?: boolean };
         />
       </SegmentedControl>
     </div>
-    <ul class="game-drawings-grid" data-part="game-grid">
+    <ul class="game-drawings-grid" data-part="game-grid" data-sorting>
+      <li class="game-drawings-loading" data-part="game-list-loading">
+        {copy.text.gameListLoading}
+      </li>
       {gameDrawings.map((drawing) => {
         const files = gameFiles(drawing.id);
         return (
@@ -93,7 +96,6 @@ type Props = { isHidden?: boolean };
             data-part="game-item"
             data-state="new"
             data-title={drawing.title}
-            data-waiting
           >
             <DrawingCard
               caption={drawing.title}
@@ -229,6 +231,7 @@ type Props = { isHidden?: boolean };
   .game-drawings-grid {
     display: grid;
     gap: 1rem;
+    position: relative;
 
     @media (--desktop-screen) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -245,6 +248,14 @@ type Props = { isHidden?: boolean };
     @media (--tablet-screen) and (--below-laptop-screen) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+  }
+
+  .game-drawings-grid:not([data-sorting]) > .game-drawings-loading {
+    display: none;
+  }
+
+  .game-drawings-grid[data-sorting] > .game-drawings-item {
+    visibility: hidden;
   }
 
   .game-drawings-heading {
@@ -290,6 +301,18 @@ type Props = { isHidden?: boolean };
 
   .game-drawings-item[data-waiting] {
     opacity: 0;
+  }
+
+  .game-drawings-loading {
+    color: var(--text-soft);
+    font-size: 0.875rem;
+    inset: 3rem 0 auto;
+    position: absolute;
+    text-align: center;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: list-loading-pulse 1.2s var(--ease-standard) infinite alternate;
+    }
   }
 
   .game-drawings-more-button {
@@ -374,6 +397,12 @@ type Props = { isHidden?: boolean };
     from {
       opacity: 0;
       transform: scale(0.6);
+    }
+  }
+
+  @keyframes list-loading-pulse {
+    from {
+      opacity: 0.45;
     }
   }
 

@@ -194,6 +194,7 @@ export const copy = {
     gameFullscreenExit: 'Sair da tela cheia',
     gameIntro:
       'Escolha um desenho e pinte por número, com a cor de cada área, ou do seu jeito, no modo livre. O progresso fica salvo neste dispositivo.',
+    gameListLoading: 'Carregando os desenhos...',
     gameLoading: 'Carregando o desenho...',
     gameModeFree: 'Livre',
     gameModeFreeHint: 'Pinte com as cores que quiser',
