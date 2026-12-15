@@ -76,7 +76,8 @@ const checkoutLocation = CheckoutLocation.EXIT_OFFER;
   .exit-offer-body {
     clip-path: inset(0 round var(--dialog-radius));
     display: grid;
-    grid-template-columns: 15rem 1fr;
+    grid-template-columns: 15.5rem 1fr;
+    min-height: 26rem;
     position: relative;
   }
 
@@ -91,13 +92,14 @@ const checkoutLocation = CheckoutLocation.EXIT_OFFER;
     flex-grow: 1;
     gap: 2rem;
     justify-content: center;
-    padding: 2.75rem 2.5rem 2.5rem 1.5rem;
+    padding: 2.75rem 2rem 2.5rem 1.5rem;
   }
 
   .exit-offer-description {
     color: var(--text-soft);
     font-size: 0.9375rem;
     line-height: 1.625;
+    text-wrap: pretty;
   }
 
   .exit-offer-drawing {
