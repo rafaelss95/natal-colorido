@@ -14,14 +14,15 @@ import { ButtonTone } from '#source/button-tone';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
 import { ageNote, copy, heroTitle, paymentSummary } from '#source/copy';
-import { PageImage } from '#source/ebook';
+import { ebook, PageImage } from '#source/ebook';
 import { FloatCardVariant } from '#source/float-card-variant';
 import { IconSize } from '#source/icons';
 import { phaseTexts } from '#source/price-phase';
 import { PriceSize } from '#source/price-size';
 import { BuyButtonEffect } from '#source/buy-button-effect';
 import { CheckoutLocation } from '#source/checkout-location';
-import { storeNumbers } from '#source/store-numbers';
+import { ageRangesInYears } from '#source/age-ranges';
+import { gameDrawings } from '#source/game-drawings';
 
 const SNOWFLAKE_COUNT = 22;
 const stripImages = [
@@ -50,12 +51,12 @@ const checkoutLocation = CheckoutLocation.HERO;
       <div class="hero-text">
         <p class="hero-age">
           {ageNote(
-            storeNumbers.agesInYears.book.minimum,
-            storeNumbers.agesInYears.book.maximum,
+            ageRangesInYears.book.minimum,
+            ageRangesInYears.book.maximum,
           )}
         </p>
         <h1 class="hero-title">
-          {heroTitle(storeNumbers.drawingCount)}{' '}
+          {heroTitle(gameDrawings.length)}{' '}
           <span class="hero-accent">{copy.text.heroTitleAccent}</span>
         </h1>
         <div aria-hidden="true" class="hero-strip" data-part="hero-strip">
@@ -93,7 +94,7 @@ const checkoutLocation = CheckoutLocation.HERO;
             width={ButtonWidth.FULL_ON_PHONE}
           />
         </div>
-        <p class="hero-trust">{paymentSummary(storeNumbers.guaranteeInDays)}</p>
+        <p class="hero-trust">{paymentSummary(ebook.guaranteeInDays)}</p>
       </div>
     </div>
     <div class="hero-visual">

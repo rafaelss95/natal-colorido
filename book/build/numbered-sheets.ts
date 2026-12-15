@@ -6,12 +6,13 @@ import { pagedGrid, pageFooterHtml } from '#build/book-sheets';
 import { escapeHtml } from '#build/html-text';
 import { logoHtml } from '#build/logo';
 import { coverStarsSvg, drawingViewBox } from '#build/shared-sheets';
+import { ageRangesInYears } from '#source/age-ranges';
 import { colorNameText } from '#source/color-name';
 import { bookCopy, minimumAgeNote, numberedBookLead, numberedBookStepOrder } from '#source/copy';
 import { shownColorNumbers } from '#source/drawing-data';
 import { gameDrawings } from '#source/game-drawings';
-import { storeNumbers } from '#source/store-numbers';
 
+const FIRST_COLOR_NUMBER = 1;
 const ANSWERS_PAGE_DRAWING_COUNT = 12;
 const LABEL_FONT_SCALE_RATIO = 0.78;
 const coverStars = [
@@ -27,7 +28,7 @@ const coverStars = [
 const steps = [
   bookCopy.text.numberedBookStepNumbers,
   bookCopy.text.numberedBookStepLegend,
-  numberedBookStepOrder(storeNumbers.firstColorNumber),
+  numberedBookStepOrder(FIRST_COLOR_NUMBER),
   bookCopy.text.numberedBookStepFree,
 ] as const;
 const hexPrefixPattern = /^#/u;
@@ -65,9 +66,7 @@ export function numberedCoverSheet(assets: BookAssets): string {
   const numberedBookTitleFirstLineHtml = escapeHtml(bookCopy.text.numberedBookTitleFirstLine);
   const numberedBookTitleSecondLineHtml = escapeHtml(bookCopy.text.numberedBookTitleSecondLine);
   const numberedBookLeadHtml = escapeHtml(numberedBookLead(gameDrawings.length));
-  const numberedBookBadgeHtml = escapeHtml(
-    minimumAgeNote(storeNumbers.agesInYears.paintByNumberMinimum),
-  );
+  const numberedBookBadgeHtml = escapeHtml(minimumAgeNote(ageRangesInYears.paintByNumber.minimum));
   return `<section class="sheet cover">${coverStarsSvg(coverStars)}<div class="cover-top"><p class="cover-logo">${bookNameHtml}</p><h1 class="cover-title">${numberedBookTitleFirstLineHtml}<br>${numberedBookTitleSecondLineHtml}</h1><p class="cover-lead">${numberedBookLeadHtml}</p></div><div class="cover-cards"><img alt="" class="cover-card cover-card-left" src="${thumbnailUrl(assets, colorVariant('rubi'))}"><img alt="" class="cover-card cover-card-center" src="${artUrl(assets, colorVariant('fireplace'))}"><img alt="" class="cover-card cover-card-right" src="${thumbnailUrl(assets, colorVariant('train'))}"></div><div class="cover-bottom"><p class="cover-badge">${numberedBookBadgeHtml}</p></div></section>`;
 }
 

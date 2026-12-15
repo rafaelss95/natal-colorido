@@ -3,8 +3,8 @@ import ArrowLeftIcon from '#components/icons/ArrowLeftIcon.astro';
 import { copy, privacyUpdated } from '#source/copy';
 import { ebook } from '#source/ebook';
 import { IconSize } from '#source/icons';
-import { storeNumbers } from '#source/store-numbers';
 
+const POLICY_UPDATE_DATE = new Date('2026-12-13T12:00:00-03:00');
 const topics = [
   { text: copy.text.privacyVisitsText, title: copy.text.privacyVisitsTitle },
   { text: copy.text.privacySessionText, title: copy.text.privacySessionTitle },
@@ -42,9 +42,7 @@ const topics = [
         </a>
       </p>
     </div>
-    <p class="privacy-policy-updated">
-      {privacyUpdated(storeNumbers.privacyPolicyUpdateDate)}
-    </p>
+    <p class="privacy-policy-updated">{privacyUpdated(POLICY_UPDATE_DATE)}</p>
     <a class="privacy-policy-back" href="/">
       <ArrowLeftIcon size={IconSize.MEDIUM} />
       {copy.text.privacyBackLabel}

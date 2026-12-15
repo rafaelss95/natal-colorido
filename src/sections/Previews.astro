@@ -22,7 +22,6 @@ import {
 } from '#source/segmented-control';
 import { BuyButtonElement } from '#source/buy-button-element';
 import { BuyButtonPlacement } from '#source/buy-button-placement';
-import { storeNumbers } from '#source/store-numbers';
 
 const levelLabels = {
   [DrawingLevel.DETAILED]: copy.text.drawingLevelDetailed,
@@ -98,9 +97,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
           >
             <div class="previews-sample-more-body">
               <p class="previews-sample-more-count">
-                {samplesMoreCount(
-                  storeNumbers.drawingCount - samplePages.length,
-                )}
+                {samplesMoreCount(gameDrawings.length - samplePages.length)}
               </p>
               <p class="previews-sample-more-text">
                 {copy.text.samplesMoreText}
@@ -120,7 +117,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
         </li>
       </ul>
       <p class="previews-sample-note">
-        {sampleNote(samplePages.length, storeNumbers.drawingCount)}
+        {sampleNote(samplePages.length, gameDrawings.length)}
       </p>
     </div>
   </div>

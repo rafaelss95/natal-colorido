@@ -6,7 +6,7 @@ import { FooterLinkVariant } from '#source/footer-link-variant';
 import { GAME_PATH } from '#source/game-drawings';
 import { siteAddress } from '#source/site-address';
 import { isProductionBuild } from '#source/site-url';
-import { storeNumbers } from '#source/store-numbers';
+import { ebook } from '#source/ebook';
 
 type Props = { hasExitOffer?: boolean };
 
@@ -59,7 +59,7 @@ const footerSignatureText = footerSignature(new Date().getFullYear());
     </div>
     <div class="footer-row">
       <p class="footer-fine footer-payment">
-        {paymentSummary(storeNumbers.guaranteeInDays)}
+        {paymentSummary(ebook.guaranteeInDays)}
       </p>
       <p class="footer-fine footer-signature">{footerSignatureText}</p>
     </div>

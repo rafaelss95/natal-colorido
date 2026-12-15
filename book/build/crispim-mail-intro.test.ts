@@ -3,6 +3,7 @@ import { crispimMailIntroSheet, introPoses } from '#build/crispim-mail-intro';
 import { giftTagCount } from '#build/gift-tags';
 import { greetingCardCount } from '#build/greeting-cards';
 import { escapeHtml } from '#build/html-text';
+import { ageRangesInYears } from '#source/age-ranges';
 import {
   bookCopy,
   bookHowToLevelDetailed,
@@ -10,7 +11,6 @@ import {
   crispimMailContentsColoringCards,
   crispimMailContentsTags,
 } from '#source/copy';
-import { storeNumbers } from '#source/store-numbers';
 
 const INTRO_CARD_COUNT = 4;
 const LEVEL_STAR_COUNT = 3;
@@ -51,17 +51,14 @@ test('tells the two card levels apart with the stars of the book', () => {
   expect(html.match(/class="level-star"/gu)).toHaveLength(LEVEL_STAR_COUNT);
   expect(html).toContain(
     escapeHtml(
-      bookHowToLevelSimple(
-        storeNumbers.agesInYears.book.minimum,
-        storeNumbers.agesInYears.simpleDrawingMaximum,
-      ),
+      bookHowToLevelSimple(ageRangesInYears.book.minimum, ageRangesInYears.simpleDrawings.maximum),
     ),
   );
   expect(html).toContain(
     escapeHtml(
       bookHowToLevelDetailed(
-        storeNumbers.agesInYears.detailedDrawingMinimum,
-        storeNumbers.agesInYears.book.maximum,
+        ageRangesInYears.detailedDrawings.minimum,
+        ageRangesInYears.book.maximum,
       ),
     ),
   );

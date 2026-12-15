@@ -25,7 +25,7 @@ export function copyNumberProblems(
       }
       const { line } = source.getLineAndCharacterOfPosition(node.getStart(source));
       problems.push(
-        `${filePath}:${String(line + 1)} writes the number ${number} in the copy, take it as a parameter and pass the constant from source/store-numbers.ts`,
+        `${filePath}:${String(line + 1)} writes the number ${number} in the copy, take it as a parameter so the caller passes the number from the module that owns it`,
       );
     }
     typescript.forEachChild(node, visit);

@@ -7,7 +7,7 @@ import { copy, coverLead } from '#source/copy';
 import { CoverCorners } from '#source/cover-corners';
 import { coverPages } from '#source/ebook';
 import { starPath } from '#source/star-path';
-import { storeNumbers } from '#source/store-numbers';
+import { gameDrawings } from '#source/game-drawings';
 
 type Props = { corners?: CoverCorners };
 
@@ -53,7 +53,7 @@ const cornerClasses = {
       <LogoMark />
       {copy.text.ebookTitle}
     </p>
-    <p class="ebook-cover-lead">{coverLead(storeNumbers.drawingCount)}</p>
+    <p class="ebook-cover-lead">{coverLead(gameDrawings.length)}</p>
   </div>
   <div class="ebook-cover-cards">
     <div class="ebook-cover-card ebook-cover-card-left">

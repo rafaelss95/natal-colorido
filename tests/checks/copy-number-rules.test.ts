@@ -13,7 +13,7 @@ function problemsOf(filePath: string, text: string): ReadonlyArray<string> {
 
 test('the copy takes every number it writes as a parameter', () => {
   expect(problemsOf(copyPath, "const text = { guaranteeNote: 'Garantia de 7 dias' };")).toEqual([
-    'source/copy.ts:1 writes the number 7 in the copy, take it as a parameter and pass the constant from source/store-numbers.ts',
+    'source/copy.ts:1 writes the number 7 in the copy, take it as a parameter so the caller passes the number from the module that owns it',
   ]);
   expect(
     problemsOf(
@@ -21,10 +21,10 @@ test('the copy takes every number it writes as a parameter', () => {
       `const note = ${backtick}até ${dayPlaceholder} de dezembro de 2026${backtick};`,
     ),
   ).toEqual([
-    'source/copy.ts:1 writes the number 2026 in the copy, take it as a parameter and pass the constant from source/store-numbers.ts',
+    'source/copy.ts:1 writes the number 2026 in the copy, take it as a parameter so the caller passes the number from the module that owns it',
   ]);
   expect(problemsOf(copyPath, "const discount = '50% OFF';")).toEqual([
-    'source/copy.ts:1 writes the number 50 in the copy, take it as a parameter and pass the constant from source/store-numbers.ts',
+    'source/copy.ts:1 writes the number 50 in the copy, take it as a parameter so the caller passes the number from the module that owns it',
   ]);
   expect(
     problemsOf(copyPath, `const note = ${backtick}Garantia de ${countPlaceholder}${backtick};`),

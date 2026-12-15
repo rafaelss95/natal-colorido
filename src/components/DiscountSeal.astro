@@ -2,12 +2,12 @@
 import PhaseContent from '#components/PhaseContent.astro';
 import { copy, discountPercent } from '#source/copy';
 import { offerPhases } from '#source/price-phase';
-import { storeNumbers } from '#source/store-numbers';
+import { prices } from '#source/prices';
 ---
 <PhaseContent phases={offerPhases}>
   <span class="discount-seal">
     <span class="discount-seal-percent">
-      {discountPercent(storeNumbers.discountPercent)}
+      {discountPercent(prices.discountPercent)}
     </span>
     <span class="discount-seal-off">{copy.text.discountOff}</span>
   </span>

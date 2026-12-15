@@ -7,6 +7,7 @@ import { copyHtml, escapeHtml, strongHtml } from '#build/html-text';
 import { levelStarsHtml } from '#build/level-stars';
 import { logoHtml } from '#build/logo';
 import { SpriteName } from '#drawing/sprites/sprite';
+import { ageRangesInYears } from '#source/age-ranges';
 import {
   bookCopy,
   bookHelp,
@@ -18,7 +19,7 @@ import {
 } from '#source/copy';
 import { ebook } from '#source/ebook';
 import { DrawingLevel } from '#source/game-drawings';
-import { storeNumbers } from '#source/store-numbers';
+import { paperWeightsInGrams } from '#source/paper-weights';
 
 const introCards = [
   {
@@ -36,7 +37,7 @@ const introCards = [
     items: [
       bookCopy.text.bookHowToPrintSheet,
       bookCopy.text.bookHowToPrintFit,
-      crispimMailPrintPaper(storeNumbers.paperWeightsInGrams.sturdy),
+      crispimMailPrintPaper(paperWeightsInGrams.sturdy),
       bookCopy.text.crispimMailPrintColor,
     ],
     title: bookCopy.text.bookHowToPrintTitle,
@@ -54,15 +55,15 @@ const levelItems = [
   {
     level: DrawingLevel.SIMPLE,
     text: bookHowToLevelSimple(
-      storeNumbers.agesInYears.book.minimum,
-      storeNumbers.agesInYears.simpleDrawingMaximum,
+      ageRangesInYears.book.minimum,
+      ageRangesInYears.simpleDrawings.maximum,
     ),
   },
   {
     level: DrawingLevel.DETAILED,
     text: bookHowToLevelDetailed(
-      storeNumbers.agesInYears.detailedDrawingMinimum,
-      storeNumbers.agesInYears.book.maximum,
+      ageRangesInYears.detailedDrawings.minimum,
+      ageRangesInYears.book.maximum,
     ),
   },
 ] as const;

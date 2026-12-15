@@ -5,6 +5,7 @@ import { levelName, levelStarsHtml } from '#build/level-stars';
 import { logoHtml } from '#build/logo';
 import { qrCodeSvg } from '#build/qr-code';
 import { coverStarsSvg } from '#build/shared-sheets';
+import { ageRangesInYears } from '#source/age-ranges';
 import {
   ageNote,
   bookCopy,
@@ -19,9 +20,9 @@ import {
 } from '#source/copy';
 import { coverPages, ebook, OFFER_DRAWING } from '#source/ebook';
 import { DrawingLevel, GAME_PATH, gameDrawings, NUMBERED_BOOK_PATH } from '#source/game-drawings';
+import { paperWeightsInGrams } from '#source/paper-weights';
 import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
-import { storeNumbers } from '#source/store-numbers';
 
 const IDEAS_PAGE_DRAWING_COUNT = 12;
 const coverStars = [
@@ -40,7 +41,7 @@ const howToCards = [
       bookCopy.text.bookHowToPrintSheet,
       bookCopy.text.bookHowToPrintFit,
       bookCopy.text.bookHowToPrintRepeat,
-      bookHowToPrintPaper(storeNumbers.paperWeightsInGrams.paint),
+      bookHowToPrintPaper(paperWeightsInGrams.paint),
     ],
     title: bookCopy.text.bookHowToPrintTitle,
   },
@@ -59,15 +60,15 @@ const levelItems = [
   {
     level: DrawingLevel.SIMPLE,
     text: bookHowToLevelSimple(
-      storeNumbers.agesInYears.book.minimum,
-      storeNumbers.agesInYears.simpleDrawingMaximum,
+      ageRangesInYears.book.minimum,
+      ageRangesInYears.simpleDrawings.maximum,
     ),
   },
   {
     level: DrawingLevel.DETAILED,
     text: bookHowToLevelDetailed(
-      storeNumbers.agesInYears.detailedDrawingMinimum,
-      storeNumbers.agesInYears.book.maximum,
+      ageRangesInYears.detailedDrawings.minimum,
+      ageRangesInYears.book.maximum,
     ),
   },
 ] as const;
@@ -95,7 +96,7 @@ export function coverSheet(assets: BookAssets): string {
   const bookCoverTitleSecondLineHtml = escapeHtml(bookCopy.text.bookCoverTitleSecondLine);
   const bookCoverLeadHtml = escapeHtml(coverLead(gameDrawings.length));
   const bookCoverBadgeHtml = escapeHtml(
-    ageNote(storeNumbers.agesInYears.book.minimum, storeNumbers.agesInYears.book.maximum),
+    ageNote(ageRangesInYears.book.minimum, ageRangesInYears.book.maximum),
   );
   const bookCoverBonusHtml = escapeHtml(bookCopy.text.bookCoverBonus);
   return `<section class="sheet cover">${coverStarsSvg(coverStars)}<div class="cover-top"><p class="cover-kicker">${coverKickerHtml}</p><h1 class="cover-title cover-title-single">${bookCoverTitleFirstLineHtml} ${bookCoverTitleSecondLineHtml}</h1><p class="cover-lead cover-lead-single">${bookCoverLeadHtml}</p></div><div class="cover-cards"><img alt="" class="cover-card cover-card-left" src="${artUrl(assets, coverPages.left)}"><img alt="" class="cover-card cover-card-center" src="${artUrl(assets, coverPages.center)}"><img alt="" class="cover-card cover-card-right" src="${artUrl(assets, coverPages.right)}"></div><div class="cover-bottom"><p class="cover-badge">${bookCoverBadgeHtml}</p><p class="cover-bonus">${bookCoverBonusHtml}</p></div></section>`;

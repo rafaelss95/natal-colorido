@@ -10,7 +10,7 @@ import {
   pricePhaseOn,
   regularPriceText,
 } from '#source/price-phase';
-import { storeNumbers } from '#source/store-numbers';
+import { prices } from '#source/prices';
 
 const OFFER_PRICE_IN_CENTS = 1497;
 const REGULAR_PRICE_IN_CENTS = 2990;
@@ -19,14 +19,14 @@ const FIFTY_PERCENT = 50;
 const SIXTY_TWO_CENTS = 62;
 
 test('every shown price comes from the price in cents', () => {
-  expect(offerPriceText).toBe(formattedPrice(storeNumbers.pricesInCents.offer));
-  expect(regularPriceText).toBe(formattedPrice(storeNumbers.pricesInCents.regular));
+  expect(offerPriceText).toBe(formattedPrice(prices.offerInCents));
+  expect(regularPriceText).toBe(formattedPrice(prices.regularInCents));
   expect(formattedPrice(OFFER_PRICE_IN_CENTS)).toMatch(/^R\$ \d+,\d{2}$/u);
   expect(formattedPrice(REGULAR_PRICE_IN_CENTS)).toMatch(/^R\$ \d+,\d{2}$/u);
 });
 
 test('the discount seal rounds the saving to a whole percent', () => {
-  expect(storeNumbers.discountPercent).toBe(FIFTY_PERCENT);
+  expect(prices.discountPercent).toBe(FIFTY_PERCENT);
 });
 
 test('the price per page follows the price of each phase', () => {

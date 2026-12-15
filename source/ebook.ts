@@ -44,12 +44,13 @@ export const samplePages = [
 ] as const satisfies ReadonlyArray<SamplePageEntry>;
 
 export const ebook: Ebook = {
+  guaranteeInDays: 7,
   paymentMethods: copy.text.paymentMethods,
   supportEmail: 'contato@natalcolorido.com.br',
 };
 
 export type CoverPages = { center: PageImage; left: PageImage; right: PageImage };
 
-export type Ebook = { paymentMethods: string; supportEmail: string };
+export type Ebook = { guaranteeInDays: number; paymentMethods: string; supportEmail: string };
 
 export type SamplePageEntry = { image: SamplePage; title: string };
