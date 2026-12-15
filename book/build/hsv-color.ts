@@ -37,8 +37,7 @@ function buildDivisorTable(numerator: number): Int32Array {
 function sectorHue({ blue, green, red }: RgbColor, value: number, difference: number): number {
   if (value === red) {
     return green - blue;
-  }
-  if (value === green) {
+  } else if (value === green) {
     return blue - red + GREEN_HUE_SECTOR * difference;
   }
   return red - green + BLUE_HUE_SECTOR * difference;

@@ -140,8 +140,7 @@ function scaledSegmentDistance(point: PixelPoint, { end, start }: Chord): number
     (point.column - start.column) * deltaColumn + (point.row - start.row) * deltaRow;
   if (projection < 0) {
     return squaredLength(start, point) * length;
-  }
-  if (projection > length) {
+  } else if (projection > length) {
     return squaredLength(end, point) * length;
   }
   const cross = (point.row - start.row) * deltaColumn - (point.column - start.column) * deltaRow;
