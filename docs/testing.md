@@ -24,7 +24,7 @@ The project checks read TypeScript with `createSourceFile` from the TypeScript 5
 
 ## Browser tests
 
-`npm run build` and then `npm run test:browser` open the built site in Chromium at 1440 by 900, at 820 by 1180, and at 390 by 844. The tests click through the theme, the questions, the book, the color mode, the offer, and the exit offer, check the console, and compare every section with the screenshots in `tests/browser/screenshots`.
+`npm run build` and then `npm run test:browser` open the built site in Chromium at 1440 by 900, at 820 by 1180, and at 390 by 844. The tests click through the theme, the questions, the book, the color mode, the offer, and the exit offer, check the console, and compare every section with the screenshots in `tests/browser/screenshots`. Each section screenshot starts at the top of its section, after the animations end, so a section that changes height moves no other screenshot.
 
 Each section screenshot is named after the `data-part` of its section, such as `light-offer.png`, so adding or moving a section changes only that section's screenshot.
 
@@ -42,11 +42,11 @@ Playwright forbids a focused test everywhere and retries a failed test only in C
 
 After the build, `npm run check:lighthouse` runs Lighthouse on the phone and desktop presets and fails under 100 for accessibility, best practices, and SEO or under 90 for performance. The performance score moves a few points between runs, so the byte budget is the steady guard.
 
-CI runs the same steps in parallel jobs. The check job runs the static checks and the unit tests. The browser job runs once for each screen in `playwright.config.ts`, desktop, phone, and tablet, at the same time, and only the desktop run checks the built images and runs Lighthouse. The Chromium download is cached between runs. The secrets job runs `npm run check:secrets`, which scans every commit of the Git history with gitleaks and prints each finding redacted. The workflow pins the gitleaks version and checks the download against the checksums of its release. Locally, the script needs gitleaks installed, so `npm run check` leaves it out.
+CI runs the same steps in parallel jobs. The check job runs the static checks and the unit tests. The generated job makes again the video, the book, and the drawings when a file they read changed, and fails when one comes out different from the committed file, as `docs/artwork.md` describes. The browser job runs once for each screen in `playwright.config.ts`, desktop, phone, and tablet, at the same time, and only the desktop run checks the built images and runs Lighthouse. The Chromium download is cached between runs. The secrets job runs `npm run check:secrets`, which scans every commit of the Git history with gitleaks and prints each finding redacted. The workflow pins the gitleaks version and checks the download against the checksums of its release. Locally, the script needs gitleaks installed, so `npm run check` leaves it out.
 
 CI skips a draft pull request. A workflow that listens to `pull_request` uses `opened`, `synchronize`, `reopened`, and `ready_for_review`, and each job checks `github.event.pull_request.draft == false`, so the run starts when the pull request leaves draft. A push to `main` still runs. Concurrency cancels the older run for that pull request. CI also checks that the pull request title is a Conventional Commit.
 
-When a visual change is intended, run the Update screenshots workflow on the branch in GitHub Actions. Screenshots updated on another machine differ from the ones CI takes by about 1% of the pixels, even on Ubuntu 24.04 with the same packages, so CI would reject them. The workflow commits the new screenshots. A commit made by the workflow does not start CI, so push again or rerun CI afterwards.
+When a visual change is intended, run the Update generated files workflow on the branch in GitHub Actions. Screenshots updated on another machine differ from the ones CI takes by about 1% of the pixels, even on Ubuntu 24.04 with the same packages, so CI would reject them. The workflow makes again the generated files that changed, as `docs/artwork.md` describes, and commits them and the new screenshots. A commit made by the workflow does not start CI, so push again or rerun CI afterwards.
 
 ## What each check enforces
 
