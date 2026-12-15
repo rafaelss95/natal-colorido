@@ -21,11 +21,9 @@ export function pricePhaseOn(now: Date): PricePhase {
   const { dayOfDecemberNumber } = christmasClock(now);
   if (dayOfDecemberNumber === 0 || dayOfDecemberNumber > OFFER_LAST_DAY_NUMBER) {
     return PricePhase.REGULAR;
-  }
-  if (dayOfDecemberNumber === OFFER_LAST_DAY_NUMBER) {
+  } else if (dayOfDecemberNumber === OFFER_LAST_DAY_NUMBER) {
     return PricePhase.LAST_DAY;
-  }
-  if (dayOfDecemberNumber >= LAST_DAYS_START_DAY_NUMBER) {
+  } else if (dayOfDecemberNumber >= LAST_DAYS_START_DAY_NUMBER) {
     return PricePhase.LAST_DAYS;
   }
   return PricePhase.OFFER;
