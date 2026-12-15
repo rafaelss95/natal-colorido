@@ -3,10 +3,22 @@ import {
   cookieAcceptedEventName,
   cookieChoiceStorageKey,
 } from '#source/cookie-consent';
+import { copy } from '#source/copy';
+import { ebook } from '#source/ebook';
+import { PricePhase } from '#source/price-phase';
 
+const CENTS_PER_REAL_COUNT = 100;
 const metaPixelEnabledValue = 'on';
+const otherLocation = 'other';
 const pixelLibraryAddress = 'https://connect.facebook.net/en_US/fbevents.js';
 const pixelStartCommand = ['in', 'it'].join('');
+const productDetails = {
+  content_ids: ['natal-colorido'],
+  content_name: copy.text.ebookTitle,
+  content_type: 'product',
+  currency: 'BRL',
+} as const;
+const sectionSeenMargin = '0px 0px -50% 0px';
 export const metaPixelEventHost = 'https://www.facebook.com';
 export const metaPixelScriptHost = 'https://connect.facebook.net';
 
@@ -30,7 +42,7 @@ export function metaPixelIdentifier(value: string | null): string | null {
   return value;
 }
 
-export function metaPixelPageViewScript(pixelIdentifier: string): string {
+export function metaPixelScript(pixelIdentifier: string): string {
   const acceptedChoice = JSON.stringify(CookieChoice.ACCEPTED);
   const acceptedEvent = JSON.stringify(cookieAcceptedEventName);
   const identifier = JSON.stringify(pixelIdentifier);
@@ -39,7 +51,8 @@ export function metaPixelPageViewScript(pixelIdentifier: string): string {
   const storageKey = JSON.stringify(cookieChoiceStorageKey);
   const snippet = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',${libraryAddress});fbq(${startCommand},${identifier});fbq('track','PageView');`;
   return `(() => {
-  const start = () => { ${snippet} };
+${storeEventsScript()}
+  const start = () => { ${snippet} trackStore(); };
   const readChoice = () => {
     try {
       return localStorage.getItem(${storageKey});
@@ -50,6 +63,46 @@ export function metaPixelPageViewScript(pixelIdentifier: string): string {
   if (readChoice() === ${acceptedChoice}) start();
   document.addEventListener(${acceptedEvent}, start, { once: true });
 })();`;
+}
+
+function storeEventsScript(): string {
+  const offerValue = String(ebook.offerPriceInCents / CENTS_PER_REAL_COUNT);
+  const other = JSON.stringify(otherLocation);
+  const product = JSON.stringify(productDetails);
+  const regularPhase = JSON.stringify(PricePhase.REGULAR);
+  const regularValue = String(ebook.regularPriceInCents / CENTS_PER_REAL_COUNT);
+  const seenMargin = JSON.stringify(sectionSeenMargin);
+  return `  const product = ${product};
+  const store = document.querySelector('[data-price-phase]');
+  const value = () => (store?.dataset.pricePhase === ${regularPhase} ? ${regularValue} : ${offerValue});
+  const locationOf = (element) => element.closest('[data-checkout-location]')?.dataset.checkoutLocation ?? ${other};
+  const send = (name, details) => fbq('trackCustom', name, { ...product, ...details, value: value() });
+  const sendWhenSeen = (selector, name) => {
+    const section = document.querySelector(selector);
+    if (section == null) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      send(name, {});
+    }, { rootMargin: ${seenMargin} });
+    observer.observe(section);
+  };
+  const trackStore = () => {
+    if (store == null) return;
+    fbq('track', 'ViewContent', { ...product, value: value() });
+    sendWhenSeen('[data-part="previews"]', 'ViewSamples');
+    sendWhenSeen('[data-part="offer"]', 'ViewOffer');
+    document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const buyButton = event.target.closest('[data-part="buy-button"]');
+      if (buyButton != null) {
+        send('BuyButtonClick', { location: locationOf(buyButton) });
+        return;
+      }
+      const zoom = event.target.closest('[data-part="page-zoom"]');
+      if (zoom != null) send('OpenSample', { location: locationOf(zoom) });
+    }, { capture: true });
+  };`;
 }
 
 export type MetaPixelEnvironment = { flag: string | null; identifier: string | null };

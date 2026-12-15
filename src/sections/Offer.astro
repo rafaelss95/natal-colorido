@@ -23,6 +23,7 @@ import {
 } from '#source/art-image';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
+import { CheckoutLocation } from '#source/checkout-location';
 import { copy, formatCopyText } from '#source/copy';
 import { BookPage, ebook } from '#source/ebook';
 import { IconSize } from '#source/icons';
@@ -96,8 +97,14 @@ const slides = [
     name: BookPage.NUMBERED,
   },
 ] as const;
+const checkoutLocation = CheckoutLocation.OFFER;
 ---
-<section class="offer section-tint" data-part="offer" id="livro">
+<section
+  class="offer section-tint"
+  data-checkout-location={checkoutLocation}
+  data-part="offer"
+  id="livro"
+>
   <div class="container offer-grid">
     <div class="offer-heading">
       <SectionHeading

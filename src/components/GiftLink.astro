@@ -1,10 +1,18 @@
 ---
 import GiftIcon from '#components/icons/GiftIcon.astro';
 import { checkoutLink } from '#source/checkout-link';
+import { CheckoutLocation } from '#source/checkout-location';
 import { copy } from '#source/copy';
 import { IconSize } from '#source/icons';
+
+const checkoutLocation = CheckoutLocation.GIFT;
 ---
-<a class="gift-link hover-group" data-part="buy-button" href={checkoutLink()}>
+<a
+  class="gift-link hover-group"
+  data-checkout-location={checkoutLocation}
+  data-part="buy-button"
+  href={checkoutLink()}
+>
   <span class="gift-link-icon hover-tilt">
     <GiftIcon size={IconSize.MEDIUM} />
   </span>

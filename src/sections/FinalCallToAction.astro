@@ -13,6 +13,7 @@ import SectionHeading from '#components/SectionHeading.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
+import { CheckoutLocation } from '#source/checkout-location';
 import { copy, formatCopyText } from '#source/copy';
 import { PageImage } from '#source/ebook';
 import { FloatCardVariant } from '#source/float-card-variant';
@@ -43,8 +44,13 @@ const flowSteps = [
   { icon: DownloadIcon, label: copy.text.finalFlowDownload },
   { icon: PencilLineIcon, label: copy.text.finalFlowPaint },
 ];
+const checkoutLocation = CheckoutLocation.FINAL;
 ---
-<section class="section" data-part="final-call-to-action">
+<section
+  class="section"
+  data-checkout-location={checkoutLocation}
+  data-part="final-call-to-action"
+>
   <div class="container">
     <div class="final-call-to-action-card hover-lift reveal">
       <svg

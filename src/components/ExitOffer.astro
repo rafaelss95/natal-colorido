@@ -7,6 +7,7 @@ import Dialog from '#components/Dialog.astro';
 import OfferCountdown from '#components/OfferCountdown.astro';
 import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
 import { ButtonVariant } from '#source/button-variant';
+import { CheckoutLocation } from '#source/checkout-location';
 import { copy, formatCopyText } from '#source/copy';
 import { DialogSize } from '#source/dialog-size';
 import { DrawingLevel, gameDrawings } from '#source/game-drawings';
@@ -19,13 +20,14 @@ const shownDrawings = gameDrawings
 const title = formatCopyText(copy.text.exitOfferTitle, {
   drawingCount: gameDrawings.length,
 });
+const checkoutLocation = CheckoutLocation.EXIT_OFFER;
 ---
 <Dialog
   aria-labelledby="exit-offer-title"
   part="exit-offer"
   size={DialogSize.LARGE}
 >
-  <div class="exit-offer-body">
+  <div class="exit-offer-body" data-checkout-location={checkoutLocation}>
     <div class="exit-offer-art">
       <ul class="exit-offer-drawings">
         {shownDrawings.map((thumb) => (
