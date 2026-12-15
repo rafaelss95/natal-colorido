@@ -33,6 +33,7 @@ export async function compareGame(
   await page.goto(GAME_PATH);
   await waitForPageAssets(page);
   await expect(page).toHaveScreenshot(`game-${colorScheme}-drawings${suffix}.png`);
+  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
   await page.getByRole('button', { name: copy.text.drawingRubi }).click();
   await expect(page.getByText(copy.text.gameLoading)).toBeHidden();
   await waitForPageAssets(page);
