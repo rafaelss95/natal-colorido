@@ -4,5 +4,8 @@ title = "natal-colorido"
 useDefault = true
 
 [[allowlists]]
-description = "Cloudflare Web Analytics site token, which every page already sends to the browser"
-regexes = ['''^0da3b407701a4cba98c35137fe8b5025$''']
+description = "Public keys that every page already sends to the browser: the Cloudflare Web Analytics site token and the PostHog project key, which only lets a page send events"
+regexes = [
+  '''^0da3b407701a4cba98c35137fe8b5025$''',
+  '''^phc_nMGsWto9B4ytp6hiiLKtbrTUgFwqMUsvHtH9WS5q5mgK$''',
+]
