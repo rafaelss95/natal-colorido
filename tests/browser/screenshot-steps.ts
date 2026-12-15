@@ -8,6 +8,35 @@ const SCREENSHOT_DAY = new Date('2026-12-15T12:00:00-03:00');
 const SCREENSHOT_DAY_START = new Date('2026-12-15T11:59:59-03:00');
 const SECTION_NAME_PATTERN = /^[a-z]+(?:-[a-z]+)*$/u;
 
+async function settleAnimations(page: Page): Promise<void> {
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .flatMap((animation) =>
+          animation.effect?.getComputedTiming().endTime === Number.POSITIVE_INFINITY
+            ? []
+            : [animation.finished.catch(() => null)],
+        ),
+    ),
+  );
+  await page.evaluate(() => {
+    for (const animation of document.getAnimations()) {
+      const { effect, playState } = animation;
+      if (
+        playState !== 'finished' ||
+        !(effect instanceof KeyframeEffect) ||
+        effect.pseudoElement != null ||
+        effect.target?.checkVisibility() !== true
+      ) {
+        continue;
+      }
+      animation.commitStyles();
+      animation.cancel();
+    }
+  });
+}
+
 async function waitForPageAssets(page: Page): Promise<void> {
   await expect
     .poll(() =>
@@ -22,17 +51,7 @@ async function waitForPageAssets(page: Page): Promise<void> {
       ),
     )
     .toBe(true);
-  await page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .flatMap((animation) =>
-          animation.effect?.getComputedTiming().endTime === Number.POSITIVE_INFINITY
-            ? []
-            : [animation.finished.catch(() => null)],
-        ),
-    ),
-  );
+  await settleAnimations(page);
   await page.evaluate(() => {
     const decodes: Promise<unknown>[] = [];
     for (const image of document.images) {
