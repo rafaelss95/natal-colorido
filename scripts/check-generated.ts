@@ -76,11 +76,13 @@ const problems = [
         (file) =>
           `${file} changes when ${outputsOfFile(file)
             .map((output) => generatedCommand(output))
-            .join(' and ')} runs again: run npm run generated and commit it`,
+            .join(
+              ' and ',
+            )} runs again in CI: run the Update generated files workflow on this branch`,
       )
     : [],
 ].flat();
 if (!isCheck && changedFiles.length > 0) {
-  process.stdout.write(`commit the regenerated files:\n${changedFiles.join('\n')}\n`);
+  process.stdout.write(`these generated files changed:\n${changedFiles.join('\n')}\n`);
 }
 process.exitCode = reportProblems(problems);
