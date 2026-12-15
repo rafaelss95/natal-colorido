@@ -17,14 +17,14 @@ test('a missing file under .well-known answers not found, so tools do not read t
   expect(response.headers.get('location')).toBeNull();
 });
 
-test('an unknown drawing returns to the list and keeps the query', () => {
+test('an unknown drawing returns to the list and keeps the query', async () => {
   const base = `https://giftshop.example${GAME_PATH}`;
-  const response = worker.fetch(new Request(`${base}unknown?from=link`));
+  const response = await worker.fetch(new Request(`${base}unknown?from=link`));
   expect(response.status).toBe(REDIRECT_STATUS_NUMBER);
   expect(response.headers.get('location')).toBe(`${base}?from=link`);
 });
 
-test('the Worker answers every other request it receives with the redirect', () => {
-  const response = worker.fetch(new Request('https://giftshop.example/old'));
+test('the Worker answers every other request it receives with the redirect', async () => {
+  const response = await worker.fetch(new Request('https://giftshop.example/old'));
   expect(response.headers.get('location')).toBe('https://giftshop.example/');
 });
