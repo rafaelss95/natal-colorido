@@ -7,9 +7,6 @@ type Props = { hasExitOffer?: boolean };
 
 const { hasExitOffer = false } = Astro.props;
 const isGame = Astro.url.pathname.startsWith(GAME_PATH);
-const footerPaymentText = formatCopyText(copy.text.footerPayment, {
-  methods: copy.text.paymentMethods,
-});
 const footerSignatureText = formatCopyText(copy.text.footerSignature, {
   year: new Date().getFullYear(),
 });
@@ -19,6 +16,18 @@ const footerSignatureText = formatCopyText(copy.text.footerSignature, {
     <div class="footer-row">
       <p class="footer-text">{copy.text.footerText}</p>
       <nav aria-label={copy.text.footerNavigationLabel} class="footer-links">
+        <TestingOnly>
+          <button
+            class="footer-link footer-link-testing"
+            data-part="cookie-preview"
+            type="button"
+          >
+            {copy.text.footerCookiesLink}
+          </button>
+        </TestingOnly>
+        <a class="footer-link" href="/#duvidas">
+          {copy.text.footerQuestionsLink}
+        </a>
         <TestingOnly>
           {isGame ? (
             <a class="footer-link footer-link-testing" href="/">
@@ -38,24 +47,14 @@ const footerSignatureText = formatCopyText(copy.text.footerSignature, {
               {copy.text.footerExitOfferLink}
             </button>
           )}
-          <button
-            class="footer-link footer-link-testing"
-            data-part="cookie-preview"
-            type="button"
-          >
-            {copy.text.footerCookiesLink}
-          </button>
         </TestingOnly>
-        <a class="footer-link" href="/#duvidas">
-          {copy.text.footerQuestionsLink}
-        </a>
         <a class="footer-link" href="/privacidade/">
           {copy.text.privacyLink}
         </a>
       </nav>
     </div>
     <div class="footer-row">
-      <p class="footer-fine">{footerPaymentText}</p>
+      <p class="footer-fine">{copy.text.paymentSummary}</p>
       <p class="footer-fine">{footerSignatureText}</p>
     </div>
   </div>
