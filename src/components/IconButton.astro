@@ -29,7 +29,7 @@ const {
 } = Astro.props;
 const Element = href == null ? 'button' : 'a';
 const tagAttributes =
-  href == null ? { disabled: isDisabled, type: 'button' } : { href };
+  href == null ? { disabled: isDisabled, type: 'button' as const } : { href };
 const hasToggledIcon = Astro.slots.has('toggled');
 const tooltipAlignClasses = {
   [TooltipAlign.CENTER]: null,

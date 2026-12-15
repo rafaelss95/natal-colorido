@@ -5,7 +5,7 @@ type Props = { href?: string; part?: string; variant: FooterLinkVariant };
 
 const { href, part, variant } = Astro.props;
 const Element = href == null ? 'button' : 'a';
-const elementAttributes = href == null ? { type: 'button' } : { href };
+const elementAttributes = href == null ? { type: 'button' as const } : { href };
 const variantClasses = {
   [FooterLinkVariant.REGULAR]: 'footer-link-regular',
   [FooterLinkVariant.TESTING]: 'footer-link-testing',

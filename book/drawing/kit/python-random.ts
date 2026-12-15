@@ -20,7 +20,7 @@ const WORD_LENGTH_IN_BITS = 32;
 const HIGH_PART_SHIFT_IN_BITS = 5;
 const LOW_PART_SHIFT_IN_BITS = 6;
 const HIGH_PART_SCALE = 67_108_864;
-const MANTISSA_SCALE = 9_007_199_254_740_992;
+const MANTISSA_SCALE = Number.MAX_SAFE_INTEGER + 1;
 
 export class PythonRandom {
   readonly #state = new Uint32Array(STATE_LENGTH);

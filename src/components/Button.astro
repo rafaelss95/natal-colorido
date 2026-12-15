@@ -5,7 +5,7 @@ type Props = { href?: string; part?: string; tone: ButtonTone };
 
 const { href, part, tone } = Astro.props;
 const Element = href == null ? 'button' : 'a';
-const elementAttributes = href == null ? { type: 'button' } : { href };
+const elementAttributes = href == null ? { type: 'button' as const } : { href };
 const toneClasses = {
   [ButtonTone.DANGER]: 'button-danger',
   [ButtonTone.PRIMARY]: 'button-primary',
