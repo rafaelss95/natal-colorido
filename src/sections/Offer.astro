@@ -29,6 +29,7 @@ import { BookPage, ebook } from '#source/ebook';
 import { IconSize } from '#source/icons';
 import type { IncludedItem } from '#source/included-tag';
 import { IncludedTag } from '#source/included-tag';
+import { PageShape } from '#source/page-shape';
 import { PriceSize } from '#source/price-size';
 import { Image } from 'astro:assets';
 import { BuyButtonEffect } from '#source/buy-button-effect';
@@ -149,6 +150,7 @@ const checkoutLocation = CheckoutLocation.OFFER;
                   <PageZoom
                     line={slide.image}
                     name={`offer-${slide.name}`}
+                    shape={PageShape.PAGE}
                     title={slide.label}
                   />
                 </div>

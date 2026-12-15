@@ -18,6 +18,7 @@ import { CheckoutLocation } from '#source/checkout-location';
 import { copy, formatCopyText } from '#source/copy';
 import { ebook, samplePages } from '#source/ebook';
 import { DrawingLevel, gameDrawings } from '#source/game-drawings';
+import { PageShape } from '#source/page-shape';
 import { PriceSize } from '#source/price-size';
 import {
   SegmentedControlRole,
@@ -87,6 +88,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
                 color={sampleImages[page.image].color}
                 line={sampleImages[page.image].line}
                 name={page.image}
+                shape={PageShape.SAMPLE}
                 title={page.title}
               />
               <DrawingMeta
