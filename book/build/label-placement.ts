@@ -40,8 +40,7 @@ export function placeLabel(
 function labelSize(scaled: number): LabelSize {
   if (scaled <= MINIMUM_LABEL_SIZE_IN_PIXELS) {
     return { isSizeClamped: true, size: MINIMUM_LABEL_SIZE_IN_PIXELS };
-  }
-  if (scaled >= MAXIMUM_LABEL_SIZE_IN_PIXELS) {
+  } else if (scaled >= MAXIMUM_LABEL_SIZE_IN_PIXELS) {
     return { isSizeClamped: true, size: MAXIMUM_LABEL_SIZE_IN_PIXELS };
   }
   return { isSizeClamped: false, size: roundToTenths(scaled) };
