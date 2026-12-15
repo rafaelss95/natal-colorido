@@ -121,19 +121,21 @@ async function framedPage(input: Buffer | string): Promise<Sharp> {
 async function framedSampleLayers(svgPath: string): Promise<ReadonlyArray<OverlayOptions>> {
   const width = sampleFrame.width - SAMPLE_FRAME_MARGIN_IN_PIXELS * CENTER_DIVISOR;
   const height = Math.round((width * sampleFrame.height) / sampleFrame.width);
-  const left = SAMPLE_FRAME_MARGIN_IN_PIXELS;
   const top = Math.floor((sampleFrame.height - height) / CENTER_DIVISOR);
   const radius = String(SAMPLE_FRAME_RADIUS_IN_PIXELS);
   const halfStroke = SAMPLE_FRAME_STROKE_IN_PIXELS / CENTER_DIVISOR;
   const mask = `<svg height="${String(height)}" width="${String(width)}" xmlns="http://www.w3.org/2000/svg"><rect fill="white" height="${String(height)}" rx="${radius}" width="${String(width)}"/></svg>`;
-  const border = `<svg height="${String(sampleFrame.height)}" width="${String(sampleFrame.width)}" xmlns="http://www.w3.org/2000/svg"><rect fill="none" height="${String(height - SAMPLE_FRAME_STROKE_IN_PIXELS)}" rx="${radius}" stroke="${frameInk}" stroke-width="${String(SAMPLE_FRAME_STROKE_IN_PIXELS)}" width="${String(width - SAMPLE_FRAME_STROKE_IN_PIXELS)}" x="${String(left + halfStroke)}" y="${String(top + halfStroke)}"/></svg>`;
+  const border = `<svg height="${String(sampleFrame.height)}" width="${String(sampleFrame.width)}" xmlns="http://www.w3.org/2000/svg"><rect fill="none" height="${String(height - SAMPLE_FRAME_STROKE_IN_PIXELS)}" rx="${radius}" stroke="${frameInk}" stroke-width="${String(SAMPLE_FRAME_STROKE_IN_PIXELS)}" width="${String(width - SAMPLE_FRAME_STROKE_IN_PIXELS)}" x="${String(SAMPLE_FRAME_MARGIN_IN_PIXELS + halfStroke)}" y="${String(top + halfStroke)}"/></svg>`;
   const art = await renderCover(svgPath, { height, width });
   const rounded = await rasterSharp(art)
     .ensureAlpha()
     .composite([{ blend: 'dest-in', input: Buffer.from(mask) }])
     .png()
     .toBuffer();
-  return [{ input: rounded, left, top }, { input: Buffer.from(border) }];
+  return [
+    { input: rounded, left: SAMPLE_FRAME_MARGIN_IN_PIXELS, top },
+    { input: Buffer.from(border) },
+  ];
 }
 
 async function renderCover(svgPath: string, frame: CoverFrame): Promise<RasterImage> {

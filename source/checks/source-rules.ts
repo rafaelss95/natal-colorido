@@ -1,6 +1,7 @@
 import type { ScriptSection } from '#source/checks/astro-sections';
 import type { SourceText } from '#source/checks/files';
 import { abbreviationProblems } from '#source/checks/abbreviation-rules';
+import { aliasProblems } from '#source/checks/alias-rules';
 import { styleSections } from '#source/checks/astro-sections';
 import {
   blankLineAfterImportProblems,
@@ -110,6 +111,7 @@ function fileProblems(root: string, { filePath, text }: SourceText): ReadonlyArr
 function scriptProblems(filePath: string, { kind, text }: ScriptSection): ReadonlyArray<string> {
   const source = parsedSource(filePath, text, kind);
   return [
+    aliasProblems(filePath, source),
     booleanPrefixProblems(filePath, source),
     constGapProblems(filePath, text),
     controlFlowProblems(filePath, source),

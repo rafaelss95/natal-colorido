@@ -24,7 +24,6 @@ import { BuyButtonElement } from '#source/buy-button-element';
 import { BuyButtonPlacement } from '#source/buy-button-placement';
 import { DRAWING_COUNT } from '#source/store-numbers';
 
-const drawingCount = DRAWING_COUNT;
 const levelLabels = {
   [DrawingLevel.DETAILED]: copy.text.drawingLevelDetailed,
   [DrawingLevel.SIMPLE]: copy.text.drawingLevelSimple,
@@ -99,7 +98,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
           >
             <div class="previews-sample-more-body">
               <p class="previews-sample-more-count">
-                {samplesMoreCount(drawingCount - samplePages.length)}
+                {samplesMoreCount(DRAWING_COUNT - samplePages.length)}
               </p>
               <p class="previews-sample-more-text">
                 {copy.text.samplesMoreText}
@@ -119,7 +118,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
         </li>
       </ul>
       <p class="previews-sample-note">
-        {sampleNote(samplePages.length, drawingCount)}
+        {sampleNote(samplePages.length, DRAWING_COUNT)}
       </p>
     </div>
   </div>
