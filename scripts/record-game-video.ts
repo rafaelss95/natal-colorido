@@ -8,7 +8,6 @@ import { drawingData } from '#assets/game/teddy/data';
 import { reportProblems } from '#source/checks/report';
 import { shownColorNumbers } from '#source/drawing-data';
 import { GAME_PATH } from '#source/game-drawings';
-import { GeneratedOutput, saveRepositoryDigest } from '#source/generated-files';
 import { startPreviewServer } from '#source/preview-server';
 
 const CELEBRATION_HOLD_IN_MILLISECONDS = 2200;
@@ -181,7 +180,6 @@ async function record(address: string): Promise<void> {
     await film(recording, CELEBRATION_HOLD_IN_MILLISECONDS);
     encodeVideo(frameFolder, recording.frameCount);
     savePoster(frameFolder);
-    saveRepositoryDigest(process.cwd(), GeneratedOutput.VIDEO);
   } finally {
     await browser.close();
     rmSync(frameFolder, { force: true, recursive: true });

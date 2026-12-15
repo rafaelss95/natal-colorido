@@ -20,7 +20,7 @@ import { PageFit, writeBookPageImages, writeSiteImages } from '#build/site-image
 import { creamBackground, grayscale, renderPage, whiteBackground } from '#build/svg-raster';
 import { BookPage } from '#source/ebook';
 import { NUMBERED_BOOK_PATH, gameDrawings } from '#source/game-drawings';
-import { GeneratedOutput, saveRepositoryDigest } from '#source/generated-files';
+import { GeneratedOutput, saveDeliveredDigests } from '#source/generated-files';
 
 const MILLISECONDS_IN_SECOND = 1000;
 const bookFolder = join(import.meta.dirname, '..');
@@ -83,7 +83,7 @@ async function buildBook(): Promise<void> {
     await writeBookPageImages(bookPages(assets, [...analyses.values()]), samplesFolder, workFolder);
     logStep('site images', startedAt);
     installSiteFiles();
-    saveRepositoryDigest(repositoryFolder, GeneratedOutput.BOOK);
+    saveDeliveredDigests(repositoryFolder, GeneratedOutput.BOOK);
   } finally {
     rmSync(workFolder, { force: true, recursive: true });
   }
