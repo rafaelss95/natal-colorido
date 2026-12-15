@@ -1,3 +1,4 @@
+import type { Sharp } from 'sharp';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import type { RasterImage } from '#build/raster-image';
@@ -10,12 +11,21 @@ import { watermarkSvg } from '#build/watermark';
 import { OFFER_DRAWING, PageImage, samplePages } from '#source/ebook';
 
 const CENTER_DIVISOR = 2;
+const DRAWING_RENDER_WIDTH_IN_PIXELS = 1200;
+const GALLERY_MARGIN_IN_PIXELS = 40;
 const RGB_CHANNEL_COUNT = 3;
 const SITE_WEBP_QUALITY = 70;
+const TRIM_THRESHOLD = 12;
 const a4Viewport = { height: 1123, width: 794 } as const;
-const bookPageFrame = { height: 800, width: 566 } as const;
+const galleryFrame = { height: 800, width: 600 } as const;
 const pageFrame = { height: 500, width: 400 } as const;
 const sampleFrame = { height: 800, width: 640 } as const;
+const whiteBackground = 'white';
+
+export enum PageFit {
+  BLEED = 'bleed',
+  FRAMED = 'framed',
+}
 
 export async function writeSiteImages(
   artFolder: string,
@@ -28,10 +38,7 @@ export async function writeSiteImages(
       .webp({ quality: SITE_WEBP_QUALITY })
       .toFile(join(pagesFolder, `${variant}.webp`));
   }
-  const sampleVariants = [
-    samplePages.flatMap(({ image }) => [image, colorVariant(image)]),
-    OFFER_DRAWING,
-  ].flat();
+  const sampleVariants = samplePages.flatMap(({ image }) => [image, colorVariant(image)]);
   const watermark = Buffer.from(watermarkSvg(sampleFrame));
   for (const variant of sampleVariants) {
     const image = await renderCover(join(artFolder, `${variant}.svg`), sampleFrame);
@@ -40,6 +47,15 @@ export async function writeSiteImages(
       .webp({ quality: SITE_WEBP_QUALITY })
       .toFile(join(samplesFolder, `${variant}.webp`));
   }
+  const drawing = await renderSvgAtWidth(
+    join(artFolder, `${OFFER_DRAWING}.svg`),
+    DRAWING_RENDER_WIDTH_IN_PIXELS,
+  );
+  const framedDrawing = await framedPage(await rasterSharp(drawing).png().toBuffer());
+  await framedDrawing
+    .composite([{ input: Buffer.from(watermarkSvg(galleryFrame)) }])
+    .webp({ quality: SITE_WEBP_QUALITY })
+    .toFile(join(samplesFolder, `${OFFER_DRAWING}.webp`));
 }
 
 export async function writeBookPageImages(
@@ -57,16 +73,48 @@ export async function writeBookPageImages(
     })),
     workFolder,
   );
-  const watermark = Buffer.from(watermarkSvg(bookPageFrame));
-  for (const { hasWatermark, page } of pages) {
-    const image = sharp(join(workFolder, `${page}.png`)).resize(
-      bookPageFrame.width,
-      bookPageFrame.height,
-      { fit: 'cover' },
-    );
-    const marked = hasWatermark ? image.composite([{ input: watermark }]) : image;
-    await marked.webp({ quality: SITE_WEBP_QUALITY }).toFile(join(samplesFolder, `${page}.webp`));
+  const watermark = Buffer.from(watermarkSvg(galleryFrame));
+  for (const { fit, page } of pages) {
+    const path = join(workFolder, `${page}.png`);
+    if (fit === PageFit.BLEED) {
+      await sharp(path)
+        .resize(galleryFrame.width, galleryFrame.height, { fit: 'cover' })
+        .webp({ quality: SITE_WEBP_QUALITY })
+        .toFile(join(samplesFolder, `${page}.webp`));
+      continue;
+    }
+    const framed = await framedPage(path);
+    await framed
+      .composite([{ input: watermark }])
+      .webp({ quality: SITE_WEBP_QUALITY })
+      .toFile(join(samplesFolder, `${page}.webp`));
   }
+}
+
+async function framedPage(input: Buffer | string): Promise<Sharp> {
+  const trimmed = await sharp(input)
+    .flatten({ background: whiteBackground })
+    .trim({ background: whiteBackground, threshold: TRIM_THRESHOLD })
+    .toBuffer();
+  const fitted = await sharp(trimmed)
+    .resize(
+      galleryFrame.width - GALLERY_MARGIN_IN_PIXELS * CENTER_DIVISOR,
+      galleryFrame.height - GALLERY_MARGIN_IN_PIXELS * CENTER_DIVISOR,
+      { fit: 'inside' },
+    )
+    .toBuffer();
+  const { height = 0, width = 0 } = await sharp(fitted).metadata();
+  const horizontal = galleryFrame.width - width;
+  const vertical = galleryFrame.height - height;
+  const left = Math.floor(horizontal / CENTER_DIVISOR);
+  const top = Math.floor(vertical / CENTER_DIVISOR);
+  return sharp(fitted).extend({
+    background: whiteBackground,
+    bottom: vertical - top,
+    left,
+    right: horizontal - left,
+    top,
+  });
 }
 
 async function renderCover(svgPath: string, frame: CoverFrame): Promise<RasterImage> {
@@ -91,6 +139,6 @@ async function renderCover(svgPath: string, frame: CoverFrame): Promise<RasterIm
   };
 }
 
-export type BookPageDocument = { hasWatermark: boolean; html: string; page: BookPage };
+export type BookPageDocument = { fit: PageFit; html: string; page: BookPage };
 
 type CoverFrame = { height: number; width: number };

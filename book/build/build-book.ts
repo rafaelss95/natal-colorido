@@ -16,7 +16,7 @@ import { writeGameFiles } from '#build/game-files';
 import { printDocuments } from '#build/pdf-printer';
 import { writeSolvedImage, writeThumbnails } from '#build/print-images';
 import { adventSheet, certificateSheet } from '#build/shared-sheets';
-import { writeBookPageImages, writeSiteImages } from '#build/site-images';
+import { PageFit, writeBookPageImages, writeSiteImages } from '#build/site-images';
 import { creamBackground, grayscale, renderPage, whiteBackground } from '#build/svg-raster';
 import { BookPage } from '#source/ebook';
 import { NUMBERED_BOOK_PATH, gameDrawings } from '#source/game-drawings';
@@ -94,15 +94,19 @@ function bookPages(
   analyses: ReadonlyArray<DrawingAnalysis>,
 ): ReadonlyArray<BookPageDocument> {
   return [
-    { hasWatermark: true, html: bookPageDocument(adventSheet(assets)), page: BookPage.ADVENT },
+    { fit: PageFit.FRAMED, html: bookPageDocument(adventSheet(assets)), page: BookPage.ADVENT },
     {
-      hasWatermark: true,
+      fit: PageFit.FRAMED,
       html: bookPageDocument(certificateSheet(assets)),
       page: BookPage.CERTIFICATE,
     },
-    { hasWatermark: true, html: bookPageDocument(ideasSheets(assets)), page: BookPage.COLOR_IDEAS },
-    { hasWatermark: false, html: bookPageDocument(coverSheet(assets)), page: BookPage.COVER },
-    { hasWatermark: true, html: numberedPageDocument(assets, analyses), page: BookPage.NUMBERED },
+    {
+      fit: PageFit.FRAMED,
+      html: bookPageDocument(ideasSheets(assets)),
+      page: BookPage.COLOR_IDEAS,
+    },
+    { fit: PageFit.BLEED, html: bookPageDocument(coverSheet(assets)), page: BookPage.COVER },
+    { fit: PageFit.FRAMED, html: numberedPageDocument(assets, analyses), page: BookPage.NUMBERED },
   ];
 }
 
