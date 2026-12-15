@@ -32,6 +32,11 @@ const OFFER_PRICE_PERCENT = 50.07;
 const PERCENT_COUNT = 100;
 const REGULAR_PRICE_IN_CENTS = 2990;
 export const OFFER_DRAWING = 'fireplace';
+export const coverPages = {
+  center: PageImage.WORKSHOP_COLOR,
+  left: PageImage.SNOWMAN_FAMILY_COLOR,
+  right: PageImage.REINDEER_FOREST_LINE,
+} as const satisfies CoverPages;
 export const samplePages = [
   { image: SamplePage.CRISPIM, title: copy.text.drawingCrispim },
   { image: SamplePage.SLEIGH, title: copy.text.pageSleigh },
@@ -45,6 +50,8 @@ export const ebook: Ebook = {
   regularPriceInCents: REGULAR_PRICE_IN_CENTS,
   supportEmail: 'contato@natalcolorido.com.br',
 };
+
+export type CoverPages = { center: PageImage; left: PageImage; right: PageImage };
 
 export type Ebook = {
   drawingCount: number;

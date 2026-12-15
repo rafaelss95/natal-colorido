@@ -6,7 +6,7 @@ import { logoHtml } from '#build/logo';
 import { qrCodeSvg } from '#build/qr-code';
 import { coverStarsSvg } from '#build/shared-sheets';
 import { bookCopy, copy } from '#source/copy';
-import { ebook, OFFER_DRAWING } from '#source/ebook';
+import { coverPages, ebook, OFFER_DRAWING } from '#source/ebook';
 import { DrawingLevel, GAME_PATH, gameDrawings, NUMBERED_BOOK_PATH } from '#source/game-drawings';
 import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
@@ -76,7 +76,7 @@ export function coverSheet(assets: BookAssets): string {
   });
   const bookCoverBadgeHtml = escapeHtml(bookCopy.text.bookCoverBadge);
   const bookCoverBonusHtml = escapeHtml(bookCopy.text.bookCoverBonus);
-  return `<section class="sheet cover">${coverStarsSvg(coverStars)}<div class="cover-top"><p class="cover-kicker">${coverKickerHtml}</p><h1 class="cover-title cover-title-single">${bookCoverTitleFirstLineHtml} ${bookCoverTitleSecondLineHtml}</h1><p class="cover-lead cover-lead-single">${bookCoverLeadHtml}</p></div><div class="cover-cards"><img alt="" class="cover-card cover-card-left" src="${thumbnailUrl(assets, colorVariant('crispim'))}"><img alt="" class="cover-card cover-card-center" src="${artUrl(assets, colorVariant('tree-friends'))}"><img alt="" class="cover-card cover-card-right" src="${thumbnailUrl(assets, colorVariant('gingerbread-house'))}"></div><div class="cover-bottom"><p class="cover-badge">${bookCoverBadgeHtml}</p><p class="cover-bonus">${bookCoverBonusHtml}</p></div></section>`;
+  return `<section class="sheet cover">${coverStarsSvg(coverStars)}<div class="cover-top"><p class="cover-kicker">${coverKickerHtml}</p><h1 class="cover-title cover-title-single">${bookCoverTitleFirstLineHtml} ${bookCoverTitleSecondLineHtml}</h1><p class="cover-lead cover-lead-single">${bookCoverLeadHtml}</p></div><div class="cover-cards"><img alt="" class="cover-card cover-card-left" src="${artUrl(assets, coverPages.left)}"><img alt="" class="cover-card cover-card-center" src="${artUrl(assets, coverPages.center)}"><img alt="" class="cover-card cover-card-right" src="${artUrl(assets, coverPages.right)}"></div><div class="cover-bottom"><p class="cover-badge">${bookCoverBadgeHtml}</p><p class="cover-bonus">${bookCoverBonusHtml}</p></div></section>`;
 }
 
 export function gameSheet(assets: BookAssets): string {
