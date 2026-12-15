@@ -14,6 +14,7 @@ const CELEBRATION_HOLD_IN_MILLISECONDS = 2200;
 const CLOCK_ALIGNMENT_IN_MILLISECONDS = 1000;
 const COLOR_PAUSE_IN_MILLISECONDS = 300;
 const CROSSFADE_IN_MILLISECONDS = 600;
+const ENCODER_THREAD_COUNT = 1;
 const FRAME_RATE = 30;
 const HALF = 0.5;
 const JPEG_QUALITY_PERCENT = 92;
@@ -107,6 +108,7 @@ function encodeVideo(frameFolder: string, frameCount: number): void {
         `[0:v][1:v]xfade=transition=fade:duration=${String(crossfadeInSeconds)}:offset=${String(durationInSeconds - crossfadeInSeconds)},${videoScale},format=yuv420p`,
       ],
       ['-c:v', 'libx264', '-crf', String(VIDEO_QUALITY_FACTOR), '-preset', 'veryfast'],
+      ['-threads', String(ENCODER_THREAD_COUNT)],
       ['-movflags', '+faststart', '-an', temporaryPath],
     ].flat(),
   );
