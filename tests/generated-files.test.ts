@@ -2,31 +2,20 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import {
+  baseFingerprint,
+  currentFingerprint,
+  deliveredDigestsText,
+  fingerprint,
   generatedAttributeProblems,
   GeneratedOutput,
   generatedCommand,
   generatedFiles,
-  inputDigest,
+  generationOrder,
   inputPaths,
   outputPaths,
-  repositoryDigest,
-  savedOutputsText,
-  staleOutputProblems,
+  outputsOfFile,
 } from '#source/generated-files';
 import { repositoryRoot } from '#tests/repository-root';
-
-const digests = {
-  [GeneratedOutput.BOOK]: { inputDigest: 'book in', outputDigest: 'book out' },
-  [GeneratedOutput.DRAWING]: { inputDigest: 'drawing in', outputDigest: 'drawing out' },
-  [GeneratedOutput.GIFT]: { inputDigest: 'gift in', outputDigest: 'gift out' },
-  [GeneratedOutput.VIDEO]: { inputDigest: 'video in', outputDigest: 'video out' },
-} as const;
-const saved = {
-  [GeneratedOutput.BOOK]: { ...digests.book, command: 'npm run book:build', files: [] },
-  [GeneratedOutput.DRAWING]: { ...digests.drawing, command: 'npm run book:draw', files: [] },
-  [GeneratedOutput.GIFT]: { ...digests.gift, command: 'npm run book:gift', files: [] },
-  [GeneratedOutput.VIDEO]: { ...digests.video, command: 'npm run record:video', files: [] },
-} as const;
 
 test('each output names the command that rebuilds it', () => {
   expect(Object.values(GeneratedOutput).map((output) => generatedCommand(output))).toEqual([
@@ -35,15 +24,6 @@ test('each output names the command that rebuilds it', () => {
     'npm run book:gift',
     'npm run record:video',
   ]);
-});
-
-test('the digest does not depend on the order of the files', () => {
-  const first = { content: 'one', path: 'a.ts' };
-  const second = { content: 'two', path: 'b.ts' };
-  expect(inputDigest([first, second])).toBe(inputDigest([second, first]));
-  expect(inputDigest([first, second])).not.toBe(
-    inputDigest([first, { ...second, content: 'three' }]),
-  );
 });
 
 test('inputs leave out tests and checks, and each output reads only what its build imports', () => {
@@ -65,28 +45,6 @@ test('inputs leave out tests and checks, and each output reads only what its bui
   ]);
 });
 
-test('an output whose inputs changed asks for its command', () => {
-  expect(staleOutputProblems(saved, digests)).toEqual([]);
-  expect(
-    staleOutputProblems({ ...saved, video: { ...saved.video, inputDigest: 'old in' } }, digests),
-  ).toEqual(['the video output is out of date with its inputs: run npm run record:video']);
-});
-
-test('a generated file edited by hand asks for the command instead', () => {
-  expect(
-    staleOutputProblems({ ...saved, book: { ...saved.book, outputDigest: 'old out' } }, digests),
-  ).toEqual([
-    'the files of the book output changed outside npm run book:build: run npm run book:build instead of editing them',
-  ]);
-});
-
-test('an output that was never made asks for its command', () => {
-  const { gift: _gift, ...withoutGift } = saved;
-  expect(staleOutputProblems(withoutGift, digests)).toEqual([
-    'the gift output is out of date with its inputs: run npm run book:gift',
-  ]);
-});
-
 test('each output lists the files it makes, and those files are found by prefix', () => {
   expect(generatedFiles(GeneratedOutput.VIDEO)).toEqual([
     'public/videos/game-preview.mp4',
@@ -101,33 +59,53 @@ test('each output lists the files it makes, and those files are found by prefix'
   ).toEqual(['src/assets/game/bells-ink.webp', 'src/assets/pages/snowman.webp']);
 });
 
-test('the repository digest of an output is stable', () => {
-  const root = repositoryRoot();
-  expect(repositoryDigest(root, GeneratedOutput.DRAWING)).toBe(
-    repositoryDigest(root, GeneratedOutput.DRAWING),
-  );
-});
-
-test('the saved file keeps a short list of files on one line, as the formatter does', () => {
-  const text = savedOutputsText({
-    drawing: { ...saved.drawing, files: ['book/art/'] },
-    video: {
-      ...saved.video,
-      files: Array.from(
-        { length: 4 },
-        (_value, index) => `public/videos/clip-${String(index)}.mp4`,
-      ),
-    },
-  });
-  expect(text).toContain('    "files": ["book/art/"],\n');
-  expect(text).toContain('    "files": [\n      "public/videos/clip-0.mp4",\n');
-  expect(JSON.parse(text)).toHaveProperty('video.command', 'npm run record:video');
-});
-
 test('git marks every tracked generated file as generated and unmergeable', () => {
   const gitAttributes = readFileSync(join(repositoryRoot(), '.gitattributes'), 'utf8');
   expect(generatedAttributeProblems(gitAttributes)).toEqual([]);
   expect(generatedAttributeProblems('* text=auto eol=lf\n')).toContain(
     '.gitattributes does not mark src/assets/game/** as generated: add "src/assets/game/** -merge linguist-generated"',
   );
+});
+
+test('the fingerprint does not depend on the order of the files and follows their content', () => {
+  const first = { identity: 'one', path: 'a.ts' };
+  const second = { identity: 'two', path: 'b.ts' };
+  expect(fingerprint([first, second])).toBe(fingerprint([second, first]));
+  expect(fingerprint([first, second])).not.toBe(
+    fingerprint([first, { ...second, identity: 'three' }]),
+  );
+});
+
+test('an output fingerprint is stable and can be read at any commit', () => {
+  const root = repositoryRoot();
+  expect(currentFingerprint(root, GeneratedOutput.DRAWING)).toBe(
+    currentFingerprint(root, GeneratedOutput.DRAWING),
+  );
+  expect(baseFingerprint(root, GeneratedOutput.DRAWING, 'HEAD')).toMatch(/^[0-9a-f]{64}$/u);
+});
+
+test('the drawings come first and the book comes before the gift card', () => {
+  expect(generationOrder.indexOf(GeneratedOutput.DRAWING)).toBe(0);
+  expect(generationOrder.indexOf(GeneratedOutput.BOOK)).toBeLessThan(
+    generationOrder.indexOf(GeneratedOutput.GIFT),
+  );
+});
+
+test('a changed file names the outputs whose command makes it', () => {
+  expect(outputsOfFile('public/videos/game-preview.mp4')).toEqual([GeneratedOutput.VIDEO]);
+  expect(outputsOfFile('book/art/bells.svg')).toEqual([GeneratedOutput.DRAWING]);
+  expect(outputsOfFile('book/delivered-files.json')).toEqual([
+    GeneratedOutput.BOOK,
+    GeneratedOutput.GIFT,
+  ]);
+});
+
+test('the delivered digests are saved sorted, one file per line', () => {
+  const text = deliveredDigestsText(
+    Object.fromEntries([
+      ['book/out/b.pdf', 'two'],
+      ['book/out/a.pdf', 'one'],
+    ]),
+  );
+  expect(text).toBe('{\n  "book/out/a.pdf": "one",\n  "book/out/b.pdf": "two"\n}\n');
 });

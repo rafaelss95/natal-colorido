@@ -1,0 +1,47 @@
+name: Update generated files
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: generated-files-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version-file: .node-version
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install --yes ffmpeg librsvg2-bin
+        timeout-minutes: 3
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+      - run: npm run generated
+      - name: Commit the generated files
+        run: |
+          git add --all
+          git status --short
+          if ! git diff --cached --quiet; then
+            git commit --message "chore: make the generated files again"
+          fi
+      - run: npm run build
+      - run: npm run test:browser:update
+      - name: Commit the new screenshots
+        run: |
+          git add tests/browser/screenshots
+          if ! git diff --cached --quiet; then
+            git commit --message "test: update the browser screenshots"
+          fi
+      - run: git push

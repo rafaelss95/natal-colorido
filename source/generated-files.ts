@@ -6,10 +6,11 @@ import { usedCopyText } from '#source/copy-usage';
 import { NUMBERED_BOOK_PATH } from '#source/game-drawings';
 import { importedFiles } from '#source/import-graph';
 
+const DELIVERED_FILE_NAME = 'book/delivered-files.json';
 const GENERATED_ATTRIBUTES = '-merge linguist-generated';
-const SAVED_FILE_NAME = 'generated-files.json';
+const JSON_INDENT_COUNT = 2;
+const STATUS_PREFIX_LENGTH = 3;
 const UNTRACKED_OUTPUT_FOLDER = 'book/out/';
-const MAXIMUM_LINE_CHARACTER_COUNT = 100;
 const bookEntryPaths = ['book/build/build-book.ts'] as const;
 const bookInputPrefixes = [
   'book/art/',
@@ -55,6 +56,112 @@ export enum GeneratedOutput {
   VIDEO = 'video',
 }
 
+export const generationOrder = [
+  GeneratedOutput.DRAWING,
+  GeneratedOutput.BOOK,
+  GeneratedOutput.VIDEO,
+  GeneratedOutput.GIFT,
+] as const;
+
+export function baseFingerprint(root: string, output: GeneratedOutput, baseRef: string): string {
+  const baseFiles = baseFileIdentities(root, baseRef);
+  const paths = fingerprintPaths(root, output, [...baseFiles.keys()]);
+  const copyText = gitText(root, ['show', `${baseRef}:${COPY_FILE_PATH}`]);
+  return fingerprint(
+    paths.map((path) => ({
+      identity:
+        path === COPY_FILE_PATH
+          ? usedCopyIdentity(root, output, copyText)
+          : (baseFiles.get(path) ?? ''),
+      path,
+    })),
+  );
+}
+
+export function changedGeneratedFiles(root: string): ReadonlyArray<string> {
+  const trackedFiles = Object.values(GeneratedOutput).flatMap((output) =>
+    generatedFiles(output).filter((file) => !file.startsWith(UNTRACKED_OUTPUT_FOLDER)),
+  );
+  const status = gitText(
+    root,
+    [
+      'status',
+      '--porcelain',
+      '--untracked-files=all',
+      '--',
+      [trackedFiles, [DELIVERED_FILE_NAME]].flat(),
+    ].flat(),
+  );
+  const paths: string[] = [];
+  for (const line of status.split('\n')) {
+    if (line.length === 0) {
+      continue;
+    }
+    paths.push(line.slice(STATUS_PREFIX_LENGTH));
+  }
+  return paths;
+}
+
+export function currentFingerprint(root: string, output: GeneratedOutput): string {
+  const paths = fingerprintPaths(root, output, []);
+  const identities = currentFileIdentities(root, paths);
+  const copyPath = join(root, COPY_FILE_PATH);
+  const copyText = existsSync(copyPath) ? readFileSync(copyPath, 'utf8') : '';
+  return fingerprint(
+    paths.map((path) => ({
+      identity:
+        path === COPY_FILE_PATH
+          ? usedCopyIdentity(root, output, copyText)
+          : (identities.get(path) ?? ''),
+      path,
+    })),
+  );
+}
+
+export function deliveredDigestsText(digests: Readonly<Record<string, string>>): string {
+  const sorted: Record<string, string> = {};
+  for (const path of Object.keys(digests).toSorted()) {
+    sorted[path] = digests[path] ?? '';
+  }
+  return `${JSON.stringify(sorted, null, JSON_INDENT_COUNT)}\n`;
+}
+
+export function fingerprint(files: ReadonlyArray<FileIdentity>): string {
+  const hash = createHash('sha256');
+  for (const { identity, path } of files.toSorted((one, other) =>
+    one.path.localeCompare(other.path),
+  )) {
+    hash.update(path).update('\0').update(identity).update('\0');
+  }
+  return hash.digest('hex');
+}
+
+export function outputsOfFile(file: string): ReadonlyArray<GeneratedOutput> {
+  return Object.values(GeneratedOutput).filter((output) =>
+    generatedFiles(output).some((prefix) =>
+      file === DELIVERED_FILE_NAME
+        ? prefix.startsWith(UNTRACKED_OUTPUT_FOLDER)
+        : file.startsWith(prefix),
+    ),
+  );
+}
+
+export function saveDeliveredDigests(root: string, output: GeneratedOutput): void {
+  const path = join(root, DELIVERED_FILE_NAME);
+  const saved = existsSync(path)
+    ? (JSON.parse(readFileSync(path, 'utf8')) as Record<string, string>)
+    : {};
+  for (const file of generatedFiles(output)) {
+    if (!file.startsWith(UNTRACKED_OUTPUT_FOLDER)) {
+      continue;
+    }
+    saved[file] = createHash('sha256')
+      .update(readFileSync(join(root, file)))
+      .digest('hex');
+  }
+  writeFileSync(path, deliveredDigestsText(saved));
+}
+
 export function generatedCommand(output: GeneratedOutput): string {
   switch (output) {
     case GeneratedOutput.BOOK:
@@ -66,16 +173,6 @@ export function generatedCommand(output: GeneratedOutput): string {
     case GeneratedOutput.VIDEO:
       return 'npm run record:video';
   }
-}
-
-export function inputDigest(files: ReadonlyArray<InputFile>): string {
-  const hash = createHash('sha256');
-  for (const { content, path } of files.toSorted((one, other) =>
-    one.path.localeCompare(other.path),
-  )) {
-    hash.update(path).update('\0').update(content).update('\0');
-  }
-  return hash.digest('hex');
 }
 
 export function inputPaths(
@@ -109,10 +206,10 @@ export function generatedAttributeProblems(gitAttributesText: string): ReadonlyA
       problems.push(`.gitattributes does not mark ${pattern} as generated: add "${line}"`);
     }
   }
-  const savedFileLine = `${SAVED_FILE_NAME} ${GENERATED_ATTRIBUTES}`;
-  if (!lines.has(savedFileLine)) {
+  const deliveredFileLine = `${DELIVERED_FILE_NAME} ${GENERATED_ATTRIBUTES}`;
+  if (!lines.has(deliveredFileLine)) {
     problems.push(
-      `.gitattributes does not mark ${SAVED_FILE_NAME} as generated: add "${savedFileLine}"`,
+      `.gitattributes does not mark ${DELIVERED_FILE_NAME} as generated: add "${deliveredFileLine}"`,
     );
   }
   return problems;
@@ -145,89 +242,6 @@ export function outputPaths(
   return paths.filter((path) => prefixes.some((prefix) => path.startsWith(prefix)));
 }
 
-export function repositoryDigest(root: string, output: GeneratedOutput): string {
-  const importedPaths = importedFiles(root, entryPaths(output));
-  return pathsDigest(root, inputPaths(output, repositoryPaths(root), importedPaths));
-}
-
-export function repositoryOutputDigest(root: string, output: GeneratedOutput): string {
-  return pathsDigest(root, outputPaths(output, repositoryPaths(root)));
-}
-
-export function savedOutputs(root: string): SavedOutputs {
-  const path = join(root, SAVED_FILE_NAME);
-  if (!existsSync(path)) {
-    return {};
-  }
-  const saved = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
-  const outputs: SavedOutputs = {};
-  for (const output of Object.values(GeneratedOutput)) {
-    const entry = saved[output];
-    if (!isSavedOutput(entry)) {
-      continue;
-    }
-    outputs[output] = entry;
-  }
-  return outputs;
-}
-
-export function saveRepositoryDigest(root: string, output: GeneratedOutput): void {
-  const outputs: SavedOutputs = {
-    ...savedOutputs(root),
-    [output]: {
-      command: generatedCommand(output),
-      files: generatedFiles(output),
-      inputDigest: repositoryDigest(root, output),
-      outputDigest: repositoryOutputDigest(root, output),
-    },
-  };
-  const sorted: SavedOutputs = {};
-  for (const name of Object.values(GeneratedOutput)) {
-    const entry = outputs[name];
-    if (entry == null) {
-      continue;
-    }
-    sorted[name] = entry;
-  }
-  writeFileSync(join(root, SAVED_FILE_NAME), savedOutputsText(sorted));
-}
-
-export function savedOutputsText(outputs: SavedOutputs): string {
-  const entries: string[] = [];
-  for (const [name, entry] of Object.entries(outputs)) {
-    const fields = [
-      `    "command": ${JSON.stringify(entry.command)}`,
-      filesField(entry.files),
-      `    "inputDigest": ${JSON.stringify(entry.inputDigest)}`,
-      `    "outputDigest": ${JSON.stringify(entry.outputDigest)}`,
-    ];
-    entries.push(`  ${JSON.stringify(name)}: {\n${fields.join(',\n')}\n  }`);
-  }
-  return `{\n${entries.join(',\n')}\n}\n`;
-}
-
-export function staleOutputProblems(
-  saved: SavedOutputs,
-  current: Readonly<Record<GeneratedOutput, OutputDigests>>,
-): ReadonlyArray<string> {
-  const problems: string[] = [];
-  for (const output of Object.values(GeneratedOutput)) {
-    const command = generatedCommand(output);
-    const entry = saved[output];
-    if (entry?.inputDigest !== current[output].inputDigest) {
-      problems.push(`the ${output} output is out of date with its inputs: run ${command}`);
-      continue;
-    }
-    if (entry.outputDigest === current[output].outputDigest) {
-      continue;
-    }
-    problems.push(
-      `the files of the ${output} output changed outside ${command}: run ${command} instead of editing them`,
-    );
-  }
-  return problems;
-}
-
 function inputPrefixes(output: GeneratedOutput): ReadonlyArray<string> {
   switch (output) {
     case GeneratedOutput.BOOK:
@@ -254,44 +268,67 @@ function entryPaths(output: GeneratedOutput): ReadonlyArray<string> {
   }
 }
 
-function filesField(files: ReadonlyArray<string>): string {
-  const quotedFiles = files.map((file) => JSON.stringify(file));
-  const oneLine = `    "files": [${quotedFiles.join(', ')}]`;
-  if (oneLine.length < MAXIMUM_LINE_CHARACTER_COUNT) {
-    return oneLine;
+function baseFileIdentities(root: string, baseRef: string): ReadonlyMap<string, string> {
+  const identities = new Map<string, string>();
+  for (const line of gitText(root, ['ls-tree', '-r', '--full-tree', baseRef]).split('\n')) {
+    const [details = '', path] = line.split('\t');
+    const identity = details.slice(details.lastIndexOf(' ') + 1);
+    if (path == null) {
+      continue;
+    }
+    identities.set(path, identity);
   }
-  return `    "files": [\n${quotedFiles.map((file) => `      ${file}`).join(',\n')}\n    ]`;
+  return identities;
 }
 
-function isSavedOutput(entry: unknown): entry is SavedOutput {
-  return (
-    typeof entry === 'object' && entry != null && 'inputDigest' in entry && 'outputDigest' in entry
-  );
-}
-
-function pathsDigest(root: string, paths: ReadonlyArray<string>): string {
-  return inputDigest(
-    usedInputFiles(paths.map((path) => ({ content: readFileSync(join(root, path)), path }))),
-  );
-}
-
-function usedInputFiles(files: ReadonlyArray<InputFile>): ReadonlyArray<InputFile> {
-  const copyFile = files.find(({ path }) => path === COPY_FILE_PATH);
-  if (copyFile == null) {
-    return files;
+function currentFileIdentities(
+  root: string,
+  paths: ReadonlyArray<string>,
+): ReadonlyMap<string, string> {
+  const existingPaths = paths.filter((path) => existsSync(join(root, path)));
+  if (existingPaths.length === 0) {
+    return new Map();
   }
+  const identities = execFileSync('git', ['hash-object', '--stdin-paths'], {
+    cwd: root,
+    encoding: 'utf8',
+    input: existingPaths.join('\n'),
+  }).split('\n');
+  return new Map(existingPaths.map((path, index) => [path, identities[index] ?? '']));
+}
+
+function fingerprintPaths(
+  root: string,
+  output: GeneratedOutput,
+  extraPaths: ReadonlyArray<string>,
+): ReadonlyArray<string> {
+  const paths = [...new Set([repositoryPaths(root), extraPaths].flat())];
+  const importedPaths = importedFiles(root, entryPaths(output));
+  return [inputPaths(output, paths, importedPaths), outputPaths(output, paths)].flat().toSorted();
+}
+
+function gitText(root: string, gitArguments: ReadonlyArray<string>): string {
+  try {
+    return execFileSync('git', gitArguments, { cwd: root, encoding: 'utf8' });
+  } catch {
+    return '';
+  }
+}
+
+function usedCopyIdentity(root: string, output: GeneratedOutput, copyText: string): string {
   const consumerTexts: string[] = [];
-  for (const { content, path } of files) {
+  for (const path of importedFiles(root, entryPaths(output))) {
     if (
       path === COPY_FILE_PATH ||
       !textInputExtensions.some((extension) => path.endsWith(extension))
     ) {
       continue;
     }
-    consumerTexts.push(content.toString());
+    consumerTexts.push(readFileSync(join(root, path), 'utf8'));
   }
-  const copyText = usedCopyText(copyFile.content.toString(), consumerTexts.join('\n'));
-  return files.map((file) => (file === copyFile ? { content: copyText, path: file.path } : file));
+  return createHash('sha256')
+    .update(usedCopyText(copyText, consumerTexts.join('\n')))
+    .digest('hex');
 }
 
 function repositoryPaths(root: string): ReadonlyArray<string> {
@@ -302,15 +339,4 @@ function repositoryPaths(root: string): ReadonlyArray<string> {
   return output.split('\n').filter((path) => path.length > 0 && existsSync(join(root, path)));
 }
 
-export type InputFile = { content: Buffer | string; path: string };
-
-export type OutputDigests = { inputDigest: string; outputDigest: string };
-
-type SavedOutput = {
-  command: string;
-  files: ReadonlyArray<string>;
-  inputDigest: string;
-  outputDigest: string;
-};
-
-export type SavedOutputs = Partial<Record<GeneratedOutput, SavedOutput>>;
+export type FileIdentity = { identity: string; path: string };
