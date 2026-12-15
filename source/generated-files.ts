@@ -70,7 +70,7 @@ export function baseFingerprint(root: string, output: GeneratedOutput, baseRef: 
   return fingerprint(
     paths.map((path) => ({
       identity:
-        path === COPY_FILE_PATH
+        path === COPY_FILE_PATH && copyText != null
           ? usedCopyIdentity(root, output, copyText)
           : (baseFiles.get(path) ?? ''),
       path,
@@ -82,8 +82,8 @@ export function changedGeneratedFiles(root: string): ReadonlyArray<string> {
   const trackedFiles = Object.values(GeneratedOutput).flatMap((output) =>
     generatedFiles(output).filter((file) => !file.startsWith(UNTRACKED_OUTPUT_FOLDER)),
   );
-  const status = gitText(
-    root,
+  const status = execFileSync(
+    'git',
     [
       'status',
       '--porcelain',
@@ -91,6 +91,7 @@ export function changedGeneratedFiles(root: string): ReadonlyArray<string> {
       '--',
       [trackedFiles, [DELIVERED_FILE_NAME]].flat(),
     ].flat(),
+    { cwd: root, encoding: 'utf8' },
   );
   const paths: string[] = [];
   for (const line of status.split('\n')) {
@@ -270,7 +271,11 @@ function entryPaths(output: GeneratedOutput): ReadonlyArray<string> {
 
 function baseFileIdentities(root: string, baseRef: string): ReadonlyMap<string, string> {
   const identities = new Map<string, string>();
-  for (const line of gitText(root, ['ls-tree', '-r', '--full-tree', baseRef]).split('\n')) {
+  const listing = gitText(root, ['ls-tree', '-r', '--full-tree', baseRef]);
+  if (listing == null) {
+    return identities;
+  }
+  for (const line of listing.split('\n')) {
     const [details = '', path] = line.split('\t');
     const identity = details.slice(details.lastIndexOf(' ') + 1);
     if (path == null) {
@@ -307,11 +312,11 @@ function fingerprintPaths(
   return [inputPaths(output, paths, importedPaths), outputPaths(output, paths)].flat().toSorted();
 }
 
-function gitText(root: string, gitArguments: ReadonlyArray<string>): string {
+function gitText(root: string, gitArguments: ReadonlyArray<string>): string | null {
   try {
     return execFileSync('git', gitArguments, { cwd: root, encoding: 'utf8' });
   } catch {
-    return '';
+    return null;
   }
 }
 
