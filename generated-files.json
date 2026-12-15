@@ -8,19 +8,19 @@
       "src/assets/pages/",
       "src/assets/samples/"
     ],
-    "inputDigest": "646b19701e33a4b6ab3edbefb22d0a2b8af8d0318f1b1b88de7ea500b7dbe8a6",
+    "inputDigest": "4c00b91f8b7d2035cb3947f35daf202ae45b37be170ab9ea7efce8277333a610",
     "outputDigest": "24c7513f63112638870aa0fdc78b807c6e8b5479527561647bc2a2f519b5e1b1"
   },
   "drawing": {
     "command": "npm run book:draw",
     "files": ["book/art/"],
-    "inputDigest": "054277018c787799f99fbf24a12ecb89342760d2c01086b44747e998f229b5b3",
+    "inputDigest": "86b30584cd7800e89b1f7a87878703b12f9cffc003840d3ce9abf513757d8054",
     "outputDigest": "5e9c5b82b853d6cad91f6699b1c4ac269bbeed37806cb6c2e77df4b0c3fc5a1f"
   },
   "gift": {
     "command": "npm run book:gift",
     "files": ["book/out/correio-do-crispim-cartao.png", "book/out/correio-do-crispim.pdf"],
-    "inputDigest": "cece566e62325cd5eaf8b0e3d5b9dd16b25132cb00008f3e36f927bb137749e9",
+    "inputDigest": "c6633efaae47b76f7bc25d3d3355c6bd03cc336e30ca2a972583321da4c053ed",
     "outputDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "video": {
