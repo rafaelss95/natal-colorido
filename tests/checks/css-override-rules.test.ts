@@ -80,3 +80,24 @@ test('the card and stacked layouts never overlap', () => {
     ),
   ).toEqual(['player.css sets gap in ".panel" over ".panel"']);
 });
+
+test('the side layout shares the rail with the card layout but not its toolbar', () => {
+  expect(
+    overrideProblems(
+      'player.css',
+      '.bar {\n  @media (--card-layout) {\n    top: 0;\n  }\n\n  @media (--side-layout) {\n    top: 1rem;\n  }\n\n  @media (--stacked-layout) {\n    top: 2rem;\n  }\n}\n',
+    ),
+  ).toEqual([]);
+  expect(
+    overrideProblems(
+      'player.css',
+      '.rail {\n  @media (--rail-layout) {\n    gap: 1rem;\n  }\n\n  @media (--stacked-layout) {\n    gap: 2rem;\n  }\n}\n',
+    ),
+  ).toEqual([]);
+  expect(
+    overrideProblems(
+      'player.css',
+      '.rail {\n  @media (--rail-layout) {\n    gap: 1rem;\n  }\n\n  @media (--side-layout) {\n    gap: 2rem;\n  }\n}\n',
+    ),
+  ).toEqual(['player.css sets gap in ".rail" over ".rail"']);
+});

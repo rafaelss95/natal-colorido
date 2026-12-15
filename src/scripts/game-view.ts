@@ -25,6 +25,7 @@ const MINIMUM_SWATCH_DOT_IN_PIXELS = 32;
 const SWATCH_RAIL_PADDING_IN_PIXELS = 20;
 const SWATCH_ROOM_IN_PIXELS = 12;
 const SIDE_SPACE_IN_PIXELS = 200;
+const SIDE_TOOLBAR_GAP_IN_PIXELS = 12;
 const TITLE_GAP_IN_PIXELS = 8;
 const TITLE_SPACE_IN_PIXELS = 40;
 const WHEEL_ZOOM_FACTOR_NUMBER = 1.15;
@@ -36,6 +37,7 @@ const freeSwatches = requiredElement<HTMLElement>('[data-part="game-free-swatche
 const stage = requiredElement<HTMLElement>('[data-part="game-stage"]');
 const sheet = requiredElement<HTMLElement>('[data-part="game-sheet"]');
 const title = requiredElement<HTMLElement>('[data-part="game-title"]');
+const toolbar = requiredElement<HTMLElement>('[data-part="game-toolbar"]');
 const fitButton = requiredElement<HTMLButtonElement>('[data-part="game-zoom-fit"]');
 const zoomOutButton = requiredElement<HTMLButtonElement>('[data-part="game-zoom-out"]');
 const fitted: Box = { height: 0, left: 0, top: 0, width: 0 };
@@ -49,7 +51,7 @@ let isCardLayout = false;
 export function fitSheet(): void {
   const cardRatio = layoutRatio('--card-layout-ratio', 0);
   isCardLayout = cardRatio > 0;
-  let railWidth = rail.offsetWidth * cardRatio;
+  let railWidth = 0;
   for (let passCount = 0; passCount < MAXIMUM_FIT_PASS_COUNT; passCount += 1) {
     placeSheet(cardRatio, railWidth);
     if (isCardLayout) {
@@ -70,36 +72,51 @@ export function fitSheet(): void {
 function placeSheet(cardRatio: number, railWidth: number): void {
   const width = stage.clientWidth;
   const height = stage.clientHeight;
-  const toolbarHeight = CARD_TOOLBAR_HEIGHT_IN_PIXELS * cardRatio;
+  const toolbarHeight =
+    CARD_TOOLBAR_HEIGHT_IN_PIXELS * cardRatio * layoutRatio('--card-toolbar-ratio', 1);
+  const sideWidth =
+    railWidth +
+    (toolbar.offsetWidth + SIDE_TOOLBAR_GAP_IN_PIXELS) * layoutRatio('--side-toolbar-ratio', 0);
   const barRatio = layoutRatio('--bar-room-ratio', 1);
-  const titleSpace = cardRatio > 0 ? SHEET_PADDING_IN_PIXELS : TITLE_SPACE_IN_PIXELS;
-  const bottomSpace =
-    TOOLBAR_SPACE_IN_PIXELS * layoutRatio('--toolbar-room-ratio', 1) +
-    (barRatio > 0 ? titleSpace : SHEET_PADDING_IN_PIXELS * HALF_NUMBER);
-  const room = (top: number): number =>
-    Math.min(
-      height - top - toolbarHeight - bottomSpace,
-      (width - SHEET_PADDING_IN_PIXELS - SHEET_PADDING_IN_PIXELS - railWidth) * PAGE_RATIO_NUMBER,
-    );
+  const toolbarSpace = TOOLBAR_SPACE_IN_PIXELS * layoutRatio('--toolbar-room-ratio', 1);
+  const hasTitleRow = barRatio > 0 && cardRatio === 0;
+  const looseSpace =
+    barRatio > 0 && cardRatio > 0 ? SHEET_PADDING_IN_PIXELS : SHEET_PADDING_IN_PIXELS * HALF_NUMBER;
+  const widthRoom =
+    (width - SHEET_PADDING_IN_PIXELS - SHEET_PADDING_IN_PIXELS - sideWidth) * PAGE_RATIO_NUMBER;
+  const room = (top: number, bottomSpace: number): number =>
+    Math.min(height - top - toolbarHeight - toolbarSpace - bottomSpace, widthRoom);
   let top = SHEET_PADDING_IN_PIXELS * HALF_NUMBER;
-  let sheetHeight = room(top);
-  const sideSpace = (width - railWidth - sheetHeight / PAGE_RATIO_NUMBER) * HALF_NUMBER;
+  let bottomSpace = hasTitleRow ? TITLE_SPACE_IN_PIXELS : looseSpace;
+  let sheetHeight = room(top, bottomSpace);
+  const sideSpace = (width - sideWidth - sheetHeight / PAGE_RATIO_NUMBER) * HALF_NUMBER;
   if (barRatio > 0 && (cardRatio > 0 || sideSpace < SIDE_SPACE_IN_PIXELS)) {
     top = BAR_SPACE_IN_PIXELS;
-    sheetHeight = room(top);
+    sheetHeight = room(top, bottomSpace);
   }
+  const canDropTitle = hasTitleRow && layoutRatio('--title-drop-ratio', 0) > 0;
+  const isCrowded = cardRatio > 0 ? toolbarHeight === 0 : canDropTitle && sheetHeight < widthRoom;
+  if (hasTitleRow && isCrowded) {
+    bottomSpace = looseSpace;
+    sheetHeight = room(top, bottomSpace);
+  }
+  title.toggleAttribute('data-crowded', isCrowded);
   const sheetWidth = sheetHeight / PAGE_RATIO_NUMBER;
-  const free = height - top - toolbarHeight - bottomSpace - sheetHeight;
+  const free = height - top - toolbarHeight - toolbarSpace - bottomSpace - sheetHeight;
   fitted.height = sheetHeight;
-  fitted.left = (width - sheetWidth - railWidth) * HALF_NUMBER + railWidth;
+  fitted.left = (width - sheetWidth - sideWidth) * HALF_NUMBER + railWidth;
   fitted.top = top + toolbarHeight + Math.max(0, free * HALF_NUMBER);
   fitted.width = sheetWidth;
-  sheet.style.width = pixels(sheetWidth);
-  sheet.style.height = pixels(sheetHeight);
+  showFit(cardRatio, railWidth, toolbarHeight);
+}
+
+function showFit(cardRatio: number, railWidth: number, toolbarHeight: number): void {
+  sheet.style.width = pixels(fitted.width);
+  sheet.style.height = pixels(fitted.height);
   if (cardRatio > 0) {
     title.style.removeProperty('top');
   } else {
-    title.style.top = pixels(fitted.top + sheetHeight + TITLE_GAP_IN_PIXELS);
+    title.style.top = pixels(fitted.top + fitted.height + TITLE_GAP_IN_PIXELS);
   }
   painting.style.setProperty('--fit-height', pixels(fitted.height));
   painting.style.setProperty('--fit-left', pixels(fitted.left));

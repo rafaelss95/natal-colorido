@@ -63,7 +63,7 @@ The game scripts split by concern.
 - `game-swatch-tooltip.ts` names a color under the mouse when its name is not on screen
 - `game-view.ts` handles zoom and gestures
 
-On wide screens in landscape the drawing sits in a card, with the toolbar on top and the colors at its side. `game-view.ts` places that card from the fitted size of the drawing. On phones and on screens in portrait the same toolbar floats below the drawing, so it never covers the art, and the colors get the whole bar at the bottom.
+On wide screens in landscape the drawing sits in a card, with the toolbar on top and the colors at its side. `game-view.ts` places that card from the fitted size of the drawing. On phones and on screens in portrait the same toolbar floats below the drawing, so it never covers the art, and the colors get the whole bar at the bottom. A phone on its side has too little height for either, so the page hides its header and puts the colors and the toolbar beside a full-height drawing. A short phone also hides the drawing name to give the drawing more room.
 
 `src/assets/game-files.ts` finds the drawing files with `import.meta.glob`, so the page links each file and fetches it only when the drawing opens. `src/assets/game-data.ts` imports the data module of a drawing the same way.
 

@@ -18,8 +18,34 @@ const heightRanges = new Map<string, WidthRange>([
 ]);
 const excludedAtRuleNames = new Set<string>(['font-face', 'keyframes']);
 const layoutContexts = new Map<string, LayoutContext>([
-  ['--card-layout', { range: { maximum: OPEN_RANGE_END, minimum: 48 }, value: 'card' }],
-  ['--stacked-layout', { range: { maximum: OPEN_RANGE_END, minimum: 0 }, value: 'stacked' }],
+  [
+    '--card-layout',
+    {
+      features: [
+        ['layout', 'rail'],
+        ['toolbar', 'top'],
+      ],
+      range: { maximum: OPEN_RANGE_END, minimum: 48 },
+    },
+  ],
+  [
+    '--rail-layout',
+    { features: [['layout', 'rail']], range: { maximum: OPEN_RANGE_END, minimum: 0 } },
+  ],
+  [
+    '--side-layout',
+    {
+      features: [
+        ['layout', 'rail'],
+        ['toolbar', 'side'],
+      ],
+      range: { maximum: OPEN_RANGE_END, minimum: 0 },
+    },
+  ],
+  [
+    '--stacked-layout',
+    { features: [['layout', 'stacked']], range: { maximum: OPEN_RANGE_END, minimum: 0 } },
+  ],
 ]);
 const fullRange: WidthRange = { maximum: OPEN_RANGE_END, minimum: 0 };
 const shorthandPrefixes = [
@@ -132,8 +158,8 @@ function mediaContext(conditions: ReadonlyArray<string>): MediaContext {
       const layout = layoutContexts.get(text);
       const breakpoint = layout?.range ?? breakpointRanges.get(text);
       const heightRange = heightRanges.get(text);
-      if (layout != null) {
-        features.set('layout', layout.value);
+      for (const [name, value] of layout?.features ?? []) {
+        features.set(name, value);
       }
       if (breakpoint != null) {
         range = tighten(range, breakpoint);
@@ -253,7 +279,7 @@ function tighten(range: WidthRange, limit: WidthRange): WidthRange {
   };
 }
 
-type LayoutContext = { range: WidthRange; value: string };
+type LayoutContext = { features: ReadonlyArray<readonly [string, string]>; range: WidthRange };
 
 type MediaContext = {
   features: ReadonlyMap<string, string>;

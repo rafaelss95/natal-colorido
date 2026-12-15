@@ -62,5 +62,9 @@ type Props = { openDrawingId?: string };
       --header-line: transparent;
       --header-position: absolute;
     }
+
+    @media (--side-layout) {
+      --header-display: none;
+    }
   }
 </style>

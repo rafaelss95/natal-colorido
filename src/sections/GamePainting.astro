@@ -92,12 +92,13 @@ type Props = { openTitle?: string | null };
     <div class="game-painting-stage-bar">
       <button
         aria-label={copy.text.gameBackLabel}
-        class="game-painting-back"
+        class="game-painting-back tooltip"
         data-part="game-back"
+        data-tooltip={copy.text.gameBackLabel}
         type="button"
       >
         <ArrowLeftIcon size={IconSize.EXTRA_LARGE} />
-        <span>{copy.text.gameBackText}</span>
+        <span class="game-painting-back-text">{copy.text.gameBackText}</span>
       </button>
       <div class="game-painting-modes">
         <SegmentedControl
@@ -356,6 +357,7 @@ type Props = { openTitle?: string | null };
     gap: 0.375rem;
     height: 2.5rem;
     pointer-events: auto;
+    position: relative;
     transition:
       background-color 0.15s var(--ease-standard),
       transform 0.15s var(--ease-standard);
@@ -366,6 +368,27 @@ type Props = { openTitle?: string | null };
 
     @media (--tablet-screen) {
       padding-inline: 0.875rem;
+    }
+  }
+
+  .game-painting-back-text {
+    @media (--side-layout) {
+      clip-path: inset(50%);
+      height: 0.0625rem;
+      overflow: hidden;
+      position: absolute;
+      white-space: nowrap;
+      width: 0.0625rem;
+    }
+  }
+
+  .game-painting-back::after {
+    @media (--card-layout) {
+      display: none;
+    }
+
+    @media (--stacked-layout) {
+      display: none;
     }
   }
 
@@ -381,7 +404,7 @@ type Props = { openTitle?: string | null };
   }
 
   .game-painting-card {
-    @media (--card-layout) {
+    @media (--rail-layout) {
       background-color: var(--card-background);
       background-image: linear-gradient(var(--line), var(--line));
       background-position: 0 calc(var(--toolbar-height) - 0.0625rem);
@@ -410,7 +433,7 @@ type Props = { openTitle?: string | null };
     line-height: 1.3;
     min-height: 2.75rem;
 
-    @media (--card-layout) {
+    @media (--rail-layout) {
       align-items: center;
       display: flex;
       justify-content: center;
@@ -564,18 +587,22 @@ type Props = { openTitle?: string | null };
     display: flex;
     position: relative;
 
-    @media (--card-layout) {
-      border-bottom-left-radius: 1.125rem;
-      border-right: 0.0625rem solid var(--line);
-      height: 100%;
-    }
-
     @media (--phone-screen) {
       align-items: center;
       gap: 0.375rem;
       padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
       padding-inline: 1rem;
       padding-top: 0.375rem;
+    }
+
+    @media (--rail-layout) {
+      border-bottom-left-radius: 1.125rem;
+      border-right: 0.0625rem solid var(--line);
+      height: 100%;
+    }
+
+    @media (--side-layout) {
+      border-top-left-radius: 1.125rem;
     }
 
     @media (--tablet-screen) and (--stacked-layout) {
@@ -590,7 +617,7 @@ type Props = { openTitle?: string | null };
   .game-painting-panel {
     flex: none;
 
-    @media (--card-layout) {
+    @media (--rail-layout) {
       height: var(--fit-height);
       position: absolute;
       right: calc(100% - var(--fit-left));
@@ -628,7 +655,7 @@ type Props = { openTitle?: string | null };
   }
 
   .game-painting-sheet-frame {
-    @media (--card-layout) {
+    @media (--rail-layout) {
       border-bottom-right-radius: 1.125rem;
       height: var(--fit-height);
       left: var(--fit-left);
@@ -636,6 +663,10 @@ type Props = { openTitle?: string | null };
       position: absolute;
       top: var(--fit-top);
       width: var(--fit-width);
+    }
+
+    @media (--side-layout) {
+      border-top-right-radius: 1.125rem;
     }
 
     @media (--stacked-layout) {
@@ -715,8 +746,22 @@ type Props = { openTitle?: string | null };
     user-select: none;
 
     @media (--card-layout) {
+      --card-toolbar-ratio: 1;
+      --side-toolbar-ratio: 0;
+    }
+
+    @media (--phone-screen) {
+      --title-drop-ratio: 1;
+    }
+
+    @media (--rail-layout) {
       --card-layout-ratio: 1;
       --toolbar-room-ratio: 0;
+    }
+
+    @media (--side-layout) {
+      --card-toolbar-ratio: 0;
+      --side-toolbar-ratio: 1;
     }
 
     @media (--stacked-layout) {
@@ -788,10 +833,14 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .game-painting-stage-title[data-away] {
+  .game-painting-stage-title[data-away]:not([data-crowded]) {
     @media (--stacked-layout) {
       opacity: 0;
     }
+  }
+
+  .game-painting-stage-title[data-crowded] {
+    opacity: 0;
   }
 
   .game-painting-swatch {
@@ -806,7 +855,7 @@ type Props = { openTitle?: string | null };
       opacity 0.3s var(--ease-standard),
       transform 0.15s var(--ease-standard);
 
-    @media (--card-layout) {
+    @media (--rail-layout) {
       padding: 0.3125rem;
     }
   }
@@ -823,7 +872,7 @@ type Props = { openTitle?: string | null };
     justify-content: center;
     transition: border-color 0.15s var(--ease-standard);
 
-    @media (--card-layout) {
+    @media (--rail-layout) {
       --swatch-font-size: calc(var(--swatch-dot-size, 2.625rem) * 0.36);
       height: var(--swatch-dot-size, 2.625rem);
       width: var(--swatch-dot-size, 2.625rem);
@@ -902,7 +951,7 @@ type Props = { openTitle?: string | null };
   }
 
   .game-painting-swatch[aria-pressed='false']:hover {
-    @media (--card-layout) and (hover: hover) {
+    @media (--rail-layout) and (hover: hover) {
       background-color: var(--hover-background);
       transform: translateY(-0.125rem);
     }
@@ -913,7 +962,7 @@ type Props = { openTitle?: string | null };
   }
 
   .game-painting-swatch[aria-pressed='true'] {
-    @media (--card-layout) {
+    @media (--rail-layout) {
       background-color: color-mix(
         in oklab,
         var(--swatch-color) 18%,
@@ -953,7 +1002,7 @@ type Props = { openTitle?: string | null };
   .game-painting-swatches {
     --tooltip-shown: 1;
 
-    @media (--card-layout) {
+    @media (--rail-layout) {
       display: grid;
       gap: 0.125rem 0.25rem;
       grid-auto-flow: column;
@@ -1053,12 +1102,12 @@ type Props = { openTitle?: string | null };
   .game-painting-toolbar {
     --tooltip-background: var(--text);
     --tooltip-text: var(--background);
-    align-items: center;
     display: flex;
     position: absolute;
     z-index: 4;
 
     @media (--card-layout) {
+      align-items: center;
       height: var(--toolbar-height);
       justify-content: space-between;
       left: calc(var(--fit-left) - var(--rail-width));
@@ -1067,9 +1116,22 @@ type Props = { openTitle?: string | null };
       width: calc(var(--rail-width) + var(--fit-width));
     }
 
+    @media (--side-layout) {
+      align-items: flex-start;
+      background-color: var(--card-background);
+      border: 0.0625rem solid var(--line);
+      border-radius: 1.4375rem;
+      box-shadow: 0 0.25rem 0.75rem -0.375rem rgb(0 0 0 / 35%);
+      gap: 0.1875rem;
+      left: calc(var(--fit-left) + var(--fit-width) + 0.75rem);
+      padding: 0.1875rem;
+      top: var(--fit-top);
+    }
+
     @media (--stacked-layout) {
       --tooltip-bottom: calc(100% + 0.5rem);
       --tooltip-top: auto;
+      align-items: center;
       background-color: var(--card-background);
       border: 0.0625rem solid var(--line);
       border-radius: 624.9375rem;
@@ -1086,6 +1148,12 @@ type Props = { openTitle?: string | null };
     display: flex;
     gap: 0.125rem;
 
+    @media (--side-layout) {
+      border-left: 0.0625rem solid var(--line);
+      flex-direction: column;
+      padding-left: 0.1875rem;
+    }
+
     @media (--stacked-layout) {
       border-left: 0.0625rem solid var(--line);
       padding-left: 0.1875rem;
@@ -1095,6 +1163,10 @@ type Props = { openTitle?: string | null };
   .game-painting-zoom {
     display: flex;
     gap: 0.125rem;
+
+    @media (--side-layout) {
+      flex-direction: column;
+    }
   }
 
   .game-painting-zoom-button {
@@ -1147,7 +1219,7 @@ type Props = { openTitle?: string | null };
   }
 
   .game-painting:fullscreen .game-painting-coach {
-    @media (--card-layout) {
+    @media (--rail-layout) {
       visibility: hidden;
     }
   }
@@ -1183,7 +1255,7 @@ type Props = { openTitle?: string | null };
     flex: 1;
     min-height: 0;
 
-    @media (--card-layout) {
+    @media (--rail-layout) {
       position: relative;
     }
 
