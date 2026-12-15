@@ -8,8 +8,8 @@
       "src/assets/pages/",
       "src/assets/samples/"
     ],
-    "inputDigest": "7d99f078313c3477262a99fb81ce19d3e3dc913e267f5043b9cede4cf00e88b6",
-    "outputDigest": "9e91b3981738bda7358ba95d46a869618a4560c4cde1be99fe6c34fe5048332f"
+    "inputDigest": "7f68c711d0a7fc1b96c10aba88570edbc5a0f6ca060f0c3828f782c2e9e0ccc1",
+    "outputDigest": "d861fa3e5f7bd10118cc9cb96ed14b90b57d03c0eb0185184311027013b32d01"
   },
   "drawing": {
     "command": "npm run book:draw",
