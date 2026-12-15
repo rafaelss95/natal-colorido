@@ -81,6 +81,8 @@ export const copy = {
     drawingGingerbreadHouse: 'A casinha do Gengibrinho',
     drawingIgloo: 'Picolé e Polvilho no iglu',
     drawingKittenGift: 'Novelo, o gatinho',
+    drawingLevelDetailed: 'Detalhado',
+    drawingLevelSimple: 'Simples',
     drawingLivingRoom: 'Árvore na sala',
     drawingNativity: 'Presépio',
     drawingNutcracker: 'Nozinho, o quebra-nozes',
