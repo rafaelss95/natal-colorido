@@ -27,6 +27,7 @@ import { onShortcut } from '#scripts/shortcuts';
 import { colorNameText } from '#source/color-name';
 import { copy, formatCopyText } from '#source/copy';
 import { shownColorNumbers } from '#source/drawing-data';
+import { DrawingLevel, gameDrawings } from '#source/game-drawings';
 import { ERASER_INDEX, PaintMode, coveredRatio, savedMode } from '#source/paint-progress';
 import { Shortcut } from '#source/typed-shortcut';
 
@@ -61,6 +62,7 @@ const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-part
 const peekButton = requiredElement<HTMLButtonElement>('[data-part="game-peek-button"]');
 const doneDialog = requiredElement<HTMLDialogElement>('[data-part="game-done"]');
 const doneImage = requiredElement<HTMLCanvasElement>('[data-part="game-done-image"]');
+const doneLevel = requiredElement<HTMLElement>('[data-part="game-done-level"]');
 const doneName = requiredElement<HTMLElement>('[data-part="game-done-name"]');
 const doneSummary = requiredElement<HTMLElement>('[data-part="game-done-summary"]');
 const restartDialog = requiredElement<HTMLDialogElement>('[data-part="game-restart"]');
@@ -209,6 +211,8 @@ function celebrate(drawing: ActiveDrawing): void {
       ? copy.text.gameDoneSummaryOneMinute
       : formatCopyText(copy.text.gameDoneSummary, { minutes: minuteCount });
   doneName.textContent = title.textContent;
+  doneLevel.dataset.level =
+    gameDrawings.find(({ id }) => id === drawing.id)?.level ?? DrawingLevel.SIMPLE;
   drawSnapshot(doneImage);
   showConfetti();
   doneDialog.showModal();
