@@ -30,6 +30,8 @@ Each section screenshot is named after the `data-part` of its section, such as `
 
 They also run axe on both themes, keep the first load within a request and byte budget on one origin, and check that the price and the buy button show before scrolling and lead to the checkout. `card-heights.spec.ts` treats as a card any rounded surface of at least 140 by 100 pixels outside an `aria-hidden` element, and checks at every width from phone to desktop that cards side by side line up. The first run needs `npx playwright install chromium`.
 
+The store pixel is tested on a production build. Playwright builds the site into `dist-pixel` with the Workers Builds branch set to `main`, the pixel switched on, and a test pixel id, and serves it beside the test build. `pixel-production.spec.ts` keeps the order of the scripts in the built page, answers the request for the Meta library with a mock that records each call, and blocks every other outside request, so no event reaches Meta, PostHog, or Cloudflare. It covers a first visit that accepts or refuses the cookies, a returning visitor with saved consent, a reload, the sections seen, the sample zoom, the price after the offer, and every buy button with the visit tags.
+
 ## Flaky tests
 
 A test proves a condition, never a delay. `source/checks/flaky-test-rules.ts` fails any file under `tests` and any test beside its module that waits a fixed time with `waitForTimeout` or `setTimeout`, waits for `networkidle`, leans on `Math.random`, focuses a test with `.only`, stops at `page.pause`, or sets `retries`. Wait for what the visitor would see instead, with `expect`, `expect.poll`, or a helper such as `gotoAndSettle` in `tests/browser/network-steps.ts`.
