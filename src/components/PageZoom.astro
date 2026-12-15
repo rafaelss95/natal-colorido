@@ -181,7 +181,11 @@ const titleId = `${dialogId}-title`;
   .page-zoom-title {
     color: var(--book-ink);
     font-family: var(--font-festive);
-    font-size: 1.25rem;
+    font-size: 1.0625rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .page-zoom:active {

@@ -5,7 +5,7 @@ export const copy = {
     benefitCastTitle: 'Uma turma com nome',
     benefitHomeText:
       'Os pequenos pintam pertinho de você, com tudo pronto ali mesmo, na mesa de casa.',
-    benefitHomeTitle: 'Tarde ocupada em casa',
+    benefitHomeTitle: 'Tarde ocupada',
     benefitTableText:
       'Uma página por vez, com lápis na mão e a família por perto, nas férias ou na véspera.',
     benefitTableTitle: 'Na mesa, com você',
@@ -145,14 +145,14 @@ export const copy = {
     faqScreenAnswer:
       'Sim. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. No bônus pinte por número, o jogo abre no navegador: escolha uma cor e toque nas áreas com o mesmo número.',
     faqScreenQuestion: 'Dá para pintar no tablet ou no celular?',
-    faqTitle: 'Do pedido à primeira pintura',
+    faqTitle: 'Do pedido à pintura',
     finalEyebrow: 'Receba na hora e pinte ainda hoje',
     finalFlowDownload: 'Baixe o PDF',
     finalFlowGet: 'Garanta',
     finalFlowLabel: 'Do pedido ao desenho',
     finalFlowPaint: 'Pinte',
     finalText: 'Crispim, Rubi, Algodão e muito aconchego para pintar do seu jeito.',
-    finalTitle: 'Um Natal para pintar, no seu tempo',
+    finalTitle: 'Um Natal para pintar',
     footerCookiesLink: 'Cookies',
     footerExitOfferLink: 'Oferta de saída',
     footerGameLink: 'Jogo',
@@ -209,8 +209,8 @@ export const copy = {
     gamePreviewPaper: 'No papel também: todos os desenhos numerados em PDF',
     gamePreviewTap: 'Toque na área e a cor do número aparece',
     gamePreviewText:
-      'Um joguinho para pintar no tablet ou no celular, com a mesma turma do livro. Ideal a partir de 4 anos.',
-    gamePreviewTitle: 'Pinte por número, no papel ou na tela',
+      'Um jogo para pintar no tablet ou no celular, com a mesma turma do livro. Ideal a partir de 4 anos.',
+    gamePreviewTitle: 'Pinte por número na tela',
     gamePreviewVideoCaption:
       'Sem som. O Mel, o ursinho, vai sendo pintado por número no tablet, uma parte de cada vez.',
     gamePreviewVideoLabel: 'Vídeo do Mel, o ursinho, sendo pintado por número no tablet',
@@ -339,7 +339,7 @@ export const copy = {
     viewSlide: 'Ver {label}',
     zoomCloseLabel: 'Fechar',
     zoomHint: 'Ampliar',
-    zoomNote: "Amostra reduzida, com marca d'água. No livro, cada página vem limpa, em tamanho A4.",
+    zoomNote: 'Amostra. No livro, a página vem limpa, em A4.',
     zoomPageLabel: 'Ampliar {title}',
   },
 } as const;
