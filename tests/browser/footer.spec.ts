@@ -10,9 +10,6 @@ test.skip(
   'only phones need the larger touch targets',
 );
 
-const footerPaymentText = formatCopyText(copy.text.footerPayment, {
-  methods: copy.text.paymentMethods,
-});
 const footerSignatureText = formatCopyText(copy.text.footerSignature, {
   year: new Date().getFullYear(),
 });
@@ -40,7 +37,7 @@ for (const path of ['/', GAME_PATH]) {
     const contents = [
       ...(await footer.getByRole('link').or(footer.getByRole('button')).all()),
       footer.getByText(copy.text.footerText),
-      footer.getByText(footerPaymentText),
+      footer.getByText(copy.text.paymentSummary),
       footer.getByText(footerSignatureText),
     ];
     for (const content of contents) {
