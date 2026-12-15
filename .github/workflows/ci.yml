@@ -92,7 +92,7 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
           path: ~/.cache/ms-playwright
       - run: npx playwright install --with-deps chromium
-      - run: sudo apt-get install --yes ffmpeg
+      - run: sudo apt-get install --yes ffmpeg librsvg2-bin
       - run: npm run check:generated
         env:
           GENERATED_BASE_REF: ${{ github.event_name == 'push' && github.event.before || 'origin/main' }}
