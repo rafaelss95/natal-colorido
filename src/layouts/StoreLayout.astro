@@ -15,30 +15,32 @@ import {
   isMetaPixelEnabled,
   metaPixelEnvironmentFrom,
   metaPixelIdentifier,
-  metaPixelPageViewScript,
+  metaPixelScript,
 } from '#source/meta-pixel';
 import { pricePhaseOn } from '#source/price-phase';
 import { sessionReplay, sessionReplayOptions } from '#source/session-replay';
+import { StorePage } from '#source/store-page';
 import { siteAddress } from '#source/site-address';
 import { isProductionBuild, productionUrl } from '#source/site-url';
 import { productStructuredData } from '#source/structured-data';
 
-type Props = { description?: string; hasProductData?: boolean; title?: string };
+type Props = { description?: string; page: StorePage; title?: string };
 
 const SHARE_IMAGE_HEIGHT_IN_PIXELS = 630;
 const SHARE_IMAGE_WIDTH_IN_PIXELS = 1200;
 const {
   description = copy.text.metaDescription,
-  hasProductData = false,
+  page,
   title = copy.text.pageTitle,
 } = Astro.props;
+const isHome = page === StorePage.HOME;
 const isProduction = isProductionBuild(siteAddress);
 const metaPixelEnvironment = metaPixelEnvironmentFrom(process.env);
 const pixelIdentifier = isMetaPixelEnabled(metaPixelEnvironment.flag)
   ? metaPixelIdentifier(metaPixelEnvironment.identifier)
   : null;
 const pixelScript =
-  pixelIdentifier == null ? null : metaPixelPageViewScript(pixelIdentifier);
+  pixelIdentifier == null ? null : metaPixelScript(pixelIdentifier);
 const replayOptions = sessionReplayOptions(sessionReplay, isProduction);
 const canonicalUrl = new URL(Astro.url.pathname, productionUrl(siteAddress))
   .href;
@@ -52,7 +54,7 @@ const inlineScriptHashes = await Promise.all(
 for (const hash of inlineScriptHashes) {
   Astro.csp?.insertScriptHash(hash);
 }
-const productData = hasProductData
+const productData = isHome
   ? productStructuredData({
       imageUrl: new URL('/share-image.jpg', productionUrl(siteAddress)).href,
       now: new Date(),
@@ -104,7 +106,7 @@ const productData = hasProductData
     <Footer hasExitOffer />
   </div>
   <CookieBanner placement={CookieBannerPlacement.STORE} />
-  <MobileBar />
+  <MobileBar shouldWaitForHero={isHome} />
   <ExitOffer />
   <script is:inline set:html={inlineScripts.phaseTexts} />
   {replayOptions != null && (

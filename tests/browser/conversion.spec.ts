@@ -24,3 +24,17 @@ test('every buy button opens the same secure checkout', async ({ page }) => {
     expect(checkout.host).toBe(checkoutHost);
   }
 });
+
+test('every buy button carries the campaign of the visit', async ({ page }) => {
+  await page.goto('/?utm_source=ads&utm_campaign=natal&fbclid=meta-click&gclid=google-click');
+  const links = await page.locator('[data-part="buy-button"]').all();
+  expect(links.length).toBeGreaterThan(0);
+  for (const link of links) {
+    const checkout = new URL((await link.getAttribute('href')) ?? '');
+    expect(checkout.searchParams.get('src')).toBe('site');
+    expect(checkout.searchParams.get('utm_source')).toBe('ads');
+    expect(checkout.searchParams.get('utm_campaign')).toBe('natal');
+    expect(checkout.searchParams.get('fbclid')).toBe('meta-click');
+    expect(checkout.searchParams.get('gclid')).toBe('google-click');
+  }
+});

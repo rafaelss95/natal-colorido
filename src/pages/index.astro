@@ -7,8 +7,9 @@ import Hero from '#sections/Hero.astro';
 import Offer from '#sections/Offer.astro';
 import GamePreview from '#sections/GamePreview.astro';
 import Previews from '#sections/Previews.astro';
+import { StorePage } from '#source/store-page';
 ---
-<StoreLayout hasProductData>
+<StoreLayout page={StorePage.HOME}>
   <Hero />
   <Previews />
   <ForWhom />
