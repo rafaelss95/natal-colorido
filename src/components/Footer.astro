@@ -17,6 +17,11 @@ const footerSignatureText = formatCopyText(copy.text.footerSignature, {
       <p class="footer-text">{copy.text.footerText}</p>
       <nav aria-label={copy.text.footerNavigationLabel} class="footer-links">
         <TestingOnly>
+          {isGame && (
+            <a class="footer-link footer-link-testing" href="/">
+              {copy.text.footerHomeLink}
+            </a>
+          )}
           <button
             class="footer-link footer-link-testing"
             data-part="cookie-preview"
@@ -29,11 +34,7 @@ const footerSignatureText = formatCopyText(copy.text.footerSignature, {
           {copy.text.footerQuestionsLink}
         </a>
         <TestingOnly>
-          {isGame ? (
-            <a class="footer-link footer-link-testing" href="/">
-              {copy.text.footerHomeLink}
-            </a>
-          ) : (
+          {!isGame && (
             <a class="footer-link footer-link-testing" href={GAME_PATH}>
               {copy.text.footerGameLink}
             </a>
