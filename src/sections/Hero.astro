@@ -52,7 +52,7 @@ const checkoutLocation = CheckoutLocation.HERO;
           {formatCopyText(copy.text.heroTitle, { count: ebook.drawingCount })}{' '}
           <span class="hero-accent">{copy.text.heroTitleAccent}</span>
         </h1>
-        <div aria-hidden="true" class="hero-strip">
+        <div aria-hidden="true" class="hero-strip" data-part="hero-strip">
           {stripImages.map((image) => (
             <Image
               alt=""
