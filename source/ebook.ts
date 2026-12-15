@@ -17,12 +17,16 @@ export enum BookPage {
 
 export enum PageImage {
   COCOA_TABLE_COLOR = 'cocoa-table-color',
+  COOKIES_COLOR = 'cookies-color',
+  GINGERBREAD_FAMILY_COLOR = 'gingerbread-family-color',
   LIVING_ROOM_COLOR = 'living-room-color',
   OWL_MOON_LINE = 'owl-moon',
+  POLAR_BEAR_LINE = 'polar-bear',
   REINDEER_FOREST_LINE = 'reindeer-forest',
   SANTA_LETTERS_COLOR = 'santa-letters-color',
   SNOWMAN_FAMILY_COLOR = 'snowman-family-color',
   SNOWMAN_LINE = 'snowman',
+  TRAIN_LINE = 'train',
   VILLAGE_LINE = 'village',
   WORKSHOP_COLOR = 'workshop-color',
 }

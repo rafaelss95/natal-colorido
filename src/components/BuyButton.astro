@@ -14,6 +14,7 @@ import { PriceSize } from '#source/price-size';
 type Props = {
   effect?: BuyButtonEffect;
   element?: BuyButtonElement;
+  hasPrice?: boolean;
   label?: string;
   placement?: BuyButtonPlacement;
   variant?: ButtonVariant;
@@ -23,6 +24,7 @@ type Props = {
 const {
   effect = BuyButtonEffect.NONE,
   element = BuyButtonElement.LINK,
+  hasPrice = false,
   label = copy.text.buyShortTitle,
   placement = BuyButtonPlacement.STANDALONE,
   variant = ButtonVariant.FULL,
@@ -56,6 +58,32 @@ const widthClasses = {
       );
     }
     case ButtonVariant.COMPACT: {
+      if (isFace && hasPrice) {
+        return (
+          <span
+            class:list={[
+              'buy-button',
+              'buy-button-compact',
+              'buy-button-priced',
+              widthClasses[width],
+              { 'buy-button-flush': isFlush },
+            ]}
+            data-buy-face=""
+          >
+            <span class="buy-button-stack">
+              <span class="buy-button-label">
+                {label}
+                <span class="buy-button-arrow">
+                  <ArrowRightIcon size={IconSize.LARGE} />
+                </span>
+              </span>
+              <span class="buy-button-subtitle">
+                <Price size={PriceSize.BAR} />
+              </span>
+            </span>
+          </span>
+        );
+      }
       return isFace ? (
         <span
           class:list={[
@@ -184,7 +212,6 @@ const widthClasses = {
     font-size: 0.875rem;
     font-weight: 600;
     gap: 0.5rem;
-    height: 2.5rem;
     padding-inline: 1rem;
     transition:
       background-color 0.15s var(--ease-standard),
@@ -200,6 +227,10 @@ const widthClasses = {
     @media (hover: hover) {
       transform: translateY(-0.125rem);
     }
+  }
+
+  .buy-button-compact:not(.buy-button-priced) {
+    height: 2.5rem;
   }
 
   .buy-button-full {
@@ -230,11 +261,24 @@ const widthClasses = {
     grid-column: 2;
   }
 
+  .buy-button-priced {
+    flex: 1;
+    padding-block: 0.5rem;
+  }
+
   .buy-button-shine::before {
     @media (prefers-reduced-motion: no-preference) {
       animation: buy-shine 1.2s var(--ease-standard) 0.6s 2
         var(--reveal-play-state);
     }
+  }
+
+  .buy-button-stack {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    grid-column: 2;
   }
 
   .buy-button-subtitle {
@@ -327,8 +371,11 @@ const widthClasses = {
   [data-buy-face].buy-button.buy-button-flush {
     border-radius: 0 0 var(--buy-flush-radius, 1.25rem)
       var(--buy-flush-radius, 1.25rem);
-    height: calc(0.0625rem + 2rem + 0.875rem * 1.4);
     transform: none;
+  }
+
+  [data-buy-face].buy-button.buy-button-flush:not(.buy-button-priced) {
+    height: calc(0.0625rem + 2rem + 0.875rem * 1.4);
   }
 
   [data-part='buy-button'].buy-button.buy-button-flush {

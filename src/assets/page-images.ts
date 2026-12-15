@@ -1,11 +1,15 @@
 import type { ImageMetadata } from 'astro';
 import cocoaTableColor from '#assets/pages/cocoa-table-color.webp';
+import cookiesColor from '#assets/pages/cookies-color.webp';
+import gingerbreadFamilyColor from '#assets/pages/gingerbread-family-color.webp';
 import livingRoomColor from '#assets/pages/living-room-color.webp';
 import owlMoonLine from '#assets/pages/owl-moon.webp';
+import polarBearLine from '#assets/pages/polar-bear.webp';
 import reindeerForestLine from '#assets/pages/reindeer-forest.webp';
 import santaLettersColor from '#assets/pages/santa-letters-color.webp';
 import snowmanFamilyColor from '#assets/pages/snowman-family-color.webp';
 import snowmanLine from '#assets/pages/snowman.webp';
+import trainLine from '#assets/pages/train.webp';
 import villageLine from '#assets/pages/village.webp';
 import workshopColor from '#assets/pages/workshop-color.webp';
 import adventSample from '#assets/samples/advent.webp';
@@ -32,12 +36,16 @@ export const bookPageImages: Readonly<Record<BookPage, ImageMetadata>> = {
 };
 export const pageImages: Readonly<Record<PageImage, ImageMetadata>> = {
   [PageImage.COCOA_TABLE_COLOR]: cocoaTableColor,
+  [PageImage.COOKIES_COLOR]: cookiesColor,
+  [PageImage.GINGERBREAD_FAMILY_COLOR]: gingerbreadFamilyColor,
   [PageImage.LIVING_ROOM_COLOR]: livingRoomColor,
   [PageImage.OWL_MOON_LINE]: owlMoonLine,
+  [PageImage.POLAR_BEAR_LINE]: polarBearLine,
   [PageImage.REINDEER_FOREST_LINE]: reindeerForestLine,
   [PageImage.SANTA_LETTERS_COLOR]: santaLettersColor,
   [PageImage.SNOWMAN_FAMILY_COLOR]: snowmanFamilyColor,
   [PageImage.SNOWMAN_LINE]: snowmanLine,
+  [PageImage.TRAIN_LINE]: trainLine,
   [PageImage.VILLAGE_LINE]: villageLine,
   [PageImage.WORKSHOP_COLOR]: workshopColor,
 };

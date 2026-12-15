@@ -4,7 +4,6 @@ import BuyButton from '#components/BuyButton.astro';
 import DrawingCard from '#components/DrawingCard.astro';
 import DrawingMeta from '#components/DrawingMeta.astro';
 import PageZoom from '#components/PageZoom.astro';
-import Price from '#components/Price.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import SegmentedControl from '#components/SegmentedControl.astro';
 import { samplePhotoSizing } from '#source/art-image';
@@ -16,7 +15,6 @@ import { copy, formatCopyText } from '#source/copy';
 import { ebook, samplePages } from '#source/ebook';
 import { DrawingLevel, gameDrawings } from '#source/game-drawings';
 import { PageShape } from '#source/page-shape';
-import { PriceSize } from '#source/price-size';
 import {
   SegmentedControlRole,
   SegmentedControlSize,
@@ -111,12 +109,9 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
                 {copy.text.samplesMoreDetail}
               </p>
             </div>
-            <p class="previews-sample-more-price">
-              {copy.text.samplesMorePriceLead}{' '}
-              <Price size={PriceSize.PREVIEWS} />
-            </p>
             <BuyButton
               element={BuyButtonElement.FACE}
+              hasPrice
               placement={BuyButtonPlacement.CARD_EDGE}
               variant={ButtonVariant.COMPACT}
               width={ButtonWidth.FULL}
@@ -182,7 +177,6 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
     color: inherit;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
     height: 100%;
     overflow: hidden;
     text-align: center;
@@ -191,8 +185,8 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
 
   .previews-sample-more-body {
     align-items: center;
+    aspect-ratio: 4 / 5;
     display: flex;
-    flex: 1;
     flex-direction: column;
     gap: 0.5rem;
     justify-content: center;
@@ -219,13 +213,6 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
     @media (--laptop-screen) {
       display: block;
     }
-  }
-
-  .previews-sample-more-price {
-    color: color-mix(in oklab, var(--snow) 85%, transparent);
-    font-size: 0.9375rem;
-    font-weight: 700;
-    padding-inline: 0.75rem;
   }
 
   .previews-sample-more-text {

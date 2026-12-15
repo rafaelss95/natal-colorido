@@ -316,7 +316,6 @@ export const copy = {
       'Você está vendo {sampleCount} dos {drawingCount} desenhos, em tamanho reduzido. Abra um desenho para ampliar. As cores do modo colorido são só ilustrativas.',
     samplesMoreCount: '+{count}',
     samplesMoreDetail: 'Páginas limpas em A4, para imprimir quantas vezes quiser.',
-    samplesMorePriceLead: 'Tudo por',
     samplesMoreText: 'desenhos esperando no livro completo',
     secondsUnit: 'seg',
     shareCopied: 'Link copiado!',

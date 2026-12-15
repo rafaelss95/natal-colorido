@@ -1,22 +1,24 @@
 ---
 import { Image } from 'astro:assets';
-import { gameFiles } from '#assets/game-files';
+import { pageImages } from '#assets/page-images';
 import BuyButton from '#components/BuyButton.astro';
 import CloseButton from '#components/CloseButton.astro';
 import Dialog from '#components/Dialog.astro';
 import OfferCountdown from '#components/OfferCountdown.astro';
-import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
+import { ART_IMAGE_QUALITY_PERCENT, artCardSizing } from '#source/art-image';
 import { ButtonVariant } from '#source/button-variant';
 import { CheckoutLocation } from '#source/checkout-location';
 import { copy, formatCopyText } from '#source/copy';
 import { DialogSize } from '#source/dialog-size';
-import { DrawingLevel, gameDrawings } from '#source/game-drawings';
+import { PageImage } from '#source/ebook';
+import { gameDrawings } from '#source/game-drawings';
 
-const SHOWN_DRAWING_COUNT = 12;
-const shownDrawings = gameDrawings
-  .filter(({ level }) => level === DrawingLevel.DETAILED)
-  .slice(0, SHOWN_DRAWING_COUNT)
-  .map(({ id }) => gameFiles(id).thumb);
+const shownDrawings = [
+  pageImages[PageImage.COOKIES_COLOR],
+  pageImages[PageImage.TRAIN_LINE],
+  pageImages[PageImage.POLAR_BEAR_LINE],
+  pageImages[PageImage.GINGERBREAD_FAMILY_COLOR],
+] as const;
 const title = formatCopyText(copy.text.exitOfferTitle, {
   drawingCount: gameDrawings.length,
 });
@@ -30,14 +32,16 @@ const checkoutLocation = CheckoutLocation.EXIT_OFFER;
   <div class="exit-offer-body" data-checkout-location={checkoutLocation}>
     <div class="exit-offer-art">
       <ul class="exit-offer-drawings">
-        {shownDrawings.map((thumb) => (
+        {shownDrawings.map((image) => (
           <li class="exit-offer-drawing">
             <Image
               alt=""
               class="exit-offer-image"
               loading="lazy"
               quality={ART_IMAGE_QUALITY_PERCENT}
-              src={thumb}
+              sizes={artCardSizing.sizes}
+              src={image}
+              widths={[...artCardSizing.widths]}
             />
           </li>
         ))}
@@ -76,7 +80,7 @@ const checkoutLocation = CheckoutLocation.EXIT_OFFER;
   .exit-offer-body {
     clip-path: inset(0 round var(--dialog-radius));
     display: grid;
-    grid-template-columns: 12.5rem 1fr;
+    grid-template-columns: 16rem 1fr;
     position: relative;
   }
 
@@ -110,8 +114,8 @@ const checkoutLocation = CheckoutLocation.EXIT_OFFER;
     background-color: var(--frost);
     display: grid;
     gap: 0.125rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
   }
 
   .exit-offer-eyebrow {
