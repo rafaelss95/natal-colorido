@@ -42,8 +42,8 @@ const widthClasses = {
   ></span>
   {modes.map(({ hint, label: modeLabel, mode }) => (
     <button
-      aria-pressed={isTablist ? null : String(mode === selectedMode)}
-      aria-selected={isTablist ? String(mode === selectedMode) : null}
+      aria-pressed={isTablist ? null : mode === selectedMode}
+      aria-selected={isTablist ? mode === selectedMode : null}
       class:list={['segmented-control-segment', { tooltip: hint != null }]}
       data-mode={mode}
       data-part={segmentPart}

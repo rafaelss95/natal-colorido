@@ -36,6 +36,7 @@
     "playwright.config.ts",
     "scripts/**/*.ts",
     "source/**/*.ts",
+    "src/**/*.astro",
     "src/**/*.ts",
     "tests/**/*.ts",
     "vitest.config.ts"
