@@ -17,6 +17,7 @@
   --sand: #d8cbb6;
   --sand-dark: #cfc4b2;
   --screen: #1f2421;
+  --star: #ffb92a;
   --white: #fff;
 }
 
@@ -423,7 +424,7 @@
 .level {
   align-items: center;
   align-self: flex-start;
-  color: var(--gold-ink);
+  color: var(--star);
   display: flex;
   flex: none;
   gap: 0.3em;
@@ -439,7 +440,7 @@
 
 .level-stars {
   align-items: center;
-  color: var(--gold-ink);
+  color: var(--star);
   display: inline-flex;
   gap: 0.3em;
   margin-right: 1mm;
