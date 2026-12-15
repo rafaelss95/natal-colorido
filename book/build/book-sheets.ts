@@ -71,9 +71,7 @@ export function coverSheet(assets: BookAssets): string {
   const coverKickerHtml = escapeHtml(copy.text.coverKicker);
   const bookCoverTitleFirstLineHtml = logoHtml(bookCopy.text.bookCoverTitleFirstLine);
   const bookCoverTitleSecondLineHtml = escapeHtml(bookCopy.text.bookCoverTitleSecondLine);
-  const bookCoverLeadHtml = copyHtml(copy.text.coverLead, {
-    count: String(gameDrawings.length),
-  });
+  const bookCoverLeadHtml = copyHtml(copy.text.coverLead, { count: String(gameDrawings.length) });
   const bookCoverBadgeHtml = escapeHtml(bookCopy.text.bookCoverBadge);
   const bookCoverBonusHtml = escapeHtml(bookCopy.text.bookCoverBonus);
   return `<section class="sheet cover">${coverStarsSvg(coverStars)}<div class="cover-top"><p class="cover-kicker">${coverKickerHtml}</p><h1 class="cover-title cover-title-single">${bookCoverTitleFirstLineHtml} ${bookCoverTitleSecondLineHtml}</h1><p class="cover-lead cover-lead-single">${bookCoverLeadHtml}</p></div><div class="cover-cards"><img alt="" class="cover-card cover-card-left" src="${artUrl(assets, coverPages.left)}"><img alt="" class="cover-card cover-card-center" src="${artUrl(assets, coverPages.center)}"><img alt="" class="cover-card cover-card-right" src="${artUrl(assets, coverPages.right)}"></div><div class="cover-bottom"><p class="cover-badge">${bookCoverBadgeHtml}</p><p class="cover-bonus">${bookCoverBonusHtml}</p></div></section>`;
