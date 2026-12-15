@@ -46,7 +46,7 @@
 
 :root {
   @media (--phone-screen) {
-    --footer-height: 12.5rem;
+    --footer-height: 9.5rem;
     --page-gutter: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
   }
 
