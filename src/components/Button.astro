@@ -11,7 +11,8 @@ type Props = {
 
 const { href, part, size = ButtonSize.REGULAR, tone } = Astro.props;
 const Element = href == null ? 'button' : 'a';
-const elementAttributes = href == null ? { type: 'button' as const } : { href };
+const elementAttributes =
+  href == null ? ({ type: 'button' } as const) : { href };
 const sizeClasses = {
   [ButtonSize.COMPACT]: 'button-compact',
   [ButtonSize.REGULAR]: 'button-regular',
