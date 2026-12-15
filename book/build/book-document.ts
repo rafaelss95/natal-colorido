@@ -8,6 +8,7 @@ import {
   numberedCoverSheet,
   numberedHowToSheet,
   numberedPageSheets,
+  numberedSampleSheet,
 } from '#build/numbered-sheets';
 import {
   adventSheet,
@@ -80,7 +81,7 @@ export function numberedPageDocument(
   analyses: ReadonlyArray<DrawingAnalysis>,
 ): string {
   return htmlDocument({
-    body: numberedPageSheets(assets, analyses),
+    body: numberedSampleSheet(assets, analyses),
     styles: [
       styleSheet('book.css'),
       styleSheet('numbered-book.css'),
