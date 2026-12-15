@@ -20,8 +20,8 @@ type Props = {
 
 const { color = null, line, name, shape, title } = Astro.props;
 const shapeClasses = {
-  [PageShape.PAGE]: 'page-zoom-art-page',
-  [PageShape.SAMPLE]: 'page-zoom-art-sample',
+  [PageShape.PAGE]: 'page-zoom-body-page',
+  [PageShape.SAMPLE]: 'page-zoom-body-sample',
 } satisfies Record<PageShape, string>;
 const dialogId = `page-zoom-${name}`;
 const titleId = `${dialogId}-title`;
@@ -42,16 +42,16 @@ const titleId = `${dialogId}-title`;
   aria-labelledby={titleId}
   id={dialogId}
   part="page-zoom-dialog"
-  size={DialogSize.MEDIUM}
+  size={DialogSize.FIT}
 >
-  <div class="page-zoom-body">
+  <div class:list={['page-zoom-body', shapeClasses[shape]]}>
     <div class="page-zoom-header">
       <h3 class="page-zoom-title" id={titleId}>
         {title}
       </h3>
       <CloseButton label={copy.text.zoomCloseLabel} part="page-zoom-close" />
     </div>
-    <div class:list={['page-zoom-art', shapeClasses[shape]]}>
+    <div class="page-zoom-art">
       <p class="page-zoom-loading">{copy.text.gameLoading}</p>
       <Image
         alt={title}
@@ -86,31 +86,33 @@ const titleId = `${dialogId}-title`;
 
   .page-zoom-art {
     background-color: var(--book-paper-background);
-    border-radius: 0.75rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
+    border-block: 0.0625rem solid var(--line);
     display: grid;
-    margin-inline: auto;
     place-items: center;
     position: relative;
-  }
-
-  .page-zoom-art-page {
-    aspect-ratio: 3 / 4;
-    width: min(100cqw, calc((100dvh - 10rem) * 3 / 4));
-  }
-
-  .page-zoom-art-sample {
-    aspect-ratio: 4 / 5;
-    width: min(100cqw, calc((100dvh - 10rem) * 4 / 5));
+    width: 100%;
   }
 
   .page-zoom-body {
-    container-type: inline-size;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
     max-height: calc(100dvh - 2rem);
-    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .page-zoom-body-page {
+    width: min(36rem, calc(100vw - 2rem), calc((100dvh - 11rem) * 3 / 4));
+  }
+
+  .page-zoom-body-page .page-zoom-art {
+    aspect-ratio: 3 / 4;
+  }
+
+  .page-zoom-body-sample {
+    width: min(36rem, calc(100vw - 2rem), calc((100dvh - 11rem) * 4 / 5));
+  }
+
+  .page-zoom-body-sample .page-zoom-art {
+    aspect-ratio: 4 / 5;
   }
 
   .page-zoom-color {
@@ -122,6 +124,9 @@ const titleId = `${dialogId}-title`;
     display: flex;
     gap: 1rem;
     justify-content: space-between;
+    padding: 1rem 1rem 0.75rem 1.25rem;
+    position: relative;
+    z-index: 1;
   }
 
   .page-zoom-hint {
@@ -145,7 +150,6 @@ const titleId = `${dialogId}-title`;
   }
 
   .page-zoom-image {
-    border-radius: 0.75rem;
     height: 100%;
     inset: 0;
     object-fit: contain;
@@ -170,6 +174,7 @@ const titleId = `${dialogId}-title`;
     color: var(--text-soft);
     font-size: 0.8125rem;
     line-height: 1.5;
+    padding: 0.75rem 1.25rem 1.25rem;
     text-align: center;
   }
 

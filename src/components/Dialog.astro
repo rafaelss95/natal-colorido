@@ -10,6 +10,7 @@ type Props = {
 
 const { 'aria-labelledby': titleId, id, part, size } = Astro.props;
 const sizeClasses = {
+  [DialogSize.FIT]: 'dialog-fit',
   [DialogSize.LARGE]: 'dialog-large',
   [DialogSize.MEDIUM]: 'dialog-medium',
   [DialogSize.SMALL]: 'dialog-small',
@@ -36,6 +37,10 @@ const sizeClasses = {
     overflow: hidden;
     position: fixed;
     translate: -50% -50%;
+  }
+
+  .dialog-fit {
+    width: fit-content;
   }
 
   .dialog-large {
