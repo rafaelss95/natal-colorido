@@ -1,4 +1,6 @@
+import type { PurchaseEnvironment } from '#source/purchase';
 import { GAME_PATH } from '#source/game-drawings';
+import { purchase } from '#source/purchase';
 
 const NOT_FOUND_STATUS_NUMBER = 404;
 const REDIRECT_STATUS_NUMBER = 302;
@@ -23,10 +25,14 @@ export function missingFileResponse(requestUrl: string): Response {
   return homeRedirect(requestUrl);
 }
 
-const worker = {
-  fetch(request: Request): Response {
-    return missingFileResponse(request.url);
-  },
-};
+function route(request: Request, environment?: PurchaseEnvironment): Response | Promise<Response> {
+  const { pathname } = new URL(request.url);
+  if (environment && (pathname === '/ads/kiwify' || pathname === '/ads/click')) {
+    return purchase(request, environment);
+  }
+  return missingFileResponse(request.url);
+}
+
+const worker = { fetch: route };
 
 export default worker;

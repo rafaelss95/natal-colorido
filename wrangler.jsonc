@@ -2,6 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "assets": { "directory": "./dist" },
   "compatibility_date": "2026-12-11",
+  "kv_namespaces": [{ "binding": "CLICKS", "id": "d1ec2d3e9ed043cbbad51de285ca7a6d" }],
   "main": "./source/worker.ts",
   "name": "natal-colorido",
   "preview_urls": true,
