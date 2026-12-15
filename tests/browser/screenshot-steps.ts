@@ -22,6 +22,17 @@ async function waitForPageAssets(page: Page): Promise<void> {
       ),
     )
     .toBe(true);
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .flatMap((animation) =>
+          animation.effect?.getComputedTiming().endTime === Number.POSITIVE_INFINITY
+            ? []
+            : [animation.finished.catch(() => null)],
+        ),
+    ),
+  );
   await page.evaluate(() => {
     const decodes: Promise<unknown>[] = [];
     for (const image of document.images) {
@@ -65,7 +76,13 @@ export async function compareSections(
     const section = sections.nth(index);
     const name = String(await section.getAttribute('data-part'));
     expect(name).toMatch(SECTION_NAME_PATTERN);
-    await section.scrollIntoViewIfNeeded();
+    await section.evaluate((element) => {
+      element.scrollIntoView({ behavior: 'instant', block: 'start' });
+      const scrollRoot = element.closest('[data-part="scroll-root"]');
+      if (scrollRoot != null) {
+        scrollRoot.scrollTop = Math.round(scrollRoot.scrollTop);
+      }
+    });
     await waitForPageAssets(page);
     await expect(page).toHaveScreenshot(`${colorScheme}-${name}${suffix}.png`);
   }

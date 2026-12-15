@@ -36,26 +36,31 @@ const includedItems = [
   {
     icon: BookOpenIcon,
     label: includedPages(ebook.drawingCount),
+    purpose: copy.text.includedPagesPurpose,
     tag: IncludedTag.INCLUDED,
   },
   {
     icon: CalendarIcon,
     label: copy.text.includedAdvent,
+    purpose: copy.text.includedAdventPurpose,
     tag: IncludedTag.INCLUDED,
   },
   {
     icon: AwardIcon,
     label: copy.text.includedCertificate,
+    purpose: copy.text.includedCertificatePurpose,
     tag: IncludedTag.INCLUDED,
   },
   {
     icon: PaletteIcon,
     label: copy.text.includedColorIdeas,
+    purpose: copy.text.includedColorIdeasPurpose,
     tag: IncludedTag.INCLUDED,
   },
   {
     icon: PaintBucketIcon,
     label: copy.text.includedGame,
+    purpose: copy.text.includedGamePurpose,
     tag: IncludedTag.BONUS,
   },
 ] as const satisfies ReadonlyArray<IncludedItem>;
@@ -197,7 +202,10 @@ const checkoutLocation = CheckoutLocation.OFFER;
                   <span class="hover-tilt offer-included-icon">
                     <item.icon size={IconSize.LARGE} />
                   </span>
-                  <span class="offer-included-label">{item.label}</span>
+                  <span class="offer-included-text">
+                    <span class="offer-included-label">{item.label}</span>
+                    <span class="offer-included-purpose">{item.purpose}</span>
+                  </span>
                   <span class="offer-included-tag" data-tag={item.tag}>
                     {tagLabels[item.tag]}
                   </span>
@@ -412,12 +420,21 @@ const checkoutLocation = CheckoutLocation.OFFER;
   }
 
   .offer-included-label {
-    flex-grow: 1;
+    font-weight: 600;
   }
 
   .offer-included-list {
     display: flex;
     flex-direction: column;
+  }
+
+  .offer-included-purpose {
+    color: var(--text-soft);
+    font-size: 0.8125rem;
+
+    @media (--desktop-screen) and (--short-screen) {
+      display: none;
+    }
   }
 
   .offer-included-tag {
@@ -438,6 +455,13 @@ const checkoutLocation = CheckoutLocation.OFFER;
   .offer-included-tag[data-tag='included'] {
     background-color: var(--pine-soft);
     color: var(--pine-ink);
+  }
+
+  .offer-included-text {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 0.125rem;
   }
 
   .offer-included-title {
