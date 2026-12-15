@@ -84,3 +84,11 @@
   --text-soft: #6b5a4f;
   color-scheme: light;
 }
+
+html:has(> body > .store[data-theme="dark"]) {
+  --base-background: #101a16;
+}
+
+html:has(> body > .store[data-theme="light"]) {
+  --base-background: #fcf6ec;
+}
