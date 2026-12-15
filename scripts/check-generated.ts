@@ -12,6 +12,7 @@ import {
   generationOrder,
   outputsOfFile,
 } from '#source/generated-files';
+import { hasSameLook, isPictureFile } from '#source/picture-comparison';
 
 const MAXIMUM_PASS_COUNT = 3;
 const root = process.cwd();
@@ -37,6 +38,16 @@ function runGenerator(output: GeneratedOutput): void {
   }
 }
 
+function keepCommittedLooks(): void {
+  for (const file of changedGeneratedFiles(root)) {
+    if (!isPictureFile(file) || !hasSameLook(root, file)) {
+      continue;
+    }
+    execFileSync('git', ['checkout', '--', file], { cwd: root });
+    process.stdout.write(`${file} only differs in antialiasing, so the committed file stays\n`);
+  }
+}
+
 function runScript(script: string, environment: Readonly<Record<string, string>>): void {
   execFileSync('npm', ['run', '-s', script], {
     cwd: root,
@@ -57,6 +68,7 @@ for (let pass = 0; pass < MAXIMUM_PASS_COUNT; pass += 1) {
     }
     process.stdout.write(`${generatedCommand(output)}\n`);
     runGenerator(output);
+    keepCommittedLooks();
     generatedOutputs.push(output);
     lastFingerprints.set(output, currentFingerprint(root, output));
     hasGenerated = true;
