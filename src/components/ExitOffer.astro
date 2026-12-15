@@ -74,14 +74,28 @@ const checkoutLocation = CheckoutLocation.EXIT_OFFER;
 <style>
   .exit-offer-art {
     border-right: 0.125rem solid var(--frost);
-    display: grid;
+
+    @media (--phone-screen) {
+      display: none;
+    }
+
+    @media (--tablet-screen) {
+      display: grid;
+    }
   }
 
   .exit-offer-body {
     clip-path: inset(0 round var(--dialog-radius));
     display: grid;
-    grid-template-columns: 16rem 1fr;
     position: relative;
+
+    @media (--phone-screen) {
+      grid-template-columns: 1fr;
+    }
+
+    @media (--tablet-screen) {
+      grid-template-columns: 16rem 1fr;
+    }
   }
 
   .exit-offer-close {
