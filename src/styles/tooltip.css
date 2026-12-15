@@ -4,7 +4,6 @@
 
 .tooltip::after {
   border-radius: 0.5rem;
-  bottom: var(--tooltip-bottom, auto);
   box-shadow:
     0 0 0 0.0625rem color-mix(in oklab, currentcolor 30%, transparent),
     0 0.5rem 1rem -0.5rem rgb(0 0 0 / 45%);
@@ -14,7 +13,7 @@
   padding: 0.3125rem 0.625rem;
   pointer-events: none;
   position: absolute;
-  top: var(--tooltip-top, calc(100% + 0.5rem));
+  top: calc(100% + 0.5rem);
   transition: opacity 0.15s var(--ease-standard);
   white-space: nowrap;
   z-index: 40;

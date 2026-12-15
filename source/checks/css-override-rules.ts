@@ -44,7 +44,17 @@ const layoutContexts = new Map<string, LayoutContext>([
   ],
   [
     '--stacked-layout',
-    { features: [['layout', 'stacked']], range: { maximum: OPEN_RANGE_END, minimum: 0 } },
+    {
+      features: [
+        ['layout', 'stacked'],
+        ['toolbar', 'top'],
+      ],
+      range: { maximum: OPEN_RANGE_END, minimum: 0 },
+    },
+  ],
+  [
+    '--top-toolbar-layout',
+    { features: [['toolbar', 'top']], range: { maximum: OPEN_RANGE_END, minimum: 0 } },
   ],
 ]);
 const fullRange: WidthRange = { maximum: OPEN_RANGE_END, minimum: 0 };

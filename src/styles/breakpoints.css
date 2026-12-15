@@ -10,4 +10,5 @@
 @custom-media --stacked-layout (width < 48rem) and (height >= 30rem), (orientation: portrait);
 @custom-media --tablet-screen (min-width: 40rem);
 @custom-media --tall-screen (height > 47.5rem);
+@custom-media --top-toolbar-layout (orientation: portrait), (height >= 30rem);
 @custom-media --touch-screen (pointer: coarse);

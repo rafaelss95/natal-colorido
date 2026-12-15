@@ -12,7 +12,6 @@ const BAR_SPACE_IN_PIXELS = 64;
 const HALF_NUMBER = 0.5;
 const BUTTON_ZOOM_FACTOR_NUMBER = 1.5;
 const CARD_TOOLBAR_HEIGHT_IN_PIXELS = 56;
-const TOOLBAR_SPACE_IN_PIXELS = 58;
 const GLIDE_DURATION_IN_MILLISECONDS = 320;
 const MAXIMUM_FIT_PASS_COUNT = 3;
 const MAXIMUM_SCALE_NUMBER = 6;
@@ -25,7 +24,6 @@ const MINIMUM_SWATCH_DOT_IN_PIXELS = 32;
 const SWATCH_RAIL_PADDING_IN_PIXELS = 20;
 const SWATCH_ROOM_IN_PIXELS = 12;
 const SIDE_SPACE_IN_PIXELS = 200;
-const SIDE_TOOLBAR_GAP_IN_PIXELS = 12;
 const TITLE_GAP_IN_PIXELS = 8;
 const TITLE_SPACE_IN_PIXELS = 40;
 const WHEEL_ZOOM_FACTOR_NUMBER = 1.15;
@@ -46,11 +44,10 @@ const tapListeners: TapListener[] = [];
 const view: View = { left: 0, scale: 1, top: 0 };
 const timers: ViewTimers = {};
 let gesture: Gesture | null = null;
-let isCardLayout = false;
 
 export function fitSheet(): void {
   const cardRatio = layoutRatio('--card-layout-ratio', 0);
-  isCardLayout = cardRatio > 0;
+  const isCardLayout = cardRatio > 0;
   let railWidth = 0;
   for (let passCount = 0; passCount < MAXIMUM_FIT_PASS_COUNT; passCount += 1) {
     placeSheet(cardRatio, railWidth);
@@ -72,20 +69,17 @@ export function fitSheet(): void {
 function placeSheet(cardRatio: number, railWidth: number): void {
   const width = stage.clientWidth;
   const height = stage.clientHeight;
-  const toolbarHeight =
-    CARD_TOOLBAR_HEIGHT_IN_PIXELS * cardRatio * layoutRatio('--card-toolbar-ratio', 1);
-  const sideWidth =
-    railWidth +
-    (toolbar.offsetWidth + SIDE_TOOLBAR_GAP_IN_PIXELS) * layoutRatio('--side-toolbar-ratio', 0);
+  const toolbarHeight = CARD_TOOLBAR_HEIGHT_IN_PIXELS * layoutRatio('--card-toolbar-ratio', 1);
+  const sideToolbarWidth = toolbar.offsetWidth * layoutRatio('--side-toolbar-ratio', 0);
+  const sideWidth = railWidth + sideToolbarWidth;
   const barRatio = layoutRatio('--bar-room-ratio', 1);
-  const toolbarSpace = TOOLBAR_SPACE_IN_PIXELS * layoutRatio('--toolbar-room-ratio', 1);
   const hasTitleRow = barRatio > 0 && cardRatio === 0;
   const looseSpace =
     barRatio > 0 && cardRatio > 0 ? SHEET_PADDING_IN_PIXELS : SHEET_PADDING_IN_PIXELS * HALF_NUMBER;
   const widthRoom =
     (width - SHEET_PADDING_IN_PIXELS - SHEET_PADDING_IN_PIXELS - sideWidth) * PAGE_RATIO_NUMBER;
   const room = (top: number, bottomSpace: number): number =>
-    Math.min(height - top - toolbarHeight - toolbarSpace - bottomSpace, widthRoom);
+    Math.min(height - top - toolbarHeight - bottomSpace, widthRoom);
   let top = SHEET_PADDING_IN_PIXELS * HALF_NUMBER;
   let bottomSpace = hasTitleRow ? TITLE_SPACE_IN_PIXELS : looseSpace;
   let sheetHeight = room(top, bottomSpace);
@@ -102,11 +96,12 @@ function placeSheet(cardRatio: number, railWidth: number): void {
   }
   title.toggleAttribute('data-crowded', isCrowded);
   const sheetWidth = sheetHeight / PAGE_RATIO_NUMBER;
-  const free = height - top - toolbarHeight - toolbarSpace - bottomSpace - sheetHeight;
+  const free = height - top - toolbarHeight - bottomSpace - sheetHeight;
   fitted.height = sheetHeight;
   fitted.left = (width - sheetWidth - sideWidth) * HALF_NUMBER + railWidth;
   fitted.top = top + toolbarHeight + Math.max(0, free * HALF_NUMBER);
   fitted.width = sheetWidth;
+  painting.style.setProperty('--side-toolbar-width', pixels(sideToolbarWidth));
   showFit(cardRatio, railWidth, toolbarHeight);
 }
 
@@ -135,10 +130,7 @@ function sizeSwatches(railHeight: number): void {
   );
   const rowCount = Math.max(1, Math.floor(room / (dotSize + SWATCH_ROOM_IN_PIXELS)));
   const swatchGroups = [numberSwatches, freeSwatches] as const;
-  let columnCount = 1;
-  for (const swatches of swatchGroups) {
-    columnCount = Math.max(columnCount, Math.ceil(swatches.children.length / rowCount));
-  }
+  const columnCount = Math.max(1, Math.ceil(numberCount / rowCount));
   for (const swatches of swatchGroups) {
     const balancedRowCount = Math.max(1, Math.ceil(swatches.children.length / columnCount));
     swatches.style.setProperty('--swatch-row-count', String(balancedRowCount));
@@ -180,9 +172,7 @@ function zoomAround(factor: number, center: Point): void {
 }
 
 function applyView(): void {
-  const frameLeft = isCardLayout ? fitted.left : 0;
-  const frameTop = isCardLayout ? fitted.top : 0;
-  sheet.style.transform = `translate(${pixels(view.left - frameLeft)}, ${pixels(view.top - frameTop)}) scale(${String(view.scale)})`;
+  sheet.style.transform = `translate(${pixels(view.left - fitted.left)}, ${pixels(view.top - fitted.top)}) scale(${String(view.scale)})`;
   showZoomedOutState(fitButton, copy.text.gameZoomFit);
   showZoomedOutState(zoomOutButton, copy.text.gameZoomOut);
   title.toggleAttribute('data-away', view.scale > 1);
