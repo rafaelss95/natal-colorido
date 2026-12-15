@@ -115,18 +115,14 @@ function hasVisibleCopyNode(value: unknown): boolean {
     return false;
   }
   switch (stringProperty(value, 'type')) {
-    case 'JSXElement': {
+    case 'JSXElement':
       return hasVisibleElementCopy(value);
-    }
-    case 'JSXExpressionContainer': {
+    case 'JSXExpressionContainer':
       return isVisibleStringExpression(nodeProperty(value, 'expression'));
-    }
-    case 'JSXFragment': {
+    case 'JSXFragment':
       return hasVisibleCopyNode(value.children);
-    }
-    case 'JSXText': {
+    case 'JSXText':
       return letterPattern.test(stringProperty(value, 'value'));
-    }
   }
   return false;
 }
@@ -149,12 +145,10 @@ function isVisibleStringExpression(value: unknown): boolean {
     return false;
   }
   switch (stringProperty(value, 'type')) {
-    case 'JSXExpressionContainer': {
+    case 'JSXExpressionContainer':
       return isVisibleStringExpression(nodeProperty(value, 'expression'));
-    }
-    case 'Literal': {
+    case 'Literal':
       return letterPattern.test(stringProperty(value, 'value'));
-    }
     case 'TemplateLiteral': {
       const quasis = value.quasis;
       return (

@@ -5,12 +5,10 @@ export enum PaperCardElement {
 
 export function paperCardTags(element: PaperCardElement): PaperCardTags {
   switch (element) {
-    case PaperCardElement.BUTTON: {
+    case PaperCardElement.BUTTON:
       return { block: 'span', caption: 'span', card: 'button', type: 'button' };
-    }
-    case PaperCardElement.DIV: {
+    case PaperCardElement.DIV:
       return { block: 'div', caption: 'p', card: 'div', type: null };
-    }
   }
 }
 

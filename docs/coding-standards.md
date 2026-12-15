@@ -42,7 +42,7 @@ Use an `enum` for a fixed set of values. Do not use a union of literals. Enum me
 
 Declare type aliases at the end of the file, in alphabetical order, after classes and errors. Sort enum members, the fields of a `type` alias, and object keys.
 
-Use `switch` instead of a chain of `if` tests on one value. Sort its cases alphabetically and do not add a `default`. Sequential `if` tests that exclude each other on the same value use `else if`, after any leading guard that returns, throws, continues, or breaks.
+Use `switch` instead of a chain of `if` tests on one value. Sort its cases alphabetically and do not add a `default`. A case has no braces, unless it declares a variable and needs its own block. Sequential `if` tests that exclude each other on the same value use `else if`, after any leading guard that returns, throws, continues, or breaks.
 
 Do not nest a ternary.
 

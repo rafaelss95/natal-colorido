@@ -406,7 +406,7 @@ function drawStocking(drawing: Drawing, options: StockingOptions): void {
 function drawStockingPattern(drawing: Drawing, options: StockingPatternOptions): void {
   const { left, sock, top } = options;
   switch (options.pattern) {
-    case CuffPattern.DOTS: {
+    case CuffPattern.DOTS:
       for (const [offsetX, offsetY] of stockingDots) {
         drawing.shape(circle(left + offsetX, top + offsetY, 6), {
           colorWidth: 4,
@@ -415,8 +415,7 @@ function drawStockingPattern(drawing: Drawing, options: StockingPatternOptions):
         });
       }
       return;
-    }
-    case CuffPattern.STARS: {
+    case CuffPattern.STARS:
       for (const [offsetX, offsetY] of stockingStars) {
         drawing.shape(star(left + offsetX, top + offsetY, 12, 5.4), {
           colorWidth: 4.5,
@@ -425,8 +424,7 @@ function drawStockingPattern(drawing: Drawing, options: StockingPatternOptions):
         });
       }
       return;
-    }
-    case CuffPattern.STRIPES: {
+    case CuffPattern.STRIPES:
       for (let stripeY = top + 60; stripeY < top + 150; stripeY += 26) {
         drawing.line(svgPath`M${left - 34} ${stripeY}L${left + 36} ${stripeY - 8}`, {
           clip: sock,
@@ -435,7 +433,6 @@ function drawStockingPattern(drawing: Drawing, options: StockingPatternOptions):
           lineWidth: 4,
         });
       }
-    }
   }
 }
 

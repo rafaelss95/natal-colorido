@@ -90,35 +90,28 @@ class SvgWriter {
 
   #writeItem(item: DrawingItem): void {
     switch (item.kind) {
-      case DrawingItemKind.GROUP_END: {
+      case DrawingItemKind.GROUP_END:
         this.#scales.pop();
         this.#body.push('</g>');
         return;
-      }
-      case DrawingItemKind.GROUP_START: {
+      case DrawingItemKind.GROUP_START:
         this.#scales.push((this.#scales.at(-1) ?? 1) * item.scale);
         this.#body.push(`<g transform="${item.transform}">`);
         return;
-      }
-      case DrawingItemKind.LINE: {
+      case DrawingItemKind.LINE:
         this.#writeLine(item);
         return;
-      }
-      case DrawingItemKind.PAINT: {
+      case DrawingItemKind.PAINT:
         this.#writePaint(item);
         return;
-      }
-      case DrawingItemKind.RAW: {
+      case DrawingItemKind.RAW:
         this.#body.push(this.#isColor ? item.color : item.line);
         return;
-      }
-      case DrawingItemKind.SHAPE: {
+      case DrawingItemKind.SHAPE:
         this.#writeShape(item);
         return;
-      }
-      case DrawingItemKind.TUBE: {
+      case DrawingItemKind.TUBE:
         this.#writeTube(item);
-      }
     }
   }
 

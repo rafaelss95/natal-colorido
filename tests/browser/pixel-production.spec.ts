@@ -170,27 +170,23 @@ async function shownBuyButton(page: Page, location: CheckoutLocation): Promise<L
     `${area}[data-part="buy-button"], ${area} [data-part="buy-button"]:not([data-checkout-location])`,
   );
   switch (location) {
-    case CheckoutLocation.EXIT_OFFER: {
+    case CheckoutLocation.EXIT_OFFER:
       await settleVisit(page);
       await leaveThroughTop(page);
       break;
-    }
     case CheckoutLocation.FINAL:
     case CheckoutLocation.GIFT:
     case CheckoutLocation.HEADER:
-    case CheckoutLocation.HERO: {
+    case CheckoutLocation.HERO:
       await button.scrollIntoViewIfNeeded();
       break;
-    }
-    case CheckoutLocation.MOBILE_BAR: {
+    case CheckoutLocation.MOBILE_BAR:
       await page.locator('[data-part="previews"]').scrollIntoViewIfNeeded();
       break;
-    }
     case CheckoutLocation.OFFER:
-    case CheckoutLocation.PREVIEWS: {
+    case CheckoutLocation.PREVIEWS:
       await button.scrollIntoViewIfNeeded();
       break;
-    }
   }
   await expect(button).toBeVisible();
   return button;

@@ -170,11 +170,10 @@ function collectSelectors(text: string): ReadonlyArray<string> {
         buffer = '';
         continue;
       }
-      case '}': {
+      case '}':
         frames.pop();
         buffer = '';
         continue;
-      }
     }
     if (frame === FrameKind.RULE || frame === FrameKind.KEYFRAMES) {
       continue;
@@ -204,16 +203,14 @@ function compoundStep(compound: string, index: number, hasAnchor: boolean): Comp
     return null;
   }
   switch (character) {
-    case '&': {
+    case '&':
       return { hasAnchor: true, index: index + 1 };
-    }
     case '.': {
       const next = identifierEnd(compound, index + 1);
       return next === index + 1 ? null : { hasAnchor: true, index: next };
     }
-    case ':': {
+    case ':':
       return pseudoStep(compound, index, hasAnchor);
-    }
     case '[': {
       const end = compound.indexOf(']', index);
       return end === -1 ? null : { hasAnchor: true, index: end + 1 };
@@ -371,14 +368,12 @@ function readPseudo(text: string, start: number): PseudoRead | null {
   let index = nameEnd + 1;
   while (index < text.length && depth > 0) {
     switch (text.charAt(index)) {
-      case '(': {
+      case '(':
         depth += 1;
         break;
-      }
-      case ')': {
+      case ')':
         depth -= 1;
         break;
-      }
     }
     index += 1;
   }
