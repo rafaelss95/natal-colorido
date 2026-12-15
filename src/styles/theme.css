@@ -43,8 +43,7 @@
   --gold-ink: #e8b54d;
   --line: #33493f;
   --moon-icon-display: none;
-  --navigation-hover: transparent;
-  --navigation-hover-ink: var(--pine-ink);
+  --navigation-hover-line: color-mix(in oklab, var(--cranberry-ink) 60%, transparent);
   --page-photo-filter: brightness(0.8);
   --pine: #1d4a38;
   --pine-dark: #0b1612;
@@ -72,8 +71,7 @@
   --gold-ink: #8a6417;
   --line: #f1e4cf;
   --moon-icon-display: block;
-  --navigation-hover: #f2dad4;
-  --navigation-hover-ink: var(--text-soft);
+  --navigation-hover-line: color-mix(in oklab, var(--cranberry) 40%, transparent);
   --page-photo-filter: none;
   --pine: #1f4a39;
   --pine-dark: #15362a;
