@@ -236,7 +236,7 @@ export const copy = {
     guaranteeNote: 'Garantia de 7 dias com devolução do seu dinheiro.',
     heroAgeNote: 'Para crianças de 2 a 8 anos',
     heroLead:
-      'O PDF chega no seu e-mail em minutos. Imprima quantas vezes quiser ou pinte no celular e no tablet.',
+      'Receba o PDF por e-mail, imprima quantas vezes quiser e aproveite o jogo de pintar no celular ou tablet.',
     heroSeeDrawings: 'Ver desenhos',
     heroTitle: '{count} desenhos de Natal para imprimir hoje e',
     heroTitleAccent: 'pintar em família',

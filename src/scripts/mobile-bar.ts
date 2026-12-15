@@ -1,3 +1,4 @@
+const FULLY_VISIBLE_RATIO = 1;
 const leavingState = 'leaving';
 const barMotionQuery = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 const bar = document.querySelector<HTMLElement>('[data-part="mobile-bar"]');
@@ -31,11 +32,14 @@ function showBar(element: HTMLElement): void {
 }
 
 if (bar != null && heroBuyButton != null) {
-  new IntersectionObserver(([entry]) => {
-    if (entry?.isIntersecting === true) {
-      hideBar(bar);
-      return;
-    }
-    showBar(bar);
-  }).observe(heroBuyButton);
+  new IntersectionObserver(
+    ([entry]) => {
+      if ((entry?.intersectionRatio ?? 0) >= FULLY_VISIBLE_RATIO) {
+        hideBar(bar);
+        return;
+      }
+      showBar(bar);
+    },
+    { threshold: [0, FULLY_VISIBLE_RATIO] },
+  ).observe(heroBuyButton);
 }
