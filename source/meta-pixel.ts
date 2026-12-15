@@ -4,7 +4,7 @@ import {
   cookieChoiceStorageKey,
 } from '#source/cookie-consent';
 import { copy } from '#source/copy';
-import { PricePhase } from '#source/price-phase';
+import { PricePhase } from '#source/offer-calendar';
 import { prices } from '#source/prices';
 
 const CENTS_PER_REAL_COUNT = 100;

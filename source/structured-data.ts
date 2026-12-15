@@ -1,5 +1,5 @@
 import { copy } from '#source/copy';
-import { PricePhase, offerLastDayText, pricePhaseOn } from '#source/price-phase';
+import { offerLastDayText, PricePhase, pricePhaseOn } from '#source/offer-calendar';
 import { prices } from '#source/prices';
 
 const CENTS_PER_REAL_COUNT = 100;

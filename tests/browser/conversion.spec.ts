@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { CHECKOUT_URL } from '#source/checkout-link';
 import { copy } from '#source/copy';
-import { offerPriceText } from '#source/price-phase';
+import { offerPriceText } from '#source/price-texts';
 
 const OFFER_DAY = new Date('2026-12-15T12:00:00-03:00');
 
