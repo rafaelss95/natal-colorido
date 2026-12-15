@@ -1,0 +1,8 @@
+title = "natal-colorido"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Cloudflare Web Analytics site token, which every page already sends to the browser"
+regexes = ['''^0da3b407701a4cba98c35137fe8b5025$''']
