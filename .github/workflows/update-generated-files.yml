@@ -30,12 +30,26 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
       - run: npm run generated
       - name: Commit the generated files
+        id: generated
         run: |
           git add --all
           git status --short
+          if git diff --cached --quiet -- book/delivered-files.json; then
+            echo "has-new-delivered-files=false" >> "${GITHUB_OUTPUT}"
+          else
+            echo "has-new-delivered-files=true" >> "${GITHUB_OUTPUT}"
+          fi
           if ! git diff --cached --quiet; then
             git commit --message "chore: make the generated files again"
           fi
+      - name: Attach the files to deliver
+        if: steps.generated.outputs.has-new-delivered-files == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: delivered-files
+          path: |
+            book/out/*.pdf
+            book/out/*.png
       - run: npm run build
       - run: npm run test:browser:update
       - name: Commit the new screenshots
