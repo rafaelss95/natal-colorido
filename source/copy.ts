@@ -1,3 +1,5 @@
+import { countedText, countForm, groupedNumber } from '#source/counted-text';
+
 export const copy = {
   text: {
     benefitCastText:
@@ -173,7 +175,6 @@ export const copy = {
     gameComplete: 'Completar (teste)',
     gameDescription: 'Os desenhos do Natal Colorido para pintar por número na tela.',
     gameDoneNext: 'Outro desenho',
-    gameDoneSummaryOneMinute: 'Sua obra de arte ficou pronta em 1 minuto.',
     gameDoneTitle: 'Parabéns!',
     gameDoneView: 'Ver o desenho',
     gameEraserLabel: 'Borracha',
@@ -523,24 +524,24 @@ export function bookHelp(email: string): string {
   return `Precisa de ajuda? Escreva para ${email}`;
 }
 
-export function bookHowToIntro(count: number): string {
-  return `São ${String(count)} desenhos para pintar do jeito que os pequenos quiserem. Escolha um, imprima e pinte. Pode imprimir de novo sempre que quiser.`;
+export function bookHowToIntro(drawingCount: number): string {
+  return `${countForm(drawingCount, 'É', 'São')} ${countedText(drawingCount, 'desenho', 'desenhos')} para pintar do jeito que os pequenos quiserem. Escolha um, imprima e pinte. Pode imprimir de novo sempre que quiser.`;
 }
 
-export function coverLead(count: number): string {
-  return `${String(count)} desenhos de Natal com Crispim, Rubi, Algodão e a turma toda`;
+export function coverLead(drawingCount: number): string {
+  return `${countedText(drawingCount, 'desenho', 'desenhos')} de Natal com Crispim, Rubi, Algodão e a turma toda`;
 }
 
-export function crispimMailContentsColoringCards(count: number): string {
-  return `${String(count)} cartões para pintar, simples e detalhados.`;
+export function crispimMailContentsColoringCards(cardCount: number): string {
+  return `${countedText(cardCount, 'cartão', 'cartões')} para pintar, ${countForm(cardCount, 'simples ou detalhado', 'simples e detalhados')}.`;
 }
 
-export function crispimMailContentsTags(count: number): string {
-  return `${String(count)} etiquetas para os presentes.`;
+export function crispimMailContentsTags(tagCount: number): string {
+  return `${countedText(tagCount, 'etiqueta', 'etiquetas')} para os presentes.`;
 }
 
 export function crispimMailCoverBonus(cardCount: number, tagCount: number): string {
-  return `Com ${String(cardCount)} cartões para pintar e ${String(tagCount)} etiquetas de presente`;
+  return `Com ${countedText(cardCount, 'cartão', 'cartões')} para pintar e ${countedText(tagCount, 'etiqueta', 'etiquetas')} de presente`;
 }
 
 export function crispimMailLetterAge(age: string): string {
@@ -556,27 +557,27 @@ export function discountPercent(percent: number): string {
 }
 
 export function exitOfferTitle(drawingCount: number): string {
-  return `${String(drawingCount)} desenhos para pintar também na tela`;
+  return `${countedText(drawingCount, 'desenho', 'desenhos')} para pintar também na tela`;
 }
 
-export function faqContentsAnswer(count: number): string {
-  return `São ${String(count)} desenhos só com o contorno, prontos para pintar em qualquer ordem. O livro também traz um calendário do Advento, um certificado de artista e todos os desenhos já pintados, como ideias de cores. De bônus, vem a versão pinte por número.`;
+export function faqContentsAnswer(drawingCount: number): string {
+  return `${countForm(drawingCount, 'É', 'São')} ${countedText(drawingCount, 'desenho', 'desenhos')} só com o contorno, ${countForm(drawingCount, 'pronto', 'prontos')} para pintar em qualquer ordem. O livro também traz um calendário do Advento, um certificado de artista e todos os desenhos já pintados, como ideias de cores. De bônus, vem a versão pinte por número.`;
 }
 
 export function footerSignature(year: number): string {
   return `© ${String(year)} Natal Colorido`;
 }
 
-export function gameColorCount(count: number): string {
-  return `${String(count)} cores`;
+export function gameColorCount(colorCount: number): string {
+  return countedText(colorCount, 'cor', 'cores');
 }
 
 export function gameColorNameLabel(colorNumber: number, name: string): string {
   return `Cor ${String(colorNumber)}: ${name}`;
 }
 
-export function gameDoneSummary(minutes: number): string {
-  return `Sua obra de arte ficou pronta em ${String(minutes)} minutos.`;
+export function gameDoneSummary(minuteCount: number): string {
+  return `Sua obra de arte ficou pronta em ${countedText(minuteCount, 'minuto', 'minutos')}.`;
 }
 
 export function gameProgressText(percent: number): string {
@@ -587,16 +588,16 @@ export function gameToastWrongColor(colorNumber: number): string {
   return `Aqui é a cor ${String(colorNumber)}`;
 }
 
-export function heroTitle(count: number): string {
-  return `${String(count)} desenhos de Natal para imprimir hoje e`;
+export function heroTitle(drawingCount: number): string {
+  return `${countedText(drawingCount, 'desenho', 'desenhos')} de Natal para imprimir hoje e`;
 }
 
-export function includedPages(count: number): string {
-  return `${String(count)} desenhos de Natal, simples e detalhados`;
+export function includedPages(drawingCount: number): string {
+  return `${countedText(drawingCount, 'desenho', 'desenhos')} de Natal, ${countForm(drawingCount, 'simples ou detalhado', 'simples e detalhados')}`;
 }
 
-export function numberedBookLead(count: number): string {
-  return `Os mesmos ${String(count)} desenhos, com um número em cada área e a cor certa no pé da página`;
+export function numberedBookLead(drawingCount: number): string {
+  return `${countForm(drawingCount, 'O mesmo', 'Os mesmos')} ${countedText(drawingCount, 'desenho', 'desenhos')}, com um número em cada área e a cor certa no pé da página`;
 }
 
 export function pricePerPage(price: string): string {
@@ -604,11 +605,11 @@ export function pricePerPage(price: string): string {
 }
 
 export function sampleNote(sampleCount: number, drawingCount: number): string {
-  return `Você está vendo ${String(sampleCount)} dos ${String(drawingCount)} desenhos, em tamanho reduzido. Abra um desenho para ampliar. As cores do modo colorido são só ilustrativas.`;
+  return `Você está vendo ${groupedNumber(sampleCount)} ${countForm(drawingCount, 'do', 'dos')} ${countedText(drawingCount, 'desenho', 'desenhos')}, em tamanho reduzido. Abra um desenho para ampliar. As cores do modo colorido são só ilustrativas.`;
 }
 
-export function samplesMoreCount(count: number): string {
-  return `+${String(count)}`;
+export function samplesMoreCount(sampleCount: number): string {
+  return `+${groupedNumber(sampleCount)}`;
 }
 
 export function shareMessage(url: string): string {

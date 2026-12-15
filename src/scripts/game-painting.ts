@@ -206,8 +206,7 @@ function celebrate(drawing: ActiveDrawing): void {
     1,
     Math.round(drawing.spentInMilliseconds / MILLISECONDS_PER_MINUTE_COUNT),
   );
-  doneSummary.textContent =
-    minuteCount === 1 ? copy.text.gameDoneSummaryOneMinute : gameDoneSummary(minuteCount);
+  doneSummary.textContent = gameDoneSummary(minuteCount);
   doneName.textContent = title.textContent;
   doneLevel.dataset.level =
     gameDrawings.find(({ id }) => id === drawing.id)?.level ?? DrawingLevel.SIMPLE;

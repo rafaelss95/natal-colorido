@@ -8,6 +8,7 @@ import { parsedSource, scriptTexts } from '#source/checks/syntax-tree';
 const copyKeyPattern = /^[a-z][a-zA-Z0-9]*$/u;
 const copyReferencePattern = /\b(?:bookCopy|copy)\.text\.([A-Za-z_]\w*)/gu;
 const copyTextPrefixes = ['bookCopy.text.', 'copy.text.'] as const;
+const countStringPattern = /\bString\((\w*[Cc]ount)\)/gu;
 const iconCharacterPattern = /(?![©®])[\p{Extended_Pictographic}★☆]/u;
 const placeholderPattern = /\{\w+\}/u;
 const skippedConsumerFolders = ['source/checks/', 'tests/'] as const;
@@ -42,6 +43,11 @@ export function copyProblems(
   for (const key of placeholderKeys(copyFile.text)) {
     problems.push(
       `source/copy.ts text key ${key} has a placeholder, use a function that takes the value`,
+    );
+  }
+  for (const [, count = ''] of copyFile.text.matchAll(countStringPattern)) {
+    problems.push(
+      `source/copy.ts writes ${count} with String(), use countedText or countForm so the words agree with the count`,
     );
   }
   for (const [lineIndex, line] of copyFile.text.split('\n').entries()) {

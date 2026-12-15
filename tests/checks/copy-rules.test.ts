@@ -112,6 +112,23 @@ test('copy text keeps no placeholders for values', () => {
   ]);
 });
 
+test('copy functions let the words agree with a count', () => {
+  const countCopyText = [
+    'export const copy = { text: {} } as const;',
+    'export function giftCount(giftCount: number): string {',
+    "  return [String(giftCount), 'presentes'].join(' ');",
+    '}',
+    '',
+  ].join('\n');
+  const sourceTexts = [
+    file('source/copy.ts', countCopyText),
+    file('src/scripts/gift.ts', 'show(giftCount(2));\n'),
+  ];
+  expect(copyProblems(root, sourceTexts)).toEqual([
+    'source/copy.ts writes giftCount with String(), use countedText or countForm so the words agree with the count',
+  ]);
+});
+
 function file(path: string, text: string): SourceTextFixture {
   return { filePath: join(root, path), text };
 }
