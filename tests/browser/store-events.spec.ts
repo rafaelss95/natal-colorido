@@ -26,7 +26,10 @@ test('after consent the pixel reports the product, the sections seen and the but
   await page.keyboard.press('Escape');
   await page.locator('[data-part="offer"]').scrollIntoViewIfNeeded();
   await expect.poll(() => eventDetails(calls, 'ViewOffer')).not.toBeNull();
-  await page.locator('[data-part="offer"] [data-part="buy-button"]').first().click();
+  await page
+    .locator('[data-part="offer"] [data-part="buy-button"]:not([data-checkout-location])')
+    .first()
+    .click();
   await expect
     .poll(() => eventDetails(calls, 'BuyButtonClick'))
     .toMatchObject({ location: CheckoutLocation.OFFER, value: OFFER_VALUE });
@@ -35,7 +38,10 @@ test('after consent the pixel reports the product, the sections seen and the but
 test('without consent the pixel sends nothing', async ({ page }) => {
   const calls = await openStoreWithPixel(page, CookieChoice.REFUSED);
   await page.locator('[data-part="offer"]').scrollIntoViewIfNeeded();
-  await page.locator('[data-part="offer"] [data-part="buy-button"]').first().click();
+  await page
+    .locator('[data-part="offer"] [data-part="buy-button"]:not([data-checkout-location])')
+    .first()
+    .click();
   expect(calls).toHaveLength(0);
 });
 

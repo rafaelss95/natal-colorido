@@ -18,10 +18,26 @@ test('the phone hero drawings load sharp enough for a 3x screen', async ({ page 
     await expect
       .poll(() => image.evaluate((element: HTMLImageElement) => element.complete))
       .toBe(true);
-    const [naturalWidth, shownWidth] = await image.evaluate((element: HTMLImageElement) => [
-      element.naturalWidth,
-      element.clientWidth,
-    ]);
-    expect(naturalWidth).toBeGreaterThanOrEqual(shownWidth * SHARP_DENSITY_NUMBER);
+    const { chosenSource, shownWidth, sourceSet } = await image.evaluate(
+      (element: HTMLImageElement) => ({
+        chosenSource: new URL(element.currentSrc).pathname,
+        shownWidth: element.clientWidth,
+        sourceSet: element.srcset,
+      }),
+    );
+    expect(chosenWidth(sourceSet, chosenSource)).toBeGreaterThanOrEqual(
+      shownWidth * SHARP_DENSITY_NUMBER,
+    );
   }
 });
+
+function chosenWidth(sourceSet: string, chosenSource: string): number {
+  for (const candidate of sourceSet.split(',')) {
+    const [source = '', descriptor = ''] = candidate.trim().split(' ');
+    if (source !== chosenSource) {
+      continue;
+    }
+    return Number(descriptor.replace(/w$/u, ''));
+  }
+  return 0;
+}

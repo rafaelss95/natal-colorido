@@ -8,7 +8,14 @@ const OFFER_DAY = new Date('2026-12-15T12:00:00-03:00');
 test('the price and the buy button show before any scrolling', async ({ page }) => {
   await page.clock.install({ time: OFFER_DAY });
   await page.goto('/');
-  await expect(page.getByRole('link', { name: copy.text.buyFullTitle }).first()).toBeInViewport();
+  const bar = page.locator('[data-part="mobile-bar"]');
+  const heroLink = page
+    .locator('[data-part="hero"]')
+    .getByRole('link', { name: copy.text.buyFullTitle });
+  await expect(async () => {
+    const buyLink = (await bar.isVisible()) ? bar.getByRole('link') : heroLink;
+    await expect(buyLink).toBeInViewport({ ratio: 1 });
+  }).toPass();
   await expect(page.getByText(offerPriceText).first()).toBeInViewport();
 });
 

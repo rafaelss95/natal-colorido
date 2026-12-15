@@ -12,11 +12,30 @@ test('the zoom dialog keeps its size while the drawing loads', async ({ page }) 
   await page.locator('[data-part="previews"] [data-part="page-zoom"]').first().click();
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByText(copy.text.gameLoading)).toBeVisible();
-  const loadingBox = await dialog.boundingBox();
+  await dialog.evaluate(async (element) => {
+    const endingAnimations = [];
+    for (const animation of element.getAnimations({ subtree: true })) {
+      if (animation.effect?.getTiming().iterations === Number.POSITIVE_INFINITY) {
+        continue;
+      }
+      endingAnimations.push(animation.finished);
+    }
+    await Promise.all(endingAnimations);
+  });
+  const loadingSize = sizeOf(await dialog.boundingBox());
   releaseImages();
   const image = dialog.getByRole('img').first();
   await expect
     .poll(() => image.evaluate((element: HTMLImageElement) => element.complete))
     .toBe(true);
-  expect(await dialog.boundingBox()).toEqual(loadingBox);
+  expect(sizeOf(await dialog.boundingBox())).toEqual(loadingSize);
 });
+
+function sizeOf(box: DialogBox | null): DialogBox | null {
+  if (box == null) {
+    return null;
+  }
+  return { height: Math.round(box.height), width: Math.round(box.width) };
+}
+
+type DialogBox = { height: number; width: number };
