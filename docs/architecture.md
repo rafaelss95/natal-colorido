@@ -60,10 +60,10 @@ The game scripts split by concern.
 - `game-effects.ts` holds the celebrations
 - `game-painting.ts` runs a drawing
 - `game-storage.ts` saves progress
-- `game-swatch-tooltip.ts` names a color or tool under the mouse when its name is not on screen
+- `game-swatch-tooltip.ts` names a color under the mouse when its name is not on screen
 - `game-view.ts` handles zoom and gestures
 
-On wide screens in landscape the drawing sits in a card, with the toolbar on top and the colors at its side. `game-view.ts` places that card from the fitted size of the drawing.
+On wide screens in landscape the drawing sits in a card, with the toolbar on top and the colors at its side. `game-view.ts` places that card from the fitted size of the drawing. On phones and on screens in portrait the same toolbar floats below the drawing, so it never covers the art, and the colors get the whole bar at the bottom.
 
 `src/assets/game-files.ts` finds the drawing files with `import.meta.glob`, so the page links each file and fetches it only when the drawing opens. `src/assets/game-data.ts` imports the data module of a drawing the same way.
 

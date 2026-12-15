@@ -5,13 +5,7 @@ const HALF_RATIO = 0.5;
 const TOOLTIP_GAP_IN_PIXELS = 8;
 const palette = requiredElement<HTMLElement>('[data-part="game-palette"]');
 const tooltip = requiredElement<HTMLElement>('[data-part="game-swatch-tooltip"]');
-const targetSelector = [
-  '[data-part="game-complete"]',
-  '[data-part="game-free-swatch"]',
-  '[data-part="game-peek-button"]',
-  '[data-part="game-restart-open"]',
-  '[data-part="game-swatch"]',
-].join(', ');
+const targetSelector = '[data-part="game-free-swatch"], [data-part="game-swatch"]';
 
 function hideTooltip(): void {
   delete tooltip.dataset.shown;
@@ -30,17 +24,8 @@ function layoutBox(target: HTMLElement): DOMRect {
   );
 }
 
-function shownText(target: HTMLElement): string {
-  for (const text of target.querySelectorAll('.game-painting-tool-text')) {
-    if (text.getClientRects().length > 0 && getComputedStyle(text).visibility === 'visible') {
-      return text.textContent.trim();
-    }
-  }
-  return '';
-}
-
 function showTooltip(target: HTMLElement): void {
-  const label = target.dataset.colorName ?? target.getAttribute('aria-label') ?? shownText(target);
+  const label = target.dataset.colorName ?? target.getAttribute('aria-label') ?? '';
   if (label.length === 0) {
     hideTooltip();
     return;

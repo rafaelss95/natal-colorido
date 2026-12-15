@@ -201,6 +201,13 @@ test('icon buttons on the stage carry tooltips that explain a disabled button', 
     'data-tooltip',
     copy.text.gameZoomOut,
   );
+  await expect(
+    page.getByRole('button', { exact: true, name: copy.text.gameRestart }),
+  ).toHaveAttribute('data-tooltip', copy.text.gameRestart);
+  const peek = page.locator('[data-part="game-peek-button"]');
+  await expect(peek).toHaveAttribute('data-tooltip', copy.text.gamePeek);
+  await peek.click();
+  await expect(peek).toHaveAttribute('data-tooltip', copy.text.gamePeekBack);
 });
 
 test('the drawings and a drawing pass the accessibility checks in the light theme', async ({

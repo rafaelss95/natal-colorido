@@ -12,7 +12,7 @@ const BAR_SPACE_IN_PIXELS = 64;
 const HALF_NUMBER = 0.5;
 const BUTTON_ZOOM_FACTOR_NUMBER = 1.5;
 const CARD_TOOLBAR_HEIGHT_IN_PIXELS = 56;
-const CONTROLS_SPACE_IN_PIXELS = 58;
+const TOOLBAR_SPACE_IN_PIXELS = 58;
 const GLIDE_DURATION_IN_MILLISECONDS = 320;
 const MAXIMUM_FIT_PASS_COUNT = 3;
 const MAXIMUM_SCALE_NUMBER = 6;
@@ -26,7 +26,7 @@ const SWATCH_RAIL_PADDING_IN_PIXELS = 20;
 const SWATCH_ROOM_IN_PIXELS = 12;
 const SIDE_SPACE_IN_PIXELS = 200;
 const TITLE_GAP_IN_PIXELS = 8;
-const TITLE_SPACE_IN_PIXELS = BAR_SPACE_IN_PIXELS;
+const TITLE_SPACE_IN_PIXELS = 40;
 const WHEEL_ZOOM_FACTOR_NUMBER = 1.15;
 const reducedMotionPreference = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 const painting = requiredElement<HTMLElement>('[data-part="game-painting"]');
@@ -74,7 +74,7 @@ function placeSheet(cardRatio: number, railWidth: number): void {
   const barRatio = layoutRatio('--bar-room-ratio', 1);
   const titleSpace = cardRatio > 0 ? SHEET_PADDING_IN_PIXELS : TITLE_SPACE_IN_PIXELS;
   const bottomSpace =
-    CONTROLS_SPACE_IN_PIXELS * layoutRatio('--zoom-room-ratio', 1) +
+    TOOLBAR_SPACE_IN_PIXELS * layoutRatio('--toolbar-room-ratio', 1) +
     (barRatio > 0 ? titleSpace : SHEET_PADDING_IN_PIXELS * HALF_NUMBER);
   const room = (top: number): number =>
     Math.min(
@@ -107,7 +107,6 @@ function placeSheet(cardRatio: number, railWidth: number): void {
   painting.style.setProperty('--fit-width', pixels(fitted.width));
   painting.style.setProperty('--rail-width', pixels(railWidth));
   painting.style.setProperty('--toolbar-height', pixels(toolbarHeight));
-  stage.style.setProperty('--sheet-gap', pixels(height - fitted.top - sheetHeight));
 }
 
 function sizeSwatches(railHeight: number): void {
@@ -187,7 +186,7 @@ function sheetCenter(): Point {
 function startGesture(event: PointerEvent): void {
   if (
     event.target instanceof Element &&
-    event.target.closest('.game-painting-zoom, .game-painting-stage-bar') != null
+    event.target.closest('.game-painting-stage-bar, .game-painting-toolbar') != null
   ) {
     return;
   }

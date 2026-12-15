@@ -540,6 +540,9 @@ function setPeeking(isPeeking: boolean): void {
   }
   sheet.toggleAttribute('data-peeking', state.isPeeking);
   peekButton.setAttribute('aria-pressed', String(state.isPeeking));
+  const peekLabel = state.isPeeking ? copy.text.gamePeekBack : copy.text.gamePeek;
+  peekButton.setAttribute('aria-label', peekLabel);
+  peekButton.dataset.tooltip = peekLabel;
   endToast();
 }
 

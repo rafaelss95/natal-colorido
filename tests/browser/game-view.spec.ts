@@ -64,6 +64,11 @@ async function shownColor(page: Page, left: number, top: number): Promise<Readon
   return [red, green, blue];
 }
 
+async function tooltipGap(button: Locator): Promise<number> {
+  const { buttonBottom, top } = await tooltipPlacement(button);
+  return top - buttonBottom;
+}
+
 function tooltipStyle(button: Locator): Promise<TooltipStyle> {
   return button.evaluate((element) => {
     const box = element.getBoundingClientRect();
@@ -153,6 +158,20 @@ test('the zoom in tooltip shows above the colors beside the drawing', async ({ p
   expect(Math.abs(shownRed - red)).toBeLessThanOrEqual(COLOR_TOLERANCE_NUMBER);
   expect(Math.abs(shownGreen - green)).toBeLessThanOrEqual(COLOR_TOLERANCE_NUMBER);
   expect(Math.abs(shownBlue - blue)).toBeLessThanOrEqual(COLOR_TOLERANCE_NUMBER);
+});
+
+test('the Espiar tooltip follows each click and stays under its button', async ({ page }) => {
+  await openDrawing(page);
+  const peek = page.locator('[data-part="game-peek-button"]');
+  await peek.hover();
+  const labels = [copy.text.gamePeekBack, copy.text.gamePeek] as const;
+  for (const label of labels) {
+    await page.mouse.down();
+    await page.mouse.up();
+    await expect(peek).toHaveAttribute('data-tooltip', label);
+    await expect.poll(() => tooltipOpacity(peek)).toBe('1');
+    await expect.poll(() => tooltipGap(peek)).toBeCloseTo(TOOLTIP_GAP_IN_PIXELS, 0);
+  }
 });
 
 type TooltipPlacement = {
