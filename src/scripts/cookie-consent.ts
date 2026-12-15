@@ -1,3 +1,4 @@
+import { trackClick } from '#scripts/ad-reference';
 import { requiredElement } from '#scripts/elements';
 import { startSessionReplay } from '#scripts/session-replay';
 import { onShortcut } from '#scripts/shortcuts';
@@ -20,6 +21,7 @@ function applyChoice(choice: CookieChoice): void {
     return;
   }
   startSessionReplay();
+  trackClick();
   document.dispatchEvent(new Event(cookieAcceptedEventName));
 }
 
@@ -71,6 +73,7 @@ globalThis.addEventListener('pageshow', (event) => {
 const savedChoice = readChoice();
 if (isCookieChoiceAccepted(savedChoice)) {
   startSessionReplay();
+  trackClick();
 }
 if (document.querySelector('[data-part="cookie-preview"]') != null) {
   onShortcut(Shortcut.COOKIES, previewBanner);
