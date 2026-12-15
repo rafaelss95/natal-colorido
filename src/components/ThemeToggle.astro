@@ -1,21 +1,24 @@
 ---
+import IconButton from '#components/IconButton.astro';
 import MoonIcon from '#components/icons/MoonIcon.astro';
 import SunIcon from '#components/icons/SunIcon.astro';
 import { copy } from '#source/copy';
+import { IconButtonVariant } from '#source/icon-button-variant';
 import { IconSize } from '#source/icons';
+import { TooltipAlign } from '#source/tooltip-align';
 ---
-<button
-  aria-label={copy.text.themeDarkLabel}
-  class="theme-toggle tooltip tooltip-end"
+<IconButton
   data-dark-label={copy.text.themeDarkLabel}
   data-dark-title={copy.text.themeDarkTitle}
   data-light-label={copy.text.themeLightLabel}
   data-light-title={copy.text.themeLightTitle}
-  data-part="theme-toggle"
-  data-tooltip={copy.text.themeDarkTitle}
-  type="button"
+  label={copy.text.themeDarkLabel}
+  part="theme-toggle"
+  tooltip={copy.text.themeDarkTitle}
+  tooltipAlign={TooltipAlign.END}
+  variant={IconButtonVariant.OUTLINED}
 >
-  <span class="theme-toggle-icons">
+  <span class="theme-toggle-icons" data-part="theme-toggle-icons">
     <span class="theme-toggle-icon theme-toggle-icon-moon">
       <MoonIcon size={IconSize.LARGE} />
     </span>
@@ -23,27 +26,8 @@ import { IconSize } from '#source/icons';
       <SunIcon size={IconSize.LARGE} />
     </span>
   </span>
-</button>
+</IconButton>
 <style>
-  .theme-toggle {
-    --tooltip-background: var(--text);
-    --tooltip-text: var(--background);
-    align-items: center;
-    border-radius: 0.75rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
-    color: var(--pine-ink);
-    display: flex;
-    flex-shrink: 0;
-    height: 2.5rem;
-    justify-content: center;
-    position: relative;
-    transition:
-      background-color 0.15s var(--ease-standard),
-      color 0.15s var(--ease-standard),
-      transform 0.15s var(--ease-standard);
-    width: 2.5rem;
-  }
-
   .theme-toggle-icon-moon {
     display: var(--moon-icon-display);
   }
@@ -58,18 +42,7 @@ import { IconSize } from '#source/icons';
     padding: 0.25rem;
   }
 
-  .theme-toggle:active {
-    transform: translateY(0.1875rem);
-  }
-
-  .theme-toggle:hover:not(:active) {
-    @media (hover: hover) {
-      background-color: var(--hover-background);
-      transform: translateY(-0.125rem);
-    }
-  }
-
-  .theme-toggle[data-switching] .theme-toggle-icon {
+  .theme-toggle-icons[data-switching] .theme-toggle-icon {
     @media (prefers-reduced-motion: no-preference) {
       animation: icon-in 0.22s var(--ease-out) both;
     }

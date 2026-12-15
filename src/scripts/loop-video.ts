@@ -57,7 +57,7 @@ function playVideo(playback: VideoPlayback): void {
 function showPlaybackState({ toggle, video }: VideoPlayback): void {
   const isPlaying = !video.paused;
   const label = isPlaying ? toggle.dataset.pauseLabel : toggle.dataset.playLabel;
-  toggle.toggleAttribute('data-playing', isPlaying);
+  toggle.toggleAttribute('data-toggled', isPlaying);
   if (label == null) {
     return;
   }

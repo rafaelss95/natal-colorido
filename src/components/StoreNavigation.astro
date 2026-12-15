@@ -1,9 +1,12 @@
 ---
 import BuyButton from '#components/BuyButton.astro';
+import IconButton from '#components/IconButton.astro';
 import ThemeToggle from '#components/ThemeToggle.astro';
 import { ButtonVariant } from '#source/button-variant';
 import { CheckoutLocation } from '#source/checkout-location';
 import { copy } from '#source/copy';
+import { IconButtonVariant } from '#source/icon-button-variant';
+import { TooltipAlign } from '#source/tooltip-align';
 
 const navigationItems = [
   {
@@ -39,15 +42,19 @@ const checkoutLocation = CheckoutLocation.HEADER;
   <div class="store-navigation-buy">
     <BuyButton variant={ButtonVariant.COMPACT} />
   </div>
-  <button
-    aria-controls="mobile-menu"
-    aria-expanded="false"
-    aria-label={copy.text.menuButtonLabel}
-    class="store-navigation-menu-button"
-    data-part="menu-button"
-    popovertarget="mobile-menu"
-    type="button"
-  ></button>
+  <span class="store-navigation-menu-toggle">
+    <IconButton
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      label={copy.text.menuButtonLabel}
+      part="menu-button"
+      popovertarget="mobile-menu"
+      tooltipAlign={TooltipAlign.END}
+      variant={IconButtonVariant.OUTLINED}
+    >
+      <span class="store-navigation-menu-bars" data-part="menu-bars"></span>
+    </IconButton>
+  </span>
 </div>
 <nav
   aria-label={copy.text.navigationLabel}
@@ -171,77 +178,41 @@ const checkoutLocation = CheckoutLocation.HEADER;
     width: 100%;
   }
 
-  .store-navigation-menu-button {
-    align-items: center;
-    border-radius: 0.75rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
-    flex-shrink: 0;
-    height: 2.5rem;
-    justify-content: center;
+  .store-navigation-menu-bars {
+    height: 1.25rem;
     position: relative;
-    transition:
-      background-color 0.15s var(--ease-standard),
-      transform 0.15s var(--ease-standard);
-    width: 2.5rem;
-
-    @media (--below-laptop-screen) {
-      display: flex;
-    }
-
-    @media (--laptop-screen) {
-      display: none;
-    }
+    width: 1.25rem;
   }
 
-  .store-navigation-menu-button::after,
-  .store-navigation-menu-button::before {
-    background-color: var(--pine-ink);
+  .store-navigation-menu-bars::after,
+  .store-navigation-menu-bars::before {
+    background-color: currentcolor;
     border-radius: 0.125rem;
     content: '';
     height: 0.125rem;
-    left: calc(50% - 0.625rem);
+    left: 0;
     position: absolute;
     top: calc(50% - 0.0625rem);
     transition:
       box-shadow 0.28s var(--ease-spring),
       transform 0.28s var(--ease-spring);
-    width: 1.25rem;
+    width: 100%;
   }
 
-  .store-navigation-menu-button:active {
-    transform: translateY(0.1875rem);
-  }
-
-  .store-navigation-menu-button:hover:not(:active) {
-    @media (hover: hover) {
-      transform: translateY(-0.125rem);
-    }
-  }
-
-  .store-navigation-menu-button[aria-expanded='false']::after {
+  .store-navigation-menu-bars:not([data-open])::after {
     transform: translateY(0.4375rem);
   }
 
-  .store-navigation-menu-button[aria-expanded='false']::before {
-    box-shadow: 0 0.4375rem 0 var(--pine-ink);
+  .store-navigation-menu-bars:not([data-open])::before {
+    box-shadow: 0 0.4375rem 0 currentcolor;
     transform: translateY(-0.4375rem);
   }
 
-  .store-navigation-menu-button[aria-expanded='false']:hover {
-    @media (hover: hover) {
-      background-color: var(--hover-background);
-    }
-  }
-
-  .store-navigation-menu-button[aria-expanded='true'] {
-    background-color: var(--selected-background);
-  }
-
-  .store-navigation-menu-button[aria-expanded='true']::after {
+  .store-navigation-menu-bars[data-open]::after {
     transform: rotate(-45deg);
   }
 
-  .store-navigation-menu-button[aria-expanded='true']::before {
+  .store-navigation-menu-bars[data-open]::before {
     box-shadow: 0 0 0 transparent;
     transform: rotate(45deg);
   }
@@ -277,6 +248,16 @@ const checkoutLocation = CheckoutLocation.HEADER;
   .store-navigation-menu-link[aria-current='true'] {
     background-color: var(--selected-background);
     color: var(--pine-ink);
+  }
+
+  .store-navigation-menu-toggle {
+    @media (--below-laptop-screen) {
+      display: contents;
+    }
+
+    @media (--laptop-screen) {
+      display: none;
+    }
   }
 
   .store-navigation-menu::backdrop {

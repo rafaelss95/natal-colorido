@@ -670,7 +670,7 @@ function updateCoach(): void {
 function updateFullscreen(): void {
   const isFull = document.fullscreenElement != null;
   const label = isFull ? copy.text.gameFullscreenExit : copy.text.gameFullscreenEnter;
-  fullscreenButton.toggleAttribute('data-full', isFull);
+  fullscreenButton.toggleAttribute('data-toggled', isFull);
   fullscreenButton.setAttribute('aria-label', label);
   fullscreenButton.dataset.tooltip = label;
 }

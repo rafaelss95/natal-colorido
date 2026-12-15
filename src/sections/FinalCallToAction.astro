@@ -2,6 +2,7 @@
 import { pageImages } from '#assets/page-images';
 import BuyButton from '#components/BuyButton.astro';
 import FloatCard from '#components/FloatCard.astro';
+import IconButton from '#components/IconButton.astro';
 import DownloadIcon from '#components/icons/DownloadIcon.astro';
 import LinkIcon from '#components/icons/LinkIcon.astro';
 import PencilLineIcon from '#components/icons/PencilLineIcon.astro';
@@ -18,6 +19,7 @@ import { copy, shareMessage } from '#source/copy';
 import { PageImage } from '#source/ebook';
 import { FloatCardVariant } from '#source/float-card-variant';
 import { HeadingSize } from '#source/heading-size';
+import { IconButtonVariant } from '#source/icon-button-variant';
 import { IconSize } from '#source/icons';
 import { offerPhases, phaseTexts } from '#source/price-phase';
 import { PriceSize } from '#source/price-size';
@@ -152,26 +154,24 @@ const checkoutLocation = CheckoutLocation.FINAL;
         >
           <p class="final-call-to-action-share-label">{copy.text.shareLabel}</p>
           <div class="final-call-to-action-share-buttons">
-            <a
-              aria-label={copy.text.shareWhatsAppLabel}
-              class="final-call-to-action-share-button tooltip"
-              data-tooltip={copy.text.shareWhatsAppTooltip}
+            <IconButton
               href={familyShareUrl.href}
+              label={copy.text.shareWhatsAppLabel}
               rel="noopener"
               target="_blank"
+              tooltip={copy.text.shareWhatsAppTooltip}
+              variant={IconButtonVariant.ON_DARK}
             >
               <WhatsAppIcon />
-            </a>
-            <button
-              aria-label={copy.text.shareCopyLabel}
-              class="final-call-to-action-share-button tooltip"
-              data-part="share-copy"
-              data-tooltip={copy.text.shareCopyLabel}
+            </IconButton>
+            <IconButton
               data-tooltip-feedback={copy.text.shareCopied}
-              type="button"
+              label={copy.text.shareCopyLabel}
+              part="share-copy"
+              variant={IconButtonVariant.ON_DARK}
             >
               <LinkIcon size={IconSize.LARGE} />
-            </button>
+            </IconButton>
           </div>
           <span
             aria-live="polite"
@@ -430,35 +430,6 @@ const checkoutLocation = CheckoutLocation.FINAL;
     position: absolute;
     white-space: nowrap;
     width: 0.0625rem;
-  }
-
-  .final-call-to-action-share-button {
-    --tooltip-background: var(--snow);
-    --tooltip-text: var(--pine-dark);
-    align-items: center;
-    border-radius: 0.75rem;
-    box-shadow: 0 0 0 0.0625rem
-      color-mix(in oklab, var(--snow) 30%, transparent);
-    color: var(--snow);
-    display: flex;
-    height: 2.75rem;
-    justify-content: center;
-    position: relative;
-    transition:
-      background-color 0.15s var(--ease-standard),
-      transform 0.15s var(--ease-standard);
-    width: 2.75rem;
-  }
-
-  .final-call-to-action-share-button:active {
-    transform: translateY(0.1875rem);
-  }
-
-  .final-call-to-action-share-button:hover:not(:active) {
-    @media (hover: hover) {
-      background-color: color-mix(in oklab, var(--snow) 12%, transparent);
-      transform: translateY(-0.125rem);
-    }
   }
 
   .final-call-to-action-share-buttons {

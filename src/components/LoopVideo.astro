@@ -1,11 +1,14 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
+import IconButton from '#components/IconButton.astro';
 import PauseIcon from '#components/icons/PauseIcon.astro';
 import PlayIcon from '#components/icons/PlayIcon.astro';
 import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
 import { copy } from '#source/copy';
+import { IconButtonVariant } from '#source/icon-button-variant';
 import { IconSize } from '#source/icons';
+import { TooltipAlign } from '#source/tooltip-align';
 
 type Props = {
   captionsPath: string;
@@ -59,22 +62,19 @@ const posterImage = await getImage({
       />
     </video>
   </div>
-  <button
-    aria-label={copy.text.videoPlay}
-    class="tooltip tooltip-end loop-video-toggle"
-    data-part="loop-video-toggle"
-    data-pause-label={copy.text.videoPause}
-    data-play-label={copy.text.videoPlay}
-    data-tooltip={copy.text.videoPlay}
-    type="button"
-  >
-    <span class="loop-video-toggle-pause">
-      <PauseIcon size={IconSize.LARGE} />
-    </span>
-    <span class="loop-video-toggle-play">
+  <span class="loop-video-toggle">
+    <IconButton
+      data-pause-label={copy.text.videoPause}
+      data-play-label={copy.text.videoPlay}
+      label={copy.text.videoPlay}
+      part="loop-video-toggle"
+      tooltipAlign={TooltipAlign.END}
+      variant={IconButtonVariant.FLOATING}
+    >
       <PlayIcon size={IconSize.LARGE} />
-    </span>
-  </button>
+      <PauseIcon size={IconSize.LARGE} slot="toggled" />
+    </IconButton>
+  </span>
 </div>
 <script>
   import '#scripts/loop-video';
@@ -100,50 +100,8 @@ const posterImage = await getImage({
   }
 
   .loop-video-toggle {
-    align-items: center;
-    border-radius: 624.9375rem;
     bottom: var(--video-toggle-inset, 0.75rem);
-    box-shadow:
-      0 0 0 0.0625rem var(--line),
-      0 0.75rem 1.5rem -0.75rem rgb(0 0 0 / 50%);
-    color: var(--text);
-    display: flex;
-    height: 2.75rem;
-    justify-content: center;
     position: absolute;
     right: var(--video-toggle-inset, 0.75rem);
-    transition:
-      background-color 0.15s var(--ease-standard),
-      transform 0.15s var(--ease-standard);
-    width: 2.75rem;
-  }
-
-  .loop-video-toggle:active {
-    transform: translateY(0.1875rem);
-  }
-
-  .loop-video-toggle:hover:not(:active) {
-    @media (hover: hover) {
-      background-color: var(--hover-background);
-      transform: translateY(-0.125rem);
-    }
-
-    @media (hover: none) {
-      background-color: var(--card-background);
-    }
-  }
-
-  .loop-video-toggle:not(:hover) {
-    background-color: var(--card-background);
-  }
-
-  .loop-video-toggle:not([data-playing]) .loop-video-toggle-pause,
-  .loop-video-toggle[data-playing] .loop-video-toggle-play {
-    display: none;
-  }
-
-  .loop-video-toggle:not([data-playing]) .loop-video-toggle-play,
-  .loop-video-toggle[data-playing] .loop-video-toggle-pause {
-    display: flex;
   }
 </style>

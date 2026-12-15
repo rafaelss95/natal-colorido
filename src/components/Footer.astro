@@ -1,55 +1,59 @@
 ---
+import FooterLink from '#components/FooterLink.astro';
 import TestingOnly from '#components/TestingOnly.astro';
 import { copy, footerSignature } from '#source/copy';
+import { FooterLinkVariant } from '#source/footer-link-variant';
 import { GAME_PATH } from '#source/game-drawings';
+import { siteAddress } from '#source/site-address';
+import { isProductionBuild } from '#source/site-url';
 
 type Props = { hasExitOffer?: boolean };
 
 const { hasExitOffer = false } = Astro.props;
 const isGame = Astro.url.pathname.startsWith(GAME_PATH);
+const isTestingBuild = !isProductionBuild(siteAddress);
 const footerSignatureText = footerSignature(new Date().getFullYear());
 ---
 <footer class="footer" data-part="footer">
   <div class="container footer-inner">
     <div class="footer-row">
       <p class="footer-text">{copy.text.footerText}</p>
-      <nav aria-label={copy.text.footerNavigationLabel} class="footer-links">
+      <nav
+        aria-label={copy.text.footerNavigationLabel}
+        class="footer-links"
+        data-testing={isTestingBuild ? '' : undefined}
+      >
         <TestingOnly>
           {isGame && (
-            <a class="footer-link footer-link-testing" href="/">
+            <FooterLink href="/" variant={FooterLinkVariant.TESTING}>
               {copy.text.footerHomeLink}
-            </a>
+            </FooterLink>
           )}
-          <button
-            class="footer-link footer-link-testing"
-            data-part="cookie-preview"
-            type="button"
-          >
+          <FooterLink part="cookie-preview" variant={FooterLinkVariant.TESTING}>
             {copy.text.footerCookiesLink}
-          </button>
+          </FooterLink>
         </TestingOnly>
-        <a class="footer-link" href="/#duvidas">
+        <FooterLink href="/#duvidas" variant={FooterLinkVariant.REGULAR}>
           {copy.text.footerQuestionsLink}
-        </a>
+        </FooterLink>
         <TestingOnly>
           {!isGame && (
-            <a class="footer-link footer-link-testing" href={GAME_PATH}>
+            <FooterLink href={GAME_PATH} variant={FooterLinkVariant.TESTING}>
               {copy.text.footerGameLink}
-            </a>
+            </FooterLink>
           )}
           {hasExitOffer && (
-            <button
-              class="footer-link footer-link-testing"
-              data-part="exit-offer-preview"
-              type="button"
+            <FooterLink
+              part="exit-offer-preview"
+              variant={FooterLinkVariant.TESTING}
             >
               {copy.text.footerExitOfferLink}
-            </button>
+            </FooterLink>
           )}
         </TestingOnly>
-        <a class="footer-link" href="/privacidade/">
+        <FooterLink href="/privacidade/" variant={FooterLinkVariant.REGULAR}>
           {copy.text.privacyLink}
-        </a>
+        </FooterLink>
       </nav>
     </div>
     <div class="footer-row">
@@ -78,54 +82,6 @@ const footerSignatureText = footerSignature(new Date().getFullYear());
     justify-content: center;
   }
 
-  .footer-link {
-    align-items: center;
-    border: 0;
-    display: inline-flex;
-    font-size: var(--footer-link-size, 0.875rem);
-    padding: 0;
-    text-decoration: underline;
-    text-underline-offset: 0.1875rem;
-    transition:
-      color 0.15s var(--ease-standard),
-      transform 0.15s var(--ease-standard);
-
-    @media (--phone-screen) {
-      min-height: 2.75rem;
-    }
-
-    @media (--tablet-screen) {
-      min-height: 1.5rem;
-    }
-  }
-
-  .footer-link-testing {
-    text-decoration-style: dashed;
-  }
-
-  .footer-link-testing:not(:hover) {
-    color: var(--pine-ink);
-  }
-
-  .footer-link:active {
-    transform: translateY(0.1875rem);
-  }
-
-  .footer-link:hover:not(:active) {
-    @media (hover: hover) {
-      color: var(--text);
-      transform: translateY(-0.125rem);
-    }
-
-    @media (hover: none) {
-      color: var(--text-soft);
-    }
-  }
-
-  .footer-link:not(:hover, .footer-link-testing) {
-    color: var(--text-soft);
-  }
-
   .footer-links {
     display: flex;
     flex-wrap: wrap;
@@ -140,7 +96,7 @@ const footerSignatureText = footerSignature(new Date().getFullYear());
     }
   }
 
-  .footer-links:has(.footer-link-testing) {
+  .footer-links[data-testing] {
     @media (--phone-screen) {
       --footer-link-gap: 0.75rem;
       --footer-link-size: min(0.875rem, 2.7vw);

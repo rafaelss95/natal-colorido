@@ -28,6 +28,7 @@ test('a phone on its side puts the colors and the tools beside a tall drawing', 
 }) => {
   await page.goto(workshopPath);
   await expect(page.getByRole('button', { name: copy.text.gameBackLabel })).toBeVisible();
+  await expect(page.locator('[data-part="game-toolbar"]')).toBeVisible();
   const sheet = await page.locator('[data-part="game-sheet"]').boundingBox();
   const panel = await page.locator('[data-part="game-panel"]').boundingBox();
   const toolbar = await page.locator('[data-part="game-toolbar"]').boundingBox();
