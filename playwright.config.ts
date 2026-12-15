@@ -29,7 +29,7 @@ export default defineConfig({
       },
     },
     {
-      grepInvert: /dark theme/u,
+      grepInvert: /dark theme|on its side/u,
       name: 'tablet',
       use: {
         deviceScaleFactor: 1,

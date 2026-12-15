@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
 import { ColorScheme } from '#tests/browser/color-scheme';
+import { waitForPageAssets } from '#tests/browser/screenshot-steps';
 
 const SCREENSHOT_DAY = new Date('2026-12-15T12:00:00-03:00');
 const SCREENSHOT_DAY_START = new Date('2026-12-15T11:59:59-03:00');
@@ -50,20 +51,4 @@ async function compareSections(page: Page, colorScheme: ColorScheme): Promise<vo
     await waitForPageAssets(page);
     await expect(page).toHaveScreenshot(`${colorScheme}-${name}.png`);
   }
-}
-
-async function waitForPageAssets(page: Page): Promise<void> {
-  await expect
-    .poll(() =>
-      page.evaluate(
-        () =>
-          document.fonts.status === 'loaded' &&
-          [...document.images].every((image) => {
-            const { bottom, top } = image.getBoundingClientRect();
-            const isOnScreen = bottom > 0 && top < window.innerHeight;
-            return !isOnScreen || !image.checkVisibility() || image.complete;
-          }),
-      ),
-    )
-    .toBe(true);
 }
