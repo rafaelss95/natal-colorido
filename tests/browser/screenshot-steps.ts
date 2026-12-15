@@ -22,6 +22,16 @@ async function waitForPageAssets(page: Page): Promise<void> {
       ),
     )
     .toBe(true);
+  await page.evaluate(() => {
+    const decodes: Promise<unknown>[] = [];
+    for (const image of document.images) {
+      if (!image.complete || image.getBoundingClientRect().height === 0) {
+        continue;
+      }
+      decodes.push(image.decode().catch(() => null));
+    }
+    return Promise.all(decodes);
+  });
 }
 
 export async function compareGame(
