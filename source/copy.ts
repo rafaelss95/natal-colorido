@@ -49,7 +49,8 @@ export const copy = {
     cookieBannerText:
       'Tudo bem medirmos como você usa o site e de qual anúncio veio? A compra funciona igual.',
     cookieBannerTitle: 'Cookies de publicidade',
-    cookiePrivacyLink: 'Detalhes na política de privacidade',
+    cookiePrivacyLead: 'Detalhes na',
+    cookiePrivacyLink: 'política de privacidade',
     cookieRefuseLabel: 'Recusar',
     countdownLabel: 'A oferta acaba em',
     coverBadge: '+ pinte na tela',
