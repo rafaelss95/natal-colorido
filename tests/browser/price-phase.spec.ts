@@ -1,7 +1,8 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy, priceNote, priceNoteLastDays } from '#source/copy';
-import { OFFER_LAST_DAY_NUMBER, offerPriceText, regularPriceText } from '#source/price-phase';
+import { OFFER_LAST_DAY_NUMBER } from '#source/offer-calendar';
+import { offerPriceText, regularPriceText } from '#source/price-texts';
 
 async function openOn(page: Page, time: string): Promise<void> {
   await page.clock.install({ time: new Date(time) });
