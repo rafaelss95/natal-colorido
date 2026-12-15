@@ -108,7 +108,7 @@ function numberedSheet(
   if (analysis == null) {
     throw new Error(`Missing analysis for ${id}`);
   }
-  return `<section class="sheet page numbered-page"><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"><svg class="numbers-overlay" viewBox="${drawingViewBox}" xmlns="http://www.w3.org/2000/svg">${labelsSvg(analysis)}</svg></div>${pageFooterHtml({ level, number, title })}<div class="legend">${legendHtml(analysis)}</div></section>`;
+  return `<section class="sheet page numbered-page"><div class="legend">${legendHtml(analysis)}</div><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"><svg class="numbers-overlay" viewBox="${drawingViewBox}" xmlns="http://www.w3.org/2000/svg">${labelsSvg(analysis)}</svg></div>${pageFooterHtml({ level, number, title })}</section>`;
 }
 
 function labelsSvg({ palette, regions }: DrawingAnalysis): string {

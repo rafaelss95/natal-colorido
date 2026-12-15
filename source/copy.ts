@@ -114,7 +114,7 @@ export const copy = {
     exitOfferCloseLabel: 'Fechar',
     exitOfferEyebrow: 'Antes de você ir',
     exitOfferText:
-      'De bônus, o livro traz o pinte por número no celular e no tablet. É só escolher uma cor e tocar nas partes com o mesmo número.',
+      'De bônus, o livro traz o pinte por número no celular ou no tablet. É só escolher uma cor e tocar nas partes com o mesmo número.',
     exitOfferTitle: '{drawingCount} desenhos para pintar também na tela',
     familyPhotoLabel:
       'Duas páginas do Natal Colorido impressas sobre a mesa, uma com a Rubi já começando a ser pintada, e lápis de cor ao lado.',
@@ -144,7 +144,7 @@ export const copy = {
     faqPrintQuestion: 'Como imprimo as páginas?',
     faqScreenAnswer:
       'Sim. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. No bônus pinte por número, o jogo abre no navegador: escolha uma cor e toque nas áreas com o mesmo número.',
-    faqScreenQuestion: 'Dá para pintar no tablet ou no celular?',
+    faqScreenQuestion: 'Dá para pintar no celular ou no tablet?',
     faqTitle: 'Do pedido à pintura',
     finalEyebrow: 'Receba na hora e pinte ainda hoje',
     finalFlowDownload: 'Baixe o PDF',
@@ -210,7 +210,7 @@ export const copy = {
     gamePreviewPaper: 'No papel também: todos os desenhos numerados em PDF',
     gamePreviewTap: 'Toque na área e a cor do número aparece',
     gamePreviewText:
-      'Um jogo para pintar no tablet ou no celular, com a mesma turma do livro. Ideal a partir de 4 anos.',
+      'Um jogo para pintar no celular ou no tablet, com a mesma turma do livro. Ideal a partir de 4 anos.',
     gamePreviewTitle: 'Pinte por número na tela',
     gamePreviewVideoCaption:
       'Sem som. O Mel, o ursinho, vai sendo pintado por número no tablet, uma parte de cada vez.',
@@ -237,7 +237,7 @@ export const copy = {
     guaranteeNote: 'Garantia de 7 dias com devolução do seu dinheiro.',
     heroAgeNote: 'Para crianças de 2 a 8 anos',
     heroLead:
-      'Receba o PDF por e-mail, imprima quantas vezes quiser e aproveite o jogo de pintar no celular ou tablet.',
+      'Receba o PDF por e-mail, imprima quantas vezes quiser e aproveite o jogo de pintar no celular ou no tablet.',
     heroSeeDrawings: 'Ver desenhos',
     heroTitle: '{count} desenhos de Natal para imprimir hoje e',
     heroTitleAccent: 'pintar em família',
@@ -246,7 +246,7 @@ export const copy = {
     includedBonusTag: 'Bônus',
     includedCertificate: 'Certificado de artista',
     includedColorIdeas: 'Ideias de cores para cada desenho',
-    includedGame: 'Pinte por número no papel, no celular e no tablet',
+    includedGame: 'Pinte por número no papel, no celular ou no tablet',
     includedPages: '{count} desenhos de Natal, simples e detalhados',
     includedTag: 'Incluso',
     includedTitle: 'O que vem no livro',
@@ -414,13 +414,14 @@ export const bookCopy = {
     bookGameStepPaint: 'Toque nas áreas com o mesmo número.',
     bookGameTabletText:
       'Aponte a câmera para o código ou toque aqui. O jogo abre direto no navegador. Escolha um desenho e toque nas áreas para pintar.',
-    bookGameTabletTitle: 'No tablet ou no celular',
+    bookGameTabletTitle: 'No celular ou no tablet',
     bookGameTitle: 'Bônus: pinte por número',
     bookHelp: 'Precisa de ajuda? Escreva para {email}',
     bookHowToBonusAdvent: 'Calendário do Advento: pinte um quadrinho por dia até o Natal.',
     bookHowToBonusCertificate: 'Certificado de Artista do Natal, para entregar quando terminar.',
     bookHowToBonusIdeas: 'Ideias de cores: todos os desenhos já pintados, para inspirar.',
-    bookHowToBonusNumbers: 'Pinte por número no tablet e no papel: veja a próxima página.',
+    bookHowToBonusNumbers:
+      'Pinte por número no papel, no celular ou no tablet: veja a próxima página.',
     bookHowToBonusTitle: 'Bônus',
     bookHowToIntro:
       'São {count} desenhos para pintar do jeito que os pequenos quiserem. Escolha um, imprima e pinte. Pode imprimir de novo sempre que quiser.',
@@ -433,7 +434,7 @@ export const bookCopy = {
     bookHowToPrintRepeat: 'Imprima só as páginas escolhidas, quantas vezes quiser.',
     bookHowToPrintSheet: 'Use folha A4, na vertical.',
     bookHowToPrintTitle: 'Para imprimir',
-    bookHowToScreenApp: 'Abra o PDF num app de desenho ou de anotação, no tablet ou no celular.',
+    bookHowToScreenApp: 'Abra o PDF num app de desenho ou de anotação, no celular ou no tablet.',
     bookHowToScreenFinger: 'Pinte com o dedo ou com uma caneta digital.',
     bookHowToScreenTitle: 'Para pintar na tela',
     bookHowToTitle: 'Como usar o seu livro',
