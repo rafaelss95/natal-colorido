@@ -15,7 +15,9 @@ test('the phone hero drawings load sharp enough for a 3x screen', async ({ page 
   const images = await page.locator('[data-part="hero-strip"] img').all();
   expect(images.length).toBeGreaterThan(0);
   for (const image of images) {
-    await expect(image).toHaveJSProperty('complete', true);
+    await expect
+      .poll(() => image.evaluate((element: HTMLImageElement) => element.complete))
+      .toBe(true);
     const [naturalWidth, shownWidth] = await image.evaluate((element: HTMLImageElement) => [
       element.naturalWidth,
       element.clientWidth,

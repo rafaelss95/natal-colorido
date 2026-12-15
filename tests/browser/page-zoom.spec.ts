@@ -4,10 +4,7 @@ import { copy } from '#source/copy';
 test('the zoom dialog keeps its size while the drawing loads', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
-  let releaseImages = (): void => undefined;
-  const heldImages = new Promise<void>((resolve) => {
-    releaseImages = resolve;
-  });
+  const { promise: heldImages, resolve: releaseImages } = Promise.withResolvers<void>();
   await page.route('**/*.webp', async (route) => {
     await heldImages;
     await route.continue();
@@ -17,6 +14,9 @@ test('the zoom dialog keeps its size while the drawing loads', async ({ page }) 
   await expect(dialog.getByText(copy.text.gameLoading)).toBeVisible();
   const loadingBox = await dialog.boundingBox();
   releaseImages();
-  await expect(dialog.getByRole('img').first()).toHaveJSProperty('complete', true);
+  const image = dialog.getByRole('img').first();
+  await expect
+    .poll(() => image.evaluate((element: HTMLImageElement) => element.complete))
+    .toBe(true);
   expect(await dialog.boundingBox()).toEqual(loadingBox);
 });
