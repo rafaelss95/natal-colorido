@@ -3,7 +3,14 @@ import { crispimMailIntroSheet, introPoses } from '#build/crispim-mail-intro';
 import { giftTagCount } from '#build/gift-tags';
 import { greetingCardCount } from '#build/greeting-cards';
 import { escapeHtml } from '#build/html-text';
-import { bookCopy, crispimMailContentsColoringCards, crispimMailContentsTags } from '#source/copy';
+import { ageRangesInYears } from '#source/age-ranges';
+import {
+  bookCopy,
+  bookHowToLevelDetailed,
+  bookHowToLevelSimple,
+  crispimMailContentsColoringCards,
+  crispimMailContentsTags,
+} from '#source/copy';
 
 const INTRO_CARD_COUNT = 4;
 const LEVEL_STAR_COUNT = 3;
@@ -42,6 +49,17 @@ test('tells the two card levels apart with the stars of the book', () => {
   const html = crispimMailIntroSheet(assets);
   expect(html).toContain('<ul class="levels">');
   expect(html.match(/class="level-star"/gu)).toHaveLength(LEVEL_STAR_COUNT);
-  expect(html).toContain(escapeHtml(bookCopy.text.bookHowToLevelSimple));
-  expect(html).toContain(escapeHtml(bookCopy.text.bookHowToLevelDetailed));
+  expect(html).toContain(
+    escapeHtml(
+      bookHowToLevelSimple(ageRangesInYears.book.minimum, ageRangesInYears.simpleDrawings.maximum),
+    ),
+  );
+  expect(html).toContain(
+    escapeHtml(
+      bookHowToLevelDetailed(
+        ageRangesInYears.detailedDrawings.minimum,
+        ageRangesInYears.book.maximum,
+      ),
+    ),
+  );
 });

@@ -5,9 +5,22 @@ import { levelName, levelStarsHtml } from '#build/level-stars';
 import { logoHtml } from '#build/logo';
 import { qrCodeSvg } from '#build/qr-code';
 import { coverStarsSvg } from '#build/shared-sheets';
-import { bookCopy, bookGameHelp, bookHelp, bookHowToIntro, copy, coverLead } from '#source/copy';
+import { ageRangesInYears } from '#source/age-ranges';
+import {
+  ageNote,
+  bookCopy,
+  bookGameHelp,
+  bookHelp,
+  bookHowToIntro,
+  bookHowToLevelDetailed,
+  bookHowToLevelSimple,
+  bookHowToPrintPaper,
+  copy,
+  coverLead,
+} from '#source/copy';
 import { coverPages, ebook, OFFER_DRAWING } from '#source/ebook';
 import { DrawingLevel, GAME_PATH, gameDrawings, NUMBERED_BOOK_PATH } from '#source/game-drawings';
+import { paperWeightsInGrams } from '#source/paper-weights';
 import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
 
@@ -28,7 +41,7 @@ const howToCards = [
       bookCopy.text.bookHowToPrintSheet,
       bookCopy.text.bookHowToPrintFit,
       bookCopy.text.bookHowToPrintRepeat,
-      bookCopy.text.bookHowToPrintPaper,
+      bookHowToPrintPaper(paperWeightsInGrams.paint),
     ],
     title: bookCopy.text.bookHowToPrintTitle,
   },
@@ -44,8 +57,20 @@ const bonusItems = [
   bookCopy.text.bookHowToBonusIdeas,
 ] as const;
 const levelItems = [
-  { level: DrawingLevel.SIMPLE, text: bookCopy.text.bookHowToLevelSimple },
-  { level: DrawingLevel.DETAILED, text: bookCopy.text.bookHowToLevelDetailed },
+  {
+    level: DrawingLevel.SIMPLE,
+    text: bookHowToLevelSimple(
+      ageRangesInYears.book.minimum,
+      ageRangesInYears.simpleDrawings.maximum,
+    ),
+  },
+  {
+    level: DrawingLevel.DETAILED,
+    text: bookHowToLevelDetailed(
+      ageRangesInYears.detailedDrawings.minimum,
+      ageRangesInYears.book.maximum,
+    ),
+  },
 ] as const;
 const gameSteps = [
   bookCopy.text.bookGameStepChoose,
@@ -70,7 +95,9 @@ export function coverSheet(assets: BookAssets): string {
   const bookCoverTitleFirstLineHtml = logoHtml(bookCopy.text.bookCoverTitleFirstLine);
   const bookCoverTitleSecondLineHtml = escapeHtml(bookCopy.text.bookCoverTitleSecondLine);
   const bookCoverLeadHtml = escapeHtml(coverLead(gameDrawings.length));
-  const bookCoverBadgeHtml = escapeHtml(bookCopy.text.bookCoverBadge);
+  const bookCoverBadgeHtml = escapeHtml(
+    ageNote(ageRangesInYears.book.minimum, ageRangesInYears.book.maximum),
+  );
   const bookCoverBonusHtml = escapeHtml(bookCopy.text.bookCoverBonus);
   return `<section class="sheet cover">${coverStarsSvg(coverStars)}<div class="cover-top"><p class="cover-kicker">${coverKickerHtml}</p><h1 class="cover-title cover-title-single">${bookCoverTitleFirstLineHtml} ${bookCoverTitleSecondLineHtml}</h1><p class="cover-lead cover-lead-single">${bookCoverLeadHtml}</p></div><div class="cover-cards"><img alt="" class="cover-card cover-card-left" src="${artUrl(assets, coverPages.left)}"><img alt="" class="cover-card cover-card-center" src="${artUrl(assets, coverPages.center)}"><img alt="" class="cover-card cover-card-right" src="${artUrl(assets, coverPages.right)}"></div><div class="cover-bottom"><p class="cover-badge">${bookCoverBadgeHtml}</p><p class="cover-bonus">${bookCoverBonusHtml}</p></div></section>`;
 }

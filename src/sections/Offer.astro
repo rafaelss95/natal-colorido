@@ -20,7 +20,7 @@ import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
 import { CheckoutLocation } from '#source/checkout-location';
 import { copy, includedPages, viewSlide } from '#source/copy';
-import { BookPage, ebook } from '#source/ebook';
+import { BookPage } from '#source/ebook';
 import { IconSize } from '#source/icons';
 import type { IncludedItem } from '#source/included-tag';
 import { IncludedTag } from '#source/included-tag';
@@ -30,11 +30,12 @@ import { Image } from 'astro:assets';
 import { BuyButtonEffect } from '#source/buy-button-effect';
 import { BuyButtonPlacement } from '#source/buy-button-placement';
 import { PaperCardSurface } from '#source/paper-card-surface';
+import { gameDrawings } from '#source/game-drawings';
 
 const includedItems = [
   {
     icon: BookOpenIcon,
-    label: includedPages(ebook.drawingCount),
+    label: includedPages(gameDrawings.length),
     purpose: copy.text.includedPagesPurpose,
     tag: IncludedTag.INCLUDED,
   },

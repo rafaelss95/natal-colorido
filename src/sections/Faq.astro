@@ -2,16 +2,27 @@
 import FaqItem from '#components/FaqItem.astro';
 import PhaseContent from '#components/PhaseContent.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import { copy, faqContentsAnswer } from '#source/copy';
+import {
+  copy,
+  faqAgeAnswer,
+  faqContentsAnswer,
+  faqGuaranteeAnswer,
+  faqPriceUntil,
+  faqPrintAnswer,
+} from '#source/copy';
 import { ebook } from '#source/ebook';
 import {
-  PricePhase,
+  OFFER_LAST_DAY_NUMBER,
   offerPhases,
   offerPriceText,
+  PricePhase,
   regularPriceText,
 } from '#source/price-phase';
+import { ageRangesInYears } from '#source/age-ranges';
+import { gameDrawings } from '#source/game-drawings';
+import { paperWeightsInGrams } from '#source/paper-weights';
 
-const contentsAnswer = faqContentsAnswer(ebook.drawingCount);
+const contentsAnswer = faqContentsAnswer(gameDrawings.length);
 ---
 <section class="section" data-part="faq" id="duvidas">
   <div class="container faq-layout">
@@ -27,7 +38,7 @@ const contentsAnswer = faqContentsAnswer(ebook.drawingCount);
       <FaqItem question={copy.text.faqPriceQuestion}>
         <PhaseContent phases={offerPhases}>
           <span class="faq-nowrap">{offerPriceText}</span>{' '}
-          {copy.text.faqPriceUntil}{' '}
+          {faqPriceUntil(OFFER_LAST_DAY_NUMBER)}{' '}
           <span class="faq-nowrap">{regularPriceText}</span>
         </PhaseContent>
         <PhaseContent phases={[PricePhase.REGULAR]}>
@@ -37,7 +48,7 @@ const contentsAnswer = faqContentsAnswer(ebook.drawingCount);
         {copy.text.faqPaymentTiming}
       </FaqItem>
       <FaqItem question={copy.text.faqPrintQuestion}>
-        {copy.text.faqPrintAnswer}
+        {faqPrintAnswer(paperWeightsInGrams.paint)}
       </FaqItem>
       <FaqItem question={copy.text.faqScreenQuestion}>
         {copy.text.faqScreenAnswer}
@@ -49,13 +60,16 @@ const contentsAnswer = faqContentsAnswer(ebook.drawingCount);
         {contentsAnswer}
       </FaqItem>
       <FaqItem question={copy.text.faqAgeQuestion}>
-        {copy.text.faqAgeAnswer}
+        {faqAgeAnswer(
+          ageRangesInYears.book.minimum,
+          ageRangesInYears.book.maximum,
+        )}
       </FaqItem>
       <FaqItem question={copy.text.faqGiftQuestion}>
         {copy.text.faqGiftAnswer}
       </FaqItem>
       <FaqItem question={copy.text.faqGuaranteeQuestion}>
-        {copy.text.faqGuaranteeAnswer} {copy.text.faqContactLead}{' '}
+        {faqGuaranteeAnswer(ebook.guaranteeInDays)} {copy.text.faqContactLead}{' '}
         <a class="faq-link" href={`mailto:${ebook.supportEmail}`}>
           {ebook.supportEmail}
         </a>

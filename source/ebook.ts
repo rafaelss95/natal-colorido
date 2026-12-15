@@ -31,10 +31,6 @@ export enum PageImage {
   WORKSHOP_COLOR = 'workshop-color',
 }
 
-const BOOK_DRAWING_COUNT = 48;
-const OFFER_PRICE_PERCENT = 50.07;
-const PERCENT_COUNT = 100;
-const REGULAR_PRICE_IN_CENTS = 2990;
 export const OFFER_DRAWING = 'fireplace';
 export const coverPages = {
   center: PageImage.WORKSHOP_COLOR,
@@ -48,21 +44,13 @@ export const samplePages = [
 ] as const satisfies ReadonlyArray<SamplePageEntry>;
 
 export const ebook: Ebook = {
-  drawingCount: BOOK_DRAWING_COUNT,
-  offerPriceInCents: Math.round((REGULAR_PRICE_IN_CENTS * OFFER_PRICE_PERCENT) / PERCENT_COUNT),
+  guaranteeInDays: 7,
   paymentMethods: copy.text.paymentMethods,
-  regularPriceInCents: REGULAR_PRICE_IN_CENTS,
   supportEmail: 'contato@natalcolorido.com.br',
 };
 
 export type CoverPages = { center: PageImage; left: PageImage; right: PageImage };
 
-export type Ebook = {
-  drawingCount: number;
-  offerPriceInCents: number;
-  paymentMethods: string;
-  regularPriceInCents: number;
-  supportEmail: string;
-};
+export type Ebook = { guaranteeInDays: number; paymentMethods: string; supportEmail: string };
 
 export type SamplePageEntry = { image: SamplePage; title: string };

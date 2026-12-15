@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { copy, footerSignature } from '#source/copy';
+import { copy, footerSignature, paymentSummary } from '#source/copy';
+import { ebook } from '#source/ebook';
 import { GAME_PATH } from '#source/game-drawings';
 
 const MINIMUM_TOUCH_TARGET_IN_PIXELS = 44;
@@ -35,7 +36,7 @@ for (const path of ['/', GAME_PATH]) {
     const contents = [
       ...(await footer.getByRole('link').or(footer.getByRole('button')).all()),
       footer.getByText(copy.text.footerText),
-      footer.getByText(copy.text.paymentSummary),
+      footer.getByText(paymentSummary(ebook.guaranteeInDays)),
       footer.getByText(footerSignatureText),
     ];
     for (const content of contents) {

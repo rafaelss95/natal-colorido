@@ -1,5 +1,12 @@
 import { countedText, countForm, groupedNumber } from '#source/counted-text';
 
+const longDates = new Intl.DateTimeFormat('pt-BR', {
+  day: 'numeric',
+  month: 'long',
+  timeZone: 'America/Sao_Paulo',
+  year: 'numeric',
+});
+
 export const copy = {
   text: {
     benefitCastText:
@@ -117,8 +124,6 @@ export const copy = {
       'De bônus, o livro traz o pinte por número no celular ou no tablet. É só escolher uma cor e tocar nas partes com o mesmo número.',
     familyPhotoLabel:
       'Duas páginas do Natal Colorido impressas sobre a mesa, uma com a Rubi já começando a ser pintada, e lápis de cor ao lado.',
-    faqAgeAnswer:
-      'De 2 a 8 anos. Os desenhos simples, com uma estrela, têm formas grandes para os pequenos. Os detalhados, com duas estrelas, trazem cenas para os maiores.',
     faqAgeQuestion: 'Qual é a faixa etária indicada?',
     faqBonusAnswer:
       'Logo no começo do PDF, uma página traz o QR code e o link do jogo, que abre direto no navegador. Ali também está o link do PDF com os desenhos numerados para imprimir.',
@@ -130,14 +135,10 @@ export const copy = {
     faqFormatQuestion: 'Como recebo o livro?',
     faqGiftAnswer: 'Sim. Depois da compra, é só enviar o PDF para quem vai ganhar o presente.',
     faqGiftQuestion: 'Posso dar de presente?',
-    faqGuaranteeAnswer: 'Você tem 7 dias para pedir o dinheiro de volta, e basta um e-mail.',
     faqGuaranteeQuestion: 'Como funcionam a garantia e o suporte?',
     faqPaymentLead: '. Formas de pagamento:',
     faqPaymentTiming: '. No Pix e no cartão, o livro chega na hora.',
     faqPriceQuestion: 'Quanto custa e quais são as formas de pagamento?',
-    faqPriceUntil: 'até 24 de dezembro. A partir do dia 25,',
-    faqPrintAnswer:
-      'Em qualquer impressora, em folha A4. Imprima quantas vezes quiser e só as páginas escolhidas. Sulfite comum serve para lápis de cor e giz de cera. Para canetinha ou guache, use papel de 120 g ou mais.',
     faqPrintQuestion: 'Como imprimo as páginas?',
     faqScreenAnswer:
       'Sim. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. No bônus pinte por número, o jogo abre no navegador: escolha uma cor e toque nas áreas com o mesmo número.',
@@ -201,8 +202,6 @@ export const copy = {
     gamePreviewFree: 'Ou pinte livre, com as cores que quiser',
     gamePreviewPaper: 'No papel também: todos os desenhos numerados em PDF',
     gamePreviewTap: 'Toque na área e a cor do número aparece',
-    gamePreviewText:
-      'Um jogo para pintar no celular ou no tablet, com a mesma turma do livro. Ideal a partir de 4 anos.',
     gamePreviewTitle: 'Pinte por número na tela',
     gamePreviewVideoCaption:
       'Sem som. O Mel, o ursinho, vai sendo pintado por número no tablet, uma parte de cada vez.',
@@ -224,8 +223,6 @@ export const copy = {
     gameZoomIn: 'Aumentar zoom',
     gameZoomOut: 'Diminuir zoom',
     giftLinkLabel: 'Quero dar de presente',
-    guaranteeNote: 'Garantia de 7 dias com devolução do seu dinheiro.',
-    heroAgeNote: 'Para crianças de 2 a 8 anos',
     heroLead:
       'Imprima quantas vezes quiser e ganhe um jogo para pintar os mesmos desenhos no celular ou no tablet. O PDF chega por e-mail.',
     heroSeeDrawings: 'Ver desenhos',
@@ -263,7 +260,6 @@ export const copy = {
     pageTitle: 'Natal Colorido: livro de colorir de Natal em PDF',
     paymentMethods: 'Pix ou cartão de crédito',
     paymentNote: 'O livro chega no seu e-mail assim que o pagamento é aprovado.',
-    paymentSummary: 'Pix ou cartão · Garantia de 7 dias',
     previewColorTab: 'Colorido (inspiração)',
     previewLineTab: 'Preto e branco',
     previewModeLabel: 'Modo de prévia',
@@ -271,9 +267,7 @@ export const copy = {
       'Simples para os pequenos e detalhados para os maiores, em traço preto. O modo colorido mostra uma ideia de como pode ficar.',
     previewsTitle: 'O que os pequenos vão pintar',
     priceLabel: 'Preço',
-    priceNote: 'até 24 de dezembro',
     priceNoteLastDay: 'só até hoje',
-    priceNoteLastDays: 'só até 24 de dezembro',
     privacyBackLabel: 'Voltar para o livro',
     privacyDescription:
       'Como o Natal Colorido trata seus dados: medição de visitas sem cookies, gravação da navegação e anúncios só com o seu aceite, pagamento e entrega por uma plataforma parceira e contato por e-mail.',
@@ -300,7 +294,6 @@ export const copy = {
       'Registra as páginas, os cliques, a rolagem e o tamanho da tela, para entendermos onde a pessoa se confunde. Isso vale só na loja, não na página do jogo. Para recusar, clique em Recusar no aviso de cookies.',
     privacySessionTitle: 'Análise e gravação de navegação',
     privacyTitle: 'Política de privacidade',
-    privacyUpdated: 'Atualizada em 13 de dezembro de 2026.',
     privacyVisitsText:
       'Mostra quantas pessoas visitam a loja e quais páginas abrem. Os números vêm somados, sem identificar ninguém e sem cookie. Para recusar, não é preciso fazer nada.',
     privacyVisitsTitle: 'Medição de visitas',
@@ -381,7 +374,6 @@ export const bookCopy = {
     bookClosingText:
       'Obrigado por levar o Natal Colorido para a sua casa. Quando terminar, imprima de novo e invente outras cores.',
     bookClosingTitle: 'Feliz Natal!',
-    bookCoverBadge: 'Para crianças de 2 a 8 anos',
     bookCoverBonus: 'Com calendário do Advento, certificado e ideias de cores',
     bookCoverTitleFirstLine: 'Natal',
     bookCoverTitleSecondLine: 'Colorido',
@@ -405,12 +397,8 @@ export const bookCopy = {
     bookHowToBonusNumbers:
       'Pinte por número no papel, no celular ou no tablet: veja a próxima página.',
     bookHowToBonusTitle: 'Bônus',
-    bookHowToLevelDetailed: 'Detalhados: cenas para 5 a 8 anos.',
-    bookHowToLevelSimple: 'Simples: formas grandes, boas para 2 a 4 anos.',
     bookHowToLevelTitle: 'Escolha pelo nível',
     bookHowToPrintFit: 'Na janela de impressão, escolha "Ajustar à página".',
-    bookHowToPrintPaper:
-      'Sulfite comum serve para lápis de cor e giz de cera. Para canetinha ou guache, use papel de 120 g ou mais.',
     bookHowToPrintRepeat: 'Imprima só as páginas escolhidas, quantas vezes quiser.',
     bookHowToPrintSheet: 'Use folha A4, na vertical.',
     bookHowToPrintTitle: 'Para imprimir',
@@ -484,7 +472,6 @@ export const bookCopy = {
     crispimMailName: 'Correio do Crispim',
     crispimMailPrintColor:
       'A cartinha e os cartões para pintar saem bem em preto e branco. As outras páginas ficam lindas em cores.',
-    crispimMailPrintPaper: 'Papel de 180 g deixa tudo mais firme. Sulfite comum também serve.',
     crispimMailReplyClosing: 'Com carinho,',
     crispimMailReplyFriends: 'A Rubi me contou que você adora',
     crispimMailReplyGoodDeed: 'Eu vi que este ano você',
@@ -499,7 +486,6 @@ export const bookCopy = {
     crispimMailUseLetter: 'Deixe a cartinha perto da árvore para o Crispim buscar.',
     crispimMailUseReply: 'Na véspera, troque a cartinha pela resposta e pelo certificado.',
     crispimMailUseTitle: 'Como usar',
-    numberedBookBadge: 'Ideal a partir de 4 anos',
     numberedBookExample:
       'No fim, o desenho fica como este. As últimas páginas mostram todos os desenhos pintados, para conferir. Se a impressora for preto e branco, use o nome da cor que aparece embaixo de cada número.',
     numberedBookHelp: 'Imprima em folha A4, na vertical, com a opção "Ajustar à página".',
@@ -508,14 +494,16 @@ export const bookCopy = {
       'Áreas sem número são livres: pinte com a cor que quiser ou deixe em branco.',
     numberedBookStepLegend: 'No pé da página, cada número mostra uma cor e o nome dela.',
     numberedBookStepNumbers: 'Cada área do desenho tem um número.',
-    numberedBookStepOrder:
-      'Pinte todas as áreas do número 1 com a cor 1, depois as do 2, e assim por diante.',
     numberedBookTitle: 'Natal Colorido: pinte por número',
     numberedBookTitleFirstLine: 'Pinte por',
     numberedBookTitleSecondLine: 'número',
     sampleWatermark: 'AMOSTRA',
   },
 } as const;
+
+export function ageNote(minimumAge: number, maximumAge: number): string {
+  return `Para crianças de ${ageRange(minimumAge, maximumAge)}`;
+}
 
 export function bookClosingHelp(email: string): string {
   return `Dúvidas ou problemas com o arquivo: ${email}`;
@@ -531,6 +519,18 @@ export function bookHelp(email: string): string {
 
 export function bookHowToIntro(drawingCount: number): string {
   return `${countForm(drawingCount, 'É', 'São')} ${countedText(drawingCount, 'desenho', 'desenhos')} para pintar do jeito que os pequenos quiserem. Escolha um, imprima e pinte. Pode imprimir de novo sempre que quiser.`;
+}
+
+export function bookHowToLevelDetailed(minimumAge: number, maximumAge: number): string {
+  return `Detalhados: cenas para ${ageRange(minimumAge, maximumAge)}.`;
+}
+
+export function bookHowToLevelSimple(minimumAge: number, maximumAge: number): string {
+  return `Simples: formas grandes, boas para ${ageRange(minimumAge, maximumAge)}.`;
+}
+
+export function bookHowToPrintPaper(paperWeightInGrams: number): string {
+  return `Sulfite comum serve para lápis de cor e giz de cera. Para canetinha ou guache, use papel de ${groupedNumber(paperWeightInGrams)} g ou mais.`;
 }
 
 export function coverLead(drawingCount: number): string {
@@ -553,6 +553,10 @@ export function crispimMailLetterAge(age: string): string {
   return `Tenho ${age} anos.`;
 }
 
+export function crispimMailPrintPaper(paperWeightInGrams: number): string {
+  return `Papel de ${groupedNumber(paperWeightInGrams)} g deixa tudo mais firme. Sulfite comum também serve.`;
+}
+
 export function crispimMailReplyGreeting(name: string): string {
   return `Olá, ${name}!`;
 }
@@ -565,8 +569,24 @@ export function exitOfferTitle(drawingCount: number): string {
   return `${countedText(drawingCount, 'desenho', 'desenhos')} para pintar também na tela`;
 }
 
+export function faqAgeAnswer(minimumAge: number, maximumAge: number): string {
+  return `De ${ageRange(minimumAge, maximumAge)}. Os desenhos simples, com uma estrela, têm formas grandes para os pequenos. Os detalhados, com duas estrelas, trazem cenas para os maiores.`;
+}
+
 export function faqContentsAnswer(drawingCount: number): string {
   return `${countForm(drawingCount, 'É', 'São')} ${countedText(drawingCount, 'desenho', 'desenhos')} só com o contorno, ${countForm(drawingCount, 'pronto', 'prontos')} para pintar em qualquer ordem. O livro também traz um calendário do Advento, um certificado de artista e todos os desenhos já pintados, como ideias de cores. De bônus, vem a versão pinte por número.`;
+}
+
+export function faqGuaranteeAnswer(dayCount: number): string {
+  return `Você tem ${countedText(dayCount, 'dia', 'dias')} para pedir o dinheiro de volta, e basta um e-mail.`;
+}
+
+export function faqPriceUntil(lastDayNumber: number): string {
+  return `até ${groupedNumber(lastDayNumber)} de dezembro. A partir do dia ${groupedNumber(lastDayNumber + 1)},`;
+}
+
+export function faqPrintAnswer(paperWeightInGrams: number): string {
+  return `Em qualquer impressora, em folha A4. Imprima quantas vezes quiser e só as páginas escolhidas. ${bookHowToPrintPaper(paperWeightInGrams)}`;
 }
 
 export function footerSignature(year: number): string {
@@ -585,12 +605,20 @@ export function gameDoneSummary(minuteCount: number): string {
   return `Sua obra de arte ficou pronta em ${countedText(minuteCount, 'minuto', 'minutos')}.`;
 }
 
+export function gamePreviewText(minimumAge: number): string {
+  return `Um jogo para pintar no celular ou no tablet, com a mesma turma do livro. ${minimumAgeNote(minimumAge)}.`;
+}
+
 export function gameProgressText(percent: number): string {
   return `${String(percent)}% pintado`;
 }
 
 export function gameToastWrongColor(colorNumber: number): string {
   return `Aqui é a cor ${String(colorNumber)}`;
+}
+
+export function guaranteeNote(dayCount: number): string {
+  return `Garantia de ${countedText(dayCount, 'dia', 'dias')} com devolução do seu dinheiro.`;
 }
 
 export function heroTitle(drawingCount: number): string {
@@ -601,12 +629,36 @@ export function includedPages(drawingCount: number): string {
   return `${countedText(drawingCount, 'desenho', 'desenhos')} de Natal, ${countForm(drawingCount, 'simples ou detalhado', 'simples e detalhados')}`;
 }
 
+export function minimumAgeNote(minimumAge: number): string {
+  return `Ideal a partir de ${countedText(minimumAge, 'ano', 'anos')}`;
+}
+
 export function numberedBookLead(drawingCount: number): string {
   return `${countForm(drawingCount, 'O mesmo', 'Os mesmos')} ${countedText(drawingCount, 'desenho', 'desenhos')}, com um número em cada área e a cor certa no pé da página`;
 }
 
+export function numberedBookStepOrder(firstNumber: number): string {
+  return `Pinte todas as áreas do número ${groupedNumber(firstNumber)} com a cor ${groupedNumber(firstNumber)}, depois as do ${groupedNumber(firstNumber + 1)}, e assim por diante.`;
+}
+
+export function paymentSummary(guaranteeDayCount: number): string {
+  return `Pix ou cartão · Garantia de ${countedText(guaranteeDayCount, 'dia', 'dias')}`;
+}
+
+export function priceNote(lastDayNumber: number): string {
+  return `até ${groupedNumber(lastDayNumber)} de dezembro`;
+}
+
+export function priceNoteLastDays(lastDayNumber: number): string {
+  return `só ${priceNote(lastDayNumber)}`;
+}
+
 export function pricePerPage(price: string): string {
   return `(${price} por desenho)`;
+}
+
+export function privacyUpdated(date: Date): string {
+  return `Atualizada em ${longDates.format(date)}.`;
 }
 
 export function sampleNote(sampleCount: number, drawingCount: number): string {
@@ -627,4 +679,8 @@ export function viewSlide(label: string): string {
 
 export function zoomPageLabel(title: string): string {
   return `Ampliar ${title}`;
+}
+
+function ageRange(minimumAge: number, maximumAge: number): string {
+  return `${groupedNumber(minimumAge)} a ${countedText(maximumAge, 'ano', 'anos')}`;
 }

@@ -12,7 +12,7 @@ import { ButtonWidth } from '#source/button-width';
 import { checkoutLink } from '#source/checkout-link';
 import { CheckoutLocation } from '#source/checkout-location';
 import { copy, sampleNote, samplesMoreCount } from '#source/copy';
-import { ebook, samplePages } from '#source/ebook';
+import { samplePages } from '#source/ebook';
 import { DrawingLevel, gameDrawings } from '#source/game-drawings';
 import { PageShape } from '#source/page-shape';
 import {
@@ -23,7 +23,6 @@ import {
 import { BuyButtonElement } from '#source/buy-button-element';
 import { BuyButtonPlacement } from '#source/buy-button-placement';
 
-const drawingCount = ebook.drawingCount;
 const levelLabels = {
   [DrawingLevel.DETAILED]: copy.text.drawingLevelDetailed,
   [DrawingLevel.SIMPLE]: copy.text.drawingLevelSimple,
@@ -98,7 +97,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
           >
             <div class="previews-sample-more-body">
               <p class="previews-sample-more-count">
-                {samplesMoreCount(drawingCount - samplePages.length)}
+                {samplesMoreCount(gameDrawings.length - samplePages.length)}
               </p>
               <p class="previews-sample-more-text">
                 {copy.text.samplesMoreText}
@@ -118,7 +117,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
         </li>
       </ul>
       <p class="previews-sample-note">
-        {sampleNote(samplePages.length, drawingCount)}
+        {sampleNote(samplePages.length, gameDrawings.length)}
       </p>
     </div>
   </div>
