@@ -20,13 +20,13 @@
   "gift": {
     "command": "npm run book:gift",
     "files": ["book/out/correio-do-crispim-cartao.png", "book/out/correio-do-crispim.pdf"],
-    "inputDigest": "897c528f4051e77cb69c5ba3756fb221f9f5c3f3e1bccc2f10160fabe63f618d",
+    "inputDigest": "a3943877f32917bea003f1f87f58dabf07f6b640fbbc8370792d18d6f8edd362",
     "outputDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "video": {
     "command": "npm run record:video",
     "files": ["public/videos/game-preview.mp4", "src/assets/videos/game-preview-poster.jpg"],
-    "inputDigest": "3bb16ca48786d7f9417f7c24ba2e16e7f0a18bed2838a1c3ec775e4fab85d2ed",
+    "inputDigest": "3b5352ceec3460916a74c1b781fbd40b65c4fe7de246b5c2a7d52b7088d04fd3",
     "outputDigest": "398968761bca2fe840ab2b89d7eb8d3e1c559682fb9b4d2672abb5a6a1874088"
   }
 }
