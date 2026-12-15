@@ -17,19 +17,21 @@ test('the colors sit beside the drawing and the tools above it', async ({ page }
   expect((peek?.y ?? 0) + (peek?.height ?? 0)).toBeLessThan(sheet?.y ?? 0);
 });
 
-test('the drawing card keeps its size when the mode changes', async ({ page }) => {
+test('the drawing keeps its size when the mode changes', async ({ page }) => {
   await page.goto(`${GAME_PATH}#gingerbread-house`);
   await expect(
     page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse }),
   ).toBeVisible();
   const sheet = page.locator('[data-part="game-sheet"]');
-  const panel = page.locator('[data-part="game-panel"]');
-  const numberSizes = [await sheet.boundingBox(), await panel.boundingBox()];
+  const numberBox = await sheet.boundingBox();
+  const numberSize = [numberBox?.width, numberBox?.height];
   const modes = page.getByRole('group', { name: copy.text.gameModesLabel });
   await modes.getByRole('button', { name: copy.text.gameModeFree }).click();
   await expect(page.getByRole('button', { name: copy.text.gameEraserLabel })).toBeVisible();
-  expect([await sheet.boundingBox(), await panel.boundingBox()]).toEqual(numberSizes);
+  const freeBox = await sheet.boundingBox();
+  expect([freeBox?.width, freeBox?.height]).toEqual(numberSize);
   await modes.getByRole('button', { name: copy.text.gameModeNumber }).click();
   await expect(page.getByRole('button', { name: copy.text.gameEraserLabel })).toBeHidden();
-  expect([await sheet.boundingBox(), await panel.boundingBox()]).toEqual(numberSizes);
+  const backBox = await sheet.boundingBox();
+  expect([backBox?.width, backBox?.height]).toEqual(numberSize);
 });

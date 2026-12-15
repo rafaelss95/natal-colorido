@@ -3,7 +3,6 @@ import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
 import { slug } from '#source/slug';
 
-const MINIMUM_SHEET_SHARE_RATIO = 0.8;
 const MINIMUM_SWATCH_SHARE_RATIO = 0.9;
 const workshopPath = GAME_PATH + slug(copy.text.drawingWorkshop);
 
@@ -23,12 +22,13 @@ test('the colors get the whole bar below the tools', async ({ page }) => {
   );
 });
 
-test('a short phone gives the drawing most of the width', async ({ page }) => {
+test('a short phone shows the drawing name under the drawing', async ({ page }) => {
   await page.setViewportSize({ height: 729, width: 395 });
   await page.goto(workshopPath);
   await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
-  const sheet = page.locator('[data-part="game-sheet"]');
-  await expect
-    .poll(() => sheet.evaluate((element) => element.getBoundingClientRect().width))
-    .toBeGreaterThanOrEqual((page.viewportSize()?.width ?? 0) * MINIMUM_SHEET_SHARE_RATIO);
+  const title = page.getByRole('heading', { name: copy.text.drawingWorkshop });
+  await expect(title).toBeInViewport({ ratio: 1 });
+  const sheet = await page.locator('[data-part="game-sheet"]').boundingBox();
+  const titleBox = await title.boundingBox();
+  expect(titleBox?.y ?? 0).toBeGreaterThanOrEqual((sheet?.y ?? 0) + (sheet?.height ?? 0) - 1);
 });

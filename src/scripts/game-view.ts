@@ -11,6 +11,7 @@ enum GestureKind {
 const BAR_SPACE_IN_PIXELS = 64;
 const HALF_NUMBER = 0.5;
 const BUTTON_ZOOM_FACTOR_NUMBER = 1.5;
+const CAPTION_HEIGHT_IN_PIXELS = 40;
 const CARD_TOOLBAR_HEIGHT_IN_PIXELS = 56;
 const GLIDE_DURATION_IN_MILLISECONDS = 320;
 const MAXIMUM_FIT_PASS_COUNT = 3;
@@ -24,8 +25,6 @@ const MINIMUM_SWATCH_DOT_IN_PIXELS = 32;
 const SWATCH_RAIL_PADDING_IN_PIXELS = 20;
 const SWATCH_ROOM_IN_PIXELS = 12;
 const SIDE_SPACE_IN_PIXELS = 200;
-const TITLE_GAP_IN_PIXELS = 8;
-const TITLE_SPACE_IN_PIXELS = 40;
 const WHEEL_ZOOM_FACTOR_NUMBER = 1.15;
 const reducedMotionPreference = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 const painting = requiredElement<HTMLElement>('[data-part="game-painting"]');
@@ -34,7 +33,6 @@ const numberSwatches = requiredElement<HTMLElement>('[data-part="game-number-swa
 const freeSwatches = requiredElement<HTMLElement>('[data-part="game-free-swatches"]');
 const stage = requiredElement<HTMLElement>('[data-part="game-stage"]');
 const sheet = requiredElement<HTMLElement>('[data-part="game-sheet"]');
-const title = requiredElement<HTMLElement>('[data-part="game-title"]');
 const toolbar = requiredElement<HTMLElement>('[data-part="game-toolbar"]');
 const fitButton = requiredElement<HTMLButtonElement>('[data-part="game-zoom-fit"]');
 const zoomOutButton = requiredElement<HTMLButtonElement>('[data-part="game-zoom-out"]');
@@ -70,49 +68,41 @@ function placeSheet(cardRatio: number, railWidth: number): void {
   const width = stage.clientWidth;
   const height = stage.clientHeight;
   const toolbarHeight = CARD_TOOLBAR_HEIGHT_IN_PIXELS * layoutRatio('--card-toolbar-ratio', 1);
+  const captionHeight = CAPTION_HEIGHT_IN_PIXELS * layoutRatio('--caption-ratio', 0);
   const sideToolbarWidth = toolbar.offsetWidth * layoutRatio('--side-toolbar-ratio', 0);
   const sideWidth = railWidth + sideToolbarWidth;
   const barRatio = layoutRatio('--bar-room-ratio', 1);
-  const hasTitleRow = barRatio > 0 && cardRatio === 0;
-  const looseSpace =
-    barRatio > 0 && cardRatio > 0 ? SHEET_PADDING_IN_PIXELS : SHEET_PADDING_IN_PIXELS * HALF_NUMBER;
-  const widthRoom =
-    (width - SHEET_PADDING_IN_PIXELS - SHEET_PADDING_IN_PIXELS - sideWidth) * PAGE_RATIO_NUMBER;
-  const room = (top: number, bottomSpace: number): number =>
-    Math.min(height - top - toolbarHeight - bottomSpace, widthRoom);
+  const bottomSpace =
+    captionHeight +
+    (barRatio > 0 && cardRatio > 0
+      ? SHEET_PADDING_IN_PIXELS
+      : SHEET_PADDING_IN_PIXELS * HALF_NUMBER);
+  const room = (top: number): number =>
+    Math.min(
+      height - top - toolbarHeight - bottomSpace,
+      (width - SHEET_PADDING_IN_PIXELS - SHEET_PADDING_IN_PIXELS - sideWidth) * PAGE_RATIO_NUMBER,
+    );
   let top = SHEET_PADDING_IN_PIXELS * HALF_NUMBER;
-  let bottomSpace = hasTitleRow ? TITLE_SPACE_IN_PIXELS : looseSpace;
-  let sheetHeight = room(top, bottomSpace);
+  let sheetHeight = room(top);
   const sideSpace = (width - sideWidth - sheetHeight / PAGE_RATIO_NUMBER) * HALF_NUMBER;
   if (barRatio > 0 && (cardRatio > 0 || sideSpace < SIDE_SPACE_IN_PIXELS)) {
     top = BAR_SPACE_IN_PIXELS;
-    sheetHeight = room(top, bottomSpace);
+    sheetHeight = room(top);
   }
-  const canDropTitle = hasTitleRow && layoutRatio('--title-drop-ratio', 0) > 0;
-  const isCrowded = cardRatio > 0 ? toolbarHeight === 0 : canDropTitle && sheetHeight < widthRoom;
-  if (hasTitleRow && isCrowded) {
-    bottomSpace = looseSpace;
-    sheetHeight = room(top, bottomSpace);
-  }
-  title.toggleAttribute('data-crowded', isCrowded);
   const sheetWidth = sheetHeight / PAGE_RATIO_NUMBER;
   const free = height - top - toolbarHeight - bottomSpace - sheetHeight;
   fitted.height = sheetHeight;
   fitted.left = (width - sheetWidth - sideWidth) * HALF_NUMBER + railWidth;
   fitted.top = top + toolbarHeight + Math.max(0, free * HALF_NUMBER);
   fitted.width = sheetWidth;
+  painting.style.setProperty('--caption-height', pixels(captionHeight));
   painting.style.setProperty('--side-toolbar-width', pixels(sideToolbarWidth));
-  showFit(cardRatio, railWidth, toolbarHeight);
+  showFit(railWidth, toolbarHeight);
 }
 
-function showFit(cardRatio: number, railWidth: number, toolbarHeight: number): void {
+function showFit(railWidth: number, toolbarHeight: number): void {
   sheet.style.width = pixels(fitted.width);
   sheet.style.height = pixels(fitted.height);
-  if (cardRatio > 0) {
-    title.style.removeProperty('top');
-  } else {
-    title.style.top = pixels(fitted.top + fitted.height + TITLE_GAP_IN_PIXELS);
-  }
   painting.style.setProperty('--fit-height', pixels(fitted.height));
   painting.style.setProperty('--fit-left', pixels(fitted.left));
   painting.style.setProperty('--fit-top', pixels(fitted.top));
@@ -130,8 +120,8 @@ function sizeSwatches(railHeight: number): void {
   );
   const rowCount = Math.max(1, Math.floor(room / (dotSize + SWATCH_ROOM_IN_PIXELS)));
   const swatchGroups = [numberSwatches, freeSwatches] as const;
-  const columnCount = Math.max(1, Math.ceil(numberCount / rowCount));
   for (const swatches of swatchGroups) {
+    const columnCount = Math.max(1, Math.ceil(swatches.children.length / rowCount));
     const balancedRowCount = Math.max(1, Math.ceil(swatches.children.length / columnCount));
     swatches.style.setProperty('--swatch-row-count', String(balancedRowCount));
   }
@@ -175,7 +165,6 @@ function applyView(): void {
   sheet.style.transform = `translate(${pixels(view.left - fitted.left)}, ${pixels(view.top - fitted.top)}) scale(${String(view.scale)})`;
   showZoomedOutState(fitButton, copy.text.gameZoomFit);
   showZoomedOutState(zoomOutButton, copy.text.gameZoomOut);
-  title.toggleAttribute('data-away', view.scale > 1);
 }
 
 function showZoomedOutState(button: HTMLButtonElement, label: string): void {

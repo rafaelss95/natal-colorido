@@ -118,9 +118,10 @@ test('a drawing painted in free mode reopens in free mode and its card shows tha
 }) => {
   await page.goto(`${GAME_PATH}#village`);
   await expect(page.getByRole('heading', { name: copy.text.drawingVillage })).toBeVisible();
-  const [center] = await labelCenters(page);
   const freeMode = page.locator('[data-part="game-mode"][data-mode="free"]');
   await freeMode.click();
+  await expect(page.getByRole('button', { name: copy.text.gameEraserLabel })).toBeVisible();
+  const [center] = await labelCenters(page);
   await page.mouse.click(center?.left ?? 0, center?.top ?? 0);
   await page.goto(GAME_PATH);
   await page.reload();
@@ -142,8 +143,9 @@ test('a drawing painted in free mode reopens in free mode and its card shows tha
 test('covering every numbered part in free mode also finishes the drawing', async ({ page }) => {
   await page.goto(`${GAME_PATH}#snowman`);
   await expect(page.getByRole('heading', { name: copy.text.drawingSnowman })).toBeVisible();
-  const centers = await labelCenters(page);
   await page.locator('[data-part="game-mode"][data-mode="free"]').click();
+  await expect(page.getByRole('button', { name: copy.text.gameEraserLabel })).toBeVisible();
+  const centers = await labelCenters(page);
   for (const { left, top } of centers) {
     await page.mouse.click(left, top);
   }

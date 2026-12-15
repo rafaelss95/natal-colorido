@@ -413,7 +413,9 @@ type Props = { openTitle?: string | null };
     box-shadow:
       0 0 0 0.0625rem var(--line),
       0 1rem 2rem -1.25rem rgb(0 0 0 / 40%);
-    height: calc(var(--toolbar-height) + var(--fit-height));
+    height: calc(
+      var(--toolbar-height) + var(--fit-height) + var(--caption-height)
+    );
     left: calc(var(--fit-left) - var(--rail-width));
     position: absolute;
     top: calc(var(--fit-top) - var(--toolbar-height));
@@ -583,6 +585,10 @@ type Props = { openTitle?: string | null };
     display: flex;
     position: relative;
 
+    @media (--card-layout) {
+      border-bottom-left-radius: 1.125rem;
+    }
+
     @media (--phone-screen) {
       align-items: center;
       gap: 0.375rem;
@@ -592,7 +598,6 @@ type Props = { openTitle?: string | null };
     }
 
     @media (--rail-layout) {
-      border-bottom-left-radius: 1.125rem;
       border-right: 0.0625rem solid var(--line);
       height: 100%;
     }
@@ -655,10 +660,6 @@ type Props = { openTitle?: string | null };
 
     @media (--card-layout) {
       border-bottom-right-radius: 1.125rem;
-    }
-
-    @media (--stacked-layout) {
-      border-radius: 0 0 1.125rem 1.125rem;
     }
   }
 
@@ -733,17 +734,18 @@ type Props = { openTitle?: string | null };
     touch-action: none;
     user-select: none;
 
-    @media (--phone-screen) {
-      --title-drop-ratio: 1;
-    }
-
     @media (--rail-layout) {
       --card-layout-ratio: 1;
     }
 
     @media (--side-layout) {
+      --caption-ratio: 1;
       --card-toolbar-ratio: 0;
       --side-toolbar-ratio: 1;
+    }
+
+    @media (--stacked-layout) {
+      --caption-ratio: 1;
     }
 
     @media (--top-toolbar-layout) {
@@ -781,49 +783,46 @@ type Props = { openTitle?: string | null };
   .game-painting-stage-title {
     color: var(--book-ink);
     font-family: var(--font-festive);
+    font-size: 1rem;
     font-weight: 600;
-    line-height: 1.2;
     overflow: hidden;
     pointer-events: none;
     position: absolute;
     text-align: center;
-    transition: opacity 0.25s var(--ease-standard);
+    text-overflow: ellipsis;
+    white-space: nowrap;
 
     @media (--card-layout) {
-      align-items: center;
-      display: flex;
-      font-size: 1rem;
       height: var(--toolbar-height);
-      justify-content: center;
       left: calc(var(--fit-left) - var(--rail-width) + 13.375rem);
+      line-height: var(--toolbar-height);
       top: calc(var(--fit-top) - var(--toolbar-height));
       width: calc(var(--rail-width) + var(--fit-width) - 20rem);
     }
 
-    @media (--phone-screen) {
-      font-size: 1rem;
+    @media (--side-layout) {
+      border-top: 0.0625rem solid var(--line);
+      height: var(--caption-height);
+      left: calc(var(--fit-left) - var(--rail-width));
+      line-height: var(--caption-height);
+      padding-inline: 0.75rem;
+      top: calc(var(--fit-top) + var(--fit-height));
+      width: calc(
+        var(--rail-width) + var(--fit-width) + var(--side-toolbar-width)
+      );
     }
 
     @media (--stacked-layout) {
-      left: 1rem;
-      right: 1rem;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      border-top: 0.0625rem solid var(--line);
+      height: var(--caption-height);
+      left: calc(var(--fit-left) - var(--rail-width));
+      line-height: var(--caption-height);
+      padding-inline: 0.75rem;
+      top: calc(var(--fit-top) + var(--fit-height));
+      width: calc(
+        var(--rail-width) + var(--fit-width) + var(--side-toolbar-width)
+      );
     }
-
-    @media (--tablet-screen) and (--stacked-layout) {
-      font-size: 1.125rem;
-    }
-  }
-
-  .game-painting-stage-title[data-away]:not([data-crowded]) {
-    @media (--stacked-layout) {
-      opacity: 0;
-    }
-  }
-
-  .game-painting-stage-title[data-crowded] {
-    opacity: 0;
   }
 
   .game-painting-swatch {
