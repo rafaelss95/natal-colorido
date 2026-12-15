@@ -121,17 +121,38 @@ const {
     }
   }
 
+  .paper-card-full-bleed.paper-card-compact:not([data-part='offer-stage'])
+    .paper-card-caption {
+    font-size: 0.9rem;
+  }
+
   .paper-card-full-bleed:not(.paper-card-compact) .paper-card-caption {
-    padding-inline: 0.75rem;
+    @media (--phone-screen) {
+      padding-inline: 0.375rem;
+    }
+
+    @media (--tablet-screen) {
+      padding-inline: 0.75rem;
+    }
   }
 
   .paper-card-full-bleed:not(.paper-card-compact) .paper-card-details {
     padding-inline: 0.75rem;
   }
 
+  .paper-card-full-bleed:not(.paper-card-compact, [data-part='offer-stage'])
+    .paper-card-caption {
+    @media (--phone-screen) {
+      font-size: 0.8125rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 0.9rem;
+    }
+  }
+
   .paper-card-full-bleed:not([data-part='offer-stage']) .paper-card-caption {
     border-top: 0.0625rem solid var(--line);
-    font-size: 0.9rem;
   }
 
   .paper-card-inset {
