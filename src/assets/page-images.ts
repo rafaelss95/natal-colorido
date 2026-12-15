@@ -1,12 +1,12 @@
 import type { ImageMetadata } from 'astro';
-import cocoaColor from '#assets/pages/cocoa-color.webp';
-import crispimColor from '#assets/pages/crispim-color.webp';
-import ornamentColor from '#assets/pages/ornament-color.webp';
-import rubiLine from '#assets/pages/rubi.webp';
-import snowmanColor from '#assets/pages/snowman-color.webp';
-import snowmanLine from '#assets/pages/snowman.webp';
-import treeColor from '#assets/pages/tree-color.webp';
-import wreathLine from '#assets/pages/wreath.webp';
+import cocoaTableColor from '#assets/pages/cocoa-table-color.webp';
+import frontDoorLine from '#assets/pages/front-door.webp';
+import livingRoomColor from '#assets/pages/living-room-color.webp';
+import ornamentsColor from '#assets/pages/ornaments-color.webp';
+import reindeerForestLine from '#assets/pages/reindeer-forest.webp';
+import snowmanFamilyColor from '#assets/pages/snowman-family-color.webp';
+import villageLine from '#assets/pages/village.webp';
+import workshopColor from '#assets/pages/workshop-color.webp';
 import adventSample from '#assets/samples/advent.webp';
 import certificateSample from '#assets/samples/certificate.webp';
 import colorIdeasSample from '#assets/samples/color-ideas.webp';
@@ -20,7 +20,7 @@ import treeFriendsColorSample from '#assets/samples/tree-friends-color.webp';
 import treeFriendsLineSample from '#assets/samples/tree-friends.webp';
 import { BookPage, PageImage, SamplePage } from '#source/ebook';
 
-export { default as offerDrawingImage } from '#assets/samples/nutcracker.webp';
+export { default as offerDrawingImage } from '#assets/samples/cabin-night.webp';
 
 export const bookPageImages: Readonly<Record<BookPage, ImageMetadata>> = {
   [BookPage.ADVENT]: adventSample,
@@ -30,14 +30,14 @@ export const bookPageImages: Readonly<Record<BookPage, ImageMetadata>> = {
   [BookPage.NUMBERED]: numberedSample,
 };
 export const pageImages: Readonly<Record<PageImage, ImageMetadata>> = {
-  [PageImage.COCOA_COLOR]: cocoaColor,
-  [PageImage.CRISPIM_COLOR]: crispimColor,
-  [PageImage.ORNAMENT_COLOR]: ornamentColor,
-  [PageImage.RUBI_LINE]: rubiLine,
-  [PageImage.SNOWMAN_COLOR]: snowmanColor,
-  [PageImage.SNOWMAN_LINE]: snowmanLine,
-  [PageImage.TREE_COLOR]: treeColor,
-  [PageImage.WREATH_LINE]: wreathLine,
+  [PageImage.COCOA_TABLE_COLOR]: cocoaTableColor,
+  [PageImage.FRONT_DOOR_LINE]: frontDoorLine,
+  [PageImage.LIVING_ROOM_COLOR]: livingRoomColor,
+  [PageImage.ORNAMENTS_COLOR]: ornamentsColor,
+  [PageImage.REINDEER_FOREST_LINE]: reindeerForestLine,
+  [PageImage.SNOWMAN_FAMILY_COLOR]: snowmanFamilyColor,
+  [PageImage.VILLAGE_LINE]: villageLine,
+  [PageImage.WORKSHOP_COLOR]: workshopColor,
 };
 export const sampleImages: Readonly<Record<SamplePage, PageImageSet>> = {
   [SamplePage.GINGERBREAD_HOUSE]: {

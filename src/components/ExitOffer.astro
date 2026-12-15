@@ -9,10 +9,11 @@ import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
 import { ButtonVariant } from '#source/button-variant';
 import { copy, formatCopyText } from '#source/copy';
 import { DialogSize } from '#source/dialog-size';
-import { gameDrawings } from '#source/game-drawings';
+import { DrawingLevel, gameDrawings } from '#source/game-drawings';
 
 const SHOWN_DRAWING_COUNT = 12;
 const shownDrawings = gameDrawings
+  .filter(({ level }) => level === DrawingLevel.DETAILED)
   .slice(0, SHOWN_DRAWING_COUNT)
   .map(({ id }) => gameFiles(id).thumb);
 const title = formatCopyText(copy.text.exitOfferTitle, {
@@ -88,7 +89,7 @@ const title = formatCopyText(copy.text.exitOfferTitle, {
     flex-grow: 1;
     gap: 2rem;
     justify-content: center;
-    padding: 2rem 2.5rem 2rem 1.5rem;
+    padding: 2.75rem 2.5rem 2.5rem 1.5rem;
   }
 
   .exit-offer-description {

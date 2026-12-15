@@ -15,21 +15,21 @@ export enum BookPage {
 }
 
 export enum PageImage {
-  COCOA_COLOR = 'cocoa-color',
-  CRISPIM_COLOR = 'crispim-color',
-  ORNAMENT_COLOR = 'ornament-color',
-  RUBI_LINE = 'rubi',
-  SNOWMAN_COLOR = 'snowman-color',
-  SNOWMAN_LINE = 'snowman',
-  TREE_COLOR = 'tree-color',
-  WREATH_LINE = 'wreath',
+  COCOA_TABLE_COLOR = 'cocoa-table-color',
+  FRONT_DOOR_LINE = 'front-door',
+  LIVING_ROOM_COLOR = 'living-room-color',
+  ORNAMENTS_COLOR = 'ornaments-color',
+  REINDEER_FOREST_LINE = 'reindeer-forest',
+  SNOWMAN_FAMILY_COLOR = 'snowman-family-color',
+  VILLAGE_LINE = 'village',
+  WORKSHOP_COLOR = 'workshop-color',
 }
 
 const BOOK_DRAWING_COUNT = 48;
 const OFFER_PRICE_PERCENT = 50.07;
 const PERCENT_COUNT = 100;
 const REGULAR_PRICE_IN_CENTS = 2990;
-export const OFFER_DRAWING = 'nutcracker';
+export const OFFER_DRAWING = 'cabin-night';
 export const samplePages = [
   { image: SamplePage.SLEIGH, title: copy.text.pageSleigh },
   { image: SamplePage.GINGERBREAD_HOUSE, title: copy.text.pageGingerbreadHouse },
