@@ -8,6 +8,7 @@ import PageScrollIndicator from '#components/PageScrollIndicator.astro';
 import SkipLink from '#components/SkipLink.astro';
 import StoreNavigation from '#components/StoreNavigation.astro';
 import BaseLayout from '#layouts/BaseLayout.astro';
+import { CHECKOUT_URL } from '#source/checkout-link';
 import { CookieBannerPlacement } from '#source/cookie-banner-placement';
 import { copy } from '#source/copy';
 import { inlineScripts, scriptHash } from '#source/inline-scripts';
@@ -98,7 +99,12 @@ const productData = isHome
   <Header logoHref="/">
     <StoreNavigation />
   </Header>
-  <div class="page-scroller store-layout-scroller" data-part="scroll-root">
+  <div
+    class="page-scroller store-layout-scroller"
+    data-checkout-origin={isHome ? new URL(CHECKOUT_URL).origin : null}
+    data-part="scroll-root"
+    data-store-origin={isHome ? productionUrl(siteAddress) : null}
+  >
     <PageScrollIndicator />
     <main id="content" tabindex="-1">
       <slot />

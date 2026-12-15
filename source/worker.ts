@@ -27,7 +27,7 @@ export function missingFileResponse(requestUrl: string): Response {
 
 function route(request: Request, environment?: PurchaseEnvironment): Response | Promise<Response> {
   const { pathname } = new URL(request.url);
-  if (environment && (pathname === '/ads/kiwify' || pathname === '/ads/click')) {
+  if (environment && (pathname === '/ads/click' || pathname === '/ads/kiwify')) {
     return purchase(request, environment);
   }
   return missingFileResponse(request.url);

@@ -1,10 +1,7 @@
 async function registerClick(): Promise<void> {
   const oppref = new URLSearchParams(globalThis.location.search).get('oppref');
-  if (
-    !document.querySelector('[data-part="store"]') ||
-    !oppref ||
-    globalThis.location.hostname !== 'natalcolorido.com.br'
-  ) {
+  const store = document.querySelector<HTMLElement>('[data-part="scroll-root"]');
+  if (!oppref || globalThis.location.origin !== store?.dataset.storeOrigin) {
     return;
   }
   const response = await fetch('/ads/click', {
@@ -22,7 +19,7 @@ async function registerClick(): Promise<void> {
   }
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-part="buy-button"]')) {
     const target = new URL(link.href);
-    if (target.origin !== 'https://pay.kiwify.com.br') {
+    if (target.origin !== store.dataset.checkoutOrigin) {
       continue;
     }
     target.searchParams.set('sck', sck);

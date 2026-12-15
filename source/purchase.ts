@@ -1,6 +1,8 @@
 import { CHECKOUT_URL } from '#source/checkout-link';
+import { siteAddress } from '#source/site-address';
+import { productionUrl } from '#source/site-url';
 
-const origin = 'https://natalcolorido.com.br';
+const origin = productionUrl(siteAddress);
 const productId = '88c4d930-f673-11f1-9e79-3786c508b002';
 const address = 'https://bzr.openai.com/v1/events?pid=UwhvHNs7quitZA5JM36CUr';
 const retentionInSeconds = 2_592_000;
@@ -62,11 +64,10 @@ async function verify(body: ArrayBuffer, signature: string, token: string): Prom
 
 async function forward(order: Order, environment: PurchaseEnvironment): Promise<Response> {
   const reference = order.TrackingParameters?.sck;
+  const amount = order.Commissions?.charge_amount;
   if (typeof reference !== 'string' || !/^[0-9a-f]{32}$/u.test(reference)) {
     return reply(Status.OK);
-  }
-  const amount = order.Commissions?.charge_amount;
-  if (
+  } else if (
     !order.order_id ||
     !Number.isSafeInteger(amount) ||
     amount <= 0 ||
@@ -114,11 +115,9 @@ export async function purchase(
   const url = new URL(request.url);
   if (request.method !== 'POST') {
     return reply(Status.METHOD);
-  }
-  if (!environment?.CLICKS || !environment.KIWIFY_TOKEN || !environment.ADS_KEY) {
+  } else if (!environment.CLICKS || !environment.KIWIFY_TOKEN || !environment.ADS_KEY) {
     return reply(Status.BUSY);
-  }
-  if (url.pathname === '/ads/click') {
+  } else if (url.pathname === '/ads/click') {
     return saveClick(request, environment);
   }
   const body = await request.arrayBuffer();

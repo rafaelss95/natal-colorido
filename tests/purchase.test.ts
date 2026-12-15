@@ -1,8 +1,10 @@
 import { createHmac } from 'node:crypto';
 import { expect, test, vi } from 'vitest';
 import { purchase } from '#source/purchase';
+import { siteAddress } from '#source/site-address';
+import { productionUrl } from '#source/site-url';
 
-const shop = 'https://natalcolorido.com.br';
+const shop = productionUrl(siteAddress);
 const token = 'synthetic';
 const amount = 1497;
 const productId = '88c4d930-f673-11f1-9e79-3786c508b002';
