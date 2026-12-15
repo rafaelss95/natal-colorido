@@ -21,12 +21,7 @@ import { phaseTexts } from '#source/price-phase';
 import { PriceSize } from '#source/price-size';
 import { BuyButtonEffect } from '#source/buy-button-effect';
 import { CheckoutLocation } from '#source/checkout-location';
-import {
-  BOOK_MAXIMUM_AGE_IN_YEARS,
-  BOOK_MINIMUM_AGE_IN_YEARS,
-  DRAWING_COUNT,
-  GUARANTEE_IN_DAYS,
-} from '#source/store-numbers';
+import { storeNumbers } from '#source/store-numbers';
 
 const SNOWFLAKE_COUNT = 22;
 const stripImages = [
@@ -54,10 +49,13 @@ const checkoutLocation = CheckoutLocation.HERO;
     <div class="hero-copy">
       <div class="hero-text">
         <p class="hero-age">
-          {ageNote(BOOK_MINIMUM_AGE_IN_YEARS, BOOK_MAXIMUM_AGE_IN_YEARS)}
+          {ageNote(
+            storeNumbers.agesInYears.book.minimum,
+            storeNumbers.agesInYears.book.maximum,
+          )}
         </p>
         <h1 class="hero-title">
-          {heroTitle(DRAWING_COUNT)}{' '}
+          {heroTitle(storeNumbers.drawingCount)}{' '}
           <span class="hero-accent">{copy.text.heroTitleAccent}</span>
         </h1>
         <div aria-hidden="true" class="hero-strip" data-part="hero-strip">
@@ -95,7 +93,7 @@ const checkoutLocation = CheckoutLocation.HERO;
             width={ButtonWidth.FULL_ON_PHONE}
           />
         </div>
-        <p class="hero-trust">{paymentSummary(GUARANTEE_IN_DAYS)}</p>
+        <p class="hero-trust">{paymentSummary(storeNumbers.guaranteeInDays)}</p>
       </div>
     </div>
     <div class="hero-visual">

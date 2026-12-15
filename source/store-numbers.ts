@@ -1,12 +1,29 @@
-export const BOOK_MAXIMUM_AGE_IN_YEARS = 8;
-export const BOOK_MINIMUM_AGE_IN_YEARS = 2;
-export const DETAILED_DRAWING_MINIMUM_AGE_IN_YEARS = 5;
-export const DRAWING_COUNT = 48;
-export const FIRST_COLOR_NUMBER = 1;
-export const GUARANTEE_IN_DAYS = 7;
-export const OFFER_LAST_DAY_NUMBER = 24;
-export const PAINT_BY_NUMBER_MINIMUM_AGE_IN_YEARS = 4;
-export const PAINT_PAPER_WEIGHT_IN_GRAMS = 120;
-export const PRIVACY_POLICY_UPDATE_DATE = new Date('2026-12-13T12:00:00-03:00');
-export const SIMPLE_DRAWING_MAXIMUM_AGE_IN_YEARS = 4;
-export const STURDY_PAPER_WEIGHT_IN_GRAMS = 180;
+const DRAWING_COUNT = 48;
+const OFFER_PRICE_PERCENT = 50.07;
+const PERCENT_COUNT = 100;
+const REGULAR_PRICE_IN_CENTS = 2990;
+const offerPriceInCents = Math.round(
+  (REGULAR_PRICE_IN_CENTS * OFFER_PRICE_PERCENT) / PERCENT_COUNT,
+);
+
+export const storeNumbers = {
+  agesInYears: {
+    book: { maximum: 8, minimum: 2 },
+    detailedDrawingMinimum: 5,
+    paintByNumberMinimum: 4,
+    simpleDrawingMaximum: 4,
+  },
+  discountPercent: Math.round((1 - offerPriceInCents / REGULAR_PRICE_IN_CENTS) * PERCENT_COUNT),
+  drawingCount: DRAWING_COUNT,
+  firstColorNumber: 1,
+  guaranteeInDays: 7,
+  offerLastDayNumber: 24,
+  paperWeightsInGrams: { paint: 120, sturdy: 180 },
+  pricesInCents: {
+    offer: offerPriceInCents,
+    offerPerDrawing: Math.round(offerPriceInCents / DRAWING_COUNT),
+    regular: REGULAR_PRICE_IN_CENTS,
+    regularPerDrawing: Math.round(REGULAR_PRICE_IN_CENTS / DRAWING_COUNT),
+  },
+  privacyPolicyUpdateDate: new Date('2026-12-13T12:00:00-03:00'),
+} as const;

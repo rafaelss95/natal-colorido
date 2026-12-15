@@ -1,6 +1,6 @@
 import { copy } from '#source/copy';
-import { ebook } from '#source/ebook';
 import { PricePhase, offerLastDayText, pricePhaseOn } from '#source/price-phase';
+import { storeNumbers } from '#source/store-numbers';
 
 const CENTS_PER_REAL_COUNT = 100;
 const PRICE_DECIMAL_PLACES_COUNT = 2;
@@ -8,7 +8,9 @@ const RETURN_WINDOW_DAYS_COUNT = 7;
 
 export function productStructuredData({ imageUrl, now, pageUrl }: ProductPage): string {
   const isOffer = pricePhaseOn(now) !== PricePhase.REGULAR;
-  const priceInCents = isOffer ? ebook.offerPriceInCents : ebook.regularPriceInCents;
+  const priceInCents = isOffer
+    ? storeNumbers.pricesInCents.offer
+    : storeNumbers.pricesInCents.regular;
   const product = {
     '@context': 'https://schema.org',
     '@type': 'Product',

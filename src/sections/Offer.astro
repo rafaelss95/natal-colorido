@@ -30,12 +30,12 @@ import { Image } from 'astro:assets';
 import { BuyButtonEffect } from '#source/buy-button-effect';
 import { BuyButtonPlacement } from '#source/buy-button-placement';
 import { PaperCardSurface } from '#source/paper-card-surface';
-import { DRAWING_COUNT } from '#source/store-numbers';
+import { storeNumbers } from '#source/store-numbers';
 
 const includedItems = [
   {
     icon: BookOpenIcon,
-    label: includedPages(DRAWING_COUNT),
+    label: includedPages(storeNumbers.drawingCount),
     purpose: copy.text.includedPagesPurpose,
     tag: IncludedTag.INCLUDED,
   },

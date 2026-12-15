@@ -10,12 +10,7 @@ import {
   crispimMailContentsColoringCards,
   crispimMailContentsTags,
 } from '#source/copy';
-import {
-  BOOK_MAXIMUM_AGE_IN_YEARS,
-  BOOK_MINIMUM_AGE_IN_YEARS,
-  DETAILED_DRAWING_MINIMUM_AGE_IN_YEARS,
-  SIMPLE_DRAWING_MAXIMUM_AGE_IN_YEARS,
-} from '#source/store-numbers';
+import { storeNumbers } from '#source/store-numbers';
 
 const INTRO_CARD_COUNT = 4;
 const LEVEL_STAR_COUNT = 3;
@@ -56,12 +51,18 @@ test('tells the two card levels apart with the stars of the book', () => {
   expect(html.match(/class="level-star"/gu)).toHaveLength(LEVEL_STAR_COUNT);
   expect(html).toContain(
     escapeHtml(
-      bookHowToLevelSimple(BOOK_MINIMUM_AGE_IN_YEARS, SIMPLE_DRAWING_MAXIMUM_AGE_IN_YEARS),
+      bookHowToLevelSimple(
+        storeNumbers.agesInYears.book.minimum,
+        storeNumbers.agesInYears.simpleDrawingMaximum,
+      ),
     ),
   );
   expect(html).toContain(
     escapeHtml(
-      bookHowToLevelDetailed(DETAILED_DRAWING_MINIMUM_AGE_IN_YEARS, BOOK_MAXIMUM_AGE_IN_YEARS),
+      bookHowToLevelDetailed(
+        storeNumbers.agesInYears.detailedDrawingMinimum,
+        storeNumbers.agesInYears.book.maximum,
+      ),
     ),
   );
 });

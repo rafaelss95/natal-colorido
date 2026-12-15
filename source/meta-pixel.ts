@@ -4,8 +4,8 @@ import {
   cookieChoiceStorageKey,
 } from '#source/cookie-consent';
 import { copy } from '#source/copy';
-import { ebook } from '#source/ebook';
 import { PricePhase } from '#source/price-phase';
+import { storeNumbers } from '#source/store-numbers';
 
 const CENTS_PER_REAL_COUNT = 100;
 const metaPixelEnabledValue = 'on';
@@ -75,11 +75,11 @@ ${storeEventsScript()}
 }
 
 function storeEventsScript(): string {
-  const offerValue = String(ebook.offerPriceInCents / CENTS_PER_REAL_COUNT);
+  const offerValue = String(storeNumbers.pricesInCents.offer / CENTS_PER_REAL_COUNT);
   const other = JSON.stringify(otherLocation);
   const product = JSON.stringify(productDetails);
   const regularPhase = JSON.stringify(PricePhase.REGULAR);
-  const regularValue = String(ebook.regularPriceInCents / CENTS_PER_REAL_COUNT);
+  const regularValue = String(storeNumbers.pricesInCents.regular / CENTS_PER_REAL_COUNT);
   const seenMargin = JSON.stringify(sectionSeenMargin);
   return `  const product = ${product};
   const storeElement = () => document.querySelector('[data-price-phase]');

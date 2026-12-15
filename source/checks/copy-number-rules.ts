@@ -20,7 +20,7 @@ export function copyNumberProblems(
     }
     for (const part of literalParts(node)) {
       const number = writtenNumber(part);
-      if (number.length === 0) {
+      if (number == null) {
         continue;
       }
       const { line } = source.getLineAndCharacterOfPosition(node.getStart(source));
@@ -54,7 +54,7 @@ function literalParts(node: typescript.Node): ReadonlyArray<string> {
   return [];
 }
 
-function writtenNumber(text: string): string {
+function writtenNumber(text: string): string | null {
   for (const match of text.matchAll(numberPattern)) {
     const [number] = match;
     const before = text.slice(0, match.index);
@@ -63,5 +63,5 @@ function writtenNumber(text: string): string {
       return number;
     }
   }
-  return '';
+  return null;
 }

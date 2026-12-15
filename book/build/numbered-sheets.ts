@@ -10,7 +10,7 @@ import { colorNameText } from '#source/color-name';
 import { bookCopy, minimumAgeNote, numberedBookLead, numberedBookStepOrder } from '#source/copy';
 import { shownColorNumbers } from '#source/drawing-data';
 import { gameDrawings } from '#source/game-drawings';
-import { FIRST_COLOR_NUMBER, PAINT_BY_NUMBER_MINIMUM_AGE_IN_YEARS } from '#source/store-numbers';
+import { storeNumbers } from '#source/store-numbers';
 
 const ANSWERS_PAGE_DRAWING_COUNT = 12;
 const LABEL_FONT_SCALE_RATIO = 0.78;
@@ -27,7 +27,7 @@ const coverStars = [
 const steps = [
   bookCopy.text.numberedBookStepNumbers,
   bookCopy.text.numberedBookStepLegend,
-  numberedBookStepOrder(FIRST_COLOR_NUMBER),
+  numberedBookStepOrder(storeNumbers.firstColorNumber),
   bookCopy.text.numberedBookStepFree,
 ] as const;
 const hexPrefixPattern = /^#/u;
@@ -65,7 +65,9 @@ export function numberedCoverSheet(assets: BookAssets): string {
   const numberedBookTitleFirstLineHtml = escapeHtml(bookCopy.text.numberedBookTitleFirstLine);
   const numberedBookTitleSecondLineHtml = escapeHtml(bookCopy.text.numberedBookTitleSecondLine);
   const numberedBookLeadHtml = escapeHtml(numberedBookLead(gameDrawings.length));
-  const numberedBookBadgeHtml = escapeHtml(minimumAgeNote(PAINT_BY_NUMBER_MINIMUM_AGE_IN_YEARS));
+  const numberedBookBadgeHtml = escapeHtml(
+    minimumAgeNote(storeNumbers.agesInYears.paintByNumberMinimum),
+  );
   return `<section class="sheet cover">${coverStarsSvg(coverStars)}<div class="cover-top"><p class="cover-logo">${bookNameHtml}</p><h1 class="cover-title">${numberedBookTitleFirstLineHtml}<br>${numberedBookTitleSecondLineHtml}</h1><p class="cover-lead">${numberedBookLeadHtml}</p></div><div class="cover-cards"><img alt="" class="cover-card cover-card-left" src="${thumbnailUrl(assets, colorVariant('rubi'))}"><img alt="" class="cover-card cover-card-center" src="${artUrl(assets, colorVariant('fireplace'))}"><img alt="" class="cover-card cover-card-right" src="${thumbnailUrl(assets, colorVariant('train'))}"></div><div class="cover-bottom"><p class="cover-badge">${numberedBookBadgeHtml}</p></div></section>`;
 }
 

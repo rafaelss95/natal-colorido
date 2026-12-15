@@ -1,9 +1,7 @@
 import { expect, test } from 'vitest';
 import { pricePerPage } from '#source/copy';
-import { ebook } from '#source/ebook';
 import {
   PricePhase,
-  discountPercentNumber,
   formattedPrice,
   offerLastDayText,
   offerPriceText,
@@ -12,6 +10,7 @@ import {
   pricePhaseOn,
   regularPriceText,
 } from '#source/price-phase';
+import { storeNumbers } from '#source/store-numbers';
 
 const OFFER_PRICE_IN_CENTS = 1497;
 const REGULAR_PRICE_IN_CENTS = 2990;
@@ -20,14 +19,14 @@ const FIFTY_PERCENT = 50;
 const SIXTY_TWO_CENTS = 62;
 
 test('every shown price comes from the price in cents', () => {
-  expect(offerPriceText).toBe(formattedPrice(ebook.offerPriceInCents));
-  expect(regularPriceText).toBe(formattedPrice(ebook.regularPriceInCents));
+  expect(offerPriceText).toBe(formattedPrice(storeNumbers.pricesInCents.offer));
+  expect(regularPriceText).toBe(formattedPrice(storeNumbers.pricesInCents.regular));
   expect(formattedPrice(OFFER_PRICE_IN_CENTS)).toMatch(/^R\$ \d+,\d{2}$/u);
   expect(formattedPrice(REGULAR_PRICE_IN_CENTS)).toMatch(/^R\$ \d+,\d{2}$/u);
 });
 
 test('the discount seal rounds the saving to a whole percent', () => {
-  expect(discountPercentNumber).toBe(FIFTY_PERCENT);
+  expect(storeNumbers.discountPercent).toBe(FIFTY_PERCENT);
 });
 
 test('the price per page follows the price of each phase', () => {
