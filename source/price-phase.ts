@@ -1,5 +1,5 @@
 import { christmasClock } from '#source/christmas-clock';
-import { copy, formatCopyText } from '#source/copy';
+import { copy, pricePerPage } from '#source/copy';
 import { ebook } from '#source/ebook';
 
 export enum PricePhase {
@@ -90,9 +90,7 @@ export function phaseGroups(texts: PhaseTexts): ReadonlyArray<PhaseGroup> {
 
 function pricePerPageText(priceInCents: number): string {
   const drawingCount = ebook.drawingCount;
-  return formatCopyText(copy.text.pricePerPage, {
-    price: formattedPrice(Math.round(priceInCents / drawingCount)),
-  });
+  return pricePerPage(formattedPrice(Math.round(priceInCents / drawingCount)));
 }
 
 export type PhaseGroup = { phases: PricePhase[]; text: string };

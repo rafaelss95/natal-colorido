@@ -10,7 +10,7 @@ import {
 import { copyHtml, escapeHtml } from '#build/html-text';
 import { starShapesSvg } from '#build/shared-sheets';
 import { SpriteName } from '#drawing/sprites/sprite';
-import { bookCopy } from '#source/copy';
+import { bookCopy, crispimMailReplyGreeting } from '#source/copy';
 
 const GOOD_DEED_EXTRA_LINE_COUNT = 2;
 const replyCast = [
@@ -34,9 +34,7 @@ export function crispimReplyPages(assets: CrispimMailAssets): ReadonlyArray<KitP
       `<img alt="" class="${className}" src="${colorPoseUrl(assets, name)}">`,
   );
   const crispimMailReplyKickerHtml = escapeHtml(bookCopy.text.crispimMailReplyKicker);
-  const crispimMailReplyGreetingHtml = copyHtml(bookCopy.text.crispimMailReplyGreeting, {
-    name: writingBlankHtml,
-  });
+  const crispimMailReplyGreetingHtml = copyHtml(crispimMailReplyGreeting, writingBlankHtml);
   const crispimMailReplyOpeningHtml = escapeHtml(bookCopy.text.crispimMailReplyOpening);
   const crispimMailReplyWishHtml = escapeHtml(bookCopy.text.crispimMailReplyWish);
   const crispimMailReplyClosingHtml = escapeHtml(bookCopy.text.crispimMailReplyClosing);

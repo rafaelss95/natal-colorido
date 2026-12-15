@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { copy, formatCopyText } from '#source/copy';
+import { exitOfferTitle } from '#source/copy';
 import { gameDrawings } from '#source/game-drawings';
 import {
   SETTLED_VISIT_IN_MILLISECONDS,
@@ -14,8 +14,6 @@ test('a phone visitor never sees the exit offer', async ({ page }) => {
   await page.clock.fastForward(SETTLED_VISIT_IN_MILLISECONDS);
   await leaveThroughTop(page);
   await expect(
-    page.getByRole('dialog', {
-      name: formatCopyText(copy.text.exitOfferTitle, { drawingCount: gameDrawings.length }),
-    }),
+    page.getByRole('dialog', { name: exitOfferTitle(gameDrawings.length) }),
   ).toBeHidden();
 });

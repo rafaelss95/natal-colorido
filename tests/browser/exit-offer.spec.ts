@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { CHECKOUT_URL } from '#source/checkout-link';
-import { copy, formatCopyText } from '#source/copy';
+import { copy, exitOfferTitle } from '#source/copy';
 import { gameDrawings } from '#source/game-drawings';
 import { Shortcut, shortcutWord } from '#source/typed-shortcut';
 import { accessibilityViolations } from '#tests/browser/accessibility-steps';
@@ -12,7 +12,7 @@ import {
 } from '#tests/browser/exit-offer-steps';
 
 const WIDTH_TOLERANCE_IN_PIXELS = 2;
-const offerTitle = formatCopyText(copy.text.exitOfferTitle, { drawingCount: gameDrawings.length });
+const offerTitle = exitOfferTitle(gameDrawings.length);
 
 test.skip(({ isMobile }) => isMobile, 'the offer follows a mouse');
 

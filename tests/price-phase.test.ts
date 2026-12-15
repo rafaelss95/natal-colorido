@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { copy, formatCopyText } from '#source/copy';
+import { pricePerPage } from '#source/copy';
 import { ebook } from '#source/ebook';
 import {
   PricePhase,
@@ -32,10 +32,10 @@ test('the discount seal rounds the saving to a whole percent', () => {
 
 test('the price per page follows the price of each phase', () => {
   expect(phaseTexts.pricePerPage[PricePhase.OFFER]).toBe(
-    formatCopyText(copy.text.pricePerPage, { price: formattedPrice(THIRTY_ONE_CENTS) }),
+    pricePerPage(formattedPrice(THIRTY_ONE_CENTS)),
   );
   expect(phaseTexts.pricePerPage[PricePhase.REGULAR]).toBe(
-    formatCopyText(copy.text.pricePerPage, { price: formattedPrice(SIXTY_TWO_CENTS) }),
+    pricePerPage(formattedPrice(SIXTY_TWO_CENTS)),
   );
 });
 

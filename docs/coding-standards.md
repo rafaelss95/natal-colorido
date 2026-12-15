@@ -18,7 +18,7 @@ Do not use an em dash in prose. Do not use a semicolon in prose. Do not use bold
 
 `source/copy.ts` exports `copy`. Visible text lives in `copy.text` under English camelCase keys. Every key is used somewhere, either as `copy.text.key` or as a quoted key in a static map. Markup and scripts read `copy.text` instead of writing literal text.
 
-Do not concatenate or interpolate copy text. A text that needs a value is a parameterized key with placeholders such as `{count}`.
+Do not concatenate or interpolate copy text. A text that needs a value is a function exported by `source/copy.ts` that takes the value as a typed parameter, such as `coverLead(drawingCount)`. Texts in `copy.text` and `bookCopy.text` have no placeholders. A function that takes a count writes it with `countedText` or `countForm` from `source/counted-text.ts`, so the noun and every word that agrees with it take the singular for one, as in `countedText(drawingCount, 'desenho', 'desenhos')`. A function whose count can be zero returns its own text for zero, such as `if (drawingCount === 0) { return 'Nenhum desenho pintado'; }`, so the empty case reads as a sentence and not as a number.
 
 Copy has no emoji or icon characters. An icon is an SVG component. The legal marks © and ® are text, not icons, so they are allowed.
 

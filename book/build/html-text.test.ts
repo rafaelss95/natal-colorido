@@ -7,8 +7,8 @@ test('escapes the characters that HTML reserves', () => {
   );
 });
 
-test('escapes copy before it fills placeholders with markup', () => {
-  expect(copyHtml('Help & questions: {email}', { email: strongHtml('a@b.c') })).toBe(
+test('escapes copy before it puts markup in its value', () => {
+  expect(copyHtml((email) => `Help & questions: ${email}`, strongHtml('a@b.c'))).toBe(
     'Help &amp; questions: <strong>a@b.c</strong>',
   );
 });

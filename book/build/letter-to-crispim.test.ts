@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { copyHtml, escapeHtml } from '#build/html-text';
 import { letterPose, letterToCrispimPages } from '#build/letter-to-crispim';
-import { bookCopy } from '#source/copy';
+import { bookCopy, crispimMailLetterAge } from '#source/copy';
 
 const PROMPT_COUNT = 4;
 const assets = {
@@ -34,9 +34,7 @@ test('asks for the name, the age, and a few short answers, with a box to draw', 
   ]) {
     expect(content).toContain(escapeHtml(text));
   }
-  expect(content).toContain(
-    copyHtml(bookCopy.text.crispimMailLetterAge, { age: '<span class="age-blank"></span>' }),
-  );
+  expect(content).toContain(copyHtml(crispimMailLetterAge, '<span class="age-blank"></span>'));
   expect(content.match(/class="prompt"/gu)).toHaveLength(PROMPT_COUNT);
   expect(content).toContain('class="drawing-box"');
 });

@@ -2,7 +2,7 @@
 import FaqItem from '#components/FaqItem.astro';
 import PhaseContent from '#components/PhaseContent.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import { copy, formatCopyText } from '#source/copy';
+import { copy, faqContentsAnswer } from '#source/copy';
 import { ebook } from '#source/ebook';
 import {
   PricePhase,
@@ -11,9 +11,7 @@ import {
   regularPriceText,
 } from '#source/price-phase';
 
-const contentsAnswer = formatCopyText(copy.text.faqContentsAnswer, {
-  count: ebook.drawingCount,
-});
+const contentsAnswer = faqContentsAnswer(ebook.drawingCount);
 ---
 <section class="section" data-part="faq" id="duvidas">
   <div class="container faq-layout">

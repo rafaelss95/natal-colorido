@@ -1,5 +1,4 @@
-import { formatCopyText } from '#source/copy';
-
+const HTML_MARKER = '\u0000';
 const htmlEscapes = new Map<string, string>([
   ['"', '&quot;'],
   ['&', '&amp;'],
@@ -8,8 +7,8 @@ const htmlEscapes = new Map<string, string>([
   ['>', '&gt;'],
 ]);
 
-export function copyHtml(template: string, values: Readonly<Record<string, string>>): string {
-  return formatCopyText(escapeHtml(template), values);
+export function copyHtml(text: (marker: string) => string, html: string): string {
+  return escapeHtml(text(HTML_MARKER)).replace(HTML_MARKER, () => html);
 }
 
 export function escapeHtml(text: string): string {

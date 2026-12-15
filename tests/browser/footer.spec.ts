@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { copy, formatCopyText } from '#source/copy';
+import { copy, footerSignature } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
 
 const MINIMUM_TOUCH_TARGET_IN_PIXELS = 44;
@@ -10,9 +10,7 @@ test.skip(
   'only phones need the larger touch targets',
 );
 
-const footerSignatureText = formatCopyText(copy.text.footerSignature, {
-  year: new Date().getFullYear(),
-});
+const footerSignatureText = footerSignature(new Date().getFullYear());
 
 for (const path of ['/', GAME_PATH]) {
   test(`the footer links on ${path} are at least 44 px tall on phones`, async ({ page }) => {

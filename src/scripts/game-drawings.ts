@@ -1,7 +1,7 @@
 import type { DrawingProgress } from '#scripts/game-storage';
 import { requiredElement } from '#scripts/elements';
 import { loadProgress } from '#scripts/game-storage';
-import { copy, formatCopyText } from '#source/copy';
+import { gameProgressText } from '#source/copy';
 import { ALL_LEVELS_FILTER, DrawingLevel } from '#source/game-drawings';
 import { hasPaint, isFinished, shownRatio } from '#source/paint-progress';
 
@@ -143,7 +143,7 @@ function showRatio(item: HTMLElement, ratio: number): void {
   }
   meter.style.setProperty('--progress-ratio', String(ratio));
   meter.setAttribute('aria-valuenow', String(percent));
-  meter.setAttribute('aria-valuetext', formatCopyText(copy.text.gameProgressText, { percent }));
+  meter.setAttribute('aria-valuetext', gameProgressText(percent));
 }
 
 function stateOfProgress(progress: DrawingProgress | undefined): DrawingState {

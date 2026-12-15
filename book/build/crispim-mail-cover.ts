@@ -1,9 +1,9 @@
 import { giftTagCount } from '#build/gift-tags';
 import { greetingCardCount } from '#build/greeting-cards';
-import { copyHtml, escapeHtml } from '#build/html-text';
+import { escapeHtml } from '#build/html-text';
 import { logoHtml } from '#build/logo';
 import { coverStarsSvg } from '#build/shared-sheets';
-import { bookCopy } from '#source/copy';
+import { bookCopy, crispimMailCoverBonus } from '#source/copy';
 
 const coverCardPositions = ['left', 'center', 'right'] as const;
 const coverStars = [
@@ -24,10 +24,7 @@ export function crispimMailCoverSheet(pages: ReadonlyArray<string>): string {
   const titleSecondLineHtml = escapeHtml(bookCopy.text.crispimMailCoverTitleSecondLine);
   const leadHtml = escapeHtml(bookCopy.text.crispimMailCoverLead);
   const badgeHtml = escapeHtml(bookCopy.text.bookCoverBadge);
-  const bonusHtml = copyHtml(bookCopy.text.crispimMailCoverBonus, {
-    cardCount: String(greetingCardCount),
-    tagCount: String(giftTagCount),
-  });
+  const bonusHtml = escapeHtml(crispimMailCoverBonus(greetingCardCount, giftTagCount));
   const cards = coverCardPositions.map((position, index) => {
     const pageHtml = (pages[index] ?? '').replaceAll(identifierPattern, '$<prefix>cover-');
     return `<div class="cover-card cover-card-${position} cover-page"><div class="cover-page-sheet">${pageHtml}</div></div>`;

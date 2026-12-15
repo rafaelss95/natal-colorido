@@ -7,7 +7,12 @@ import { copyHtml, escapeHtml, strongHtml } from '#build/html-text';
 import { levelStarsHtml } from '#build/level-stars';
 import { logoHtml } from '#build/logo';
 import { SpriteName } from '#drawing/sprites/sprite';
-import { bookCopy, formatCopyText } from '#source/copy';
+import {
+  bookCopy,
+  bookHelp,
+  crispimMailContentsColoringCards,
+  crispimMailContentsTags,
+} from '#source/copy';
 import { ebook } from '#source/ebook';
 import { DrawingLevel } from '#source/game-drawings';
 
@@ -17,8 +22,8 @@ const introCards = [
       bookCopy.text.crispimMailContentsLetter,
       bookCopy.text.crispimMailContentsReply,
       bookCopy.text.crispimMailContentsCertificate,
-      formatCopyText(bookCopy.text.crispimMailContentsTags, { count: giftTagCount }),
-      formatCopyText(bookCopy.text.crispimMailContentsColoringCards, { count: greetingCardCount }),
+      crispimMailContentsTags(giftTagCount),
+      crispimMailContentsColoringCards(greetingCardCount),
       bookCopy.text.crispimMailContentsGiftCard,
     ],
     title: bookCopy.text.crispimMailContentsTitle,
@@ -65,7 +70,7 @@ export function crispimMailIntroSheet(assets: CrispimMailAssets): string {
   const crispimMailNameHtml = escapeHtml(bookCopy.text.crispimMailName);
   const bookNameHtml = logoHtml(bookCopy.text.bookName);
   const crispimMailIntroHtml = escapeHtml(bookCopy.text.crispimMailIntro);
-  const bookHelpHtml = copyHtml(bookCopy.text.bookHelp, { email: strongHtml(ebook.supportEmail) });
+  const bookHelpHtml = copyHtml(bookHelp, strongHtml(ebook.supportEmail));
   const heading = `<div class="kit-heading"><div class="kit-title"><p class="kit-kicker">${crispimMailNameHtml}</p><h1 class="kit-brand">${bookNameHtml}</h1></div><div class="kit-cast">${poses.join('')}</div></div>`;
   return `<section class="sheet text-sheet">${heading}<p class="intro">${crispimMailIntroHtml}</p><div class="how-grid">${cards.join('')}${useCard}</div><p class="help">${bookHelpHtml}</p></section>`;
 }

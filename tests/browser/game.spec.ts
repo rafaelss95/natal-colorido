@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { copy, formatCopyText } from '#source/copy';
+import { copy, gameDoneSummary, gameProgressText } from '#source/copy';
 import { DrawingLevel, GAME_PATH, gameDrawings } from '#source/game-drawings';
 import { slug } from '#source/slug';
 import { screenAccessibilityViolations } from '#tests/browser/accessibility-steps';
@@ -92,7 +92,7 @@ test('painting every part ends with a summary and marks the drawing done', async
   const doneDialog = page.getByRole('dialog', { name: copy.text.gameDoneTitle });
   await expect(doneDialog).toBeVisible();
   await expect(doneDialog.locator('[data-part="game-done-summary"]')).toHaveText(
-    copy.text.gameDoneSummaryOneMinute,
+    gameDoneSummary(1),
   );
   await doneDialog.getByRole('button', { name: copy.text.gameDoneNext }).click();
   const snowman = page.locator('[data-part="game-item"][data-id="snowman"]');
@@ -132,10 +132,7 @@ test('a drawing painted in free mode reopens in free mode and its card shows tha
     .poll(async () => Number(await meter.getAttribute('aria-valuenow')))
     .toBeGreaterThan(0);
   const percent = Number(await meter.getAttribute('aria-valuenow'));
-  await expect(meter).toHaveAttribute(
-    'aria-valuetext',
-    formatCopyText(copy.text.gameProgressText, { percent }),
-  );
+  await expect(meter).toHaveAttribute('aria-valuetext', gameProgressText(percent));
   await village.getByRole('button').click();
   await expect(freeMode).toHaveAttribute('aria-pressed', 'true');
 });

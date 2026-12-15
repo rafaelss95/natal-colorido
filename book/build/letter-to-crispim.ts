@@ -3,7 +3,7 @@ import type { KitPage } from '#build/crispim-mail-page';
 import { linePoseUrl } from '#build/crispim-mail-assets';
 import { promptHtml } from '#build/crispim-mail-page';
 import { copyHtml, escapeHtml } from '#build/html-text';
-import { bookCopy } from '#source/copy';
+import { bookCopy, crispimMailLetterAge } from '#source/copy';
 
 const ageBlankHtml = '<span class="age-blank"></span>';
 const letterPrompts = [
@@ -15,9 +15,7 @@ export const letterPose = 'crispim/ringing-bell';
 
 export function letterToCrispimPages(assets: CrispimMailAssets): ReadonlyArray<KitPage> {
   const crispimMailLetterGreetingHtml = escapeHtml(bookCopy.text.crispimMailLetterGreeting);
-  const crispimMailLetterAgeHtml = copyHtml(bookCopy.text.crispimMailLetterAge, {
-    age: ageBlankHtml,
-  });
+  const crispimMailLetterAgeHtml = copyHtml(crispimMailLetterAge, ageBlankHtml);
   const crispimMailLetterDrawingHtml = escapeHtml(bookCopy.text.crispimMailLetterDrawing);
   const namePrompt = promptHtml(bookCopy.text.crispimMailLetterName, 0);
   const prompts = letterPrompts.map(({ extraLineCount, label }) =>

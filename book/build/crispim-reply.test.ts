@@ -3,7 +3,7 @@ import { writingBlankHtml } from '#build/crispim-mail-page';
 import { crispimReplyPages, replyPoses } from '#build/crispim-reply';
 import { copyHtml, escapeHtml } from '#build/html-text';
 import { SpriteName } from '#drawing/sprites/sprite';
-import { bookCopy } from '#source/copy';
+import { bookCopy, crispimMailReplyGreeting } from '#source/copy';
 
 const PARENT_BLANK_COUNT = 2;
 const assets = {
@@ -26,9 +26,7 @@ test('prints the reply once, inside a dashed cut line', () => {
 
 test('greets the child by a name the parent writes and leaves two blanks to complete', () => {
   const content = replyContent();
-  expect(content).toContain(
-    copyHtml(bookCopy.text.crispimMailReplyGreeting, { name: writingBlankHtml }),
-  );
+  expect(content).toContain(copyHtml(crispimMailReplyGreeting, writingBlankHtml));
   for (const text of [
     bookCopy.text.crispimMailReplyKicker,
     bookCopy.text.crispimMailReplyOpening,
