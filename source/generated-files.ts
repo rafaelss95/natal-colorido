@@ -2,36 +2,51 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { GAME_PATH, NUMBERED_BOOK_PATH } from '#source/game-drawings';
+import { usedCopyText } from '#source/copy-usage';
+import { NUMBERED_BOOK_PATH } from '#source/game-drawings';
 import { importedFiles } from '#source/import-graph';
 
 const GENERATED_ATTRIBUTES = '-merge linguist-generated';
 const SAVED_FILE_NAME = 'generated-files.json';
 const UNTRACKED_OUTPUT_FOLDER = 'book/out/';
 const MAXIMUM_LINE_CHARACTER_COUNT = 100;
+const bookEntryPaths = ['book/build/build-book.ts'] as const;
 const bookInputPrefixes = [
   'book/art/',
-  'book/build/',
+  'book/build/book.css',
+  'book/build/logo-mark.svg',
+  'book/build/numbered-book.css',
   'book/originals/',
-  'source/color-name.ts',
-  'source/copy.ts',
-  'source/drawing-data.ts',
-  'source/ebook.ts',
-  'source/game-drawings.ts',
   'src/assets/videos/game-preview-poster.jpg',
 ] as const;
 const excludedInputPrefixes = [
   'source/checkout-link.ts',
   'source/checks/',
+  'source/copy-usage.ts',
   'source/generated-files.ts',
+  'source/import-graph.ts',
   'source/stylelint/',
   'source/worker.ts',
 ] as const;
+const giftEntryPaths = ['book/build/build-crispim-mail.ts'] as const;
+const giftInputPrefixes = [
+  'book/art/',
+  'book/build/book.css',
+  'book/build/crispim-mail.css',
+  'book/build/logo-mark.svg',
+  'book/drawing/sprites/',
+  'book/originals/',
+  'src/assets/videos/game-preview-poster.jpg',
+] as const;
+const COPY_FILE_PATH = 'source/copy.ts';
 const videoEntryPaths = [
   'scripts/record-game-video.ts',
-  `src/pages${GAME_PATH}index.astro`,
+  'src/layouts/BaseLayout.astro',
+  'src/scripts/game.ts',
+  'src/sections/GamePainting.astro',
 ] as const;
 const testFileSuffix = '.test.ts';
+const textInputExtensions = ['.astro', '.css', '.ts'] as const;
 
 export enum GeneratedOutput {
   BOOK = 'book',
@@ -139,8 +154,7 @@ export function outputPaths(
 }
 
 export function repositoryDigest(root: string, output: GeneratedOutput): string {
-  const importedPaths =
-    output === GeneratedOutput.VIDEO ? importedFiles(root, videoEntryPaths) : [];
+  const importedPaths = importedFiles(root, entryPaths(output));
   return pathsDigest(root, inputPaths(output, repositoryPaths(root), importedPaths));
 }
 
@@ -231,10 +245,27 @@ function inputPrefixes(output: GeneratedOutput): ReadonlyArray<string> {
       return ['book/drawing/', 'book/originals/'];
     }
     case GeneratedOutput.GIFT: {
-      return [...bookInputPrefixes, 'book/drawing/sprites/'];
+      return giftInputPrefixes;
     }
     case GeneratedOutput.VIDEO: {
       return ['src/assets/game/teddy/', 'src/styles/'];
+    }
+  }
+}
+
+function entryPaths(output: GeneratedOutput): ReadonlyArray<string> {
+  switch (output) {
+    case GeneratedOutput.BOOK: {
+      return bookEntryPaths;
+    }
+    case GeneratedOutput.DRAWING: {
+      return [];
+    }
+    case GeneratedOutput.GIFT: {
+      return giftEntryPaths;
+    }
+    case GeneratedOutput.VIDEO: {
+      return videoEntryPaths;
     }
   }
 }
@@ -255,7 +286,28 @@ function isSavedOutput(entry: unknown): entry is SavedOutput {
 }
 
 function pathsDigest(root: string, paths: ReadonlyArray<string>): string {
-  return inputDigest(paths.map((path) => ({ content: readFileSync(join(root, path)), path })));
+  return inputDigest(
+    usedInputFiles(paths.map((path) => ({ content: readFileSync(join(root, path)), path }))),
+  );
+}
+
+function usedInputFiles(files: ReadonlyArray<InputFile>): ReadonlyArray<InputFile> {
+  const copyFile = files.find(({ path }) => path === COPY_FILE_PATH);
+  if (copyFile == null) {
+    return files;
+  }
+  const consumerTexts: string[] = [];
+  for (const { content, path } of files) {
+    if (
+      path === COPY_FILE_PATH ||
+      !textInputExtensions.some((extension) => path.endsWith(extension))
+    ) {
+      continue;
+    }
+    consumerTexts.push(content.toString());
+  }
+  const copyText = usedCopyText(copyFile.content.toString(), consumerTexts.join('\n'));
+  return files.map((file) => (file === copyFile ? { content: copyText, path: file.path } : file));
 }
 
 function repositoryPaths(root: string): ReadonlyArray<string> {

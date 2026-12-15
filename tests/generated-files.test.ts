@@ -46,7 +46,7 @@ test('the digest does not depend on the order of the files', () => {
   );
 });
 
-test('inputs leave out tests and checks, and the video reads only what the game imports', () => {
+test('inputs leave out tests and checks, and each output reads only what its build imports', () => {
   const paths = [
     'book/build/book-sheets.ts',
     'book/build/book-sheets.test.ts',
@@ -55,10 +55,10 @@ test('inputs leave out tests and checks, and the video reads only what the game 
     'source/copy.ts',
     'src/sections/GamePainting.astro',
   ];
-  expect(inputPaths(GeneratedOutput.BOOK, paths, [])).toEqual([
-    'book/build/book-sheets.ts',
-    'source/copy.ts',
-  ]);
+  expect(inputPaths(GeneratedOutput.BOOK, paths, [])).toEqual([]);
+  expect(
+    inputPaths(GeneratedOutput.BOOK, paths, ['book/build/book-sheets.ts', 'source/copy.ts']),
+  ).toEqual(['book/build/book-sheets.ts', 'source/copy.ts']);
   expect(inputPaths(GeneratedOutput.DRAWING, paths, [])).toEqual(['book/drawing/pages.ts']);
   expect(inputPaths(GeneratedOutput.VIDEO, paths, ['src/sections/GamePainting.astro'])).toEqual([
     'src/sections/GamePainting.astro',
