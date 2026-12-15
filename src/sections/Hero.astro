@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { pageImages } from '#assets/page-images';
 import Button from '#components/Button.astro';
 import BuyButton from '#components/BuyButton.astro';
@@ -8,6 +9,7 @@ import ArrowDownIcon from '#components/icons/ArrowDownIcon.astro';
 import PhaseText from '#components/PhaseText.astro';
 import Price from '#components/Price.astro';
 import PricePerPage from '#components/PricePerPage.astro';
+import { ART_THUMB_SIZES, ART_THUMB_WIDTHS_IN_PIXELS } from '#source/art-image';
 import { ButtonTone } from '#source/button-tone';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
@@ -18,14 +20,25 @@ import { IconSize } from '#source/icons';
 import { phaseTexts } from '#source/price-phase';
 import { PriceSize } from '#source/price-size';
 import { BuyButtonEffect } from '#source/buy-button-effect';
+import { CheckoutLocation } from '#source/checkout-location';
 
 const SNOWFLAKE_COUNT = 22;
+const stripImages = [
+  pageImages[PageImage.SNOWMAN_LINE],
+  pageImages[PageImage.WORKSHOP_COLOR],
+  pageImages[PageImage.VILLAGE_LINE],
+] as const;
 const snowflakes = Array.from(
   { length: SNOWFLAKE_COUNT },
   (_value, index) => index,
 );
+const checkoutLocation = CheckoutLocation.HERO;
 ---
-<section class="hero" data-part="hero">
+<section
+  class="hero"
+  data-checkout-location={checkoutLocation}
+  data-part="hero"
+>
   <div aria-hidden="true" class="hero-snowfall">
     {snowflakes.map(() => (
       <span class="hero-snowflake" />
@@ -34,10 +47,23 @@ const snowflakes = Array.from(
   <div class="container hero-grid">
     <div class="hero-copy">
       <div class="hero-text">
+        <p class="hero-age">{copy.text.bookCoverBadge}</p>
         <h1 class="hero-title">
           {formatCopyText(copy.text.heroTitle, { count: ebook.drawingCount })}{' '}
           <span class="hero-accent">{copy.text.heroTitleAccent}</span>
         </h1>
+        <div aria-hidden="true" class="hero-strip">
+          {stripImages.map((image) => (
+            <Image
+              alt=""
+              class="hero-strip-image"
+              loading="eager"
+              sizes={ART_THUMB_SIZES}
+              src={image}
+              widths={[...ART_THUMB_WIDTHS_IN_PIXELS]}
+            />
+          ))}
+        </div>
         <p class="hero-lead">{copy.text.heroLead}</p>
       </div>
       <div class="hero-buy">
@@ -61,6 +87,7 @@ const snowflakes = Array.from(
             width={ButtonWidth.FULL_ON_PHONE}
           />
         </div>
+        <p class="hero-trust">{copy.text.heroTrustNote}</p>
       </div>
     </div>
     <div class="hero-visual">
@@ -114,6 +141,27 @@ const snowflakes = Array.from(
 
     @media (--tablet-screen) and (--below-desktop-screen) {
       justify-content: center;
+    }
+  }
+
+  .hero-age {
+    background-color: var(--pine-soft);
+    border-radius: 624.9375rem;
+    color: var(--pine-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+
+    @media (--desktop-screen) {
+      align-self: flex-start;
+    }
+
+    @media (--phone-screen) {
+      align-self: flex-start;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      align-self: center;
     }
   }
 
@@ -468,6 +516,31 @@ const snowflakes = Array.from(
     --size: 0.4375rem;
   }
 
+  .hero-strip {
+    gap: 0.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    @media (--phone-screen) {
+      display: grid;
+    }
+
+    @media (--tablet-screen) {
+      display: none;
+    }
+  }
+
+  .hero-strip-image {
+    aspect-ratio: 4 / 5;
+    border-radius: 0.75rem;
+    box-shadow:
+      0 0 0 0.0625rem var(--line),
+      0 0.5rem 1rem -0.5rem rgb(0 0 0 / 25%);
+    display: block;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+
   .hero-text {
     display: flex;
     flex-direction: column;
@@ -488,6 +561,11 @@ const snowflakes = Array.from(
     @media (--tablet-screen) {
       font-size: 3.625rem;
     }
+  }
+
+  .hero-trust {
+    color: var(--text-soft);
+    font-size: 0.8125rem;
   }
 
   .hero-visual {

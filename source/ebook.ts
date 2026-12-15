@@ -1,9 +1,9 @@
 import { copy } from '#source/copy';
 
 export enum SamplePage {
+  CRISPIM = 'crispim',
   GINGERBREAD_HOUSE = 'gingerbread-house',
   SLEIGH = 'sleigh',
-  TREE_FRIENDS = 'tree-friends',
 }
 
 export enum BookPage {
@@ -21,6 +21,7 @@ export enum PageImage {
   ORNAMENTS_COLOR = 'ornaments-color',
   REINDEER_FOREST_LINE = 'reindeer-forest',
   SNOWMAN_FAMILY_COLOR = 'snowman-family-color',
+  SNOWMAN_LINE = 'snowman',
   VILLAGE_LINE = 'village',
   WORKSHOP_COLOR = 'workshop-color',
 }
@@ -31,9 +32,9 @@ const PERCENT_COUNT = 100;
 const REGULAR_PRICE_IN_CENTS = 2990;
 export const OFFER_DRAWING = 'cabin-night';
 export const samplePages = [
+  { image: SamplePage.CRISPIM, title: copy.text.drawingCrispim },
   { image: SamplePage.SLEIGH, title: copy.text.pageSleigh },
   { image: SamplePage.GINGERBREAD_HOUSE, title: copy.text.pageGingerbreadHouse },
-  { image: SamplePage.TREE_FRIENDS, title: copy.text.pageTreeFriends },
 ] as const satisfies ReadonlyArray<SamplePageEntry>;
 
 export const ebook: Ebook = {
