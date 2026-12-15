@@ -3,11 +3,11 @@ import type { DrawingAnalysis } from '#build/drawing-analysis';
 import type { DrawingLevel } from '#source/game-drawings';
 import { artUrl, colorVariant, solvedUrl, thumbnailUrl } from '#build/book-assets';
 import { pagedGrid, pageFooterHtml } from '#build/book-sheets';
-import { copyHtml, escapeHtml } from '#build/html-text';
+import { escapeHtml } from '#build/html-text';
 import { logoHtml } from '#build/logo';
 import { coverStarsSvg, drawingViewBox } from '#build/shared-sheets';
 import { colorNameText } from '#source/color-name';
-import { bookCopy } from '#source/copy';
+import { bookCopy, numberedBookLead } from '#source/copy';
 import { shownColorNumbers } from '#source/drawing-data';
 import { gameDrawings } from '#source/game-drawings';
 
@@ -63,9 +63,7 @@ export function numberedCoverSheet(assets: BookAssets): string {
   const bookNameHtml = logoHtml(bookCopy.text.bookName);
   const numberedBookTitleFirstLineHtml = escapeHtml(bookCopy.text.numberedBookTitleFirstLine);
   const numberedBookTitleSecondLineHtml = escapeHtml(bookCopy.text.numberedBookTitleSecondLine);
-  const numberedBookLeadHtml = copyHtml(bookCopy.text.numberedBookLead, {
-    count: String(gameDrawings.length),
-  });
+  const numberedBookLeadHtml = escapeHtml(numberedBookLead(gameDrawings.length));
   const numberedBookBadgeHtml = escapeHtml(bookCopy.text.numberedBookBadge);
   return `<section class="sheet cover">${coverStarsSvg(coverStars)}<div class="cover-top"><p class="cover-logo">${bookNameHtml}</p><h1 class="cover-title">${numberedBookTitleFirstLineHtml}<br>${numberedBookTitleSecondLineHtml}</h1><p class="cover-lead">${numberedBookLeadHtml}</p></div><div class="cover-cards"><img alt="" class="cover-card cover-card-left" src="${thumbnailUrl(assets, colorVariant('rubi'))}"><img alt="" class="cover-card cover-card-center" src="${artUrl(assets, colorVariant('fireplace'))}"><img alt="" class="cover-card cover-card-right" src="${thumbnailUrl(assets, colorVariant('train'))}"></div><div class="cover-bottom"><p class="cover-badge">${numberedBookBadgeHtml}</p></div></section>`;
 }

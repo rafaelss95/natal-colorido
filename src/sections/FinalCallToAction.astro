@@ -14,7 +14,7 @@ import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
 import { CheckoutLocation } from '#source/checkout-location';
-import { copy, formatCopyText } from '#source/copy';
+import { copy, shareMessage } from '#source/copy';
 import { PageImage } from '#source/ebook';
 import { FloatCardVariant } from '#source/float-card-variant';
 import { HeadingSize } from '#source/heading-size';
@@ -35,10 +35,7 @@ const stars = [
   { centerX: 1040, centerY: 260, radius: 5 },
 ];
 const familyShareUrl = new URL('https://wa.me/');
-familyShareUrl.searchParams.set(
-  'text',
-  formatCopyText(copy.text.shareMessage, { url: Astro.site?.href ?? '' }),
-);
+familyShareUrl.searchParams.set('text', shareMessage(Astro.site?.href ?? ''));
 const flowSteps = [
   { icon: ShoppingBagIcon, label: copy.text.finalFlowGet },
   { icon: DownloadIcon, label: copy.text.finalFlowDownload },

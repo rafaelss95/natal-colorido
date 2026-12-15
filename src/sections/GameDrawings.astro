@@ -9,7 +9,7 @@ import Footer from '#components/Footer.astro';
 import ArrowRightIcon from '#components/icons/ArrowRightIcon.astro';
 import CheckIcon from '#components/icons/CheckIcon.astro';
 import DownloadIcon from '#components/icons/DownloadIcon.astro';
-import { copy, formatCopyText } from '#source/copy';
+import { copy, gameColorCount } from '#source/copy';
 import {
   ALL_LEVELS_FILTER,
   DrawingLevel,
@@ -115,9 +115,7 @@ type Props = { isHidden?: boolean };
               <DrawingMeta
                 level={drawing.level}
                 slot="details"
-                text={formatCopyText(copy.text.gameColorCount, {
-                  count: files.colorCount,
-                })}
+                text={gameColorCount(files.colorCount)}
               />
               <span
                 aria-label={copy.text.gameProgressLabel}

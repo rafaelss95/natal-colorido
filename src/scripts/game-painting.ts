@@ -25,7 +25,7 @@ import { loadProgress, saveDrawingProgress } from '#scripts/game-storage';
 import { fitSheet, onSheetTap } from '#scripts/game-view';
 import { onShortcut } from '#scripts/shortcuts';
 import { colorNameText } from '#source/color-name';
-import { copy, formatCopyText } from '#source/copy';
+import { copy, gameColorNameLabel, gameDoneSummary, gameToastWrongColor } from '#source/copy';
 import { shownColorNumbers } from '#source/drawing-data';
 import { DrawingLevel, gameDrawings } from '#source/game-drawings';
 import { ERASER_INDEX, PaintMode, coveredRatio, savedMode } from '#source/paint-progress';
@@ -207,9 +207,7 @@ function celebrate(drawing: ActiveDrawing): void {
     Math.round(drawing.spentInMilliseconds / MILLISECONDS_PER_MINUTE_COUNT),
   );
   doneSummary.textContent =
-    minuteCount === 1
-      ? copy.text.gameDoneSummaryOneMinute
-      : formatCopyText(copy.text.gameDoneSummary, { minutes: minuteCount });
+    minuteCount === 1 ? copy.text.gameDoneSummaryOneMinute : gameDoneSummary(minuteCount);
   doneName.textContent = title.textContent;
   doneLevel.dataset.level =
     gameDrawings.find(({ id }) => id === drawing.id)?.level ?? DrawingLevel.SIMPLE;
@@ -494,13 +492,7 @@ function renderSwatches(): void {
     swatch.dataset.number = String(entry.number);
     swatch.style.setProperty('--swatch-color', entry.color);
     swatch.style.setProperty('--entry-index', String(swatches.length));
-    swatch.setAttribute(
-      'aria-label',
-      formatCopyText(copy.text.gameColorNameLabel, {
-        name: colorNameText(entry.name),
-        number: shownNumber,
-      }),
-    );
+    swatch.setAttribute('aria-label', gameColorNameLabel(shownNumber, colorNameText(entry.name)));
     swatch.dataset.colorName = colorNameText(entry.name);
     swatch.setAttribute('aria-pressed', String(entry.number === state.selectedNumber));
     swatch.toggleAttribute('data-done', isColorDone(drawing, entry.number));
@@ -600,11 +592,7 @@ function tapDrawing(clientX: number, clientY: number): void {
     return;
   }
   if (number !== state.selectedNumber) {
-    showToast(
-      formatCopyText(copy.text.gameToastWrongColor, {
-        number: drawing.shownNumbers.get(number) ?? number,
-      }),
-    );
+    showToast(gameToastWrongColor(drawing.shownNumbers.get(number) ?? number));
     return;
   }
   drawing.numberColors.set(region, number);

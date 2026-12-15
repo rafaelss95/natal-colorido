@@ -58,12 +58,12 @@ test('copy text is not concatenated or interpolated', () => {
     file('src/components/Heading.astro', astro),
   ];
   expect(copyProblems(root, sourceTexts)).toEqual([
-    'src/scripts/plus.ts:1 composes copy text, use a parameterized source/copy.ts key',
-    'src/scripts/template.ts:1 composes copy text, use a parameterized source/copy.ts key',
-    'src/components/Heading.astro:2 composes copy text, use a parameterized source/copy.ts key',
-    'src/components/Heading.astro:7 composes copy text, use a parameterized source/copy.ts key',
-    'src/components/Heading.astro:4 composes copy text, use a parameterized source/copy.ts key',
-    'src/components/Heading.astro:5 composes copy text, use a parameterized source/copy.ts key',
+    'src/scripts/plus.ts:1 composes copy text, use a source/copy.ts function that takes the value',
+    'src/scripts/template.ts:1 composes copy text, use a source/copy.ts function that takes the value',
+    'src/components/Heading.astro:2 composes copy text, use a source/copy.ts function that takes the value',
+    'src/components/Heading.astro:7 composes copy text, use a source/copy.ts function that takes the value',
+    'src/components/Heading.astro:4 composes copy text, use a source/copy.ts function that takes the value',
+    'src/components/Heading.astro:5 composes copy text, use a source/copy.ts function that takes the value',
   ]);
 });
 
@@ -89,8 +89,26 @@ test('book copy keys count as copy and are checked the same way', () => {
     file('src/scripts/gift.ts', 'show(copy.text.giftHeading);\nshow(bookCopy.text.backTitle);\n'),
   ];
   expect(copyProblems(root, sourceTexts)).toEqual([
-    'book/build/cover.ts:2 composes copy text, use a parameterized source/copy.ts key',
+    'book/build/cover.ts:2 composes copy text, use a source/copy.ts function that takes the value',
     'source/copy.ts is missing text key backTitle referenced in src/scripts/gift.ts',
+  ]);
+});
+
+test('copy text keeps no placeholders for values', () => {
+  const placeholderCopyText = [
+    'export const copy = {',
+    '  text: {',
+    "    giftHeading: 'Presentes para {name}',",
+    '  },',
+    '} as const;',
+    '',
+  ].join('\n');
+  const sourceTexts = [
+    file('source/copy.ts', placeholderCopyText),
+    file('src/scripts/gift.ts', 'show(copy.text.giftHeading);\n'),
+  ];
+  expect(copyProblems(root, sourceTexts)).toEqual([
+    'source/copy.ts text key giftHeading has a placeholder, use a function that takes the value',
   ]);
 });
 

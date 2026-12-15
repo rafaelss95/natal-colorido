@@ -9,6 +9,7 @@ const copyKeyPattern = /^[a-z][a-zA-Z0-9]*$/u;
 const copyReferencePattern = /\b(?:bookCopy|copy)\.text\.([A-Za-z_]\w*)/gu;
 const copyTextPrefixes = ['bookCopy.text.', 'copy.text.'] as const;
 const iconCharacterPattern = /(?![©®])[\p{Extended_Pictographic}★☆]/u;
+const placeholderPattern = /\{\w+\}/u;
 const skippedConsumerFolders = ['source/checks/', 'tests/'] as const;
 
 export function copyProblems(
@@ -37,6 +38,11 @@ export function copyProblems(
       continue;
     }
     problems.push(`source/copy.ts is missing text key ${key} referenced in ${paths.join(', ')}`);
+  }
+  for (const key of placeholderKeys(copyFile.text)) {
+    problems.push(
+      `source/copy.ts text key ${key} has a placeholder, use a function that takes the value`,
+    );
   }
   for (const [lineIndex, line] of copyFile.text.split('\n').entries()) {
     if (!iconCharacterPattern.test(line)) {
@@ -103,7 +109,7 @@ function compositionProblems(root: string, file: SourceText): ReadonlyArray<stri
   }
   return lineNumbers.map(
     (lineNumber) =>
-      `${path}:${String(lineNumber)} composes copy text, use a parameterized source/copy.ts key`,
+      `${path}:${String(lineNumber)} composes copy text, use a source/copy.ts function that takes the value`,
   );
 }
 
@@ -183,6 +189,30 @@ function isReferencedKey(text: string, key: string): boolean {
 
 function isQuotedKey(text: string, key: string): boolean {
   return text.includes(`"${key}"`) || text.includes(`'${key}'`);
+}
+
+function placeholderKeys(text: string): ReadonlyArray<string> {
+  const source = parsedSource('copy.ts', text);
+  const keys: string[] = [];
+  const visit = (node: typescript.Node): void => {
+    const textObject = textObjectLiteral(node);
+    if (textObject == null) {
+      typescript.forEachChild(node, visit);
+      return;
+    }
+    for (const property of textObject.properties) {
+      if (
+        !typescript.isPropertyAssignment(property) ||
+        !typescript.isStringLiteralLike(property.initializer) ||
+        !placeholderPattern.test(property.initializer.text)
+      ) {
+        continue;
+      }
+      keys.push(propertyNameText(property.name));
+    }
+  };
+  visit(source);
+  return keys;
 }
 
 function propertyNameText(name: typescript.PropertyName): string {

@@ -5,7 +5,7 @@ import CloseButton from '#components/CloseButton.astro';
 import Dialog from '#components/Dialog.astro';
 import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
 import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
-import { copy, formatCopyText } from '#source/copy';
+import { copy, zoomPageLabel } from '#source/copy';
 import { DialogSize } from '#source/dialog-size';
 import { IconSize } from '#source/icons';
 import { PageShape } from '#source/page-shape';
@@ -28,7 +28,7 @@ const titleId = `${dialogId}-title`;
 ---
 <button
   aria-controls={dialogId}
-  aria-label={formatCopyText(copy.text.zoomPageLabel, { title })}
+  aria-label={zoomPageLabel(title)}
   class="page-zoom"
   data-part="page-zoom"
   type="button"

@@ -13,7 +13,7 @@ import { artStripSizing } from '#source/art-image';
 import { ButtonTone } from '#source/button-tone';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
-import { copy, formatCopyText } from '#source/copy';
+import { copy, heroTitle } from '#source/copy';
 import { PageImage, ebook } from '#source/ebook';
 import { FloatCardVariant } from '#source/float-card-variant';
 import { IconSize } from '#source/icons';
@@ -49,7 +49,7 @@ const checkoutLocation = CheckoutLocation.HERO;
       <div class="hero-text">
         <p class="hero-age">{copy.text.heroAgeNote}</p>
         <h1 class="hero-title">
-          {formatCopyText(copy.text.heroTitle, { count: ebook.drawingCount })}{' '}
+          {heroTitle(ebook.drawingCount)}{' '}
           <span class="hero-accent">{copy.text.heroTitleAccent}</span>
         </h1>
         <div aria-hidden="true" class="hero-strip" data-part="hero-strip">

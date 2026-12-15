@@ -11,7 +11,7 @@ import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
 import { checkoutLink } from '#source/checkout-link';
 import { CheckoutLocation } from '#source/checkout-location';
-import { copy, formatCopyText } from '#source/copy';
+import { copy, sampleNote, samplesMoreCount } from '#source/copy';
 import { ebook, samplePages } from '#source/ebook';
 import { DrawingLevel, gameDrawings } from '#source/game-drawings';
 import { PageShape } from '#source/page-shape';
@@ -98,9 +98,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
           >
             <div class="previews-sample-more-body">
               <p class="previews-sample-more-count">
-                {formatCopyText(copy.text.samplesMoreCount, {
-                  count: drawingCount - samplePages.length,
-                })}
+                {samplesMoreCount(drawingCount - samplePages.length)}
               </p>
               <p class="previews-sample-more-text">
                 {copy.text.samplesMoreText}
@@ -120,10 +118,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
         </li>
       </ul>
       <p class="previews-sample-note">
-        {formatCopyText(copy.text.sampleNote, {
-          drawingCount,
-          sampleCount: samplePages.length,
-        })}
+        {sampleNote(samplePages.length, drawingCount)}
       </p>
     </div>
   </div>

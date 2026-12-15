@@ -1,6 +1,6 @@
 import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { copy, formatCopyText } from '#source/copy';
+import { copy, viewSlide } from '#source/copy';
 import { ColorScheme } from '#tests/browser/color-scheme';
 
 const adventLabel = copy.text.includedAdvent;
@@ -15,9 +15,7 @@ function ringOf(thumbnail: Locator): Promise<string> {
 
 test('a thumbnail shows its slide', async ({ page }) => {
   await page.goto('/');
-  const thumbnail = page.getByRole('button', {
-    name: formatCopyText(copy.text.viewSlide, { label: adventLabel }),
-  });
+  const thumbnail = page.getByRole('button', { name: viewSlide(adventLabel) });
   await thumbnail.click();
   await expect(thumbnail).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('img', { name: adventLabel })).toBeVisible();

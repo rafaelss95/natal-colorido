@@ -1,15 +1,13 @@
 ---
 import TestingOnly from '#components/TestingOnly.astro';
-import { copy, formatCopyText } from '#source/copy';
+import { copy, footerSignature } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
 
 type Props = { hasExitOffer?: boolean };
 
 const { hasExitOffer = false } = Astro.props;
 const isGame = Astro.url.pathname.startsWith(GAME_PATH);
-const footerSignatureText = formatCopyText(copy.text.footerSignature, {
-  year: new Date().getFullYear(),
-});
+const footerSignatureText = footerSignature(new Date().getFullYear());
 ---
 <footer class="footer" data-part="footer">
   <div class="container footer-inner">

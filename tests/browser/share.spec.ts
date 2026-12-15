@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy';
+import { copy, shareMessage } from '#source/copy';
 
 const COPIED_DURATION_IN_MILLISECONDS = 2000;
 
@@ -20,9 +20,9 @@ test('the WhatsApp button opens WhatsApp with the message and the site address',
   const link = page.getByRole('link', { name: copy.text.shareWhatsAppLabel });
   const href = new URL((await link.getAttribute('href')) ?? '');
   expect(href.origin).toBe('https://wa.me');
-  const [lead = ''] = copy.text.shareMessage.split('{url}');
-  expect(href.searchParams.get('text')?.startsWith(lead)).toBe(true);
-  expect(href.searchParams.get('text')).toMatch(/https:\/\/\S+\/$/u);
+  const text = href.searchParams.get('text') ?? '';
+  const [, address = ''] = /(https:\/\/\S+\/)$/u.exec(text) ?? [];
+  expect(text).toBe(shareMessage(address));
 });
 
 test('the copy button copies the link and says so in a tooltip', async ({ page }) => {

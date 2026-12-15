@@ -20,7 +20,7 @@ import { ART_IMAGE_QUALITY_PERCENT, artThumbSizing } from '#source/art-image';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
 import { CheckoutLocation } from '#source/checkout-location';
-import { copy, formatCopyText } from '#source/copy';
+import { copy, includedPages, viewSlide } from '#source/copy';
 import { BookPage, ebook } from '#source/ebook';
 import { IconSize } from '#source/icons';
 import type { IncludedItem } from '#source/included-tag';
@@ -35,9 +35,7 @@ import { PaperCardSurface } from '#source/paper-card-surface';
 const includedItems = [
   {
     icon: BookOpenIcon,
-    label: formatCopyText(copy.text.includedPages, {
-      count: ebook.drawingCount,
-    }),
+    label: includedPages(ebook.drawingCount),
     tag: IncludedTag.INCLUDED,
   },
   {
@@ -158,9 +156,7 @@ const checkoutLocation = CheckoutLocation.OFFER;
       <div class="offer-thumbs">
         {slides.map((slide, index) => (
           <button
-            aria-label={formatCopyText(copy.text.viewSlide, {
-              label: slide.label,
-            })}
+            aria-label={viewSlide(slide.label)}
             aria-pressed={index === 0 ? 'true' : 'false'}
             class="offer-thumb"
             data-active={index === 0 ? '' : undefined}

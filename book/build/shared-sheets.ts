@@ -4,7 +4,7 @@ import { castMembers, portraitPlacement } from '#build/cast';
 import { copyHtml, escapeHtml, strongHtml } from '#build/html-text';
 import { levelStarsHtml } from '#build/level-stars';
 import { logoHtml } from '#build/logo';
-import { bookCopy } from '#source/copy';
+import { bookClosingHelp, bookCopy } from '#source/copy';
 import { ebook } from '#source/ebook';
 import { gameDrawings } from '#source/game-drawings';
 import { starPath } from '#source/star-path';
@@ -174,9 +174,7 @@ export function certificateSheet(assets: BookAssets): string {
 export function closingSheet(assets: BookAssets): string {
   const bookClosingTitleHtml = escapeHtml(bookCopy.text.bookClosingTitle);
   const bookClosingTextHtml = escapeHtml(bookCopy.text.bookClosingText);
-  const bookClosingHelpHtml = copyHtml(bookCopy.text.bookClosingHelp, {
-    email: strongHtml(ebook.supportEmail),
-  });
+  const bookClosingHelpHtml = copyHtml(bookClosingHelp, strongHtml(ebook.supportEmail));
   const bookNameHtml = logoHtml(bookCopy.text.bookName);
   return `<section class="sheet text-sheet closing"><img alt="" class="closing-art" src="${artUrl(assets, colorVariant('tree-friends'))}"><h2 class="page-heading center">${bookClosingTitleHtml}</h2><p class="intro center">${bookClosingTextHtml}</p><p class="help center">${bookClosingHelpHtml}</p><p class="closing-brand">${bookNameHtml}</p></section>`;
 }

@@ -56,10 +56,8 @@ export const copy = {
     countdownLabel: 'A oferta acaba em',
     coverBadge: 'Inclui jogo de pintar',
     coverKicker: 'Livro de colorir',
-    coverLead: '{count} desenhos de Natal com Crispim, Rubi, Algodão e a turma toda',
     daysUnit: 'dias',
     discountOff: 'OFF',
-    discountPercent: '{percent}%',
     drawingBells: 'Sinos de Natal',
     drawingBigStocking: 'Meia cheia de brinquedos',
     drawingBunnySnowman: 'Pompom e Paçoca, os coelhinhos',
@@ -115,7 +113,6 @@ export const copy = {
     exitOfferEyebrow: 'Antes de você ir',
     exitOfferText:
       'De bônus, o livro traz o pinte por número no celular ou no tablet. É só escolher uma cor e tocar nas partes com o mesmo número.',
-    exitOfferTitle: '{drawingCount} desenhos para pintar também na tela',
     familyPhotoLabel:
       'Duas páginas do Natal Colorido impressas sobre a mesa, uma com a Rubi já começando a ser pintada, e lápis de cor ao lado.',
     faqAgeAnswer:
@@ -125,8 +122,6 @@ export const copy = {
       'Logo no começo do PDF, uma página traz o QR code e o link do jogo, que abre direto no navegador. Ali também está o link do PDF com os desenhos numerados para imprimir.',
     faqBonusQuestion: 'Como acesso o pinte por número?',
     faqContactLead: 'Para pedir ajuda ou o cancelamento, escreva para',
-    faqContentsAnswer:
-      'São {count} desenhos só com o contorno, prontos para pintar em qualquer ordem. O livro também traz um calendário do Advento, um certificado de artista e todos os desenhos já pintados, como ideias de cores. De bônus, vem a versão pinte por número.',
     faqContentsQuestion: 'O que vem no livro?',
     faqFormatAnswer:
       'É um PDF. Assim que o pagamento é confirmado, chega um e-mail com o acesso ao livro. Guarde esse e-mail para baixar de novo quando quiser.',
@@ -159,7 +154,6 @@ export const copy = {
     footerHomeLink: 'Início',
     footerNavigationLabel: 'Links do rodapé',
     footerQuestionsLink: 'Dúvidas',
-    footerSignature: '© {year} Natal Colorido',
     footerText: 'Livro de colorir 100% digital. Baixe, imprima e pinte.',
     forWhomEyebrow: 'Para a família',
     forWhomTitle: 'Férias em casa, com lápis na mão',
@@ -176,12 +170,9 @@ export const copy = {
     gameCoachNumberClick: 'Clique nas partes listradas com o',
     gameCoachNumberTouch: 'Toque nas partes listradas com o',
     gameCoachPeek: 'Assim fica o desenho pronto',
-    gameColorCount: '{count} cores',
-    gameColorNameLabel: 'Cor {number}: {name}',
     gameComplete: 'Completar (teste)',
     gameDescription: 'Os desenhos do Natal Colorido para pintar por número na tela.',
     gameDoneNext: 'Outro desenho',
-    gameDoneSummary: 'Sua obra de arte ficou pronta em {minutes} minutos.',
     gameDoneSummaryOneMinute: 'Sua obra de arte ficou pronta em 1 minuto.',
     gameDoneTitle: 'Parabéns!',
     gameDoneView: 'Ver o desenho',
@@ -217,7 +208,6 @@ export const copy = {
     gamePreviewVideoLabel: 'Vídeo do Mel, o ursinho, sendo pintado por número no tablet',
     gamePreviewZoom: 'Aproxime para pintar as partes pequenas',
     gameProgressLabel: 'Progresso',
-    gameProgressText: '{percent}% pintado',
     gameRestart: 'Recomeçar',
     gameRestartCancel: 'Cancelar',
     gameRestartConfirm: 'Confirmar',
@@ -228,7 +218,6 @@ export const copy = {
     gameToastColorDone: 'Cor completa!',
     gameToastLoadError: 'Não foi possível abrir o desenho',
     gameToastModes: 'Cada modo guarda a sua pintura',
-    gameToastWrongColor: 'Aqui é a cor {number}',
     gameZoomFit: 'Restaurar zoom',
     gameZoomFitHint: 'Disponível depois de aumentar o zoom',
     gameZoomIn: 'Aumentar zoom',
@@ -239,7 +228,6 @@ export const copy = {
     heroLead:
       'Receba o PDF por e-mail, imprima quantas vezes quiser e aproveite o jogo de pintar no celular ou no tablet.',
     heroSeeDrawings: 'Ver desenhos',
-    heroTitle: '{count} desenhos de Natal para imprimir hoje e',
     heroTitleAccent: 'pintar em família',
     hoursUnit: 'horas',
     includedAdvent: 'Calendário do Advento',
@@ -247,7 +235,6 @@ export const copy = {
     includedCertificate: 'Certificado de artista',
     includedColorIdeas: 'Ideias de cores para cada desenho',
     includedGame: 'Pinte por número no papel, no celular ou no tablet',
-    includedPages: '{count} desenhos de Natal, simples e detalhados',
     includedTag: 'Incluso',
     includedTitle: 'O que vem no livro',
     llmsHomeLink: 'Loja do livro',
@@ -281,7 +268,6 @@ export const copy = {
     priceNote: 'até 24 de dezembro',
     priceNoteLastDay: 'só até hoje',
     priceNoteLastDays: 'só até 24 de dezembro',
-    pricePerPage: '({price} por desenho)',
     privacyBackLabel: 'Voltar para o livro',
     privacyDescription:
       'Como o Natal Colorido trata seus dados: medição de visitas sem cookies, gravação da navegação e anúncios só com o seu aceite, pagamento e entrega por uma plataforma parceira e contato por e-mail.',
@@ -312,9 +298,6 @@ export const copy = {
     privacyVisitsText:
       'Mostra quantas pessoas visitam a loja e quais páginas abrem. Os números vêm somados, sem identificar ninguém e sem cookie. Para recusar, não é preciso fazer nada.',
     privacyVisitsTitle: 'Medição de visitas',
-    sampleNote:
-      'Você está vendo {sampleCount} dos {drawingCount} desenhos, em tamanho reduzido. Abra um desenho para ampliar. As cores do modo colorido são só ilustrativas.',
-    samplesMoreCount: '+{count}',
     samplesMoreDetail: 'Páginas limpas em A4, para imprimir quantas vezes quiser.',
     samplesMoreText: 'desenhos esperando no livro completo',
     secondsUnit: 'seg',
@@ -323,7 +306,6 @@ export const copy = {
     shareImageAlt:
       'Capa do livro Natal Colorido ao lado de páginas do Crispim e da Rubi para pintar',
     shareLabel: 'Compartilhe com quem vai gostar',
-    shareMessage: 'Achei este livro de colorir de Natal para as crianças: {url}',
     shareTitle: 'Natal Colorido, livro de colorir digital',
     shareWhatsAppLabel: 'Compartilhar no WhatsApp',
     shareWhatsAppTooltip: 'WhatsApp',
@@ -336,11 +318,9 @@ export const copy = {
     videoCaptionLabel: 'Português',
     videoPause: 'Pausar vídeo',
     videoPlay: 'Reproduzir vídeo',
-    viewSlide: 'Ver {label}',
     zoomCloseLabel: 'Fechar',
     zoomHint: 'Ampliar',
     zoomNote: 'Esta é uma amostra. No livro, a página vem limpa.',
-    zoomPageLabel: 'Ampliar {title}',
   },
 } as const;
 
@@ -392,7 +372,6 @@ export const bookCopy = {
     bookCharacterRubiRole: 'a rena',
     bookCharacterTicoName: 'Tico',
     bookCharacterTicoRole: 'o duende',
-    bookClosingHelp: 'Dúvidas ou problemas com o arquivo: {email}',
     bookClosingText:
       'Obrigado por levar o Natal Colorido para a sua casa. Quando terminar, imprima de novo e invente outras cores.',
     bookClosingTitle: 'Feliz Natal!',
@@ -400,8 +379,6 @@ export const bookCopy = {
     bookCoverBonus: 'Com calendário do Advento, certificado e ideias de cores',
     bookCoverTitleFirstLine: 'Natal',
     bookCoverTitleSecondLine: 'Colorido',
-    bookGameHelp:
-      'Estes links são para quem tem o livro. Guarde este PDF para voltar ao jogo quando quiser. Ajuda: {email}',
     bookGameIntro:
       'Os mesmos desenhos, agora com números. Cada número tem uma cor na paleta: é só seguir e ver o desenho aparecer.',
     bookGameNote:
@@ -416,15 +393,12 @@ export const bookCopy = {
       'Aponte a câmera para o código ou toque aqui. O jogo abre direto no navegador. Escolha um desenho e toque nas áreas para pintar.',
     bookGameTabletTitle: 'No celular ou no tablet',
     bookGameTitle: 'Bônus: pinte por número',
-    bookHelp: 'Precisa de ajuda? Escreva para {email}',
     bookHowToBonusAdvent: 'Calendário do Advento: pinte um quadrinho por dia até o Natal.',
     bookHowToBonusCertificate: 'Certificado de Artista do Natal, para entregar quando terminar.',
     bookHowToBonusIdeas: 'Ideias de cores: todos os desenhos já pintados, para inspirar.',
     bookHowToBonusNumbers:
       'Pinte por número no papel, no celular ou no tablet: veja a próxima página.',
     bookHowToBonusTitle: 'Bônus',
-    bookHowToIntro:
-      'São {count} desenhos para pintar do jeito que os pequenos quiserem. Escolha um, imprima e pinte. Pode imprimir de novo sempre que quiser.',
     bookHowToLevelDetailed: 'Detalhados: cenas para 5 a 8 anos.',
     bookHowToLevelSimple: 'Simples: formas grandes, boas para 2 a 4 anos.',
     bookHowToLevelTitle: 'Escolha pelo nível',
@@ -458,13 +432,10 @@ export const bookCopy = {
     crispimMailCertificateTitle: 'Lista dos Bonzinhos',
     crispimMailColoringPageTitle: 'Cartões para pintar',
     crispimMailContentsCertificate: 'Certificado da Lista dos Bonzinhos.',
-    crispimMailContentsColoringCards: '{count} cartões para pintar, simples e detalhados.',
     crispimMailContentsGiftCard: 'Extra: cartão para quem dá o livro de presente.',
     crispimMailContentsLetter: 'Cartinha para o Crispim.',
     crispimMailContentsReply: 'Resposta do Crispim, para você completar.',
-    crispimMailContentsTags: '{count} etiquetas para os presentes.',
     crispimMailContentsTitle: 'O que vem aqui',
-    crispimMailCoverBonus: 'Com {cardCount} cartões para pintar e {tagCount} etiquetas de presente',
     crispimMailCoverLead:
       'A cartinha para o Crispim, a resposta dele e o certificado da Lista dos Bonzinhos',
     crispimMailCoverTitleFirstLine: 'Correio do',
@@ -497,7 +468,6 @@ export const bookCopy = {
     crispimMailGreetingTogether: 'Natal é estar junto!',
     crispimMailIntro:
       'Para viver a magia do Natal em família: a criança escreve para o Crispim, recebe a resposta dele e entra na Lista dos Bonzinhos.',
-    crispimMailLetterAge: 'Tenho {age} anos.',
     crispimMailLetterDrawing: 'Meu desenho para você:',
     crispimMailLetterGreeting: 'Querido Crispim,',
     crispimMailLetterLearned: 'Este ano, eu aprendi a',
@@ -512,7 +482,6 @@ export const bookCopy = {
     crispimMailReplyClosing: 'Com carinho,',
     crispimMailReplyFriends: 'A Rubi me contou que você adora',
     crispimMailReplyGoodDeed: 'Eu vi que este ano você',
-    crispimMailReplyGreeting: 'Olá, {name}!',
     crispimMailReplyKicker: 'Direto do Polo Norte',
     crispimMailReplyOpening:
       'Recebi a sua cartinha e fiquei muito feliz! A Rubi e o Algodão leram junto comigo.',
@@ -529,8 +498,6 @@ export const bookCopy = {
       'No fim, o desenho fica como este. As últimas páginas mostram todos os desenhos pintados, para conferir. Se a impressora for preto e branco, use o nome da cor que aparece embaixo de cada número.',
     numberedBookHelp: 'Imprima em folha A4, na vertical, com a opção "Ajustar à página".',
     numberedBookHowToTitle: 'Como pintar por número',
-    numberedBookLead:
-      'Os mesmos {count} desenhos, com um número em cada área e a cor certa no pé da página',
     numberedBookStepFree:
       'Áreas sem número são livres: pinte com a cor que quiser ou deixe em branco.',
     numberedBookStepLegend: 'No pé da página, cada número mostra uma cor e o nome dela.',
@@ -544,11 +511,114 @@ export const bookCopy = {
   },
 } as const;
 
-export function formatCopyText(
-  template: string,
-  values: Readonly<Record<string, number | string>>,
-): string {
-  return template.replaceAll(/\{(\w+)\}/gu, (placeholder, name: string) =>
-    String(values[name] ?? placeholder),
-  );
+export function bookClosingHelp(email: string): string {
+  return `Dúvidas ou problemas com o arquivo: ${email}`;
+}
+
+export function bookGameHelp(email: string): string {
+  return `Estes links são para quem tem o livro. Guarde este PDF para voltar ao jogo quando quiser. Ajuda: ${email}`;
+}
+
+export function bookHelp(email: string): string {
+  return `Precisa de ajuda? Escreva para ${email}`;
+}
+
+export function bookHowToIntro(count: number): string {
+  return `São ${String(count)} desenhos para pintar do jeito que os pequenos quiserem. Escolha um, imprima e pinte. Pode imprimir de novo sempre que quiser.`;
+}
+
+export function coverLead(count: number): string {
+  return `${String(count)} desenhos de Natal com Crispim, Rubi, Algodão e a turma toda`;
+}
+
+export function crispimMailContentsColoringCards(count: number): string {
+  return `${String(count)} cartões para pintar, simples e detalhados.`;
+}
+
+export function crispimMailContentsTags(count: number): string {
+  return `${String(count)} etiquetas para os presentes.`;
+}
+
+export function crispimMailCoverBonus(cardCount: number, tagCount: number): string {
+  return `Com ${String(cardCount)} cartões para pintar e ${String(tagCount)} etiquetas de presente`;
+}
+
+export function crispimMailLetterAge(age: string): string {
+  return `Tenho ${age} anos.`;
+}
+
+export function crispimMailReplyGreeting(name: string): string {
+  return `Olá, ${name}!`;
+}
+
+export function discountPercent(percent: number): string {
+  return `${String(percent)}%`;
+}
+
+export function exitOfferTitle(drawingCount: number): string {
+  return `${String(drawingCount)} desenhos para pintar também na tela`;
+}
+
+export function faqContentsAnswer(count: number): string {
+  return `São ${String(count)} desenhos só com o contorno, prontos para pintar em qualquer ordem. O livro também traz um calendário do Advento, um certificado de artista e todos os desenhos já pintados, como ideias de cores. De bônus, vem a versão pinte por número.`;
+}
+
+export function footerSignature(year: number): string {
+  return `© ${String(year)} Natal Colorido`;
+}
+
+export function gameColorCount(count: number): string {
+  return `${String(count)} cores`;
+}
+
+export function gameColorNameLabel(colorNumber: number, name: string): string {
+  return `Cor ${String(colorNumber)}: ${name}`;
+}
+
+export function gameDoneSummary(minutes: number): string {
+  return `Sua obra de arte ficou pronta em ${String(minutes)} minutos.`;
+}
+
+export function gameProgressText(percent: number): string {
+  return `${String(percent)}% pintado`;
+}
+
+export function gameToastWrongColor(colorNumber: number): string {
+  return `Aqui é a cor ${String(colorNumber)}`;
+}
+
+export function heroTitle(count: number): string {
+  return `${String(count)} desenhos de Natal para imprimir hoje e`;
+}
+
+export function includedPages(count: number): string {
+  return `${String(count)} desenhos de Natal, simples e detalhados`;
+}
+
+export function numberedBookLead(count: number): string {
+  return `Os mesmos ${String(count)} desenhos, com um número em cada área e a cor certa no pé da página`;
+}
+
+export function pricePerPage(price: string): string {
+  return `(${price} por desenho)`;
+}
+
+export function sampleNote(sampleCount: number, drawingCount: number): string {
+  return `Você está vendo ${String(sampleCount)} dos ${String(drawingCount)} desenhos, em tamanho reduzido. Abra um desenho para ampliar. As cores do modo colorido são só ilustrativas.`;
+}
+
+export function samplesMoreCount(count: number): string {
+  return `+${String(count)}`;
+}
+
+export function shareMessage(url: string): string {
+  return `Achei este livro de colorir de Natal para as crianças: ${url}`;
+}
+
+export function viewSlide(label: string): string {
+  return `Ver ${label}`;
+}
+
+export function zoomPageLabel(title: string): string {
+  return `Ampliar ${title}`;
 }

@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { pageImages } from '#assets/page-images';
 import LogoMark from '#components/LogoMark.astro';
 import { ART_IMAGE_QUALITY_PERCENT, artCardSizing } from '#source/art-image';
-import { copy, formatCopyText } from '#source/copy';
+import { copy, coverLead } from '#source/copy';
 import { CoverCorners } from '#source/cover-corners';
 import { coverPages, ebook } from '#source/ebook';
 import { starPath } from '#source/star-path';
@@ -52,9 +52,7 @@ const cornerClasses = {
       <LogoMark />
       {copy.text.ebookTitle}
     </p>
-    <p class="ebook-cover-lead">
-      {formatCopyText(copy.text.coverLead, { count: ebook.drawingCount })}
-    </p>
+    <p class="ebook-cover-lead">{coverLead(ebook.drawingCount)}</p>
   </div>
   <div class="ebook-cover-cards">
     <div class="ebook-cover-card ebook-cover-card-left">

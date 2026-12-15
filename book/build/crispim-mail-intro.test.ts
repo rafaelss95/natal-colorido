@@ -3,7 +3,7 @@ import { crispimMailIntroSheet, introPoses } from '#build/crispim-mail-intro';
 import { giftTagCount } from '#build/gift-tags';
 import { greetingCardCount } from '#build/greeting-cards';
 import { escapeHtml } from '#build/html-text';
-import { bookCopy, formatCopyText } from '#source/copy';
+import { bookCopy, crispimMailContentsColoringCards, crispimMailContentsTags } from '#source/copy';
 
 const INTRO_CARD_COUNT = 4;
 const LEVEL_STAR_COUNT = 3;
@@ -20,8 +20,8 @@ test('names the kit and lists every piece, counting the tags and the cards', () 
     bookCopy.text.crispimMailContentsLetter,
     bookCopy.text.crispimMailContentsReply,
     bookCopy.text.crispimMailContentsCertificate,
-    formatCopyText(bookCopy.text.crispimMailContentsTags, { count: giftTagCount }),
-    formatCopyText(bookCopy.text.crispimMailContentsColoringCards, { count: greetingCardCount }),
+    crispimMailContentsTags(giftTagCount),
+    crispimMailContentsColoringCards(greetingCardCount),
     bookCopy.text.crispimMailContentsGiftCard,
   ]) {
     expect(html).toContain(escapeHtml(text));
