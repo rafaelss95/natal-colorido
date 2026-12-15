@@ -75,7 +75,7 @@ const checkoutLocation = CheckoutLocation.HERO;
         <p class="hero-lead">{copy.text.heroLead}</p>
       </div>
       <div class="hero-buy">
-        <div class="hero-price-row">
+        <div class="hero-price-row" data-part="hero-price">
           <div class="hero-price-line">
             <Price size={PriceSize.HERO} />
             <PricePerPage />
@@ -158,6 +158,7 @@ const checkoutLocation = CheckoutLocation.HERO;
     color: var(--pine-ink);
     font-size: 0.8125rem;
     font-weight: 600;
+    line-height: 1.125rem;
     padding: 0.25rem 0.75rem;
 
     @media (--desktop-screen) {

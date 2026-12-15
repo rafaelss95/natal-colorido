@@ -8,18 +8,20 @@ import { drawingData } from '#assets/game/teddy/data';
 import { reportProblems } from '#source/checks/report';
 import { shownColorNumbers } from '#source/drawing-data';
 import { GAME_PATH } from '#source/game-drawings';
-import { GeneratedOutput, saveRepositoryDigest } from '#source/generated-files';
 import { startPreviewServer } from '#source/preview-server';
 
 const CELEBRATION_HOLD_IN_MILLISECONDS = 2200;
 const CLOCK_ALIGNMENT_IN_MILLISECONDS = 1000;
 const COLOR_PAUSE_IN_MILLISECONDS = 300;
 const CROSSFADE_IN_MILLISECONDS = 600;
+const ENCODER_THREAD_COUNT = 1;
+const RELEASE_POLL_IN_MILLISECONDS = 20;
 const FRAME_RATE = 30;
 const HALF = 0.5;
 const JPEG_QUALITY_PERCENT = 92;
 const LOAD_WAIT_IN_MILLISECONDS = 1500;
 const MAXIMUM_CAPTURE_ATTEMPT_COUNT = 10;
+const MAXIMUM_RELEASE_POLL_COUNT = 100;
 const MILLISECONDS_PER_SECOND = 1000;
 const FRAME_DURATION_IN_MILLISECONDS = MILLISECONDS_PER_SECOND / FRAME_RATE;
 const FRAME_NUMBER_DIGIT_COUNT = 5;
@@ -108,6 +110,7 @@ function encodeVideo(frameFolder: string, frameCount: number): void {
         `[0:v][1:v]xfade=transition=fade:duration=${String(crossfadeInSeconds)}:offset=${String(durationInSeconds - crossfadeInSeconds)},${videoScale},format=yuv420p`,
       ],
       ['-c:v', 'libx264', '-crf', String(VIDEO_QUALITY_FACTOR), '-preset', 'veryfast'],
+      ['-threads', String(ENCODER_THREAD_COUNT)],
       ['-movflags', '+faststart', '-an', temporaryPath],
     ].flat(),
   );
@@ -139,6 +142,7 @@ async function paintDrawing(recording: Recording): Promise<void> {
     await page
       .locator(`[data-part="game-number-swatches"] [data-number="${String(number)}"]`)
       .tap();
+    await waitForRelease(page);
     await film(recording, COLOR_PAUSE_IN_MILLISECONDS);
     for (const { label } of drawingData.regions.filter((region) => region.number === number)) {
       if (label == null) {
@@ -148,6 +152,7 @@ async function paintDrawing(recording: Recording): Promise<void> {
         bounds.x + ((label.column + HALF) / drawingData.width) * bounds.width,
         bounds.y + ((label.row + HALF) / drawingData.height) * bounds.height,
       );
+      await waitForRelease(page);
       await film(recording, TAP_INTERVAL_IN_MILLISECONDS);
     }
   }
@@ -171,6 +176,7 @@ async function record(address: string): Promise<void> {
     await page.addStyleTag({ content: tapHighlightStyle });
     await page.clock.runFor(LOAD_WAIT_IN_MILLISECONDS);
     await page.locator('[data-part="game-fullscreen"]').tap();
+    await waitForRelease(page);
     await page.clock.runFor(LOAD_WAIT_IN_MILLISECONDS);
     await page.addStyleTag({ content: zoomPassThroughStyle });
     await settleAnimations(page);
@@ -181,7 +187,6 @@ async function record(address: string): Promise<void> {
     await film(recording, CELEBRATION_HOLD_IN_MILLISECONDS);
     encodeVideo(frameFolder, recording.frameCount);
     savePoster(frameFolder);
-    saveRepositoryDigest(process.cwd(), GeneratedOutput.VIDEO);
   } finally {
     await browser.close();
     rmSync(frameFolder, { force: true, recursive: true });
@@ -208,6 +213,21 @@ function seedRandomNumbers(seed: number): void {
     state = (state * multiplier) % modulus;
     return state / modulus;
   };
+}
+
+async function waitForRelease(page: Page): Promise<void> {
+  for (let poll = 0; poll < MAXIMUM_RELEASE_POLL_COUNT; poll += 1) {
+    const isPressed = await page.evaluate(() => document.querySelector(':active') != null);
+    if (!isPressed) {
+      return;
+    }
+    await new Promise((resolve) => {
+      setTimeout(resolve, RELEASE_POLL_IN_MILLISECONDS);
+    });
+  }
+  throw new Error(
+    `a tapped element stayed pressed over ${String(MAXIMUM_RELEASE_POLL_COUNT)} checks`,
+  );
 }
 
 const server = await startPreviewServer(PREVIEW_PORT_NUMBER);

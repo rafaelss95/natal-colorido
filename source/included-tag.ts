@@ -5,4 +5,9 @@ export enum IncludedTag {
   INCLUDED = 'included',
 }
 
-export type IncludedItem = { icon: IconComponent; label: string; tag: IncludedTag };
+export type IncludedItem = {
+  icon: IconComponent;
+  label: string;
+  purpose: string;
+  tag: IncludedTag;
+};

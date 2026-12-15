@@ -66,7 +66,6 @@ jobs:
           node-version-file: .node-version
       - run: npm ci
       - run: npm run check:dead-code
-      - run: npm run check:generated
       - run: npm run check:line-endings
       - run: npm run check:sorted
       - run: npm run check:source
@@ -75,6 +74,40 @@ jobs:
       - run: npm run lint:styles
       - run: npm run typecheck
       - run: npm test
+
+  generated:
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version-file: .node-version
+      - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          path: ~/.cache/ms-playwright
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install --yes ffmpeg librsvg2-bin
+        timeout-minutes: 3
+      - run: npm run check:generated
+        env:
+          GENERATED_BASE_REF: ${{ github.event_name == 'push' && github.event.before || 'origin/main' }}
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-files
+          path: |
+            book/delivered-files.json
+            book/out/*.pdf
+            book/out/*.png
+            public/videos/game-preview.mp4
+            src/assets/videos/game-preview-poster.jpg
+          retention-days: 7
 
   pull-request-title:
     if: github.event_name == 'pull_request' && github.event.pull_request.draft == false
