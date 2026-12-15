@@ -11,7 +11,7 @@ const notes = [
 ---
 <ul class="trust-notes">
   {notes.map((note) => (
-    <li class="hover-group trust-notes-note">
+    <li class="hover-group trust-notes-item">
       <span class="hover-tilt trust-notes-icon">
         <note.icon size={IconSize.MEDIUM} />
       </span>
@@ -32,7 +32,7 @@ const notes = [
     padding-top: 0.125rem;
   }
 
-  .trust-notes-note {
+  .trust-notes-item {
     align-items: flex-start;
     color: var(--text-soft);
     display: flex;

@@ -97,7 +97,7 @@ const flowSteps = [
               ))}
             </ol>
           </div>
-          <div class="final-call-to-action-actions">
+          <div class="final-call-to-action-purchase">
             <div class="final-call-to-action-deal">
               <p class="final-call-to-action-price-label">
                 <PhaseText texts={phaseTexts.offerLabel} />
@@ -184,25 +184,6 @@ const flowSteps = [
   import '#scripts/share';
 </script>
 <style>
-  .final-call-to-action-actions {
-    align-items: center;
-    gap: 1rem;
-
-    @media (--desktop-screen) {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-    }
-
-    @media (--phone-screen) {
-      display: grid;
-    }
-
-    @media (--tablet-screen) and (--below-desktop-screen) {
-      display: flex;
-      flex-wrap: wrap;
-    }
-  }
-
   .final-call-to-action-background {
     height: 100%;
     inset: 0;
@@ -407,6 +388,25 @@ const flowSteps = [
     display: block;
     height: 0.25rem;
     width: 0.25rem;
+  }
+
+  .final-call-to-action-purchase {
+    align-items: center;
+    gap: 1rem;
+
+    @media (--desktop-screen) {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    @media (--phone-screen) {
+      display: grid;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      display: flex;
+      flex-wrap: wrap;
+    }
   }
 
   .final-call-to-action-share {
