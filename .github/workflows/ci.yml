@@ -93,6 +93,7 @@ jobs:
           path: ~/.cache/ms-playwright
       - run: npx playwright install --with-deps chromium
       - run: sudo apt-get install --yes ffmpeg librsvg2-bin
+        timeout-minutes: 3
       - run: npm run check:generated
         env:
           GENERATED_BASE_REF: ${{ github.event_name == 'push' && github.event.before || 'origin/main' }}
