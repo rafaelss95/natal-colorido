@@ -63,7 +63,6 @@ const visibleConsentKeys = [
   'privacySessionText',
   'privacySessionTitle',
   'privacyTitle',
-  'privacyUpdated',
   'privacyVisitsText',
   'privacyVisitsTitle',
 ] as const;

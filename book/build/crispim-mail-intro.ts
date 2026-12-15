@@ -10,11 +10,21 @@ import { SpriteName } from '#drawing/sprites/sprite';
 import {
   bookCopy,
   bookHelp,
+  bookHowToLevelDetailed,
+  bookHowToLevelSimple,
   crispimMailContentsColoringCards,
   crispimMailContentsTags,
+  crispimMailPrintPaper,
 } from '#source/copy';
 import { ebook } from '#source/ebook';
 import { DrawingLevel } from '#source/game-drawings';
+import {
+  BOOK_MAXIMUM_AGE_IN_YEARS,
+  BOOK_MINIMUM_AGE_IN_YEARS,
+  DETAILED_DRAWING_MINIMUM_AGE_IN_YEARS,
+  SIMPLE_DRAWING_MAXIMUM_AGE_IN_YEARS,
+  STURDY_PAPER_WEIGHT_IN_GRAMS,
+} from '#source/store-numbers';
 
 const introCards = [
   {
@@ -32,7 +42,7 @@ const introCards = [
     items: [
       bookCopy.text.bookHowToPrintSheet,
       bookCopy.text.bookHowToPrintFit,
-      bookCopy.text.crispimMailPrintPaper,
+      crispimMailPrintPaper(STURDY_PAPER_WEIGHT_IN_GRAMS),
       bookCopy.text.crispimMailPrintColor,
     ],
     title: bookCopy.text.bookHowToPrintTitle,
@@ -47,8 +57,14 @@ const introCards = [
   },
 ] as const;
 const levelItems = [
-  { level: DrawingLevel.SIMPLE, text: bookCopy.text.bookHowToLevelSimple },
-  { level: DrawingLevel.DETAILED, text: bookCopy.text.bookHowToLevelDetailed },
+  {
+    level: DrawingLevel.SIMPLE,
+    text: bookHowToLevelSimple(BOOK_MINIMUM_AGE_IN_YEARS, SIMPLE_DRAWING_MAXIMUM_AGE_IN_YEARS),
+  },
+  {
+    level: DrawingLevel.DETAILED,
+    text: bookHowToLevelDetailed(DETAILED_DRAWING_MINIMUM_AGE_IN_YEARS, BOOK_MAXIMUM_AGE_IN_YEARS),
+  },
 ] as const;
 const useItems = [bookCopy.text.crispimMailUseLetter, bookCopy.text.crispimMailUseReply] as const;
 export const introPoses = [

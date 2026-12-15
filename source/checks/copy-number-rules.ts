@@ -1,0 +1,67 @@
+import typescript from 'typescript';
+import { isCopyFile } from '#source/checks/file-kinds';
+
+const numberPattern = /\d+(?:[.,:/]\d+)*/gu;
+const allowedAfterPattern = /^(?:[ºª]|%)/u;
+const allowedBeforePattern = /(?:\bartigo\s|\p{L})$/u;
+const WHOLE_PERCENT_TEXT = '100';
+
+export function copyNumberProblems(
+  filePath: string,
+  source: typescript.SourceFile,
+): ReadonlyArray<string> {
+  if (!isCopyFile(filePath)) {
+    return [];
+  }
+  const problems: string[] = [];
+  const visit = (node: typescript.Node): void => {
+    if (typescript.isImportDeclaration(node) || typescript.isExportDeclaration(node)) {
+      return;
+    }
+    for (const part of literalParts(node)) {
+      const number = writtenNumber(part);
+      if (number.length === 0) {
+        continue;
+      }
+      const { line } = source.getLineAndCharacterOfPosition(node.getStart(source));
+      problems.push(
+        `${filePath}:${String(line + 1)} writes the number ${number} in the copy, take it as a parameter and pass the constant from source/store-numbers.ts`,
+      );
+    }
+    typescript.forEachChild(node, visit);
+  };
+  visit(source);
+  return problems;
+}
+
+function isAllowedNumber(number: string, before: string, after: string): boolean {
+  if (allowedBeforePattern.test(before)) {
+    return true;
+  }
+  if (!allowedAfterPattern.test(after)) {
+    return false;
+  }
+  return !after.startsWith('%') || number === WHOLE_PERCENT_TEXT;
+}
+
+function literalParts(node: typescript.Node): ReadonlyArray<string> {
+  if (typescript.isStringLiteralLike(node)) {
+    return [node.text];
+  }
+  if (typescript.isTemplateExpression(node)) {
+    return [node.head.text, ...node.templateSpans.map((span) => span.literal.text)];
+  }
+  return [];
+}
+
+function writtenNumber(text: string): string {
+  for (const match of text.matchAll(numberPattern)) {
+    const [number] = match;
+    const before = text.slice(0, match.index);
+    const after = text.slice(match.index + number.length);
+    if (!isAllowedNumber(number, before, after)) {
+      return number;
+    }
+  }
+  return '';
+}

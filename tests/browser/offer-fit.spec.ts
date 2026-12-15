@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy';
+import { copy, guaranteeNote } from '#source/copy';
+import { GUARANTEE_IN_DAYS } from '#source/store-numbers';
 
 const LAPTOP_HEIGHT_IN_PIXELS = 760;
 const LAPTOP_WIDTH_IN_PIXELS = 1440;
@@ -11,7 +12,9 @@ test('on a 13-inch laptop the whole book offer fits one screen', async ({ page }
   await page.goto('/');
   await page.getByRole('link', { exact: true, name: copy.text.navigationBook }).first().click();
   await expect(page.getByText(copy.text.includedTitle, { exact: true })).toBeInViewport();
-  await expect(page.getByText(copy.text.guaranteeNote).first()).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText(guaranteeNote(GUARANTEE_IN_DAYS)).first()).toBeInViewport({
+    ratio: 1,
+  });
   await expect(page.locator('[data-part="offer-label"]')).toHaveText(copy.text.slideCover);
   await expect(page.locator('[data-part="offer-label"]')).toBeInViewport({ ratio: 1 });
 });

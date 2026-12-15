@@ -5,8 +5,9 @@ import LogoMark from '#components/LogoMark.astro';
 import { ART_IMAGE_QUALITY_PERCENT, artCardSizing } from '#source/art-image';
 import { copy, coverLead } from '#source/copy';
 import { CoverCorners } from '#source/cover-corners';
-import { coverPages, ebook } from '#source/ebook';
+import { coverPages } from '#source/ebook';
 import { starPath } from '#source/star-path';
+import { DRAWING_COUNT } from '#source/store-numbers';
 
 type Props = { corners?: CoverCorners };
 
@@ -52,7 +53,7 @@ const cornerClasses = {
       <LogoMark />
       {copy.text.ebookTitle}
     </p>
-    <p class="ebook-cover-lead">{coverLead(ebook.drawingCount)}</p>
+    <p class="ebook-cover-lead">{coverLead(DRAWING_COUNT)}</p>
   </div>
   <div class="ebook-cover-cards">
     <div class="ebook-cover-card ebook-cover-card-left">

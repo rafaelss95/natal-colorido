@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy';
+import { copy, guaranteeNote } from '#source/copy';
+import { GUARANTEE_IN_DAYS } from '#source/store-numbers';
 
 const OFFER_PHASE_TIME = '2026-12-14T12:00:00-03:00';
 const PIXEL_TOLERANCE_IN_PIXELS = 1;
@@ -16,7 +17,7 @@ test('the countdown, trust notes and gift link sit in order above the buy button
   const button = card.getByRole('link', { name: copy.text.buyFullTitle });
   const details = [
     offer.getByText(copy.text.countdownLabel),
-    offer.getByText(copy.text.guaranteeNote),
+    offer.getByText(guaranteeNote(GUARANTEE_IN_DAYS)),
     offer.getByText(copy.text.paymentNote),
     offer.getByRole('link', { name: copy.text.giftLinkLabel }),
   ] as const;

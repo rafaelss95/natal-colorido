@@ -2,11 +2,12 @@
 import MailCheckIcon from '#components/icons/MailCheckIcon.astro';
 import ShieldCheckIcon from '#components/icons/ShieldCheckIcon.astro';
 import ShoppingBagIcon from '#components/icons/ShoppingBagIcon.astro';
-import { copy } from '#source/copy';
+import { copy, guaranteeNote } from '#source/copy';
 import { IconSize } from '#source/icons';
+import { GUARANTEE_IN_DAYS } from '#source/store-numbers';
 
 const notes = [
-  { icon: ShieldCheckIcon, text: copy.text.guaranteeNote },
+  { icon: ShieldCheckIcon, text: guaranteeNote(GUARANTEE_IN_DAYS) },
   { icon: MailCheckIcon, text: copy.text.paymentNote },
   { icon: ShoppingBagIcon, text: copy.text.checkoutNote },
 ];

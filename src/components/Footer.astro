@@ -1,11 +1,12 @@
 ---
 import FooterLink from '#components/FooterLink.astro';
 import TestingOnly from '#components/TestingOnly.astro';
-import { copy, footerSignature } from '#source/copy';
+import { copy, footerSignature, paymentSummary } from '#source/copy';
 import { FooterLinkVariant } from '#source/footer-link-variant';
 import { GAME_PATH } from '#source/game-drawings';
 import { siteAddress } from '#source/site-address';
 import { isProductionBuild } from '#source/site-url';
+import { GUARANTEE_IN_DAYS } from '#source/store-numbers';
 
 type Props = { hasExitOffer?: boolean };
 
@@ -57,7 +58,9 @@ const footerSignatureText = footerSignature(new Date().getFullYear());
       </nav>
     </div>
     <div class="footer-row">
-      <p class="footer-fine footer-payment">{copy.text.paymentSummary}</p>
+      <p class="footer-fine footer-payment">
+        {paymentSummary(GUARANTEE_IN_DAYS)}
+      </p>
       <p class="footer-fine footer-signature">{footerSignatureText}</p>
     </div>
   </div>

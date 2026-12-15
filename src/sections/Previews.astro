@@ -12,7 +12,7 @@ import { ButtonWidth } from '#source/button-width';
 import { checkoutLink } from '#source/checkout-link';
 import { CheckoutLocation } from '#source/checkout-location';
 import { copy, sampleNote, samplesMoreCount } from '#source/copy';
-import { ebook, samplePages } from '#source/ebook';
+import { samplePages } from '#source/ebook';
 import { DrawingLevel, gameDrawings } from '#source/game-drawings';
 import { PageShape } from '#source/page-shape';
 import {
@@ -22,8 +22,9 @@ import {
 } from '#source/segmented-control';
 import { BuyButtonElement } from '#source/buy-button-element';
 import { BuyButtonPlacement } from '#source/buy-button-placement';
+import { DRAWING_COUNT } from '#source/store-numbers';
 
-const drawingCount = ebook.drawingCount;
+const drawingCount = DRAWING_COUNT;
 const levelLabels = {
   [DrawingLevel.DETAILED]: copy.text.drawingLevelDetailed,
   [DrawingLevel.SIMPLE]: copy.text.drawingLevelSimple,
