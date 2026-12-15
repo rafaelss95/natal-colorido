@@ -58,13 +58,11 @@ export function coloringSheets(assets: BookAssets): string {
 }
 
 export function offerDrawingSheet(assets: BookAssets): string {
-  for (const [index, drawing] of gameDrawings.entries()) {
-    if (drawing.id !== OFFER_DRAWING) {
-      continue;
-    }
-    return coloringSheet(assets, drawing, index + 1);
+  const drawing = gameDrawings.find(({ id }) => id === OFFER_DRAWING);
+  if (drawing == null) {
+    throw new Error(`Missing offer drawing ${OFFER_DRAWING}`);
   }
-  throw new Error(`Missing offer drawing ${OFFER_DRAWING}`);
+  return coloringSheet(assets, drawing, null);
 }
 
 export function coverSheet(assets: BookAssets): string {
@@ -148,7 +146,7 @@ export function pagedGrid(pageSize: number, sheet: (start: number) => string): s
 }
 
 export function pageFooterHtml({ level, number, title }: PageFooter): string {
-  return `<div class="page-footer"><p class="page-meta">${levelStarsHtml(level, 'level-stars')} ${escapeHtml(levelName(level))}</p><p class="page-title">${escapeHtml(title)}</p><span class="page-number">${String(number)}</span></div>`;
+  return `<div class="page-footer"><p class="page-meta">${levelStarsHtml(level, 'level-stars')} ${escapeHtml(levelName(level))}</p><p class="page-title">${escapeHtml(title)}</p>${number == null ? '' : `<span class="page-number">${String(number)}</span>`}</div>`;
 }
 
 export function bulletListHtml(items: ReadonlyArray<string>): string {
@@ -162,11 +160,11 @@ export function howToCardHtml(title: string, content: string): string {
 function coloringSheet(
   assets: BookAssets,
   { id, level, title }: ColoringDrawing,
-  number: number,
+  number: number | null,
 ): string {
   return `<section class="sheet page coloring-page"><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"></div>${pageFooterHtml({ level, number, title })}</section>`;
 }
 
 type ColoringDrawing = { id: string; level: DrawingLevel; title: string };
 
-type PageFooter = { level: DrawingLevel; number: number; title: string };
+type PageFooter = { level: DrawingLevel; number: number | null; title: string };

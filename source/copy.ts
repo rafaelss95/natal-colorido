@@ -151,7 +151,7 @@ export const copy = {
     finalFlowGet: 'Garanta',
     finalFlowLabel: 'Do pedido ao desenho',
     finalFlowPaint: 'Pinte',
-    finalText: 'Crispim, Rubi, Algodão e muito aconchego para pintar do seu jeito.',
+    finalText: 'Crispim, Rubi, Algodão e a turma toda, para pintar do seu jeito.',
     finalTitle: 'Um Natal para pintar',
     footerCookiesLink: 'Cookies',
     footerExitOfferLink: 'Oferta de saída',
@@ -339,7 +339,7 @@ export const copy = {
     viewSlide: 'Ver {label}',
     zoomCloseLabel: 'Fechar',
     zoomHint: 'Ampliar',
-    zoomNote: 'Amostra. No livro, a página vem limpa, em A4.',
+    zoomNote: 'Esta é uma amostra. No livro, a página vem limpa.',
     zoomPageLabel: 'Ampliar {title}',
   },
 } as const;
