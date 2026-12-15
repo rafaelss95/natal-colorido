@@ -27,7 +27,7 @@
     "target": "es2024",
     "verbatimModuleSyntax": true
   },
-  "exclude": ["dist", "node_modules"],
+  "exclude": ["dist", "dist-pixel", "node_modules"],
   "extends": "astro/tsconfigs/strict",
   "include": [
     ".astro/types.d.ts",

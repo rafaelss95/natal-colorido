@@ -1,6 +1,12 @@
 import { defineConfig } from '@playwright/test';
+import {
+  PIXEL_PREVIEW_PORT_NUMBER,
+  pixelPreviewFolder,
+  pixelTestIdentifier,
+} from '#tests/browser/pixel-preview';
 
 const CONTINUOUS_INTEGRATION_RETRY_COUNT = 2;
+const PIXEL_PREVIEW_TIMEOUT_IN_MILLISECONDS = 180_000;
 const PREVIEW_PORT_NUMBER = 4321;
 const isContinuousIntegration = process.env.CI != null;
 
@@ -48,9 +54,22 @@ export default defineConfig({
     locale: 'pt-BR',
     timezoneId: 'America/Sao_Paulo',
   },
-  webServer: {
-    command: `npm run preview -- --ignore-lock --port ${String(PREVIEW_PORT_NUMBER)}`,
-    port: PREVIEW_PORT_NUMBER,
-    reuseExistingServer: !isContinuousIntegration,
-  },
+  webServer: [
+    {
+      command: `npm run preview -- --ignore-lock --port ${String(PREVIEW_PORT_NUMBER)}`,
+      port: PREVIEW_PORT_NUMBER,
+      reuseExistingServer: !isContinuousIntegration,
+    },
+    {
+      command: `npm run build -- --outDir ${pixelPreviewFolder} && npm run preview -- --ignore-lock --outDir ${pixelPreviewFolder} --port ${String(PIXEL_PREVIEW_PORT_NUMBER)}`,
+      env: {
+        META_PIXEL_ENABLED: 'on',
+        META_PIXEL_ID: pixelTestIdentifier,
+        WORKERS_CI_BRANCH: 'main',
+      },
+      port: PIXEL_PREVIEW_PORT_NUMBER,
+      reuseExistingServer: !isContinuousIntegration,
+      timeout: PIXEL_PREVIEW_TIMEOUT_IN_MILLISECONDS,
+    },
+  ],
 });

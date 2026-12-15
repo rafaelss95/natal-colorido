@@ -7,6 +7,7 @@ const skippedDirectoryNames = new Set<string>([
   '.wrangler',
   'coverage',
   'dist',
+  'dist-pixel',
   'node_modules',
   'out',
   'playwright-report',
