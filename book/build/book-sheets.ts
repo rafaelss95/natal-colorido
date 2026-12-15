@@ -6,7 +6,7 @@ import { logoHtml } from '#build/logo';
 import { qrCodeSvg } from '#build/qr-code';
 import { coverStarsSvg } from '#build/shared-sheets';
 import { bookCopy, copy } from '#source/copy';
-import { ebook } from '#source/ebook';
+import { ebook, OFFER_DRAWING } from '#source/ebook';
 import { DrawingLevel, GAME_PATH, gameDrawings, NUMBERED_BOOK_PATH } from '#source/game-drawings';
 import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
@@ -54,12 +54,17 @@ const gameSteps = [
 ] as const;
 
 export function coloringSheets(assets: BookAssets): string {
-  return gameDrawings
-    .map(
-      ({ id, level, title }, index) =>
-        `<section class="sheet page coloring-page"><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"></div>${pageFooterHtml({ level, number: index + 1, title })}</section>`,
-    )
-    .join('');
+  return gameDrawings.map((drawing, index) => coloringSheet(assets, drawing, index + 1)).join('');
+}
+
+export function offerDrawingSheet(assets: BookAssets): string {
+  for (const [index, drawing] of gameDrawings.entries()) {
+    if (drawing.id !== OFFER_DRAWING) {
+      continue;
+    }
+    return coloringSheet(assets, drawing, index + 1);
+  }
+  throw new Error(`Missing offer drawing ${OFFER_DRAWING}`);
 }
 
 export function coverSheet(assets: BookAssets): string {
@@ -155,5 +160,15 @@ export function bulletListHtml(items: ReadonlyArray<string>): string {
 export function howToCardHtml(title: string, content: string): string {
   return `<div class="how-card"><h3>${escapeHtml(title)}</h3>${content}</div>`;
 }
+
+function coloringSheet(
+  assets: BookAssets,
+  { id, level, title }: ColoringDrawing,
+  number: number,
+): string {
+  return `<section class="sheet page coloring-page"><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"></div>${pageFooterHtml({ level, number, title })}</section>`;
+}
+
+type ColoringDrawing = { id: string; level: DrawingLevel; title: string };
 
 type PageFooter = { level: DrawingLevel; number: number; title: string };

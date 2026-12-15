@@ -10,7 +10,7 @@ import {
   numberedBookDocument,
   numberedPageDocument,
 } from '#build/book-document';
-import { coverSheet, ideasSheets } from '#build/book-sheets';
+import { coverSheet, ideasSheets, offerDrawingSheet } from '#build/book-sheets';
 import { analyzeDrawing } from '#build/drawing-analysis';
 import { writeGameFiles } from '#build/game-files';
 import { printDocuments } from '#build/pdf-printer';
@@ -106,6 +106,11 @@ function bookPages(
       page: BookPage.COLOR_IDEAS,
     },
     { fit: PageFit.BLEED, html: bookPageDocument(coverSheet(assets)), page: BookPage.COVER },
+    {
+      fit: PageFit.FRAMED,
+      html: bookPageDocument(offerDrawingSheet(assets)),
+      page: BookPage.DRAWING,
+    },
     { fit: PageFit.FRAMED, html: numberedPageDocument(assets, analyses), page: BookPage.NUMBERED },
   ];
 }

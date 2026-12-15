@@ -1,5 +1,5 @@
 ---
-import { bookPageImages, offerDrawingImage } from '#assets/page-images';
+import { bookPageImages } from '#assets/page-images';
 import BuyButton from '#components/BuyButton.astro';
 import DiscountSeal from '#components/DiscountSeal.astro';
 import GiftLink from '#components/GiftLink.astro';
@@ -75,7 +75,11 @@ const slides = [
     label: copy.text.slideCover,
     name: BookPage.COVER,
   },
-  { image: offerDrawingImage, label: drawingsItem.label, name: 'drawing' },
+  {
+    image: bookPageImages[BookPage.DRAWING],
+    label: drawingsItem.label,
+    name: 'drawing',
+  },
   {
     image: bookPageImages[BookPage.ADVENT],
     label: copy.text.includedAdvent,

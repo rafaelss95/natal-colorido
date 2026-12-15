@@ -8,10 +8,9 @@ import { rasterSharp } from '#build/image-files';
 import { captureImages } from '#build/pdf-printer';
 import { renderSvgAtWidth } from '#build/svg-raster';
 import { watermarkSvg } from '#build/watermark';
-import { OFFER_DRAWING, PageImage, samplePages } from '#source/ebook';
+import { PageImage, samplePages } from '#source/ebook';
 
 const CENTER_DIVISOR = 2;
-const DRAWING_RENDER_WIDTH_IN_PIXELS = 1200;
 const GALLERY_MARGIN_IN_PIXELS = 40;
 const RGB_CHANNEL_COUNT = 3;
 const SITE_WEBP_QUALITY = 70;
@@ -47,15 +46,6 @@ export async function writeSiteImages(
       .webp({ quality: SITE_WEBP_QUALITY })
       .toFile(join(samplesFolder, `${variant}.webp`));
   }
-  const drawing = await renderSvgAtWidth(
-    join(artFolder, `${OFFER_DRAWING}.svg`),
-    DRAWING_RENDER_WIDTH_IN_PIXELS,
-  );
-  const framedDrawing = await framedPage(await rasterSharp(drawing).png().toBuffer());
-  await framedDrawing
-    .composite([{ input: Buffer.from(watermarkSvg(galleryFrame)) }])
-    .webp({ quality: SITE_WEBP_QUALITY })
-    .toFile(join(samplesFolder, `${OFFER_DRAWING}.webp`));
 }
 
 export async function writeBookPageImages(
