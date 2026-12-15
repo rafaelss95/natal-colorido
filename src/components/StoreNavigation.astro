@@ -121,6 +121,16 @@ const navigationItems = [
       color 0.15s var(--ease-standard);
   }
 
+  .store-navigation-link::after {
+    background-color: color-mix(in oklab, var(--cranberry) 40%, transparent);
+    border-radius: 624.9375rem;
+    content: '';
+    height: 0.125rem;
+    inset: 100% 0 auto;
+    position: absolute;
+    transition: opacity 0.15s var(--ease-standard);
+  }
+
   .store-navigation-link:hover:not([aria-current='true']) {
     @media (hover: hover) {
       background-color: var(--navigation-hover);
@@ -132,12 +142,30 @@ const navigationItems = [
     }
   }
 
+  .store-navigation-link:hover:not([aria-current='true'])::after {
+    @media (hover: hover) {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      opacity: 0;
+    }
+  }
+
   .store-navigation-link:not(:hover, [aria-current='true']) {
     color: var(--text-soft);
   }
 
+  .store-navigation-link:not(:hover, [aria-current='true'])::after {
+    opacity: 0;
+  }
+
   .store-navigation-link[aria-current='true'] {
     color: var(--pine-ink);
+  }
+
+  .store-navigation-link[aria-current='true']::after {
+    opacity: 0;
   }
 
   .store-navigation-menu {
