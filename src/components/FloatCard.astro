@@ -1,11 +1,7 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
-import {
-  ART_CARD_SIZES,
-  ART_CARD_WIDTHS_IN_PIXELS,
-  ART_IMAGE_QUALITY_PERCENT,
-} from '#source/art-image';
+import { ART_IMAGE_QUALITY_PERCENT, artCardSizing } from '#source/art-image';
 import { FloatCardVariant } from '#source/float-card-variant';
 
 type Props = { image: ImageMetadata; variant: FloatCardVariant };
@@ -24,9 +20,9 @@ const variantClasses = {
         class="art hover-zoom"
         loading="lazy"
         quality={ART_IMAGE_QUALITY_PERCENT}
-        sizes={ART_CARD_SIZES}
+        sizes={artCardSizing.sizes}
         src={image}
-        widths={[...ART_CARD_WIDTHS_IN_PIXELS]}
+        widths={[...artCardSizing.widths]}
       />
     </div>
   </div>

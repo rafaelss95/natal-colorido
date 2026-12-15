@@ -2,11 +2,7 @@
 import { Image } from 'astro:assets';
 import { pageImages } from '#assets/page-images';
 import LogoMark from '#components/LogoMark.astro';
-import {
-  ART_CARD_SIZES,
-  ART_CARD_WIDTHS_IN_PIXELS,
-  ART_IMAGE_QUALITY_PERCENT,
-} from '#source/art-image';
+import { ART_IMAGE_QUALITY_PERCENT, artCardSizing } from '#source/art-image';
 import { copy, formatCopyText } from '#source/copy';
 import { CoverCorners } from '#source/cover-corners';
 import { coverPages, ebook } from '#source/ebook';
@@ -67,9 +63,9 @@ const cornerClasses = {
         class="art"
         loading="eager"
         quality={ART_IMAGE_QUALITY_PERCENT}
-        sizes={ART_CARD_SIZES}
+        sizes={artCardSizing.sizes}
         src={pageImages[coverPages.left]}
-        widths={[...ART_CARD_WIDTHS_IN_PIXELS]}
+        widths={[...artCardSizing.widths]}
       />
     </div>
     <div class="ebook-cover-card ebook-cover-card-right">
@@ -78,9 +74,9 @@ const cornerClasses = {
         class="art"
         loading="eager"
         quality={ART_IMAGE_QUALITY_PERCENT}
-        sizes={ART_CARD_SIZES}
+        sizes={artCardSizing.sizes}
         src={pageImages[coverPages.right]}
-        widths={[...ART_CARD_WIDTHS_IN_PIXELS]}
+        widths={[...artCardSizing.widths]}
       />
     </div>
     <div class="ebook-cover-card ebook-cover-card-center">
@@ -89,9 +85,9 @@ const cornerClasses = {
         class="art"
         loading="eager"
         quality={ART_IMAGE_QUALITY_PERCENT}
-        sizes={ART_CARD_SIZES}
+        sizes={artCardSizing.sizes}
         src={pageImages[coverPages.center]}
-        widths={[...ART_CARD_WIDTHS_IN_PIXELS]}
+        widths={[...artCardSizing.widths]}
       />
     </div>
   </div>

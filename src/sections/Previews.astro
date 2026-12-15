@@ -7,10 +7,7 @@ import PageZoom from '#components/PageZoom.astro';
 import Price from '#components/Price.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import SegmentedControl from '#components/SegmentedControl.astro';
-import {
-  SAMPLE_PHOTO_SIZES,
-  SAMPLE_PHOTO_WIDTHS_IN_PIXELS,
-} from '#source/art-image';
+import { samplePhotoSizing } from '#source/art-image';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
 import { checkoutLink } from '#source/checkout-link';
@@ -43,10 +40,6 @@ const previewModes = [
   { label: copy.text.previewLineTab, mode: 'line' },
   { label: copy.text.previewColorTab, mode: 'color' },
 ] as const;
-const samplePhotoSizing = {
-  sizes: SAMPLE_PHOTO_SIZES,
-  widths: SAMPLE_PHOTO_WIDTHS_IN_PIXELS,
-};
 const checkoutLocation = CheckoutLocation.PREVIEWS;
 ---
 <section
