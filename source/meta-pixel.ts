@@ -52,7 +52,13 @@ export function metaPixelScript(pixelIdentifier: string): string {
   const snippet = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',${libraryAddress});fbq(${startCommand},${identifier});fbq('track','PageView');`;
   return `(() => {
 ${storeEventsScript()}
-  const start = () => { ${snippet} trackStore(); };
+  let hasStarted = false;
+  const start = () => {
+    if (hasStarted) return;
+    hasStarted = true;
+    ${snippet}
+    whenDocumentReady(trackStore);
+  };
   const readChoice = () => {
     try {
       return localStorage.getItem(${storageKey});
@@ -60,7 +66,10 @@ ${storeEventsScript()}
       return null;
     }
   };
-  if (readChoice() === ${acceptedChoice}) start();
+  if (readChoice() === ${acceptedChoice}) {
+    start();
+    return;
+  }
   document.addEventListener(${acceptedEvent}, start, { once: true });
 })();`;
 }
@@ -73,8 +82,8 @@ function storeEventsScript(): string {
   const regularValue = String(ebook.regularPriceInCents / CENTS_PER_REAL_COUNT);
   const seenMargin = JSON.stringify(sectionSeenMargin);
   return `  const product = ${product};
-  const store = document.querySelector('[data-price-phase]');
-  const value = () => (store?.dataset.pricePhase === ${regularPhase} ? ${regularValue} : ${offerValue});
+  const storeElement = () => document.querySelector('[data-price-phase]');
+  const value = () => (storeElement()?.dataset.pricePhase === ${regularPhase} ? ${regularValue} : ${offerValue});
   const locationOf = (element) => element.closest('[data-checkout-location]')?.dataset.checkoutLocation ?? ${other};
   const send = (name, details) => fbq('trackCustom', name, { ...product, ...details, value: value() });
   const sendWhenSeen = (selector, name) => {
@@ -88,7 +97,7 @@ function storeEventsScript(): string {
     observer.observe(section);
   };
   const trackStore = () => {
-    if (store == null) return;
+    if (storeElement() == null) return;
     fbq('track', 'ViewContent', { ...product, value: value() });
     sendWhenSeen('[data-part="previews"]', 'ViewSamples');
     sendWhenSeen('[data-part="offer"]', 'ViewOffer');
@@ -102,6 +111,13 @@ function storeEventsScript(): string {
       const zoom = event.target.closest('[data-part="page-zoom"]');
       if (zoom != null) send('OpenSample', { location: locationOf(zoom) });
     }, { capture: true });
+  };
+  const whenDocumentReady = (callback) => {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', callback, { once: true });
+      return;
+    }
+    callback();
   };`;
 }
 

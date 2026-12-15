@@ -48,8 +48,10 @@ test('the store events go out only after the pixel starts and carry the product'
   const script = metaPixelScript(sampleIdentifier);
   const startIndex = script.indexOf('const start = ');
   expect(startIndex).toBeGreaterThan(-1);
-  expect(script.indexOf('trackStore();', startIndex)).toBeGreaterThan(startIndex);
-  expect(script.match(/trackStore\(\);/gu)).toHaveLength(1);
+  expect(script.indexOf('whenDocumentReady(trackStore);', startIndex)).toBeGreaterThan(startIndex);
+  expect(script.match(/whenDocumentReady\(trackStore\);/gu)).toHaveLength(1);
+  expect(script).toContain('if (hasStarted) return;');
+  expect(script).not.toMatch(/const \w+ = document\.querySelector\('\[data-price-phase\]'\);/u);
   for (const eventName of [
     'BuyButtonClick',
     'OpenSample',

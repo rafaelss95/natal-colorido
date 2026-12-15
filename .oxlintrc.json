@@ -7,7 +7,13 @@
     "style": "error",
     "suspicious": "error"
   },
-  "ignorePatterns": ["**/.astro/**", "**/coverage/**", "**/dist/**", "**/node_modules/**"],
+  "ignorePatterns": [
+    "**/.astro/**",
+    "**/coverage/**",
+    "**/dist/**",
+    "**/dist-pixel/**",
+    "**/node_modules/**"
+  ],
   "overrides": [
     {
       "files": [
