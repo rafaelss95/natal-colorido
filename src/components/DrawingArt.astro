@@ -5,10 +5,10 @@ import type { ImageSizing } from '#source/art-image';
 import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
 
 type Props = {
-  colorImage?: ImageMetadata;
+  colorImage?: ImageMetadata | undefined;
   image: ImageMetadata;
-  imagePart?: string;
-  imageSizing?: ImageSizing;
+  imagePart?: string | undefined;
+  imageSizing?: ImageSizing | undefined;
 };
 
 const { colorImage, image, imagePart, imageSizing } = Astro.props;

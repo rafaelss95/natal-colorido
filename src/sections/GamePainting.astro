@@ -225,7 +225,7 @@ type Props = { openTitle?: string | null };
         {freePaints.map(({ color, savedNumber }) => (
           <button
             aria-label={colorNameText(color)}
-            aria-pressed={String(savedNumber === 0)}
+            aria-pressed={savedNumber === 0}
             class="game-painting-swatch"
             data-free={String(savedNumber)}
             data-paint={color}

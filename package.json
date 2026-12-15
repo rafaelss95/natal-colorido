@@ -3,6 +3,7 @@
     "posthog-js": "1.458.9"
   },
   "devDependencies": {
+    "@astrojs/check": "0.9.12",
     "@astrojs/compiler-rs": "0.5.3",
     "@axe-core/playwright": "4.14.1",
     "@csstools/postcss-global-data": "4.0.0",
@@ -81,7 +82,7 @@
     "test:browser": "playwright test",
     "test:browser:repeat": "playwright test --only-changed=origin/main --pass-with-no-tests --repeat-each=3",
     "test:browser:update": "playwright test --update-snapshots",
-    "typecheck": "astro sync && tsc --noEmit"
+    "typecheck": "astro check --minimumFailingSeverity hint && tsc --noEmit"
   },
   "type": "module",
   "version": "0.1.0"

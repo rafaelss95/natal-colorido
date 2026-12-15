@@ -6,7 +6,7 @@
 
 - `npm run lint` runs oxlint with the correctness, suspicious, perf, pedantic, and style categories
 - `npm run format:check` runs oxfmt, the Astro formatter, and the blank line check for function bodies
-- `npm run typecheck` runs the TypeScript compiler
+- `npm run typecheck` runs `astro check`, which reads the types in the Astro components and pages and fails on any error, warning, or hint, and then the TypeScript compiler
 - `npm run check:sorted` checks JSON keys, enum members, type fields, type aliases, constant lists, `.gitignore`, and the marked lists in Markdown files
 - `npm run check:line-endings` checks that tracked text files use LF and end with a newline
 - `npm run check:source` checks TypeScript, markup, CSS, names, language, visitor copy, dependency pins, and the oxlint configuration
