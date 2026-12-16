@@ -1,4 +1,5 @@
 ---
+import DrawnUnderline from '#components/DrawnUnderline.astro';
 import HeroBuy from '#sections/hero/HeroBuy.astro';
 import ProductPair from '#sections/hero/ProductPair.astro';
 import Snowfall from '#sections/hero/Snowfall.astro';
@@ -6,9 +7,13 @@ import { ageRangesInYears } from '#source/age-ranges';
 import { CheckoutLocation } from '#source/checkout-location';
 import { ageNote, copy, heroTitle } from '#source/copy';
 import { gameDrawings } from '#source/game-drawings';
+import { splitLastWord } from '#source/last-word';
 import { ProductPairVariant } from '#source/product-pair-variant';
 
 const checkoutLocation = CheckoutLocation.HERO;
+const { lastWord: accentLastWord, leadingText: accentLeadingText } = splitLastWord(
+  copy.text.heroTitleAccent,
+);
 ---
 <section
   class="hero"
@@ -27,7 +32,9 @@ const checkoutLocation = CheckoutLocation.HERO;
         </p>
         <h1 class="hero-title">
           {heroTitle(gameDrawings.length)}{' '}
-          <span class="hero-accent">{copy.text.heroTitleAccent}</span>
+          <span class="hero-accent">
+            {accentLeadingText}<DrawnUnderline>{accentLastWord}</DrawnUnderline>
+          </span>
         </h1>
         <div class="hero-products" data-part="hero-products">
           <ProductPair variant={ProductPairVariant.COMPACT} />
@@ -74,6 +81,7 @@ const checkoutLocation = CheckoutLocation.HERO;
   }
 
   .hero-accent {
+    --section-accent: var(--paint-red);
     color: var(--cranberry-ink);
   }
 
@@ -155,7 +163,7 @@ const checkoutLocation = CheckoutLocation.HERO;
     }
 
     @media (--phone-screen) {
-      padding-top: var(--space-16);
+      padding-top: var(--space-24);
     }
 
     @media (--tablet-screen) {

@@ -22,6 +22,8 @@
   --sample-paper-background: #fff;
   --scrollbar-thumb: color-mix(in oklab, var(--text) 30%, transparent);
   --scrollbar-thumb-hover: color-mix(in oklab, var(--text) 55%, transparent);
+  --section-accent: var(--paint-purple);
+  --section-label-background: color-mix(in srgb, var(--paint-purple) 30%, var(--paper-white));
   --selected-background: var(--pine-soft);
   --snow: #fcf6ec;
   --star: #ffb92a;

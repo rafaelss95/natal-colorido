@@ -35,14 +35,20 @@
 }
 
 .section-blue {
+  --section-accent: var(--paint-blue);
+  --section-label-background: var(--paint-light-blue);
   background-color: var(--section-blue);
 }
 
 .section-green {
+  --section-accent: var(--paint-green);
+  --section-label-background: var(--paint-light-green);
   background-color: var(--section-green);
 }
 
 .section-pink {
+  --section-accent: var(--paint-red);
+  --section-label-background: var(--paint-pink);
   background-color: var(--section-pink);
 }
 
@@ -53,6 +59,8 @@
 }
 
 .section-yellow {
+  --section-accent: var(--paint-orange);
+  --section-label-background: var(--paint-yellow);
   background-color: var(--section-yellow);
 }
 

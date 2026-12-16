@@ -1,5 +1,7 @@
 ---
+import DrawnUnderline from '#components/DrawnUnderline.astro';
 import { HeadingSize } from '#source/heading-size';
+import { splitLastWord } from '#source/last-word';
 import { SectionHeadingTextWidth } from '#source/section-heading-text-width';
 import { SectionHeadingTitleAlign } from '#source/section-heading-title-align';
 import { SectionHeadingTone } from '#source/section-heading-tone';
@@ -25,6 +27,7 @@ const {
   titlePart,
   tone = SectionHeadingTone.DEFAULT,
 } = Astro.props;
+const { lastWord, leadingText } = splitLastWord(title);
 const hasEyebrowSlot = Astro.slots.has('eyebrow');
 const hasText = Astro.slots.has('default');
 const sizeClasses = {
@@ -64,7 +67,7 @@ const toneClasses = {
       </p>
     )}
     <h2 class="section-heading-title" data-part={titlePart}>
-      {title}
+      {leadingText}<DrawnUnderline>{lastWord}</DrawnUnderline>
     </h2>
   </div>
   {hasText && (
@@ -190,7 +193,11 @@ const toneClasses = {
   }
 
   .section-heading:not(.section-heading-on-dark) .section-heading-eyebrow {
-    color: var(--cranberry-ink);
+    background-color: var(--section-label-background);
+    border-radius: 624.9375rem;
+    color: var(--cocoa);
+    padding: var(--space-4) var(--space-12);
+    width: fit-content;
   }
 
   .section-heading:not(.section-heading-on-dark) .section-heading-text {
