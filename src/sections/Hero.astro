@@ -34,18 +34,14 @@ import { ageRangesInYears } from '#source/age-ranges';
 import { gameDrawings } from '#source/game-drawings';
 
 const SNOWFLAKE_COUNT = 22;
-const products = [
+const bookImages = [
   {
-    icon: PrinterIcon,
     image: bookPageImages[BookPage.COVER],
-    imageLabel: copy.text.heroBookImageLabel,
-    label: heroBookLabel(gameDrawings.length),
+    label: copy.text.heroBookImageLabel,
   },
   {
-    icon: PointerIcon,
-    image: gamePreviewPainted,
-    imageLabel: copy.text.heroGameImageLabel,
-    label: copy.text.heroGameLabel,
+    image: pageImages[PageImage.LIVING_ROOM_COLOR],
+    label: copy.text.heroPageImageLabel,
   },
 ];
 const snowflakes = Array.from(
@@ -78,27 +74,41 @@ const checkoutLocation = CheckoutLocation.HERO;
           <span class="hero-accent">{copy.text.heroTitleAccent}</span>
         </h1>
         <div class="hero-products" data-part="hero-products">
-          <ul class="hero-product-list">
-            {products.map((product) => (
-              <li class="hero-product">
-                <Image
-                  alt={product.imageLabel}
-                  class="hero-product-image"
-                  loading="lazy"
-                  sizes={heroProductSizing.sizes}
-                  src={product.image}
-                  widths={[...heroProductSizing.widths]}
-                />
-                <span class="hero-product-label">
-                  <product.icon size={IconSize.SMALL} />
-                  {product.label}
-                </span>
-              </li>
+          <div class="hero-product-pictures">
+            {bookImages.map((bookImage) => (
+              <Image
+                alt={bookImage.label}
+                class="hero-product-image"
+                loading="lazy"
+                sizes={heroProductSizing.sizes}
+                src={bookImage.image}
+                widths={[...heroProductSizing.widths]}
+              />
             ))}
+            <span class="hero-product-game">
+              <span aria-hidden="true" class="hero-products-plus">
+                +
+              </span>
+              <Image
+                alt={copy.text.heroGameImageLabel}
+                class="hero-product-image"
+                loading="lazy"
+                sizes={heroProductSizing.sizes}
+                src={gamePreviewPainted}
+                widths={[...heroProductSizing.widths]}
+              />
+            </span>
+          </div>
+          <ul class="hero-product-list">
+            <li class="hero-product-label">
+              <PrinterIcon size={IconSize.SMALL} />
+              {heroBookLabel(gameDrawings.length)}
+            </li>
+            <li class="hero-product-label">
+              <PointerIcon size={IconSize.SMALL} />
+              {copy.text.heroGameLabel}
+            </li>
           </ul>
-          <span aria-hidden="true" class="hero-products-plus">
-            +
-          </span>
         </div>
         <p class="hero-digital-note">{copy.text.heroDigitalNote}</p>
         <p class="hero-lead">{copy.text.heroLead}</p>
@@ -384,11 +394,9 @@ const checkoutLocation = CheckoutLocation.HERO;
     }
   }
 
-  .hero-product {
-    align-items: center;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+  .hero-product-game {
+    display: block;
+    position: relative;
   }
 
   .hero-product-image {
@@ -397,32 +405,43 @@ const checkoutLocation = CheckoutLocation.HERO;
       0 0 0 0.0625rem var(--line),
       0 0.5rem 1rem -0.5rem rgb(0 0 0 / 35%);
     display: block;
-    height: 10rem;
-    width: auto;
+    height: auto;
+    width: 100%;
   }
 
   .hero-product-label {
-    align-items: flex-start;
+    align-items: center;
     color: var(--pine-ink);
     display: flex;
     font-size: 0.8125rem;
     font-weight: 600;
     gap: 0.375rem;
     line-height: 1.25;
-    max-width: 10rem;
+    white-space: nowrap;
   }
 
   .hero-product-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    justify-content: center;
+  }
+
+  .hero-product-pictures {
+    align-items: start;
+    column-gap: 0.5rem;
     display: grid;
-    gap: 0.75rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 0.8fr) minmax(0, 0.75fr);
+    margin-inline: auto;
+    max-width: 24rem;
+    width: 100%;
   }
 
   .hero-products {
-    position: relative;
-
     @media (--phone-screen) {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
     }
 
     @media (--tablet-screen) {
@@ -440,11 +459,12 @@ const checkoutLocation = CheckoutLocation.HERO;
     font-weight: 700;
     height: 1.75rem;
     justify-content: center;
-    left: 50%;
+    left: -0.25rem;
     position: absolute;
-    top: 5.25rem;
+    top: 50%;
     translate: -50% -50%;
     width: 1.75rem;
+    z-index: 1;
   }
 
   .hero-snowfall {
