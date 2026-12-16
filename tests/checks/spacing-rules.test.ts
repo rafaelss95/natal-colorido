@@ -4,7 +4,7 @@ import { spacingProblems } from '#source/checks/spacing-rules';
 test('gaps and paddings use the spacing tokens', () => {
   const style = [
     '.card { gap: var(--space-12); padding: 0 var(--space-16); }',
-    '.list { row-gap: 0.75rem; padding-inline: 1rem var(--space-08); }',
+    '.list { row-gap: 0.75rem; padding-inline: 1rem var(--space-8); }',
     '.split { --split-gap: 2rem; --card-pad: var(--space-24); }',
     '.bar { padding-bottom: calc(var(--space-10) + env(safe-area-inset-bottom)); }',
     '.note::after { content: "gap: 2rem"; }',

@@ -120,7 +120,7 @@ Use CSS custom properties for colors and fonts. A hex color lives only in a styl
 
 Space elements with `gap` on their flex or grid container, never with margins. Where the space changes between siblings, group them in a wrapper with its own `gap`. The only margins allowed are `margin-inline: auto` to center a block and the zero margin in `reset.css`. An optical nudge uses `translate` or padding, and an overlap uses relative positioning.
 
-Gaps and paddings take their size from the spacing scale in `src/styles/tokens.css`, from `--space-02` to `--space-80`, where the number is the size in pixels. A custom property that holds a gap or a padding, named with `-gap` or `-pad`, does too. A length inside `calc()`, `max()`, `min()`, or `clamp()` measures geometry and stays as written. An offset that is not a space between things, such as the room the discount seal takes, gets a named custom property.
+Gaps and paddings take their size from the spacing scale in `src/styles/tokens.css`, from `--space-2` to `--space-80`, where the number is the size in pixels. A custom property that holds a gap or a padding, named with `-gap` or `-pad`, does too. A length inside `calc()`, `max()`, `min()`, or `clamp()` measures geometry and stays as written. An offset that is not a space between things, such as the room the discount seal takes, gets a named custom property.
 
 Use `rem` for lengths, including borders. Do not use `px`. Use `em` only for `letter-spacing`, where the spacing follows the font size.
 
