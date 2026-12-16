@@ -33,6 +33,9 @@
 
 .store[data-theme="dark"] {
   --background: #101a16;
+  --blob-blue: color-mix(in srgb, var(--paint-light-blue) 14%, transparent);
+  --blob-green: color-mix(in srgb, var(--paint-light-green) 12%, transparent);
+  --blob-pink: color-mix(in srgb, var(--paint-pink) 12%, transparent);
   --book-ink: #f3eadf;
   --book-paper-background: #24382e;
   --book-paper-shadow: 0 0 0 0.0625rem rgb(243 234 223 / 10%);
@@ -52,6 +55,10 @@
   --pine-dark: #0b1612;
   --pine-ink: #a7d7bb;
   --pine-soft: #1f3a2f;
+  --section-blue: color-mix(in srgb, var(--paint-light-blue) 9%, var(--background));
+  --section-green: color-mix(in srgb, var(--paint-light-green) 7%, var(--background));
+  --section-pink: color-mix(in srgb, var(--paint-pink) 8%, var(--background));
+  --section-yellow: color-mix(in srgb, var(--paint-light-yellow) 7%, var(--background));
   --stage-background: #0f1c17;
   --sun-icon-display: block;
   --swatch-ring: #5f7a6c;
@@ -62,6 +69,9 @@
 
 .store[data-theme="light"] {
   --background: #fcf6ec;
+  --blob-blue: color-mix(in srgb, var(--paint-light-blue) 40%, transparent);
+  --blob-green: color-mix(in srgb, var(--paint-light-green) 30%, transparent);
+  --blob-pink: color-mix(in srgb, var(--paint-pink) 30%, transparent);
   --book-ink: #2e221c;
   --book-paper-background: #fff;
   --book-paper-shadow: 0 0 0 0.0625rem rgb(46 34 28 / 8%);
@@ -81,6 +91,10 @@
   --pine-dark: #15362a;
   --pine-ink: #1f4a39;
   --pine-soft: #e3eee7;
+  --section-blue: color-mix(in srgb, var(--paint-light-blue) 22%, var(--background));
+  --section-green: color-mix(in srgb, var(--paint-light-green) 16%, var(--background));
+  --section-pink: color-mix(in srgb, var(--paint-pink) 18%, var(--background));
+  --section-yellow: color-mix(in srgb, var(--paint-light-yellow) 26%, var(--background));
   --stage-background: var(--pine);
   --sun-icon-display: none;
   --swatch-ring: #d6c4a6;

@@ -34,14 +34,26 @@
   }
 }
 
+.section-blue {
+  background-color: var(--section-blue);
+}
+
+.section-green {
+  background-color: var(--section-green);
+}
+
+.section-pink {
+  background-color: var(--section-pink);
+}
+
 .section-stack {
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
 
-.section-tint {
-  background-color: color-mix(in oklab, var(--card-background) 60%, transparent);
+.section-yellow {
+  background-color: var(--section-yellow);
 }
 
 :root {
