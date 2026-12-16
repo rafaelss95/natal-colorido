@@ -1,3 +1,5 @@
+export const otherCheckoutLocation = 'other';
+
 export enum CheckoutLocation {
   EXIT_OFFER = 'exit-offer',
   FINAL = 'final',

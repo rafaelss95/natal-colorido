@@ -1,4 +1,8 @@
+import type { PostHog } from 'posthog-js';
+import type { CheckoutClickProperties } from '#source/checkout-click';
 import type { SessionReplay } from '#source/session-replay';
+import { listenToCheckoutClicks } from '#scripts/checkout-click';
+import { checkoutClickedEventName, withoutPrivateCheckoutDetails } from '#source/checkout-click';
 import {
   cookieChoiceFrom,
   cookieChoiceStorageKey,
@@ -7,6 +11,17 @@ import {
 
 const IDLE_FALLBACK_DELAY_IN_MILLISECONDS = 2000;
 let hasStarted = false;
+let startedClient: PostHog | null = null;
+
+function captureCheckoutClick(properties: CheckoutClickProperties): void {
+  if (startedClient == null || !isRecordingAllowed()) {
+    return;
+  }
+  startedClient.capture(checkoutClickedEventName, properties, {
+    send_instantly: true,
+    transport: 'sendBeacon',
+  });
+}
 
 export function startSessionReplay(): void {
   if (hasStarted) {
@@ -51,11 +66,14 @@ async function startRecording(optionsText: string): Promise<void> {
   }
   posthog.init(projectKey, {
     api_host: apiHost,
+    before_send: withoutPrivateCheckoutDetails,
     defaults: '2026-08-30',
     disable_surveys: true,
     persistence: 'memory',
     person_profiles: 'never',
   });
+  startedClient = posthog;
+  listenToCheckoutClicks(captureCheckoutClick);
 }
 
 function isRecordingAllowed(): boolean {
