@@ -2,7 +2,11 @@ import type { PostHog } from 'posthog-js';
 import type { CheckoutClickProperties } from '#source/checkout-click';
 import type { SessionReplay } from '#source/session-replay';
 import { listenToCheckoutClicks } from '#scripts/checkout-click';
-import { checkoutClickedEventName, withoutPrivateCheckoutDetails } from '#source/checkout-click';
+import {
+  checkoutClickedEventName,
+  earlyCheckoutClickBeacon,
+  withoutPrivateCheckoutDetails,
+} from '#source/checkout-click';
 import {
   cookieChoiceFrom,
   cookieChoiceStorageKey,
@@ -10,31 +14,40 @@ import {
 } from '#source/cookie-consent';
 
 const IDLE_FALLBACK_DELAY_IN_MILLISECONDS = 2000;
+const replay = savedReplay();
 let hasStarted = false;
 let startedClient: PostHog | null = null;
+let visitorIdentifier: string | null = null;
 
-function captureCheckoutClick(properties: CheckoutClickProperties): void {
-  if (startedClient == null || !isRecordingAllowed()) {
+function sendCheckoutClick(properties: CheckoutClickProperties): void {
+  if (replay?.projectKey == null || !isRecordingAllowed()) {
     return;
   }
-  startedClient.capture(checkoutClickedEventName, properties, {
-    send_instantly: true,
-    transport: 'sendBeacon',
+  if (startedClient != null) {
+    startedClient.capture(checkoutClickedEventName, properties, {
+      send_instantly: true,
+      transport: 'sendBeacon',
+    });
+    return;
+  }
+  const { address, body } = earlyCheckoutClickBeacon({
+    apiHost: replay.apiHost,
+    eventIdentifier: crypto.randomUUID(),
+    projectKey: replay.projectKey,
+    properties,
+    timestamp: new Date().toISOString(),
+    visitorIdentifier: visitor(),
   });
+  navigator.sendBeacon(address, new Blob([body], { type: 'text/plain' }));
 }
 
 export function startSessionReplay(): void {
-  if (hasStarted) {
-    return;
-  }
-  const optionsText = document.querySelector<HTMLElement>('[data-part="session-replay"]')?.dataset
-    .options;
-  if (optionsText == null) {
+  if (hasStarted || replay == null) {
     return;
   }
   hasStarted = true;
   const start = (): void => {
-    void startRecording(optionsText);
+    void startRecording(replay);
   };
   if (document.readyState === 'complete') {
     startWhenIdle(start);
@@ -49,13 +62,8 @@ export function startSessionReplay(): void {
   );
 }
 
-async function startRecording(optionsText: string): Promise<void> {
-  if (!isRecordingAllowed()) {
-    hasStarted = false;
-    return;
-  }
-  const { apiHost, projectKey } = JSON.parse(optionsText) as SessionReplay;
-  if (projectKey == null) {
+async function startRecording({ apiHost, projectKey }: SessionReplay): Promise<void> {
+  if (!isRecordingAllowed() || projectKey == null) {
     hasStarted = false;
     return;
   }
@@ -67,13 +75,13 @@ async function startRecording(optionsText: string): Promise<void> {
   posthog.init(projectKey, {
     api_host: apiHost,
     before_send: withoutPrivateCheckoutDetails,
+    bootstrap: { distinctID: visitor() },
     defaults: '2026-08-30',
     disable_surveys: true,
     persistence: 'memory',
     person_profiles: 'never',
   });
   startedClient = posthog;
-  listenToCheckoutClicks(captureCheckoutClick);
 }
 
 function isRecordingAllowed(): boolean {
@@ -84,10 +92,25 @@ function isRecordingAllowed(): boolean {
   }
 }
 
+function savedReplay(): SessionReplay | null {
+  const optionsText = document.querySelector<HTMLElement>('[data-part="session-replay"]')?.dataset
+    .options;
+  return optionsText == null ? null : (JSON.parse(optionsText) as SessionReplay);
+}
+
 function startWhenIdle(start: () => void): void {
   if ('requestIdleCallback' in globalThis) {
     globalThis.requestIdleCallback(start);
     return;
   }
   globalThis.setTimeout(start, IDLE_FALLBACK_DELAY_IN_MILLISECONDS);
+}
+
+function visitor(): string {
+  visitorIdentifier ??= crypto.randomUUID();
+  return visitorIdentifier;
+}
+
+if (replay != null) {
+  listenToCheckoutClicks(sendCheckoutClick);
 }
