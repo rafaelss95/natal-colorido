@@ -1,5 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import cocoaTableColor from '#assets/pages/cocoa-table-color.webp';
 import cookiesColor from '#assets/pages/cookies-color.webp';
 import gingerbreadFamilyColor from '#assets/pages/gingerbread-family-color.webp';
 import livingRoomColor from '#assets/pages/living-room-color.webp';
@@ -9,7 +8,6 @@ import reindeerForestLine from '#assets/pages/reindeer-forest.webp';
 import santaLettersColor from '#assets/pages/santa-letters-color.webp';
 import snowmanFamilyColor from '#assets/pages/snowman-family-color.webp';
 import trainLine from '#assets/pages/train.webp';
-import villageLine from '#assets/pages/village.webp';
 import workshopColor from '#assets/pages/workshop-color.webp';
 import adventSample from '#assets/samples/advent.webp';
 import certificateSample from '#assets/samples/certificate.webp';
@@ -34,7 +32,6 @@ export const bookPageImages: Readonly<Record<BookPage, ImageMetadata>> = {
   [BookPage.NUMBERED]: numberedSample,
 };
 export const pageImages: Readonly<Record<PageImage, ImageMetadata>> = {
-  [PageImage.COCOA_TABLE_COLOR]: cocoaTableColor,
   [PageImage.COOKIES_COLOR]: cookiesColor,
   [PageImage.GINGERBREAD_FAMILY_COLOR]: gingerbreadFamilyColor,
   [PageImage.LIVING_ROOM_COLOR]: livingRoomColor,
@@ -44,7 +41,6 @@ export const pageImages: Readonly<Record<PageImage, ImageMetadata>> = {
   [PageImage.SANTA_LETTERS_COLOR]: santaLettersColor,
   [PageImage.SNOWMAN_FAMILY_COLOR]: snowmanFamilyColor,
   [PageImage.TRAIN_LINE]: trainLine,
-  [PageImage.VILLAGE_LINE]: villageLine,
   [PageImage.WORKSHOP_COLOR]: workshopColor,
 };
 export const sampleImages: Readonly<Record<SamplePage, PageImageSet>> = {

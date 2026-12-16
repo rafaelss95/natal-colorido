@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { BrowserContext, Page } from '@playwright/test';
 import { chromium } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -26,6 +26,9 @@ const MILLISECONDS_PER_SECOND = 1000;
 const FRAME_DURATION_IN_MILLISECONDS = MILLISECONDS_PER_SECOND / FRAME_RATE;
 const FRAME_NUMBER_DIGIT_COUNT = 5;
 const OPENING_HOLD_IN_MILLISECONDS = 900;
+const PAINTED_HEIGHT_IN_PIXELS = 1200;
+const PAINTED_VIEWPORT_WIDTH_IN_PIXELS = 480;
+const PAINTED_WIDTH_IN_PIXELS = 720;
 const PIXEL_RATIO = 2;
 const POSTER_QUALITY_SCALE = 4;
 const PREVIEW_PORT_NUMBER = 4331;
@@ -39,6 +42,7 @@ const VIEWPORT_HEIGHT_IN_PIXELS = 800;
 const VIEWPORT_WIDTH_IN_PIXELS = 600;
 const drawingId = 'teddy';
 const paintedPath = 'src/assets/videos/game-preview-painted.jpg';
+const paintedScale = `scale=${String(PAINTED_WIDTH_IN_PIXELS)}:${String(PAINTED_HEIGHT_IN_PIXELS)}:flags=lanczos`;
 const posterPath = 'src/assets/videos/game-preview-poster.jpg';
 const tapHighlightStyle = '* { -webkit-tap-highlight-color: transparent; }';
 const videoPath = 'public/videos/game-preview.mp4';
@@ -137,6 +141,18 @@ function framePath(frameFolder: string, frameNumber: number): string {
   );
 }
 
+async function openGame(page: Page, address: string): Promise<void> {
+  await page.addInitScript(seedRandomNumbers, RANDOM_SEED);
+  await page.clock.install({ time: RECORDING_START });
+  await page.clock.pauseAt(RECORDING_START.getTime() + LOAD_WAIT_IN_MILLISECONDS);
+  await page.goto(new URL(`${GAME_PATH}#${drawingId}`, address).href);
+  await page.addStyleTag({ content: tapHighlightStyle });
+  await page.clock.runFor(LOAD_WAIT_IN_MILLISECONDS);
+  await page.locator('[data-part="game-fullscreen"]').tap();
+  await waitForRelease(page);
+  await page.clock.runFor(LOAD_WAIT_IN_MILLISECONDS);
+}
+
 async function paintDrawing(recording: Recording): Promise<void> {
   const { page } = recording;
   const bounds = await page.locator('[data-part="game-paint"]').boundingBox();
@@ -167,22 +183,15 @@ async function record(address: string): Promise<void> {
   const frameFolder = mkdtempSync(join(tmpdir(), 'game-video-'));
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({
+    const context = await browser.newContext({
       bypassCSP: true,
       deviceScaleFactor: PIXEL_RATIO,
       hasTouch: true,
       isMobile: true,
       viewport: { height: VIEWPORT_HEIGHT_IN_PIXELS, width: VIEWPORT_WIDTH_IN_PIXELS },
     });
-    await page.addInitScript(seedRandomNumbers, RANDOM_SEED);
-    await page.clock.install({ time: RECORDING_START });
-    await page.clock.pauseAt(RECORDING_START.getTime() + LOAD_WAIT_IN_MILLISECONDS);
-    await page.goto(new URL(`${GAME_PATH}#${drawingId}`, address).href);
-    await page.addStyleTag({ content: tapHighlightStyle });
-    await page.clock.runFor(LOAD_WAIT_IN_MILLISECONDS);
-    await page.locator('[data-part="game-fullscreen"]').tap();
-    await waitForRelease(page);
-    await page.clock.runFor(LOAD_WAIT_IN_MILLISECONDS);
+    const page = await context.newPage();
+    await openGame(page, address);
     await page.addStyleTag({ content: zoomPassThroughStyle });
     await settleAnimations(page);
     await alignClock(page);
@@ -191,32 +200,51 @@ async function record(address: string): Promise<void> {
     await paintDrawing(recording);
     await film(recording, CELEBRATION_HOLD_IN_MILLISECONDS);
     encodeVideo(frameFolder, recording.frameCount);
-    saveStill(frameFolder, framePath(frameFolder, 0), posterPath);
-    await savePaintedDrawing(recording);
+    saveStill(frameFolder, framePath(frameFolder, 0), posterPath, videoScale);
+    await savePaintedDrawing(context, frameFolder, address);
   } finally {
     await browser.close();
     rmSync(frameFolder, { force: true, recursive: true });
   }
 }
 
-async function savePaintedDrawing(recording: Recording): Promise<void> {
-  const { frameFolder, page } = recording;
-  await page.locator('[data-part="game-done-view"]').tap();
-  await waitForRelease(page);
-  await page.clock.runFor(LOAD_WAIT_IN_MILLISECONDS);
+async function savePaintedDrawing(
+  context: BrowserContext,
+  frameFolder: string,
+  address: string,
+): Promise<void> {
+  const page = await context.newPage();
+  await page.setViewportSize({
+    height: VIEWPORT_HEIGHT_IN_PIXELS,
+    width: PAINTED_VIEWPORT_WIDTH_IN_PIXELS,
+  });
+  await openGame(page, address);
+  const viewButton = page.locator('[data-part="game-done-view"]');
+  if (await viewButton.isVisible()) {
+    await viewButton.tap();
+    await waitForRelease(page);
+    await page.clock.runFor(LOAD_WAIT_IN_MILLISECONDS);
+  }
+  await page.locator('[data-part="game-painting"]').evaluate((painting) => {
+    const sheet = painting.querySelector('[data-part="game-sheet"]');
+    if (!(painting instanceof HTMLElement) || sheet == null) {
+      return;
+    }
+    painting.style.backgroundColor = getComputedStyle(sheet).backgroundColor;
+  });
   await settleAnimations(page);
   const screenshotPath = join(frameFolder, 'painted.jpg');
   writeFileSync(screenshotPath, await stableScreenshot(page));
-  saveStill(frameFolder, screenshotPath, paintedPath);
+  saveStill(frameFolder, screenshotPath, paintedPath, paintedScale);
 }
 
-function saveStill(frameFolder: string, sourcePath: string, path: string): void {
+function saveStill(frameFolder: string, sourcePath: string, path: string, scale: string): void {
   const temporaryPath = join(frameFolder, 'still.jpg');
   execFileSync(
     'ffmpeg',
     [
       ['-v', 'error', '-y', '-i', sourcePath],
-      ['-vf', videoScale, '-q:v', String(POSTER_QUALITY_SCALE), temporaryPath],
+      ['-vf', scale, '-q:v', String(POSTER_QUALITY_SCALE), temporaryPath],
     ].flat(),
   );
   copyFileSync(temporaryPath, path);

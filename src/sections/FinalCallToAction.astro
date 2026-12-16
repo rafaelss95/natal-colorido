@@ -17,7 +17,6 @@ import { ButtonWidth } from '#source/button-width';
 import { CheckoutLocation } from '#source/checkout-location';
 import { copy, shareMessage } from '#source/copy';
 import { PageImage } from '#source/ebook';
-import { FloatCardVariant } from '#source/float-card-variant';
 import { HeadingSize } from '#source/heading-size';
 import { IconButtonVariant } from '#source/icon-button-variant';
 import { IconSize } from '#source/icons';
@@ -130,22 +129,13 @@ const checkoutLocation = CheckoutLocation.FINAL;
         </div>
         <div aria-hidden="true" class="final-call-to-action-visual">
           <div class="final-call-to-action-float final-call-to-action-float-left">
-            <FloatCard
-              image={pageImages[PageImage.OWL_MOON_LINE]}
-              variant={FloatCardVariant.FINAL}
-            />
+            <FloatCard image={pageImages[PageImage.OWL_MOON_LINE]} />
           </div>
           <div class="final-call-to-action-float final-call-to-action-float-right">
-            <FloatCard
-              image={pageImages[PageImage.SANTA_LETTERS_COLOR]}
-              variant={FloatCardVariant.FINAL}
-            />
+            <FloatCard image={pageImages[PageImage.SANTA_LETTERS_COLOR]} />
           </div>
           <div class="final-call-to-action-float final-call-to-action-float-center">
-            <FloatCard
-              image={pageImages[PageImage.LIVING_ROOM_COLOR]}
-              variant={FloatCardVariant.FINAL}
-            />
+            <FloatCard image={pageImages[PageImage.LIVING_ROOM_COLOR]} />
           </div>
         </div>
         <div
