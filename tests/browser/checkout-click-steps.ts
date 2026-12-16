@@ -10,8 +10,7 @@ const BEACON_DATA_PREFIX = 'data=';
 const GZIP_FIRST_BYTE_VALUE = 31;
 const GZIP_SECOND_BYTE_VALUE = 139;
 export const visitorUserAgent = devices['Desktop Chrome'].userAgent;
-const campaignSearch =
-  '?utm_campaign=natal&utm_content=video-ceia&utm_source=meta&fbclid=abc';
+const campaignSearch = '?utm_campaign=natal&utm_content=video-ceia&utm_source=meta&fbclid=abc';
 export const checkoutHost = new URL(CHECKOUT_URL).hostname;
 const postHogHosts = new Set<string>([
   new URL(sessionReplay.apiHost).hostname,
