@@ -1,5 +1,7 @@
 import { matchingBrace, readUntilBraceOrSemicolon, skipGap } from '#source/checks/css-text';
 
+const digitsPattern = /^\d+$/u;
+const namePartPattern = /\d+|\D+/gu;
 const MAXIMUM_ORDER_PASS_COUNT = 8;
 const shorthandLonghands = new Map<string, ReadonlyArray<string>>([
   ['animation', ['animation-delay', 'animation-name', 'animation-play-state']],
@@ -74,6 +76,25 @@ export function sortStyleOrder(text: string): string {
 }
 
 function byName(one: string, other: string): number {
+  const oneParts = one.match(namePartPattern) ?? [];
+  const otherParts = other.match(namePartPattern) ?? [];
+  for (const [index, onePart] of oneParts.entries()) {
+    const otherPart = otherParts[index];
+    if (otherPart == null) {
+      return 1;
+    }
+    const order = byNamePart(onePart, otherPart);
+    if (order !== 0) {
+      return order;
+    }
+  }
+  return oneParts.length < otherParts.length ? -1 : 0;
+}
+
+function byNamePart(one: string, other: string): number {
+  if (digitsPattern.test(one) && digitsPattern.test(other)) {
+    return Number(one) - Number(other);
+  }
   if (one === other) {
     return 0;
   }

@@ -32,6 +32,7 @@ const benefits = [
     --paper-line: color-mix(in srgb, var(--paint-light-blue) 55%, transparent);
     --paper-line-height: 1.75rem;
     --paper-margin: color-mix(in srgb, var(--paint-red) 45%, transparent);
+    --paper-margin-room: 3.25rem;
     background-color: var(--card-background);
     background-image:
       linear-gradient(
@@ -55,7 +56,8 @@ const benefits = [
       0 1rem 1.5rem -1rem rgb(0 0 0 / 35%);
     display: grid;
     gap: var(--paper-line-height);
-    padding: var(--paper-line-height) 1.25rem var(--paper-line-height) 3.25rem;
+    padding: var(--paper-line-height) var(--space-20) var(--paper-line-height)
+      var(--paper-margin-room);
     position: relative;
     rotate: 0.75deg;
     z-index: 1;
@@ -88,7 +90,7 @@ const benefits = [
 
   .for-whom-list-item {
     display: flex;
-    gap: 0.625rem;
+    gap: var(--space-10);
   }
 
   .for-whom-list-text {

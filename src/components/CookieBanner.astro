@@ -78,14 +78,14 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 
   .cookie-banner-actions {
     display: grid;
-    gap: 0.5rem;
+    gap: var(--space-8);
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cookie-banner-copy {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: var(--space-4);
   }
 
   .cookie-banner-game {
@@ -94,7 +94,7 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     @media (--rail-layout) {
       border-radius: 1.25rem;
       bottom: 1.5rem;
-      padding: 1.125rem 1.25rem;
+      padding: var(--space-16) var(--space-20);
       position: fixed;
       right: 1.5rem;
       width: 22rem;
@@ -103,7 +103,8 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     @media (--stacked-layout) {
       border-radius: 1.25rem 1.25rem 0 0;
       flex-shrink: 0;
-      padding: 1.125rem 1.25rem calc(1.125rem + env(safe-area-inset-bottom));
+      padding: var(--space-16) var(--space-20)
+        calc(var(--space-16) + env(safe-area-inset-bottom));
       position: relative;
     }
   }
@@ -113,11 +114,11 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     flex-direction: column;
 
     @media (--phone-screen) {
-      gap: 0.375rem;
+      gap: var(--space-6);
     }
 
     @media (--tablet-screen) {
-      gap: 0.875rem;
+      gap: var(--space-12);
     }
   }
 
@@ -132,7 +133,7 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     @media (--phone-screen) {
       border-radius: 1rem 1rem 0 0;
       flex-shrink: 0;
-      padding: 0.375rem 0.75rem;
+      padding: var(--space-6) var(--space-12);
       position: relative;
     }
 
@@ -140,7 +141,7 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
       border-radius: 1.25rem;
       bottom: 1.5rem;
       filter: drop-shadow(0 1rem 1.25rem rgb(0 0 0 / 18%));
-      padding: 1.125rem 1.25rem;
+      padding: var(--space-16) var(--space-20);
       position: fixed;
       right: 1.5rem;
       width: 22rem;

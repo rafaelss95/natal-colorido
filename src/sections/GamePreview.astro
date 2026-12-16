@@ -80,7 +80,7 @@ const points = [
     color: var(--text);
     display: flex;
     font-size: 0.9375rem;
-    gap: 0.75rem;
+    gap: var(--space-12);
   }
 
   .game-preview-point-icon {
@@ -97,7 +97,7 @@ const points = [
 
   .game-preview-points {
     display: grid;
-    gap: 0.75rem;
+    gap: var(--space-12);
 
     @media (--laptop-screen) {
       align-self: start;
@@ -123,13 +123,13 @@ const points = [
     justify-items: center;
 
     @media (--below-laptop-screen) {
-      padding: 2rem 1rem;
+      padding: var(--space-32) var(--space-16);
     }
 
     @media (--laptop-screen) {
       grid-column: 1;
       grid-row: 1 / span 2;
-      padding: 2.5rem;
+      padding: var(--space-40);
     }
   }
 
@@ -140,7 +140,7 @@ const points = [
     background-color: var(--device-frame);
     border-radius: 1.5rem;
     box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 55%);
-    padding: 0.625rem;
+    padding: var(--space-10);
     position: relative;
     rotate: -2deg;
 
