@@ -3,7 +3,7 @@ import {
   CookieChoice,
   cookieBannerScript,
   cookieChoiceFrom,
-  cookieChoiceStorageKey,
+  COOKIE_CHOICE_STORAGE_KEY,
   isCookieChoiceAccepted,
 } from '#source/cookie-consent';
 import { copy } from '#source/copy';
@@ -33,7 +33,7 @@ test('a saved choice is accepted only when the visitor accepted', () => {
 
 test('the banner checks for both saved choices on every page', () => {
   const script = cookieBannerScript();
-  expect(script).toContain(cookieChoiceStorageKey);
+  expect(script).toContain(COOKIE_CHOICE_STORAGE_KEY);
   expect(script).toContain(CookieChoice.ACCEPTED);
   expect(script).toContain(CookieChoice.REFUSED);
   expect(script).toContain('banner.hidden');

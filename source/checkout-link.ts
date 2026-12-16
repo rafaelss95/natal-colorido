@@ -1,6 +1,6 @@
 export const CHECKOUT_URL = 'https://pay.kiwify.com.br/ibYDVS3';
-const sourceParameterName = 'src';
-const siteSourceName = 'site';
+const SOURCE_PARAMETER_NAME = 'src';
+const SITE_SOURCE_NAME = 'site';
 const visitParameterNames = [
   'fbclid',
   'gclid',
@@ -14,7 +14,7 @@ const visitParameterNames = [
 export function checkoutLink(checkoutUrl = CHECKOUT_URL, visitSearch?: string): string {
   const link = new URL(checkoutUrl);
   const visitParameters = new URLSearchParams(visitSearch);
-  link.searchParams.set(sourceParameterName, siteSourceName);
+  link.searchParams.set(SOURCE_PARAMETER_NAME, SITE_SOURCE_NAME);
   for (const name of visitParameterNames) {
     const value = visitParameters.get(name);
     if (value == null || value.length === 0) {

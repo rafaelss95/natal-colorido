@@ -1,6 +1,6 @@
 import type { CaptureResult, Properties } from 'posthog-js';
 
-export const checkoutClickedEventName = 'checkout_clicked';
+export const CHECKOUT_CLICKED_EVENT_NAME = 'checkout_clicked';
 const CAPTURE_PATH = '/e/?compression=base64';
 const attributionParameterNames = ['utm_campaign', 'utm_content'] as const;
 const keptPropertyNames = new Set<string>([
@@ -31,7 +31,7 @@ export function checkoutClickProperties(
 
 export function earlyCheckoutClickBeacon(click: EarlyCheckoutClick): CheckoutClickBeacon {
   const event = {
-    event: checkoutClickedEventName,
+    event: CHECKOUT_CLICKED_EVENT_NAME,
     properties: {
       ...click.properties,
       $process_person_profile: false,
@@ -45,7 +45,7 @@ export function earlyCheckoutClickBeacon(click: EarlyCheckoutClick): CheckoutCli
 }
 
 export function withoutPrivateCheckoutDetails(event: CaptureResult): CaptureResult {
-  if (event.event !== checkoutClickedEventName) {
+  if (event.event !== CHECKOUT_CLICKED_EVENT_NAME) {
     return event;
   }
   const properties: Properties = {};

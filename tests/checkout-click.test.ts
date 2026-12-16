@@ -1,14 +1,14 @@
 import { expect, test } from 'vitest';
 import {
-  checkoutClickedEventName,
+  CHECKOUT_CLICKED_EVENT_NAME,
   checkoutClickProperties,
   earlyCheckoutClickBeacon,
   withoutPrivateCheckoutDetails,
 } from '#source/checkout-click';
 import { CheckoutLocation } from '#source/checkout-location';
 
-const checkoutAddress = 'https://pay.kiwify.com.br/abc';
-const clickTime = new Date('2026-12-15T21:00:00-03:00');
+const CHECKOUT_ADDRESS = 'https://pay.kiwify.com.br/abc';
+const CLICK_TIME = new Date('2026-12-15T21:00:00-03:00');
 const earlyClick = {
   apiHost: 'https://us.i.posthog.com',
   eventIdentifier: 'event',
@@ -28,7 +28,7 @@ function decodedBeacon(body: string): unknown {
 }
 
 test('the click carries its location and only the campaign and ad names', () => {
-  const address = `${checkoutAddress}?src=site&utm_campaign=natal&utm_content=video-ceia&utm_source=meta&fbclid=abc&sck=0f`;
+  const address = `${CHECKOUT_ADDRESS}?src=site&utm_campaign=natal&utm_content=video-ceia&utm_source=meta&fbclid=abc&sck=0f`;
   expect(checkoutClickProperties(address, CheckoutLocation.HERO)).toEqual({
     cta_location: CheckoutLocation.HERO,
     utm_campaign: 'natal',
@@ -38,7 +38,10 @@ test('the click carries its location and only the campaign and ad names', () => 
 
 test('a visit without campaign names sends only the location', () => {
   expect(
-    checkoutClickProperties(`${checkoutAddress}?src=site&utm_campaign=%20`, CheckoutLocation.FINAL),
+    checkoutClickProperties(
+      `${CHECKOUT_ADDRESS}?src=site&utm_campaign=%20`,
+      CheckoutLocation.FINAL,
+    ),
   ).toEqual({ cta_location: CheckoutLocation.FINAL });
 });
 
@@ -46,7 +49,7 @@ test('the click event drops addresses, click ids, and person properties', () => 
   const event = {
     $set: { email: 'pessoa@example.com' },
     $set_once: { $initial_fbclid: 'abc' },
-    event: checkoutClickedEventName,
+    event: CHECKOUT_CLICKED_EVENT_NAME,
     properties: {
       $browser: 'Chrome',
       $current_url: 'https://natalcolorido.com.br/?fbclid=abc',
@@ -65,11 +68,11 @@ test('the click event drops addresses, click ids, and person properties', () => 
       utm_campaign: 'natal',
       utm_source: 'meta',
     },
-    timestamp: clickTime,
+    timestamp: CLICK_TIME,
     uuid: 'event',
   };
   expect(withoutPrivateCheckoutDetails(event)).toEqual({
-    event: checkoutClickedEventName,
+    event: CHECKOUT_CLICKED_EVENT_NAME,
     properties: {
       $browser: 'Chrome',
       $pathname: '/',
@@ -79,7 +82,7 @@ test('the click event drops addresses, click ids, and person properties', () => 
       token: 'key',
       utm_campaign: 'natal',
     },
-    timestamp: clickTime,
+    timestamp: CLICK_TIME,
     uuid: 'event',
   });
   const { timestamp: _clickTime, ...eventWithoutTime } = event;
@@ -95,7 +98,7 @@ test('a click before PostHog starts goes to the capture endpoint with only the c
   const { address, body } = earlyCheckoutClickBeacon(earlyClick);
   expect(address).toBe('https://us.i.posthog.com/e/?compression=base64');
   expect(decodedBeacon(body)).toEqual({
-    event: checkoutClickedEventName,
+    event: CHECKOUT_CLICKED_EVENT_NAME,
     properties: {
       $process_person_profile: false,
       cta_location: CheckoutLocation.MOBILE_BAR,

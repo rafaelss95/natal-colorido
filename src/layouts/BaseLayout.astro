@@ -8,13 +8,13 @@ import { GAME_PATH } from '#source/game-drawings';
 import { inlineScripts, scriptHash } from '#source/inline-scripts';
 import { siteAddress } from '#source/site-address';
 import { isProductionBuild } from '#source/site-url';
-import { webAnalyticsBeacon, webAnalyticsToken } from '#source/web-analytics';
+import { webAnalyticsBeacon, WEB_ANALYTICS_TOKEN } from '#source/web-analytics';
 
 type Props = { description: string; pricePhase?: string; title: string };
 
 const { description, pricePhase, title } = Astro.props;
 const isProduction = isProductionBuild(siteAddress);
-const analyticsBeacon = webAnalyticsBeacon(webAnalyticsToken, isProduction);
+const analyticsBeacon = webAnalyticsBeacon(WEB_ANALYTICS_TOKEN, isProduction);
 const maskedGameAddress = btoa(GAME_PATH);
 Astro.csp?.insertScriptHash(await scriptHash(inlineScripts.theme));
 ---

@@ -5,7 +5,7 @@ import {
   cutFrameHtml,
   promptHtml,
   signatureHtml,
-  writingBlankHtml,
+  WRITING_BLANK_HTML,
 } from '#build/crispim-mail-page';
 import { copyHtml, escapeHtml } from '#build/html-text';
 import { starShapesSvg } from '#build/shared-sheets';
@@ -34,7 +34,7 @@ export function crispimReplyPages(assets: CrispimMailAssets): ReadonlyArray<KitP
       `<img alt="" class="${className}" src="${colorPoseUrl(assets, name)}">`,
   );
   const crispimMailReplyKickerHtml = escapeHtml(bookCopy.text.crispimMailReplyKicker);
-  const crispimMailReplyGreetingHtml = copyHtml(crispimMailReplyGreeting, writingBlankHtml);
+  const crispimMailReplyGreetingHtml = copyHtml(crispimMailReplyGreeting, WRITING_BLANK_HTML);
   const crispimMailReplyOpeningHtml = escapeHtml(bookCopy.text.crispimMailReplyOpening);
   const crispimMailReplyWishHtml = escapeHtml(bookCopy.text.crispimMailReplyWish);
   const crispimMailReplyClosingHtml = escapeHtml(bookCopy.text.crispimMailReplyClosing);

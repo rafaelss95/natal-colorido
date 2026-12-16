@@ -1,6 +1,6 @@
 const FULLY_VISIBLE_RATIO = 1;
 const THRESHOLD_STEP_COUNT = 100;
-const leavingState = 'leaving';
+const LEAVING_STATE = 'leaving';
 const barMotionQuery = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 const bar = document.querySelector<HTMLElement>('[data-part="mobile-bar"]');
 const heroBuyButton = document.querySelector('[data-part="hero"] [data-part="buy-button"]');
@@ -10,18 +10,18 @@ const visibilityThresholds = Array.from(
 );
 
 function hideBar(element: HTMLElement): void {
-  if (element.hidden || element.dataset.state === leavingState) {
+  if (element.hidden || element.dataset.state === LEAVING_STATE) {
     return;
   }
   if (barMotionQuery.matches) {
     element.hidden = true;
     return;
   }
-  element.dataset.state = leavingState;
+  element.dataset.state = LEAVING_STATE;
   element.addEventListener(
     'animationend',
     () => {
-      if (element.dataset.state !== leavingState) {
+      if (element.dataset.state !== LEAVING_STATE) {
         return;
       }
       delete element.dataset.state;

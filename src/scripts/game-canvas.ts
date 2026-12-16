@@ -12,7 +12,7 @@ const STRIPE_WIDTH_IN_PIXELS = 4;
 const STRIPE_SHADE_NUMBER = 150;
 const STRIPE_TINT_SHARE_NUMBER = 0.72;
 const WHITE_CHANNEL_NUMBER = 255;
-const pixelCount = SHEET_WIDTH_IN_PIXELS * SHEET_HEIGHT_IN_PIXELS;
+const PIXEL_COUNT = SHEET_WIDTH_IN_PIXELS * SHEET_HEIGHT_IN_PIXELS;
 export const whiteColor: RgbColor = [
   WHITE_CHANNEL_NUMBER,
   WHITE_CHANNEL_NUMBER,
@@ -71,9 +71,9 @@ export function regionColors(
 }
 
 export function regionIndex(mapPixels: Uint8ClampedArray, regionCount: number): RegionIndex {
-  const owners = new Int32Array(pixelCount);
+  const owners = new Int32Array(PIXEL_COUNT);
   const sizes = new Int32Array(regionCount + 1);
-  for (let index = 0; index < pixelCount; index += 1) {
+  for (let index = 0; index < PIXEL_COUNT; index += 1) {
     const pixel = index * CHANNEL_COUNT;
     const owner =
       (mapPixels[pixel] ?? 0) +
@@ -86,8 +86,8 @@ export function regionIndex(mapPixels: Uint8ClampedArray, regionCount: number): 
     starts[region + 1] = (starts[region] ?? 0) + (sizes[region] ?? 0);
   }
   const cursors = starts.slice(0, regionCount + 1);
-  const members = new Int32Array(pixelCount);
-  for (let index = 0; index < pixelCount; index += 1) {
+  const members = new Int32Array(PIXEL_COUNT);
+  for (let index = 0; index < PIXEL_COUNT; index += 1) {
     const owner = owners[index] ?? 0;
     const slot = cursors[owner] ?? 0;
     members[slot] = index;

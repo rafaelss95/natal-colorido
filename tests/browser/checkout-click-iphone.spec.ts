@@ -6,7 +6,7 @@ import {
   openStoreBeforePostHog,
 } from '#tests/browser/checkout-click-steps';
 
-const instagramUserAgent =
+const INSTAGRAM_USER_AGENT =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 389.0.0.36.84 (iPhone15,3; iOS 18_5; pt_BR; pt; scale=3.00; 1290x2796; 745093447) NW/3';
 
 test('on an iPhone, a tap before PostHog starts sends one beacon to PostHog and opens the checkout', async ({
@@ -27,7 +27,7 @@ test('in the Instagram browser, a tap before PostHog starts sends one beacon to 
 }) => {
   const context = await browser.newContext({
     ...devices['iPhone 15'],
-    userAgent: instagramUserAgent,
+    userAgent: INSTAGRAM_USER_AGENT,
   });
   const page = await context.newPage();
   const visit = await openStoreBeforePostHog(page);

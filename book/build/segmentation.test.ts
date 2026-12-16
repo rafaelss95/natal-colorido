@@ -7,16 +7,16 @@ const CHANNEL_MAXIMUM = 255;
 const RGB_CHANNEL_COUNT = 3;
 const cream = { blue: 224, green: 244, red: 255 } as const;
 const red = { blue: 45, green: 38, red: 227 } as const;
-const plainRow = '...............#..............';
-const ringEdgeRow = '..###..........#..............';
-const ringSideRow = '..#.#..........#..............';
+const PLAIN_ROW = '...............#..............';
+const RING_EDGE_ROW = '..###..........#..............';
+const RING_SIDE_ROW = '..#.#..........#..............';
 const lineRows = [
-  [plainRow, plainRow, ringEdgeRow, ringSideRow, ringEdgeRow],
-  Array.from({ length: 15 }, () => plainRow),
+  [PLAIN_ROW, PLAIN_ROW, RING_EDGE_ROW, RING_SIDE_ROW, RING_EDGE_ROW],
+  Array.from({ length: 15 }, () => PLAIN_ROW),
 ].flat();
 
 function syntheticDrawing(): SyntheticDrawing {
-  const width = plainRow.length;
+  const width = PLAIN_ROW.length;
   const height = lineRows.length;
   const line: RasterImage = {
     channelCount: 1,
@@ -27,7 +27,7 @@ function syntheticDrawing(): SyntheticDrawing {
     width,
   };
   const color = createRasterImage(width, height, RGB_CHANNEL_COUNT);
-  const divider = plainRow.indexOf('#');
+  const divider = PLAIN_ROW.indexOf('#');
   for (let pixel = 0; pixel < width * height; pixel += 1) {
     const fill = pixel % width < divider ? red : cream;
     color.pixels.set([fill.red, fill.green, fill.blue], pixel * RGB_CHANNEL_COUNT);
@@ -55,7 +55,7 @@ test('drops the closed ring because its inside is filled by the dilated ink', ()
   const { color, line } = syntheticDrawing();
   const { labels, regions } = segmentDrawing(line, color);
   const ringCenter =
-    lineRows.indexOf(ringSideRow) * plainRow.length + ringSideRow.indexOf('#.#') + 1;
+    lineRows.indexOf(RING_SIDE_ROW) * PLAIN_ROW.length + RING_SIDE_ROW.indexOf('#.#') + 1;
   expect(labels[ringCenter]).toBe(0);
   expect(regions.map(({ component }) => ({ label: component.label }))).toEqual([
     { label: 1 },

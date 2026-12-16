@@ -4,8 +4,8 @@ import { copy, viewSlide } from '#source/copy';
 import { ColorScheme } from '#tests/browser/color-scheme';
 
 const adventLabel = copy.text.includedAdvent;
-const LIGHT_SELECTION_RING = /rgb\(31, 74, 57\)/u;
-const DARK_SELECTION_RING = /rgb\(167, 215, 187\)/u;
+const lightSelectionRing = /rgb\(31, 74, 57\)/u;
+const darkSelectionRing = /rgb\(167, 215, 187\)/u;
 
 test.use({ reducedMotion: 'reduce' });
 
@@ -26,7 +26,7 @@ test('the selected offer thumbnail shows a visible ring in the light theme', asy
   await page.goto('/');
   const selected = page.locator('[data-part="offer"]').getByRole('button', { pressed: true });
   await expect(selected).toHaveCount(1);
-  await expect.poll(() => ringOf(selected)).toMatch(LIGHT_SELECTION_RING);
+  await expect.poll(() => ringOf(selected)).toMatch(lightSelectionRing);
 });
 
 test('the selected offer thumbnail shows a visible ring in the dark theme', async ({ page }) => {
@@ -34,5 +34,5 @@ test('the selected offer thumbnail shows a visible ring in the dark theme', asyn
   await page.goto('/');
   const selected = page.locator('[data-part="offer"]').getByRole('button', { pressed: true });
   await expect(selected).toHaveCount(1);
-  await expect.poll(() => ringOf(selected)).toMatch(DARK_SELECTION_RING);
+  await expect.poll(() => ringOf(selected)).toMatch(darkSelectionRing);
 });

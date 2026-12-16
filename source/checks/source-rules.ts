@@ -13,6 +13,7 @@ import { browserTestProblems } from '#source/checks/browser-test-rules';
 import { classProblems } from '#source/checks/class-rules';
 import { componentLengthProblems } from '#source/checks/component-length-rules';
 import { componentPropProblems } from '#source/checks/component-prop-rules';
+import { constantCaseProblems } from '#source/checks/constant-case-rules';
 import { controlFlowProblems } from '#source/checks/control-flow-rules';
 import { conventionProblems } from '#source/checks/convention-rules';
 import { copyProblems } from '#source/checks/copy-rules';
@@ -112,6 +113,7 @@ function scriptProblems(filePath: string, { kind, text }: ScriptSection): Readon
   const source = parsedSource(filePath, text, kind);
   return [
     booleanPrefixProblems(filePath, source),
+    constantCaseProblems(filePath, source),
     constGapProblems(filePath, text),
     controlFlowProblems(filePath, source),
     conventionProblems(filePath, source),

@@ -1,8 +1,8 @@
 const selectionAttributes = ['aria-pressed', 'aria-selected'] as const;
-const selectedSegmentSelector = '[aria-pressed="true"], [aria-selected="true"]';
+const SELECTED_SEGMENT_SELECTOR = '[aria-pressed="true"], [aria-selected="true"]';
 
 function placePill(control: HTMLElement, pill: HTMLElement): void {
-  const selected = control.querySelector<HTMLElement>(selectedSegmentSelector);
+  const selected = control.querySelector<HTMLElement>(SELECTED_SEGMENT_SELECTOR);
   if (selected == null || selected.offsetWidth === 0) {
     return;
   }

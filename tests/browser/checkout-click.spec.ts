@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { CheckoutLocation } from '#source/checkout-location';
-import { CookieChoice, cookieChoiceStorageKey } from '#source/cookie-consent';
+import { CookieChoice, COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-consent';
 import { sessionReplay } from '#source/session-replay';
 import {
   checkoutClickCount,
@@ -94,7 +94,7 @@ test('after the consent is taken back in another tab, the buy link opens the che
     ([key, value]) => {
       localStorage.setItem(key, value);
     },
-    [cookieChoiceStorageKey, CookieChoice.REFUSED] as const,
+    [COOKIE_CHOICE_STORAGE_KEY, CookieChoice.REFUSED] as const,
   );
   await otherTab.goto(`${pixelPreviewAddress}/`);
   await otherTab.close();

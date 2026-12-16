@@ -3,11 +3,11 @@ import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
 
 const origin = productionUrl(siteAddress);
-const productId = '88c4d930-f673-11f1-9e79-3786c508b002';
-const address = 'https://bzr.openai.com/v1/events?pid=UwhvHNs7quitZA5JM36CUr';
-const retentionInSeconds = 2_592_000;
-const maximumReferenceLength = 2048;
-const hexadecimalBaseNumber = 16;
+const PRODUCT_ID = '88c4d930-f673-11f1-9e79-3786c508b002';
+const ADDRESS = 'https://bzr.openai.com/v1/events?pid=UwhvHNs7quitZA5JM36CUr';
+const RETENTION_IN_SECONDS = 2_592_000;
+const MAXIMUM_REFERENCE_LENGTH = 2048;
+const HEXADECIMAL_BASE_NUMBER = 16;
 const encoder = new TextEncoder();
 
 enum Status {
@@ -36,12 +36,12 @@ async function saveClick(request: Request, environment: PurchaseEnvironment): Pr
     click?.consent !== true ||
     typeof click.oppref !== 'string' ||
     click.oppref.length === 0 ||
-    click.oppref.length > maximumReferenceLength
+    click.oppref.length > MAXIMUM_REFERENCE_LENGTH
   ) {
     return reply(Status.INVALID);
   }
   const sck = crypto.randomUUID().replaceAll('-', '');
-  await environment.CLICKS.put(sck, click.oppref, { expirationTtl: retentionInSeconds });
+  await environment.CLICKS.put(sck, click.oppref, { expirationTtl: RETENTION_IN_SECONDS });
   return Response.json({ sck }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
@@ -57,7 +57,7 @@ async function verify(body: ArrayBuffer, signature: string, token: string): Prom
     ['verify'],
   );
   const bytes = Uint8Array.from(signature.match(/../gu) ?? [], (pair) =>
-    Number.parseInt(pair, hexadecimalBaseNumber),
+    Number.parseInt(pair, HEXADECIMAL_BASE_NUMBER),
   );
   return crypto.subtle.verify('HMAC', key, bytes, body);
 }
@@ -95,7 +95,7 @@ async function forward(order: Order, environment: PurchaseEnvironment): Promise<
     timestamp_ms: timestamp,
     type: 'order_created',
   };
-  const result = await fetch(address, {
+  const result = await fetch(ADDRESS, {
     body: JSON.stringify({ events: [event] }),
     headers: { Authorization: `Bearer ${environment.ADS_KEY}`, 'Content-Type': 'application/json' },
     method: 'POST',
@@ -104,7 +104,7 @@ async function forward(order: Order, environment: PurchaseEnvironment): Promise<
   if (!result.ok) {
     return reply(Status.FAILED);
   }
-  await environment.CLICKS.put(id, 'sent', { expirationTtl: retentionInSeconds });
+  await environment.CLICKS.put(id, 'sent', { expirationTtl: RETENTION_IN_SECONDS });
   return reply(Status.OK);
 }
 
@@ -133,7 +133,7 @@ export async function purchase(
   if (
     order?.webhook_event_type !== 'order_approved' ||
     order.order_status !== 'paid' ||
-    order.Product?.product_id !== productId
+    order.Product?.product_id !== PRODUCT_ID
   ) {
     return reply(Status.OK);
   }

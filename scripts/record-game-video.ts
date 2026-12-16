@@ -40,14 +40,14 @@ const VIDEO_QUALITY_FACTOR = 26;
 const VIDEO_WIDTH_IN_PIXELS = 720;
 const VIEWPORT_HEIGHT_IN_PIXELS = 800;
 const VIEWPORT_WIDTH_IN_PIXELS = 600;
-const drawingId = 'teddy';
-const paintedPath = 'src/assets/videos/game-preview-painted.jpg';
+const DRAWING_ID = 'teddy';
+const PAINTED_PATH = 'src/assets/videos/game-preview-painted.jpg';
 const paintedScale = `scale=${String(PAINTED_WIDTH_IN_PIXELS)}:${String(PAINTED_HEIGHT_IN_PIXELS)}:flags=lanczos`;
-const posterPath = 'src/assets/videos/game-preview-poster.jpg';
-const tapHighlightStyle = '* { -webkit-tap-highlight-color: transparent; }';
-const videoPath = 'public/videos/game-preview.mp4';
+const POSTER_PATH = 'src/assets/videos/game-preview-poster.jpg';
+const TAP_HIGHLIGHT_STYLE = '* { -webkit-tap-highlight-color: transparent; }';
+const VIDEO_PATH = 'public/videos/game-preview.mp4';
 const videoScale = `scale=${String(VIDEO_WIDTH_IN_PIXELS)}:${String(VIDEO_HEIGHT_IN_PIXELS)}:flags=lanczos`;
-const zoomPassThroughStyle = '[data-part="game-zoom"] { pointer-events: none; }';
+const ZOOM_PASS_THROUGH_STYLE = '[data-part="game-zoom"] { pointer-events: none; }';
 
 async function advanceFrame(page: Page, frame: number): Promise<void> {
   await page.clock.runFor(FRAME_DURATION_IN_MILLISECONDS);
@@ -119,7 +119,7 @@ function encodeVideo(frameFolder: string, frameCount: number): void {
       ['-movflags', '+faststart', '-an', temporaryPath],
     ].flat(),
   );
-  renameSync(temporaryPath, videoPath);
+  renameSync(temporaryPath, VIDEO_PATH);
 }
 
 async function film(recording: Recording, durationInMilliseconds: number): Promise<void> {
@@ -145,8 +145,8 @@ async function openGame(page: Page, address: string): Promise<void> {
   await page.addInitScript(seedRandomNumbers, RANDOM_SEED);
   await page.clock.install({ time: RECORDING_START });
   await page.clock.pauseAt(RECORDING_START.getTime() + LOAD_WAIT_IN_MILLISECONDS);
-  await page.goto(new URL(`${GAME_PATH}#${drawingId}`, address).href);
-  await page.addStyleTag({ content: tapHighlightStyle });
+  await page.goto(new URL(`${GAME_PATH}#${DRAWING_ID}`, address).href);
+  await page.addStyleTag({ content: TAP_HIGHLIGHT_STYLE });
   await page.clock.runFor(LOAD_WAIT_IN_MILLISECONDS);
   await page.locator('[data-part="game-fullscreen"]').tap();
   await waitForRelease(page);
@@ -192,7 +192,7 @@ async function record(address: string): Promise<void> {
     });
     const page = await context.newPage();
     await openGame(page, address);
-    await page.addStyleTag({ content: zoomPassThroughStyle });
+    await page.addStyleTag({ content: ZOOM_PASS_THROUGH_STYLE });
     await settleAnimations(page);
     await alignClock(page);
     const recording = { frameCount: 0, frameFolder, page };
@@ -200,7 +200,7 @@ async function record(address: string): Promise<void> {
     await paintDrawing(recording);
     await film(recording, CELEBRATION_HOLD_IN_MILLISECONDS);
     encodeVideo(frameFolder, recording.frameCount);
-    saveStill(frameFolder, framePath(frameFolder, 0), posterPath, videoScale);
+    saveStill(frameFolder, framePath(frameFolder, 0), POSTER_PATH, videoScale);
     await savePaintedDrawing(context, frameFolder, address);
   } finally {
     await browser.close();
@@ -235,7 +235,7 @@ async function savePaintedDrawing(
   await settleAnimations(page);
   const screenshotPath = join(frameFolder, 'painted.jpg');
   writeFileSync(screenshotPath, await stableScreenshot(page));
-  saveStill(frameFolder, screenshotPath, paintedPath, paintedScale);
+  saveStill(frameFolder, screenshotPath, PAINTED_PATH, paintedScale);
 }
 
 function saveStill(frameFolder: string, sourcePath: string, path: string, scale: string): void {

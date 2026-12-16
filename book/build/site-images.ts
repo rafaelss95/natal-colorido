@@ -19,11 +19,11 @@ const SAMPLE_FRAME_STROKE_IN_PIXELS = 2;
 const SITE_WEBP_QUALITY = 70;
 const TRIM_THRESHOLD = 12;
 const a4Viewport = { height: 1123, width: 794 } as const;
-const frameInk = '#1b1b1b';
+const FRAME_INK = '#1b1b1b';
 const galleryFrame = { height: 800, width: 600 } as const;
 const pageFrame = { height: 500, width: 400 } as const;
 const sampleFrame = { height: 800, width: 640 } as const;
-const whiteBackground = 'white';
+const WHITE_BACKGROUND = 'white';
 
 export enum PageFit {
   BLEED = 'bleed',
@@ -47,7 +47,7 @@ export async function writeSiteImages(
     const layers = await framedSampleLayers(join(artFolder, `${variant}.svg`));
     await sharp({
       create: {
-        background: whiteBackground,
+        background: WHITE_BACKGROUND,
         channels: RGB_CHANNEL_COUNT,
         height: sampleFrame.height,
         width: sampleFrame.width,
@@ -94,8 +94,8 @@ export async function writeBookPageImages(
 
 async function framedPage(input: Buffer | string): Promise<Sharp> {
   const trimmed = await sharp(input)
-    .flatten({ background: whiteBackground })
-    .trim({ background: whiteBackground, threshold: TRIM_THRESHOLD })
+    .flatten({ background: WHITE_BACKGROUND })
+    .trim({ background: WHITE_BACKGROUND, threshold: TRIM_THRESHOLD })
     .toBuffer();
   const fitted = await sharp(trimmed)
     .resize(
@@ -110,7 +110,7 @@ async function framedPage(input: Buffer | string): Promise<Sharp> {
   const left = Math.floor(horizontal / CENTER_DIVISOR);
   const top = Math.floor(vertical / CENTER_DIVISOR);
   return sharp(fitted).extend({
-    background: whiteBackground,
+    background: WHITE_BACKGROUND,
     bottom: vertical - top,
     left,
     right: horizontal - left,
@@ -125,7 +125,7 @@ async function framedSampleLayers(svgPath: string): Promise<ReadonlyArray<Overla
   const radius = String(SAMPLE_FRAME_RADIUS_IN_PIXELS);
   const halfStroke = SAMPLE_FRAME_STROKE_IN_PIXELS / CENTER_DIVISOR;
   const mask = `<svg height="${String(height)}" width="${String(width)}" xmlns="http://www.w3.org/2000/svg"><rect fill="white" height="${String(height)}" rx="${radius}" width="${String(width)}"/></svg>`;
-  const border = `<svg height="${String(sampleFrame.height)}" width="${String(sampleFrame.width)}" xmlns="http://www.w3.org/2000/svg"><rect fill="none" height="${String(height - SAMPLE_FRAME_STROKE_IN_PIXELS)}" rx="${radius}" stroke="${frameInk}" stroke-width="${String(SAMPLE_FRAME_STROKE_IN_PIXELS)}" width="${String(width - SAMPLE_FRAME_STROKE_IN_PIXELS)}" x="${String(SAMPLE_FRAME_MARGIN_IN_PIXELS + halfStroke)}" y="${String(top + halfStroke)}"/></svg>`;
+  const border = `<svg height="${String(sampleFrame.height)}" width="${String(sampleFrame.width)}" xmlns="http://www.w3.org/2000/svg"><rect fill="none" height="${String(height - SAMPLE_FRAME_STROKE_IN_PIXELS)}" rx="${radius}" stroke="${FRAME_INK}" stroke-width="${String(SAMPLE_FRAME_STROKE_IN_PIXELS)}" width="${String(width - SAMPLE_FRAME_STROKE_IN_PIXELS)}" x="${String(SAMPLE_FRAME_MARGIN_IN_PIXELS + halfStroke)}" y="${String(top + halfStroke)}"/></svg>`;
   const art = await renderCover(svgPath, { height, width });
   const rounded = await rasterSharp(art)
     .ensureAlpha()

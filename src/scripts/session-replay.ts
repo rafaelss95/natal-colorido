@@ -3,13 +3,13 @@ import type { CheckoutClickProperties } from '#source/checkout-click';
 import type { SessionReplay } from '#source/session-replay';
 import { listenToCheckoutClicks } from '#scripts/checkout-click';
 import {
-  checkoutClickedEventName,
+  CHECKOUT_CLICKED_EVENT_NAME,
   earlyCheckoutClickBeacon,
   withoutPrivateCheckoutDetails,
 } from '#source/checkout-click';
 import {
   cookieChoiceFrom,
-  cookieChoiceStorageKey,
+  COOKIE_CHOICE_STORAGE_KEY,
   isCookieChoiceAccepted,
 } from '#source/cookie-consent';
 
@@ -24,7 +24,7 @@ function sendCheckoutClick(properties: CheckoutClickProperties): void {
     return;
   }
   if (startedClient != null) {
-    startedClient.capture(checkoutClickedEventName, properties, {
+    startedClient.capture(CHECKOUT_CLICKED_EVENT_NAME, properties, {
       send_instantly: true,
       transport: 'sendBeacon',
     });
@@ -86,7 +86,9 @@ async function startRecording({ apiHost, projectKey }: SessionReplay): Promise<v
 
 function isRecordingAllowed(): boolean {
   try {
-    return isCookieChoiceAccepted(cookieChoiceFrom(localStorage.getItem(cookieChoiceStorageKey)));
+    return isCookieChoiceAccepted(
+      cookieChoiceFrom(localStorage.getItem(COOKIE_CHOICE_STORAGE_KEY)),
+    );
   } catch {
     return false;
   }
