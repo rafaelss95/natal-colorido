@@ -87,9 +87,9 @@ const variantClasses = {
   }
 
   .product-pair-compact .product-pair-caption {
-    align-items: flex-start;
+    align-items: center;
     display: flex;
-    font-size: 0.8125rem;
+    font-size: clamp(0.625rem, 2.9vw, 0.8125rem);
   }
 
   .product-pair-compact .product-pair-item {
@@ -154,7 +154,7 @@ const variantClasses = {
     @media (--tablet-screen) {
       align-items: center;
       display: flex;
-      font-size: clamp(0.625rem, 0.9vw, 0.8125rem);
+      font-size: clamp(0.75rem, 1.1vw, 0.875rem);
       justify-content: center;
       min-height: var(--product-pair-caption-height, auto);
       white-space: nowrap;
