@@ -134,7 +134,7 @@ const slides = [
   }
 
   .offer-gallery-slide[data-entering] {
-    animation: fade-in 0.25s var(--ease-out);
+    animation: fade-in var(--duration-250) var(--ease-out);
     z-index: var(--layer-raised);
   }
 
@@ -181,10 +181,10 @@ const slides = [
   }
 
   .offer-gallery-thumb {
-    border-radius: 0.5rem;
+    border-radius: var(--radius-8);
     overflow: hidden;
     position: relative;
-    transition: transform 0.2s var(--ease-standard);
+    transition: transform var(--duration-250) var(--ease-standard);
 
     @media (--below-desktop-screen) {
       aspect-ratio: 3 / 4;
@@ -204,7 +204,7 @@ const slides = [
     inset: 0;
     pointer-events: none;
     position: absolute;
-    transition: box-shadow 0.2s var(--ease-standard);
+    transition: box-shadow var(--duration-250) var(--ease-standard);
   }
 
   .offer-gallery-thumb:hover {

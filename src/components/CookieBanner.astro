@@ -72,7 +72,7 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     z-index: var(--layer-cookie-banner);
 
     @media (prefers-reduced-motion: no-preference) {
-      animation: cookie-in 0.4s var(--ease-out);
+      animation: cookie-in var(--duration-400) var(--ease-out);
     }
   }
 
@@ -92,7 +92,7 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     filter: drop-shadow(0 1rem 1.25rem rgb(0 0 0 / 18%));
 
     @media (--rail-layout) {
-      border-radius: 1.25rem;
+      border-radius: var(--radius-20);
       bottom: 1.5rem;
       padding: var(--space-16) var(--space-20);
       position: fixed;
@@ -101,7 +101,7 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     }
 
     @media (--stacked-layout) {
-      border-radius: 1.25rem 1.25rem 0 0;
+      border-radius: var(--radius-20) var(--radius-20) 0 0;
       flex-shrink: 0;
       padding: var(--space-16) var(--space-20)
         calc(var(--space-16) + env(safe-area-inset-bottom));
@@ -131,14 +131,14 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 
   .cookie-banner-store {
     @media (--phone-screen) {
-      border-radius: 1rem 1rem 0 0;
+      border-radius: var(--radius-16) var(--radius-16) 0 0;
       flex-shrink: 0;
       padding: var(--space-8) var(--space-16);
       position: relative;
     }
 
     @media (--tablet-screen) {
-      border-radius: 1.25rem;
+      border-radius: var(--radius-20);
       bottom: 1.5rem;
       filter: drop-shadow(0 1rem 1.25rem rgb(0 0 0 / 18%));
       padding: var(--space-16) var(--space-20);
@@ -152,19 +152,19 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     color: var(--text-soft);
 
     @media (--phone-screen) {
-      font-size: 0.75rem;
-      line-height: 1.375;
+      font-size: var(--font-size-12);
+      line-height: var(--line-height-normal);
     }
 
     @media (--tablet-screen) {
-      font-size: 0.875rem;
-      line-height: 1.5;
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-relaxed);
     }
   }
 
   .cookie-banner-title {
     color: var(--text);
-    font-size: 1rem;
+    font-size: var(--font-size-16);
     font-weight: 600;
 
     @media (--phone-screen) {

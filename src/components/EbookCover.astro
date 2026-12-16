@@ -112,7 +112,7 @@ const cornerClasses = {
 
   .ebook-cover-card {
     background-color: var(--paper-white);
-    border-radius: 0.5rem;
+    border-radius: var(--radius-8);
     box-shadow:
       0 0 0 0.0625rem rgb(0 0 0 / 10%),
       0 0.625rem 0.9375rem -0.1875rem rgb(0 0 0 / 10%),
@@ -154,7 +154,7 @@ const cornerClasses = {
     color: color-mix(in oklab, var(--gold) 42%, var(--snow));
     font-size: max(0.3125rem, 3.8cqw);
     font-weight: 600;
-    letter-spacing: 0.22em;
+    letter-spacing: var(--letter-spacing-widest);
     text-transform: uppercase;
   }
 
@@ -162,7 +162,7 @@ const cornerClasses = {
     color: color-mix(in oklab, var(--snow) 82%, transparent);
     font-size: max(0.3125rem, 4.4cqw);
     font-weight: 500;
-    line-height: 1.3;
+    line-height: var(--line-height-snug);
 
     @container (width < 6rem) {
       display: none;
@@ -170,7 +170,7 @@ const cornerClasses = {
   }
 
   .ebook-cover-rounded {
-    border-radius: 1.125rem;
+    border-radius: var(--radius-20);
     box-shadow:
       0 0 0 0.0625rem rgb(0 0 0 / 5%),
       0 1.5rem 3.75rem -1.25rem rgb(21 54 42 / 55%);
@@ -198,7 +198,7 @@ const cornerClasses = {
     font-size: max(0.3125rem, 3.8cqw);
     font-weight: 800;
     justify-content: center;
-    line-height: 1.1;
+    line-height: var(--line-height-tight);
     padding: 2cqw;
     position: absolute;
     right: 3%;
@@ -218,8 +218,8 @@ const cornerClasses = {
     font-family: var(--font-festive);
     font-size: var(--logo-font-size);
     font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 0.95;
+    letter-spacing: var(--letter-spacing-tight);
+    line-height: var(--line-height-solid);
     position: relative;
   }
 

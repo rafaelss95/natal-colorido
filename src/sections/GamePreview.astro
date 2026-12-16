@@ -79,14 +79,14 @@ const points = [
     align-items: center;
     color: var(--text);
     display: flex;
-    font-size: 0.9375rem;
+    font-size: var(--font-size-15);
     gap: var(--space-12);
   }
 
   .game-preview-point-icon {
     align-items: center;
     background-color: var(--pine-soft);
-    border-radius: 0.75rem;
+    border-radius: var(--radius-12);
     color: var(--pine-ink);
     display: flex;
     flex-shrink: 0;
@@ -118,7 +118,7 @@ const points = [
       transparent 0 2.5rem,
       color-mix(in oklab, var(--snow) 6%, transparent) 2.5rem 2.625rem
     );
-    border-radius: 1.5rem;
+    border-radius: var(--radius-24);
     display: grid;
     justify-items: center;
 
@@ -134,11 +134,11 @@ const points = [
   }
 
   .game-preview-tablet {
-    --loop-video-radius: 1rem;
+    --loop-video-radius: var(--radius-16);
     --video-toggle-inset: -0.75rem;
     aspect-ratio: 3 / 4;
     background-color: var(--device-frame);
-    border-radius: 1.5rem;
+    border-radius: var(--radius-24);
     box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 55%);
     padding: var(--space-10);
     position: relative;

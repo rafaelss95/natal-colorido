@@ -16,19 +16,19 @@ import { IconSize } from '#source/icons';
 <style>
   .game-back-button {
     align-items: center;
-    border-radius: 0.75rem;
+    border-radius: var(--radius-12);
     box-shadow: 0 0 0 0.0625rem var(--line);
     color: var(--pine-ink);
     display: flex;
-    font-size: 0.9375rem;
+    font-size: var(--font-size-15);
     font-weight: 600;
     gap: var(--space-6);
     height: 2.5rem;
     pointer-events: auto;
     position: relative;
     transition:
-      background-color 0.15s var(--ease-standard),
-      transform 0.15s var(--ease-standard);
+      background-color var(--duration-150) var(--ease-standard),
+      transform var(--duration-150) var(--ease-standard);
 
     @media (--phone-screen) {
       padding-inline: var(--space-10);

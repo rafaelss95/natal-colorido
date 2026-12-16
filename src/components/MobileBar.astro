@@ -35,12 +35,12 @@ const checkoutLocation = CheckoutLocation.MOBILE_BAR;
 
   .mobile-bar:not([data-state='leaving']) {
     @media (prefers-reduced-motion: no-preference) {
-      animation: mobile-bar-in 0.3s var(--ease-out);
+      animation: mobile-bar-in var(--duration-250) var(--ease-out);
     }
   }
 
   .mobile-bar[data-state='leaving'] {
-    animation: mobile-bar-out 0.2s var(--ease-standard) forwards;
+    animation: mobile-bar-out var(--duration-250) var(--ease-standard) forwards;
   }
 
   @keyframes mobile-bar-in {

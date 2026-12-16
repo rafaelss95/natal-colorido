@@ -96,7 +96,7 @@ const widthClasses = {
   }
 
   .segmented-control-large .segmented-control-segment {
-    font-size: 0.875rem;
+    font-size: var(--font-size-14);
     height: 2.5rem;
 
     @media (--phone-screen) {
@@ -112,12 +112,12 @@ const widthClasses = {
     height: 2rem;
 
     @media (--phone-screen) {
-      font-size: 0.8125rem;
+      font-size: var(--font-size-13);
       padding-inline: var(--space-12);
     }
 
     @media (--tablet-screen) {
-      font-size: 0.875rem;
+      font-size: var(--font-size-14);
       padding-inline: var(--space-12);
     }
   }
@@ -140,8 +140,8 @@ const widthClasses = {
   .segmented-control-pill[data-placed] {
     @media (prefers-reduced-motion: no-preference) {
       transition:
-        translate 0.35s var(--ease-out),
-        width 0.35s var(--ease-out);
+        translate var(--duration-400) var(--ease-out),
+        width var(--duration-400) var(--ease-out);
     }
   }
 
@@ -154,8 +154,8 @@ const widthClasses = {
     justify-content: center;
     position: relative;
     transition:
-      color 0.15s var(--ease-standard),
-      transform 0.15s var(--ease-standard);
+      color var(--duration-150) var(--ease-standard),
+      transform var(--duration-150) var(--ease-standard);
     white-space: nowrap;
     z-index: var(--layer-raised);
   }

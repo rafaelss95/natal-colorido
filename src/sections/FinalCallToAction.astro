@@ -104,7 +104,7 @@ const checkoutLocation = CheckoutLocation.FINAL;
   .final-call-to-action-card {
     --final-title-line-width: 33.375rem;
     background-color: var(--pine);
-    border-radius: 2rem;
+    border-radius: var(--radius-32);
     color: var(--snow);
     overflow: hidden;
     position: relative;
@@ -122,7 +122,7 @@ const checkoutLocation = CheckoutLocation.FINAL;
   }
 
   .final-call-to-action-deal {
-    line-height: 1.25;
+    line-height: var(--line-height-snug);
   }
 
   .final-call-to-action-dot {
@@ -141,7 +141,7 @@ const checkoutLocation = CheckoutLocation.FINAL;
       color-mix(in oklab, var(--snow) 15%, transparent);
     color: color-mix(in oklab, var(--gold) 42%, var(--snow));
     display: inline-flex;
-    font-size: 0.8125rem;
+    font-size: var(--font-size-13);
     font-weight: 600;
     gap: var(--space-8);
     padding: var(--space-6) var(--space-12);
@@ -212,7 +212,7 @@ const checkoutLocation = CheckoutLocation.FINAL;
     color: color-mix(in oklab, var(--snow) 75%, transparent);
     display: flex;
     flex-wrap: wrap;
-    font-size: 0.875rem;
+    font-size: var(--font-size-14);
     gap: var(--space-8);
   }
 

@@ -24,7 +24,7 @@ const flowSteps = [
 <style>
   .final-flow {
     background-color: color-mix(in oklab, var(--snow) 10%, transparent);
-    border-radius: 0.75rem;
+    border-radius: var(--radius-12);
     box-shadow: 0 0 0 0.0625rem
       color-mix(in oklab, var(--snow) 15%, transparent);
     display: flex;
@@ -57,11 +57,11 @@ const flowSteps = [
     white-space: nowrap;
 
     @media (--phone-screen) {
-      font-size: 0.8125rem;
+      font-size: var(--font-size-13);
     }
 
     @media (--tablet-screen) {
-      font-size: 0.875rem;
+      font-size: var(--font-size-14);
     }
   }
 

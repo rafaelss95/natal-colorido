@@ -53,7 +53,7 @@
     dominant-baseline: central;
     font-family: var(--font-sans);
     text-anchor: middle;
-    transition: opacity 0.25s var(--ease-standard);
+    transition: opacity var(--duration-250) var(--ease-standard);
   }
 
   .game-sheet-label:not([data-current]) {
@@ -81,7 +81,7 @@
 
   .game-sheet-peek {
     pointer-events: none;
-    transition: opacity 0.25s var(--ease-standard);
+    transition: opacity var(--duration-250) var(--ease-standard);
   }
 
   .game-sheet-ripple {
@@ -95,7 +95,7 @@
     z-index: var(--layer-game-ripple);
 
     @media (prefers-reduced-motion: no-preference) {
-      animation: ripple 0.5s var(--ease-out) forwards;
+      animation: ripple var(--duration-600) var(--ease-out) forwards;
     }
   }
 
@@ -104,7 +104,7 @@
   }
 
   .game-sheet[data-gliding] {
-    transition: transform 0.3s var(--ease-out);
+    transition: transform var(--duration-250) var(--ease-out);
   }
 
   .game-sheet[data-peeking] .game-sheet-labels {
@@ -117,7 +117,7 @@
 
   .game-sheet[data-refreshing] {
     @media (prefers-reduced-motion: no-preference) {
-      animation: refresh 0.35s var(--ease-standard);
+      animation: refresh var(--duration-400) var(--ease-standard);
     }
   }
 

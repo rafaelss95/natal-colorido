@@ -81,7 +81,7 @@ const titleId = `${dialogId}-title`;
     cursor: zoom-in;
     inset: 0;
     position: absolute;
-    transition: transform 0.15s var(--ease-standard);
+    transition: transform var(--duration-150) var(--ease-standard);
   }
 
   .page-zoom-art {
@@ -138,13 +138,13 @@ const titleId = `${dialogId}-title`;
       0 0.5rem 1rem -0.5rem rgb(0 0 0 / 30%);
     color: var(--text);
     display: flex;
-    font-size: 0.8125rem;
+    font-size: var(--font-size-13);
     font-weight: 600;
     gap: var(--space-6);
     inset: auto auto 0.5rem 50%;
     padding: var(--space-6) var(--space-12);
     position: absolute;
-    transition: opacity 0.15s var(--ease-standard);
+    transition: opacity var(--duration-150) var(--ease-standard);
     translate: -50% 0;
     white-space: nowrap;
   }
@@ -163,17 +163,18 @@ const titleId = `${dialogId}-title`;
 
   .page-zoom-loading {
     color: var(--text-soft);
-    font-size: 0.875rem;
+    font-size: var(--font-size-14);
 
     @media (prefers-reduced-motion: no-preference) {
-      animation: page-zoom-pulse 1.2s var(--ease-standard) infinite alternate;
+      animation: page-zoom-pulse var(--duration-1200) var(--ease-standard)
+        infinite alternate;
     }
   }
 
   .page-zoom-note {
     color: var(--text-soft);
-    font-size: 0.8125rem;
-    line-height: 1.5;
+    font-size: var(--font-size-13);
+    line-height: var(--line-height-relaxed);
     padding: var(--space-12) var(--space-20) var(--space-20);
     text-align: center;
   }
@@ -181,7 +182,7 @@ const titleId = `${dialogId}-title`;
   .page-zoom-title {
     color: var(--book-ink);
     font-family: var(--font-festive);
-    font-size: 1.0625rem;
+    font-size: var(--font-size-18);
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
