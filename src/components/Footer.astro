@@ -90,14 +90,14 @@ const footerSignatureText = footerSignature(new Date().getFullYear());
     justify-content: center;
 
     @media (--tablet-screen) {
-      gap: 0.5rem;
+      gap: var(--space-08);
     }
   }
 
   .footer-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem var(--footer-link-gap, 1rem);
+    gap: var(--space-04) var(--footer-link-gap, var(--space-16));
 
     @media (--phone-screen) {
       align-content: center;
@@ -112,7 +112,7 @@ const footerSignatureText = footerSignature(new Date().getFullYear());
 
   .footer-links[data-testing] {
     @media (--phone-screen) {
-      --footer-link-gap: 0.75rem;
+      --footer-link-gap: var(--space-12);
       --footer-link-size: min(0.875rem, 2.7vw);
     }
   }
@@ -131,7 +131,7 @@ const footerSignatureText = footerSignature(new Date().getFullYear());
     @media (--tablet-screen) {
       align-items: center;
       display: flex;
-      gap: 1rem;
+      gap: var(--space-16);
       justify-content: space-between;
     }
   }

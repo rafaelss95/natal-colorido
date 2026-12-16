@@ -52,7 +52,7 @@ test('a problem with a line number points at that line of the Astro style block'
     '  }',
     '',
     '  :global(.page) .card {',
-    '    gap: 1rem;',
+    '    gap: var(--space-16);',
     '  }',
     '</style>',
     '',

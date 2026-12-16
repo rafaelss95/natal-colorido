@@ -32,11 +32,11 @@ import { IconSize } from '#source/icons';
     flex-direction: column;
 
     @media (--phone-screen) {
-      gap: 0.5rem;
+      gap: var(--space-08);
     }
 
     @media (--tablet-screen) {
-      gap: 1.25rem;
+      gap: var(--space-20);
     }
   }
 
@@ -45,13 +45,13 @@ import { IconSize } from '#source/icons';
 
     @media (--phone-screen) {
       flex-direction: column;
-      gap: 0.625rem;
+      gap: var(--space-10);
     }
 
     @media (--tablet-screen) {
       align-items: center;
       flex-direction: row;
-      gap: 0.75rem;
+      gap: var(--space-12);
     }
 
     @media (--tablet-screen) and (--below-desktop-screen) {

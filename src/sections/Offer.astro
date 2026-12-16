@@ -32,19 +32,19 @@ const checkoutLocation = CheckoutLocation.OFFER;
 <style>
   .offer {
     @media (--desktop-screen) and (--short-screen) {
-      padding-block: 0.5rem;
+      padding-block: var(--space-08);
     }
 
     @media (--desktop-screen) and (--tall-screen) {
-      padding-block: 2.5rem;
+      padding-block: var(--space-40);
     }
 
     @media (--phone-screen) {
-      padding-block: 2rem;
+      padding-block: var(--space-32);
     }
 
     @media (--tablet-screen) and (--below-desktop-screen) {
-      padding-block: 2.5rem;
+      padding-block: var(--space-40);
     }
   }
 
@@ -62,19 +62,19 @@ const checkoutLocation = CheckoutLocation.OFFER;
     }
 
     @media (--desktop-screen) and (--short-screen) {
-      --offer-pad: 1rem;
+      --offer-pad: var(--space-16);
     }
 
     @media (--desktop-screen) and (--tall-screen) {
-      --offer-pad: 1.5rem;
+      --offer-pad: var(--space-24);
     }
 
     @media (--phone-screen) {
-      --offer-pad: 1.25rem;
+      --offer-pad: var(--space-20);
     }
 
     @media (--tablet-screen) and (--below-desktop-screen) {
-      --offer-pad: 1.5rem;
+      --offer-pad: var(--space-24);
     }
   }
 
@@ -91,11 +91,11 @@ const checkoutLocation = CheckoutLocation.OFFER;
     }
 
     @media (--desktop-screen) and (--short-screen) {
-      row-gap: 0.75rem;
+      row-gap: var(--space-12);
     }
 
     @media (--desktop-screen) and (--tall-screen) {
-      row-gap: 1.5rem;
+      row-gap: var(--space-24);
     }
 
     @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {

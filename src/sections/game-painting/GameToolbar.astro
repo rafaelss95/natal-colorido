@@ -96,10 +96,10 @@ import { IconSize } from '#source/icons';
       --toolbar-button-height: 2.125rem;
       border-left: 0.0625rem solid var(--line);
       flex-direction: column;
-      gap: 0.25rem;
+      gap: var(--space-04);
       height: var(--fit-height);
       left: calc(var(--fit-left) + var(--fit-width));
-      padding: 0.375rem 0.25rem;
+      padding: var(--space-06) var(--space-04);
       top: var(--fit-top);
     }
 
@@ -113,7 +113,7 @@ import { IconSize } from '#source/icons';
       height: var(--toolbar-height);
       justify-content: space-between;
       left: calc(var(--fit-left) - var(--rail-width));
-      padding-inline: 0.5rem;
+      padding-inline: var(--space-08);
       top: calc(var(--fit-top) - var(--toolbar-height));
       width: calc(var(--rail-width) + var(--fit-width));
     }
@@ -121,18 +121,18 @@ import { IconSize } from '#source/icons';
 
   .game-toolbar-tools {
     display: flex;
-    gap: 0.125rem;
+    gap: var(--space-02);
 
     @media (--side-layout) {
       border-top: 0.0625rem solid var(--line);
       flex-direction: column;
-      padding-top: 0.25rem;
+      padding-top: var(--space-04);
     }
   }
 
   .game-toolbar-zoom {
     display: flex;
-    gap: 0.125rem;
+    gap: var(--space-02);
 
     @media (--side-layout) {
       flex-direction: column;

@@ -26,18 +26,18 @@
 
 .section {
   @media (--phone-screen) {
-    padding-block: 2rem;
+    padding-block: var(--space-32);
   }
 
   @media (--tablet-screen) {
-    padding-block: 2.5rem;
+    padding-block: var(--space-40);
   }
 }
 
 .section-stack {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: var(--space-32);
 }
 
 .section-tint {

@@ -164,7 +164,9 @@ type Props = { openTitle?: string | null };
     z-index: 3;
 
     @media (--desktop-screen) and (--card-layout) {
-      padding-inline: 9.25rem 3.375rem;
+      --stage-bar-inset-end: 3.375rem;
+      --stage-bar-inset-start: 9.25rem;
+      padding-inline: var(--stage-bar-inset-start) var(--stage-bar-inset-end);
     }
   }
 
@@ -201,7 +203,7 @@ type Props = { openTitle?: string | null };
       height: var(--caption-height);
       left: calc(var(--fit-left) - var(--rail-width));
       line-height: var(--caption-height);
-      padding-inline: 0.75rem;
+      padding-inline: var(--space-12);
       top: calc(var(--fit-top) + var(--fit-height));
       width: calc(
         var(--rail-width) + var(--fit-width) + var(--side-toolbar-width)
@@ -213,7 +215,7 @@ type Props = { openTitle?: string | null };
       height: var(--caption-height);
       left: calc(var(--fit-left) - var(--rail-width));
       line-height: var(--caption-height);
-      padding-inline: 0.75rem;
+      padding-inline: var(--space-12);
       top: calc(var(--fit-top) + var(--fit-height));
       width: calc(
         var(--rail-width) + var(--fit-width) + var(--side-toolbar-width)

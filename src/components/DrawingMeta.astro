@@ -21,12 +21,12 @@ const { level, text } = Astro.props;
     white-space: nowrap;
 
     @media (--phone-screen) {
-      gap: 0.125rem;
+      gap: var(--space-02);
       letter-spacing: -0.04em;
     }
 
     @media (--tablet-screen) {
-      gap: 0.375rem;
+      gap: var(--space-06);
     }
   }
 </style>
