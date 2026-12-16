@@ -135,7 +135,10 @@ const checkoutLocation = CheckoutLocation.HERO;
         />
       </div>
       <div class="hero-float hero-float-right">
-        <FloatCard image={gamePreviewPainted} variant={FloatCardVariant.HERO} />
+        <FloatCard
+          image={gamePreviewPainted}
+          variant={FloatCardVariant.DEVICE}
+        />
       </div>
       <div class="hero-cover">
         <EbookCover />
@@ -265,7 +268,6 @@ const checkoutLocation = CheckoutLocation.HERO;
 
   .hero-float {
     position: absolute;
-    z-index: 0;
 
     @media (--phone-screen) {
       display: none;
@@ -280,6 +282,7 @@ const checkoutLocation = CheckoutLocation.HERO;
     --float-rotate: -7deg;
     top: 1.5rem;
     width: 38%;
+    z-index: 0;
 
     @media (--desktop-screen) {
       left: -3rem;
@@ -292,15 +295,19 @@ const checkoutLocation = CheckoutLocation.HERO;
 
   .hero-float-right {
     --float-rotate: 6deg;
-    bottom: 1.5rem;
-    width: 36%;
+    bottom: -1.5rem;
+    width: 30%;
+    z-index: 11;
 
     @media (--desktop-screen) {
-      right: clamp(-7rem, calc((69rem - 100cqw) / 2 + 1rem), -2.5rem);
+      right: max(
+        -2.5rem,
+        calc(0.75rem - max(var(--page-gutter), (100cqw - 69rem) / 2))
+      );
     }
 
     @media (--tablet-screen) and (--below-desktop-screen) {
-      right: -7.5rem;
+      right: -4rem;
     }
   }
 

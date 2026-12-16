@@ -8,6 +8,7 @@ type Props = { image: ImageMetadata; variant: FloatCardVariant };
 
 const { image, variant } = Astro.props;
 const variantClasses = {
+  [FloatCardVariant.DEVICE]: 'float-card-device',
   [FloatCardVariant.FINAL]: 'float-card-final',
   [FloatCardVariant.HERO]: 'float-card-hero',
 } satisfies Record<FloatCardVariant, string>;
@@ -29,12 +30,25 @@ const variantClasses = {
 </div>
 <style>
   .float-card {
-    background-color: var(--paper-white);
-    border-radius: 0.75rem;
     overflow: hidden;
   }
 
+  .float-card-device {
+    background-color: var(--paint-black);
+    border-radius: 1.25rem;
+    box-shadow:
+      0 0 0 0.0625rem rgb(0 0 0 / 10%),
+      0 1.25rem 1.5625rem -0.3125rem rgb(0 0 0 / 25%);
+    padding: 0.3125rem;
+  }
+
+  .float-card-device > .float-card-frame {
+    border-radius: 0.9375rem;
+  }
+
   .float-card-final {
+    background-color: var(--paper-white);
+    border-radius: 0.75rem;
     box-shadow: 0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 25%);
   }
 
@@ -43,6 +57,8 @@ const variantClasses = {
   }
 
   .float-card-hero {
+    background-color: var(--paper-white);
+    border-radius: 0.75rem;
     box-shadow:
       0 0 0 0.0625rem rgb(0 0 0 / 5%),
       0 1.25rem 1.5625rem -0.3125rem rgb(0 0 0 / 10%),
