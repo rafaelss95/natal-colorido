@@ -16,6 +16,7 @@ test('names are written in full', () => {
     "const color = '#c0ffee1a';",
     'const { default: posthog } = await import("posthog-js");',
     'posthog.init(projectKey);',
+    "posthog.capture('checkout_clicked', { cta_location: 'hero' });",
     '',
   ].join('\n');
   expect(abbreviationProblems('labels.ts', text)).toEqual([

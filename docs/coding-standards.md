@@ -185,6 +185,8 @@ After changing visible layout or interaction, inspect the affected page in a bro
 
 Pin every direct dependency to an exact version in `package.json`. A range such as `^1.2.3` fails the check. Commit `package-lock.json`.
 
+A pull request that changes the interface shows it in its description with screenshots or a video, before and after, on the phone and on the desktop. A video or a GIF shows motion, a tap, or a flow across screens. The pull request template asks for them.
+
 Pull requests are squash merged, and the squash commit takes the pull request title. So the title follows Conventional Commits with one of these types. Commits inside a branch can say anything.
 
 <!-- sort:commit-types -->
