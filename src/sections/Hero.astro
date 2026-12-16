@@ -81,16 +81,14 @@ const checkoutLocation = CheckoutLocation.HERO;
           <ul class="hero-product-list">
             {products.map((product) => (
               <li class="hero-product">
-                <span class="hero-product-frame">
-                  <Image
-                    alt={product.imageLabel}
-                    class="hero-product-image"
-                    loading="lazy"
-                    sizes={heroProductSizing.sizes}
-                    src={product.image}
-                    widths={[...heroProductSizing.widths]}
-                  />
-                </span>
+                <Image
+                  alt={product.imageLabel}
+                  class="hero-product-image"
+                  loading="lazy"
+                  sizes={heroProductSizing.sizes}
+                  src={product.image}
+                  widths={[...heroProductSizing.widths]}
+                />
                 <span class="hero-product-label">
                   <product.icon size={IconSize.SMALL} />
                   {product.label}
@@ -398,20 +396,13 @@ const checkoutLocation = CheckoutLocation.HERO;
     padding: 0.5rem;
   }
 
-  .hero-product-frame {
-    background-color: var(--pine-soft);
-    border-radius: 0.5rem;
-    display: flex;
-    justify-content: center;
-  }
-
   .hero-product-image {
-    border-radius: 0.25rem;
-    box-shadow: 0 0.25rem 0.75rem -0.25rem rgb(0 0 0 / 30%);
+    border-radius: 0.5rem;
     display: block;
     height: 9.5rem;
-    object-fit: contain;
-    width: auto;
+    object-fit: cover;
+    object-position: top;
+    width: 100%;
   }
 
   .hero-product-label {
