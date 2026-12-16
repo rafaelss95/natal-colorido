@@ -22,7 +22,7 @@ test('the captions of the cover and the game sit on one line, level with the her
   await page.goto('/');
   await page.waitForFunction(() => document.fonts.status === 'loaded');
   const buyButton = page.locator('[data-part="hero"] [data-part="buy-button"]');
-  const labels = page.locator('[data-part="hero-pair-label"]');
+  const labels = page.locator('[data-part="hero-pair"] [data-part="product-pair-caption"]');
   for (const width of desktopWidthsInPixels) {
     await page.setViewportSize({ height: VIEWPORT_HEIGHT_IN_PIXELS, width });
     const buttonEdges = await verticalEdges(buyButton);

@@ -1,0 +1,222 @@
+---
+const FLAKE_COUNT = 22;
+const flakes = Array.from({ length: FLAKE_COUNT }, (_value, index) => index);
+---
+<div aria-hidden="true" class="snowfall">
+  {flakes.map(() => (
+    <span class="snowfall-flake" />
+  ))}
+</div>
+<style>
+  .snowfall {
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .snowfall-flake {
+    animation: snow-fall var(--duration) linear var(--delay) infinite;
+    background-color: color-mix(in oklab, var(--snow) 80%, transparent);
+    border-radius: 624.9375rem;
+    height: var(--size);
+    left: var(--left);
+    position: absolute;
+    top: 0;
+    width: var(--size);
+
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+  }
+
+  .snowfall-flake:nth-child(1) {
+    --delay: 0s;
+    --drift: -1.75rem;
+    --duration: 9s;
+    --left: 0%;
+    --size: 0.25rem;
+  }
+
+  .snowfall-flake:nth-child(2) {
+    --delay: -1.7s;
+    --drift: -0.875rem;
+    --duration: 14s;
+    --left: 37%;
+    --size: 0.3125rem;
+  }
+
+  .snowfall-flake:nth-child(3) {
+    --delay: -3.4s;
+    --drift: 0rem;
+    --duration: 11s;
+    --left: 74%;
+    --size: 0.375rem;
+  }
+
+  .snowfall-flake:nth-child(4) {
+    --delay: -5.1s;
+    --drift: 0.875rem;
+    --duration: 16s;
+    --left: 11%;
+    --size: 0.4375rem;
+  }
+
+  .snowfall-flake:nth-child(5) {
+    --delay: -6.8s;
+    --drift: 1.75rem;
+    --duration: 13s;
+    --left: 48%;
+    --size: 0.5rem;
+  }
+
+  .snowfall-flake:nth-child(6) {
+    --delay: -8.5s;
+    --drift: -1.75rem;
+    --duration: 10s;
+    --left: 85%;
+    --size: 0.5625rem;
+  }
+
+  .snowfall-flake:nth-child(7) {
+    --delay: -10.2s;
+    --drift: -0.875rem;
+    --duration: 15s;
+    --left: 22%;
+    --size: 0.25rem;
+  }
+
+  .snowfall-flake:nth-child(8) {
+    --delay: -11.9s;
+    --drift: 0rem;
+    --duration: 12s;
+    --left: 59%;
+    --size: 0.3125rem;
+  }
+
+  .snowfall-flake:nth-child(9) {
+    --delay: -1.6s;
+    --drift: 0.875rem;
+    --duration: 9s;
+    --left: 96%;
+    --size: 0.375rem;
+  }
+
+  .snowfall-flake:nth-child(10) {
+    --delay: -3.3s;
+    --drift: 1.75rem;
+    --duration: 14s;
+    --left: 33%;
+    --size: 0.4375rem;
+  }
+
+  .snowfall-flake:nth-child(11) {
+    --delay: -5s;
+    --drift: -1.75rem;
+    --duration: 11s;
+    --left: 70%;
+    --size: 0.5rem;
+  }
+
+  .snowfall-flake:nth-child(12) {
+    --delay: -6.7s;
+    --drift: -0.875rem;
+    --duration: 16s;
+    --left: 7%;
+    --size: 0.5625rem;
+  }
+
+  .snowfall-flake:nth-child(13) {
+    --delay: -8.4s;
+    --drift: 0rem;
+    --duration: 13s;
+    --left: 44%;
+    --size: 0.25rem;
+  }
+
+  .snowfall-flake:nth-child(14) {
+    --delay: -10.1s;
+    --drift: 0.875rem;
+    --duration: 10s;
+    --left: 81%;
+    --size: 0.3125rem;
+  }
+
+  .snowfall-flake:nth-child(15) {
+    --delay: -11.8s;
+    --drift: 1.75rem;
+    --duration: 15s;
+    --left: 18%;
+    --size: 0.375rem;
+  }
+
+  .snowfall-flake:nth-child(16) {
+    --delay: -1.5s;
+    --drift: -1.75rem;
+    --duration: 12s;
+    --left: 55%;
+    --size: 0.4375rem;
+  }
+
+  .snowfall-flake:nth-child(17) {
+    --delay: -3.2s;
+    --drift: -0.875rem;
+    --duration: 9s;
+    --left: 92%;
+    --size: 0.5rem;
+  }
+
+  .snowfall-flake:nth-child(18) {
+    --delay: -4.9s;
+    --drift: 0rem;
+    --duration: 14s;
+    --left: 29%;
+    --size: 0.5625rem;
+  }
+
+  .snowfall-flake:nth-child(19) {
+    --delay: -6.6s;
+    --drift: 0.875rem;
+    --duration: 11s;
+    --left: 66%;
+    --size: 0.25rem;
+  }
+
+  .snowfall-flake:nth-child(20) {
+    --delay: -8.3s;
+    --drift: 1.75rem;
+    --duration: 16s;
+    --left: 3%;
+    --size: 0.3125rem;
+  }
+
+  .snowfall-flake:nth-child(21) {
+    --delay: -10s;
+    --drift: -1.75rem;
+    --duration: 13s;
+    --left: 40%;
+    --size: 0.375rem;
+  }
+
+  .snowfall-flake:nth-child(22) {
+    --delay: -11.7s;
+    --drift: -0.875rem;
+    --duration: 10s;
+    --left: 77%;
+    --size: 0.4375rem;
+  }
+
+  @keyframes snow-fall {
+    0% {
+      transform: translate(0, -1.25rem);
+    }
+
+    50% {
+      transform: translate(var(--drift), 23.125rem);
+    }
+
+    100% {
+      transform: translate(0, 47.5rem);
+    }
+  }
+</style>

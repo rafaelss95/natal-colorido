@@ -1,41 +1,22 @@
 ---
-import { Image } from 'astro:assets';
-import { bookPageImages } from '#assets/page-images';
-import gamePreviewPainted from '#assets/videos/game-preview-painted.jpg';
 import Button from '#components/Button.astro';
 import BuyButton from '#components/BuyButton.astro';
-import EbookCover from '#components/EbookCover.astro';
 import ArrowDownIcon from '#components/icons/ArrowDownIcon.astro';
-import PointerIcon from '#components/icons/PointerIcon.astro';
-import PrinterIcon from '#components/icons/PrinterIcon.astro';
-import PhaseText from '#components/PhaseText.astro';
-import Price from '#components/Price.astro';
-import PricePerPage from '#components/PricePerPage.astro';
-import { heroDeviceSizing, heroProductSizing } from '#source/art-image';
+import HeroPrice from '#sections/hero/HeroPrice.astro';
+import ProductPair from '#sections/hero/ProductPair.astro';
+import Snowfall from '#sections/hero/Snowfall.astro';
+import { ageRangesInYears } from '#source/age-ranges';
 import { ButtonTone } from '#source/button-tone';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
-import {
-  ageNote,
-  copy,
-  heroBookLabel,
-  heroTitle,
-  paymentSummary,
-} from '#source/copy';
-import { BookPage, ebook } from '#source/ebook';
-import { IconSize } from '#source/icons';
-import { phaseTexts } from '#source/price-texts';
-import { PricePlacement } from '#source/price-placement';
 import { BuyButtonEffect } from '#source/buy-button-effect';
 import { CheckoutLocation } from '#source/checkout-location';
-import { ageRangesInYears } from '#source/age-ranges';
+import { ageNote, copy, heroTitle, paymentSummary } from '#source/copy';
+import { ebook } from '#source/ebook';
 import { gameDrawings } from '#source/game-drawings';
+import { IconSize } from '#source/icons';
+import { ProductPairVariant } from '#source/product-pair-variant';
 
-const SNOWFLAKE_COUNT = 22;
-const snowflakes = Array.from(
-  { length: SNOWFLAKE_COUNT },
-  (_value, index) => index,
-);
 const checkoutLocation = CheckoutLocation.HERO;
 ---
 <section
@@ -43,11 +24,7 @@ const checkoutLocation = CheckoutLocation.HERO;
   data-checkout-location={checkoutLocation}
   data-part="hero"
 >
-  <div aria-hidden="true" class="hero-snowfall">
-    {snowflakes.map(() => (
-      <span class="hero-snowflake" />
-    ))}
-  </div>
+  <Snowfall />
   <div class="container hero-grid">
     <div class="hero-copy">
       <div class="hero-text">
@@ -62,55 +39,13 @@ const checkoutLocation = CheckoutLocation.HERO;
           <span class="hero-accent">{copy.text.heroTitleAccent}</span>
         </h1>
         <div class="hero-products" data-part="hero-products">
-          <ul class="hero-product-list">
-            <li class="hero-product">
-              <Image
-                alt={copy.text.heroBookImageLabel}
-                class="hero-product-image"
-                loading="lazy"
-                sizes={heroProductSizing.sizes}
-                src={bookPageImages[BookPage.COVER]}
-                widths={[...heroProductSizing.widths]}
-              />
-              <span class="hero-product-label">
-                <PrinterIcon size={IconSize.SMALL} />
-                {heroBookLabel(gameDrawings.length)}
-              </span>
-            </li>
-            <li class="hero-product">
-              <span class="hero-product-game">
-                <span aria-hidden="true" class="hero-products-plus">
-                  +
-                </span>
-                <Image
-                  alt={copy.text.heroGameImageLabel}
-                  class="hero-product-image"
-                  loading="lazy"
-                  sizes={heroProductSizing.sizes}
-                  src={gamePreviewPainted}
-                  widths={[...heroProductSizing.widths]}
-                />
-              </span>
-              <span class="hero-product-label">
-                <PointerIcon size={IconSize.SMALL} />
-                {copy.text.heroGameLabel}
-              </span>
-            </li>
-          </ul>
+          <ProductPair variant={ProductPairVariant.COMPACT} />
         </div>
         <p class="hero-digital-note">{copy.text.heroDigitalNote}</p>
         <p class="hero-lead">{copy.text.heroLead}</p>
       </div>
       <div class="hero-buy">
-        <div class="hero-price-row" data-part="hero-price">
-          <div class="hero-price-line">
-            <Price placement={PricePlacement.HERO} />
-            <PricePerPage />
-          </div>
-          <span class="hero-price-note">
-            <PhaseText texts={phaseTexts.priceNote} />
-          </span>
-        </div>
+        <HeroPrice />
         <div class="hero-actions" data-visible>
           <Button href="/#desenhos" tone={ButtonTone.SECONDARY}>
             {copy.text.heroSeeDrawings}
@@ -126,44 +61,9 @@ const checkoutLocation = CheckoutLocation.HERO;
       </div>
     </div>
     <div class="hero-visual">
-      <ul class="hero-pair">
-        <li class="hero-pair-item">
-          <div class="hero-cover">
-            <EbookCover />
-          </div>
-          <span
-            class="hero-pair-label hero-product-label"
-            data-part="hero-pair-label"
-          >
-            <PrinterIcon size={IconSize.SMALL} />
-            {heroBookLabel(gameDrawings.length)}
-          </span>
-        </li>
-        <li class="hero-pair-game hero-pair-item">
-          <span class="hero-product-game">
-            <span aria-hidden="true" class="hero-products-plus">
-              +
-            </span>
-            <span class="hero-device">
-              <Image
-                alt={copy.text.heroGameImageLabel}
-                class="hero-device-image"
-                loading="lazy"
-                sizes={heroDeviceSizing.sizes}
-                src={gamePreviewPainted}
-                widths={[...heroDeviceSizing.widths]}
-              />
-            </span>
-          </span>
-          <span
-            class="hero-pair-label hero-product-label"
-            data-part="hero-pair-label"
-          >
-            <PointerIcon size={IconSize.SMALL} />
-            {copy.text.heroGameLabel}
-          </span>
-        </li>
-      </ul>
+      <div class="hero-pair" data-part="hero-pair">
+        <ProductPair variant={ProductPairVariant.SHOWCASE} />
+      </div>
     </div>
   </div>
 </section>
@@ -262,29 +162,6 @@ const checkoutLocation = CheckoutLocation.HERO;
     }
   }
 
-  .hero-cover {
-    margin-inline: auto;
-    position: relative;
-    width: 100%;
-  }
-
-  .hero-device {
-    background-color: var(--device-frame);
-    border-radius: 1.25rem;
-    box-shadow:
-      0 0 0 0.0625rem rgb(0 0 0 / 10%),
-      0 1.25rem 1.5625rem -0.3125rem rgb(0 0 0 / 25%);
-    display: block;
-    padding: 0.625rem 0.375rem;
-  }
-
-  .hero-device-image {
-    border-radius: 0.875rem;
-    display: block;
-    height: auto;
-    width: 100%;
-  }
-
   .hero-digital-note {
     color: var(--text-soft);
     font-size: 0.875rem;
@@ -344,6 +221,7 @@ const checkoutLocation = CheckoutLocation.HERO;
 
   .hero-pair {
     @media (--desktop-screen) {
+      --product-pair-caption-height: 3.25rem;
       width: calc(
         100% +
           max(
@@ -352,129 +230,6 @@ const checkoutLocation = CheckoutLocation.HERO;
           )
       );
     }
-
-    @media (--tablet-screen) {
-      display: grid;
-      gap: 2.5rem;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-    }
-  }
-
-  .hero-pair-game {
-    @media (--phone-screen) {
-      display: none;
-    }
-
-    @media (--tablet-screen) {
-      display: flex;
-    }
-  }
-
-  .hero-pair-item {
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .hero-pair-item:not(.hero-pair-game) {
-    display: flex;
-  }
-
-  .hero-pair-label {
-    @media (--desktop-screen) {
-      min-height: 3.25rem;
-    }
-
-    @media (--phone-screen) {
-      display: none;
-    }
-
-    @media (--tablet-screen) {
-      display: flex;
-    }
-  }
-
-  .hero-price-line {
-    align-items: baseline;
-    column-gap: 0.5rem;
-    display: flex;
-    flex-wrap: wrap;
-
-    @media (--tablet-screen) and (--below-desktop-screen) {
-      justify-content: center;
-    }
-  }
-
-  .hero-price-note {
-    color: var(--text-soft);
-    font-size: 0.875rem;
-  }
-
-  .hero-price-row {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-
-    @media (--desktop-screen) {
-      align-items: flex-start;
-    }
-
-    @media (--phone-screen) {
-      align-items: flex-start;
-    }
-
-    @media (--tablet-screen) and (--below-desktop-screen) {
-      align-items: center;
-    }
-  }
-
-  .hero-product {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .hero-product-game {
-    display: block;
-    position: relative;
-  }
-
-  .hero-product-image {
-    border-radius: 0.5rem;
-    box-shadow:
-      0 0 0 0.0625rem var(--line),
-      0 0.5rem 1rem -0.5rem rgb(0 0 0 / 35%);
-    display: block;
-    height: auto;
-    width: 100%;
-  }
-
-  .hero-product-label {
-    color: var(--pine-ink);
-    font-weight: 600;
-    gap: 0.375rem;
-    line-height: 1.25;
-
-    @media (--phone-screen) {
-      align-items: flex-start;
-      font-size: 0.8125rem;
-    }
-
-    @media (--tablet-screen) {
-      align-items: center;
-      font-size: clamp(0.625rem, 0.9vw, 0.8125rem);
-      justify-content: center;
-      white-space: nowrap;
-    }
-  }
-
-  .hero-product-label:not(.hero-pair-label) {
-    display: flex;
-  }
-
-  .hero-product-list {
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
   }
 
   .hero-products {
@@ -485,229 +240,6 @@ const checkoutLocation = CheckoutLocation.HERO;
     @media (--tablet-screen) {
       display: none;
     }
-  }
-
-  .hero-products-plus {
-    align-items: center;
-    background-color: var(--cranberry);
-    border-radius: 624.9375rem;
-    box-shadow: 0 0 0 0.1875rem var(--background);
-    color: var(--snow);
-    display: flex;
-    font-weight: 700;
-    height: 1.75rem;
-    justify-content: center;
-    position: absolute;
-    top: 50%;
-    translate: -50% -50%;
-    width: 1.75rem;
-    z-index: 1;
-
-    @media (--phone-screen) {
-      left: -0.375rem;
-    }
-
-    @media (--tablet-screen) {
-      left: -1.25rem;
-    }
-  }
-
-  .hero-snowfall {
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    position: absolute;
-  }
-
-  .hero-snowflake {
-    animation: snow-fall var(--duration) linear var(--delay) infinite;
-    background-color: color-mix(in oklab, var(--snow) 80%, transparent);
-    border-radius: 624.9375rem;
-    height: var(--size);
-    left: var(--left);
-    position: absolute;
-    top: 0;
-    width: var(--size);
-
-    @media (prefers-reduced-motion: reduce) {
-      display: none;
-    }
-  }
-
-  .hero-snowflake:nth-child(1) {
-    --delay: 0s;
-    --drift: -1.75rem;
-    --duration: 9s;
-    --left: 0%;
-    --size: 0.25rem;
-  }
-
-  .hero-snowflake:nth-child(2) {
-    --delay: -1.7s;
-    --drift: -0.875rem;
-    --duration: 14s;
-    --left: 37%;
-    --size: 0.3125rem;
-  }
-
-  .hero-snowflake:nth-child(3) {
-    --delay: -3.4s;
-    --drift: 0rem;
-    --duration: 11s;
-    --left: 74%;
-    --size: 0.375rem;
-  }
-
-  .hero-snowflake:nth-child(4) {
-    --delay: -5.1s;
-    --drift: 0.875rem;
-    --duration: 16s;
-    --left: 11%;
-    --size: 0.4375rem;
-  }
-
-  .hero-snowflake:nth-child(5) {
-    --delay: -6.8s;
-    --drift: 1.75rem;
-    --duration: 13s;
-    --left: 48%;
-    --size: 0.5rem;
-  }
-
-  .hero-snowflake:nth-child(6) {
-    --delay: -8.5s;
-    --drift: -1.75rem;
-    --duration: 10s;
-    --left: 85%;
-    --size: 0.5625rem;
-  }
-
-  .hero-snowflake:nth-child(7) {
-    --delay: -10.2s;
-    --drift: -0.875rem;
-    --duration: 15s;
-    --left: 22%;
-    --size: 0.25rem;
-  }
-
-  .hero-snowflake:nth-child(8) {
-    --delay: -11.9s;
-    --drift: 0rem;
-    --duration: 12s;
-    --left: 59%;
-    --size: 0.3125rem;
-  }
-
-  .hero-snowflake:nth-child(9) {
-    --delay: -1.6s;
-    --drift: 0.875rem;
-    --duration: 9s;
-    --left: 96%;
-    --size: 0.375rem;
-  }
-
-  .hero-snowflake:nth-child(10) {
-    --delay: -3.3s;
-    --drift: 1.75rem;
-    --duration: 14s;
-    --left: 33%;
-    --size: 0.4375rem;
-  }
-
-  .hero-snowflake:nth-child(11) {
-    --delay: -5s;
-    --drift: -1.75rem;
-    --duration: 11s;
-    --left: 70%;
-    --size: 0.5rem;
-  }
-
-  .hero-snowflake:nth-child(12) {
-    --delay: -6.7s;
-    --drift: -0.875rem;
-    --duration: 16s;
-    --left: 7%;
-    --size: 0.5625rem;
-  }
-
-  .hero-snowflake:nth-child(13) {
-    --delay: -8.4s;
-    --drift: 0rem;
-    --duration: 13s;
-    --left: 44%;
-    --size: 0.25rem;
-  }
-
-  .hero-snowflake:nth-child(14) {
-    --delay: -10.1s;
-    --drift: 0.875rem;
-    --duration: 10s;
-    --left: 81%;
-    --size: 0.3125rem;
-  }
-
-  .hero-snowflake:nth-child(15) {
-    --delay: -11.8s;
-    --drift: 1.75rem;
-    --duration: 15s;
-    --left: 18%;
-    --size: 0.375rem;
-  }
-
-  .hero-snowflake:nth-child(16) {
-    --delay: -1.5s;
-    --drift: -1.75rem;
-    --duration: 12s;
-    --left: 55%;
-    --size: 0.4375rem;
-  }
-
-  .hero-snowflake:nth-child(17) {
-    --delay: -3.2s;
-    --drift: -0.875rem;
-    --duration: 9s;
-    --left: 92%;
-    --size: 0.5rem;
-  }
-
-  .hero-snowflake:nth-child(18) {
-    --delay: -4.9s;
-    --drift: 0rem;
-    --duration: 14s;
-    --left: 29%;
-    --size: 0.5625rem;
-  }
-
-  .hero-snowflake:nth-child(19) {
-    --delay: -6.6s;
-    --drift: 0.875rem;
-    --duration: 11s;
-    --left: 66%;
-    --size: 0.25rem;
-  }
-
-  .hero-snowflake:nth-child(20) {
-    --delay: -8.3s;
-    --drift: 1.75rem;
-    --duration: 16s;
-    --left: 3%;
-    --size: 0.3125rem;
-  }
-
-  .hero-snowflake:nth-child(21) {
-    --delay: -10s;
-    --drift: -1.75rem;
-    --duration: 13s;
-    --left: 40%;
-    --size: 0.375rem;
-  }
-
-  .hero-snowflake:nth-child(22) {
-    --delay: -11.7s;
-    --drift: -0.875rem;
-    --duration: 10s;
-    --left: 77%;
-    --size: 0.4375rem;
   }
 
   .hero-text {
@@ -770,20 +302,6 @@ const checkoutLocation = CheckoutLocation.HERO;
     from {
       opacity: 0;
       transform: translateY(1.25rem);
-    }
-  }
-
-  @keyframes snow-fall {
-    0% {
-      transform: translate(0, -1.25rem);
-    }
-
-    50% {
-      transform: translate(var(--drift), 23.125rem);
-    }
-
-    100% {
-      transform: translate(0, 47.5rem);
     }
   }
 
