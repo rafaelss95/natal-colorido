@@ -135,10 +135,7 @@ const checkoutLocation = CheckoutLocation.HERO;
         />
       </div>
       <div class="hero-float hero-float-right">
-        <FloatCard
-          image={pageImages[PageImage.COCOA_TABLE_COLOR]}
-          variant={FloatCardVariant.HERO}
-        />
+        <FloatCard image={gamePreviewPainted} variant={FloatCardVariant.HERO} />
       </div>
       <div class="hero-cover">
         <EbookCover />
@@ -299,7 +296,7 @@ const checkoutLocation = CheckoutLocation.HERO;
     width: 36%;
 
     @media (--desktop-screen) {
-      right: -2.5rem;
+      right: clamp(-7rem, calc((69rem - 100cqw) / 2 + 1rem), -2.5rem);
     }
 
     @media (--tablet-screen) and (--below-desktop-screen) {

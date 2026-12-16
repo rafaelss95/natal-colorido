@@ -1,5 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import cocoaTableColor from '#assets/pages/cocoa-table-color.webp';
 import cookiesColor from '#assets/pages/cookies-color.webp';
 import gingerbreadFamilyColor from '#assets/pages/gingerbread-family-color.webp';
 import livingRoomColor from '#assets/pages/living-room-color.webp';
@@ -34,7 +33,6 @@ export const bookPageImages: Readonly<Record<BookPage, ImageMetadata>> = {
   [BookPage.NUMBERED]: numberedSample,
 };
 export const pageImages: Readonly<Record<PageImage, ImageMetadata>> = {
-  [PageImage.COCOA_TABLE_COLOR]: cocoaTableColor,
   [PageImage.COOKIES_COLOR]: cookiesColor,
   [PageImage.GINGERBREAD_FAMILY_COLOR]: gingerbreadFamilyColor,
   [PageImage.LIVING_ROOM_COLOR]: livingRoomColor,
