@@ -1,5 +1,6 @@
 import type { PostHog } from 'posthog-js';
 import type { CheckoutClickProperties } from '#source/checkout-click';
+import type { BrowserReading } from '#source/event-context';
 import type { SessionReplay } from '#source/session-replay';
 import { listenToCheckoutClicks } from '#scripts/checkout-click';
 import {
@@ -12,10 +13,13 @@ import {
   COOKIE_CHOICE_STORAGE_KEY,
   isCookieChoiceAccepted,
 } from '#source/cookie-consent';
+import { eventContext } from '#source/event-context';
+import { sessionIdentifierAt } from '#source/session-replay';
 
 const IDLE_FALLBACK_DELAY_IN_MILLISECONDS = 2000;
 const replay = savedReplay();
 let hasStarted = false;
+let sessionIdentifier: string | null = null;
 let startedClient: PostHog | null = null;
 let visitorIdentifier: string | null = null;
 
@@ -32,9 +36,11 @@ function sendCheckoutClick(properties: CheckoutClickProperties): void {
   }
   const { address, body } = earlyCheckoutClickBeacon({
     apiHost: replay.apiHost,
+    context: eventContext(browserReading()),
     eventIdentifier: crypto.randomUUID(),
     projectKey: replay.projectKey,
     properties,
+    sessionIdentifier: session(),
     timestamp: new Date().toISOString(),
     visitorIdentifier: visitor(),
   });
@@ -75,13 +81,33 @@ async function startRecording({ apiHost, projectKey }: SessionReplay): Promise<v
   posthog.init(projectKey, {
     api_host: apiHost,
     before_send: withoutPrivateCheckoutDetails,
-    bootstrap: { distinctID: visitor() },
+    bootstrap: { distinctID: visitor(), sessionID: session() },
     defaults: '2026-08-30',
     disable_surveys: true,
     persistence: 'memory',
     person_profiles: 'never',
   });
   startedClient = posthog;
+}
+
+function browserReading(): BrowserReading {
+  const { userAgentData, vendor } = navigator as NavigatorHints;
+  return {
+    devicePixelRatio: globalThis.devicePixelRatio,
+    host: location.host,
+    isBrave: 'brave' in navigator,
+    language: navigator.language,
+    pathname: location.pathname,
+    screenHeight: screen.height,
+    screenWidth: screen.width,
+    timeZone: new Intl.DateTimeFormat().resolvedOptions().timeZone,
+    touchPointCount: navigator.maxTouchPoints,
+    userAgent: navigator.userAgent,
+    userAgentPlatform: userAgentData?.platform ?? '',
+    vendor,
+    viewportHeight: globalThis.innerHeight,
+    viewportWidth: globalThis.innerWidth,
+  };
 }
 
 function isRecordingAllowed(): boolean {
@@ -100,6 +126,11 @@ function savedReplay(): SessionReplay | null {
   return optionsText == null ? null : (JSON.parse(optionsText) as SessionReplay);
 }
 
+function session(): string {
+  sessionIdentifier ??= sessionIdentifierAt(Date.now(), crypto.randomUUID());
+  return sessionIdentifier;
+}
+
 function startWhenIdle(start: () => void): void {
   if ('requestIdleCallback' in globalThis) {
     globalThis.requestIdleCallback(start);
@@ -116,3 +147,7 @@ function visitor(): string {
 if (replay != null) {
   listenToCheckoutClicks(sendCheckoutClick);
 }
+
+type ClientHints = { platform: string };
+
+type NavigatorHints = { userAgentData?: ClientHints | null; vendor: string };
