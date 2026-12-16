@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy';
+import { copy, paymentSummary } from '#source/copy';
+import { ebook } from '#source/ebook';
 
 const LARGE_PHONE_SAFARI_HEIGHT_IN_PIXELS = 771;
 const LARGE_PHONE_WIDTH_IN_PIXELS = 440;
@@ -10,7 +11,7 @@ test.skip(
   'the test sets the phone size itself',
 );
 
-test('after the cookie choice, a large phone in Safari shows both hero buttons on the first screen', async ({
+test('after the cookie choice, a large phone in Safari shows both hero buttons and the payment line on the first screen', async ({
   page,
 }) => {
   await page.setViewportSize({
@@ -24,4 +25,5 @@ test('after the cookie choice, a large phone in Safari shows both hero buttons o
     ratio: 1,
   });
   await expect(hero.locator('[data-part="buy-button"]')).toBeInViewport({ ratio: 1 });
+  await expect(hero.getByText(paymentSummary(ebook.guaranteeInDays))).toBeInViewport({ ratio: 1 });
 });
