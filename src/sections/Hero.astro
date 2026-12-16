@@ -16,7 +16,13 @@ import { heroProductSizing } from '#source/art-image';
 import { ButtonTone } from '#source/button-tone';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
-import { ageNote, copy, heroBookLabel, heroTitle, paymentSummary } from '#source/copy';
+import {
+  ageNote,
+  copy,
+  heroBookLabel,
+  heroTitle,
+  paymentSummary,
+} from '#source/copy';
 import { BookPage, ebook, PageImage } from '#source/ebook';
 import { FloatCardVariant } from '#source/float-card-variant';
 import { IconSize } from '#source/icons';
@@ -92,7 +98,9 @@ const checkoutLocation = CheckoutLocation.HERO;
               </li>
             ))}
           </ul>
-          <span aria-hidden="true" class="hero-products-plus">+</span>
+          <span aria-hidden="true" class="hero-products-plus">
+            +
+          </span>
         </div>
         <p class="hero-digital-note">{copy.text.heroDigitalNote}</p>
         <p class="hero-lead">{copy.text.heroLead}</p>

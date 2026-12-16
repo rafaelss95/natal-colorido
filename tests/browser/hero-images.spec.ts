@@ -10,7 +10,9 @@ test.skip(
   'the book page and the game screen only show in the phone hero',
 );
 
-test('the phone hero book page and game screen load sharp enough for a 3x screen', async ({ page }) => {
+test('the phone hero book page and game screen load sharp enough for a 3x screen', async ({
+  page,
+}) => {
   await page.goto('/');
   const images = await page.locator('[data-part="hero-products"] img').all();
   expect(images.length).toBeGreaterThan(0);

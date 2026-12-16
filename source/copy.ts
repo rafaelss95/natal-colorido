@@ -224,8 +224,7 @@ export const copy = {
     gameZoomOut: 'Diminuir zoom',
     giftLinkLabel: 'Quero dar de presente',
     heroBookImageLabel: 'Página do livro em PDF, com a lareira e as meias para colorir',
-    heroDigitalNote:
-      'Produto digital: o PDF chega por e-mail e você imprime quantas vezes quiser.',
+    heroDigitalNote: 'Produto digital: o PDF chega por e-mail e você imprime quantas vezes quiser.',
     heroGameImageLabel: 'Tela do jogo de pintar, com o ursinho numerado e as cores',
     heroGameLabel: 'Jogo de pintar no celular ou tablet',
     heroLead:
