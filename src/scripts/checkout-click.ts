@@ -4,9 +4,7 @@ import { CHECKOUT_URL } from '#source/checkout-link';
 import { otherCheckoutLocation } from '#source/checkout-location';
 
 const MIDDLE_BUTTON_NUMBER = 1;
-const REPEATED_CLICK_WINDOW_IN_MILLISECONDS = 1000;
 const checkoutOrigin = new URL(CHECKOUT_URL).origin;
-let lastClick: CheckoutClick | null = null;
 
 function checkoutLinkOf(target: EventTarget | null): HTMLAnchorElement | null {
   if (!(target instanceof Element)) {
@@ -16,16 +14,11 @@ function checkoutLinkOf(target: EventTarget | null): HTMLAnchorElement | null {
   return link?.origin === checkoutOrigin ? link : null;
 }
 
-function isRepeatedClick(link: HTMLAnchorElement, time: number): boolean {
-  return lastClick?.link === link && time - lastClick.time < REPEATED_CLICK_WINDOW_IN_MILLISECONDS;
-}
-
 function recordCheckoutClick(event: MouseEvent): void {
   const link = checkoutLinkOf(event.target);
-  if (link == null || isRepeatedClick(link, event.timeStamp)) {
+  if (link == null || event.detail > 1) {
     return;
   }
-  lastClick = { link, time: event.timeStamp };
   const location =
     link.closest<HTMLElement>('[data-checkout-location]')?.dataset.checkoutLocation ??
     otherCheckoutLocation;
@@ -43,5 +36,3 @@ document.addEventListener(
   },
   { capture: true },
 );
-
-type CheckoutClick = { link: HTMLAnchorElement; time: number };
