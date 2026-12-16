@@ -148,8 +148,9 @@ export const copy = {
     finalFlowGet: 'Garanta',
     finalFlowLabel: 'Do pedido ao desenho',
     finalFlowPaint: 'Pinte',
-    finalText: 'Crispim, Rubi, Algodão e a turma toda, para pintar do seu jeito.',
-    finalTitle: 'Um Natal para pintar',
+    finalText:
+      'Mas o desenho que o seu filho pintar hoje pode ir para lá amanhã. Vai ter árvore azul, Papai Noel de cabelo verde e neve cor-de-rosa.',
+    finalTitle: 'Ninguém cola print de vídeo na geladeira',
     footerCookiesLink: 'Cookies',
     footerExitOfferLink: 'Oferta de saída',
     footerGameLink: 'Jogo',
