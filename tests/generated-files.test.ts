@@ -48,6 +48,7 @@ test('inputs leave out tests and checks, and each output reads only what its bui
 test('each output lists the files it makes, and those files are found by prefix', () => {
   expect(generatedFiles(GeneratedOutput.VIDEO)).toEqual([
     'public/videos/game-preview.mp4',
+    'src/assets/videos/game-preview-painted.jpg',
     'src/assets/videos/game-preview-poster.jpg',
   ]);
   expect(

@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { bookPageImages, pageImages } from '#assets/page-images';
-import gamePreviewPoster from '#assets/videos/game-preview-poster.jpg';
+import gamePreviewPainted from '#assets/videos/game-preview-painted.jpg';
 import Button from '#components/Button.astro';
 import BuyButton from '#components/BuyButton.astro';
 import EbookCover from '#components/EbookCover.astro';
@@ -37,13 +37,13 @@ const SNOWFLAKE_COUNT = 22;
 const products = [
   {
     icon: PrinterIcon,
-    image: bookPageImages[BookPage.DRAWING],
+    image: bookPageImages[BookPage.COVER],
     imageLabel: copy.text.heroBookImageLabel,
     label: heroBookLabel(gameDrawings.length),
   },
   {
     icon: PointerIcon,
-    image: gamePreviewPoster,
+    image: gamePreviewPainted,
     imageLabel: copy.text.heroGameImageLabel,
     label: copy.text.heroGameLabel,
   },
@@ -403,14 +403,13 @@ const checkoutLocation = CheckoutLocation.HERO;
     border-radius: 0.5rem;
     display: flex;
     justify-content: center;
-    padding-block: 0.5rem;
   }
 
   .hero-product-image {
     border-radius: 0.25rem;
     box-shadow: 0 0.25rem 0.75rem -0.25rem rgb(0 0 0 / 30%);
     display: block;
-    height: 8.5rem;
+    height: 9.5rem;
     object-fit: contain;
     width: auto;
   }
