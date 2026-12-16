@@ -10,9 +10,36 @@ import {
   openStore,
   openStoreBeforePostHog,
   privatePropertyPattern,
+  sessionIdentifierPattern,
   visitorUserAgent,
+  clickWhilePostHogLoads,
 } from '#tests/browser/checkout-click-steps';
 import { pixelPreviewAddress } from '#tests/browser/pixel-preview';
+
+const earlyClickPropertyNames = [
+  '$browser',
+  '$browser_language',
+  '$browser_language_prefix',
+  '$device_type',
+  '$host',
+  '$lib',
+  '$os',
+  '$os_version',
+  '$pathname',
+  '$process_person_profile',
+  '$raw_user_agent',
+  '$screen_height',
+  '$screen_width',
+  '$session_id',
+  '$timezone',
+  '$viewport_height',
+  '$viewport_width',
+  'cta_location',
+  'distinct_id',
+  'token',
+  'utm_campaign',
+  'utm_content',
+] as const;
 
 test.use({ userAgent: visitorUserAgent });
 
@@ -34,7 +61,7 @@ test('with consent, a buy click sends checkout_clicked once with the campaign an
   );
 });
 
-test('a click before PostHog starts still sends checkout_clicked once, with only the click details', async ({
+test('a click before PostHog starts still sends checkout_clicked once, with the click, the device, and the session', async ({
   page,
 }) => {
   const visit = await openStoreBeforePostHog(page);
@@ -42,8 +69,17 @@ test('a click before PostHog starts still sends checkout_clicked once, with only
   await page.waitForURL((url) => url.hostname === checkoutHost);
   await expect.poll(() => checkoutClickCount(visit)).toBe(1);
   const [properties] = await checkoutClicks(visit);
-  expect(properties).toEqual({
+  expect(Object.keys(properties ?? {}).toSorted()).toEqual(earlyClickPropertyNames);
+  expect(properties).toMatchObject({
+    $browser: 'Chrome',
+    $device_type: 'Desktop',
+    $lib: 'web',
+    $os: 'Windows',
+    $pathname: '/',
     $process_person_profile: false,
+    $raw_user_agent: visitorUserAgent,
+    $session_id: expect.stringMatching(sessionIdentifierPattern),
+    $timezone: 'America/Sao_Paulo',
     cta_location: CheckoutLocation.HERO,
     distinct_id: expect.any(String),
     token: sessionReplay.projectKey,
@@ -51,6 +87,13 @@ test('a click before PostHog starts still sends checkout_clicked once, with only
     utm_content: 'video-ceia',
   });
   expect(visit.postHogRequests).toHaveLength(1);
+});
+
+test('a click before PostHog starts shares its session, its visitor, and its device with the pageview PostHog sends next', async ({
+  page,
+}) => {
+  const click = await clickWhilePostHogLoads(page);
+  expect(click).toMatchObject({ $browser: 'Chrome', cta_location: CheckoutLocation.HERO });
 });
 
 test('with consent and no campaign, the click sends only where it happened', async ({ page }) => {
