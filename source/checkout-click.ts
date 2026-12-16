@@ -1,6 +1,7 @@
 import type { CaptureResult, Properties } from 'posthog-js';
 
 export const checkoutClickedEventName = 'checkout_clicked';
+const CAPTURE_PATH = '/e/?compression=base64';
 const attributionParameterNames = ['utm_campaign', 'utm_content'] as const;
 const keptPropertyNames = new Set<string>([
   'cta_location',
@@ -28,6 +29,21 @@ export function checkoutClickProperties(
   return properties;
 }
 
+export function earlyCheckoutClickBeacon(click: EarlyCheckoutClick): CheckoutClickBeacon {
+  const event = {
+    event: checkoutClickedEventName,
+    properties: {
+      ...click.properties,
+      $process_person_profile: false,
+      distinct_id: click.visitorIdentifier,
+      token: click.projectKey,
+    },
+    timestamp: click.timestamp,
+    uuid: click.eventIdentifier,
+  };
+  return { address: `${click.apiHost}${CAPTURE_PATH}`, body: base64Text(JSON.stringify(event)) };
+}
+
 export function withoutPrivateCheckoutDetails(event: CaptureResult): CaptureResult {
   if (event.event !== checkoutClickedEventName) {
     return event;
@@ -46,6 +62,14 @@ export function withoutPrivateCheckoutDetails(event: CaptureResult): CaptureResu
   return safeEvent;
 }
 
+function base64Text(text: string): string {
+  let binary = '';
+  for (const byte of new TextEncoder().encode(text)) {
+    binary += String.fromCodePoint(byte);
+  }
+  return btoa(binary);
+}
+
 function isKeptProperty(name: string): boolean {
   if (keptPropertyNames.has(name)) {
     return true;
@@ -53,4 +77,15 @@ function isKeptProperty(name: string): boolean {
   return name.startsWith('$') && !privatePropertyPattern.test(name);
 }
 
+export type CheckoutClickBeacon = { address: string; body: string };
+
 export type CheckoutClickProperties = Readonly<Record<string, string>>;
+
+export type EarlyCheckoutClick = {
+  apiHost: string;
+  eventIdentifier: string;
+  projectKey: string;
+  properties: CheckoutClickProperties;
+  timestamp: string;
+  visitorIdentifier: string;
+};
