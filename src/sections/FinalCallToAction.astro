@@ -22,7 +22,7 @@ import { IconButtonVariant } from '#source/icon-button-variant';
 import { IconSize } from '#source/icons';
 import { offerPhases } from '#source/offer-calendar';
 import { phaseTexts } from '#source/price-texts';
-import { PriceSize } from '#source/price-size';
+import { PricePlacement } from '#source/price-placement';
 import { starPath } from '#source/star-path';
 import { BuyButtonEffect } from '#source/buy-button-effect';
 import { SectionHeadingTextWidth } from '#source/section-heading-text-width';
@@ -116,7 +116,7 @@ const checkoutLocation = CheckoutLocation.FINAL;
                   <PhaseText texts={phaseTexts.priceNote} />
                 </PhaseContent>
               </p>
-              <Price size={PriceSize.FINAL} />
+              <Price placement={PricePlacement.FINAL} />
             </div>
             <div class="final-call-to-action-buy">
               <BuyButton

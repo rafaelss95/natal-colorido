@@ -9,7 +9,7 @@ import { ButtonWidth } from '#source/button-width';
 import { checkoutLink } from '#source/checkout-link';
 import { copy } from '#source/copy';
 import { IconSize } from '#source/icons';
-import { PriceSize } from '#source/price-size';
+import { PricePlacement } from '#source/price-placement';
 
 type Props = {
   effect?: BuyButtonEffect;
@@ -48,7 +48,7 @@ const widthClasses = {
           <span class="buy-button-text">
             <span class="buy-button-title">{copy.text.buyFullTitle}</span>
             <span class="buy-button-subtitle">
-              <Price size={PriceSize.BAR} />
+              <Price placement={PricePlacement.BAR} />
             </span>
           </span>
           <span class="buy-button-arrow">
@@ -77,7 +77,7 @@ const widthClasses = {
                 </span>
               </span>
               <span class="buy-button-subtitle">
-                <Price size={PriceSize.BAR} />
+                <Price placement={PricePlacement.BAR} />
               </span>
             </span>
           </span>
