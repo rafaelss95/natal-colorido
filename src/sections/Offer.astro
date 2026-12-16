@@ -25,7 +25,7 @@ import { IconSize } from '#source/icons';
 import type { IncludedItem } from '#source/included-tag';
 import { IncludedTag } from '#source/included-tag';
 import { PageShape } from '#source/page-shape';
-import { PriceSize } from '#source/price-size';
+import { PricePlacement } from '#source/price-placement';
 import { Image } from 'astro:assets';
 import { BuyButtonEffect } from '#source/buy-button-effect';
 import { BuyButtonPlacement } from '#source/buy-button-placement';
@@ -188,7 +188,7 @@ const checkoutLocation = CheckoutLocation.OFFER;
           <div class="offer-price-main">
             <div>
               <div class="offer-price-line">
-                <Price size={PriceSize.OFFER} />
+                <Price placement={PricePlacement.OFFER} />
                 <PricePerPage />
               </div>
               <DiscountSeal />

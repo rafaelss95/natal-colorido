@@ -25,7 +25,7 @@ import {
 import { BookPage, ebook } from '#source/ebook';
 import { IconSize } from '#source/icons';
 import { phaseTexts } from '#source/price-texts';
-import { PriceSize } from '#source/price-size';
+import { PricePlacement } from '#source/price-placement';
 import { BuyButtonEffect } from '#source/buy-button-effect';
 import { CheckoutLocation } from '#source/checkout-location';
 import { ageRangesInYears } from '#source/age-ranges';
@@ -104,7 +104,7 @@ const checkoutLocation = CheckoutLocation.HERO;
       <div class="hero-buy">
         <div class="hero-price-row" data-part="hero-price">
           <div class="hero-price-line">
-            <Price size={PriceSize.HERO} />
+            <Price placement={PricePlacement.HERO} />
             <PricePerPage />
           </div>
           <span class="hero-price-note">

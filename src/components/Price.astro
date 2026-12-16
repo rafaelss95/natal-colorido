@@ -4,22 +4,21 @@ import PhaseContent from '#components/PhaseContent.astro';
 import PhaseText from '#components/PhaseText.astro';
 import { offerPhases } from '#source/offer-calendar';
 import { phaseTexts } from '#source/price-texts';
-import { PriceSize } from '#source/price-size';
+import { PricePlacement } from '#source/price-placement';
 
-type Props = { size?: PriceSize };
+type Props = { placement: PricePlacement };
 
-const { size = PriceSize.HERO } = Astro.props;
-const sizeClasses = {
-  [PriceSize.BAR]: 'price-deal-bar',
-  [PriceSize.FINAL]: 'price-deal-final',
-  [PriceSize.HERO]: 'price-deal-hero',
-  [PriceSize.OFFER]: 'price-deal-offer',
-  [PriceSize.PREVIEWS]: 'price-deal-previews',
-} satisfies Record<PriceSize, string>;
+const { placement } = Astro.props;
+const placementClasses = {
+  [PricePlacement.BAR]: 'price-deal-bar',
+  [PricePlacement.FINAL]: 'price-deal-final',
+  [PricePlacement.HERO]: 'price-deal-hero',
+  [PricePlacement.OFFER]: 'price-deal-offer',
+} satisfies Record<PricePlacement, string>;
 ---
-<span class:list={['price-deal', sizeClasses[size]]}>
+<span class:list={['price-deal', placementClasses[placement]]}>
   <PhaseContent phases={offerPhases}>
-    <CompareAtPrice size={size} />
+    <CompareAtPrice placement={placement} />
   </PhaseContent>
   <span class="price-deal-now">
     <PhaseText texts={phaseTexts.price} />
@@ -31,15 +30,14 @@ const sizeClasses = {
     display: inline-flex;
   }
 
+  .price-deal-bar {
+    gap: 0.375rem;
+  }
+
   .price-deal-bar .price-deal-now {
     color: color-mix(in oklab, var(--gold) 60%, var(--paper-white));
     font-size: 1.1875rem;
     font-weight: 700;
-  }
-
-  .price-deal-bar,
-  .price-deal-previews {
-    gap: 0.375rem;
   }
 
   .price-deal-final .price-deal-now {
@@ -66,28 +64,15 @@ const sizeClasses = {
     font-size: 2.75rem;
   }
 
-  .price-deal-previews {
-    flex-wrap: wrap;
-    justify-content: center;
-    max-width: 100%;
-    vertical-align: baseline;
-  }
-
-  .price-deal-previews .price-deal-now {
-    color: var(--gold);
-    font-size: 1.0625rem;
+  .price-deal:not(.price-deal-bar) {
+    gap: 0.6rem;
   }
 
   .price-deal:not(.price-deal-bar) .price-deal-now {
     font-weight: 600;
   }
 
-  .price-deal:not(.price-deal-bar, .price-deal-final, .price-deal-previews)
-    .price-deal-now {
+  .price-deal:not(.price-deal-bar, .price-deal-final) .price-deal-now {
     color: var(--cranberry-ink);
-  }
-
-  .price-deal:not(.price-deal-bar, .price-deal-previews) {
-    gap: 0.6rem;
   }
 </style>

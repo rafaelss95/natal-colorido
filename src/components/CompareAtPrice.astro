@@ -1,19 +1,20 @@
 ---
 import { regularPriceText } from '#source/price-texts';
-import { PriceSize } from '#source/price-size';
+import { PricePlacement } from '#source/price-placement';
 
-type Props = { size: PriceSize };
+type Props = { placement: PricePlacement };
 
-const { size } = Astro.props;
-const sizeClasses = {
-  [PriceSize.BAR]: 'compare-at-price-bar',
-  [PriceSize.FINAL]: 'compare-at-price-final',
-  [PriceSize.HERO]: 'compare-at-price-hero',
-  [PriceSize.OFFER]: 'compare-at-price-offer',
-  [PriceSize.PREVIEWS]: 'compare-at-price-previews',
-} satisfies Record<PriceSize, string>;
+const { placement } = Astro.props;
+const placementClasses = {
+  [PricePlacement.BAR]: 'compare-at-price-bar',
+  [PricePlacement.FINAL]: 'compare-at-price-final',
+  [PricePlacement.HERO]: 'compare-at-price-hero',
+  [PricePlacement.OFFER]: 'compare-at-price-offer',
+} satisfies Record<PricePlacement, string>;
 ---
-<s class:list={['compare-at-price', sizeClasses[size]]}>{regularPriceText}</s>
+<s class:list={['compare-at-price', placementClasses[placement]]}>
+  {regularPriceText}
+</s>
 <style>
   .compare-at-price {
     color: var(--text-soft);
@@ -41,11 +42,6 @@ const sizeClasses = {
 
   .compare-at-price-offer {
     font-size: 1.125rem;
-  }
-
-  .compare-at-price-previews {
-    color: color-mix(in oklab, var(--snow) 65%, transparent);
-    font-size: 0.9375rem;
   }
 
   .compare-at-price::after {
