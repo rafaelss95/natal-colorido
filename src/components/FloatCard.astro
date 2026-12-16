@@ -2,17 +2,13 @@
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import { ART_IMAGE_QUALITY_PERCENT, artCardSizing } from '#source/art-image';
-import { FloatCardVariant } from '#source/float-card-variant';
 
-type Props = { image: ImageMetadata; variant: FloatCardVariant };
+type Props = { image: ImageMetadata };
 
-const { image, variant } = Astro.props;
-const variantClasses = {
-  [FloatCardVariant.FINAL]: 'float-card-final',
-} satisfies Record<FloatCardVariant, string>;
+const { image } = Astro.props;
 ---
 <div aria-hidden="true" class="float-card-motion">
-  <div class:list={['float-card', variantClasses[variant]]}>
+  <div class="float-card">
     <div class="float-card-frame">
       <Image
         alt=""
@@ -30,11 +26,8 @@ const variantClasses = {
   .float-card {
     background-color: var(--paper-white);
     border-radius: 0.75rem;
-    overflow: hidden;
-  }
-
-  .float-card-final {
     box-shadow: 0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 25%);
+    overflow: hidden;
   }
 
   .float-card-frame {
