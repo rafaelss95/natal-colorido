@@ -3,7 +3,6 @@ import DrawnUnderline from '#components/DrawnUnderline.astro';
 import { HeadingSize } from '#source/heading-size';
 import { splitLastWord } from '#source/last-word';
 import { SectionHeadingTextWidth } from '#source/section-heading-text-width';
-import { SectionHeadingTitleAlign } from '#source/section-heading-title-align';
 import { SectionHeadingTone } from '#source/section-heading-tone';
 
 type Props = {
@@ -12,7 +11,6 @@ type Props = {
   size?: HeadingSize;
   textWidth?: SectionHeadingTextWidth;
   title: string;
-  titleAlign?: SectionHeadingTitleAlign;
   titlePart?: string;
   tone?: SectionHeadingTone;
 };
@@ -23,7 +21,6 @@ const {
   size = HeadingSize.MEDIUM,
   textWidth = SectionHeadingTextWidth.NARROW,
   title,
-  titleAlign = SectionHeadingTitleAlign.START,
   titlePart,
   tone = SectionHeadingTone.DEFAULT,
 } = Astro.props;
@@ -39,10 +36,6 @@ const textWidthClasses = {
   [SectionHeadingTextWidth.NARROW]: null,
   [SectionHeadingTextWidth.WIDE]: 'section-heading-wide',
 } satisfies Record<SectionHeadingTextWidth, string | null>;
-const titleAlignClasses = {
-  [SectionHeadingTitleAlign.JUSTIFIED]: 'section-heading-justified',
-  [SectionHeadingTitleAlign.START]: null,
-} satisfies Record<SectionHeadingTitleAlign, string | null>;
 const toneClasses = {
   [SectionHeadingTone.DEFAULT]: null,
   [SectionHeadingTone.ON_DARK]: 'section-heading-on-dark',
@@ -53,7 +46,6 @@ const toneClasses = {
     'section-heading',
     sizeClasses[size],
     textWidthClasses[textWidth],
-    titleAlignClasses[titleAlign],
     toneClasses[tone],
     { reveal: shouldReveal },
   ]}
@@ -105,12 +97,6 @@ const toneClasses = {
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-  }
-
-  .section-heading-justified .section-heading-title {
-    @media (--desktop-screen) {
-      text-align: justify;
-    }
   }
 
   .section-heading-large .section-heading-text {
