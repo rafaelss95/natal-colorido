@@ -385,24 +385,20 @@ const checkoutLocation = CheckoutLocation.HERO;
   }
 
   .hero-product {
-    background-color: var(--card-background);
-    border-radius: 0.75rem;
-    box-shadow:
-      0 0 0 0.0625rem var(--line),
-      0 0.5rem 1rem -0.5rem rgb(0 0 0 / 25%);
+    align-items: center;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    padding: 0.5rem;
   }
 
   .hero-product-image {
     border-radius: 0.5rem;
+    box-shadow:
+      0 0 0 0.0625rem var(--line),
+      0 0.5rem 1rem -0.5rem rgb(0 0 0 / 35%);
     display: block;
-    height: 9.5rem;
-    object-fit: cover;
-    object-position: top;
-    width: 100%;
+    height: 10.5rem;
+    width: auto;
   }
 
   .hero-product-label {
@@ -413,6 +409,7 @@ const checkoutLocation = CheckoutLocation.HERO;
     font-weight: 600;
     gap: 0.375rem;
     line-height: 1.25;
+    max-width: 10rem;
   }
 
   .hero-product-list {
