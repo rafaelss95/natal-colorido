@@ -1,5 +1,6 @@
 const artCardWidthsInPixels = { large: 400, medium: 300, small: 200 } as const;
 const artThumbWidthsInPixels = { large: 160, small: 80 } as const;
+const heroDeviceWidthsInPixels = { large: 600, small: 300 } as const;
 const heroProductWidthsInPixels = { large: 600, medium: 400, small: 200 } as const;
 const samplePhotoWidthsInPixels = { large: 640, medium: 480, small: 320, tiny: 240 } as const;
 export const ART_IMAGE_QUALITY_PERCENT = 70;
@@ -11,6 +12,10 @@ export const artThumbSizing = {
   sizes: '3rem',
   widths: [artThumbWidthsInPixels.small, artThumbWidthsInPixels.large],
 } as const satisfies ImageSizing;
+export const heroDeviceSizing = {
+  sizes: '(min-width: 64rem) 18.125rem, 17rem',
+  widths: [heroDeviceWidthsInPixels.small, heroDeviceWidthsInPixels.large],
+} as const;
 export const heroProductSizing = {
   sizes: 'calc(50vw - 1.375rem)',
   widths: [

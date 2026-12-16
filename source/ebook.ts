@@ -25,7 +25,6 @@ export enum PageImage {
   SANTA_LETTERS_COLOR = 'santa-letters-color',
   SNOWMAN_FAMILY_COLOR = 'snowman-family-color',
   TRAIN_LINE = 'train',
-  VILLAGE_LINE = 'village',
   WORKSHOP_COLOR = 'workshop-color',
 }
 
