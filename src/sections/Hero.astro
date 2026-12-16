@@ -11,9 +11,8 @@ import { splitLastWord } from '#source/last-word';
 import { ProductPairVariant } from '#source/product-pair-variant';
 
 const checkoutLocation = CheckoutLocation.HERO;
-const { lastWord: accentLastWord, leadingText: accentLeadingText } = splitLastWord(
-  copy.text.heroTitleAccent,
-);
+const { lastWord: accentLastWord, leadingText: accentLeadingText } =
+  splitLastWord(copy.text.heroTitleAccent);
 ---
 <section
   class="hero"
@@ -33,7 +32,8 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } = splitLastWo
         <h1 class="hero-title">
           {heroTitle(gameDrawings.length)}{' '}
           <span class="hero-accent">
-            {accentLeadingText}<DrawnUnderline>{accentLastWord}</DrawnUnderline>
+            {accentLeadingText}
+            <DrawnUnderline>{accentLastWord}</DrawnUnderline>
           </span>
         </h1>
         <div class="hero-products" data-part="hero-products">
