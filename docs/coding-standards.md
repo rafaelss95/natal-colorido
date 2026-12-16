@@ -122,7 +122,19 @@ Space elements with `gap` on their flex or grid container, never with margins. W
 
 Gaps and paddings take their size from the spacing scale in `src/styles/tokens.css`, from `--space-2` to `--space-80`, where the number is the size in pixels. A custom property that holds a gap or a padding, named with `-gap` or `-pad`, does too. A length inside `calc()`, `max()`, `min()`, or `clamp()` measures geometry and stays as written. An offset that is not a space between things, such as the room the discount seal takes, gets a named custom property.
 
-Use `rem` for lengths, including borders. Do not use `px`. Use `em` only for `letter-spacing`, where the spacing follows the font size.
+Corner radii take a token from `--radius-2` to `--radius-32`, where the number is the size in pixels, or `--radius-pill` for the round ends of a pill. A circle stays `50%`. A custom property named with `-radius` takes a token too, and so does the fallback of a `var()` that reads one. An inner radius that follows a frame is geometry, written with `calc()` from the outer radius and the padding of the frame.
+
+Durations and delays of transitions and animations take a token from `--duration-150` to `--duration-1200`, where the number is the time in milliseconds. A delay inside `calc()` that staggers items stays as written. Decorative motion that does not answer the visitor, such as the float of the cards and the fall of the confetti, keeps its time in a named custom property of its component, as the snowfall does with `--duration` and `--delay`.
+
+Font sizes take a token from `--font-size-11` to `--font-size-56`, where the number is the size in pixels. A custom property named with `-font-size` does too. A size inside `clamp()` or `max()` follows the screen and stays as written. Text that follows the size of its box, such as the discount seal, sits in a size container and uses `cqw`.
+
+Layers take a token named after what they lift, such as `--layer-header` or `--layer-tooltip`, so a `z-index` says what sits above what. `--layer-raised` lifts an element over its siblings. Two layers that share a number still get two tokens. A custom property named with `-layer` takes a token too, and a `z-index` of `0` stays as written.
+
+Letter spacing takes a token from `--letter-spacing-tighter` to `--letter-spacing-widest`. The tokens are in `em`, so the spacing follows the font size.
+
+Line heights take a unitless token from `--line-height-solid`, which is 1, to `--line-height-loose`, which is 1.625. A custom property named with `-line-height` does too. A line height that matches the height of a bar, such as `var(--toolbar-height)`, stays as written.
+
+Use `rem` for lengths, including borders. Do not use `px`. Use `em` only for `letter-spacing` and its tokens, where the spacing follows the font size.
 
 Name breakpoints with `@custom-media` in `breakpoints.css` and use those names in `@media`. Do not write a raw width in a media query. Pair a breakpoint that starts at a width with one that ends there, so two queries split the widths into bands that never overlap.
 

@@ -36,23 +36,23 @@ const placementClasses = {
 
   .price-deal-bar .price-deal-now {
     color: color-mix(in oklab, var(--gold) 60%, var(--paper-white));
-    font-size: 1.1875rem;
+    font-size: var(--font-size-20);
     font-weight: 700;
   }
 
   .price-deal-final .price-deal-now {
     color: var(--gold);
-    font-size: 2.75rem;
+    font-size: var(--font-size-44);
   }
 
   .price-deal-hero .price-deal-now {
-    font-size: 2.75rem;
+    font-size: var(--font-size-44);
   }
 
   .price-deal-now {
     font-family: var(--font-festive);
-    letter-spacing: -0.01em;
-    line-height: 1;
+    letter-spacing: var(--letter-spacing-tight);
+    line-height: var(--line-height-solid);
     white-space: nowrap;
   }
 
@@ -61,7 +61,7 @@ const placementClasses = {
   }
 
   .price-deal-offer .price-deal-now {
-    font-size: 2.75rem;
+    font-size: var(--font-size-44);
   }
 
   .price-deal:not(.price-deal-bar) {

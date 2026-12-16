@@ -27,7 +27,7 @@ const sizeClasses = {
 </dialog>
 <style>
   .dialog {
-    --dialog-radius: 1.5rem;
+    --dialog-radius: var(--radius-24);
     background-color: var(--card-background);
     border-radius: var(--dialog-radius);
     box-shadow: 0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 35%);
@@ -65,16 +65,16 @@ const sizeClasses = {
 
   .dialog[open] {
     @media (prefers-reduced-motion: no-preference) {
-      animation: dialog-in 0.45s var(--ease-spring);
+      animation: dialog-in var(--duration-400) var(--ease-spring);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      animation: fade-in 0.25s var(--ease-out);
+      animation: fade-in var(--duration-250) var(--ease-out);
     }
   }
 
   .dialog[open]::backdrop {
-    animation: fade-in 0.3s var(--ease-out);
+    animation: fade-in var(--duration-250) var(--ease-out);
   }
 
   @keyframes dialog-in {

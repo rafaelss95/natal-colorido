@@ -62,7 +62,7 @@ const widthClasses = {
 <style>
   .segmented-control {
     background-color: var(--card-background);
-    border-radius: 624.9375rem;
+    border-radius: var(--radius-pill);
     box-shadow: 0 0 0 0.0625rem var(--line);
     padding: var(--space-4);
     position: relative;
@@ -96,7 +96,7 @@ const widthClasses = {
   }
 
   .segmented-control-large .segmented-control-segment {
-    font-size: 0.875rem;
+    font-size: var(--font-size-14);
     height: 2.5rem;
 
     @media (--phone-screen) {
@@ -112,19 +112,19 @@ const widthClasses = {
     height: 2rem;
 
     @media (--phone-screen) {
-      font-size: 0.8125rem;
+      font-size: var(--font-size-13);
       padding-inline: var(--space-12);
     }
 
     @media (--tablet-screen) {
-      font-size: 0.875rem;
+      font-size: var(--font-size-14);
       padding-inline: var(--space-12);
     }
   }
 
   .segmented-control-pill {
     background-color: var(--pine);
-    border-radius: 624.9375rem;
+    border-radius: var(--radius-pill);
     bottom: 0.25rem;
     box-shadow:
       0 0.0625rem 0.1875rem 0 rgb(0 0 0 / 10%),
@@ -140,24 +140,24 @@ const widthClasses = {
   .segmented-control-pill[data-placed] {
     @media (prefers-reduced-motion: no-preference) {
       transition:
-        translate 0.35s var(--ease-out),
-        width 0.35s var(--ease-out);
+        translate var(--duration-400) var(--ease-out),
+        width var(--duration-400) var(--ease-out);
     }
   }
 
   .segmented-control-segment {
     align-items: center;
-    border-radius: 624.9375rem;
+    border-radius: var(--radius-pill);
     display: flex;
     font-weight: 600;
     gap: var(--space-6);
     justify-content: center;
     position: relative;
     transition:
-      color 0.15s var(--ease-standard),
-      transform 0.15s var(--ease-standard);
+      color var(--duration-150) var(--ease-standard),
+      transform var(--duration-150) var(--ease-standard);
     white-space: nowrap;
-    z-index: 1;
+    z-index: var(--layer-raised);
   }
 
   .segmented-control-segment:active {

@@ -81,14 +81,14 @@ const toneClasses = {
   }
 
   .section-heading-extra-large .section-heading-title {
-    line-height: 1.05;
+    line-height: var(--line-height-tight);
 
     @media (--phone-screen) {
-      font-size: 2.125rem;
+      font-size: var(--font-size-36);
     }
 
     @media (--tablet-screen) {
-      font-size: 3rem;
+      font-size: var(--font-size-48);
     }
   }
 
@@ -97,9 +97,9 @@ const toneClasses = {
   }
 
   .section-heading-eyebrow {
-    font-size: 0.8125rem;
+    font-size: var(--font-size-13);
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: var(--letter-spacing-widest);
     text-transform: uppercase;
   }
 
@@ -109,19 +109,15 @@ const toneClasses = {
     }
   }
 
-  .section-heading-large .section-heading-text {
-    font-size: 1rem;
-  }
-
   .section-heading-large .section-heading-title {
-    line-height: 1.05;
+    line-height: var(--line-height-tight);
 
     @media (--phone-screen) {
-      font-size: 2rem;
+      font-size: var(--font-size-32);
     }
 
     @media (--tablet-screen) {
-      font-size: 2.625rem;
+      font-size: var(--font-size-44);
     }
   }
 
@@ -130,14 +126,14 @@ const toneClasses = {
   }
 
   .section-heading-medium .section-heading-title {
-    line-height: 1.1;
+    line-height: var(--line-height-tight);
 
     @media (--phone-screen) {
-      font-size: 1.875rem;
+      font-size: var(--font-size-28);
     }
 
     @media (--tablet-screen) {
-      font-size: 2.5rem;
+      font-size: var(--font-size-40);
     }
   }
 
@@ -155,13 +151,14 @@ const toneClasses = {
   }
 
   .section-heading-text {
-    line-height: 1.625;
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-loose);
   }
 
   .section-heading-title {
     font-family: var(--font-festive);
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: var(--letter-spacing-tight);
   }
 
   .section-heading-top {
@@ -177,16 +174,6 @@ const toneClasses = {
 
   .section-heading:not(.section-heading-extra-large) .section-heading-top {
     gap: var(--space-8);
-  }
-
-  .section-heading:not(.section-heading-large) .section-heading-text {
-    @media (--phone-screen) {
-      font-size: 1rem;
-    }
-
-    @media (--tablet-screen) {
-      font-size: 1.0625rem;
-    }
   }
 
   .section-heading:not(.section-heading-on-dark) .section-heading-eyebrow {

@@ -44,11 +44,11 @@ import { TooltipAlign } from '#source/tooltip-align';
 
   .theme-toggle-icons[data-switching] .theme-toggle-icon {
     @media (prefers-reduced-motion: no-preference) {
-      animation: icon-in 0.22s var(--ease-out) both;
+      animation: icon-in var(--duration-250) var(--ease-out) both;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      animation: fade-in 0.22s var(--ease-out) both;
+      animation: fade-in var(--duration-250) var(--ease-out) both;
     }
   }
 

@@ -8,16 +8,16 @@
 .hover-lift.reveal {
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      box-shadow 0.25s var(--ease-standard),
-      opacity 0.6s var(--ease-out) var(--reveal-delay, 0s),
-      transform 0.6s var(--ease-out) var(--reveal-delay, 0s),
-      translate 0.25s var(--ease-standard);
+      box-shadow var(--duration-250) var(--ease-standard),
+      opacity var(--duration-600) var(--ease-out) var(--reveal-delay, 0s),
+      transform var(--duration-600) var(--ease-out) var(--reveal-delay, 0s),
+      translate var(--duration-250) var(--ease-standard);
   }
 
   @media (prefers-reduced-motion: reduce) {
     transition:
-      box-shadow 0.25s var(--ease-standard),
-      opacity 0.6s var(--ease-out) var(--reveal-delay, 0s);
+      box-shadow var(--duration-250) var(--ease-standard),
+      opacity var(--duration-600) var(--ease-out) var(--reveal-delay, 0s);
   }
 }
 
@@ -46,12 +46,12 @@
 .hover-lift:not(.reveal) {
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      box-shadow 0.25s var(--ease-standard),
-      translate 0.25s var(--ease-standard);
+      box-shadow var(--duration-250) var(--ease-standard),
+      translate var(--duration-250) var(--ease-standard);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    transition: box-shadow 0.25s var(--ease-standard);
+    transition: box-shadow var(--duration-250) var(--ease-standard);
   }
 }
 
@@ -62,26 +62,26 @@
 .hover-tilt {
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      rotate 0.25s var(--ease-standard),
-      scale 0.25s var(--ease-standard);
+      rotate var(--duration-250) var(--ease-standard),
+      scale var(--duration-250) var(--ease-standard);
   }
 }
 
 .hover-zoom {
   @media (prefers-reduced-motion: no-preference) {
-    transition: scale 0.45s var(--ease-out);
+    transition: scale var(--duration-400) var(--ease-out);
   }
 }
 
 .reveal:not(.hover-lift) {
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      opacity 0.6s var(--ease-out) var(--reveal-delay, 0s),
-      transform 0.6s var(--ease-out) var(--reveal-delay, 0s);
+      opacity var(--duration-600) var(--ease-out) var(--reveal-delay, 0s),
+      transform var(--duration-600) var(--ease-out) var(--reveal-delay, 0s);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    transition: opacity 0.6s var(--ease-out) var(--reveal-delay, 0s);
+    transition: opacity var(--duration-600) var(--ease-out) var(--reveal-delay, 0s);
   }
 }
 

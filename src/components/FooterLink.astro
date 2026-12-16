@@ -23,12 +23,12 @@ const variantClasses = {
   .footer-link {
     align-items: center;
     display: inline-flex;
-    font-size: var(--footer-link-size, 0.875rem);
+    font-size: var(--footer-link-size, var(--font-size-14));
     text-decoration: underline;
     text-underline-offset: 0.1875rem;
     transition:
-      color 0.15s var(--ease-standard),
-      transform 0.15s var(--ease-standard);
+      color var(--duration-150) var(--ease-standard),
+      transform var(--duration-150) var(--ease-standard);
 
     @media (--phone-screen) {
       min-height: 2.75rem;

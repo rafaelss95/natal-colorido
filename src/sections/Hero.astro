@@ -62,11 +62,11 @@ const checkoutLocation = CheckoutLocation.HERO;
 
   .hero-age {
     background-color: var(--pine-soft);
-    border-radius: 624.9375rem;
+    border-radius: var(--radius-pill);
     color: var(--pine-ink);
-    font-size: 0.8125rem;
+    font-size: var(--font-size-13);
     font-weight: 600;
-    line-height: 1.125rem;
+    line-height: var(--line-height-normal);
     padding: var(--space-4) var(--space-12);
 
     @media (--desktop-screen) {
@@ -99,18 +99,18 @@ const checkoutLocation = CheckoutLocation.HERO;
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      animation: rise-in 0.7s var(--ease-out) both;
+      animation: rise-in var(--duration-800) var(--ease-out) both;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      animation: fade-in 0.7s var(--ease-out) both;
+      animation: fade-in var(--duration-800) var(--ease-out) both;
     }
   }
 
   .hero-digital-note {
     color: var(--text-soft);
-    font-size: 0.875rem;
-    line-height: 1.45;
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-relaxed);
 
     @media (--phone-screen) {
       display: block;
@@ -148,7 +148,7 @@ const checkoutLocation = CheckoutLocation.HERO;
 
   .hero-lead {
     color: var(--text-soft);
-    line-height: 1.625;
+    line-height: var(--line-height-loose);
     max-width: 32rem;
 
     @media (--phone-screen) {
@@ -156,7 +156,7 @@ const checkoutLocation = CheckoutLocation.HERO;
     }
 
     @media (--tablet-screen) {
-      font-size: 1.125rem;
+      font-size: var(--font-size-18);
     }
 
     @media (--tablet-screen) and (--below-desktop-screen) {
@@ -204,15 +204,15 @@ const checkoutLocation = CheckoutLocation.HERO;
     color: var(--pine-ink);
     font-family: var(--font-festive);
     font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.02;
+    letter-spacing: var(--letter-spacing-tight);
+    line-height: var(--line-height-tight);
 
     @media (--phone-screen) {
-      font-size: 2.25rem;
+      font-size: var(--font-size-36);
     }
 
     @media (--tablet-screen) {
-      font-size: 3.625rem;
+      font-size: var(--font-size-56);
     }
   }
 
@@ -230,11 +230,13 @@ const checkoutLocation = CheckoutLocation.HERO;
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      animation: visual-in 0.8s var(--ease-out) 0.15s both;
+      animation: visual-in var(--duration-800) var(--ease-out)
+        var(--duration-150) both;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      animation: fade-in 0.8s var(--ease-out) 0.15s both;
+      animation: fade-in var(--duration-800) var(--ease-out) var(--duration-150)
+        both;
     }
   }
 

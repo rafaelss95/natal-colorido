@@ -170,7 +170,7 @@ const widthClasses = {
     justify-self: end;
 
     @media (prefers-reduced-motion: no-preference) {
-      transition: transform 0.15s var(--ease-standard);
+      transition: transform var(--duration-150) var(--ease-standard);
     }
   }
 
@@ -205,14 +205,14 @@ const widthClasses = {
   }
 
   .buy-button-compact {
-    border-radius: 0.75rem;
-    font-size: 0.875rem;
+    border-radius: var(--radius-12);
+    font-size: var(--font-size-14);
     font-weight: 600;
     gap: var(--space-8);
     padding-inline: var(--space-16);
     transition:
-      background-color 0.15s var(--ease-standard),
-      transform 0.15s var(--ease-standard);
+      background-color var(--duration-150) var(--ease-standard),
+      transform var(--duration-150) var(--ease-standard);
     white-space: nowrap;
   }
 
@@ -231,14 +231,14 @@ const widthClasses = {
   }
 
   .buy-button-full {
-    border-radius: 1rem;
+    border-radius: var(--radius-16);
     gap: var(--space-12);
     max-width: 100%;
     min-height: 3.25rem;
     padding: var(--space-10) var(--space-20);
     transition:
-      background-color 0.15s var(--ease-standard),
-      transform 0.15s var(--ease-standard);
+      background-color var(--duration-150) var(--ease-standard),
+      transform var(--duration-150) var(--ease-standard);
   }
 
   .buy-button-full:active {
@@ -265,8 +265,8 @@ const widthClasses = {
 
   .buy-button-shine::before {
     @media (prefers-reduced-motion: no-preference) {
-      animation: buy-shine 1.2s var(--ease-standard) 0.6s 2
-        var(--reveal-play-state);
+      animation: buy-shine var(--duration-1200) var(--ease-standard)
+        var(--duration-600) 2 var(--reveal-play-state);
     }
   }
 
@@ -280,7 +280,7 @@ const widthClasses = {
 
   .buy-button-subtitle {
     color: color-mix(in oklab, var(--paper-white) 88%, transparent);
-    font-size: 0.875rem;
+    font-size: var(--font-size-14);
     font-weight: 700;
   }
 
@@ -288,7 +288,7 @@ const widthClasses = {
     display: flex;
     flex-direction: column;
     grid-column: 2;
-    line-height: 1.25;
+    line-height: var(--line-height-snug);
   }
 
   .buy-button-title {
@@ -330,7 +330,7 @@ const widthClasses = {
     min-height: 4rem;
     padding: var(--space-10) var(--space-20)
       calc(var(--space-10) + env(safe-area-inset-bottom));
-    transition: transform 0.15s var(--ease-standard);
+    transition: transform var(--duration-150) var(--ease-standard);
     width: 100%;
   }
 
@@ -357,7 +357,7 @@ const widthClasses = {
 
   .buy-button:hover::after {
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      animation: buy-shine 0.9s var(--ease-standard);
+      animation: buy-shine var(--duration-800) var(--ease-standard);
     }
   }
 
@@ -367,8 +367,8 @@ const widthClasses = {
   }
 
   [data-buy-face].buy-button.buy-button-flush {
-    border-radius: 0 0 var(--buy-flush-radius, 1.25rem)
-      var(--buy-flush-radius, 1.25rem);
+    border-radius: 0 0 var(--buy-flush-radius, var(--radius-20))
+      var(--buy-flush-radius, var(--radius-20));
     transform: none;
   }
 
@@ -377,8 +377,8 @@ const widthClasses = {
   }
 
   [data-part='buy-button'].buy-button.buy-button-flush {
-    border-radius: 0 0 var(--buy-flush-radius, 1.25rem)
-      var(--buy-flush-radius, 1.25rem);
+    border-radius: 0 0 var(--buy-flush-radius, var(--radius-20))
+      var(--buy-flush-radius, var(--radius-20));
     transform: none;
   }
 

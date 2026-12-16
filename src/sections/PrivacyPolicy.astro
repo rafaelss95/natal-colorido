@@ -63,7 +63,7 @@ const topics = [
     display: inline-flex;
     font-weight: 600;
     gap: var(--space-6);
-    transition: color 0.15s var(--ease-standard);
+    transition: color var(--duration-150) var(--ease-standard);
   }
 
   .privacy-policy-back:hover {
@@ -91,7 +91,7 @@ const topics = [
     overflow-wrap: anywhere;
     text-decoration: underline;
     text-underline-offset: 0.1875rem;
-    transition: color 0.15s var(--ease-standard);
+    transition: color var(--duration-150) var(--ease-standard);
   }
 
   .privacy-policy-link:hover {
@@ -110,15 +110,15 @@ const topics = [
 
   .privacy-policy-text {
     color: var(--text-soft);
-    font-size: 1rem;
-    line-height: 1.625;
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-loose);
   }
 
   .privacy-policy-title {
     color: var(--pine-ink);
     font-family: var(--font-festive);
-    font-size: 2.25rem;
-    line-height: 1.1;
+    font-size: var(--font-size-36);
+    line-height: var(--line-height-tight);
   }
 
   .privacy-policy-topic {
@@ -129,11 +129,11 @@ const topics = [
 
   .privacy-policy-topic-title {
     color: var(--text);
-    font-size: 1.125rem;
+    font-size: var(--font-size-18);
   }
 
   .privacy-policy-updated {
     color: var(--text-soft);
-    font-size: 0.875rem;
+    font-size: var(--font-size-14);
   }
 </style>

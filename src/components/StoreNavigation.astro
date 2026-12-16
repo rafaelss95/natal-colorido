@@ -97,15 +97,15 @@ const checkoutLocation = CheckoutLocation.HEADER;
 
   .store-navigation-bar {
     background-color: var(--cranberry);
-    border-radius: 624.9375rem;
+    border-radius: var(--radius-pill);
     height: 0.125rem;
     position: absolute;
 
     @media (prefers-reduced-motion: no-preference) {
       transition:
-        left 0.35s var(--ease-out),
-        width 0.35s var(--ease-out),
-        top 0.35s var(--ease-out);
+        left var(--duration-400) var(--ease-out),
+        width var(--duration-400) var(--ease-out),
+        top var(--duration-400) var(--ease-out);
     }
   }
 
@@ -120,22 +120,22 @@ const checkoutLocation = CheckoutLocation.HEADER;
   }
 
   .store-navigation-link {
-    border-radius: 0.375rem;
-    font-size: 0.9375rem;
+    border-radius: var(--radius-8);
+    font-size: var(--font-size-15);
     font-weight: 500;
     padding-block: var(--space-4);
     position: relative;
-    transition: color 0.15s var(--ease-standard);
+    transition: color var(--duration-150) var(--ease-standard);
   }
 
   .store-navigation-link::after {
     background-color: var(--navigation-hover-line);
-    border-radius: 624.9375rem;
+    border-radius: var(--radius-pill);
     content: '';
     height: 0.125rem;
     inset: 100% 0 auto;
     position: absolute;
-    transition: opacity 0.15s var(--ease-standard);
+    transition: opacity var(--duration-150) var(--ease-standard);
   }
 
   .store-navigation-link:hover:not([aria-current='true'])::after {
@@ -187,15 +187,15 @@ const checkoutLocation = CheckoutLocation.HEADER;
   .store-navigation-menu-bars::after,
   .store-navigation-menu-bars::before {
     background-color: currentcolor;
-    border-radius: 0.125rem;
+    border-radius: var(--radius-2);
     content: '';
     height: 0.125rem;
     left: 0;
     position: absolute;
     top: calc(50% - 0.0625rem);
     transition:
-      box-shadow 0.28s var(--ease-spring),
-      transform 0.28s var(--ease-spring);
+      box-shadow var(--duration-250) var(--ease-spring),
+      transform var(--duration-250) var(--ease-spring);
     width: 100%;
   }
 
@@ -219,15 +219,15 @@ const checkoutLocation = CheckoutLocation.HEADER;
 
   .store-navigation-menu-link {
     align-items: center;
-    border-radius: 0.75rem;
+    border-radius: var(--radius-12);
     display: flex;
-    font-size: 1.0625rem;
+    font-size: var(--font-size-18);
     font-weight: 500;
     min-height: 3rem;
     padding-inline: var(--space-16);
     transition:
-      background-color 0.15s var(--ease-standard),
-      color 0.15s var(--ease-standard);
+      background-color var(--duration-150) var(--ease-standard),
+      color var(--duration-150) var(--ease-standard);
   }
 
   .store-navigation-menu-link:hover:not([aria-current='true']) {
@@ -269,7 +269,7 @@ const checkoutLocation = CheckoutLocation.HEADER;
     display: flex;
 
     @media (prefers-reduced-motion: no-preference) {
-      animation: menu-in 0.25s var(--ease-out);
+      animation: menu-in var(--duration-250) var(--ease-out);
     }
   }
 

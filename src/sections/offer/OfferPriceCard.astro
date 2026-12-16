@@ -44,7 +44,7 @@ import { PricePlacement } from '#source/price-placement';
 </div>
 <style>
   .offer-price-card {
-    --buy-flush-radius: 1.5rem;
+    --buy-flush-radius: var(--radius-24);
     --card-shadow: 0 0 0 0.0625rem var(--line);
     --discount-seal-inset: var(--offer-pad);
     background-color: var(--card-background);
@@ -141,10 +141,10 @@ import { PricePlacement } from '#source/price-placement';
   .offer-price-card-title {
     color: var(--pine-ink);
     font-family: var(--font-festive);
-    font-size: 1.125rem;
+    font-size: var(--font-size-18);
     font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.3;
+    letter-spacing: var(--letter-spacing-tight);
+    line-height: var(--line-height-snug);
 
     @media (--phone-screen) {
       --discount-seal-room: 5.5rem;

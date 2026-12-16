@@ -7,15 +7,15 @@ import { copy } from '#source/copy';
 <style>
   .skip-link {
     background-color: var(--cranberry);
-    border-radius: 0.75rem;
+    border-radius: var(--radius-12);
     color: var(--paper-white);
-    font-size: 0.9375rem;
+    font-size: var(--font-size-15);
     font-weight: 600;
     left: 1rem;
     padding: var(--space-12) var(--space-16);
     position: absolute;
     top: 0.75rem;
-    z-index: 40;
+    z-index: var(--layer-skip-link);
   }
 
   .skip-link:not(:focus) {

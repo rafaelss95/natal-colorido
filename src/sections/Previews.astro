@@ -163,7 +163,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
   }
 
   .previews-sample-more {
-    --buy-flush-radius: 1.25rem;
+    --buy-flush-radius: var(--radius-20);
     --card-shadow:
       0 0 0 0.0625rem var(--line), 0 0.75rem 1.5rem -1rem rgb(46 34 28 / 35%);
     background-color: var(--pine);
@@ -190,15 +190,15 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
   .previews-sample-more-count {
     color: var(--snow);
     font-family: var(--font-festive);
-    font-size: 3rem;
+    font-size: var(--font-size-48);
     font-weight: 600;
-    line-height: 1;
+    line-height: var(--line-height-solid);
   }
 
   .previews-sample-more-detail {
     color: color-mix(in oklab, var(--snow) 75%, transparent);
-    font-size: 0.8125rem;
-    line-height: 1.4;
+    font-size: var(--font-size-13);
+    line-height: var(--line-height-normal);
 
     @media (--below-laptop-screen) {
       display: none;
@@ -211,14 +211,14 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
 
   .previews-sample-more-text {
     color: color-mix(in oklab, var(--snow) 85%, transparent);
-    font-size: 0.9375rem;
-    line-height: 1.4;
+    font-size: var(--font-size-15);
+    line-height: var(--line-height-normal);
   }
 
   .previews-sample-note {
     color: var(--text-soft);
-    font-size: 0.875rem;
-    line-height: 1.5;
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-relaxed);
     text-align: center;
   }
 

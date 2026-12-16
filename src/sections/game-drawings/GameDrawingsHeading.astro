@@ -30,17 +30,17 @@ import { IconSize } from '#source/icons';
   .game-drawings-heading-book {
     align-items: center;
     border: 0.0625rem solid var(--pine-ink);
-    border-radius: 624.9375rem;
+    border-radius: var(--radius-pill);
     color: var(--pine-ink);
     display: inline-flex;
-    font-size: 0.9375rem;
+    font-size: var(--font-size-15);
     font-weight: 600;
     gap: var(--space-6);
     min-height: 2.75rem;
     padding-inline: var(--space-16);
     transition:
-      background-color 0.15s var(--ease-standard),
-      transform 0.15s var(--ease-standard);
+      background-color var(--duration-150) var(--ease-standard),
+      transform var(--duration-150) var(--ease-standard);
   }
 
   .game-drawings-heading-book:active {
@@ -63,7 +63,7 @@ import { IconSize } from '#source/icons';
     color: var(--pine-ink);
     font-family: var(--font-festive);
     font-size: clamp(2rem, 6vw, 3rem);
-    line-height: 1.05;
+    line-height: var(--line-height-tight);
   }
 
   .game-drawings-heading-title-row {

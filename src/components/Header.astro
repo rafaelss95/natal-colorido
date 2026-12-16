@@ -19,7 +19,7 @@ const { logoHref } = Astro.props;
     flex-shrink: 0;
     inset: 0 0 auto;
     position: var(--header-position, relative);
-    z-index: var(--header-layer, 30);
+    z-index: var(--header-layer, var(--layer-header));
   }
 
   .header-inner {
