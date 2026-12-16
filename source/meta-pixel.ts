@@ -1,3 +1,4 @@
+import { otherCheckoutLocation } from '#source/checkout-location';
 import {
   CookieChoice,
   cookieAcceptedEventName,
@@ -9,7 +10,6 @@ import { prices } from '#source/prices';
 
 const CENTS_PER_REAL_COUNT = 100;
 const metaPixelEnabledValue = 'on';
-const otherLocation = 'other';
 const pixelLibraryAddress = 'https://connect.facebook.net/en_US/fbevents.js';
 const pixelStartCommand = ['in', 'it'].join('');
 const productDetails = {
@@ -76,7 +76,7 @@ ${storeEventsScript()}
 
 function storeEventsScript(): string {
   const offerValue = String(prices.offerInCents / CENTS_PER_REAL_COUNT);
-  const other = JSON.stringify(otherLocation);
+  const other = JSON.stringify(otherCheckoutLocation);
   const product = JSON.stringify(productDetails);
   const regularPhase = JSON.stringify(PricePhase.REGULAR);
   const regularValue = String(prices.regularInCents / CENTS_PER_REAL_COUNT);
