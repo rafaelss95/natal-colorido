@@ -1,24 +1,23 @@
 const artCardWidthsInPixels = { large: 400, medium: 300, small: 200 } as const;
-const artStripWidthsInPixels = { full: 400, large: 360, medium: 240, small: 120 } as const;
 const artThumbWidthsInPixels = { large: 160, small: 80 } as const;
+const heroProductWidthsInPixels = { large: 600, medium: 400, small: 200 } as const;
 const samplePhotoWidthsInPixels = { large: 640, medium: 480, small: 320, tiny: 240 } as const;
 export const ART_IMAGE_QUALITY_PERCENT = 70;
 export const artCardSizing = {
   sizes: '13rem',
   widths: [artCardWidthsInPixels.small, artCardWidthsInPixels.medium, artCardWidthsInPixels.large],
 } as const satisfies ImageSizing;
-export const artStripSizing = {
-  sizes: 'calc((100vw - 3rem) / 3)',
-  widths: [
-    artStripWidthsInPixels.small,
-    artStripWidthsInPixels.medium,
-    artStripWidthsInPixels.large,
-    artStripWidthsInPixels.full,
-  ],
-} as const satisfies ImageSizing;
 export const artThumbSizing = {
   sizes: '3rem',
   widths: [artThumbWidthsInPixels.small, artThumbWidthsInPixels.large],
+} as const satisfies ImageSizing;
+export const heroProductSizing = {
+  sizes: 'calc(50vw - 1.375rem)',
+  widths: [
+    heroProductWidthsInPixels.small,
+    heroProductWidthsInPixels.medium,
+    heroProductWidthsInPixels.large,
+  ],
 } as const satisfies ImageSizing;
 export const samplePhotoSizing = {
   sizes:

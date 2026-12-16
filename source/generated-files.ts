@@ -231,7 +231,11 @@ export function generatedFiles(output: GeneratedOutput): ReadonlyArray<string> {
     case GeneratedOutput.GIFT:
       return ['book/out/correio-do-crispim-cartao.png', 'book/out/correio-do-crispim.pdf'];
     case GeneratedOutput.VIDEO:
-      return ['public/videos/game-preview.mp4', 'src/assets/videos/game-preview-poster.jpg'];
+      return [
+        'public/videos/game-preview.mp4',
+        'src/assets/videos/game-preview-painted.jpg',
+        'src/assets/videos/game-preview-poster.jpg',
+      ];
   }
 }
 

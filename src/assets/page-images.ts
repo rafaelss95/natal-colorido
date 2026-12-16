@@ -8,7 +8,6 @@ import polarBearLine from '#assets/pages/polar-bear.webp';
 import reindeerForestLine from '#assets/pages/reindeer-forest.webp';
 import santaLettersColor from '#assets/pages/santa-letters-color.webp';
 import snowmanFamilyColor from '#assets/pages/snowman-family-color.webp';
-import snowmanLine from '#assets/pages/snowman.webp';
 import trainLine from '#assets/pages/train.webp';
 import villageLine from '#assets/pages/village.webp';
 import workshopColor from '#assets/pages/workshop-color.webp';
@@ -44,7 +43,6 @@ export const pageImages: Readonly<Record<PageImage, ImageMetadata>> = {
   [PageImage.REINDEER_FOREST_LINE]: reindeerForestLine,
   [PageImage.SANTA_LETTERS_COLOR]: santaLettersColor,
   [PageImage.SNOWMAN_FAMILY_COLOR]: snowmanFamilyColor,
-  [PageImage.SNOWMAN_LINE]: snowmanLine,
   [PageImage.TRAIN_LINE]: trainLine,
   [PageImage.VILLAGE_LINE]: villageLine,
   [PageImage.WORKSHOP_COLOR]: workshopColor,
