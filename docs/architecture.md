@@ -72,10 +72,10 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 - `GameBackButton.astro` for the button back to the list
 - `GameCoach.astro` for the line that says which number to paint, with the swatch it shows
-- `GameDialogContent.astro` for the title, the text, and the buttons that both game dialogs share
-- `GameDoneDialog.astro` for the dialog that shows a finished drawing, with its confetti
+- `GameDone.astro` for the dialog that shows a finished drawing, with its confetti
+- `GameMessage.astro` for the title, the text, and the buttons that both game dialogs share
 - `GamePalette.astro` for the numbered and free swatches and the eraser
-- `GameRestartDialog.astro` for the dialog that confirms a restart
+- `GameRestart.astro` for the dialog that confirms a restart
 - `GameSheet.astro` for the paint, peek, ink, and number layers of the sheet, and the ripple of a tap
 - `GameSwatchTooltip.astro` for the name of the color under the mouse
 - `GameToolbar.astro` for the zoom, fullscreen, peek, and restart buttons

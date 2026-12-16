@@ -1,7 +1,7 @@
 ---
 import Button from '#components/Button.astro';
 import Dialog from '#components/Dialog.astro';
-import GameDialogContent from '#sections/game-painting/GameDialogContent.astro';
+import GameMessage from '#sections/game-painting/GameMessage.astro';
 import { ButtonTone } from '#source/button-tone';
 import { copy } from '#source/copy';
 import { DialogSize } from '#source/dialog-size';
@@ -11,7 +11,7 @@ import { DialogSize } from '#source/dialog-size';
   part="game-restart"
   size={DialogSize.MEDIUM}
 >
-  <GameDialogContent
+  <GameMessage
     text={copy.text.gameRestartText}
     title={copy.text.gameRestartTitle}
     titleIdentifier="game-restart-title"
@@ -22,5 +22,5 @@ import { DialogSize } from '#source/dialog-size';
     <Button part="game-restart-confirm" tone={ButtonTone.DANGER}>
       {copy.text.gameRestartConfirm}
     </Button>
-  </GameDialogContent>
+  </GameMessage>
 </Dialog>

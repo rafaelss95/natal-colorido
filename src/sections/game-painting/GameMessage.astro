@@ -8,20 +8,20 @@ type Props = {
 
 const { text, textPart, title, titleIdentifier } = Astro.props;
 ---
-<div class="game-dialog-content">
+<div class="game-message">
   <slot name="heading" />
-  <h2 class="game-dialog-content-title" id={titleIdentifier}>
+  <h2 class="game-message-title" id={titleIdentifier}>
     {title}
   </h2>
-  <p class="game-dialog-content-text" data-part={textPart}>
+  <p class="game-message-text" data-part={textPart}>
     {text}
   </p>
-  <div class="game-dialog-content-actions">
+  <div class="game-message-actions">
     <slot />
   </div>
 </div>
 <style>
-  .game-dialog-content {
+  .game-message {
     display: grid;
     gap: 0.75rem;
 
@@ -34,7 +34,7 @@ const { text, textPart, title, titleIdentifier } = Astro.props;
     }
   }
 
-  .game-dialog-content-actions {
+  .game-message-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
@@ -42,11 +42,11 @@ const { text, textPart, title, titleIdentifier } = Astro.props;
     padding-top: 0.75rem;
   }
 
-  .game-dialog-content-text {
+  .game-message-text {
     color: var(--text-soft);
   }
 
-  .game-dialog-content-title {
+  .game-message-title {
     color: var(--pine-ink);
     font-family: var(--font-festive);
     line-height: 1.15;
