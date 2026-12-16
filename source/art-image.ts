@@ -12,7 +12,7 @@ export const artThumbSizing = {
   widths: [artThumbWidthsInPixels.small, artThumbWidthsInPixels.large],
 } as const satisfies ImageSizing;
 export const heroProductSizing = {
-  sizes: '7.875rem',
+  sizes: '7.5rem',
   widths: [
     heroProductWidthsInPixels.small,
     heroProductWidthsInPixels.medium,
