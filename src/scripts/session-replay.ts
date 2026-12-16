@@ -1,6 +1,7 @@
 import type { PostHog } from 'posthog-js';
 import type { CheckoutClickProperties } from '#source/checkout-click';
 import type { SessionReplay } from '#source/session-replay';
+import { listenToCheckoutClicks } from '#scripts/checkout-click';
 import { checkoutClickedEventName, withoutPrivateCheckoutDetails } from '#source/checkout-click';
 import {
   cookieChoiceFrom,
@@ -12,7 +13,7 @@ const IDLE_FALLBACK_DELAY_IN_MILLISECONDS = 2000;
 let hasStarted = false;
 let startedClient: PostHog | null = null;
 
-export function captureCheckoutClick(properties: CheckoutClickProperties): void {
+function captureCheckoutClick(properties: CheckoutClickProperties): void {
   if (startedClient == null || !isRecordingAllowed()) {
     return;
   }
@@ -72,6 +73,7 @@ async function startRecording(optionsText: string): Promise<void> {
     person_profiles: 'never',
   });
   startedClient = posthog;
+  listenToCheckoutClicks(captureCheckoutClick);
 }
 
 function isRecordingAllowed(): boolean {
