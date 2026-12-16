@@ -182,7 +182,7 @@ function sheetCenter(): Point {
 function startGesture(event: PointerEvent): void {
   if (
     event.target instanceof Element &&
-    event.target.closest('.game-painting-stage-bar, .game-painting-toolbar') != null
+    event.target.closest('.game-painting-stage-bar, .game-toolbar') != null
   ) {
     return;
   }

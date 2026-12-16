@@ -1,0 +1,73 @@
+---
+import ArrowLeftIcon from '#components/icons/ArrowLeftIcon.astro';
+import { copy } from '#source/copy';
+import { IconSize } from '#source/icons';
+---
+<button
+  aria-label={copy.text.gameBackLabel}
+  class="game-back-button tooltip"
+  data-part="game-back"
+  data-tooltip={copy.text.gameBackLabel}
+  type="button"
+>
+  <ArrowLeftIcon size={IconSize.EXTRA_LARGE} />
+  <span class="game-back-button-text">{copy.text.gameBackText}</span>
+</button>
+<style>
+  .game-back-button {
+    align-items: center;
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    color: var(--pine-ink);
+    display: flex;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    gap: 0.375rem;
+    height: 2.5rem;
+    pointer-events: auto;
+    position: relative;
+    transition:
+      background-color 0.15s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
+
+    @media (--phone-screen) {
+      padding-inline: 0.625rem;
+    }
+
+    @media (--tablet-screen) {
+      padding-inline: 0.875rem;
+    }
+  }
+
+  .game-back-button-text {
+    @media (--side-layout) {
+      clip-path: inset(50%);
+      height: 0.0625rem;
+      overflow: hidden;
+      position: absolute;
+      white-space: nowrap;
+      width: 0.0625rem;
+    }
+  }
+
+  .game-back-button::after {
+    @media (--card-layout) {
+      display: none;
+    }
+
+    @media (--stacked-layout) {
+      display: none;
+    }
+  }
+
+  .game-back-button:active {
+    transform: translateY(0.1875rem);
+  }
+
+  .game-back-button:hover:not(:active) {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+      transform: translateY(-0.125rem);
+    }
+  }
+</style>

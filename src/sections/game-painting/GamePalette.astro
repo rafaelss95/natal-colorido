@@ -1,0 +1,313 @@
+---
+import EraserIcon from '#components/icons/EraserIcon.astro';
+import { ColorName, colorNameText } from '#source/color-name';
+import { copy } from '#source/copy';
+import { IconSize } from '#source/icons';
+
+const freePaints = [
+  { color: ColorName.RED, savedNumber: 0 },
+  { color: ColorName.ORANGE, savedNumber: 1 },
+  { color: ColorName.LIGHT_YELLOW, savedNumber: 3 },
+  { color: ColorName.YELLOW, savedNumber: 2 },
+  { color: ColorName.LIGHT_GREEN, savedNumber: 4 },
+  { color: ColorName.GREEN, savedNumber: 5 },
+  { color: ColorName.DARK_GREEN, savedNumber: 6 },
+  { color: ColorName.LIGHT_BLUE, savedNumber: 7 },
+  { color: ColorName.BLUE, savedNumber: 8 },
+  { color: ColorName.NAVY, savedNumber: 9 },
+  { color: ColorName.PURPLE, savedNumber: 10 },
+  { color: ColorName.PINK, savedNumber: 11 },
+  { color: ColorName.PEACH, savedNumber: 14 },
+  { color: ColorName.BEIGE, savedNumber: 13 },
+  { color: ColorName.BROWN, savedNumber: 12 },
+  { color: ColorName.GRAY, savedNumber: 15 },
+  { color: ColorName.BLACK, savedNumber: 16 },
+] as const;
+---
+<div class="game-palette" data-part="game-palette">
+  <span
+    aria-hidden="true"
+    class="game-palette-swatch-tooltip"
+    data-part="game-swatch-tooltip"
+  ></span>
+  <div class="game-palette-swatches" data-part="game-number-swatches"></div>
+  <div class="game-palette-swatches" data-part="game-free-swatches" hidden>
+    <button
+      aria-label={copy.text.gameEraserLabel}
+      aria-pressed="false"
+      class="game-palette-swatch game-palette-swatch-eraser"
+      data-free="-1"
+      data-part="game-free-swatch"
+      type="button"
+    >
+      <span class="game-palette-swatch-dot">
+        <EraserIcon size={IconSize.EXTRA_LARGE} />
+      </span>
+    </button>
+    {freePaints.map(({ color, savedNumber }) => (
+      <button
+        aria-label={colorNameText(color)}
+        aria-pressed={savedNumber === 0}
+        class="game-palette-swatch"
+        data-free={String(savedNumber)}
+        data-paint={color}
+        data-part="game-free-swatch"
+        type="button"
+      >
+        <span class="game-palette-swatch-dot"></span>
+      </button>
+    ))}
+  </div>
+</div>
+<template data-part="game-swatch-template">
+  <button
+    aria-pressed="false"
+    class="game-palette-swatch"
+    data-part="game-swatch"
+    type="button"
+  >
+    <span class="game-palette-swatch-dot">
+      <span class="game-palette-swatch-number"></span>
+    </span>
+  </button>
+</template>
+<style>
+  .game-palette {
+    background-color: var(--card-background);
+    display: flex;
+    position: relative;
+
+    @media (--card-layout) {
+      border-bottom-left-radius: 1.125rem;
+    }
+
+    @media (--phone-screen) {
+      align-items: center;
+      gap: 0.375rem;
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+      padding-inline: 1rem;
+      padding-top: 0.375rem;
+    }
+
+    @media (--rail-layout) {
+      border-right: 0.0625rem solid var(--line);
+      height: 100%;
+    }
+
+    @media (--side-layout) {
+      border-top-left-radius: 1.125rem;
+    }
+
+    @media (--tablet-screen) and (--stacked-layout) {
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+      padding-inline: max(1.5rem, calc((100% - 69rem) / 2));
+      padding-top: 0.375rem;
+    }
+  }
+
+  .game-palette-swatch {
+    align-items: center;
+    border-radius: 624.9375rem;
+    display: flex;
+    flex: none;
+    position: relative;
+    scroll-snap-align: center;
+    transition:
+      background-color 0.15s var(--ease-standard),
+      opacity 0.3s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
+
+    @media (--rail-layout) {
+      padding: 0.3125rem;
+    }
+  }
+
+  .game-palette-swatch-dot {
+    align-items: center;
+    background-color: var(--swatch-color);
+    border: 0.1875rem solid;
+    border-radius: 50%;
+    display: flex;
+    flex: none;
+    font-size: var(--swatch-font-size);
+    font-weight: 700;
+    justify-content: center;
+    transition: border-color 0.15s var(--ease-standard);
+
+    @media (--rail-layout) {
+      --swatch-font-size: calc(var(--swatch-dot-size, 2.625rem) * 0.36);
+      height: var(--swatch-dot-size, 2.625rem);
+      width: var(--swatch-dot-size, 2.625rem);
+    }
+
+    @media (--stacked-layout) {
+      --swatch-font-size: 1.0625rem;
+      height: 3.375rem;
+      width: 3.375rem;
+    }
+  }
+
+  .game-palette-swatch-eraser {
+    --swatch-color: var(--paper-white);
+  }
+
+  .game-palette-swatch-eraser .game-palette-swatch-dot {
+    box-shadow: 0 0 0 0.0625rem var(--swatch-ring);
+    color: var(--base-text);
+  }
+
+  .game-palette-swatch-number {
+    aspect-ratio: 1;
+    background-color: color-mix(in oklab, var(--paper-white) 88%, transparent);
+    border-radius: 624.9375rem;
+    color: var(--base-text);
+    display: grid;
+    line-height: 1;
+    min-width: 1.625rem;
+    padding-inline: 0.3125rem;
+    place-items: center;
+  }
+
+  .game-palette-swatch-tooltip {
+    border-radius: 0.5rem;
+    box-shadow:
+      0 0 0 0.0625rem color-mix(in oklab, currentcolor 30%, transparent),
+      0 0.5rem 1rem -0.5rem rgb(0 0 0 / 45%);
+    font-size: 0.75rem;
+    font-weight: 600;
+    left: var(--tooltip-center-x, 0);
+    line-height: 1.4;
+    padding: 0.3125rem 0.625rem;
+    pointer-events: none;
+    position: fixed;
+    top: var(--tooltip-bottom-y, 0);
+    transition: opacity 0.15s var(--ease-standard);
+    translate: -50% 0;
+    white-space: nowrap;
+    z-index: 5;
+  }
+
+  .game-palette-swatch-tooltip:not([data-backdrop='light']) {
+    background-color: var(--text);
+    color: var(--background);
+  }
+
+  .game-palette-swatch-tooltip:not([data-shown]) {
+    opacity: 0;
+  }
+
+  .game-palette-swatch-tooltip[data-backdrop='light'] {
+    background-color: var(--tooltip-on-light-background);
+    color: var(--tooltip-on-light-text);
+  }
+
+  .game-palette-swatch:not(.game-palette-swatch-eraser)
+    .game-palette-swatch-dot {
+    box-shadow:
+      0 0 0 0.0625rem var(--swatch-ring),
+      inset 0 0 0 0.09375rem rgb(0 0 0 / 18%);
+  }
+
+  .game-palette-swatch[aria-pressed='false'] .game-palette-swatch-dot {
+    border-color: transparent;
+  }
+
+  .game-palette-swatch[aria-pressed='false']:hover {
+    @media (--rail-layout) and (hover: hover) {
+      background-color: var(--hover-background);
+      transform: translateY(-0.125rem);
+    }
+
+    @media (--stacked-layout) and (hover: hover) {
+      transform: translateY(-0.125rem);
+    }
+  }
+
+  .game-palette-swatch[aria-pressed='true'] {
+    @media (--rail-layout) {
+      background-color: color-mix(
+        in oklab,
+        var(--swatch-color) 18%,
+        transparent
+      );
+    }
+
+    @media (--stacked-layout) {
+      transform: translateY(-0.25rem) scale(1.06);
+    }
+  }
+
+  .game-palette-swatch[aria-pressed='true'] .game-palette-swatch-dot {
+    --selected-ring: color-mix(in oklab, var(--swatch-color) 55%, var(--text));
+    border-color: var(--selected-ring);
+  }
+
+  .game-palette-swatch[data-done] {
+    opacity: 0.45;
+  }
+
+  .game-palette-swatch[data-done] .game-palette-swatch-number {
+    font-size: 0;
+  }
+
+  .game-palette-swatch[data-done] .game-palette-swatch-number::after {
+    content: '\2713';
+    font-size: var(--swatch-font-size);
+  }
+
+  .game-palette-swatch[data-just-done] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: swatch-done 0.55s var(--ease-out);
+    }
+  }
+
+  .game-palette-swatches {
+    --tooltip-shown: 1;
+
+    @media (--rail-layout) {
+      display: grid;
+      gap: 0.125rem 0.25rem;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(var(--swatch-row-count, 1), auto);
+      height: 100%;
+      overflow-y: auto;
+      padding: 0.625rem 0.5rem;
+      place-content: start center;
+      scrollbar-width: none;
+    }
+
+    @media (--stacked-layout) {
+      display: flex;
+      flex: 1;
+      gap: 0.625rem;
+      min-width: 0;
+      overflow-x: auto;
+      padding: 0.5rem 0.25rem 0.25rem;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+  }
+
+  .game-palette-swatches[data-entering]
+    .game-palette-swatch:not([data-just-done]) {
+    @media (prefers-reduced-motion: no-preference) {
+      --entry-delay: calc(var(--entry-index, 0) * 35ms);
+      animation: rise 0.4s var(--ease-out) var(--entry-delay) backwards;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  @keyframes swatch-done {
+    40% {
+      scale: 1.2;
+    }
+  }
+</style>

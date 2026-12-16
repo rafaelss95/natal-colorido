@@ -50,6 +50,36 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 - `ProductPair.astro` for the book and the game side by side with a plus between them. The compact variant sits in the phone copy, and the showcase variant fills the hero art from the tablet up, with the captions that line up with the buttons
 - `Snowfall.astro` for the snow falling behind the hero
 
+## Final call to action parts
+
+`FinalCallToAction.astro` holds the dark card, its stars, the copy, the price, the buy button, and the floating pages. The rest lives in `src/sections/final-call-to-action`:
+
+- `FinalFlow.astro` for the three steps from buying to painting
+- `FinalShare.astro` for the WhatsApp and copy link buttons, with the share script
+
+## Game list parts
+
+`GameDrawings.astro` holds the level filter and the grid of drawings. `src/sections/game-drawings/GameDrawingsHeading.astro` holds the title, the intro, and the link that downloads the numbered book.
+
+## Game painting parts
+
+`GamePainting.astro` holds the stage, the card behind the sheet, the mode switch, the drawing title, and the panel. It sets `--game-unready-visibility` until the drawing is ready and `--game-coach-visibility` in fullscreen, so the parts inside hide without reaching into them. The rest lives in `src/sections/game-painting`:
+
+- `GameBackButton.astro` for the button back to the list
+- `GameCoach.astro` for the line that says which number to paint, with the swatch it shows
+- `GameDialogs.astro` for the dialogs that close a finished drawing and confirm a restart
+- `GameEffects.astro` for the ripple of a tap and the confetti of a finished drawing
+- `GamePalette.astro` for the numbered and free swatches, the eraser, and the swatch tooltip
+- `GameSheet.astro` for the paint, peek, ink, and number layers of the sheet
+- `GameToolbar.astro` for the zoom, fullscreen, peek, and restart buttons
+
+## Offer parts
+
+`Offer.astro` holds the heading and the two columns. The rest lives in `src/sections/offer`:
+
+- `OfferGallery.astro` for the book pages with their thumbnails, and the gallery script
+- `OfferPriceCard.astro` for the price, what the book includes, the countdown, and the buy button
+
 ## Scripts
 
 Each script in `src/scripts` handles one feature and is named after it, such as `faq.ts` or `loop-video.ts`. `elements.ts` holds the helpers they share.

@@ -1,0 +1,146 @@
+---
+import Button from '#components/Button.astro';
+import Dialog from '#components/Dialog.astro';
+import LevelStars from '#components/LevelStars.astro';
+import { ButtonTone } from '#source/button-tone';
+import { copy } from '#source/copy';
+import { DialogSize } from '#source/dialog-size';
+import { DrawingLevel } from '#source/game-drawings';
+import { IconSize } from '#source/icons';
+---
+<Dialog
+  aria-labelledby="game-done-title"
+  part="game-done"
+  size={DialogSize.MEDIUM}
+>
+  <div aria-hidden="true" class="game-dialogs-done-art">
+    <canvas
+      class="game-dialogs-done-image"
+      data-part="game-done-image"
+      height="600"
+      width="960"
+    ></canvas>
+  </div>
+  <div class="game-dialogs-body">
+    <p class="game-dialogs-done-heading">
+      <span class="game-dialogs-done-name" data-part="game-done-name"></span>
+      <span
+        class="game-dialogs-done-level"
+        data-level={DrawingLevel.SIMPLE}
+        data-part="game-done-level"
+      >
+        <span class="game-dialogs-done-level-simple">
+          <LevelStars level={DrawingLevel.SIMPLE} size={IconSize.MEDIUM} />
+        </span>
+        <span class="game-dialogs-done-level-detailed">
+          <LevelStars level={DrawingLevel.DETAILED} size={IconSize.MEDIUM} />
+        </span>
+      </span>
+    </p>
+    <h2 class="game-dialogs-title" id="game-done-title">
+      {copy.text.gameDoneTitle}
+    </h2>
+    <p class="game-dialogs-text" data-part="game-done-summary"></p>
+    <div class="game-dialogs-actions">
+      <Button part="game-done-view" tone={ButtonTone.SECONDARY}>
+        {copy.text.gameDoneView}
+      </Button>
+      <Button part="game-done-next" tone={ButtonTone.PRIMARY}>
+        {copy.text.gameDoneNext}
+      </Button>
+    </div>
+  </div>
+</Dialog>
+<Dialog
+  aria-labelledby="game-restart-title"
+  part="game-restart"
+  size={DialogSize.MEDIUM}
+>
+  <div class="game-dialogs-body">
+    <h2 class="game-dialogs-title" id="game-restart-title">
+      {copy.text.gameRestartTitle}
+    </h2>
+    <p class="game-dialogs-text">{copy.text.gameRestartText}</p>
+    <div class="game-dialogs-actions">
+      <Button part="game-restart-cancel" tone={ButtonTone.SECONDARY}>
+        {copy.text.gameRestartCancel}
+      </Button>
+      <Button part="game-restart-confirm" tone={ButtonTone.DANGER}>
+        {copy.text.gameRestartConfirm}
+      </Button>
+    </div>
+  </div>
+</Dialog>
+<style>
+  .game-dialogs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    padding-top: 0.75rem;
+  }
+
+  .game-dialogs-body {
+    display: grid;
+    gap: 0.75rem;
+
+    @media (--phone-screen) {
+      padding: 1.5rem 1.5rem 1.25rem;
+    }
+
+    @media (--tablet-screen) {
+      padding: 2rem 2rem 1.5rem;
+    }
+  }
+
+  .game-dialogs-done-art {
+    background-color: var(--sample-paper-background);
+    box-shadow: inset 0 -0.0625rem 0 var(--line);
+    position: relative;
+  }
+
+  .game-dialogs-done-heading {
+    align-items: center;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .game-dialogs-done-image {
+    aspect-ratio: 8 / 5;
+    display: block;
+    width: 100%;
+  }
+
+  .game-dialogs-done-level:not([data-level='detailed'])
+    .game-dialogs-done-level-detailed,
+  .game-dialogs-done-level[data-level='detailed']
+    .game-dialogs-done-level-simple {
+    display: none;
+  }
+
+  .game-dialogs-done-name {
+    color: var(--cranberry-ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.125rem;
+    text-transform: uppercase;
+  }
+
+  .game-dialogs-text {
+    color: var(--text-soft);
+  }
+
+  .game-dialogs-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    line-height: 1.15;
+
+    @media (--phone-screen) {
+      font-size: 1.75rem;
+    }
+
+    @media (--tablet-screen) {
+      font-size: 2rem;
+    }
+  }
+</style>

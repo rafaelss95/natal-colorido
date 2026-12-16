@@ -49,19 +49,6 @@ Remove the row in the same change that turns the rule back on.
 
 <!-- /sort:lint-exceptions -->
 
-## Long components
-
-`npm run check:source` keeps every Astro component at 400 lines or fewer. The components below are still over the limit and wait to be split. Remove a line in the same change that brings its component under the limit. The check fails when a listed component already fits.
-
-<!-- sort:long-components -->
-
-- `src/sections/FinalCallToAction.astro`
-- `src/sections/GameDrawings.astro`
-- `src/sections/GamePainting.astro`
-- `src/sections/Offer.astro`
-
-<!-- /sort:long-components -->
-
 ## Stylelint
 
 `.stylelintrc.json` turns off or narrows these rules from the standard configuration.
