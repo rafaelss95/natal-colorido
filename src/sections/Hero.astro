@@ -131,7 +131,10 @@ const checkoutLocation = CheckoutLocation.HERO;
           <div class="hero-cover">
             <EbookCover />
           </div>
-          <span class="hero-pair-label hero-product-label">
+          <span
+            class="hero-pair-label hero-product-label"
+            data-part="hero-pair-label"
+          >
             <PrinterIcon size={IconSize.SMALL} />
             {heroBookLabel(gameDrawings.length)}
           </span>
@@ -152,7 +155,10 @@ const checkoutLocation = CheckoutLocation.HERO;
               />
             </span>
           </span>
-          <span class="hero-pair-label hero-product-label">
+          <span
+            class="hero-pair-label hero-product-label"
+            data-part="hero-pair-label"
+          >
             <PointerIcon size={IconSize.SMALL} />
             {copy.text.heroGameLabel}
           </span>
@@ -303,7 +309,7 @@ const checkoutLocation = CheckoutLocation.HERO;
     }
 
     @media (--desktop-screen) {
-      align-items: center;
+      align-items: end;
       gap: 4rem;
       grid-template-columns: 1.1fr 0.9fr;
       padding-bottom: 5rem;
@@ -374,6 +380,10 @@ const checkoutLocation = CheckoutLocation.HERO;
   }
 
   .hero-pair-label {
+    @media (--desktop-screen) {
+      min-height: 3.25rem;
+    }
+
     @media (--phone-screen) {
       display: none;
     }
@@ -451,8 +461,9 @@ const checkoutLocation = CheckoutLocation.HERO;
 
     @media (--tablet-screen) {
       align-items: center;
-      font-size: 0.9375rem;
+      font-size: clamp(0.625rem, 0.9vw, 0.8125rem);
       justify-content: center;
+      white-space: nowrap;
     }
   }
 
@@ -737,6 +748,10 @@ const checkoutLocation = CheckoutLocation.HERO;
     margin-inline: auto;
     position: relative;
     width: 100%;
+
+    @media (--desktop-screen) {
+      padding-bottom: calc(1.25rem + 0.8125rem * 1.4);
+    }
 
     @media (--tablet-screen) and (--below-desktop-screen) {
       max-width: 36rem;
