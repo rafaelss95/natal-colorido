@@ -1,13 +1,14 @@
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
 import {
   PIXEL_PREVIEW_PORT_NUMBER,
-  pixelPreviewFolder,
-  pixelTestIdentifier,
+  PIXEL_PREVIEW_FOLDER,
+  PIXEL_TEST_IDENTIFIER,
 } from '#tests/browser/pixel-preview';
 
 const CONTINUOUS_INTEGRATION_RETRY_COUNT = 2;
 const PIXEL_PREVIEW_TIMEOUT_IN_MILLISECONDS = 180_000;
 const PREVIEW_PORT_NUMBER = 4321;
+const iphoneTestPattern = /checkout-click-iphone\.spec\.ts/u;
 const isContinuousIntegration = process.env.CI != null;
 
 export default defineConfig({
@@ -23,10 +24,16 @@ export default defineConfig({
   forbidOnly: true,
   fullyParallel: true,
   projects: [
-    { name: 'desktop', use: { deviceScaleFactor: 1, viewport: { height: 900, width: 1440 } } },
+    {
+      name: 'desktop',
+      testIgnore: iphoneTestPattern,
+      use: { deviceScaleFactor: 1, viewport: { height: 900, width: 1440 } },
+    },
+    { name: 'iphone', testMatch: iphoneTestPattern, use: { ...devices['iPhone 15'] } },
     {
       grepInvert: /dark theme/u,
       name: 'phone',
+      testIgnore: iphoneTestPattern,
       use: {
         deviceScaleFactor: 1,
         hasTouch: true,
@@ -37,6 +44,7 @@ export default defineConfig({
     {
       grepInvert: /dark theme|on its side/u,
       name: 'tablet',
+      testIgnore: iphoneTestPattern,
       use: {
         deviceScaleFactor: 1,
         hasTouch: true,
@@ -61,10 +69,10 @@ export default defineConfig({
       reuseExistingServer: !isContinuousIntegration,
     },
     {
-      command: `npm run build -- --outDir ${pixelPreviewFolder} && npm run preview -- --ignore-lock --outDir ${pixelPreviewFolder} --port ${String(PIXEL_PREVIEW_PORT_NUMBER)}`,
+      command: `npm run build -- --outDir ${PIXEL_PREVIEW_FOLDER} && npm run preview -- --ignore-lock --outDir ${PIXEL_PREVIEW_FOLDER} --port ${String(PIXEL_PREVIEW_PORT_NUMBER)}`,
       env: {
         META_PIXEL_ENABLED: 'on',
-        META_PIXEL_ID: pixelTestIdentifier,
+        META_PIXEL_ID: PIXEL_TEST_IDENTIFIER,
         WORKERS_CI_BRANCH: 'main',
       },
       port: PIXEL_PREVIEW_PORT_NUMBER,

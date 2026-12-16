@@ -1,6 +1,6 @@
 import type { CheckoutClickProperties } from '#source/checkout-click';
 import { checkoutClickProperties } from '#source/checkout-click';
-import { otherCheckoutLocation } from '#source/checkout-location';
+import { OTHER_CHECKOUT_LOCATION } from '#source/checkout-location';
 
 const MIDDLE_BUTTON_NUMBER = 1;
 
@@ -12,7 +12,7 @@ export function listenToCheckoutClicks(capture: CheckoutClickCapture): void {
     }
     const location =
       link.closest<HTMLElement>('[data-checkout-location]')?.dataset.checkoutLocation ??
-      otherCheckoutLocation;
+      OTHER_CHECKOUT_LOCATION;
     capture(checkoutClickProperties(link.href, location));
   };
   document.addEventListener('click', record, { capture: true });

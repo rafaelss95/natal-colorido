@@ -1,0 +1,157 @@
+---
+import BuyButton from '#components/BuyButton.astro';
+import DiscountSeal from '#components/DiscountSeal.astro';
+import GiftLink from '#components/GiftLink.astro';
+import OfferCountdown from '#components/OfferCountdown.astro';
+import Price from '#components/Price.astro';
+import PricePerPage from '#components/PricePerPage.astro';
+import TrustNotes from '#components/TrustNotes.astro';
+import OfferIncluded from '#sections/offer/OfferIncluded.astro';
+import { ButtonVariant } from '#source/button-variant';
+import { ButtonWidth } from '#source/button-width';
+import { BuyButtonEffect } from '#source/buy-button-effect';
+import { BuyButtonPlacement } from '#source/buy-button-placement';
+import { copy } from '#source/copy';
+import { PricePlacement } from '#source/price-placement';
+---
+<div class="hover-lift offer-price-card reveal" data-part="price-card">
+  <div class="offer-price-card-body">
+    <h3 class="offer-price-card-title">{copy.text.offerSubtitle}</h3>
+    <div class="offer-price-card-main">
+      <div>
+        <div class="offer-price-card-line">
+          <Price placement={PricePlacement.OFFER} />
+          <PricePerPage />
+        </div>
+        <DiscountSeal />
+      </div>
+    </div>
+    <OfferIncluded />
+  </div>
+  <div class="offer-price-card-buy-zone">
+    <div class="offer-price-card-buy-block">
+      <OfferCountdown />
+      <TrustNotes />
+      <GiftLink />
+    </div>
+    <BuyButton
+      effect={BuyButtonEffect.SHINE}
+      placement={BuyButtonPlacement.CARD_EDGE}
+      variant={ButtonVariant.FULL}
+      width={ButtonWidth.FULL}
+    />
+  </div>
+</div>
+<style>
+  .offer-price-card {
+    --buy-flush-radius: 1.5rem;
+    --card-shadow: 0 0 0 0.0625rem var(--line);
+    --discount-seal-inset: var(--offer-pad);
+    background-color: var(--card-background);
+    border-radius: var(--buy-flush-radius);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+
+    @media (--below-desktop-screen) {
+      gap: 1.125rem;
+    }
+
+    @media (--desktop-screen) {
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: 0.75rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: 1.125rem;
+    }
+  }
+
+  .offer-price-card-body {
+    display: flex;
+    flex-direction: column;
+    padding: var(--offer-pad) var(--offer-pad) 0;
+
+    @media (--below-desktop-screen) {
+      gap: 1.125rem;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: 0.75rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: 1.125rem;
+    }
+  }
+
+  .offer-price-card-buy-block {
+    display: flex;
+    flex-direction: column;
+    padding-inline: var(--offer-pad);
+
+    @media (--below-desktop-screen) {
+      gap: 0.75rem;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: 0.5rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: 0.75rem;
+    }
+  }
+
+  .offer-price-card-buy-zone {
+    display: flex;
+    flex-direction: column;
+
+    @media (--below-desktop-screen) {
+      gap: 1.125rem;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: 0.75rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: 1.125rem;
+    }
+  }
+
+  .offer-price-card-line {
+    align-items: baseline;
+    column-gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    padding-right: 3rem;
+  }
+
+  .offer-price-card-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .offer-price-card-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+
+    @media (--phone-screen) {
+      padding-right: 5.5rem;
+    }
+
+    @media (--tablet-screen) {
+      padding-right: 6rem;
+    }
+  }
+</style>

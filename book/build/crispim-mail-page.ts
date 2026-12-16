@@ -3,9 +3,9 @@ import { logoHtml } from '#build/logo';
 import { bookCopy } from '#source/copy';
 
 const nameLabels = [bookCopy.text.crispimMailTo, bookCopy.text.crispimMailFrom] as const;
-const signatureSwashSvg =
+const SIGNATURE_SWASH_SVG =
   '<svg class="signature-swash" viewBox="0 0 160 20" xmlns="http://www.w3.org/2000/svg"><path d="M6 14 C 40 4, 70 20, 104 10 S 148 4, 154 8"/></svg>';
-export const writingBlankHtml = '<span class="writing-blank"></span>';
+export const WRITING_BLANK_HTML = '<span class="writing-blank"></span>';
 
 export function cutFrameHtml(content: string): string {
   return `<div class="cut-frame">${content}</div>`;
@@ -37,13 +37,13 @@ export function pageGroups<T>(
 }
 
 export function promptHtml(label: string, extraLineCount: number): string {
-  return `<div class="prompt"><p class="prompt-first"><span class="prompt-label">${escapeHtml(label)}</span>${writingBlankHtml}</p>${writingLinesHtml(extraLineCount)}</div>`;
+  return `<div class="prompt"><p class="prompt-first"><span class="prompt-label">${escapeHtml(label)}</span>${WRITING_BLANK_HTML}</p>${writingLinesHtml(extraLineCount)}</div>`;
 }
 
 export function signatureHtml(): string {
   const crispimNameHtml = escapeHtml(bookCopy.text.bookCharacterCrispimName);
   const crispimRoleHtml = escapeHtml(bookCopy.text.bookCharacterCrispimRole);
-  return `<div class="signature"><p class="signature-name">${crispimNameHtml}</p>${signatureSwashSvg}<p class="signature-role">${crispimRoleHtml}</p></div>`;
+  return `<div class="signature"><p class="signature-name">${crispimNameHtml}</p>${SIGNATURE_SWASH_SVG}<p class="signature-role">${crispimRoleHtml}</p></div>`;
 }
 
 export function writingLinesHtml(lineCount: number): string {

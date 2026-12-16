@@ -1,16 +1,16 @@
-import { otherCheckoutLocation } from '#source/checkout-location';
+import { OTHER_CHECKOUT_LOCATION } from '#source/checkout-location';
 import {
   CookieChoice,
-  cookieAcceptedEventName,
-  cookieChoiceStorageKey,
+  COOKIE_ACCEPTED_EVENT_NAME,
+  COOKIE_CHOICE_STORAGE_KEY,
 } from '#source/cookie-consent';
 import { copy } from '#source/copy';
 import { PricePhase } from '#source/offer-calendar';
 import { prices } from '#source/prices';
 
 const CENTS_PER_REAL_COUNT = 100;
-const metaPixelEnabledValue = 'on';
-const pixelLibraryAddress = 'https://connect.facebook.net/en_US/fbevents.js';
+const META_PIXEL_ENABLED_VALUE = 'on';
+const PIXEL_LIBRARY_ADDRESS = 'https://connect.facebook.net/en_US/fbevents.js';
 const pixelStartCommand = ['in', 'it'].join('');
 const productDetails = {
   content_ids: ['natal-colorido'],
@@ -18,12 +18,12 @@ const productDetails = {
   content_type: 'product',
   currency: 'BRL',
 } as const;
-const sectionSeenMargin = '0px 0px -50% 0px';
-export const metaPixelEventHost = 'https://www.facebook.com';
-export const metaPixelScriptHost = 'https://connect.facebook.net';
+const SECTION_SEEN_MARGIN = '0px 0px -50% 0px';
+export const META_PIXEL_EVENT_HOST = 'https://www.facebook.com';
+export const META_PIXEL_SCRIPT_HOST = 'https://connect.facebook.net';
 
 export function isMetaPixelEnabled(flag: string | null): boolean {
-  return flag === metaPixelEnabledValue;
+  return flag === META_PIXEL_ENABLED_VALUE;
 }
 
 export function metaPixelEnvironmentFrom(
@@ -44,11 +44,11 @@ export function metaPixelIdentifier(value: string | null): string | null {
 
 export function metaPixelScript(pixelIdentifier: string): string {
   const acceptedChoice = JSON.stringify(CookieChoice.ACCEPTED);
-  const acceptedEvent = JSON.stringify(cookieAcceptedEventName);
+  const acceptedEvent = JSON.stringify(COOKIE_ACCEPTED_EVENT_NAME);
   const identifier = JSON.stringify(pixelIdentifier);
-  const libraryAddress = JSON.stringify(pixelLibraryAddress);
+  const libraryAddress = JSON.stringify(PIXEL_LIBRARY_ADDRESS);
   const startCommand = JSON.stringify(pixelStartCommand);
-  const storageKey = JSON.stringify(cookieChoiceStorageKey);
+  const storageKey = JSON.stringify(COOKIE_CHOICE_STORAGE_KEY);
   const snippet = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',${libraryAddress});fbq(${startCommand},${identifier});fbq('track','PageView');`;
   return `(() => {
 ${storeEventsScript()}
@@ -76,11 +76,11 @@ ${storeEventsScript()}
 
 function storeEventsScript(): string {
   const offerValue = String(prices.offerInCents / CENTS_PER_REAL_COUNT);
-  const other = JSON.stringify(otherCheckoutLocation);
+  const other = JSON.stringify(OTHER_CHECKOUT_LOCATION);
   const product = JSON.stringify(productDetails);
   const regularPhase = JSON.stringify(PricePhase.REGULAR);
   const regularValue = String(prices.regularInCents / CENTS_PER_REAL_COUNT);
-  const seenMargin = JSON.stringify(sectionSeenMargin);
+  const seenMargin = JSON.stringify(SECTION_SEEN_MARGIN);
   return `  const product = ${product};
   const storeElement = () => document.querySelector('[data-price-phase]');
   const value = () => (storeElement()?.dataset.pricePhase === ${regularPhase} ? ${regularValue} : ${offerValue});

@@ -22,24 +22,24 @@ const regions = [
   { label: null, number: 1 },
   { label, number: 0 },
 ] as const;
-const colorIndex = 4;
-const secondRegion = 2;
-const unlabeledRegion = 3;
-const unnumberedRegion = 4;
+const COLOR_INDEX = 4;
+const SECOND_REGION = 2;
+const UNLABELED_REGION = 3;
+const UNNUMBERED_REGION = 4;
 const emptyProgress: SavedProgress = { freeColors: [], numberColors: [], paintedRatio: 0 };
 const progressBook: Partial<Record<string, SavedProgress>> = {};
 const missingProgress = progressBook.missing;
 
 test('covered parts count only the numbered parts that hold a color', () => {
   expect(coveredRatio(regions, new Map())).toBe(0);
-  expect(coveredRatio(regions, new Map([[1, colorIndex]]))).toBe(HALF_RATIO);
+  expect(coveredRatio(regions, new Map([[1, COLOR_INDEX]]))).toBe(HALF_RATIO);
   expect(
     coveredRatio(
       regions,
       new Map([
-        [1, colorIndex],
-        [unlabeledRegion, colorIndex],
-        [unnumberedRegion, colorIndex],
+        [1, COLOR_INDEX],
+        [UNLABELED_REGION, COLOR_INDEX],
+        [UNNUMBERED_REGION, COLOR_INDEX],
       ]),
     ),
   ).toBe(HALF_RATIO);
@@ -47,8 +47,8 @@ test('covered parts count only the numbered parts that hold a color', () => {
     coveredRatio(
       regions,
       new Map([
-        [1, colorIndex],
-        [secondRegion, ERASER_INDEX],
+        [1, COLOR_INDEX],
+        [SECOND_REGION, ERASER_INDEX],
       ]),
     ),
   ).toBe(HALF_RATIO);
@@ -56,8 +56,8 @@ test('covered parts count only the numbered parts that hold a color', () => {
     coveredRatio(
       regions,
       new Map([
-        [1, colorIndex],
-        [secondRegion, 0],
+        [1, COLOR_INDEX],
+        [SECOND_REGION, 0],
       ]),
     ),
   ).toBe(1);
@@ -68,19 +68,19 @@ test('a drawing reopens in the mode it was last painted in', () => {
   expect(savedMode(missingProgress)).toBe(PaintMode.BY_NUMBER);
   expect(savedMode({ ...emptyProgress, lastMode: PaintMode.FREE })).toBe(PaintMode.FREE);
   expect(
-    savedMode({ ...emptyProgress, freeColors: [[1, colorIndex]], lastMode: PaintMode.BY_NUMBER }),
+    savedMode({ ...emptyProgress, freeColors: [[1, COLOR_INDEX]], lastMode: PaintMode.BY_NUMBER }),
   ).toBe(PaintMode.BY_NUMBER);
 });
 
 test('an older save without a mode reopens in free mode only when only free mode holds paint', () => {
-  expect(savedMode({ ...emptyProgress, freeColors: [[1, colorIndex]] })).toBe(PaintMode.FREE);
+  expect(savedMode({ ...emptyProgress, freeColors: [[1, COLOR_INDEX]] })).toBe(PaintMode.FREE);
   expect(savedMode({ ...emptyProgress, freeColors: [[1, ERASER_INDEX]] })).toBe(
     PaintMode.BY_NUMBER,
   );
   expect(
     savedMode({
-      freeColors: [[1, colorIndex]],
-      numberColors: [[secondRegion, 1]],
+      freeColors: [[1, COLOR_INDEX]],
+      numberColors: [[SECOND_REGION, 1]],
       paintedRatio: HALF_RATIO,
     }),
   ).toBe(PaintMode.BY_NUMBER);

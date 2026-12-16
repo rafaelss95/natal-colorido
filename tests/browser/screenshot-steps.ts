@@ -6,7 +6,7 @@ import { GAME_PATH } from '#source/game-drawings';
 
 const SCREENSHOT_DAY = new Date('2026-12-15T12:00:00-03:00');
 const SCREENSHOT_DAY_START = new Date('2026-12-15T11:59:59-03:00');
-const SECTION_NAME_PATTERN = /^[a-z]+(?:-[a-z]+)*$/u;
+const sectionNamePattern = /^[a-z]+(?:-[a-z]+)*$/u;
 
 async function settleAnimations(page: Page): Promise<void> {
   await page.evaluate(() =>
@@ -94,7 +94,7 @@ export async function compareSections(
   for (let index = 0; index < sectionCount; index += 1) {
     const section = sections.nth(index);
     const name = String(await section.getAttribute('data-part'));
-    expect(name).toMatch(SECTION_NAME_PATTERN);
+    expect(name).toMatch(sectionNamePattern);
     await section.evaluate((element) => {
       element.scrollIntoView({ behavior: 'instant', block: 'start' });
       const scrollRoot = element.closest('[data-part="scroll-root"]');

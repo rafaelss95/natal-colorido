@@ -8,8 +8,8 @@ const LABEL_FRACTION_DIGIT_COUNT = 1;
 const colorNameMembers = new Map(
   Object.entries(ColorName).map(([member, value]) => [value, member] as const),
 );
-const dataDeclaration = 'export const drawingData = ';
-const dataTypeCheck = ' satisfies DrawingData;';
+const DATA_DECLARATION = 'export const drawingData = ';
+const DATA_TYPE_CHECK = ' satisfies DrawingData;';
 const moduleImports = [
   "import type { DrawingData } from '#source/drawing-data';",
   "import { ColorName } from '#source/color-name';",
@@ -26,8 +26,8 @@ export function gameDataModule({ palette, regions, size }: DrawingAnalysis): str
     regions: regions.map(({ label, number }) => ({ label: labelValue(label), number })),
     width: size.width,
   };
-  const dataText = formatTypeScriptValue(data, dataDeclaration.length + dataTypeCheck.length);
-  return [...moduleImports, '', `${dataDeclaration}${dataText}${dataTypeCheck}`, ''].join('\n');
+  const dataText = formatTypeScriptValue(data, DATA_DECLARATION.length + DATA_TYPE_CHECK.length);
+  return [...moduleImports, '', `${DATA_DECLARATION}${dataText}${DATA_TYPE_CHECK}`, ''].join('\n');
 }
 
 function colorNameMember(name: ColorName): string {

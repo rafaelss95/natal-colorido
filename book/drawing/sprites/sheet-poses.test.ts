@@ -8,7 +8,7 @@ import { repositoryRoot } from '#tests/repository-root';
 const bookFolder = join(repositoryRoot(), 'book');
 const poseListFiles = ['drawing/sprites/sheet-poses.ts', 'drawing/sprites/sprite.ts'] as const;
 const sheetFolder = join(bookFolder, 'originals', 'sheet');
-const svgExtension = '.svg';
+const SVG_EXTENSION = '.svg';
 
 function codeTexts(): ReadonlyArray<string> {
   const texts: string[] = [];
@@ -29,10 +29,10 @@ function leftoverPoses(): ReadonlyArray<string> {
   const texts = codeTexts();
   const leftovers: string[] = [];
   for (const path of readdirSync(sheetFolder, { encoding: 'utf8', recursive: true })) {
-    if (!path.endsWith(svgExtension)) {
+    if (!path.endsWith(SVG_EXTENSION)) {
       continue;
     }
-    const pose = path.slice(0, -svgExtension.length);
+    const pose = path.slice(0, -SVG_EXTENSION.length);
     const references = poseReferences(pose);
     if (texts.some((text) => references.some((reference) => text.includes(reference)))) {
       continue;

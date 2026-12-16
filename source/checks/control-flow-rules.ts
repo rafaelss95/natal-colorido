@@ -1,7 +1,7 @@
 import typescript from 'typescript';
 import { isExit } from '#source/checks/syntax-tree';
 
-const minimumChainLength = 2;
+const MINIMUM_CHAIN_LENGTH = 2;
 
 export function controlFlowProblems(
   filePath: string,
@@ -61,7 +61,7 @@ function equalityChainName(
     current = current.elseStatement;
   }
   const [comparedValue = null] = names;
-  return names.length < minimumChainLength ? null : comparedValue;
+  return names.length < MINIMUM_CHAIN_LENGTH ? null : comparedValue;
 }
 
 function exclusiveIfProblems(
@@ -73,7 +73,7 @@ function exclusiveIfProblems(
   let runCount = 0;
   let compared = '';
   const flush = (): void => {
-    if (runCount >= minimumChainLength) {
+    if (runCount >= MINIMUM_CHAIN_LENGTH) {
       problems.push(`${filePath} compares ${compared} with separate if statements`);
     }
     runCount = 0;

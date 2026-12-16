@@ -1,27 +1,13 @@
 ---
-import Button from '#components/Button.astro';
-import Dialog from '#components/Dialog.astro';
-import IconButton from '#components/IconButton.astro';
-import ArrowLeftIcon from '#components/icons/ArrowLeftIcon.astro';
-import CheckIcon from '#components/icons/CheckIcon.astro';
-import EraserIcon from '#components/icons/EraserIcon.astro';
-import EyeIcon from '#components/icons/EyeIcon.astro';
-import MaximizeIcon from '#components/icons/MaximizeIcon.astro';
-import MinimizeIcon from '#components/icons/MinimizeIcon.astro';
-import RotateCcwIcon from '#components/icons/RotateCcwIcon.astro';
-import ShrinkIcon from '#components/icons/ShrinkIcon.astro';
-import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
-import ZoomOutIcon from '#components/icons/ZoomOutIcon.astro';
-import LevelStars from '#components/LevelStars.astro';
 import SegmentedControl from '#components/SegmentedControl.astro';
-import TestingOnly from '#components/TestingOnly.astro';
-import { ButtonTone } from '#source/button-tone';
-import { ColorName, colorNameText } from '#source/color-name';
+import GameBackButton from '#sections/game-painting/GameBackButton.astro';
+import GameCoach from '#sections/game-painting/GameCoach.astro';
+import GameDone from '#sections/game-painting/GameDone.astro';
+import GamePalette from '#sections/game-painting/GamePalette.astro';
+import GameRestart from '#sections/game-painting/GameRestart.astro';
+import GameSheet from '#sections/game-painting/GameSheet.astro';
+import GameToolbar from '#sections/game-painting/GameToolbar.astro';
 import { copy } from '#source/copy';
-import { DialogSize } from '#source/dialog-size';
-import { DrawingLevel } from '#source/game-drawings';
-import { IconButtonVariant } from '#source/icon-button-variant';
-import { IconSize } from '#source/icons';
 import { PaintMode } from '#source/paint-progress';
 import {
   SegmentedControlRole,
@@ -30,25 +16,6 @@ import {
 } from '#source/segmented-control';
 
 const { openTitle = null } = Astro.props;
-const freePaints = [
-  { color: ColorName.RED, savedNumber: 0 },
-  { color: ColorName.ORANGE, savedNumber: 1 },
-  { color: ColorName.LIGHT_YELLOW, savedNumber: 3 },
-  { color: ColorName.YELLOW, savedNumber: 2 },
-  { color: ColorName.LIGHT_GREEN, savedNumber: 4 },
-  { color: ColorName.GREEN, savedNumber: 5 },
-  { color: ColorName.DARK_GREEN, savedNumber: 6 },
-  { color: ColorName.LIGHT_BLUE, savedNumber: 7 },
-  { color: ColorName.BLUE, savedNumber: 8 },
-  { color: ColorName.NAVY, savedNumber: 9 },
-  { color: ColorName.PURPLE, savedNumber: 10 },
-  { color: ColorName.PINK, savedNumber: 11 },
-  { color: ColorName.PEACH, savedNumber: 14 },
-  { color: ColorName.BEIGE, savedNumber: 13 },
-  { color: ColorName.BROWN, savedNumber: 12 },
-  { color: ColorName.GRAY, savedNumber: 15 },
-  { color: ColorName.BLACK, savedNumber: 16 },
-] as const;
 
 type Props = { openTitle?: string | null };
 ---
@@ -61,47 +28,13 @@ type Props = { openTitle?: string | null };
   <div class="game-painting-stage" data-part="game-stage">
     <div aria-hidden="true" class="game-painting-card"></div>
     <div class="game-painting-sheet-frame">
-      <div class="game-painting-sheet" data-part="game-sheet">
-        <canvas
-          class="game-painting-sheet-layer"
-          data-part="game-paint"
-          height="900"
-          width="720"
-        ></canvas>
-        <canvas
-          class="game-painting-sheet-layer game-painting-sheet-peek"
-          data-part="game-peek"
-          height="900"
-          width="720"
-        ></canvas>
-        <canvas
-          class="game-painting-sheet-layer game-painting-sheet-ink"
-          data-part="game-ink"
-          height="1350"
-          width="1080"
-        ></canvas>
-        <svg
-          aria-hidden="true"
-          class="game-painting-sheet-layer game-painting-sheet-labels"
-          data-part="game-labels"
-          viewBox="0 0 720 900"
-        ></svg>
-      </div>
+      <GameSheet />
     </div>
     <p class="game-painting-stage-loading" data-part="game-loading">
       {copy.text.gameLoading}
     </p>
     <div class="game-painting-stage-bar">
-      <button
-        aria-label={copy.text.gameBackLabel}
-        class="game-painting-back tooltip"
-        data-part="game-back"
-        data-tooltip={copy.text.gameBackLabel}
-        type="button"
-      >
-        <ArrowLeftIcon size={IconSize.EXTRA_LARGE} />
-        <span class="game-painting-back-text">{copy.text.gameBackText}</span>
-      </button>
+      <GameBackButton />
       <div class="game-painting-modes">
         <SegmentedControl
           label={copy.text.gameModesLabel}
@@ -128,266 +61,16 @@ type Props = { openTitle?: string | null };
     <h2 class="game-painting-stage-title" data-part="game-title">
       {openTitle}
     </h2>
-    <p hidden id="game-zoom-fit-hint">
-      {copy.text.gameZoomFitHint}
-    </p>
-    <div class="game-painting-toolbar" data-part="game-toolbar">
-      <div class="game-painting-zoom">
-        <IconButton
-          aria-describedby="game-zoom-fit-hint"
-          isDisabled
-          label={copy.text.gameZoomOut}
-          part="game-zoom-out"
-          tooltip={copy.text.gameZoomFitHint}
-          variant={IconButtonVariant.TOOLBAR_TEXT}
-        >
-          <ZoomOutIcon size={IconSize.EXTRA_LARGE} />
-        </IconButton>
-        <IconButton
-          label={copy.text.gameZoomIn}
-          part="game-zoom-in"
-          variant={IconButtonVariant.TOOLBAR_TEXT}
-        >
-          <ZoomInIcon size={IconSize.EXTRA_LARGE} />
-        </IconButton>
-        <IconButton
-          aria-describedby="game-zoom-fit-hint"
-          isDisabled
-          label={copy.text.gameZoomFit}
-          part="game-zoom-fit"
-          tooltip={copy.text.gameZoomFitHint}
-          variant={IconButtonVariant.TOOLBAR_TEXT}
-        >
-          <ShrinkIcon size={IconSize.EXTRA_LARGE} />
-        </IconButton>
-        <IconButton
-          label={copy.text.gameFullscreenEnter}
-          part="game-fullscreen"
-          variant={IconButtonVariant.TOOLBAR_TEXT}
-        >
-          <MaximizeIcon size={IconSize.EXTRA_LARGE} />
-          <MinimizeIcon size={IconSize.EXTRA_LARGE} slot="toggled" />
-        </IconButton>
-      </div>
-      <div class="game-painting-tools">
-        <IconButton
-          aria-pressed="false"
-          label={copy.text.gamePeek}
-          part="game-peek-button"
-          variant={IconButtonVariant.TOOLBAR_PINE}
-        >
-          <EyeIcon size={IconSize.LARGE} />
-        </IconButton>
-        <IconButton
-          label={copy.text.gameRestart}
-          part="game-restart-open"
-          variant={IconButtonVariant.TOOLBAR_CRANBERRY}
-        >
-          <RotateCcwIcon size={IconSize.LARGE} />
-        </IconButton>
-        <TestingOnly>
-          <IconButton
-            label={copy.text.gameComplete}
-            part="game-complete"
-            variant={IconButtonVariant.TOOLBAR_PINE}
-          >
-            <CheckIcon size={IconSize.LARGE} />
-          </IconButton>
-        </TestingOnly>
-      </div>
-    </div>
+    <GameToolbar />
   </div>
   <div class="game-painting-panel" data-part="game-panel">
-    <p class="game-painting-coach" data-part="game-coach" role="status"></p>
-    <div class="game-painting-palette" data-part="game-palette">
-      <span
-        aria-hidden="true"
-        class="game-painting-swatch-tooltip"
-        data-part="game-swatch-tooltip"
-      ></span>
-      <div
-        class="game-painting-swatches"
-        data-part="game-number-swatches"
-      ></div>
-      <div class="game-painting-swatches" data-part="game-free-swatches" hidden>
-        <button
-          aria-label={copy.text.gameEraserLabel}
-          aria-pressed="false"
-          class="game-painting-swatch game-painting-swatch-eraser"
-          data-free="-1"
-          data-part="game-free-swatch"
-          type="button"
-        >
-          <span class="game-painting-swatch-dot">
-            <EraserIcon size={IconSize.EXTRA_LARGE} />
-          </span>
-        </button>
-        {freePaints.map(({ color, savedNumber }) => (
-          <button
-            aria-label={colorNameText(color)}
-            aria-pressed={savedNumber === 0}
-            class="game-painting-swatch"
-            data-free={String(savedNumber)}
-            data-paint={color}
-            data-part="game-free-swatch"
-            type="button"
-          >
-            <span class="game-painting-swatch-dot"></span>
-          </button>
-        ))}
-      </div>
-    </div>
+    <GameCoach />
+    <GamePalette />
   </div>
-  <template data-part="game-swatch-template">
-    <button
-      aria-pressed="false"
-      class="game-painting-swatch"
-      data-part="game-swatch"
-      type="button"
-    >
-      <span class="game-painting-swatch-dot">
-        <span class="game-painting-swatch-number"></span>
-      </span>
-    </button>
-  </template>
-  <template data-part="game-label-template">
-    <svg>
-      <text class="game-painting-sheet-label"></text>
-    </svg>
-  </template>
-  <template data-part="game-coach-swatch-template">
-    <span class="game-painting-coach-swatch">
-      <span class="game-painting-coach-swatch-number"></span>
-    </span>
-  </template>
-  <template data-part="game-ripple-template">
-    <span class="game-painting-ripple"></span>
-  </template>
-  <template data-part="game-confetti-template">
-    <span class="game-painting-confetti-piece"></span>
-  </template>
-  <Dialog
-    aria-labelledby="game-done-title"
-    part="game-done"
-    size={DialogSize.MEDIUM}
-  >
-    <div aria-hidden="true" class="game-painting-done-art">
-      <canvas
-        class="game-painting-done-image"
-        data-part="game-done-image"
-        height="600"
-        width="960"
-      ></canvas>
-    </div>
-    <div class="game-painting-dialog-body">
-      <p class="game-painting-done-heading">
-        <span class="game-painting-done-name" data-part="game-done-name"></span>
-        <span
-          class="game-painting-done-level"
-          data-level={DrawingLevel.SIMPLE}
-          data-part="game-done-level"
-        >
-          <span class="game-painting-done-level-simple">
-            <LevelStars level={DrawingLevel.SIMPLE} size={IconSize.MEDIUM} />
-          </span>
-          <span class="game-painting-done-level-detailed">
-            <LevelStars level={DrawingLevel.DETAILED} size={IconSize.MEDIUM} />
-          </span>
-        </span>
-      </p>
-      <h2 class="game-painting-dialog-title" id="game-done-title">
-        {copy.text.gameDoneTitle}
-      </h2>
-      <p class="game-painting-dialog-text" data-part="game-done-summary"></p>
-      <div class="game-painting-dialog-actions">
-        <Button part="game-done-view" tone={ButtonTone.SECONDARY}>
-          {copy.text.gameDoneView}
-        </Button>
-        <Button part="game-done-next" tone={ButtonTone.PRIMARY}>
-          {copy.text.gameDoneNext}
-        </Button>
-      </div>
-    </div>
-  </Dialog>
-  <Dialog
-    aria-labelledby="game-restart-title"
-    part="game-restart"
-    size={DialogSize.MEDIUM}
-  >
-    <div class="game-painting-dialog-body">
-      <h2 class="game-painting-dialog-title" id="game-restart-title">
-        {copy.text.gameRestartTitle}
-      </h2>
-      <p class="game-painting-dialog-text">{copy.text.gameRestartText}</p>
-      <div class="game-painting-dialog-actions">
-        <Button part="game-restart-cancel" tone={ButtonTone.SECONDARY}>
-          {copy.text.gameRestartCancel}
-        </Button>
-        <Button part="game-restart-confirm" tone={ButtonTone.DANGER}>
-          {copy.text.gameRestartConfirm}
-        </Button>
-      </div>
-    </div>
-  </Dialog>
+  <GameDone />
+  <GameRestart />
 </section>
 <style>
-  .game-painting-back {
-    align-items: center;
-    border-radius: 0.75rem;
-    box-shadow: 0 0 0 0.0625rem var(--line);
-    color: var(--pine-ink);
-    display: flex;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    gap: 0.375rem;
-    height: 2.5rem;
-    pointer-events: auto;
-    position: relative;
-    transition:
-      background-color 0.15s var(--ease-standard),
-      transform 0.15s var(--ease-standard);
-
-    @media (--phone-screen) {
-      padding-inline: 0.625rem;
-    }
-
-    @media (--tablet-screen) {
-      padding-inline: 0.875rem;
-    }
-  }
-
-  .game-painting-back-text {
-    @media (--side-layout) {
-      clip-path: inset(50%);
-      height: 0.0625rem;
-      overflow: hidden;
-      position: absolute;
-      white-space: nowrap;
-      width: 0.0625rem;
-    }
-  }
-
-  .game-painting-back::after {
-    @media (--card-layout) {
-      display: none;
-    }
-
-    @media (--stacked-layout) {
-      display: none;
-    }
-  }
-
-  .game-painting-back:active {
-    transform: translateY(0.1875rem);
-  }
-
-  .game-painting-back:hover:not(:active) {
-    @media (hover: hover) {
-      background-color: var(--hover-background);
-      transform: translateY(-0.125rem);
-    }
-  }
-
   .game-painting-card {
     background-color: var(--card-background);
     background-image: linear-gradient(var(--line), var(--line));
@@ -409,195 +92,9 @@ type Props = { openTitle?: string | null };
     );
   }
 
-  .game-painting-coach {
-    font-size: clamp(0.8125rem, 3.9vw, 0.9375rem);
-    font-weight: 600;
-    gap: 0.5rem;
-    line-height: 1.3;
-    min-height: 2.75rem;
-
-    @media (--rail-layout) {
-      align-items: center;
-      display: flex;
-      justify-content: center;
-      left: 0;
-      position: absolute;
-      text-align: center;
-      top: calc(0.625rem - var(--fit-top));
-      white-space: nowrap;
-      width: calc(var(--rail-width) + var(--fit-width));
-    }
-
-    @media (--stacked-layout) {
-      align-items: center;
-      background-color: var(--card-background);
-      border-top: 0.0625rem solid var(--line);
-      display: flex;
-      justify-content: center;
-      padding-top: 0.75rem;
-      text-align: center;
-      white-space: nowrap;
-    }
-  }
-
-  .game-painting-coach-swatch {
-    align-items: center;
-    background-color: var(--swatch-color);
-    border-radius: 624.9375rem;
-    display: inline-flex;
-    flex: none;
-    height: 1.625rem;
-    justify-content: center;
-    vertical-align: middle;
-    width: 1.625rem;
-  }
-
-  .game-painting-coach-swatch-number {
-    align-items: center;
-    background-color: var(--paper-white);
-    border-radius: 624.9375rem;
-    color: var(--base-text);
-    display: flex;
-    font-size: 0.75rem;
-    font-weight: 700;
-    height: 1.0625rem;
-    justify-content: center;
-    width: 1.0625rem;
-  }
-
-  .game-painting-coach[data-flash] {
-    color: var(--pine-ink);
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation: coach-pop 0.25s var(--ease-out);
-    }
-  }
-
-  .game-painting-confetti-piece {
-    background-color: var(--confetti-color);
-    border-radius: 0.125rem;
-    height: 0.875rem;
-    pointer-events: none;
-    position: fixed;
-    top: -1.25rem;
-    width: 0.5rem;
-    z-index: 50;
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation: fall 2.6s ease-in forwards;
-    }
-  }
-
-  .game-painting-dialog-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    justify-content: flex-end;
-    padding-top: 0.75rem;
-  }
-
-  .game-painting-dialog-body {
-    display: grid;
-    gap: 0.75rem;
-
-    @media (--phone-screen) {
-      padding: 1.5rem 1.5rem 1.25rem;
-    }
-
-    @media (--tablet-screen) {
-      padding: 2rem 2rem 1.5rem;
-    }
-  }
-
-  .game-painting-dialog-text {
-    color: var(--text-soft);
-  }
-
-  .game-painting-dialog-title {
-    color: var(--pine-ink);
-    font-family: var(--font-festive);
-    line-height: 1.15;
-
-    @media (--phone-screen) {
-      font-size: 1.75rem;
-    }
-
-    @media (--tablet-screen) {
-      font-size: 2rem;
-    }
-  }
-
-  .game-painting-done-art {
-    background-color: var(--sample-paper-background);
-    box-shadow: inset 0 -0.0625rem 0 var(--line);
-    position: relative;
-  }
-
-  .game-painting-done-heading {
-    align-items: center;
-    display: flex;
-    gap: 0.5rem;
-  }
-
-  .game-painting-done-image {
-    aspect-ratio: 8 / 5;
-    display: block;
-    width: 100%;
-  }
-
-  .game-painting-done-level:not([data-level='detailed'])
-    .game-painting-done-level-detailed,
-  .game-painting-done-level[data-level='detailed']
-    .game-painting-done-level-simple {
-    display: none;
-  }
-
-  .game-painting-done-name {
-    color: var(--cranberry-ink);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.125rem;
-    text-transform: uppercase;
-  }
-
   .game-painting-modes {
     flex: none;
     pointer-events: auto;
-  }
-
-  .game-painting-palette {
-    background-color: var(--card-background);
-    display: flex;
-    position: relative;
-
-    @media (--card-layout) {
-      border-bottom-left-radius: 1.125rem;
-    }
-
-    @media (--phone-screen) {
-      align-items: center;
-      gap: 0.375rem;
-      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
-      padding-inline: 1rem;
-      padding-top: 0.375rem;
-    }
-
-    @media (--rail-layout) {
-      border-right: 0.0625rem solid var(--line);
-      height: 100%;
-    }
-
-    @media (--side-layout) {
-      border-top-left-radius: 1.125rem;
-    }
-
-    @media (--tablet-screen) and (--stacked-layout) {
-      align-items: center;
-      gap: 0.75rem;
-      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
-      padding-inline: max(1.5rem, calc((100% - 69rem) / 2));
-      padding-top: 0.375rem;
-    }
   }
 
   .game-painting-panel {
@@ -611,30 +108,6 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .game-painting-ripple {
-    background-color: var(--swatch-color);
-    border-radius: 50%;
-    height: 4rem;
-    pointer-events: none;
-    position: absolute;
-    translate: -50% -50%;
-    width: 4rem;
-    z-index: 2;
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation: ripple 0.5s var(--ease-out) forwards;
-    }
-  }
-
-  .game-painting-sheet {
-    background-color: var(--paper-white);
-    left: 0;
-    overflow: hidden;
-    position: absolute;
-    top: 0;
-    transform-origin: 0 0;
-  }
-
   .game-painting-sheet-frame {
     height: var(--fit-height);
     left: var(--fit-left);
@@ -645,68 +118,6 @@ type Props = { openTitle?: string | null };
 
     @media (--card-layout) {
       border-bottom-right-radius: 1.125rem;
-    }
-  }
-
-  .game-painting-sheet-ink,
-  .game-painting-sheet-labels {
-    pointer-events: none;
-  }
-
-  .game-painting-sheet-label {
-    dominant-baseline: central;
-    font-family: var(--font-sans);
-    text-anchor: middle;
-    transition: opacity 0.25s var(--ease-standard);
-  }
-
-  .game-painting-sheet-label:not([data-current]) {
-    fill: var(--number-ink);
-    font-weight: 600;
-  }
-
-  .game-painting-sheet-label[data-current] {
-    fill: var(--base-text);
-    font-weight: 700;
-  }
-
-  .game-painting-sheet-label[data-painted] {
-    opacity: 0;
-  }
-
-  .game-painting-sheet-layer {
-    display: block;
-    height: 100%;
-    left: 0;
-    position: absolute;
-    top: 0;
-    width: 100%;
-  }
-
-  .game-painting-sheet-peek {
-    pointer-events: none;
-    transition: opacity 0.25s var(--ease-standard);
-  }
-
-  .game-painting-sheet:not([data-peeking]) .game-painting-sheet-peek {
-    opacity: 0;
-  }
-
-  .game-painting-sheet[data-gliding] {
-    transition: transform 0.3s var(--ease-out);
-  }
-
-  .game-painting-sheet[data-peeking] .game-painting-sheet-labels {
-    visibility: hidden;
-  }
-
-  .game-painting-sheet[data-peeking] .game-painting-sheet-peek {
-    opacity: 1;
-  }
-
-  .game-painting-sheet[data-refreshing] {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: refresh 0.35s var(--ease-standard);
     }
   }
 
@@ -810,260 +221,11 @@ type Props = { openTitle?: string | null };
     }
   }
 
-  .game-painting-swatch {
-    align-items: center;
-    border-radius: 624.9375rem;
-    display: flex;
-    flex: none;
-    position: relative;
-    scroll-snap-align: center;
-    transition:
-      background-color 0.15s var(--ease-standard),
-      opacity 0.3s var(--ease-standard),
-      transform 0.15s var(--ease-standard);
-
-    @media (--rail-layout) {
-      padding: 0.3125rem;
-    }
-  }
-
-  .game-painting-swatch-dot {
-    align-items: center;
-    background-color: var(--swatch-color);
-    border: 0.1875rem solid;
-    border-radius: 50%;
-    display: flex;
-    flex: none;
-    font-size: var(--swatch-font-size);
-    font-weight: 700;
-    justify-content: center;
-    transition: border-color 0.15s var(--ease-standard);
-
-    @media (--rail-layout) {
-      --swatch-font-size: calc(var(--swatch-dot-size, 2.625rem) * 0.36);
-      height: var(--swatch-dot-size, 2.625rem);
-      width: var(--swatch-dot-size, 2.625rem);
-    }
-
-    @media (--stacked-layout) {
-      --swatch-font-size: 1.0625rem;
-      height: 3.375rem;
-      width: 3.375rem;
-    }
-  }
-
-  .game-painting-swatch-eraser {
-    --swatch-color: var(--paper-white);
-  }
-
-  .game-painting-swatch-eraser .game-painting-swatch-dot {
-    box-shadow: 0 0 0 0.0625rem var(--swatch-ring);
-    color: var(--base-text);
-  }
-
-  .game-painting-swatch-number {
-    aspect-ratio: 1;
-    background-color: color-mix(in oklab, var(--paper-white) 88%, transparent);
-    border-radius: 624.9375rem;
-    color: var(--base-text);
-    display: grid;
-    line-height: 1;
-    min-width: 1.625rem;
-    padding-inline: 0.3125rem;
-    place-items: center;
-  }
-
-  .game-painting-swatch-tooltip {
-    border-radius: 0.5rem;
-    box-shadow:
-      0 0 0 0.0625rem color-mix(in oklab, currentcolor 30%, transparent),
-      0 0.5rem 1rem -0.5rem rgb(0 0 0 / 45%);
-    font-size: 0.75rem;
-    font-weight: 600;
-    left: var(--tooltip-center-x, 0);
-    line-height: 1.4;
-    padding: 0.3125rem 0.625rem;
-    pointer-events: none;
-    position: fixed;
-    top: var(--tooltip-bottom-y, 0);
-    transition: opacity 0.15s var(--ease-standard);
-    translate: -50% 0;
-    white-space: nowrap;
-    z-index: 5;
-  }
-
-  .game-painting-swatch-tooltip:not([data-backdrop='light']) {
-    background-color: var(--text);
-    color: var(--background);
-  }
-
-  .game-painting-swatch-tooltip:not([data-shown]) {
-    opacity: 0;
-  }
-
-  .game-painting-swatch-tooltip[data-backdrop='light'] {
-    background-color: var(--tooltip-on-light-background);
-    color: var(--tooltip-on-light-text);
-  }
-
-  .game-painting-swatch:not(.game-painting-swatch-eraser)
-    .game-painting-swatch-dot {
-    box-shadow:
-      0 0 0 0.0625rem var(--swatch-ring),
-      inset 0 0 0 0.09375rem rgb(0 0 0 / 18%);
-  }
-
-  .game-painting-swatch[aria-pressed='false'] .game-painting-swatch-dot {
-    border-color: transparent;
-  }
-
-  .game-painting-swatch[aria-pressed='false']:hover {
-    @media (--rail-layout) and (hover: hover) {
-      background-color: var(--hover-background);
-      transform: translateY(-0.125rem);
-    }
-
-    @media (--stacked-layout) and (hover: hover) {
-      transform: translateY(-0.125rem);
-    }
-  }
-
-  .game-painting-swatch[aria-pressed='true'] {
-    @media (--rail-layout) {
-      background-color: color-mix(
-        in oklab,
-        var(--swatch-color) 18%,
-        transparent
-      );
-    }
-
-    @media (--stacked-layout) {
-      transform: translateY(-0.25rem) scale(1.06);
-    }
-  }
-
-  .game-painting-swatch[aria-pressed='true'] .game-painting-swatch-dot {
-    --selected-ring: color-mix(in oklab, var(--swatch-color) 55%, var(--text));
-    border-color: var(--selected-ring);
-  }
-
-  .game-painting-swatch[data-done] {
-    opacity: 0.45;
-  }
-
-  .game-painting-swatch[data-done] .game-painting-swatch-number {
-    font-size: 0;
-  }
-
-  .game-painting-swatch[data-done] .game-painting-swatch-number::after {
-    content: '\2713';
-    font-size: var(--swatch-font-size);
-  }
-
-  .game-painting-swatch[data-just-done] {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: swatch-done 0.55s var(--ease-out);
-    }
-  }
-
-  .game-painting-swatches {
-    --tooltip-shown: 1;
-
-    @media (--rail-layout) {
-      display: grid;
-      gap: 0.125rem 0.25rem;
-      grid-auto-flow: column;
-      grid-template-rows: repeat(var(--swatch-row-count, 1), auto);
-      height: 100%;
-      overflow-y: auto;
-      padding: 0.625rem 0.5rem;
-      place-content: start center;
-      scrollbar-width: none;
-    }
-
-    @media (--stacked-layout) {
-      display: flex;
-      flex: 1;
-      gap: 0.625rem;
-      min-width: 0;
-      overflow-x: auto;
-      padding: 0.5rem 0.25rem 0.25rem;
-      scroll-snap-type: x proximity;
-      scrollbar-width: none;
-    }
-  }
-
-  .game-painting-swatches[data-entering]
-    .game-painting-swatch:not([data-just-done]) {
-    @media (prefers-reduced-motion: no-preference) {
-      --entry-delay: calc(var(--entry-index, 0) * 35ms);
-      animation: rise 0.4s var(--ease-out) var(--entry-delay) backwards;
-    }
-  }
-
-  .game-painting-toolbar {
-    display: flex;
-    position: absolute;
-    z-index: 4;
-
-    @media (--phone-screen) {
-      --toolbar-button-width: 2.75rem;
-    }
-
-    @media (--side-layout) {
-      --toolbar-button-height: 2.125rem;
-      border-left: 0.0625rem solid var(--line);
-      flex-direction: column;
-      gap: 0.25rem;
-      height: var(--fit-height);
-      left: calc(var(--fit-left) + var(--fit-width));
-      padding: 0.375rem 0.25rem;
-      top: var(--fit-top);
-    }
-
-    @media (--tablet-screen) {
-      --toolbar-button-width: 3rem;
-    }
-
-    @media (--top-toolbar-layout) {
-      --toolbar-button-height: 2.375rem;
-      align-items: center;
-      height: var(--toolbar-height);
-      justify-content: space-between;
-      left: calc(var(--fit-left) - var(--rail-width));
-      padding-inline: 0.5rem;
-      top: calc(var(--fit-top) - var(--toolbar-height));
-      width: calc(var(--rail-width) + var(--fit-width));
-    }
-  }
-
-  .game-painting-tools {
-    display: flex;
-    gap: 0.125rem;
-
-    @media (--side-layout) {
-      border-top: 0.0625rem solid var(--line);
-      flex-direction: column;
-      padding-top: 0.25rem;
-    }
-  }
-
-  .game-painting-zoom {
-    display: flex;
-    gap: 0.125rem;
-
-    @media (--side-layout) {
-      flex-direction: column;
-    }
-  }
-
   .game-painting:fullscreen {
     background-color: var(--background);
-  }
 
-  .game-painting:fullscreen .game-painting-coach {
     @media (--rail-layout) {
-      visibility: hidden;
+      --game-coach-visibility: hidden;
     }
   }
 
@@ -1081,14 +243,17 @@ type Props = { openTitle?: string | null };
     }
   }
 
+  .game-painting:not([data-ready]) {
+    --game-unready-visibility: hidden;
+  }
+
   .game-painting:not([data-ready])
     :is(
       .game-painting-card,
       .game-painting-modes,
       .game-painting-panel,
       .game-painting-sheet-frame,
-      .game-painting-stage-title,
-      .game-painting-toolbar
+      .game-painting-stage-title
     ) {
     visibility: hidden;
   }
@@ -1108,51 +273,6 @@ type Props = { openTitle?: string | null };
 
     @media (prefers-reduced-motion: no-preference) {
       animation: fade-in 0.3s var(--ease-standard);
-    }
-  }
-
-  @keyframes coach-pop {
-    from {
-      opacity: 0.3;
-      transform: scale(0.94);
-    }
-  }
-
-  @keyframes fall {
-    to {
-      rotate: 720deg;
-      translate: 0 var(--fall-distance);
-    }
-  }
-
-  @keyframes refresh {
-    from {
-      opacity: 0.35;
-    }
-  }
-
-  @keyframes ripple {
-    from {
-      opacity: 0.5;
-      scale: 0.15;
-    }
-
-    to {
-      opacity: 0;
-      scale: 1.5;
-    }
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(1rem);
-    }
-  }
-
-  @keyframes swatch-done {
-    40% {
-      scale: 1.2;
     }
   }
 </style>

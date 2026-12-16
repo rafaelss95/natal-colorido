@@ -2,11 +2,11 @@ const MAXIMUM_SCALE_DROP_NUMBER = 0.06;
 const PRESS_DEPTH_IN_PIXELS = 8;
 const PRESS_DURATION_IN_MILLISECONDS = 300;
 const PRESS_LOWEST_POINT_NUMBER = 0.35;
-const pressTargets = 'a[href], button, summary, [role="button"]';
+const PRESS_TARGETS = 'a[href], button, summary, [role="button"]';
 const reducedMotionPreference = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 
 function pressTarget(target: EventTarget | null): HTMLElement | null {
-  const element = target instanceof Element ? target.closest(pressTargets) : null;
+  const element = target instanceof Element ? target.closest(PRESS_TARGETS) : null;
   return element instanceof HTMLElement ? element : null;
 }
 

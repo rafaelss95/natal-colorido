@@ -1,9 +1,9 @@
-const exitOfferStorageKey = 'natal-colorido:exit-offer-drawings';
-const exitOfferStorageValue = 'seen';
+const EXIT_OFFER_STORAGE_KEY = 'natal-colorido:exit-offer-drawings';
+const EXIT_OFFER_STORAGE_VALUE = 'seen';
 
 export function hasSeenExitOffer(): boolean {
   try {
-    return localStorage.getItem(exitOfferStorageKey) === exitOfferStorageValue;
+    return localStorage.getItem(EXIT_OFFER_STORAGE_KEY) === EXIT_OFFER_STORAGE_VALUE;
   } catch {
     return false;
   }
@@ -11,7 +11,7 @@ export function hasSeenExitOffer(): boolean {
 
 export function saveExitOfferSeen(): boolean {
   try {
-    localStorage.setItem(exitOfferStorageKey, exitOfferStorageValue);
+    localStorage.setItem(EXIT_OFFER_STORAGE_KEY, EXIT_OFFER_STORAGE_VALUE);
     return true;
   } catch {
     return false;

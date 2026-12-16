@@ -5,7 +5,7 @@ enum Theme {
   LIGHT = 'light',
 }
 
-const themeStorageKey = 'natal-colorido:theme';
+const THEME_STORAGE_KEY = 'natal-colorido:theme';
 const store = requiredElement<HTMLElement>('[data-part="store"]');
 const themeToggle = requiredElement<HTMLButtonElement>('[data-part="theme-toggle"]');
 const themeIcons = requiredElement<HTMLElement>('[data-part="theme-toggle-icons"]');
@@ -29,7 +29,7 @@ themeToggle.addEventListener('click', () => {
   themeIcons.dataset.switching = '';
   applyTheme(next);
   try {
-    localStorage.setItem(themeStorageKey, next);
+    localStorage.setItem(THEME_STORAGE_KEY, next);
   } catch {
     themeToggle.dataset.themeUnsaved = '';
   }

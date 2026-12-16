@@ -43,12 +43,50 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 ## Hero parts
 
-`Hero.astro` holds the title, the copy, and the buttons. The rest lives in `src/sections/hero`:
+`Hero.astro` holds the title and the copy. The rest lives in `src/sections/hero`:
 
 - `DeviceFrame.astro` for the tablet frame around the game still, in the `--device-frame` color of each theme
+- `HeroBuy.astro` for the price, the two buttons, and the payment line
 - `HeroPrice.astro` for the price, the price per page, and the note under them
 - `ProductPair.astro` for the book and the game side by side with a plus between them. The compact variant sits in the phone copy, and the showcase variant fills the hero art from the tablet up, with the captions that line up with the buttons
 - `Snowfall.astro` for the snow falling behind the hero
+
+## Final call to action parts
+
+`FinalCallToAction.astro` holds the dark card, the copy, the price, the buy button, and the floating pages. The rest lives in `src/sections/final-call-to-action`:
+
+- `FinalFlow.astro` for the three steps from buying to painting
+- `FinalShare.astro` for the WhatsApp and copy link buttons, with the share script
+- `FinalStars.astro` for the stars and the glow behind the card
+
+## Game list parts
+
+`GameDrawings.astro` holds the level filter. The rest lives in `src/sections/game-drawings`:
+
+- `GameDrawingsGrid.astro` for the grid of drawings, with the badges, the progress bar, and the button that shows the other level
+- `GameDrawingsHeading.astro` for the title, the intro, and the link that downloads the numbered book
+
+## Game painting parts
+
+`GamePainting.astro` holds the stage, the card behind the sheet, the mode switch, the drawing title, and the panel. It sets `--game-unready-visibility` until the drawing is ready and `--game-coach-visibility` in fullscreen, so the parts inside hide without reaching into them. The rest lives in `src/sections/game-painting`:
+
+- `GameBackButton.astro` for the button back to the list
+- `GameCoach.astro` for the line that says which number to paint, with the swatch it shows
+- `GameDone.astro` for the dialog that shows a finished drawing, with its confetti
+- `GameMessage.astro` for the title, the text, and the buttons that both game dialogs share
+- `GamePalette.astro` for the numbered and free swatches and the eraser
+- `GameRestart.astro` for the dialog that confirms a restart
+- `GameSheet.astro` for the paint, peek, ink, and number layers of the sheet, and the ripple of a tap
+- `GameSwatchTooltip.astro` for the name of the color under the mouse
+- `GameToolbar.astro` for the zoom, fullscreen, peek, and restart buttons
+
+## Offer parts
+
+`Offer.astro` holds the heading and the two columns. The rest lives in `src/sections/offer`:
+
+- `OfferGallery.astro` for the book pages with their thumbnails, and the gallery script
+- `OfferIncluded.astro` for what the book includes, with a tag on each item
+- `OfferPriceCard.astro` for the price, the countdown, and the buy button
 
 ## Scripts
 

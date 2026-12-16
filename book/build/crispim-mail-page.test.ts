@@ -6,7 +6,7 @@ import {
   pageGroups,
   promptHtml,
   signatureHtml,
-  writingBlankHtml,
+  WRITING_BLANK_HTML,
   writingLinesHtml,
 } from '#build/crispim-mail-page';
 import { escapeHtml } from '#build/html-text';
@@ -48,7 +48,7 @@ test('splits items into pages and keeps the last page short', () => {
 test('follows a prompt with a blank on its line and with extra lines to write on', () => {
   const html = promptHtml('Eu gosto de <pintar>', EXTRA_LINE_COUNT);
   expect(html).toBe(
-    `<div class="prompt"><p class="prompt-first"><span class="prompt-label">Eu gosto de &lt;pintar&gt;</span>${writingBlankHtml}</p>${writingLinesHtml(EXTRA_LINE_COUNT)}</div>`,
+    `<div class="prompt"><p class="prompt-first"><span class="prompt-label">Eu gosto de &lt;pintar&gt;</span>${WRITING_BLANK_HTML}</p>${writingLinesHtml(EXTRA_LINE_COUNT)}</div>`,
   );
   expect(writingLinesHtml(EXTRA_LINE_COUNT).match(/class="writing-line"/gu)).toHaveLength(
     EXTRA_LINE_COUNT,

@@ -21,8 +21,8 @@ const ADVENT_NUMBER_INSET_IN_PIXELS = 26;
 const BONUS_PAGE_WIDTH_IN_PIXELS = 720;
 const COVER_STAR_INNER_RATIO = 0.42;
 const INDEX_PAGE_DRAWING_COUNT = 24;
-const bonusViewBox = '0 0 720 1018';
-export const drawingViewBox = '0 0 720 900';
+const BONUS_VIEW_BOX = '0 0 720 1018';
+export const DRAWING_VIEW_BOX = '0 0 720 900';
 const certificateTexts = [
   {
     className: 'overlay-certificate',
@@ -218,7 +218,7 @@ export function starShapesSvg(stars: ReadonlyArray<CoverStar>, className: string
 }
 
 function bonusSheet(artSource: string, texts: ReadonlyArray<string>): string {
-  return `<section class="sheet"><img alt="" class="full-art" src="${artSource}"><svg class="overlay" viewBox="${bonusViewBox}" xmlns="http://www.w3.org/2000/svg">${texts.join('')}</svg></section>`;
+  return `<section class="sheet"><img alt="" class="full-art" src="${artSource}"><svg class="overlay" viewBox="${BONUS_VIEW_BOX}" xmlns="http://www.w3.org/2000/svg">${texts.join('')}</svg></section>`;
 }
 
 function overlayText({ className, column, isCentered, row, text }: OverlayText): string {

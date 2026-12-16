@@ -8,8 +8,8 @@ enum MandalaColor {
   BACKDROP = '#dceffb',
 }
 
-const centerX = 360;
-const centerY = 450;
+const CENTER_X = 360;
+const CENTER_Y = 450;
 const branches = [
   { distance: -110, length: 90 },
   { distance: -180, length: 70 },
@@ -24,13 +24,13 @@ const corners = [
 
 export function drawSnowflakeMandala(): Drawing {
   const drawing = new Drawing(720, 900);
-  drawing.shape(circle(centerX, centerY, 340), {
+  drawing.shape(circle(CENTER_X, CENTER_Y, 340), {
     colorWidth: 6,
     fill: MandalaColor.BACKDROP,
     lineWidth: 5,
   });
   for (let index = 0; index < 24; index += 1) {
-    drawing.group({ left: centerX, rotation: index * 15, top: centerY }, () => {
+    drawing.group({ left: CENTER_X, rotation: index * 15, top: CENTER_Y }, () => {
       drawing.shape(circle(0, -318, 10), {
         colorWidth: 4,
         fill: index % 2 === 1 ? Color.BLUE : Color.GOLD,
@@ -38,14 +38,18 @@ export function drawSnowflakeMandala(): Drawing {
       });
     });
   }
-  drawing.shape(circle(centerX, centerY, 300), { colorWidth: 6, fill: Color.WHITE, lineWidth: 5 });
+  drawing.shape(circle(CENTER_X, CENTER_Y, 300), {
+    colorWidth: 6,
+    fill: Color.WHITE,
+    lineWidth: 5,
+  });
   for (let index = 0; index < 6; index += 1) {
-    drawing.group({ left: centerX, rotation: index * 60, top: centerY }, () => {
+    drawing.group({ left: CENTER_X, rotation: index * 60, top: CENTER_Y }, () => {
       drawSpoke(drawing);
     });
   }
   for (let index = 0; index < 6; index += 1) {
-    drawing.group({ left: centerX, rotation: index * 60 + 30, top: centerY }, () => {
+    drawing.group({ left: CENTER_X, rotation: index * 60 + 30, top: CENTER_Y }, () => {
       drawPetal(drawing, { fill: Color.TEAL, length: 90, shade: Color.TEAL_SHADE, width: 22 });
       drawing.shape(circle(0, -120, 9), { colorWidth: 4, fill: Color.RED, lineWidth: 3.5 });
       drawing.shape('M0 -196C-18 -212 -12 -230 0 -220C12 -230 18 -212 0 -196Z', {
@@ -60,15 +64,21 @@ export function drawSnowflakeMandala(): Drawing {
 }
 
 function drawCenterAndCorners(drawing: Drawing): void {
-  drawing.shape(circle(centerX, centerY, 56), {
+  drawing.shape(circle(CENTER_X, CENTER_Y, 56), {
     fill: Color.GOLD,
-    shades: [{ fill: Color.GOLD_SHADE, path: circle(centerX + 10, centerY + 10, 54) }],
+    shades: [{ fill: Color.GOLD_SHADE, path: circle(CENTER_X + 10, CENTER_Y + 10, 54) }],
   });
   drawing.shape(
-    pointedStar({ centerX, centerY, innerRadius: 18, outerRadius: 40, pointCount: 6 }),
+    pointedStar({
+      centerX: CENTER_X,
+      centerY: CENTER_Y,
+      innerRadius: 18,
+      outerRadius: 40,
+      pointCount: 6,
+    }),
     { colorWidth: 5, fill: Color.WHITE, lineWidth: 4.5 },
   );
-  drawing.shape(circle(centerX, centerY, 10), { colorWidth: 4, fill: Color.RED, lineWidth: 3.5 });
+  drawing.shape(circle(CENTER_X, CENTER_Y, 10), { colorWidth: 4, fill: Color.RED, lineWidth: 3.5 });
   for (const [cornerX, cornerY] of corners) {
     snowflake(drawing, { centerX: cornerX, centerY: cornerY, size: 34, strokeWidth: 6 });
     sparkleStar(drawing, {
