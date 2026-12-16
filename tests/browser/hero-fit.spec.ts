@@ -3,6 +3,8 @@ import { copy } from '#source/copy';
 
 const LARGE_PHONE_SAFARI_HEIGHT_IN_PIXELS = 771;
 const LARGE_PHONE_WIDTH_IN_PIXELS = 440;
+const REGULAR_PHONE_SAFARI_HEIGHT_IN_PIXELS = 693;
+const REGULAR_PHONE_WIDTH_IN_PIXELS = 393;
 const TABLET_WIDTH_IN_PIXELS = 640;
 
 test.skip(
@@ -24,4 +26,26 @@ test('after the cookie choice, a large phone in Safari shows both hero buttons o
     ratio: 1,
   });
   await expect(hero.locator('[data-part="buy-button"]')).toBeInViewport({ ratio: 1 });
+});
+
+test('after the cookie choice, a regular phone in Safari shows the book, the game, the price, and the buy bar on the first screen', async ({
+  page,
+}) => {
+  await page.setViewportSize({
+    height: REGULAR_PHONE_SAFARI_HEIGHT_IN_PIXELS,
+    width: REGULAR_PHONE_WIDTH_IN_PIXELS,
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
+  const hero = page.locator('[data-part="hero"]');
+  await expect(hero.getByRole('img', { name: copy.text.heroBookImageLabel })).toBeInViewport({
+    ratio: 1,
+  });
+  await expect(hero.getByRole('img', { name: copy.text.heroGameImageLabel })).toBeInViewport({
+    ratio: 1,
+  });
+  await expect(hero.locator('[data-part="hero-price"]')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('[data-part="mobile-bar"] [data-part="buy-button"]')).toBeInViewport({
+    ratio: 1,
+  });
 });

@@ -223,6 +223,11 @@ export const copy = {
     gameZoomIn: 'Aumentar zoom',
     gameZoomOut: 'Diminuir zoom',
     giftLinkLabel: 'Quero dar de presente',
+    heroBookImageLabel: 'Página do livro em PDF, com a lareira e as meias para colorir',
+    heroDigitalNote:
+      'Produto digital: o PDF chega por e-mail e você imprime quantas vezes quiser.',
+    heroGameImageLabel: 'Tela do jogo de pintar, com o ursinho numerado e as cores',
+    heroGameLabel: 'Jogo de pintar no celular ou tablet',
     heroLead:
       'Imprima quantas vezes quiser e ganhe um jogo para pintar os mesmos desenhos no celular ou no tablet. O PDF chega por e-mail.',
     heroSeeDrawings: 'Ver desenhos',
@@ -619,6 +624,10 @@ export function gameToastWrongColor(colorNumber: number): string {
 
 export function guaranteeNote(dayCount: number): string {
   return `Garantia de ${countedText(dayCount, 'dia', 'dias')} com devolução do seu dinheiro.`;
+}
+
+export function heroBookLabel(drawingCount: number): string {
+  return `Livro em PDF com ${countedText(drawingCount, 'desenho', 'desenhos')}`;
 }
 
 export function heroTitle(drawingCount: number): string {

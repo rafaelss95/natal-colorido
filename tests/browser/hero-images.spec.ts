@@ -7,12 +7,12 @@ test.use({ deviceScaleFactor: SHARP_DENSITY_NUMBER });
 
 test.skip(
   ({ viewport }) => (viewport?.width ?? TABLET_WIDTH_IN_PIXELS) >= TABLET_WIDTH_IN_PIXELS,
-  'the drawing strip only shows on phones',
+  'the book page and the game screen only show in the phone hero',
 );
 
-test('the phone hero drawings load sharp enough for a 3x screen', async ({ page }) => {
+test('the phone hero book page and game screen load sharp enough for a 3x screen', async ({ page }) => {
   await page.goto('/');
-  const images = await page.locator('[data-part="hero-strip"] img').all();
+  const images = await page.locator('[data-part="hero-products"] img').all();
   expect(images.length).toBeGreaterThan(0);
   for (const image of images) {
     await expect
