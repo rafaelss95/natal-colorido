@@ -10,6 +10,7 @@ import { cssProblems } from '#source/checks/css-rules';
 import { cssSpacingProblems } from '#source/checks/css-spacing-rules';
 import { cssDepthProblems } from '#source/checks/depth-rules';
 import { globalProblems } from '#source/checks/global-rules';
+import { layerProblems } from '#source/checks/layer-rules';
 import { marginProblems } from '#source/checks/margin-rules';
 import { ruleOrderProblems } from '#source/checks/rule-order-rules';
 import { spacingProblems } from '#source/checks/spacing-rules';
@@ -24,6 +25,7 @@ const styleChecks = [
   { check: customPropertyOrderProblems, name: 'custom-property-order' },
   { check: cssDepthProblems, name: 'depth' },
   { check: globalProblems, name: 'global-escape' },
+  { check: layerProblems, name: 'layer-token' },
   { check: marginProblems, name: 'margin' },
   { check: propertyOrderProblems, name: 'property-order' },
   { check: ruleOrderProblems, name: 'rule-order' },

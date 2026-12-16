@@ -161,7 +161,7 @@ type Props = { openTitle?: string | null };
     right: 0;
     top: 0.75rem;
     width: min(100% - 2 * var(--page-gutter), 69rem);
-    z-index: 3;
+    z-index: var(--layer-game-stage-bar);
 
     @media (--desktop-screen) and (--card-layout) {
       --stage-bar-inset-end: 3.375rem;

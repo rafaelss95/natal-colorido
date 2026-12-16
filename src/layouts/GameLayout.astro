@@ -58,7 +58,7 @@ type Props = { openDrawingId?: string };
   .game-layout-shell[data-painting] {
     @media (--desktop-screen) and (--card-layout) {
       --header-background: transparent;
-      --header-layer: 1;
+      --header-layer: var(--layer-raised);
       --header-line: transparent;
       --header-position: absolute;
     }

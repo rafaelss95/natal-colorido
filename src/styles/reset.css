@@ -13,7 +13,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  border-radius: 62.4375rem;
+  border-radius: var(--radius-pill);
 }
 
 ::-webkit-scrollbar-thumb:hover {

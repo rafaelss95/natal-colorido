@@ -13,13 +13,13 @@
     height: 0;
     position: sticky;
     top: 0;
-    z-index: 20;
+    z-index: var(--layer-scroll-indicator);
   }
 
   .page-scroll-indicator-thumb {
     @media (--touch-screen) {
       background-color: var(--scrollbar-thumb);
-      border-radius: 62.4375rem;
+      border-radius: var(--radius-pill);
       height: var(--page-scroll-thumb-size, 0);
       position: absolute;
       right: 0.1875rem;

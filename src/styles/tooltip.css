@@ -16,7 +16,7 @@
   top: calc(100% + 0.5rem);
   transition: opacity 0.15s var(--ease-standard);
   white-space: nowrap;
-  z-index: 40;
+  z-index: var(--layer-tooltip);
 }
 
 .tooltip:hover:not([data-tooltip-shown], [data-tooltip-dismissed], :focus-visible)::after {

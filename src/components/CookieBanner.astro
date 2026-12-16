@@ -69,7 +69,7 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
   .cookie-banner {
     background-color: var(--card-background);
     border: 0.0625rem solid var(--line);
-    z-index: 50;
+    z-index: var(--layer-cookie-banner);
 
     @media (prefers-reduced-motion: no-preference) {
       animation: cookie-in 0.4s var(--ease-out);
