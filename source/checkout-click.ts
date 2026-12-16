@@ -9,7 +9,8 @@ const keptPropertyNames = new Set<string>([
   'utm_campaign',
   'utm_content',
 ]);
-const privatePropertyPattern = /braid|cid|clid|clkid|epik|fat_id|fbc|fbp|igshid|_kx|referr|set|url|utm/iu;
+const privatePropertyPattern =
+  /braid|cid|clid|clkid|epik|fat_id|fbc|fbp|igshid|_kx|referr|set|url|utm/iu;
 
 export function checkoutClickProperties(
   checkoutAddress: string,
