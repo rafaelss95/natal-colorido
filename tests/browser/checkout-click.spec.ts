@@ -10,6 +10,7 @@ import {
   privatePropertyPattern,
   visitorUserAgent,
 } from '#tests/browser/checkout-click-steps';
+import { pixelPreviewAddress } from '#tests/browser/pixel-preview';
 
 test.use({ userAgent: visitorUserAgent });
 
@@ -62,16 +63,20 @@ for (const choice of [null, CookieChoice.REFUSED] as const) {
   });
 }
 
-test('after the consent is taken back, the buy link still opens the checkout without the event', async ({
+test('after the consent is taken back in another tab, the buy link opens the checkout without the event', async ({
+  context,
   page,
 }) => {
   const visit = await openStore(page, CookieChoice.ACCEPTED);
-  await page.evaluate(
+  const otherTab = await context.newPage();
+  await otherTab.addInitScript(
     ([key, value]) => {
       localStorage.setItem(key, value);
     },
     [cookieChoiceStorageKey, CookieChoice.REFUSED] as const,
   );
+  await otherTab.goto(`${pixelPreviewAddress}/`);
+  await otherTab.close();
   await heroBuyLink(page).click();
   await page.waitForURL((url) => url.hostname === checkoutHost);
   expect(await checkoutClicks(visit)).toEqual([]);

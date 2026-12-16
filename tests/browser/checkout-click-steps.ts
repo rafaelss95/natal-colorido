@@ -73,7 +73,8 @@ async function requestText(request: Request): Promise<string> {
   if (body == null) {
     return '';
   }
-  if (body[0] === GZIP_FIRST_BYTE_VALUE && body[1] === GZIP_SECOND_BYTE_VALUE) {
+  const [firstByte, secondByte] = body;
+  if (firstByte === GZIP_FIRST_BYTE_VALUE && secondByte === GZIP_SECOND_BYTE_VALUE) {
     const stream = new Blob([new Uint8Array(body)])
       .stream()
       .pipeThrough(new DecompressionStream('gzip'));
