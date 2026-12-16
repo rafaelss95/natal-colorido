@@ -2,7 +2,7 @@ import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { copyProblems } from '#source/checks/copy-rules';
 
-const root = '/repository';
+const ROOT = '/repository';
 const copyText = [
   'export const copy = {',
   "  pages: { home: { title: 'Loja Exemplo' } },",
@@ -31,7 +31,7 @@ test('visitor copy keys are English camelCase, referenced, and free of icons', (
     file('src/scripts/tree.ts', 'show(copy.text.treeLabel);\nshow(copy.text.bellLabel);\n'),
     file('tests/star.test.ts', 'show(copy.text.starLabel);\n'),
   ];
-  expect(copyProblems(root, sourceTexts)).toEqual([
+  expect(copyProblems(ROOT, sourceTexts)).toEqual([
     'source/copy.ts text key lights_label must be English camelCase',
     'source/copy.ts has unreferenced text key starLabel',
     'source/copy.ts is missing text key bellLabel referenced in src/components/Gift.astro, src/scripts/tree.ts',
@@ -57,7 +57,7 @@ test('copy text is not concatenated or interpolated', () => {
     file('src/scripts/template.ts', `${template}\n`),
     file('src/components/Heading.astro', astro),
   ];
-  expect(copyProblems(root, sourceTexts)).toEqual([
+  expect(copyProblems(ROOT, sourceTexts)).toEqual([
     'src/scripts/plus.ts:1 composes copy text, use a source/copy.ts function that takes the value',
     'src/scripts/template.ts:1 composes copy text, use a source/copy.ts function that takes the value',
     'src/components/Heading.astro:2 composes copy text, use a source/copy.ts function that takes the value',
@@ -88,7 +88,7 @@ test('book copy keys count as copy and are checked the same way', () => {
     file('book/build/cover.ts', `show(bookCopy.text.coverTitleLine);\n${template}\n`),
     file('src/scripts/gift.ts', 'show(copy.text.giftHeading);\nshow(bookCopy.text.backTitle);\n'),
   ];
-  expect(copyProblems(root, sourceTexts)).toEqual([
+  expect(copyProblems(ROOT, sourceTexts)).toEqual([
     'book/build/cover.ts:2 composes copy text, use a source/copy.ts function that takes the value',
     'source/copy.ts is missing text key backTitle referenced in src/scripts/gift.ts',
   ]);
@@ -107,7 +107,7 @@ test('copy text keeps no placeholders for values', () => {
     file('source/copy.ts', placeholderCopyText),
     file('src/scripts/gift.ts', 'show(copy.text.giftHeading);\n'),
   ];
-  expect(copyProblems(root, sourceTexts)).toEqual([
+  expect(copyProblems(ROOT, sourceTexts)).toEqual([
     'source/copy.ts text key giftHeading has a placeholder, use a function that takes the value',
   ]);
 });
@@ -124,13 +124,13 @@ test('copy functions let the words agree with a count', () => {
     file('source/copy.ts', countCopyText),
     file('src/scripts/gift.ts', 'show(giftCount(2));\n'),
   ];
-  expect(copyProblems(root, sourceTexts)).toEqual([
+  expect(copyProblems(ROOT, sourceTexts)).toEqual([
     'source/copy.ts writes giftCount with String(), use countedText or countForm so the words agree with the count',
   ]);
 });
 
 function file(path: string, text: string): SourceTextFixture {
-  return { filePath: join(root, path), text };
+  return { filePath: join(ROOT, path), text };
 }
 
 type SourceTextFixture = { filePath: string; text: string };

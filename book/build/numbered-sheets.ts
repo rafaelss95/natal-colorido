@@ -5,7 +5,7 @@ import { artUrl, colorVariant, solvedUrl, thumbnailUrl } from '#build/book-asset
 import { pagedGrid, pageFooterHtml } from '#build/book-sheets';
 import { escapeHtml } from '#build/html-text';
 import { logoHtml } from '#build/logo';
-import { coverStarsSvg, drawingViewBox } from '#build/shared-sheets';
+import { coverStarsSvg, DRAWING_VIEW_BOX } from '#build/shared-sheets';
 import { ageRangesInYears } from '#source/age-ranges';
 import { colorNameText } from '#source/color-name';
 import { bookCopy, minimumAgeNote, numberedBookLead, numberedBookStepOrder } from '#source/copy';
@@ -108,7 +108,7 @@ function numberedSheet(
   if (analysis == null) {
     throw new Error(`Missing analysis for ${id}`);
   }
-  return `<section class="sheet page numbered-page"><div class="legend">${legendHtml(analysis)}</div><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"><svg class="numbers-overlay" viewBox="${drawingViewBox}" xmlns="http://www.w3.org/2000/svg">${labelsSvg(analysis)}</svg></div>${pageFooterHtml({ level, number, title })}</section>`;
+  return `<section class="sheet page numbered-page"><div class="legend">${legendHtml(analysis)}</div><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"><svg class="numbers-overlay" viewBox="${DRAWING_VIEW_BOX}" xmlns="http://www.w3.org/2000/svg">${labelsSvg(analysis)}</svg></div>${pageFooterHtml({ level, number, title })}</section>`;
 }
 
 function labelsSvg({ palette, regions }: DrawingAnalysis): string {

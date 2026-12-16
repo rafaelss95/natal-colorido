@@ -3,7 +3,7 @@ import { onShortcut } from '#scripts/shortcuts';
 import { Shortcut } from '#source/typed-shortcut';
 
 const EXIT_OFFER_LOAD_DELAY_IN_MILLISECONDS = 4000;
-const finishingLinkSelector = '[data-part="buy-button"]';
+const FINISHING_LINK_SELECTOR = '[data-part="buy-button"]';
 const mousePointerQuery = globalThis.matchMedia('(hover: hover) and (pointer: fine)');
 const storage = { hasSeen: hasSeenExitOffer, saveSeen: saveExitOfferSeen };
 
@@ -25,7 +25,7 @@ document.addEventListener('click', (event) => {
   if (!(event.target instanceof Element)) {
     return;
   }
-  if (event.target.closest(finishingLinkSelector) != null) {
+  if (event.target.closest(FINISHING_LINK_SELECTOR) != null) {
     saveExitOfferSeen();
   }
   if (event.target.closest('[data-part="exit-offer-preview"]') != null) {

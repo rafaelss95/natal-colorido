@@ -1,8 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 import {
   PIXEL_PREVIEW_PORT_NUMBER,
-  pixelPreviewFolder,
-  pixelTestIdentifier,
+  PIXEL_PREVIEW_FOLDER,
+  PIXEL_TEST_IDENTIFIER,
 } from '#tests/browser/pixel-preview';
 
 const CONTINUOUS_INTEGRATION_RETRY_COUNT = 2;
@@ -69,10 +69,10 @@ export default defineConfig({
       reuseExistingServer: !isContinuousIntegration,
     },
     {
-      command: `npm run build -- --outDir ${pixelPreviewFolder} && npm run preview -- --ignore-lock --outDir ${pixelPreviewFolder} --port ${String(PIXEL_PREVIEW_PORT_NUMBER)}`,
+      command: `npm run build -- --outDir ${PIXEL_PREVIEW_FOLDER} && npm run preview -- --ignore-lock --outDir ${PIXEL_PREVIEW_FOLDER} --port ${String(PIXEL_PREVIEW_PORT_NUMBER)}`,
       env: {
         META_PIXEL_ENABLED: 'on',
-        META_PIXEL_ID: pixelTestIdentifier,
+        META_PIXEL_ID: PIXEL_TEST_IDENTIFIER,
         WORKERS_CI_BRANCH: 'main',
       },
       port: PIXEL_PREVIEW_PORT_NUMBER,

@@ -1,8 +1,8 @@
 import type { BrowserContext, Locator, Page, Request } from '@playwright/test';
 import { devices } from '@playwright/test';
-import { checkoutClickedEventName } from '#source/checkout-click';
+import { CHECKOUT_CLICKED_EVENT_NAME } from '#source/checkout-click';
 import { CHECKOUT_URL } from '#source/checkout-link';
-import { CookieChoice, cookieChoiceStorageKey } from '#source/cookie-consent';
+import { CookieChoice, COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-consent';
 import { sessionReplay } from '#source/session-replay';
 import { pixelPreviewAddress } from '#tests/browser/pixel-preview';
 
@@ -10,7 +10,7 @@ const BEACON_DATA_PREFIX = 'data=';
 const GZIP_FIRST_BYTE_VALUE = 31;
 const GZIP_SECOND_BYTE_VALUE = 139;
 export const visitorUserAgent = devices['Desktop Chrome'].userAgent;
-const campaignSearch = '?utm_campaign=natal&utm_content=video-ceia&utm_source=meta&fbclid=abc';
+const CAMPAIGN_SEARCH = '?utm_campaign=natal&utm_content=video-ceia&utm_source=meta&fbclid=abc';
 export const checkoutHost = new URL(CHECKOUT_URL).hostname;
 const heldImagePattern = /\.(?:avif|jpe?g|png|webp)$/u;
 const postHogHosts = new Set<string>([
@@ -24,7 +24,7 @@ const siteHosts = new Set<string>(['127.0.0.1', 'localhost']);
 export async function openStore(
   page: Page,
   choice: CookieChoice | null,
-  search = campaignSearch,
+  search = CAMPAIGN_SEARCH,
 ): Promise<StoreVisit> {
   const visit: StoreVisit = { postHogRequests: [] };
   await routeOutside(page.context(), visit);
@@ -38,7 +38,7 @@ export async function openStore(
         localStorage.setItem(key, value);
       }
     },
-    [cookieChoiceStorageKey, choice] as const,
+    [COOKIE_CHOICE_STORAGE_KEY, choice] as const,
   );
   const postHogStarted =
     choice === CookieChoice.ACCEPTED
@@ -57,9 +57,9 @@ export async function openStoreBeforePostHog(page: Page): Promise<StoreVisit> {
     ([key, value]) => {
       localStorage.setItem(key, value);
     },
-    [cookieChoiceStorageKey, CookieChoice.ACCEPTED] as const,
+    [COOKIE_CHOICE_STORAGE_KEY, CookieChoice.ACCEPTED] as const,
   );
-  await page.goto(`${pixelPreviewAddress}/${campaignSearch}`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${pixelPreviewAddress}/${CAMPAIGN_SEARCH}`, { waitUntil: 'domcontentloaded' });
   return visit;
 }
 
@@ -74,7 +74,7 @@ export async function checkoutClicks(
   const events = await Promise.all(visit.postHogRequests.map((request) => sentEvents(request)));
   const clicks: Readonly<Record<string, unknown>>[] = [];
   for (const { event, properties } of events.flat()) {
-    if (event !== checkoutClickedEventName) {
+    if (event !== CHECKOUT_CLICKED_EVENT_NAME) {
       continue;
     }
     clicks.push(properties);

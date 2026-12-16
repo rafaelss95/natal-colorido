@@ -4,8 +4,8 @@ import { checkSorted } from '#source/checks/sorted';
 import { repositoryRoot } from '#tests/repository-root';
 import { writeTree } from '#tests/temporary-files';
 
-const gitignore = '*.log\n.env\n';
-const readme = '<!-- sort:names -->\n\n- alpha\n- beta\n\n<!-- /sort:names -->\n';
+const GITIGNORE = '*.log\n.env\n';
+const README = '<!-- sort:names -->\n\n- alpha\n- beta\n\n<!-- /sort:names -->\n';
 
 test('the repository is sorted', () => {
   expect(checkSorted(repositoryRoot())).toEqual([]);
@@ -13,8 +13,8 @@ test('the repository is sorted', () => {
 
 test('json keys are sorted at every level', () => {
   const root = writeTree({
-    '.gitignore': gitignore,
-    'README.md': readme,
+    '.gitignore': GITIGNORE,
+    'README.md': README,
     'broken.json': '{',
     'data.json': '{ "alpha": [1, null, { "beta": 2 }], "gamma": false }\n',
     'package-lock.json': '{ "zeta": 1, "alpha": 2 }\n',
@@ -59,8 +59,8 @@ test('a missing gitignore or readme is reported', () => {
 
 test('constant string lists in source folders are sorted', () => {
   const root = writeTree({
-    '.gitignore': gitignore,
-    'README.md': readme,
+    '.gitignore': GITIGNORE,
+    'README.md': README,
     'source/lists.ts': [
       'const prefixes = ["is", "can", "has"] as const;',
       'const tags = new Set<string>(["zulu", "alpha"]);',
@@ -82,8 +82,8 @@ test('constant string lists in source folders are sorted', () => {
 
 test('enum members, type fields, and type aliases are sorted', () => {
   const root = writeTree({
-    '.gitignore': gitignore,
-    'README.md': readme,
+    '.gitignore': GITIGNORE,
+    'README.md': README,
     'members.ts': [
       "const zebra = 'zebra';",
       'enum Letters {',

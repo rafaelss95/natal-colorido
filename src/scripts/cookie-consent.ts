@@ -4,9 +4,9 @@ import { startSessionReplay } from '#scripts/session-replay';
 import { onShortcut } from '#scripts/shortcuts';
 import {
   CookieChoice,
-  cookieAcceptedEventName,
+  COOKIE_ACCEPTED_EVENT_NAME,
   cookieChoiceFrom,
-  cookieChoiceStorageKey,
+  COOKIE_CHOICE_STORAGE_KEY,
   isCookieChoiceAccepted,
 } from '#source/cookie-consent';
 import { Shortcut } from '#source/typed-shortcut';
@@ -22,12 +22,12 @@ function applyChoice(choice: CookieChoice): void {
   }
   startSessionReplay();
   trackClick();
-  document.dispatchEvent(new Event(cookieAcceptedEventName));
+  document.dispatchEvent(new Event(COOKIE_ACCEPTED_EVENT_NAME));
 }
 
 function readChoice(): CookieChoice | null {
   try {
-    return cookieChoiceFrom(localStorage.getItem(cookieChoiceStorageKey));
+    return cookieChoiceFrom(localStorage.getItem(COOKIE_CHOICE_STORAGE_KEY));
   } catch {
     return null;
   }
@@ -35,7 +35,7 @@ function readChoice(): CookieChoice | null {
 
 function saveChoice(choice: CookieChoice): boolean {
   try {
-    localStorage.setItem(cookieChoiceStorageKey, choice);
+    localStorage.setItem(COOKIE_CHOICE_STORAGE_KEY, choice);
     return true;
   } catch {
     return false;
@@ -61,7 +61,7 @@ function syncChoice(): void {
 }
 
 globalThis.addEventListener('storage', (event) => {
-  if (event.key == null || event.key === cookieChoiceStorageKey) {
+  if (event.key == null || event.key === COOKIE_CHOICE_STORAGE_KEY) {
     syncChoice();
   }
 });

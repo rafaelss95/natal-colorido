@@ -1,7 +1,7 @@
 import type { SourceText } from '#source/checks/files';
 import { isAstroFile, relativePath } from '#source/checks/file-kinds';
 
-const maximumComponentLineCount = 400;
+const MAXIMUM_COMPONENT_LINE_COUNT = 400;
 
 export function componentLengthProblems(
   root: string,
@@ -10,11 +10,11 @@ export function componentLengthProblems(
   const problems: string[] = [];
   for (const { filePath, text } of sourceTexts) {
     const lineCount = countedLines(text);
-    if (!isAstroFile(filePath) || lineCount <= maximumComponentLineCount) {
+    if (!isAstroFile(filePath) || lineCount <= MAXIMUM_COMPONENT_LINE_COUNT) {
       continue;
     }
     problems.push(
-      `${relativePath(root, filePath)} has ${String(lineCount)} lines, more than ${String(maximumComponentLineCount)}`,
+      `${relativePath(root, filePath)} has ${String(lineCount)} lines, more than ${String(MAXIMUM_COMPONENT_LINE_COUNT)}`,
     );
   }
   return problems;

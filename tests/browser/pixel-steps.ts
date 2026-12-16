@@ -1,9 +1,9 @@
 import type { Page } from '@playwright/test';
 import type { CookieChoice } from '#source/cookie-consent';
-import { cookieChoiceStorageKey } from '#source/cookie-consent';
+import { COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-consent';
 
 const OFFER_DAY = new Date('2026-12-15T12:00:00-03:00');
-const pixelLibraryMock = `(() => {
+const PIXEL_LIBRARY_MOCK = `(() => {
   const queued = window.fbq.queue.splice(0);
   window.fbq.callMethod = (...details) => {
     window.recordPixelCall(...details);
@@ -38,7 +38,7 @@ export async function recordPixel(
       const address = route.request().url();
       if (pixelLibraryPattern.test(address)) {
         pixel.libraryLoadCount += 1;
-        await route.fulfill({ body: pixelLibraryMock, contentType: 'text/javascript' });
+        await route.fulfill({ body: PIXEL_LIBRARY_MOCK, contentType: 'text/javascript' });
         return;
       }
       pixel.blockedHosts.push(new URL(address).hostname);
@@ -56,7 +56,7 @@ export async function recordPixel(
         }
       });
     },
-    [cookieChoiceStorageKey, choice] as const,
+    [COOKIE_CHOICE_STORAGE_KEY, choice] as const,
   );
   await page.clock.install({ time: day });
   return pixel;

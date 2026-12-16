@@ -6,15 +6,15 @@ const HALF_RATIO = 0.5;
 const MAXIMUM_SCREEN_COUNT = 60;
 const SCREEN_STEP_RATIO = 0.8;
 const accessibilityTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] as const;
-const contrastRule = 'color-contrast';
-const everySecondDigitSelector = '[data-unit="seconds"]';
+const CONTRAST_RULE = 'color-contrast';
+const EVERY_SECOND_DIGIT_SELECTOR = '[data-unit="seconds"]';
 
 export async function accessibilityViolations(page: Page): Promise<ReadonlyArray<string>> {
   const problems = new Set<string>();
   await visitEveryScreen(page, async () => {
     const { violations } = await new AxeBuilder({ page })
-      .withRules([contrastRule])
-      .exclude(everySecondDigitSelector)
+      .withRules([CONTRAST_RULE])
+      .exclude(EVERY_SECOND_DIGIT_SELECTOR)
       .analyze();
     for (const { id, nodes } of violations) {
       for (const { target } of nodes) {
@@ -24,7 +24,7 @@ export async function accessibilityViolations(page: Page): Promise<ReadonlyArray
   });
   const { violations } = await new AxeBuilder({ page })
     .withTags([...accessibilityTags])
-    .disableRules([contrastRule])
+    .disableRules([CONTRAST_RULE])
     .analyze();
   for (const { id, nodes } of violations) {
     problems.add(`${id}: ${nodes.map(({ target }) => target.join(' ')).join(', ')}`);

@@ -11,7 +11,7 @@ const sprite = {
   line: '<path d="M0 0L20 50"/>',
 } as const;
 const placement = { baseY: 90, centerX: 40, height: 25 } as const;
-const visibleArea = 'M0 0H100V70H0Z';
+const VISIBLE_AREA = 'M0 0H100V70H0Z';
 
 test('a character without rotation is only moved and scaled', () => {
   const drawing = new Drawing(PAGE_SIZE_IN_PIXELS, PAGE_SIZE_IN_PIXELS);
@@ -23,8 +23,8 @@ test('a character without rotation is only moved and scaled', () => {
 
 test('a clipped character shows only the area inside its clip', () => {
   const drawing = new Drawing(PAGE_SIZE_IN_PIXELS, PAGE_SIZE_IN_PIXELS);
-  character(drawing, sprite, { ...placement, clip: visibleArea });
+  character(drawing, sprite, { ...placement, clip: VISIBLE_AREA });
   expect(renderBody(drawing, Version.COLOR, 'c')).toBe(
-    `<clipPath id="sp1v"><path d="${visibleArea}"/></clipPath><g clip-path="url(#sp1v)"><g transform="translate(35.00 65.00) scale(0.50000)">${sprite.color}</g></g>`,
+    `<clipPath id="sp1v"><path d="${VISIBLE_AREA}"/></clipPath><g clip-path="url(#sp1v)"><g transform="translate(35.00 65.00) scale(0.50000)">${sprite.color}</g></g>`,
   );
 });

@@ -48,6 +48,8 @@ Do not nest a ternary.
 
 Every number other than `0`, `1`, and `-1` is a named constant, except array indexes and enum values.
 
+A `const` at the top level of a module names a fixed value in UPPER_SNAKE_CASE: a number, a string, a date built from a string, or arithmetic over such constants, `Math`, and `Number`, as in `CHECKOUT_URL` or `FLAKE_COUNT`. Every other `const` is camelCase. That covers a boolean, which takes a prefix such as `is`, a list, an object, a `Set`, a `Map`, a pattern, a function, and a value computed when the code runs. A framework export such as the `GET` of an Astro route keeps the name the framework expects.
+
 Skip the rest of a loop iteration with `if (...) { continue; }` instead of wrapping the whole loop body in an `if`.
 
 Write a literal list with `as const` instead of annotating it. A parameter is `ReadonlyArray<T>` unless the function changes it.

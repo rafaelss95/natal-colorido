@@ -4,16 +4,16 @@ const BORDER_IN_PIXELS = 2;
 const BORDER_SIDE_COUNT = 2;
 const DIAGONAL_STEP_DISTANCE_IN_PIXELS = 1.4;
 const KNIGHT_STEP_DISTANCE_IN_PIXELS = 2.1969;
-const diagonalWeight = Math.fround(DIAGONAL_STEP_DISTANCE_IN_PIXELS);
-const knightWeight = Math.fround(KNIGHT_STEP_DISTANCE_IN_PIXELS);
+const DIAGONAL_WEIGHT = Math.fround(DIAGONAL_STEP_DISTANCE_IN_PIXELS);
+const KNIGHT_WEIGHT = Math.fround(KNIGHT_STEP_DISTANCE_IN_PIXELS);
 const forwardSteps = [
-  { columnOffset: -1, rowOffset: -2, weight: knightWeight },
-  { columnOffset: 1, rowOffset: -2, weight: knightWeight },
-  { columnOffset: -2, rowOffset: -1, weight: knightWeight },
-  { columnOffset: -1, rowOffset: -1, weight: diagonalWeight },
+  { columnOffset: -1, rowOffset: -2, weight: KNIGHT_WEIGHT },
+  { columnOffset: 1, rowOffset: -2, weight: KNIGHT_WEIGHT },
+  { columnOffset: -2, rowOffset: -1, weight: KNIGHT_WEIGHT },
+  { columnOffset: -1, rowOffset: -1, weight: DIAGONAL_WEIGHT },
   { columnOffset: 0, rowOffset: -1, weight: 1 },
-  { columnOffset: 1, rowOffset: -1, weight: diagonalWeight },
-  { columnOffset: 2, rowOffset: -1, weight: knightWeight },
+  { columnOffset: 1, rowOffset: -1, weight: DIAGONAL_WEIGHT },
+  { columnOffset: 2, rowOffset: -1, weight: KNIGHT_WEIGHT },
   { columnOffset: -1, rowOffset: 0, weight: 1 },
 ] as const;
 
