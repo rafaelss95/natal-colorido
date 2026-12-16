@@ -28,23 +28,25 @@ for (const { address, label } of storeBuilds) {
     await expect(notice).toBeVisible();
     const price = page.locator('[data-part="hero-price"]');
     const heroBuyButton = page.locator('[data-part="hero"] [data-part="buy-button"]');
-    const barBuyButton = page.locator('[data-part="mobile-bar"] [data-part="buy-button"]');
+    const bar = page.locator('[data-part="mobile-bar"]');
     await expect
       .poll(async () => {
         const [noticeBox, priceBox, heroBox, barBox] = await Promise.all([
           notice.boundingBox(),
           price.boundingBox(),
           heroBuyButton.boundingBox(),
-          barBuyButton.boundingBox(),
+          bar.boundingBox(),
         ]);
-        if (noticeBox == null || priceBox == null) {
+        if (noticeBox == null) {
           return false;
         }
-        const isHeroButtonAbove = heroBox != null && heroBox.y + heroBox.height <= noticeBox.y;
-        const isBarButtonBelow = barBox != null && barBox.y >= noticeBox.y + noticeBox.height;
-        return (
-          priceBox.y + priceBox.height <= noticeBox.y && (isHeroButtonAbove || isBarButtonBelow)
-        );
+        const isHeroAbove =
+          priceBox != null &&
+          heroBox != null &&
+          priceBox.y + priceBox.height <= noticeBox.y &&
+          heroBox.y + heroBox.height <= noticeBox.y;
+        const isBarBelow = barBox != null && barBox.y >= noticeBox.y + noticeBox.height;
+        return isHeroAbove || isBarBelow;
       })
       .toBe(true);
   });

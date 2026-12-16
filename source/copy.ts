@@ -229,7 +229,6 @@ export const copy = {
     heroGameLabel: 'Jogo de pintar no celular ou tablet',
     heroLead:
       'Imprima quantas vezes quiser e ganhe um jogo para pintar os mesmos desenhos no celular ou no tablet. O PDF chega por e-mail.',
-    heroPageImageLabel: 'Página do livro já pintada, com a árvore de Natal e os presentes na sala',
     heroSeeDrawings: 'Ver desenhos',
     heroTitleAccent: 'pintar em família',
     hoursUnit: 'horas',
