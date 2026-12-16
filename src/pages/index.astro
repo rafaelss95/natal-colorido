@@ -1,4 +1,5 @@
 ---
+import LightString from '#components/LightString.astro';
 import StoreLayout from '#layouts/StoreLayout.astro';
 import Faq from '#sections/Faq.astro';
 import FinalCallToAction from '#sections/FinalCallToAction.astro';
@@ -11,10 +12,16 @@ import { StorePage } from '#source/store-page';
 ---
 <StoreLayout page={StorePage.HOME}>
   <Hero />
+  <LightString />
   <Previews />
+  <LightString />
   <ForWhom />
+  <LightString />
   <GamePreview />
+  <LightString />
   <Offer />
+  <LightString />
   <Faq />
+  <LightString />
   <FinalCallToAction />
 </StoreLayout>

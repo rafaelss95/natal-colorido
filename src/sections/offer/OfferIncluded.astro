@@ -44,8 +44,8 @@ const includedItems = [
 ] as const satisfies ReadonlyArray<IncludedItem>;
 const tagLabels = {
   [IncludedTag.BONUS]: copy.text.includedBonusTag,
-  [IncludedTag.INCLUDED]: copy.text.includedTag,
-} as const satisfies Readonly<Record<IncludedTag, string>>;
+  [IncludedTag.INCLUDED]: null,
+} as const satisfies Readonly<Record<IncludedTag, string | null>>;
 ---
 <div class="offer-included">
   <h3 class="offer-included-title">{copy.text.includedTitle}</h3>
@@ -59,9 +59,9 @@ const tagLabels = {
           <span class="offer-included-label">{item.label}</span>
           <span class="offer-included-purpose">{item.purpose}</span>
         </span>
-        <span class="offer-included-tag" data-tag={item.tag}>
-          {tagLabels[item.tag]}
-        </span>
+        {tagLabels[item.tag] != null && (
+          <span class="offer-included-tag">{tagLabels[item.tag]}</span>
+        )}
       </li>
     ))}
   </ul>
@@ -134,23 +134,15 @@ const tagLabels = {
   }
 
   .offer-included-tag {
+    background-color: var(--gold);
     border-radius: 624.9375rem;
+    color: color-mix(in oklab, var(--pine) 70%, var(--black));
     flex-shrink: 0;
     font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.03125rem;
     padding: 0.25rem 0.625rem;
     text-transform: uppercase;
-  }
-
-  .offer-included-tag[data-tag='bonus'] {
-    background-color: var(--gold);
-    color: color-mix(in oklab, var(--pine) 70%, var(--black));
-  }
-
-  .offer-included-tag[data-tag='included'] {
-    background-color: var(--pine-soft);
-    color: var(--pine-ink);
   }
 
   .offer-included-text {

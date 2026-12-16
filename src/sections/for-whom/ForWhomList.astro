@@ -1,0 +1,118 @@
+---
+import CheckIcon from '#components/icons/CheckIcon.astro';
+import { copy } from '#source/copy';
+import { IconSize } from '#source/icons';
+
+const CHECK_STROKE_WIDTH_IN_PIXELS = 3;
+const benefits = [
+  { text: copy.text.benefitTableText, title: copy.text.benefitTableTitle },
+  { text: copy.text.benefitHomeText, title: copy.text.benefitHomeTitle },
+  { text: copy.text.benefitTabletText, title: copy.text.benefitTabletTitle },
+  { text: copy.text.benefitCastText, title: copy.text.benefitCastTitle },
+] as const;
+---
+<ul class="for-whom-list reveal">
+  {benefits.map((benefit) => (
+    <li class="for-whom-list-item">
+      <span class="for-whom-list-check">
+        <CheckIcon
+          size={IconSize.SMALL}
+          strokeWidth={CHECK_STROKE_WIDTH_IN_PIXELS}
+        />
+      </span>
+      <div class="for-whom-list-body">
+        <p class="for-whom-list-title">{benefit.title}</p>
+        <p class="for-whom-list-text">{benefit.text}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+<style>
+  .for-whom-list {
+    --paper-line: color-mix(in srgb, var(--paint-light-blue) 55%, transparent);
+    --paper-line-height: 1.75rem;
+    --paper-margin: color-mix(in srgb, var(--paint-red) 45%, transparent);
+    background-color: var(--card-background);
+    background-image:
+      linear-gradient(
+        90deg,
+        transparent 2.375rem,
+        var(--paper-margin) 2.375rem,
+        var(--paper-margin) 2.4375rem,
+        transparent 2.4375rem
+      ),
+      repeating-linear-gradient(
+        transparent 0,
+        transparent calc(var(--paper-line-height) - 0.0625rem),
+        var(--paper-line) calc(var(--paper-line-height) - 0.0625rem),
+        var(--paper-line) var(--paper-line-height)
+      );
+    background-position:
+      0 0,
+      0 var(--paper-line-height);
+    box-shadow:
+      0 0 0 0.0625rem var(--line),
+      0 1rem 1.5rem -1rem rgb(0 0 0 / 35%);
+    display: grid;
+    gap: var(--paper-line-height);
+    padding: var(--paper-line-height) 1.25rem var(--paper-line-height) 3.25rem;
+    position: relative;
+    rotate: 0.75deg;
+    z-index: 1;
+
+    @media (--below-desktop-screen) {
+      grid-column: 1;
+      grid-row: 2 / 4;
+      justify-self: center;
+      width: calc(100% - 1rem);
+    }
+
+    @media (--desktop-screen) {
+      grid-column: 2 / 4;
+      grid-row: 1;
+    }
+  }
+
+  .for-whom-list-body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .for-whom-list-check {
+    align-items: center;
+    color: var(--cranberry-ink);
+    display: flex;
+    flex: none;
+    height: var(--paper-line-height);
+  }
+
+  .for-whom-list-item {
+    display: flex;
+    gap: 0.625rem;
+  }
+
+  .for-whom-list-text {
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+    line-height: var(--paper-line-height);
+  }
+
+  .for-whom-list-title {
+    color: var(--text);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: var(--paper-line-height);
+  }
+
+  .for-whom-list::before {
+    background-color: color-mix(in srgb, var(--paint-yellow) 55%, transparent);
+    content: '';
+    height: 1.5rem;
+    left: 50%;
+    position: absolute;
+    rotate: -3deg;
+    top: -0.75rem;
+    translate: -50% 0;
+    width: 6rem;
+  }
+</style>

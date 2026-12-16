@@ -1,13 +1,10 @@
 ---
-import FeatureCard from '#components/FeatureCard.astro';
-import CheckIcon from '#components/icons/CheckIcon.astro';
 import SectionHeading from '#components/SectionHeading.astro';
+import ForWhomList from '#sections/for-whom/ForWhomList.astro';
 import { Image } from 'astro:assets';
 import tablePhoto from '#assets/photos/table-coloring.jpg';
 import { copy } from '#source/copy';
-import { IconSize } from '#source/icons';
 
-const CHECK_STROKE_WIDTH_IN_PIXELS = 2.75;
 const PHOTO_QUALITY_PERCENT = 70;
 const PHOTO_LARGE_WIDTH_IN_PIXELS = 1200;
 const PHOTO_MEDIUM_WIDTH_IN_PIXELS = 800;
@@ -19,12 +16,6 @@ const photoWidthsInPixels = [
   PHOTO_MEDIUM_WIDTH_IN_PIXELS,
   PHOTO_LARGE_WIDTH_IN_PIXELS,
 ] as const;
-const benefits = [
-  { text: copy.text.benefitTableText, title: copy.text.benefitTableTitle },
-  { text: copy.text.benefitHomeText, title: copy.text.benefitHomeTitle },
-  { text: copy.text.benefitTabletText, title: copy.text.benefitTabletTitle },
-  { text: copy.text.benefitCastText, title: copy.text.benefitCastTitle },
-];
 ---
 <section class="section section-yellow" data-part="for-whom">
   <div class="container section-stack">
@@ -45,55 +36,21 @@ const benefits = [
           widths={[...photoWidthsInPixels]}
         />
       </div>
-      <ul class="for-whom-benefit-list">
-        {benefits.map((benefit) => (
-          <FeatureCard text={benefit.text} title={benefit.title}>
-            <span class="for-whom-benefit-mark hover-tilt" slot="visual">
-              <CheckIcon
-                size={IconSize.MEDIUM}
-                strokeWidth={CHECK_STROKE_WIDTH_IN_PIXELS}
-              />
-            </span>
-          </FeatureCard>
-        ))}
-      </ul>
+      <ForWhomList />
     </div>
   </div>
 </section>
 <style>
-  .for-whom-benefit-list {
-    display: grid;
-    gap: 1.25rem 0.75rem;
-
-    @media (--desktop-screen) {
-      align-self: stretch;
-      grid-auto-rows: 1fr;
-    }
-
-    @media (--tablet-screen) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .for-whom-benefit-mark {
-    align-items: center;
-    background-color: var(--cranberry);
-    border-radius: 624.9375rem;
-    color: var(--snow);
-    display: flex;
-    flex-shrink: 0;
-    height: 1.75rem;
-    justify-content: center;
-    translate: 0 0.125rem;
-    width: 1.75rem;
-  }
-
   .for-whom-body {
     display: grid;
-    gap: var(--split-gap);
+
+    @media (--below-desktop-screen) {
+      grid-template-rows: auto 2.5rem auto;
+    }
 
     @media (--desktop-screen) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      grid-template-columns: minmax(0, 1.15fr) 4rem minmax(0, 1fr);
     }
   }
 
@@ -110,5 +67,15 @@ const benefits = [
     display: grid;
     isolation: isolate;
     overflow: hidden;
+
+    @media (--below-desktop-screen) {
+      grid-column: 1;
+      grid-row: 1 / 3;
+    }
+
+    @media (--desktop-screen) {
+      grid-column: 1 / 3;
+      grid-row: 1;
+    }
   }
 </style>
