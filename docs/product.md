@@ -48,7 +48,7 @@ The product has one name for each job. Where the page sells it, in the buy butto
 
 - The price and a buy button show before any scrolling, on phones and computers
 - Every buy button leads to the same checkout over https
-- Phones keep a buy bar with the price at the bottom of the screen
+- Phones keep a buy bar with the price at the bottom of the screen while the hero buy button is not fully in view, and the bar leaves when only its own space hides that button
 - Every checkout link carries `src=site` and the campaign of the visit
 
 ### Trust
