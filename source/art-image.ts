@@ -13,11 +13,11 @@ export const artThumbSizing = {
   widths: [artThumbWidthsInPixels.small, artThumbWidthsInPixels.large],
 } as const satisfies ImageSizing;
 export const heroDeviceSizing = {
-  sizes: '(min-width: 64rem) 18.125rem, 17rem',
+  sizes: '(min-width: 64rem) 16rem, 15rem',
   widths: [heroDeviceWidthsInPixels.small, heroDeviceWidthsInPixels.large],
 } as const;
 export const heroProductSizing = {
-  sizes: 'calc(50vw - 1.375rem)',
+  sizes: 'calc((100vw - 2.75rem) / 1.8)',
   widths: [
     heroProductWidthsInPixels.small,
     heroProductWidthsInPixels.medium,
