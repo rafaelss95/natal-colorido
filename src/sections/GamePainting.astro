@@ -2,9 +2,9 @@
 import SegmentedControl from '#components/SegmentedControl.astro';
 import GameBackButton from '#sections/game-painting/GameBackButton.astro';
 import GameCoach from '#sections/game-painting/GameCoach.astro';
-import GameDialogs from '#sections/game-painting/GameDialogs.astro';
-import GameEffects from '#sections/game-painting/GameEffects.astro';
+import GameDoneDialog from '#sections/game-painting/GameDoneDialog.astro';
 import GamePalette from '#sections/game-painting/GamePalette.astro';
+import GameRestartDialog from '#sections/game-painting/GameRestartDialog.astro';
 import GameSheet from '#sections/game-painting/GameSheet.astro';
 import GameToolbar from '#sections/game-painting/GameToolbar.astro';
 import { copy } from '#source/copy';
@@ -67,8 +67,8 @@ type Props = { openTitle?: string | null };
     <GameCoach />
     <GamePalette />
   </div>
-  <GameEffects />
-  <GameDialogs />
+  <GameDoneDialog />
+  <GameRestartDialog />
 </section>
 <style>
   .game-painting-card {

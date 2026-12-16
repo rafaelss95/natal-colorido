@@ -1,0 +1,170 @@
+---
+import AwardIcon from '#components/icons/AwardIcon.astro';
+import BookOpenIcon from '#components/icons/BookOpenIcon.astro';
+import CalendarIcon from '#components/icons/CalendarIcon.astro';
+import PaintBucketIcon from '#components/icons/PaintBucketIcon.astro';
+import PaletteIcon from '#components/icons/PaletteIcon.astro';
+import { copy, includedPages } from '#source/copy';
+import { gameDrawings } from '#source/game-drawings';
+import { IconSize } from '#source/icons';
+import type { IncludedItem } from '#source/included-tag';
+import { IncludedTag } from '#source/included-tag';
+
+const includedItems = [
+  {
+    icon: BookOpenIcon,
+    label: includedPages(gameDrawings.length),
+    purpose: copy.text.includedPagesPurpose,
+    tag: IncludedTag.INCLUDED,
+  },
+  {
+    icon: CalendarIcon,
+    label: copy.text.includedAdvent,
+    purpose: copy.text.includedAdventPurpose,
+    tag: IncludedTag.INCLUDED,
+  },
+  {
+    icon: AwardIcon,
+    label: copy.text.includedCertificate,
+    purpose: copy.text.includedCertificatePurpose,
+    tag: IncludedTag.INCLUDED,
+  },
+  {
+    icon: PaletteIcon,
+    label: copy.text.includedColorIdeas,
+    purpose: copy.text.includedColorIdeasPurpose,
+    tag: IncludedTag.INCLUDED,
+  },
+  {
+    icon: PaintBucketIcon,
+    label: copy.text.includedGame,
+    purpose: copy.text.includedGamePurpose,
+    tag: IncludedTag.BONUS,
+  },
+] as const satisfies ReadonlyArray<IncludedItem>;
+const tagLabels = {
+  [IncludedTag.BONUS]: copy.text.includedBonusTag,
+  [IncludedTag.INCLUDED]: copy.text.includedTag,
+} as const satisfies Readonly<Record<IncludedTag, string>>;
+---
+<div class="offer-included">
+  <h3 class="offer-included-title">{copy.text.includedTitle}</h3>
+  <ul class="offer-included-list">
+    {includedItems.map((item) => (
+      <li class="hover-group offer-included-item">
+        <span class="hover-tilt offer-included-icon">
+          <item.icon size={IconSize.LARGE} />
+        </span>
+        <span class="offer-included-text">
+          <span class="offer-included-label">{item.label}</span>
+          <span class="offer-included-purpose">{item.purpose}</span>
+        </span>
+        <span class="offer-included-tag" data-tag={item.tag}>
+          {tagLabels[item.tag]}
+        </span>
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .offer-included {
+    display: flex;
+    flex-direction: column;
+
+    @media (--below-desktop-screen) {
+      gap: 0.75rem;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: 0.5rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: 0.75rem;
+    }
+  }
+
+  .offer-included-icon {
+    color: var(--cranberry);
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .offer-included-item {
+    align-items: center;
+    color: var(--text);
+    display: flex;
+    font-size: 0.9375rem;
+    gap: 0.75rem;
+    line-height: 1.35;
+
+    @media (--below-desktop-screen) {
+      padding-block: 0.4375rem;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      padding-block: 0.1875rem;
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      padding-block: 0.4375rem;
+    }
+  }
+
+  .offer-included-item:not(:first-child) {
+    border-top: 0.0625rem solid var(--line);
+  }
+
+  .offer-included-label {
+    font-weight: 600;
+  }
+
+  .offer-included-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .offer-included-purpose {
+    color: var(--text-soft);
+    font-size: 0.8125rem;
+
+    @media (--desktop-screen) and (--short-screen) {
+      display: none;
+    }
+  }
+
+  .offer-included-tag {
+    border-radius: 624.9375rem;
+    flex-shrink: 0;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.03125rem;
+    padding: 0.25rem 0.625rem;
+    text-transform: uppercase;
+  }
+
+  .offer-included-tag[data-tag='bonus'] {
+    background-color: var(--gold);
+    color: color-mix(in oklab, var(--pine) 70%, var(--black));
+  }
+
+  .offer-included-tag[data-tag='included'] {
+    background-color: var(--pine-soft);
+    color: var(--pine-ink);
+  }
+
+  .offer-included-text {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 0.125rem;
+  }
+
+  .offer-included-title {
+    color: var(--text-soft);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.125rem;
+    text-transform: uppercase;
+  }
+</style>

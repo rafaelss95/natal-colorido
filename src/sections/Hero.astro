@@ -1,20 +1,11 @@
 ---
-import Button from '#components/Button.astro';
-import BuyButton from '#components/BuyButton.astro';
-import ArrowDownIcon from '#components/icons/ArrowDownIcon.astro';
-import HeroPrice from '#sections/hero/HeroPrice.astro';
+import HeroBuy from '#sections/hero/HeroBuy.astro';
 import ProductPair from '#sections/hero/ProductPair.astro';
 import Snowfall from '#sections/hero/Snowfall.astro';
 import { ageRangesInYears } from '#source/age-ranges';
-import { ButtonTone } from '#source/button-tone';
-import { ButtonVariant } from '#source/button-variant';
-import { ButtonWidth } from '#source/button-width';
-import { BuyButtonEffect } from '#source/buy-button-effect';
 import { CheckoutLocation } from '#source/checkout-location';
-import { ageNote, copy, heroTitle, paymentSummary } from '#source/copy';
-import { ebook } from '#source/ebook';
+import { ageNote, copy, heroTitle } from '#source/copy';
 import { gameDrawings } from '#source/game-drawings';
-import { IconSize } from '#source/icons';
 import { ProductPairVariant } from '#source/product-pair-variant';
 
 const checkoutLocation = CheckoutLocation.HERO;
@@ -44,21 +35,7 @@ const checkoutLocation = CheckoutLocation.HERO;
         <p class="hero-digital-note">{copy.text.heroDigitalNote}</p>
         <p class="hero-lead">{copy.text.heroLead}</p>
       </div>
-      <div class="hero-buy">
-        <HeroPrice />
-        <div class="hero-actions" data-visible>
-          <Button href="/#desenhos" tone={ButtonTone.SECONDARY}>
-            {copy.text.heroSeeDrawings}
-            <ArrowDownIcon size={IconSize.MEDIUM} />
-          </Button>
-          <BuyButton
-            effect={BuyButtonEffect.SHINE}
-            variant={ButtonVariant.FULL}
-            width={ButtonWidth.FULL_ON_PHONE}
-          />
-        </div>
-        <p class="hero-trust">{paymentSummary(ebook.guaranteeInDays)}</p>
-      </div>
+      <HeroBuy />
     </div>
     <div class="hero-visual">
       <div class="hero-pair" data-part="hero-pair">
@@ -83,25 +60,6 @@ const checkoutLocation = CheckoutLocation.HERO;
     color: var(--cranberry-ink);
   }
 
-  .hero-actions {
-    display: flex;
-
-    @media (--phone-screen) {
-      flex-direction: column;
-      gap: 0.625rem;
-    }
-
-    @media (--tablet-screen) {
-      align-items: center;
-      flex-direction: row;
-      gap: 0.75rem;
-    }
-
-    @media (--tablet-screen) and (--below-desktop-screen) {
-      justify-content: center;
-    }
-  }
-
   .hero-age {
     background-color: var(--pine-soft);
     border-radius: 624.9375rem;
@@ -121,19 +79,6 @@ const checkoutLocation = CheckoutLocation.HERO;
 
     @media (--tablet-screen) and (--below-desktop-screen) {
       align-self: center;
-    }
-  }
-
-  .hero-buy {
-    display: flex;
-    flex-direction: column;
-
-    @media (--phone-screen) {
-      gap: 0.5rem;
-    }
-
-    @media (--tablet-screen) {
-      gap: 1.25rem;
     }
   }
 
@@ -269,11 +214,6 @@ const checkoutLocation = CheckoutLocation.HERO;
     @media (--tablet-screen) {
       font-size: 3.625rem;
     }
-  }
-
-  .hero-trust {
-    color: var(--text-soft);
-    font-size: 0.8125rem;
   }
 
   .hero-visual {

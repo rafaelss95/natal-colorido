@@ -26,6 +26,9 @@
     viewBox="0 0 720 900"
   ></svg>
 </div>
+<template data-part="game-ripple-template">
+  <span class="game-sheet-ripple"></span>
+</template>
 <template data-part="game-label-template">
   <svg>
     <text class="game-sheet-label"></text>
@@ -81,6 +84,21 @@
     transition: opacity 0.25s var(--ease-standard);
   }
 
+  .game-sheet-ripple {
+    background-color: var(--swatch-color);
+    border-radius: 50%;
+    height: 4rem;
+    pointer-events: none;
+    position: absolute;
+    translate: -50% -50%;
+    width: 4rem;
+    z-index: 2;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: ripple 0.5s var(--ease-out) forwards;
+    }
+  }
+
   .game-sheet:not([data-peeking]) .game-sheet-peek {
     opacity: 0;
   }
@@ -106,6 +124,18 @@
   @keyframes refresh {
     from {
       opacity: 0.35;
+    }
+  }
+
+  @keyframes ripple {
+    from {
+      opacity: 0.5;
+      scale: 0.15;
+    }
+
+    to {
+      opacity: 0;
+      scale: 1.5;
     }
   }
 </style>

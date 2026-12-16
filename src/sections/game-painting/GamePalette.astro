@@ -1,5 +1,6 @@
 ---
 import EraserIcon from '#components/icons/EraserIcon.astro';
+import GameSwatchTooltip from '#sections/game-painting/GameSwatchTooltip.astro';
 import { ColorName, colorNameText } from '#source/color-name';
 import { copy } from '#source/copy';
 import { IconSize } from '#source/icons';
@@ -25,11 +26,7 @@ const freePaints = [
 ] as const;
 ---
 <div class="game-palette" data-part="game-palette">
-  <span
-    aria-hidden="true"
-    class="game-palette-swatch-tooltip"
-    data-part="game-swatch-tooltip"
-  ></span>
+  <GameSwatchTooltip />
   <div class="game-palette-swatches" data-part="game-number-swatches"></div>
   <div class="game-palette-swatches" data-part="game-free-swatches" hidden>
     <button
@@ -168,39 +165,6 @@ const freePaints = [
     min-width: 1.625rem;
     padding-inline: 0.3125rem;
     place-items: center;
-  }
-
-  .game-palette-swatch-tooltip {
-    border-radius: 0.5rem;
-    box-shadow:
-      0 0 0 0.0625rem color-mix(in oklab, currentcolor 30%, transparent),
-      0 0.5rem 1rem -0.5rem rgb(0 0 0 / 45%);
-    font-size: 0.75rem;
-    font-weight: 600;
-    left: var(--tooltip-center-x, 0);
-    line-height: 1.4;
-    padding: 0.3125rem 0.625rem;
-    pointer-events: none;
-    position: fixed;
-    top: var(--tooltip-bottom-y, 0);
-    transition: opacity 0.15s var(--ease-standard);
-    translate: -50% 0;
-    white-space: nowrap;
-    z-index: 5;
-  }
-
-  .game-palette-swatch-tooltip:not([data-backdrop='light']) {
-    background-color: var(--text);
-    color: var(--background);
-  }
-
-  .game-palette-swatch-tooltip:not([data-shown]) {
-    opacity: 0;
-  }
-
-  .game-palette-swatch-tooltip[data-backdrop='light'] {
-    background-color: var(--tooltip-on-light-background);
-    color: var(--tooltip-on-light-text);
   }
 
   .game-palette-swatch:not(.game-palette-swatch-eraser)
