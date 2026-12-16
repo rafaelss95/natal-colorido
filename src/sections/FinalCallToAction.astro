@@ -2,47 +2,27 @@
 import { pageImages } from '#assets/page-images';
 import BuyButton from '#components/BuyButton.astro';
 import FloatCard from '#components/FloatCard.astro';
-import IconButton from '#components/IconButton.astro';
-import DownloadIcon from '#components/icons/DownloadIcon.astro';
-import LinkIcon from '#components/icons/LinkIcon.astro';
-import PencilLineIcon from '#components/icons/PencilLineIcon.astro';
-import ShoppingBagIcon from '#components/icons/ShoppingBagIcon.astro';
 import PhaseContent from '#components/PhaseContent.astro';
 import PhaseText from '#components/PhaseText.astro';
 import Price from '#components/Price.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import WhatsAppIcon from '#components/WhatsAppIcon.astro';
+import FinalFlow from '#sections/final-call-to-action/FinalFlow.astro';
+import FinalStars from '#sections/final-call-to-action/FinalStars.astro';
+import FinalShare from '#sections/final-call-to-action/FinalShare.astro';
 import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
 import { CheckoutLocation } from '#source/checkout-location';
-import { copy, shareMessage } from '#source/copy';
+import { copy } from '#source/copy';
 import { PageImage } from '#source/ebook';
 import { HeadingSize } from '#source/heading-size';
-import { IconButtonVariant } from '#source/icon-button-variant';
-import { IconSize } from '#source/icons';
 import { offerPhases } from '#source/offer-calendar';
 import { phaseTexts } from '#source/price-texts';
 import { PricePlacement } from '#source/price-placement';
-import { starPath } from '#source/star-path';
 import { BuyButtonEffect } from '#source/buy-button-effect';
 import { SectionHeadingTextWidth } from '#source/section-heading-text-width';
 import { SectionHeadingTitleAlign } from '#source/section-heading-title-align';
 import { SectionHeadingTone } from '#source/section-heading-tone';
 
-const INNER_POINT_SCALE = 0.42;
-const stars = [
-  { centerX: 760, centerY: 18, radius: 5 },
-  { centerX: 860, centerY: 470, radius: 5 },
-  { centerX: 980, centerY: 440, radius: 6 },
-  { centerX: 1040, centerY: 260, radius: 5 },
-];
-const familyShareUrl = new URL('https://wa.me/');
-familyShareUrl.searchParams.set('text', shareMessage(Astro.site?.href ?? ''));
-const flowSteps = [
-  { icon: ShoppingBagIcon, label: copy.text.finalFlowGet },
-  { icon: DownloadIcon, label: copy.text.finalFlowDownload },
-  { icon: PencilLineIcon, label: copy.text.finalFlowPaint },
-];
 const checkoutLocation = CheckoutLocation.FINAL;
 ---
 <section
@@ -52,26 +32,7 @@ const checkoutLocation = CheckoutLocation.FINAL;
 >
   <div class="container">
     <div class="final-call-to-action-card hover-lift reveal">
-      <svg
-        aria-hidden="true"
-        class="final-call-to-action-background"
-        preserveAspectRatio="xMidYMid slice"
-        viewBox="0 0 1200 500"
-      >
-        {stars.map((star) => (
-          <path
-            class="final-call-to-action-star"
-            d={starPath(
-              star.centerX,
-              star.centerY,
-              star.radius,
-              star.radius * INNER_POINT_SCALE,
-            )}
-          />
-        ))}
-        <circle class="final-call-to-action-glow" cx="1100" cy="520" r="260" />
-        <circle class="final-call-to-action-glow" cx="80" cy="-40" r="180" />
-      </svg>
+      <FinalStars />
       <div class="final-call-to-action-inner">
         <div class="final-call-to-action-copy">
           <div class="final-call-to-action-intro">
@@ -88,19 +49,7 @@ const checkoutLocation = CheckoutLocation.FINAL;
               </p>
               {copy.text.finalText}
             </SectionHeading>
-            <ol
-              aria-label={copy.text.finalFlowLabel}
-              class="final-call-to-action-flow"
-            >
-              {flowSteps.map((step) => (
-                <li class="final-call-to-action-flow-step hover-group">
-                  <span class="final-call-to-action-flow-icon hover-tilt">
-                    <step.icon size={IconSize.MEDIUM} />
-                  </span>
-                  {step.label}
-                </li>
-              ))}
-            </ol>
+            <FinalFlow />
           </div>
           <div class="final-call-to-action-purchase">
             <div class="final-call-to-action-deal">
@@ -138,54 +87,12 @@ const checkoutLocation = CheckoutLocation.FINAL;
             <FloatCard image={pageImages[PageImage.LIVING_ROOM_COLOR]} />
           </div>
         </div>
-        <div
-          class="final-call-to-action-share"
-          data-part="share"
-          data-share-url={Astro.site?.href ?? ''}
-        >
-          <p class="final-call-to-action-share-label">{copy.text.shareLabel}</p>
-          <div class="final-call-to-action-share-buttons">
-            <IconButton
-              href={familyShareUrl.href}
-              label={copy.text.shareWhatsAppLabel}
-              rel="noopener"
-              target="_blank"
-              tooltip={copy.text.shareWhatsAppTooltip}
-              variant={IconButtonVariant.ON_DARK}
-            >
-              <WhatsAppIcon />
-            </IconButton>
-            <IconButton
-              data-tooltip-feedback={copy.text.shareCopied}
-              label={copy.text.shareCopyLabel}
-              part="share-copy"
-              variant={IconButtonVariant.ON_DARK}
-            >
-              <LinkIcon size={IconSize.LARGE} />
-            </IconButton>
-          </div>
-          <span
-            aria-live="polite"
-            class="final-call-to-action-share-announcement"
-            data-part="share-announcement"
-          />
-        </div>
+        <FinalShare />
       </div>
     </div>
   </div>
 </section>
-<script>
-  import '#scripts/share';
-</script>
 <style>
-  .final-call-to-action-background {
-    height: 100%;
-    inset: 0;
-    pointer-events: none;
-    position: absolute;
-    width: 100%;
-  }
-
   .final-call-to-action-buy {
     align-self: end;
 
@@ -267,73 +174,6 @@ const checkoutLocation = CheckoutLocation.FINAL;
     width: 42%;
   }
 
-  .final-call-to-action-flow {
-    background-color: color-mix(in oklab, var(--snow) 10%, transparent);
-    border-radius: 0.75rem;
-    box-shadow: 0 0 0 0.0625rem
-      color-mix(in oklab, var(--snow) 15%, transparent);
-    display: flex;
-
-    @media (--phone-screen) {
-      gap: 1.25rem;
-      padding: 0.625rem 0.75rem;
-    }
-
-    @media (--tablet-screen) {
-      gap: 1.75rem;
-      padding: 0.75rem 1rem;
-    }
-  }
-
-  .final-call-to-action-flow-icon {
-    color: color-mix(in oklab, var(--gold) 42%, var(--snow));
-    display: flex;
-  }
-
-  .final-call-to-action-flow-step {
-    align-items: center;
-    color: var(--snow);
-    display: flex;
-    flex: 1 1 auto;
-    font-weight: 600;
-    gap: 0.375rem;
-    justify-content: center;
-    position: relative;
-    white-space: nowrap;
-
-    @media (--phone-screen) {
-      font-size: 0.8125rem;
-    }
-
-    @media (--tablet-screen) {
-      font-size: 0.875rem;
-    }
-  }
-
-  .final-call-to-action-flow-step:not(:last-child)::after {
-    border-right: 0.125rem solid var(--gold);
-    border-top: 0.125rem solid var(--gold);
-    content: '';
-    height: 0.3125rem;
-    position: absolute;
-    rotate: 45deg;
-    top: calc(50% - 0.21875rem);
-    width: 0.3125rem;
-
-    @media (--phone-screen) {
-      right: -0.84375rem;
-    }
-
-    @media (--tablet-screen) {
-      right: -1.09375rem;
-    }
-  }
-
-  .final-call-to-action-glow {
-    fill: var(--paper-white);
-    opacity: 0.04;
-  }
-
   .final-call-to-action-inner {
     align-items: center;
     display: grid;
@@ -401,42 +241,6 @@ const checkoutLocation = CheckoutLocation.FINAL;
       display: flex;
       flex-wrap: wrap;
     }
-  }
-
-  .final-call-to-action-share {
-    align-items: flex-start;
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
-
-    @media (--desktop-screen) {
-      grid-area: share;
-    }
-  }
-
-  .final-call-to-action-share-announcement {
-    clip-path: inset(50%);
-    height: 0.0625rem;
-    overflow: hidden;
-    position: absolute;
-    white-space: nowrap;
-    width: 0.0625rem;
-  }
-
-  .final-call-to-action-share-buttons {
-    display: flex;
-    gap: 0.5rem;
-  }
-
-  .final-call-to-action-share-label {
-    color: color-mix(in oklab, var(--snow) 80%, transparent);
-    font-size: 0.875rem;
-    font-weight: 600;
-  }
-
-  .final-call-to-action-star {
-    fill: var(--gold);
-    opacity: 0.85;
   }
 
   .final-call-to-action-visual {

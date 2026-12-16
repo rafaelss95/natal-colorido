@@ -1,0 +1,278 @@
+---
+import { gameFiles } from '#assets/game-files';
+import DrawingCard from '#components/DrawingCard.astro';
+import DrawingMeta from '#components/DrawingMeta.astro';
+import LevelStars from '#components/LevelStars.astro';
+import ArrowRightIcon from '#components/icons/ArrowRightIcon.astro';
+import CheckIcon from '#components/icons/CheckIcon.astro';
+import { copy, gameColorCount } from '#source/copy';
+import { DrawingLevel, gameDrawings } from '#source/game-drawings';
+import { IconSize } from '#source/icons';
+import { PaperCardElement } from '#source/paper-card-element';
+import { PaperCardSize } from '#source/paper-card-size';
+---
+<ul class="game-drawings-grid" data-part="game-grid" data-sorting>
+  <li class="game-drawings-grid-loading" data-part="game-list-loading">
+    {copy.text.gameListLoading}
+  </li>
+  {gameDrawings.map((drawing) => {
+    const files = gameFiles(drawing.id);
+    return (
+      <li
+        class="game-drawings-grid-item"
+        data-id={drawing.id}
+        data-ink={files.ink}
+        data-level={drawing.level}
+        data-map={files.map}
+        data-part="game-item"
+        data-state="new"
+        data-title={drawing.title}
+      >
+        <DrawingCard
+          caption={drawing.title}
+          element={PaperCardElement.BUTTON}
+          image={files.thumb}
+          imagePart="game-thumb"
+          part="game-drawing"
+          size={PaperCardSize.COMPACT}
+        >
+          <span class="game-drawings-grid-badge game-drawings-grid-badge-going">
+            {copy.text.gameBadgeContinue}
+          </span>
+          <span class="game-drawings-grid-badge game-drawings-grid-badge-done">
+            <CheckIcon size={IconSize.EXTRA_SMALL} />
+            {copy.text.gameBadgeDone}
+          </span>
+          <DrawingMeta
+            level={drawing.level}
+            slot="details"
+            text={gameColorCount(files.colorCount)}
+          />
+          <span
+            aria-label={copy.text.gameProgressLabel}
+            aria-valuemax="100"
+            aria-valuemin="0"
+            aria-valuenow="0"
+            class="game-drawings-grid-progress"
+            data-part="game-progress"
+            role="progressbar"
+            slot="details"
+          >
+            <span class="game-drawings-grid-progress-bar" />
+          </span>
+        </DrawingCard>
+      </li>
+    );
+  })}
+  <li
+    class="game-drawings-grid-item game-drawings-grid-more"
+    data-part="game-more"
+    data-target={DrawingLevel.DETAILED}
+    hidden
+  >
+    <button
+      class="game-drawings-grid-more-button"
+      data-part="game-more-button"
+      type="button"
+    >
+      <span class="game-drawings-grid-more-choice game-drawings-grid-more-choice-simple">
+        <LevelStars level={DrawingLevel.SIMPLE} size={IconSize.LARGE} />
+        {copy.text.gameMoreSimple}
+      </span>
+      <span class="game-drawings-grid-more-choice game-drawings-grid-more-choice-detailed">
+        <LevelStars level={DrawingLevel.DETAILED} size={IconSize.LARGE} />
+        {copy.text.gameMoreDetailed}
+      </span>
+      <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
+    </button>
+  </li>
+</ul>
+<style>
+  .game-drawings-grid {
+    display: grid;
+    gap: 1rem;
+    position: relative;
+
+    @media (--desktop-screen) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @media (--laptop-screen) and (--below-desktop-screen) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @media (--phone-screen) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--tablet-screen) and (--below-laptop-screen) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .game-drawings-grid-badge {
+    align-items: center;
+    border-radius: 624.9375rem;
+    box-shadow: 0 0.25rem 0.625rem -0.375rem rgb(0 0 0 / 50%);
+    font-size: 0.75rem;
+    font-weight: 700;
+    gap: 0.25rem;
+    left: 0.5rem;
+    line-height: 1;
+    padding: 0.375rem 0.625rem;
+    position: absolute;
+    top: 0.5rem;
+
+    @media (prefers-reduced-motion: no-preference) {
+      --badge-delay: calc(var(--entry-index, 0) * 45ms + 0.2s);
+      animation: badge-in 0.4s var(--ease-out) var(--badge-delay) backwards;
+    }
+  }
+
+  .game-drawings-grid-badge-done {
+    background-color: var(--pine);
+    color: var(--snow);
+  }
+
+  .game-drawings-grid-badge-going {
+    background-color: var(--gold);
+    color: var(--pine-dark);
+  }
+
+  .game-drawings-grid-item:not([data-state='done'])
+    .game-drawings-grid-badge-done,
+  .game-drawings-grid-item:not([data-state='going'])
+    .game-drawings-grid-badge-going {
+    display: none;
+  }
+
+  .game-drawings-grid-item:not([data-state='going'])
+    .game-drawings-grid-progress {
+    visibility: hidden;
+  }
+
+  .game-drawings-grid-item:not([hidden]) {
+    display: grid;
+  }
+
+  .game-drawings-grid-item[data-entering] {
+    @media (prefers-reduced-motion: no-preference) {
+      --entry-delay: calc(var(--entry-index, 0) * 45ms);
+      animation: rise 0.5s var(--ease-out) var(--entry-delay) backwards;
+    }
+  }
+
+  .game-drawings-grid-item[data-state='done'] .game-drawings-grid-badge-done,
+  .game-drawings-grid-item[data-state='going'] .game-drawings-grid-badge-going {
+    display: flex;
+  }
+
+  .game-drawings-grid-item[data-waiting] {
+    opacity: 0;
+  }
+
+  .game-drawings-grid-loading {
+    color: var(--text-soft);
+    font-size: 0.875rem;
+    inset: 3rem 0 auto;
+    position: absolute;
+    text-align: center;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: list-loading-pulse 1.2s var(--ease-standard) infinite alternate;
+    }
+  }
+
+  .game-drawings-grid-more-button {
+    align-items: center;
+    border: 0.125rem dashed var(--line);
+    border-radius: 1.25rem;
+    color: var(--pine-ink);
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+    gap: 0.375rem;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+    transition:
+      background-color 0.15s var(--ease-standard),
+      transform 0.15s var(--ease-standard);
+  }
+
+  .game-drawings-grid-more-button:active {
+    transform: translateY(0.1875rem);
+  }
+
+  .game-drawings-grid-more-button:hover:not(:active) {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+      transform: translateY(-0.125rem);
+    }
+  }
+
+  .game-drawings-grid-more-choice {
+    align-items: center;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .game-drawings-grid-more[data-target='detailed']
+    .game-drawings-grid-more-choice-detailed,
+  .game-drawings-grid-more[data-target='simple']
+    .game-drawings-grid-more-choice-simple {
+    display: flex;
+  }
+
+  .game-drawings-grid-more[data-target='detailed']
+    .game-drawings-grid-more-choice-simple,
+  .game-drawings-grid-more[data-target='simple']
+    .game-drawings-grid-more-choice-detailed {
+    display: none;
+  }
+
+  .game-drawings-grid-progress {
+    background-color: var(--line);
+    border-radius: 624.9375rem;
+    display: block;
+    height: 0.375rem;
+    overflow: hidden;
+  }
+
+  .game-drawings-grid-progress-bar {
+    background-color: var(--pine-ink);
+    display: block;
+    height: 100%;
+    transform: scaleX(var(--progress-ratio, 0));
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .game-drawings-grid:not([data-sorting]) > .game-drawings-grid-loading {
+    display: none;
+  }
+
+  .game-drawings-grid[data-sorting] > .game-drawings-grid-item {
+    visibility: hidden;
+  }
+
+  @keyframes badge-in {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  @keyframes list-loading-pulse {
+    from {
+      opacity: 0.45;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+</style>

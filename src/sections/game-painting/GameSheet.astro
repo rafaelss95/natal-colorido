@@ -1,0 +1,141 @@
+---
+---
+<div class="game-sheet" data-part="game-sheet">
+  <canvas
+    class="game-sheet-layer"
+    data-part="game-paint"
+    height="900"
+    width="720"
+  ></canvas>
+  <canvas
+    class="game-sheet-layer game-sheet-peek"
+    data-part="game-peek"
+    height="900"
+    width="720"
+  ></canvas>
+  <canvas
+    class="game-sheet-layer game-sheet-ink"
+    data-part="game-ink"
+    height="1350"
+    width="1080"
+  ></canvas>
+  <svg
+    aria-hidden="true"
+    class="game-sheet-layer game-sheet-labels"
+    data-part="game-labels"
+    viewBox="0 0 720 900"
+  ></svg>
+</div>
+<template data-part="game-ripple-template">
+  <span class="game-sheet-ripple"></span>
+</template>
+<template data-part="game-label-template">
+  <svg>
+    <text class="game-sheet-label"></text>
+  </svg>
+</template>
+<style>
+  .game-sheet {
+    background-color: var(--paper-white);
+    left: 0;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    transform-origin: 0 0;
+  }
+
+  .game-sheet-ink,
+  .game-sheet-labels {
+    pointer-events: none;
+  }
+
+  .game-sheet-label {
+    dominant-baseline: central;
+    font-family: var(--font-sans);
+    text-anchor: middle;
+    transition: opacity 0.25s var(--ease-standard);
+  }
+
+  .game-sheet-label:not([data-current]) {
+    fill: var(--number-ink);
+    font-weight: 600;
+  }
+
+  .game-sheet-label[data-current] {
+    fill: var(--base-text);
+    font-weight: 700;
+  }
+
+  .game-sheet-label[data-painted] {
+    opacity: 0;
+  }
+
+  .game-sheet-layer {
+    display: block;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+  }
+
+  .game-sheet-peek {
+    pointer-events: none;
+    transition: opacity 0.25s var(--ease-standard);
+  }
+
+  .game-sheet-ripple {
+    background-color: var(--swatch-color);
+    border-radius: 50%;
+    height: 4rem;
+    pointer-events: none;
+    position: absolute;
+    translate: -50% -50%;
+    width: 4rem;
+    z-index: 2;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: ripple 0.5s var(--ease-out) forwards;
+    }
+  }
+
+  .game-sheet:not([data-peeking]) .game-sheet-peek {
+    opacity: 0;
+  }
+
+  .game-sheet[data-gliding] {
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .game-sheet[data-peeking] .game-sheet-labels {
+    visibility: hidden;
+  }
+
+  .game-sheet[data-peeking] .game-sheet-peek {
+    opacity: 1;
+  }
+
+  .game-sheet[data-refreshing] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: refresh 0.35s var(--ease-standard);
+    }
+  }
+
+  @keyframes refresh {
+    from {
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes ripple {
+    from {
+      opacity: 0.5;
+      scale: 0.15;
+    }
+
+    to {
+      opacity: 0;
+      scale: 1.5;
+    }
+  }
+</style>

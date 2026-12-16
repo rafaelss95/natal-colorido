@@ -495,7 +495,7 @@ function renderSwatches(): void {
     swatch.dataset.colorName = colorNameText(entry.name);
     swatch.setAttribute('aria-pressed', String(entry.number === state.selectedNumber));
     swatch.toggleAttribute('data-done', isColorDone(drawing, entry.number));
-    const number = swatch.querySelector('.game-painting-swatch-number');
+    const number = swatch.querySelector('.game-palette-swatch-number');
     if (number != null) {
       number.textContent = String(shownNumber);
     }
@@ -652,7 +652,7 @@ function updateCoach(): void {
   }
   const swatch = templateElement(coachSwatchTemplate);
   const entry = drawing.data.palette.find((candidate) => candidate.number === state.selectedNumber);
-  const number = swatch?.querySelector('.game-painting-coach-swatch-number');
+  const number = swatch?.querySelector('.game-coach-swatch-number');
   if (swatch == null || number == null) {
     return;
   }
@@ -681,13 +681,13 @@ onSheetTap((point) => {
 numberSwatches.addEventListener('click', (event) => {
   const swatch =
     event.target instanceof Element
-      ? event.target.closest<HTMLElement>('.game-painting-swatch')
+      ? event.target.closest<HTMLElement>('.game-palette-swatch')
       : null;
   if (swatch == null) {
     return;
   }
   state.selectedNumber = Number(swatch.dataset.number);
-  for (const other of numberSwatches.querySelectorAll('.game-painting-swatch')) {
+  for (const other of numberSwatches.querySelectorAll('.game-palette-swatch')) {
     other.setAttribute('aria-pressed', String(other === swatch));
   }
   setPeeking(false);
