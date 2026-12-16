@@ -152,7 +152,7 @@ Custom properties in a style rule are alphabetical by name. Other properties in 
 
 Name files and folders in English, except the Portuguese route files in `src/pages`. Components in `src/components`, `src/layouts`, and `src/sections` are PascalCase. Every other file is kebab-case.
 
-Tracked text files use LF and end with a newline. Files stay under 1000 lines.
+Tracked text files use LF and end with a newline. Files stay under 1000 lines, and an Astro component stays at 400 lines or fewer, split into smaller components past that.
 
 An SVG in `public` holds one `svg` root and no comment.
 

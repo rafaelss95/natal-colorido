@@ -11,6 +11,7 @@ import {
 import { booleanPrefixProblems } from '#source/checks/boolean-prefix-rules';
 import { browserTestProblems } from '#source/checks/browser-test-rules';
 import { classProblems } from '#source/checks/class-rules';
+import { componentLengthProblems } from '#source/checks/component-length-rules';
 import { componentPropProblems } from '#source/checks/component-prop-rules';
 import { controlFlowProblems } from '#source/checks/control-flow-rules';
 import { conventionProblems } from '#source/checks/convention-rules';
@@ -58,6 +59,7 @@ export function checkSourceRules(root: string): ReadonlyArray<string> {
   const problems = [
     oxlintConfigurationProblems(root),
     importCycleProblems(root, sourceTexts),
+    componentLengthProblems(root, sourceTexts),
     copyProblems(root, sourceTexts),
     identifierProblems(sourceTexts),
     cssVariableProblems(sourceTexts),
