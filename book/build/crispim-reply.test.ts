@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { writingBlankHtml } from '#build/crispim-mail-page';
+import { WRITING_BLANK_HTML } from '#build/crispim-mail-page';
 import { crispimReplyPages, replyPoses } from '#build/crispim-reply';
 import { copyHtml, escapeHtml } from '#build/html-text';
 import { SpriteName } from '#drawing/sprites/sprite';
@@ -26,7 +26,7 @@ test('prints the reply once, inside a dashed cut line', () => {
 
 test('greets the child by a name the parent writes and leaves two blanks to complete', () => {
   const content = replyContent();
-  expect(content).toContain(copyHtml(crispimMailReplyGreeting, writingBlankHtml));
+  expect(content).toContain(copyHtml(crispimMailReplyGreeting, WRITING_BLANK_HTML));
   for (const text of [
     bookCopy.text.crispimMailReplyKicker,
     bookCopy.text.crispimMailReplyOpening,

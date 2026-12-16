@@ -62,7 +62,7 @@ const skyPoints = [
 ] as const;
 const chimney = { height: 200, left: 384, top: 522, width: 112 } as const;
 const chimneyRim = { height: 28, left: 362, top: 508, width: 156 } as const;
-const aboveChimney = 'M0 0H720V524H0Z';
+const ABOVE_CHIMNEY = 'M0 0H720V524H0Z';
 const lightPoints = [
   [-20, 742],
   [60, 716],
@@ -79,7 +79,7 @@ export function drawRooftops(sprites: SpriteSource): Drawing {
   character(drawing, sprites(SpriteName.CRISPIM_WALKING_WITH_SACK), {
     baseY: 590,
     centerX: 414,
-    clip: aboveChimney,
+    clip: ABOVE_CHIMNEY,
     height: 250,
   });
   for (const options of houses) {

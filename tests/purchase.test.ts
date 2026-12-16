@@ -5,9 +5,9 @@ import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
 
 const shop = productionUrl(siteAddress);
-const token = 'synthetic';
-const amount = 1497;
-const productId = '88c4d930-f673-11f1-9e79-3786c508b002';
+const TOKEN = 'synthetic';
+const AMOUNT = 1497;
+const PRODUCT_ID = '88c4d930-f673-11f1-9e79-3786c508b002';
 
 function message(path: string, body: string): Request {
   return new Request(`${shop}/ads/${path}`, {
@@ -18,7 +18,7 @@ function message(path: string, body: string): Request {
 }
 
 function signed(body: string): Request {
-  const signature = createHmac('sha1', token).update(body).digest('hex');
+  const signature = createHmac('sha1', TOKEN).update(body).digest('hex');
   return message(`kiwify?signature=${signature}`, body);
 }
 
@@ -32,7 +32,7 @@ const environment = {
       return Promise.resolve();
     },
   },
-  KIWIFY_TOKEN: token,
+  KIWIFY_TOKEN: TOKEN,
 };
 
 test('only a signed approved purchase for a consenting click sends a conversion once', async () => {
@@ -47,8 +47,8 @@ test('only a signed approved purchase for a consenting click sends a conversion 
     );
     const tracking = await click.json();
     const order = {
-      Commissions: { charge_amount: amount, currency: 'BRL' },
-      Product: { product_id: productId },
+      Commissions: { charge_amount: AMOUNT, currency: 'BRL' },
+      Product: { product_id: PRODUCT_ID },
       TrackingParameters: tracking,
       approved_date: new Date().toISOString(),
       order_id: 'example',

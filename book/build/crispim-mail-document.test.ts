@@ -31,7 +31,7 @@ const pageTitles = [
   bookCopy.text.crispimMailColoringPageTitle,
   bookCopy.text.crispimMailGiftCardPageTitle,
 ] as const;
-const workshopPose = 'kneeling-with-gift';
+const WORKSHOP_POSE = 'kneeling-with-gift';
 
 test('prints the cover, the intro and then the numbered pieces, with the gift card last', () => {
   const [cover = '', html = ''] = crispimMailDocument(assets).split(coverEndPattern);
@@ -57,7 +57,7 @@ test('prints the cover, the intro and then the numbered pieces, with the gift ca
 
 test('draws the characters only from the poses the owner approved', () => {
   const html = crispimMailDocument(assets);
-  expect(html).not.toContain(`${workshopPose}.svg`);
+  expect(html).not.toContain(`${WORKSHOP_POSE}.svg`);
 });
 
 test('renders the card alone for the message image', () => {

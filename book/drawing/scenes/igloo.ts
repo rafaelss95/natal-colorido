@@ -30,7 +30,7 @@ const sparkles = [
   [100, 330],
   [360, 380],
 ] as const;
-const iglooPath = 'M120 720C120 560 220 480 340 480C460 480 560 560 560 720Z';
+const IGLOO_PATH = 'M120 720C120 560 220 480 340 480C460 480 560 560 560 720Z';
 const snowflakes = [
   [40, 600],
   [690, 620],
@@ -115,14 +115,14 @@ function drawAuroraSky(drawing: Drawing): void {
 }
 
 function drawIglooDome(drawing: Drawing): void {
-  drawing.shape(iglooPath, {
+  drawing.shape(IGLOO_PATH, {
     fill: Color.WHITE,
     shades: [{ fill: Color.ICE, path: 'M400 470L580 470L580 730L400 730Z' }],
   });
   for (const rowY of [540, 600, 660] as const) {
     const half = Math.sqrt(Math.max(220 ** 2 - (720 - rowY) ** 2 * 0.8, 0));
     drawing.line(svgPath`M${fixed(340 - half)} ${rowY}L${fixed(340 + half)} ${rowY}`, {
-      clip: iglooPath,
+      clip: IGLOO_PATH,
       color: Color.SNOW_BLUE,
       colorWidth: 4,
       lineWidth: 3.5,
@@ -131,7 +131,7 @@ function drawIglooDome(drawing: Drawing): void {
   for (const [row, rowY] of [510, 570, 630, 690].entries()) {
     for (let jointX = 150 + (row % 2 === 1 ? 30 : 0); jointX < 560; jointX += 60) {
       drawing.line(svgPath`M${jointX} ${rowY}L${jointX} ${rowY + 30}`, {
-        clip: iglooPath,
+        clip: IGLOO_PATH,
         color: Color.SNOW_BLUE,
         colorWidth: 4,
         lineWidth: 3.5,

@@ -46,7 +46,7 @@ const videoEntryPaths = [
   'src/scripts/game.ts',
   'src/sections/GamePainting.astro',
 ] as const;
-const testFileSuffix = '.test.ts';
+const TEST_FILE_SUFFIX = '.test.ts';
 const textInputExtensions = ['.astro', '.css', '.ts'] as const;
 
 export enum GeneratedOutput {
@@ -185,7 +185,7 @@ export function inputPaths(
   const imported = new Set(importedPaths);
   return paths.filter(
     (path) =>
-      !path.endsWith(testFileSuffix) &&
+      !path.endsWith(TEST_FILE_SUFFIX) &&
       !excludedInputPrefixes.some((prefix) => path.startsWith(prefix)) &&
       (imported.has(path) || prefixes.some((prefix) => path.startsWith(prefix))),
   );

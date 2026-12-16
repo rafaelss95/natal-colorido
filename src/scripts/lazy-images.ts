@@ -1,10 +1,10 @@
 import { requiredElement } from '#scripts/elements';
 
-const lazyImageSelector = 'img[loading="lazy"]';
+const LAZY_IMAGE_SELECTOR = 'img[loading="lazy"]';
 const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
 const lazyImageSections = new Set<Element>();
 function loadSectionImages(section: Element): void {
-  for (const image of section.querySelectorAll<HTMLImageElement>(lazyImageSelector)) {
+  for (const image of section.querySelectorAll<HTMLImageElement>(LAZY_IMAGE_SELECTOR)) {
     if (!image.checkVisibility()) {
       continue;
     }
@@ -25,7 +25,7 @@ const imageObserver = new IntersectionObserver(
   { root: scroller, rootMargin: '0px 0px 25% 0px' },
 );
 
-for (const image of document.querySelectorAll(lazyImageSelector)) {
+for (const image of document.querySelectorAll(LAZY_IMAGE_SELECTOR)) {
   const section = image.closest('section');
   if (section == null) {
     continue;

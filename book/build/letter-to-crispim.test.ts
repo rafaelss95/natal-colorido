@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { copyHtml, escapeHtml } from '#build/html-text';
-import { letterPose, letterToCrispimPages } from '#build/letter-to-crispim';
+import { LETTER_POSE, letterToCrispimPages } from '#build/letter-to-crispim';
 import { bookCopy, crispimMailLetterAge } from '#source/copy';
 
 const PROMPT_COUNT = 4;
@@ -41,7 +41,7 @@ test('asks for the name, the age, and a few short answers, with a box to draw', 
 
 test('prints in black and white with an original line pose of Crispim to paint', () => {
   const content = letterContent();
-  expect(letterPose).toMatch(/^crispim\//u);
-  expect(content).toContain(`src="file:///book/originals/sheet/${letterPose}.svg"`);
+  expect(LETTER_POSE).toMatch(/^crispim\//u);
+  expect(content).toContain(`src="file:///book/originals/sheet/${LETTER_POSE}.svg"`);
   expect(content).not.toContain('/work/poses/');
 });

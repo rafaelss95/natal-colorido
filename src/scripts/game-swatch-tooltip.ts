@@ -5,7 +5,7 @@ const HALF_RATIO = 0.5;
 const TOOLTIP_GAP_IN_PIXELS = 8;
 const palette = requiredElement<HTMLElement>('[data-part="game-palette"]');
 const tooltip = requiredElement<HTMLElement>('[data-part="game-swatch-tooltip"]');
-const targetSelector = '[data-part="game-free-swatch"], [data-part="game-swatch"]';
+const TARGET_SELECTOR = '[data-part="game-free-swatch"], [data-part="game-swatch"]';
 
 function hideTooltip(): void {
   delete tooltip.dataset.shown;
@@ -46,7 +46,7 @@ function showTooltip(target: HTMLElement): void {
 }
 
 function tooltipTarget(element: Element): HTMLElement | null {
-  const target = element.closest<HTMLElement>(targetSelector);
+  const target = element.closest<HTMLElement>(TARGET_SELECTOR);
   if (target == null) {
     return null;
   }
