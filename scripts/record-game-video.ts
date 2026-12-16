@@ -38,6 +38,7 @@ const VIDEO_WIDTH_IN_PIXELS = 720;
 const VIEWPORT_HEIGHT_IN_PIXELS = 800;
 const VIEWPORT_WIDTH_IN_PIXELS = 600;
 const drawingId = 'teddy';
+const paintedPath = 'src/assets/videos/game-preview-painted.jpg';
 const posterPath = 'src/assets/videos/game-preview-poster.jpg';
 const tapHighlightStyle = '* { -webkit-tap-highlight-color: transparent; }';
 const videoPath = 'public/videos/game-preview.mp4';
@@ -104,7 +105,7 @@ function encodeVideo(frameFolder: string, frameCount: number): void {
       ['-v', 'error', '-y'],
       ['-framerate', String(FRAME_RATE), '-i', join(frameFolder, 'frame-%05d.jpg')],
       ['-loop', '1', '-framerate', String(FRAME_RATE), '-t', String(crossfadeInSeconds)],
-      ['-i', join(frameFolder, 'frame-00000.jpg')],
+      ['-i', framePath(frameFolder, 0)],
       [
         '-filter_complex',
         `[0:v][1:v]xfade=transition=fade:duration=${String(crossfadeInSeconds)}:offset=${String(durationInSeconds - crossfadeInSeconds)},${videoScale},format=yuv420p`,
@@ -122,14 +123,18 @@ async function film(recording: Recording, durationInMilliseconds: number): Promi
   for (let frame = 0; frame < frameCount; frame += 1) {
     await advanceFrame(recording.page, recording.frameCount);
     writeFileSync(
-      join(
-        recording.frameFolder,
-        `frame-${String(recording.frameCount).padStart(FRAME_NUMBER_DIGIT_COUNT, '0')}.jpg`,
-      ),
+      framePath(recording.frameFolder, recording.frameCount),
       await stableScreenshot(recording.page),
     );
     recording.frameCount += 1;
   }
+}
+
+function framePath(frameFolder: string, frameNumber: number): string {
+  return join(
+    frameFolder,
+    `frame-${String(frameNumber).padStart(FRAME_NUMBER_DIGIT_COUNT, '0')}.jpg`,
+  );
 }
 
 async function paintDrawing(recording: Recording): Promise<void> {
@@ -186,23 +191,35 @@ async function record(address: string): Promise<void> {
     await paintDrawing(recording);
     await film(recording, CELEBRATION_HOLD_IN_MILLISECONDS);
     encodeVideo(frameFolder, recording.frameCount);
-    savePoster(frameFolder);
+    saveStill(frameFolder, framePath(frameFolder, 0), posterPath);
+    await savePaintedDrawing(recording);
   } finally {
     await browser.close();
     rmSync(frameFolder, { force: true, recursive: true });
   }
 }
 
-function savePoster(frameFolder: string): void {
-  const temporaryPath = join(frameFolder, 'poster.jpg');
+async function savePaintedDrawing(recording: Recording): Promise<void> {
+  const { frameFolder, page } = recording;
+  await page.locator('[data-part="game-done-view"]').tap();
+  await waitForRelease(page);
+  await page.clock.runFor(LOAD_WAIT_IN_MILLISECONDS);
+  await settleAnimations(page);
+  const screenshotPath = join(frameFolder, 'painted.jpg');
+  writeFileSync(screenshotPath, await stableScreenshot(page));
+  saveStill(frameFolder, screenshotPath, paintedPath);
+}
+
+function saveStill(frameFolder: string, sourcePath: string, path: string): void {
+  const temporaryPath = join(frameFolder, 'still.jpg');
   execFileSync(
     'ffmpeg',
     [
-      ['-v', 'error', '-y', '-i', join(frameFolder, 'frame-00000.jpg')],
+      ['-v', 'error', '-y', '-i', sourcePath],
       ['-vf', videoScale, '-q:v', String(POSTER_QUALITY_SCALE), temporaryPath],
     ].flat(),
   );
-  copyFileSync(temporaryPath, posterPath);
+  copyFileSync(temporaryPath, path);
 }
 
 function seedRandomNumbers(seed: number): void {
