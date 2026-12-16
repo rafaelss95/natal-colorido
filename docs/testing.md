@@ -46,7 +46,7 @@ CI runs the same steps in parallel jobs. The check job runs the static checks an
 
 CI skips a draft pull request. A workflow that listens to `pull_request` uses `opened`, `synchronize`, `reopened`, and `ready_for_review`, and each job checks `github.event.pull_request.draft == false`, so the run starts when the pull request leaves draft. A push to `main` still runs. Concurrency cancels the older run for that pull request. CI also checks that the pull request title is a Conventional Commit.
 
-When a visual change is intended, run the Update generated files workflow on the branch in GitHub Actions. Screenshots updated on another machine differ from the ones CI takes by about 1% of the pixels, even on Ubuntu 24.04 with the same packages, so CI would reject them. The workflow makes again the generated files that changed, as `docs/artwork.md` describes, and commits them and the new screenshots. A commit made by the workflow does not start CI, so push again or rerun CI afterwards.
+When a visual change is intended, run the Update generated files workflow on the branch in GitHub Actions. Screenshots updated on another machine differ from the ones CI takes by about 1% of the pixels, even on Ubuntu 24.04 with the same packages, so CI would reject them. The workflow makes again the generated files that changed, as `docs/artwork.md` describes, and commits them and the new screenshots. The workflow pushes with the `GENERATED_FILES_TOKEN` secret, a fine-grained token of the repository owner that can write the contents of this repository, so its commit starts CI like any push of the owner. Without the secret it pushes with the token of the workflow, and GitHub holds CI on that commit until someone approves it.
 
 ## What each check enforces
 
