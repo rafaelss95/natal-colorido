@@ -63,7 +63,6 @@ export const copy = {
     cookiePrivacyLink: 'política de privacidade',
     cookieRefuseLabel: 'Recusar',
     countdownLabel: 'A oferta acaba em',
-    coverBadge: 'Inclui jogo de pintar',
     coverKicker: 'Livro de colorir',
     daysUnit: 'dias',
     discountOff: 'OFF',
