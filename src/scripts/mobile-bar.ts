@@ -1,8 +1,13 @@
 const FULLY_VISIBLE_RATIO = 1;
+const THRESHOLD_STEP_COUNT = 100;
 const leavingState = 'leaving';
 const barMotionQuery = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 const bar = document.querySelector<HTMLElement>('[data-part="mobile-bar"]');
 const heroBuyButton = document.querySelector('[data-part="hero"] [data-part="buy-button"]');
+const visibilityThresholds = Array.from(
+  { length: THRESHOLD_STEP_COUNT + 1 },
+  (_value, index) => index / THRESHOLD_STEP_COUNT,
+);
 
 function hideBar(element: HTMLElement): void {
   if (element.hidden || element.dataset.state === leavingState) {
@@ -26,6 +31,17 @@ function hideBar(element: HTMLElement): void {
   );
 }
 
+function isCutOnlyByBar(entry: IntersectionObserverEntry, element: HTMLElement): boolean {
+  const { boundingClientRect, intersectionRect, isIntersecting } = entry;
+  if (element.hidden || !isIntersecting) {
+    return false;
+  }
+  return (
+    boundingClientRect.top >= intersectionRect.top &&
+    boundingClientRect.bottom <= intersectionRect.bottom + element.getBoundingClientRect().height
+  );
+}
+
 function showBar(element: HTMLElement): void {
   delete element.dataset.state;
   element.hidden = false;
@@ -34,12 +50,15 @@ function showBar(element: HTMLElement): void {
 if (bar != null && heroBuyButton != null) {
   new IntersectionObserver(
     ([entry]) => {
-      if ((entry?.intersectionRatio ?? 0) >= FULLY_VISIBLE_RATIO) {
+      if (
+        entry != null &&
+        (entry.intersectionRatio >= FULLY_VISIBLE_RATIO || isCutOnlyByBar(entry, bar))
+      ) {
         hideBar(bar);
         return;
       }
       showBar(bar);
     },
-    { threshold: [0, FULLY_VISIBLE_RATIO] },
+    { threshold: visibilityThresholds },
   ).observe(heroBuyButton);
 }

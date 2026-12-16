@@ -40,13 +40,15 @@ The sections run in this order.
 
 The site counts the book in drawings, not in pages, since the PDF also holds the Advent calendar and the certificate. What the child does uses the verb pintar, as in pinte and pintado. The verb colorir appears only in the product category, livro de colorir, which is the term people search for. The word colorido is the brand name and also names the colored version of the samples.
 
+The product has one name for each job. Where the page sells it, in the buy buttons, the offer, and the price, it is the livro digital, which says what it is and that nothing comes by mail. Where the copy talks about the file, as in getting it by e-mail, downloading, printing, or opening it in an app, it is the PDF. Livro alone names it once the context already says it is digital, and in the category livro de colorir. The copy does not call it produto digital or e-book.
+
 ## Requirements
 
 ### Buying
 
 - The price and a buy button show before any scrolling, on phones and computers
 - Every buy button leads to the same checkout over https
-- Phones keep a buy bar with the price at the bottom of the screen
+- Phones keep a buy bar with the price at the bottom of the screen while the hero buy button is not fully in view, and the bar leaves when only its own space hides that button
 - Every checkout link carries `src=site` and the campaign of the visit
 
 ### Trust

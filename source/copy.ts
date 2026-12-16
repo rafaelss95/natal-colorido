@@ -224,7 +224,7 @@ export const copy = {
     gameZoomOut: 'Diminuir zoom',
     giftLinkLabel: 'Quero dar de presente',
     heroBookImageLabel: 'Capa do livro Natal Colorido, com o Papai Noel e páginas coloridas',
-    heroDigitalNote: 'Produto digital: o PDF chega por e-mail e você imprime quantas vezes quiser.',
+    heroDigitalNote: 'O PDF chega por e-mail e você imprime quantas vezes quiser.',
     heroGameImageLabel: 'Tela do jogo de pintar, com o ursinho todo pintado e as cores usadas',
     heroGameLabel: 'Jogo de pintar no celular ou tablet',
     heroLead:
@@ -626,7 +626,7 @@ export function guaranteeNote(dayCount: number): string {
 }
 
 export function heroBookLabel(drawingCount: number): string {
-  return `Livro em PDF com ${countedText(drawingCount, 'desenho', 'desenhos')}`;
+  return `Livro digital com ${countedText(drawingCount, 'desenho', 'desenhos')}`;
 }
 
 export function heroTitle(drawingCount: number): string {
