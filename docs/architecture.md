@@ -13,7 +13,7 @@ The site is an Astro app that builds static pages, served by Cloudflare Workers 
 - `src/layouts` holds the page shells
 - `src/pages` holds the routes, named in Portuguese
 - `src/scripts` holds the browser scripts
-- `src/sections` holds the sections of the store page
+- `src/sections` holds the sections of the store page. A part that only one section uses lives in a folder named after that section, such as `src/sections/hero`
 - `src/styles` holds the global styles
 - `tests` holds the Vitest tests, and `tests/browser` holds the Playwright tests
 
@@ -40,6 +40,15 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 - `SegmentedControl.astro` for a choice between modes, tabs, or filters
 - `Footer.astro` and `Header.astro` for the footer and the header of both pages, with `StoreNavigation.astro` for the store links, theme toggle, buy button and phone menu inside the header, and `MobileBar.astro` for the buy bar on phones
 - `SkipLink.astro` for the link that jumps to the main content of both pages
+
+## Hero parts
+
+`Hero.astro` holds the title, the copy, and the buttons. The rest lives in `src/sections/hero`:
+
+- `DeviceFrame.astro` for the tablet frame around the game still, in the `--device-frame` color of each theme
+- `HeroPrice.astro` for the price, the price per page, and the note under them
+- `ProductPair.astro` for the book and the game side by side with a plus between them. The compact variant sits in the phone copy, and the showcase variant fills the hero art from the tablet up, with the captions that line up with the buttons
+- `Snowfall.astro` for the snow falling behind the hero
 
 ## Scripts
 

@@ -1,0 +1,181 @@
+---
+import { Image } from 'astro:assets';
+import { bookPageImages } from '#assets/page-images';
+import gamePreviewPainted from '#assets/videos/game-preview-painted.jpg';
+import EbookCover from '#components/EbookCover.astro';
+import PointerIcon from '#components/icons/PointerIcon.astro';
+import PrinterIcon from '#components/icons/PrinterIcon.astro';
+import DeviceFrame from '#sections/hero/DeviceFrame.astro';
+import { productPairSizing } from '#source/art-image';
+import { copy, heroBookLabel } from '#source/copy';
+import { BookPage } from '#source/ebook';
+import { gameDrawings } from '#source/game-drawings';
+import { IconSize } from '#source/icons';
+import { ProductPairVariant } from '#source/product-pair-variant';
+
+type Props = { variant: ProductPairVariant };
+
+const { variant } = Astro.props;
+const isShowcase = variant === ProductPairVariant.SHOWCASE;
+const variantClasses = {
+  [ProductPairVariant.COMPACT]: 'product-pair-compact',
+  [ProductPairVariant.SHOWCASE]: 'product-pair-showcase',
+} satisfies Record<ProductPairVariant, string>;
+---
+<ul class:list={['product-pair', variantClasses[variant]]}>
+  <li class="product-pair-item">
+    {isShowcase ? (
+      <EbookCover />
+    ) : (
+      <Image
+        alt={copy.text.heroBookImageLabel}
+        class="product-pair-image"
+        loading="lazy"
+        sizes={productPairSizing.sizes}
+        src={bookPageImages[BookPage.COVER]}
+        widths={[...productPairSizing.widths]}
+      />
+    )}
+    <span class="product-pair-caption" data-part="product-pair-caption">
+      <PrinterIcon size={IconSize.SMALL} />
+      {heroBookLabel(gameDrawings.length)}
+    </span>
+  </li>
+  <li class="product-pair-game product-pair-item">
+    <span class="product-pair-picture">
+      <span aria-hidden="true" class="product-pair-plus">
+        +
+      </span>
+      {isShowcase ? (
+        <DeviceFrame
+          alt={copy.text.heroGameImageLabel}
+          image={gamePreviewPainted}
+        />
+      ) : (
+        <Image
+          alt={copy.text.heroGameImageLabel}
+          class="product-pair-image"
+          loading="lazy"
+          sizes={productPairSizing.sizes}
+          src={gamePreviewPainted}
+          widths={[...productPairSizing.widths]}
+        />
+      )}
+    </span>
+    <span class="product-pair-caption" data-part="product-pair-caption">
+      <PointerIcon size={IconSize.SMALL} />
+      {copy.text.heroGameLabel}
+    </span>
+  </li>
+</ul>
+<style>
+  .product-pair {
+    display: grid;
+    gap: var(--product-pair-gap);
+  }
+
+  .product-pair-caption {
+    color: var(--pine-ink);
+    font-weight: 600;
+    gap: 0.375rem;
+    line-height: 1.25;
+  }
+
+  .product-pair-compact {
+    --product-pair-gap: 0.75rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  }
+
+  .product-pair-compact .product-pair-caption {
+    align-items: flex-start;
+    display: flex;
+    font-size: 0.8125rem;
+  }
+
+  .product-pair-compact .product-pair-item {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .product-pair-image {
+    border-radius: 0.5rem;
+    box-shadow:
+      0 0 0 0.0625rem var(--line),
+      0 0.5rem 1rem -0.5rem rgb(0 0 0 / 35%);
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .product-pair-item {
+    flex-direction: column;
+  }
+
+  .product-pair-picture {
+    display: block;
+    position: relative;
+  }
+
+  .product-pair-plus {
+    align-items: center;
+    background-color: var(--cranberry);
+    border-radius: 624.9375rem;
+    box-shadow: 0 0 0 0.1875rem var(--background);
+    color: var(--snow);
+    display: flex;
+    font-weight: 700;
+    height: 1.75rem;
+    justify-content: center;
+    left: calc(var(--product-pair-gap) / -2);
+    position: absolute;
+    top: 50%;
+    translate: -50% -50%;
+    width: 1.75rem;
+    z-index: 1;
+  }
+
+  .product-pair-showcase {
+    --product-pair-gap: 2.5rem;
+
+    @media (--phone-screen) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (--tablet-screen) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    }
+  }
+
+  .product-pair-showcase .product-pair-caption {
+    @media (--phone-screen) {
+      display: none;
+    }
+
+    @media (--tablet-screen) {
+      align-items: center;
+      display: flex;
+      font-size: clamp(0.625rem, 0.9vw, 0.8125rem);
+      justify-content: center;
+      min-height: var(--product-pair-caption-height, auto);
+      white-space: nowrap;
+    }
+  }
+
+  .product-pair-showcase .product-pair-game {
+    @media (--phone-screen) {
+      display: none;
+    }
+
+    @media (--tablet-screen) {
+      display: flex;
+    }
+  }
+
+  .product-pair-showcase .product-pair-item {
+    gap: 0.75rem;
+  }
+
+  .product-pair-showcase .product-pair-item:not(.product-pair-game) {
+    display: flex;
+  }
+</style>
