@@ -12,6 +12,7 @@ const GZIP_SECOND_BYTE_VALUE = 139;
 export const visitorUserAgent = devices['Desktop Chrome'].userAgent;
 const campaignSearch = '?utm_campaign=natal&utm_content=video-ceia&utm_source=meta&fbclid=abc';
 export const checkoutHost = new URL(CHECKOUT_URL).hostname;
+const heldImagePattern = /\.(?:avif|jpe?g|png|webp)$/u;
 const postHogHosts = new Set<string>([
   new URL(sessionReplay.apiHost).hostname,
   new URL(sessionReplay.apiHost).hostname.replace(/^us\./u, 'us-assets.'),
@@ -45,6 +46,20 @@ export async function openStore(
       : null;
   await page.goto(`${pixelPreviewAddress}/${search}`);
   await postHogStarted;
+  return visit;
+}
+
+export async function openStoreBeforePostHog(page: Page): Promise<StoreVisit> {
+  const visit: StoreVisit = { postHogRequests: [] };
+  await routeOutside(page.context(), visit);
+  await page.route(heldImagePattern, () => null);
+  await page.addInitScript(
+    ([key, value]) => {
+      localStorage.setItem(key, value);
+    },
+    [cookieChoiceStorageKey, CookieChoice.ACCEPTED] as const,
+  );
+  await page.goto(`${pixelPreviewAddress}/${campaignSearch}`, { waitUntil: 'domcontentloaded' });
   return visit;
 }
 

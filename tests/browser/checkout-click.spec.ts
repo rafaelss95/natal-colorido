@@ -1,12 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { CheckoutLocation } from '#source/checkout-location';
 import { CookieChoice, cookieChoiceStorageKey } from '#source/cookie-consent';
+import { sessionReplay } from '#source/session-replay';
 import {
   checkoutClickCount,
   checkoutClicks,
   checkoutHost,
   heroBuyLink,
   openStore,
+  openStoreBeforePostHog,
   privatePropertyPattern,
   visitorUserAgent,
 } from '#tests/browser/checkout-click-steps';
@@ -30,6 +32,25 @@ test('with consent, a buy click sends checkout_clicked once with the campaign an
   expect(Object.keys(properties ?? {}).filter((name) => privatePropertyPattern.test(name))).toEqual(
     [],
   );
+});
+
+test('a click before PostHog starts still sends checkout_clicked once, with only the click details', async ({
+  page,
+}) => {
+  const visit = await openStoreBeforePostHog(page);
+  await heroBuyLink(page).click();
+  await page.waitForURL((url) => url.hostname === checkoutHost);
+  await expect.poll(() => checkoutClickCount(visit)).toBe(1);
+  const [properties] = await checkoutClicks(visit);
+  expect(properties).toEqual({
+    $process_person_profile: false,
+    cta_location: CheckoutLocation.HERO,
+    distinct_id: expect.any(String),
+    token: sessionReplay.projectKey,
+    utm_campaign: 'natal',
+    utm_content: 'video-ceia',
+  });
+  expect(visit.postHogRequests).toHaveLength(1);
 });
 
 test('with consent and no campaign, the click sends only where it happened', async ({ page }) => {

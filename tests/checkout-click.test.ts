@@ -2,12 +2,30 @@ import { expect, test } from 'vitest';
 import {
   checkoutClickedEventName,
   checkoutClickProperties,
+  earlyCheckoutClickBeacon,
   withoutPrivateCheckoutDetails,
 } from '#source/checkout-click';
 import { CheckoutLocation } from '#source/checkout-location';
 
 const checkoutAddress = 'https://pay.kiwify.com.br/abc';
 const clickTime = new Date('2026-12-15T21:00:00-03:00');
+const earlyClick = {
+  apiHost: 'https://us.i.posthog.com',
+  eventIdentifier: 'event',
+  projectKey: 'key',
+  properties: {
+    cta_location: CheckoutLocation.MOBILE_BAR,
+    utm_campaign: 'natal',
+    utm_content: 'promoção',
+  },
+  timestamp: '2026-12-16T17:51:00.000Z',
+  visitorIdentifier: 'visitor',
+};
+
+function decodedBeacon(body: string): unknown {
+  const bytes = Uint8Array.from(atob(body), (character) => character.codePointAt(0) ?? 0);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
 
 test('the click carries its location and only the campaign and ad names', () => {
   const address = `${checkoutAddress}?src=site&utm_campaign=natal&utm_content=video-ceia&utm_source=meta&fbclid=abc&sck=0f`;
@@ -71,4 +89,22 @@ test('the click event drops addresses, click ids, and person properties', () => 
 test('other events pass through unchanged', () => {
   const pageview = { event: '$pageview', properties: { $current_url: 'https://x/' }, uuid: 'page' };
   expect(withoutPrivateCheckoutDetails(pageview)).toBe(pageview);
+});
+
+test('a click before PostHog starts goes to the capture endpoint with only the click details', () => {
+  const { address, body } = earlyCheckoutClickBeacon(earlyClick);
+  expect(address).toBe('https://us.i.posthog.com/e/?compression=base64');
+  expect(decodedBeacon(body)).toEqual({
+    event: checkoutClickedEventName,
+    properties: {
+      $process_person_profile: false,
+      cta_location: CheckoutLocation.MOBILE_BAR,
+      distinct_id: 'visitor',
+      token: 'key',
+      utm_campaign: 'natal',
+      utm_content: 'promoção',
+    },
+    timestamp: '2026-12-16T17:51:00.000Z',
+    uuid: 'event',
+  });
 });
