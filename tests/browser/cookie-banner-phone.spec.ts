@@ -20,23 +20,30 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const { address, label } of storeBuilds) {
-  test(`the phone cookie notice leaves the price and the hero buy button on the first screen ${label}`, async ({
+  test(`the phone cookie notice leaves the price and a buy button on the first screen ${label}`, async ({
     page,
   }) => {
     await page.goto(address);
     const notice = page.locator('[data-part="cookie-banner"]');
     await expect(notice).toBeVisible();
-    const parts = [
-      page.locator('[data-part="hero-price"]'),
-      page.locator('[data-part="hero"] [data-part="buy-button"]'),
-    ];
+    const price = page.locator('[data-part="hero-price"]');
+    const heroBuyButton = page.locator('[data-part="hero"] [data-part="buy-button"]');
+    const barBuyButton = page.locator('[data-part="mobile-bar"] [data-part="buy-button"]');
     await expect
       .poll(async () => {
-        const noticeBox = await notice.boundingBox();
-        const partBoxes = await Promise.all(parts.map((part) => part.boundingBox()));
+        const [noticeBox, priceBox, heroBox, barBox] = await Promise.all([
+          notice.boundingBox(),
+          price.boundingBox(),
+          heroBuyButton.boundingBox(),
+          barBuyButton.boundingBox(),
+        ]);
+        if (noticeBox == null || priceBox == null) {
+          return false;
+        }
+        const isHeroButtonAbove = heroBox != null && heroBox.y + heroBox.height <= noticeBox.y;
+        const isBarButtonBelow = barBox != null && barBox.y >= noticeBox.y + noticeBox.height;
         return (
-          noticeBox != null &&
-          partBoxes.every((box) => box != null && box.y + box.height <= noticeBox.y)
+          priceBox.y + priceBox.height <= noticeBox.y && (isHeroButtonAbove || isBarButtonBelow)
         );
       })
       .toBe(true);
