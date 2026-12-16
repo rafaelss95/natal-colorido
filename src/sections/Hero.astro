@@ -67,7 +67,7 @@ const checkoutLocation = CheckoutLocation.HERO;
     font-size: 0.8125rem;
     font-weight: 600;
     line-height: 1.125rem;
-    padding: 0.25rem 0.75rem;
+    padding: var(--space-4) var(--space-12);
 
     @media (--desktop-screen) {
       align-self: flex-start;
@@ -87,11 +87,11 @@ const checkoutLocation = CheckoutLocation.HERO;
     flex-direction: column;
 
     @media (--phone-screen) {
-      gap: 0.75rem;
+      gap: var(--space-12);
     }
 
     @media (--tablet-screen) {
-      gap: 1.75rem;
+      gap: var(--space-24);
     }
 
     @media (--tablet-screen) and (--below-desktop-screen) {
@@ -126,23 +126,23 @@ const checkoutLocation = CheckoutLocation.HERO;
     position: relative;
 
     @media (--below-desktop-screen) {
-      gap: 2.5rem;
-      padding-bottom: 3.5rem;
+      gap: var(--space-40);
+      padding-bottom: var(--space-56);
     }
 
     @media (--desktop-screen) {
       align-items: end;
-      gap: 4rem;
+      gap: var(--space-64);
       grid-template-columns: 1.1fr 0.9fr;
-      padding-bottom: 5rem;
+      padding-bottom: var(--space-80);
     }
 
     @media (--phone-screen) {
-      padding-top: 1rem;
+      padding-top: var(--space-16);
     }
 
     @media (--tablet-screen) {
-      padding-top: 3.5rem;
+      padding-top: var(--space-56);
     }
   }
 
@@ -192,11 +192,11 @@ const checkoutLocation = CheckoutLocation.HERO;
     flex-direction: column;
 
     @media (--phone-screen) {
-      gap: 0.625rem;
+      gap: var(--space-10);
     }
 
     @media (--tablet-screen) {
-      gap: 1rem;
+      gap: var(--space-16);
     }
   }
 
@@ -222,7 +222,7 @@ const checkoutLocation = CheckoutLocation.HERO;
     width: 100%;
 
     @media (--desktop-screen) {
-      padding-bottom: calc(1.25rem + 0.8125rem * 1.4);
+      padding-bottom: calc(var(--space-20) + 0.8125rem * 1.4);
     }
 
     @media (--tablet-screen) and (--below-desktop-screen) {

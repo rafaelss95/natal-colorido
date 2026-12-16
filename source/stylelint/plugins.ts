@@ -12,6 +12,7 @@ import { cssDepthProblems } from '#source/checks/depth-rules';
 import { globalProblems } from '#source/checks/global-rules';
 import { marginProblems } from '#source/checks/margin-rules';
 import { ruleOrderProblems } from '#source/checks/rule-order-rules';
+import { spacingProblems } from '#source/checks/spacing-rules';
 
 const PLUGIN_NAMESPACE = 'natal-colorido';
 const PROBLEM_END_COLUMN_NUMBER = 2;
@@ -27,6 +28,7 @@ const styleChecks = [
   { check: propertyOrderProblems, name: 'property-order' },
   { check: ruleOrderProblems, name: 'rule-order' },
   { check: cssSpacingProblems, name: 'rule-spacing' },
+  { check: spacingProblems, name: 'spacing-token' },
   { check: overrideProblems, name: 'unique-declaration' },
   { check: cssProblems, name: 'values' },
 ] as const satisfies ReadonlyArray<StyleCheck>;

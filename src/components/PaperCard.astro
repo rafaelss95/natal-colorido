@@ -75,13 +75,13 @@ const {
   .paper-card-details {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--space-8);
   }
 
   .paper-card-framed {
-    gap: 0.5rem;
+    gap: var(--space-8);
     justify-content: center;
-    padding: 0.75rem;
+    padding: var(--space-12);
   }
 
   .paper-card-full-bleed {
@@ -89,25 +89,25 @@ const {
   }
 
   .paper-card-full-bleed .paper-card-caption:last-child {
-    padding-block: 1rem;
+    padding-block: var(--space-16);
   }
 
   .paper-card-full-bleed .paper-card-caption:not(:last-child) {
-    padding-block: 0.625rem;
+    padding-block: var(--space-10);
   }
 
   .paper-card-full-bleed .paper-card-details {
-    padding-bottom: 0.625rem;
+    padding-bottom: var(--space-10);
   }
 
   .paper-card-full-bleed.paper-card-compact .paper-card-caption {
     @media (--phone-screen) {
       overflow-wrap: break-word;
-      padding-inline: 0.25rem;
+      padding-inline: var(--space-4);
     }
 
     @media (--tablet-screen) {
-      padding-inline: 0.75rem;
+      padding-inline: var(--space-12);
     }
   }
 
@@ -117,22 +117,22 @@ const {
     }
 
     @media (--tablet-screen) {
-      padding-inline: 0.75rem;
+      padding-inline: var(--space-12);
     }
   }
 
   .paper-card-full-bleed:not(.paper-card-compact) .paper-card-caption {
     @media (--phone-screen) {
-      padding-inline: 0.375rem;
+      padding-inline: var(--space-6);
     }
 
     @media (--tablet-screen) {
-      padding-inline: 0.75rem;
+      padding-inline: var(--space-12);
     }
   }
 
   .paper-card-full-bleed:not(.paper-card-compact) .paper-card-details {
-    padding-inline: 0.75rem;
+    padding-inline: var(--space-12);
   }
 
   .paper-card-full-bleed:not([data-part='offer-stage']) .paper-card-caption {

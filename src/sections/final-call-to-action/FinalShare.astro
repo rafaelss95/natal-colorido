@@ -49,7 +49,7 @@ familyShareUrl.searchParams.set('text', shareMessage(Astro.site?.href ?? ''));
     align-items: flex-start;
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
+    gap: var(--space-10);
 
     @media (--desktop-screen) {
       grid-area: share;
@@ -67,7 +67,7 @@ familyShareUrl.searchParams.set('text', shareMessage(Astro.site?.href ?? ''));
 
   .final-share-buttons {
     display: flex;
-    gap: 0.5rem;
+    gap: var(--space-8);
   }
 
   .final-share-label {

@@ -23,23 +23,23 @@ const { text, textPart, title, titleIdentifier } = Astro.props;
 <style>
   .game-message {
     display: grid;
-    gap: 0.75rem;
+    gap: var(--space-12);
 
     @media (--phone-screen) {
-      padding: 1.5rem 1.5rem 1.25rem;
+      padding: var(--space-24) var(--space-24) var(--space-20);
     }
 
     @media (--tablet-screen) {
-      padding: 2rem 2rem 1.5rem;
+      padding: var(--space-32) var(--space-32) var(--space-24);
     }
   }
 
   .game-message-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: var(--space-12);
     justify-content: flex-end;
-    padding-top: 0.75rem;
+    padding-top: var(--space-12);
   }
 
   .game-message-text {

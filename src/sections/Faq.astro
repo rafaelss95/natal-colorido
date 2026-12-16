@@ -84,11 +84,11 @@ const contentsAnswer = faqContentsAnswer(gameDrawings.length);
     display: grid;
 
     @media (--below-desktop-screen) {
-      gap: 2rem;
+      gap: var(--space-32);
     }
 
     @media (--desktop-screen) {
-      gap: 3.5rem;
+      gap: var(--space-56);
       grid-template-columns: 0.8fr 1.2fr;
     }
   }

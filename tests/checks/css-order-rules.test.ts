@@ -17,6 +17,16 @@ test('custom properties are alphabetical', () => {
   ]);
 });
 
+test('a number inside a custom property name sorts as a number', () => {
+  const sorted =
+    ':root {\n  --space-2: 0.125rem;\n  --space-8: 0.5rem;\n  --space-10: 0.625rem;\n}\n';
+  expect(customPropertyOrderProblems('style.css', sorted)).toEqual([]);
+  const textOrder = ':root {\n  --space-10: 0.625rem;\n  --space-2: 0.125rem;\n}\n';
+  expect(customPropertyOrderProblems('style.css', textOrder)).toEqual([
+    'style.css custom properties are not alphabetical',
+  ]);
+});
+
 test('properties are alphabetical only where the cascade stays the same', () => {
   const unsorted = '.card {\n  padding: 1rem;\n  gap: 1rem;\n}\n';
   expect(propertyOrderProblems('style.css', unsorted)).toEqual([
