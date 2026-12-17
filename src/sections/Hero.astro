@@ -1,5 +1,7 @@
 ---
 import DrawnUnderline from '#components/DrawnUnderline.astro';
+import CrayonDoodle from '#sections/hero/CrayonDoodle.astro';
+import CrayonGrain from '#sections/hero/CrayonGrain.astro';
 import HeroBuy from '#sections/hero/HeroBuy.astro';
 import ProductPair from '#sections/hero/ProductPair.astro';
 import Snowfall from '#sections/hero/Snowfall.astro';
@@ -7,6 +9,7 @@ import { ageRangesInYears } from '#source/age-ranges';
 import { CheckoutLocation } from '#source/checkout-location';
 import { ageNote, copy, heroTitle } from '#source/copy';
 import { gameDrawings } from '#source/game-drawings';
+import { HeroDoodle } from '#source/hero-doodle';
 import { splitLastWord } from '#source/last-word';
 import { ProductPairVariant } from '#source/product-pair-variant';
 
@@ -20,6 +23,7 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
   data-part="hero"
 >
   <Snowfall />
+  <CrayonGrain />
   <div class="container hero-grid">
     <div class="hero-copy">
       <div class="hero-text">
@@ -28,12 +32,16 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
             ageRangesInYears.book.minimum,
             ageRangesInYears.book.maximum,
           )}
+          <CrayonDoodle doodle={HeroDoodle.STAR} />
         </p>
         <h1 class="hero-title">
           {heroTitle(gameDrawings.length)}{' '}
           <span class="hero-accent">
             {accentLeadingText}
-            <DrawnUnderline>{accentLastWord}</DrawnUnderline>
+            <DrawnUnderline>
+              {accentLastWord}
+              <CrayonDoodle doodle={HeroDoodle.SPARKLES} />
+            </DrawnUnderline>
           </span>
         </h1>
         <div class="hero-products" data-part="hero-products">
@@ -41,6 +49,7 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
         </div>
         <p class="hero-digital-note">{copy.text.heroDigitalNote}</p>
         <p class="hero-lead">{copy.text.heroLead}</p>
+        <CrayonDoodle doodle={HeroDoodle.ARROW} />
       </div>
       <HeroBuy />
     </div>
@@ -93,6 +102,7 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
     font-weight: 600;
     line-height: var(--line-height-normal);
     padding: var(--space-4) var(--space-12);
+    position: relative;
 
     @media (--desktop-screen) {
       align-self: flex-start;
@@ -215,6 +225,7 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
   .hero-text {
     display: flex;
     flex-direction: column;
+    position: relative;
 
     @media (--phone-screen) {
       gap: var(--space-10);

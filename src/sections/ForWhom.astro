@@ -34,15 +34,18 @@ const photoWidthsInPixels = [
     />
     <div class="for-whom-body">
       <div class="for-whom-scene hover-lift">
-        <Image
-          alt={copy.text.familyPhotoLabel}
-          class="for-whom-photo hover-zoom"
-          loading="lazy"
-          quality={70}
-          sizes="(min-width: 64rem) 34rem, 100vw"
-          src={tablePhoto}
-          widths={[...photoWidthsInPixels]}
-        />
+        <div class="for-whom-frame">
+          <Image
+            alt={copy.text.familyPhotoLabel}
+            class="for-whom-photo hover-zoom"
+            loading="lazy"
+            quality={70}
+            sizes="(min-width: 64rem) 34rem, 100vw"
+            src={tablePhoto}
+            widths={[...photoWidthsInPixels]}
+          />
+        </div>
+        <span aria-hidden="true" class="for-whom-magnet"></span>
       </div>
       <ForWhomList />
     </div>
@@ -62,6 +65,30 @@ const photoWidthsInPixels = [
     }
   }
 
+  .for-whom-frame {
+    border-radius: var(--radius-2);
+    display: grid;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .for-whom-magnet {
+    aspect-ratio: 1;
+    background-image: radial-gradient(
+      circle at 35% 30%,
+      color-mix(in srgb, var(--paint-red) 35%, var(--paper-white)) 0 16%,
+      var(--paint-red) 42%,
+      color-mix(in srgb, var(--paint-red) 70%, var(--paint-black)) 100%
+    );
+    border-radius: var(--radius-pill);
+    box-shadow: 0 0.25rem 0.5rem -0.125rem rgb(0 0 0 / 40%);
+    left: 50%;
+    position: absolute;
+    top: 0;
+    translate: -50% -30%;
+    width: 2.5rem;
+  }
+
   .for-whom-photo {
     aspect-ratio: 4 / 3;
     height: 100%;
@@ -71,10 +98,12 @@ const photoWidthsInPixels = [
 
   .for-whom-scene {
     --card-shadow: 0 0 0 0.0625rem var(--line);
-    border-radius: var(--radius-24);
+    background-color: var(--paper-white);
+    border-radius: var(--radius-8);
     display: grid;
-    isolation: isolate;
-    overflow: hidden;
+    padding: var(--space-12) var(--space-12) var(--space-32);
+    position: relative;
+    rotate: -2deg;
 
     @media (--below-desktop-screen) {
       grid-column: 1;
