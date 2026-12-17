@@ -23,7 +23,7 @@ import { spacingProblems } from '#source/checks/spacing-rules';
 const PLUGIN_NAMESPACE = 'natal-colorido';
 const PROBLEM_END_COLUMN_NUMBER = 2;
 const RULE_DOCUMENTATION_URL =
-  'https://github.com/rafaelss95/natal-colorido/blob/main/docs/coding-standards.md#style-sheets';
+  'https://github.com/rafaelss95/natal-colorido/blob/main/docs/testing.md#what-each-check-enforces';
 const styleChecks = [
   { check: breakpointProblems, name: 'breakpoint' },
   { check: componentClassProblems, name: 'component-class' },

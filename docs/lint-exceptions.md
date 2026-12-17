@@ -57,6 +57,7 @@ Remove the row in the same change that turns the rule back on.
 
 - `declaration-no-important` is off for `src/styles/reset.css`, where `[hidden]` must win over any display a class sets.
 - `no-descending-specificity` is off, because rules are alphabetical and `natal-colorido/unique-declaration` already keeps two rules from setting the same property on one element.
+- `plugin/use-baseline` holds style sheets to features that are Baseline widely available and allows `@custom-media`, which the build compiles away, `:fullscreen`, because the game hides its fullscreen button where the browser cannot go fullscreen, and `::selection`, `overscroll-behavior`, `scrollbar-width`, and `user-select: none`, which a browser without them ignores and keeps its default.
 - `property-no-vendor-prefix` allows `-webkit-text-size-adjust`, which Safari on iPhone still needs.
 - `selector-no-qualifying-type` allows a type with an attribute, as in `a[href]`.
 - `value-keyword-case` skips the font stack tokens, whose family names keep their capitals.
