@@ -3,6 +3,7 @@ import { sampleImages } from '#assets/page-images';
 import BuyButton from '#components/BuyButton.astro';
 import DrawingCard from '#components/DrawingCard.astro';
 import DrawingMeta from '#components/DrawingMeta.astro';
+import FreeSample from '#components/FreeSample.astro';
 import PageZoom from '#components/PageZoom.astro';
 import SectionEdge from '#components/SectionEdge.astro';
 import SectionHeading from '#components/SectionHeading.astro';
@@ -128,6 +129,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
       <p class="previews-sample-note">
         {sampleNote(samplePages.length, gameDrawings.length)}
       </p>
+      <FreeSample />
     </div>
   </div>
 </section>

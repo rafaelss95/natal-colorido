@@ -1,5 +1,5 @@
 ---
-import { pageImages } from '#assets/page-images';
+import finishedReindeer from '#assets/photos/finished-reindeer.jpg';
 import BuyButton from '#components/BuyButton.astro';
 import FloatCard from '#components/FloatCard.astro';
 import PhaseContent from '#components/PhaseContent.astro';
@@ -14,7 +14,6 @@ import { ButtonVariant } from '#source/button-variant';
 import { ButtonWidth } from '#source/button-width';
 import { CheckoutLocation } from '#source/checkout-location';
 import { copy } from '#source/copy';
-import { PageImage } from '#source/ebook';
 import { HeadingSize } from '#source/heading-size';
 import { offerPhases } from '#source/offer-calendar';
 import { phaseTexts } from '#source/price-texts';
@@ -82,15 +81,7 @@ const checkoutLocation = CheckoutLocation.FINAL;
           </div>
         </div>
         <div aria-hidden="true" class="final-call-to-action-visual">
-          <div class="final-call-to-action-float final-call-to-action-float-left">
-            <FloatCard image={pageImages[PageImage.OWL_MOON_LINE]} />
-          </div>
-          <div class="final-call-to-action-float final-call-to-action-float-right">
-            <FloatCard image={pageImages[PageImage.SANTA_LETTERS_COLOR]} />
-          </div>
-          <div class="final-call-to-action-float final-call-to-action-float-center">
-            <FloatCard image={pageImages[PageImage.LIVING_ROOM_COLOR]} />
-          </div>
+          <FloatCard image={finishedReindeer} />
         </div>
         <FinalShare />
       </div>
@@ -150,33 +141,6 @@ const checkoutLocation = CheckoutLocation.FINAL;
     font-weight: 600;
     gap: var(--space-8);
     padding: var(--space-6) var(--space-12);
-  }
-
-  .final-call-to-action-float {
-    position: absolute;
-  }
-
-  .final-call-to-action-float-center {
-    --float-rotate: 0deg;
-    left: 50%;
-    top: 0;
-    translate: -50% 0;
-    width: 48%;
-    z-index: var(--layer-floating-card);
-  }
-
-  .final-call-to-action-float-left {
-    --float-rotate: -12deg;
-    left: 2%;
-    top: 14%;
-    width: 42%;
-  }
-
-  .final-call-to-action-float-right {
-    --float-rotate: 12deg;
-    right: 2%;
-    top: 14%;
-    width: 42%;
   }
 
   .final-call-to-action-inner {
@@ -250,20 +214,12 @@ const checkoutLocation = CheckoutLocation.FINAL;
 
   .final-call-to-action-visual {
     margin-inline: auto;
-    max-width: 26.25rem;
+    max-width: 24rem;
     position: relative;
     width: 100%;
 
     @media (--desktop-screen) {
       grid-area: visual;
-    }
-
-    @media (--phone-screen) {
-      height: 15.625rem;
-    }
-
-    @media (--tablet-screen) {
-      height: 20rem;
     }
   }
 </style>

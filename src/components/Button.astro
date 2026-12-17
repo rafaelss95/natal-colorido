@@ -3,16 +3,17 @@ import { ButtonSize } from '#source/button-size';
 import { ButtonTone } from '#source/button-tone';
 
 type Props = {
+  download?: boolean;
   href?: string;
   part?: string;
   size?: ButtonSize;
   tone: ButtonTone;
 };
 
-const { href, part, size = ButtonSize.REGULAR, tone } = Astro.props;
+const { download, href, part, size = ButtonSize.REGULAR, tone } = Astro.props;
 const Element = href == null ? 'button' : 'a';
 const elementAttributes =
-  href == null ? ({ type: 'button' } as const) : { href };
+  href == null ? ({ type: 'button' } as const) : { download, href };
 const sizeClasses = {
   [ButtonSize.COMPACT]: 'button-compact',
   [ButtonSize.REGULAR]: 'button-regular',

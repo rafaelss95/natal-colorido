@@ -122,7 +122,7 @@ export const copy = {
     exitOfferText:
       'De bônus, o livro traz o pinte por número no celular ou no tablet. É só escolher uma cor e tocar nas partes com o mesmo número.',
     familyPhotoLabel:
-      'Duas páginas do Natal Colorido impressas sobre a mesa, uma com a Rubi já começando a ser pintada, e lápis de cor ao lado.',
+      'Duas meninas sorrindo enquanto pintam o mesmo boneco de neve, cada uma na sua folha.',
     faqAgeQuestion: 'Qual é a faixa etária indicada?',
     faqBonusAnswer:
       'Logo no começo do PDF, uma página traz o QR code e o link do jogo, que abre direto no navegador. Ali também está o link do PDF com os desenhos numerados para imprimir.',
@@ -159,6 +159,10 @@ export const copy = {
     footerText: 'Livro de colorir 100% digital. Baixe, imprima e pinte.',
     forWhomEyebrow: 'Para a família',
     forWhomTitle: 'Férias em casa, com lápis na mão',
+    freeSampleButton: 'Baixar desenho grátis',
+    freeSampleDescription: 'Baixe o desenho do Crispim, imprima em A4 e separe os lápis de cor.',
+    freeSampleLabel: 'Um presente para você',
+    freeSampleTitle: 'Vamos pintar juntos?',
     gameBackLabel: 'Voltar para os desenhos',
     gameBackText: 'Desenhos',
     gameBadgeContinue: 'Continuar',

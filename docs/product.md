@@ -28,7 +28,7 @@ Parents and relatives of children from 2 to 8 who want a cheap activity for the 
 The sections run in this order.
 
 1. Hero with the title, the price, and the buy button
-2. Drawings, a grid of three marked samples with zoom, a switch between line art and colored pages, and a card with the remaining drawing count and a buy button
+2. Drawings, a grid of three marked samples with zoom, a switch between line art and colored pages, and a card with the remaining drawing count and a buy button. Visitors can download one free A4 drawing of Crispim without signing up.
 3. Advent grid, one drawing a day for the 24 days of December
 4. Who it is for
 5. Offer with the details, the price, the buy button, and the guarantee and delivery notes

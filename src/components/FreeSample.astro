@@ -1,0 +1,55 @@
+---
+import Button from '#components/Button.astro';
+import DownloadIcon from '#components/icons/DownloadIcon.astro';
+import { ButtonTone } from '#source/button-tone';
+import { copy } from '#source/copy';
+import { IconSize } from '#source/icons';
+---
+<div class="free-sample hover-lift">
+  <div class="free-sample-copy">
+    <p class="free-sample-label">{copy.text.freeSampleLabel}</p>
+    <h3 class="free-sample-title">{copy.text.freeSampleTitle}</h3>
+    <p>{copy.text.freeSampleDescription}</p>
+  </div>
+  <Button download href="/crispim.pdf" tone={ButtonTone.PRIMARY}>
+    <DownloadIcon size={IconSize.LARGE} />
+    {copy.text.freeSampleButton}
+  </Button>
+</div>
+<style>
+  .free-sample {
+    align-items: center;
+    background-color: var(--card-background);
+    border-radius: var(--radius-20);
+    color: var(--text-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-20);
+    justify-content: space-evenly;
+    padding: var(--space-24);
+
+    @media (--below-desktop-screen) {
+      text-align: center;
+    }
+  }
+
+  .free-sample-copy {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .free-sample-label {
+    color: var(--cranberry-ink);
+    font-size: var(--font-size-12);
+    font-weight: 700;
+    letter-spacing: var(--letter-spacing-widest);
+    text-transform: uppercase;
+  }
+
+  .free-sample-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    font-size: var(--font-size-24);
+    line-height: var(--line-height-tight);
+  }
+</style>
