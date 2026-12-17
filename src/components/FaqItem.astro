@@ -40,8 +40,10 @@ const answerId = `faq-${slug(question)}-answer`;
         <span class="faq-item-speaker">
           <CharacterPortrait character={speaker} />
         </span>
-        <div class="faq-item-bubble">
-          <slot />
+        <div class="faq-item-reply">
+          <div class="faq-item-bubble">
+            <slot />
+          </div>
         </div>
       </div>
     </div>
@@ -53,18 +55,38 @@ const answerId = `faq-${slug(question)}-answer`;
     color: var(--text-soft);
     display: grid;
     font-size: var(--font-size-15);
-    gap: var(--space-8);
+    gap: var(--space-16);
     grid-template-columns: auto minmax(0, 1fr);
     line-height: var(--line-height-loose);
-    padding: 0 var(--space-20) var(--space-20);
+    padding: var(--space-4) var(--space-20) 0 var(--space-12);
   }
 
   .faq-item-bubble {
+    --faq-bubble-line: color-mix(
+      in srgb,
+      var(--section-accent) 55%,
+      var(--card-background)
+    );
     background-color: var(--card-background);
-    border-radius: var(--radius-16) var(--radius-16) var(--radius-16)
-      var(--radius-2);
-    box-shadow: 0 0 0 0.0625rem var(--line);
+    border: 0.125rem solid var(--faq-bubble-line);
+    border-radius: var(--radius-20);
+    box-shadow: 0.25rem 0.25rem 0 var(--faq-bubble-line);
     padding: var(--space-12) var(--space-16);
+    position: relative;
+    transform-origin: left bottom;
+  }
+
+  .faq-item-bubble::before {
+    background-color: inherit;
+    border-bottom: 0.125rem solid var(--faq-bubble-line);
+    border-left: 0.125rem solid var(--faq-bubble-line);
+    bottom: var(--space-4);
+    content: '';
+    height: 0.875rem;
+    left: -0.5rem;
+    position: absolute;
+    rotate: 45deg;
+    width: 0.875rem;
   }
 
   .faq-item-chevron {
@@ -114,9 +136,20 @@ const answerId = `faq-${slug(question)}-answer`;
     }
   }
 
+  .faq-item-reply {
+    padding-block-end: var(--space-20);
+  }
+
   .faq-item-speaker {
-    height: 2.5rem;
     transform-origin: center bottom;
+
+    @media (--phone-screen) {
+      height: 3.25rem;
+    }
+
+    @media (--tablet-screen) {
+      height: 3.75rem;
+    }
   }
 
   .faq-item:not(:last-child) {
@@ -146,6 +179,13 @@ const answerId = `faq-${slug(question)}-answer`;
     background-color: var(--selected-background);
   }
 
+  .faq-item[data-open] .faq-item-bubble {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: faq-item-bubble-pop var(--duration-400) var(--ease-standard)
+        var(--duration-400) both;
+    }
+  }
+
   .faq-item[data-open] .faq-item-chevron {
     transform: rotate(180deg);
   }
@@ -166,8 +206,23 @@ const answerId = `faq-${slug(question)}-answer`;
 
   .faq-item[data-open] .faq-item-speaker {
     @media (prefers-reduced-motion: no-preference) {
-      animation: faq-item-speaker-pop var(--duration-600) var(--ease-standard)
-        var(--duration-150) both;
+      animation:
+        faq-item-speaker-pop var(--duration-600) var(--ease-standard)
+          var(--duration-150) both,
+        faq-item-speaker-talk var(--duration-400) var(--ease-standard)
+          var(--duration-800) 3;
+    }
+  }
+
+  @keyframes faq-item-bubble-pop {
+    0% {
+      opacity: 0;
+      scale: 0.5;
+    }
+
+    70% {
+      opacity: 1;
+      scale: 1.04;
     }
   }
 
@@ -182,6 +237,16 @@ const answerId = `faq-${slug(question)}-answer`;
       opacity: 1;
       scale: 1.12;
       translate: 0 -0.125rem;
+    }
+  }
+
+  @keyframes faq-item-speaker-talk {
+    30% {
+      rotate: -7deg;
+    }
+
+    70% {
+      rotate: 5deg;
     }
   }
 </style>
