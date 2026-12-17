@@ -40,7 +40,7 @@ const answerId = `faq-${slug(question)}-answer`;
         <Image
           alt=""
           class="faq-item-host"
-          sizes="4rem"
+          sizes="(min-width: 40rem) 6rem, 4.25rem"
           src={picoleStanding}
           widths={[96, 192]}
         />
@@ -54,30 +54,37 @@ const answerId = `faq-${slug(question)}-answer`;
 <style>
   .faq-item-answer {
     --faq-beak-top: calc(var(--faq-host-width) * 0.533);
-    --faq-tail-height: 1.75rem;
-    --faq-tail-length: calc(var(--space-16) + var(--faq-host-width) * 0.42);
+    --faq-tail-length: calc(
+      var(--faq-answer-gap) + var(--faq-host-width) * 0.42
+    );
     align-items: start;
     color: var(--text-soft);
     display: grid;
     font-size: var(--font-size-15);
-    gap: var(--space-16);
+    gap: var(--faq-answer-gap);
     grid-template-columns: auto minmax(0, 1fr);
     line-height: var(--line-height-loose);
-    padding: 0 var(--space-20) var(--space-40) var(--space-12);
+    padding: 0 var(--faq-answer-pad-right) var(--space-40) var(--space-12);
 
     @media (--phone-screen) {
-      --faq-host-width: 3.5rem;
+      --faq-answer-gap: var(--space-12);
+      --faq-answer-pad-right: var(--space-12);
+      --faq-host-width: 4.25rem;
+      --faq-tail-height: 1.375rem;
     }
 
     @media (--tablet-screen) {
-      --faq-host-width: 4rem;
+      --faq-answer-gap: var(--space-16);
+      --faq-answer-pad-right: var(--space-20);
+      --faq-host-width: 6rem;
+      --faq-tail-height: 1.75rem;
     }
   }
 
   .faq-item-bubble {
     background-color: var(--pine-soft);
     border-radius: var(--radius-20);
-    min-height: calc(var(--faq-host-width) * 1.185);
+    min-height: var(--faq-host-width);
     padding: var(--space-12) var(--space-16);
     position: relative;
     transform-origin: calc(var(--faq-tail-length) * -1) var(--faq-beak-top);
