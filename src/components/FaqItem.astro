@@ -53,7 +53,8 @@ const answerId = `faq-${slug(question)}-answer`;
 </div>
 <style>
   .faq-item-answer {
-    --faq-tail-top: calc(var(--faq-host-width) * 0.53 - 0.4375rem);
+    --faq-beak-top: calc(var(--faq-host-width) * 0.533);
+    --faq-tail-length: calc(var(--space-16) + var(--faq-host-width) * 0.42);
     align-items: start;
     color: var(--text-soft);
     display: grid;
@@ -73,32 +74,23 @@ const answerId = `faq-${slug(question)}-answer`;
   }
 
   .faq-item-bubble {
-    --faq-bubble-line: color-mix(
-      in srgb,
-      var(--section-accent) 55%,
-      var(--card-background)
-    );
-    background-color: var(--card-background);
-    border: 0.125rem solid var(--faq-bubble-line);
+    background-color: var(--pine-soft);
     border-radius: var(--radius-20);
-    box-shadow: 0.25rem 0.25rem 0 var(--faq-bubble-line);
     min-height: calc(var(--faq-host-width) * 1.185);
     padding: var(--space-12) var(--space-16);
     position: relative;
-    transform-origin: -0.5rem calc(var(--faq-tail-top) + 0.4375rem);
+    transform-origin: calc(var(--faq-tail-length) * -1) var(--faq-beak-top);
   }
 
   .faq-item-bubble::before {
     background-color: inherit;
-    border-bottom: 0.125rem solid var(--faq-bubble-line);
-    border-left: 0.125rem solid var(--faq-bubble-line);
+    clip-path: polygon(0 62%, 100% 0, 100% 100%);
     content: '';
-    height: 0.875rem;
-    left: -0.5rem;
+    height: 1.5rem;
+    left: calc(var(--faq-tail-length) * -1 + 0.0625rem);
     position: absolute;
-    rotate: 45deg;
-    top: var(--faq-tail-top);
-    width: 0.875rem;
+    top: calc(var(--faq-beak-top) - 0.95rem);
+    width: var(--faq-tail-length);
   }
 
   .faq-item-chevron {
@@ -117,6 +109,7 @@ const answerId = `faq-${slug(question)}-answer`;
 
   .faq-item-host {
     height: auto;
+    rotate: 4deg;
     transform-origin: center bottom;
     width: var(--faq-host-width);
   }
@@ -175,10 +168,6 @@ const answerId = `faq-${slug(question)}-answer`;
     @media (hover: hover) {
       background-color: var(--hover-background);
     }
-  }
-
-  .faq-item[data-open] {
-    background-color: var(--selected-background);
   }
 
   .faq-item[data-open] .faq-item-bubble {
