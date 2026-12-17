@@ -47,8 +47,15 @@ function followVideo(video: HTMLVideoElement, toggle: HTMLButtonElement): void {
   observer.observe(video);
 }
 
+function isInterruptedByPause(error: unknown): boolean {
+  return error instanceof DOMException && error.name === 'AbortError';
+}
+
 function playVideo(playback: VideoPlayback): void {
-  playback.video.play().catch(() => {
+  playback.video.play().catch((error: unknown) => {
+    if (isInterruptedByPause(error)) {
+      return;
+    }
     playback.shouldPlay = false;
     showPlaybackState(playback);
   });
