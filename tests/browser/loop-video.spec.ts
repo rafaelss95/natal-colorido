@@ -28,6 +28,30 @@ for (const { label, path } of videos) {
     expect(videoRequests).toEqual([]);
   });
 
+  test(`the video "${label}" plays when the visitor comes back after scrolling past it while it loads`, async ({
+    page,
+  }) => {
+    const { promise: heldVideo, resolve: releaseVideo } = Promise.withResolvers<void>();
+    const { promise: videoRequested, resolve: markVideoRequested } = Promise.withResolvers<void>();
+    await page.route(
+      (url) => url.pathname === path,
+      async (route) => {
+        markVideoRequested();
+        await heldVideo;
+        await route.continue();
+      },
+    );
+    await page.goto('/');
+    const video = page.getByLabel(label);
+    await video.scrollIntoViewIfNeeded();
+    await videoRequested;
+    await page.getByRole('heading', { level: 1 }).scrollIntoViewIfNeeded();
+    await expect(videoToggle(page, label, copy.text.videoPlay)).toBeVisible();
+    await video.scrollIntoViewIfNeeded();
+    releaseVideo();
+    await expect(videoToggle(page, label, copy.text.videoPause)).toBeVisible();
+  });
+
   test(`the visitor can pause and resume the video "${label}"`, async ({ page }) => {
     await page.goto('/');
     await page.getByLabel(label).scrollIntoViewIfNeeded();
