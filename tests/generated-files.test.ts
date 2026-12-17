@@ -97,7 +97,7 @@ test('the drawings come first, then the portraits, and the book comes before the
 test('a changed file names the outputs whose command makes it', () => {
   expect(outputsOfFile('public/videos/game-preview.mp4')).toEqual([GeneratedOutput.VIDEO]);
   expect(outputsOfFile('book/art/bells.svg')).toEqual([GeneratedOutput.DRAWING]);
-  expect(outputsOfFile('src/assets/characters/rubi.webp')).toEqual([GeneratedOutput.PORTRAITS]);
+  expect(outputsOfFile('src/assets/characters/cast.webp')).toEqual([GeneratedOutput.PORTRAITS]);
   expect(outputsOfFile('book/delivered-files.json')).toEqual([
     GeneratedOutput.BOOK,
     GeneratedOutput.GIFT,
