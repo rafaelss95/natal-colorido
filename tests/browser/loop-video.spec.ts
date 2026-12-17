@@ -1,4 +1,4 @@
-import type { Page, Request } from '@playwright/test';
+import type { Locator, Page, Request } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { gotoAndSettle } from '#tests/browser/network-steps';
@@ -32,11 +32,28 @@ for (const { label, path } of videos) {
     await page.goto('/');
     await page.getByLabel(label).scrollIntoViewIfNeeded();
     const pause = videoToggle(page, label, copy.text.videoPause);
-    await pause.click();
+    await expect(pause).toBeVisible();
+    await clickWhenStill(pause);
     const play = videoToggle(page, label, copy.text.videoPlay);
     await expect(play).toBeVisible();
-    await play.click();
+    await clickWhenStill(play);
     await expect(pause).toBeVisible();
+  });
+}
+
+async function clickWhenStill(toggle: Locator): Promise<void> {
+  await expect.poll(() => isMoving(toggle)).toBe(false);
+  await toggle.click();
+}
+
+function isMoving(toggle: Locator): Promise<boolean> {
+  return toggle.evaluate((element) => {
+    for (let node: Element | null = element; node != null; node = node.parentElement) {
+      if (node.getAnimations().length > 0) {
+        return true;
+      }
+    }
+    return false;
   });
 }
 
