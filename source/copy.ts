@@ -122,7 +122,7 @@ export const copy = {
     exitOfferText:
       'De bônus, o livro traz o pinte por número no celular ou no tablet. É só escolher uma cor e tocar nas partes com o mesmo número.',
     familyPhotoLabel:
-      'Duas meninas sorrindo enquanto pintam o mesmo boneco de neve, cada uma na sua folha.',
+      'Duas meninas sorrindo enquanto pintam um urso polar e uma cena com canecas de chocolate quente.',
     faqAgeQuestion: 'Qual é a faixa etária indicada?',
     faqBonusAnswer:
       'Logo no começo do PDF, uma página traz o QR code e o link do jogo, que abre direto no navegador. Ali também está o link do PDF com os desenhos numerados para imprimir.',
