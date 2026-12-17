@@ -83,6 +83,31 @@ const answerId = `faq-${slug(question)}-answer`;
     transform-origin: calc(var(--faq-tail-length) * -1) var(--faq-beak-top);
   }
 
+  .faq-item-bubble::after {
+    background-image:
+      radial-gradient(
+        circle at calc(100% - 1.375rem) 0.125rem,
+        var(--card-background) 0.75rem,
+        transparent calc(0.75rem + 0.03125rem)
+      ),
+      radial-gradient(
+        circle at calc(100% - 2.625rem) -0.25rem,
+        var(--card-background) 0.625rem,
+        transparent calc(0.625rem + 0.03125rem)
+      ),
+      radial-gradient(
+        circle at calc(100% + 0.125rem) 1.375rem,
+        var(--card-background) 0.625rem,
+        transparent calc(0.625rem + 0.03125rem)
+      );
+    content: '';
+    height: 3.5rem;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 3.5rem;
+  }
+
   .faq-item-bubble::before {
     background-color: inherit;
     content: '';
