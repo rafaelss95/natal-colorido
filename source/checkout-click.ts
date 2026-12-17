@@ -1,4 +1,5 @@
 import type { CaptureResult, Properties } from 'posthog-js';
+import type { EventContext } from '#source/event-context';
 
 export const CHECKOUT_CLICKED_EVENT_NAME = 'checkout_clicked';
 const CAPTURE_PATH = '/e/?compression=base64';
@@ -33,8 +34,10 @@ export function earlyCheckoutClickBeacon(click: EarlyCheckoutClick): CheckoutCli
   const event = {
     event: CHECKOUT_CLICKED_EVENT_NAME,
     properties: {
+      ...click.context,
       ...click.properties,
       $process_person_profile: false,
+      $session_id: click.sessionIdentifier,
       distinct_id: click.visitorIdentifier,
       token: click.projectKey,
     },
@@ -83,9 +86,11 @@ export type CheckoutClickProperties = Readonly<Record<string, string>>;
 
 export type EarlyCheckoutClick = {
   apiHost: string;
+  context: EventContext;
   eventIdentifier: string;
   projectKey: string;
   properties: CheckoutClickProperties;
+  sessionIdentifier: string;
   timestamp: string;
   visitorIdentifier: string;
 };

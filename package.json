@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@posthog/core": "1.73.1",
     "posthog-js": "1.458.9"
   },
   "devDependencies": {
