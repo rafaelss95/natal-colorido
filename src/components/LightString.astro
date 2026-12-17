@@ -1,16 +1,8 @@
 ---
-const BULB_SOCKET_HEIGHT_IN_PIXELS = 4;
 const BULB_SOCKET_LEFT_OFFSET_IN_PIXELS = 2.5;
-const BULB_SOCKET_WIDTH_IN_PIXELS = 5;
-const BULB_CENTER_DEPTH_IN_PIXELS = 19;
-const BULB_HORIZONTAL_RADIUS_IN_PIXELS = 4;
-const BULB_VERTICAL_RADIUS_IN_PIXELS = 6;
-const STRING_HEIGHT_IN_PIXELS = 28;
 const STRING_WIDTH_IN_PIXELS = 2560;
-const WIRE_CONTROL_DEPTH_IN_PIXELS = 20;
 const WIRE_HALF_STEP_IN_PIXELS = 32;
 const WIRE_HOOK_DEPTH_IN_PIXELS = 6;
-const WIRE_SAG_DEPTH_IN_PIXELS = 13;
 const WIRE_STEP_IN_PIXELS = 64;
 const bulbColorClasses = [
   'light-string-bulb-red',
@@ -29,7 +21,7 @@ const wirePath = [
   `M0 ${String(WIRE_HOOK_DEPTH_IN_PIXELS)}`,
   ...bulbs.map(
     ({ middle }) =>
-      `Q${String(middle)} ${String(WIRE_CONTROL_DEPTH_IN_PIXELS)} ${String(middle + WIRE_HALF_STEP_IN_PIXELS)} ${String(WIRE_HOOK_DEPTH_IN_PIXELS)}`,
+      `Q${String(middle)} 20 ${String(middle + WIRE_HALF_STEP_IN_PIXELS)} ${String(WIRE_HOOK_DEPTH_IN_PIXELS)}`,
   ),
 ].join(' ');
 ---
@@ -38,25 +30,19 @@ const wirePath = [
     class="light-string-art"
     focusable="false"
     preserveAspectRatio="xMidYMin slice"
-    viewBox={`0 0 ${String(STRING_WIDTH_IN_PIXELS)} ${String(STRING_HEIGHT_IN_PIXELS)}`}
+    viewBox={`0 0 ${String(STRING_WIDTH_IN_PIXELS)} 28`}
   >
     <path class="light-string-wire" d={wirePath} />
     {bulbs.map(({ colorClass, middle }) => (
       <g>
         <rect
           class="light-string-socket"
-          height={BULB_SOCKET_HEIGHT_IN_PIXELS}
-          width={BULB_SOCKET_WIDTH_IN_PIXELS}
+          height={4}
+          width={5}
           x={middle - BULB_SOCKET_LEFT_OFFSET_IN_PIXELS}
-          y={WIRE_SAG_DEPTH_IN_PIXELS - 1}
+          y={12}
         />
-        <ellipse
-          class={colorClass}
-          cx={middle}
-          cy={BULB_CENTER_DEPTH_IN_PIXELS}
-          rx={BULB_HORIZONTAL_RADIUS_IN_PIXELS}
-          ry={BULB_VERTICAL_RADIUS_IN_PIXELS}
-        />
+        <ellipse class={colorClass} cx={middle} cy={19} rx={4} ry={6} />
       </g>
     ))}
   </svg>
