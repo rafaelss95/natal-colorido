@@ -185,7 +185,7 @@ function animateFill(drawing: ActiveDrawing, region: number): void {
   const start = performance.now();
   drawing.animating.add(region);
   const step = (now: number): void => {
-    if (state.drawing !== drawing) {
+    if (state.drawing !== drawing || !drawing.animating.has(region)) {
       return;
     }
     const progress = Math.min(1, (now - start) / FILL_DURATION_IN_MILLISECONDS);
@@ -199,6 +199,17 @@ function animateFill(drawing: ActiveDrawing, region: number): void {
     drawing.animating.delete(region);
   };
   globalThis.requestAnimationFrame(step);
+}
+
+function settleAnimations(drawing: ActiveDrawing): void {
+  if (drawing.animating.size === 0) {
+    return;
+  }
+  for (const region of drawing.animating) {
+    paintRegion(drawing.image, drawing.regions, region, regionColor(drawing, region));
+  }
+  drawing.animating.clear();
+  paintContext?.putImageData(drawing.image, 0, 0);
 }
 
 function celebrate(drawing: ActiveDrawing): void {
@@ -234,6 +245,7 @@ function completeDrawing(): void {
     }
   }
   state.selectedNumber = firstOpenNumber(drawing);
+  settleAnimations(drawing);
   drawAll();
   renderSwatches();
   refreshSheet();
@@ -574,9 +586,13 @@ function tapDrawing(clientX: number, clientY: number): void {
     const wasCovered = coveredRatio(drawing.data.regions, drawing.freeColors) >= 1;
     drawing.freeColors.set(region, state.freeIndex);
     showRipple(clientX, clientY, colorText(freeColor(state.freeIndex)));
+    const isFinished = !wasCovered && coveredRatio(drawing.data.regions, drawing.freeColors) >= 1;
     animateFill(drawing, region);
+    if (isFinished) {
+      settleAnimations(drawing);
+    }
     persist(drawing);
-    if (!wasCovered && coveredRatio(drawing.data.regions, drawing.freeColors) >= 1) {
+    if (isFinished) {
       celebrate(drawing);
     }
     return;
@@ -614,6 +630,7 @@ function finishTap(drawing: ActiveDrawing, region: number, number: number): void
   const isFinished = isDrawingDone(drawing);
   if (isFinished) {
     fillLeftovers(drawing);
+    settleAnimations(drawing);
   } else {
     state.selectedNumber = firstOpenNumber(drawing);
     showToast(copy.text.gameToastColorDone);
