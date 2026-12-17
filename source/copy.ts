@@ -135,7 +135,6 @@ export const copy = {
     faqGiftAnswer: 'Sim. Depois da compra, é só enviar o PDF para quem vai ganhar o presente.',
     faqGiftQuestion: 'Posso dar de presente?',
     faqGuaranteeQuestion: 'Como funcionam a garantia e o suporte?',
-    faqPaymentLead: '. Formas de pagamento:',
     faqPaymentTiming: '. No Pix e no cartão, o livro chega na hora.',
     faqPriceQuestion: 'Quanto custa e quais são as formas de pagamento?',
     faqPrintQuestion: 'Como imprimo as páginas?',
@@ -582,6 +581,10 @@ export function faqContentsAnswer(drawingCount: number): string {
 
 export function faqGuaranteeAnswer(dayCount: number): string {
   return `Você tem ${countedText(dayCount, 'dia', 'dias')} para pedir o dinheiro de volta, e basta um e-mail.`;
+}
+
+export function faqPayment(paymentMethods: string): string {
+  return `. Formas de pagamento: ${paymentMethods}`;
 }
 
 export function faqPriceUntil(lastDayNumber: number): string {

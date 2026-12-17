@@ -9,6 +9,7 @@ import {
   faqAgeAnswer,
   faqContentsAnswer,
   faqGuaranteeAnswer,
+  faqPayment,
   faqPriceUntil,
   faqPrintAnswer,
 } from '#source/copy';
@@ -52,7 +53,7 @@ const contentsAnswer = faqContentsAnswer(gameDrawings.length);
         <PhaseContent phases={[PricePhase.REGULAR]}>
           <span class="faq-nowrap">{regularPriceText}</span>
         </PhaseContent>
-        {copy.text.faqPaymentLead} {ebook.paymentMethods}
+        {faqPayment(ebook.paymentMethods)}
         {copy.text.faqPaymentTiming}
       </FaqItem>
       <FaqItem question={copy.text.faqPrintQuestion}>
