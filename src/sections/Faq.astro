@@ -39,7 +39,9 @@ const contentsAnswer = faqContentsAnswer(gameDrawings.length);
       shouldReveal
       eyebrow={copy.text.navigationQuestions}
       title={copy.text.faqTitle}
-    />
+    >
+      {copy.text.faqText}
+    </SectionHeading>
     <div class="faq-list hover-lift reveal">
       <FaqItem isOpen question={copy.text.faqFormatQuestion}>
         {copy.text.faqFormatAnswer}

@@ -141,6 +141,7 @@ export const copy = {
     faqScreenAnswer:
       'Sim. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. No bônus pinte por número, o jogo abre no navegador: escolha uma cor e toque nas áreas com o mesmo número.',
     faqScreenQuestion: 'Dá para pintar no celular ou no tablet?',
+    faqText: 'O Picolé responde as perguntas mais comuns.',
     faqTitle: 'Do pedido à pintura',
     finalEyebrow: 'Receba na hora e pinte ainda hoje',
     finalFlowDownload: 'Baixe o PDF',
