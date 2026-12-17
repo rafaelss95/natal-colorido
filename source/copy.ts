@@ -223,11 +223,11 @@ export const copy = {
     gameZoomOut: 'Diminuir zoom',
     giftLinkLabel: 'Quero dar de presente',
     heroBookImageLabel: 'Capa do livro Natal Colorido, com o Papai Noel e páginas coloridas',
-    heroDigitalNote: 'O PDF chega por e-mail e você imprime quantas vezes quiser.',
+    heroDigitalNote: 'Pagamento aprovado? O PDF chega por e-mail na hora.',
     heroGameImageLabel: 'Tela do jogo de pintar, com o ursinho todo pintado e as cores usadas',
     heroGameLabel: 'Jogo de pintar na tela',
     heroLead:
-      'Imprima quantas vezes quiser e ganhe um jogo para pintar os mesmos desenhos no celular ou no tablet. O PDF chega por e-mail.',
+      'Receba o PDF por e-mail assim que o pagamento for aprovado. Imprima quantas vezes quiser e ganhe um jogo para pintar no celular ou tablet.',
     heroSeeDrawings: 'Ver desenhos',
     heroTitleAccent: 'pintar em família',
     hoursUnit: 'horas',
@@ -653,6 +653,10 @@ export function numberedBookStepOrder(firstNumber: number): string {
 
 export function paymentSummary(guaranteeDayCount: number): string {
   return `Pix ou cartão · Garantia de ${countedText(guaranteeDayCount, 'dia', 'dias')}`;
+}
+
+export function priceDeadline(lastDayNumber: number): string {
+  return `até ${groupedNumber(lastDayNumber)}/12`;
 }
 
 export function priceNote(lastDayNumber: number): string {

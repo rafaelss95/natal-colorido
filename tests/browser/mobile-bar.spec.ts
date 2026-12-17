@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy';
+import { copy, priceDeadline } from '#source/copy';
+import { OFFER_LAST_DAY_NUMBER } from '#source/offer-calendar';
 
 const TABLET_WIDTH_IN_PIXELS = 640;
 
@@ -41,4 +42,19 @@ test('a whole buy button shows on the first phone screen while the cookie notice
       );
     })
     .toBe(true);
+});
+
+test('the phone bar shows the deadline only during the offer', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-24T23:59:00-03:00') });
+  await page.goto('/');
+  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
+  await page.locator('[data-part="previews"]').scrollIntoViewIfNeeded();
+  const bar = page.locator('[data-part="mobile-bar"]');
+  const deadline = bar.getByText(priceDeadline(OFFER_LAST_DAY_NUMBER));
+  await expect(deadline).toBeVisible();
+  await page.clock.fastForward('02:00');
+  await page.reload();
+  await page.locator('[data-part="previews"]').scrollIntoViewIfNeeded();
+  await expect(deadline).toBeHidden();
+  await expect(bar).toBeVisible();
 });

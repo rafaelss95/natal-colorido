@@ -2,13 +2,14 @@
 import CompareAtPrice from '#components/CompareAtPrice.astro';
 import PhaseContent from '#components/PhaseContent.astro';
 import PhaseText from '#components/PhaseText.astro';
-import { offerPhases } from '#source/offer-calendar';
+import { priceDeadline } from '#source/copy';
+import { OFFER_LAST_DAY_NUMBER, offerPhases } from '#source/offer-calendar';
 import { phaseTexts } from '#source/price-texts';
 import { PricePlacement } from '#source/price-placement';
 
-type Props = { placement: PricePlacement };
+type Props = { placement: PricePlacement; shouldShowDeadline?: boolean };
 
-const { placement } = Astro.props;
+const { placement, shouldShowDeadline = false } = Astro.props;
 const placementClasses = {
   [PricePlacement.BAR]: 'price-deal-bar',
   [PricePlacement.FINAL]: 'price-deal-final',
@@ -23,6 +24,13 @@ const placementClasses = {
   <span class="price-deal-now">
     <PhaseText texts={phaseTexts.price} />
   </span>
+  {shouldShowDeadline && (
+    <PhaseContent phases={offerPhases}>
+      <span class="price-deal-deadline">
+        {priceDeadline(OFFER_LAST_DAY_NUMBER)}
+      </span>
+    </PhaseContent>
+  )}
 </span>
 <style>
   .price-deal {
@@ -38,6 +46,11 @@ const placementClasses = {
     color: color-mix(in oklab, var(--gold) 60%, var(--paper-white));
     font-size: var(--font-size-20);
     font-weight: 700;
+  }
+
+  .price-deal-deadline {
+    font-weight: 500;
+    white-space: nowrap;
   }
 
   .price-deal-final .price-deal-now {
