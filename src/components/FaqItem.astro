@@ -40,7 +40,7 @@ const answerId = `faq-${slug(question)}-answer`;
         <Image
           alt=""
           class="faq-item-host"
-          sizes="5rem"
+          sizes="4rem"
           src={picoleStanding}
           widths={[96, 192]}
         />
@@ -54,6 +54,7 @@ const answerId = `faq-${slug(question)}-answer`;
 <style>
   .faq-item-answer {
     --faq-beak-top: calc(var(--faq-host-width) * 0.533);
+    --faq-tail-height: 1.75rem;
     --faq-tail-length: calc(var(--space-16) + var(--faq-host-width) * 0.42);
     align-items: start;
     color: var(--text-soft);
@@ -69,7 +70,7 @@ const answerId = `faq-${slug(question)}-answer`;
     }
 
     @media (--tablet-screen) {
-      --faq-host-width: 5rem;
+      --faq-host-width: 4rem;
     }
   }
 
@@ -84,12 +85,14 @@ const answerId = `faq-${slug(question)}-answer`;
 
   .faq-item-bubble::before {
     background-color: inherit;
-    clip-path: polygon(0 62%, 100% 0, 100% 100%);
     content: '';
-    height: 1.5rem;
+    height: var(--faq-tail-height);
     left: calc(var(--faq-tail-length) * -1 + 0.0625rem);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 100 100'%3E%3Cpath d='M100 0C55 8 22 42 0 72C32 60 62 86 100 100Z'/%3E%3C/svg%3E");
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
     position: absolute;
-    top: calc(var(--faq-beak-top) - 0.95rem);
+    top: calc(var(--faq-beak-top) - var(--faq-tail-height) * 0.72);
     width: var(--faq-tail-length);
   }
 
