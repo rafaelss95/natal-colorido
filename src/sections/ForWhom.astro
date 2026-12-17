@@ -4,7 +4,7 @@ import SectionHeading from '#components/SectionHeading.astro';
 import ForWhomList from '#sections/for-whom/ForWhomList.astro';
 import { StoryCharacter } from '#source/story-character';
 import { Image } from 'astro:assets';
-import tablePhoto from '#assets/photos/table-coloring.jpg';
+import tablePhoto from '#assets/photos/table-coloring.webp';
 import { copy } from '#source/copy';
 import type { EdgeSlope } from '#source/edge-slope';
 
@@ -93,6 +93,7 @@ const photoWidthsInPixels = [
     aspect-ratio: 1;
     height: 100%;
     object-fit: cover;
+    object-position: center 37%;
     width: 100%;
   }
 
