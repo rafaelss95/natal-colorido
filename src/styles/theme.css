@@ -34,38 +34,42 @@
 }
 
 .store[data-theme="dark"] {
-  --background: #101a16;
-  --blob-blue: color-mix(in srgb, var(--paint-light-blue) 14%, transparent);
-  --blob-green: color-mix(in srgb, var(--paint-light-green) 12%, transparent);
-  --blob-pink: color-mix(in srgb, var(--paint-pink) 12%, transparent);
+  --background: #101b40;
+  --blob-blue: #255087;
+  --blob-green: #185063;
+  --blob-pink: #513869;
   --book-ink: #f3eadf;
   --book-paper-background: #24382e;
   --book-paper-shadow: 0 0 0 0.0625rem rgb(243 234 223 / 10%);
   --book-under-shade: rgb(0 0 0 / 60%);
-  --card-background: #17241f;
+  --bulb-glow: brightness(1.2) drop-shadow(0 0 0.3125rem #ffdc79);
+  --card-background: #202f58;
   --cranberry: #c73a4a;
   --cranberry-dark: #8f2331;
-  --cranberry-ink: #ef7a86;
+  --cranberry-ink: #ff98a5;
   --device-frame: #5f6b66;
-  --gold: #e8b54d;
+  --gold: #ffd477;
   --gold-ink: #e8b54d;
-  --line: #33493f;
+  --hero-glow: #4967ab66;
+  --hero-price-ink: #ffda83;
+  --hero-stars: block;
+  --line: #495987;
   --moon-icon-display: none;
   --navigation-hover-line: color-mix(in oklab, var(--cranberry-ink) 60%, transparent);
   --page-photo-filter: brightness(0.8);
-  --pine: #1d4a38;
-  --pine-dark: #0b1612;
-  --pine-ink: #a7d7bb;
-  --pine-soft: #1f3a2f;
-  --section-blue: color-mix(in srgb, var(--paint-light-blue) 9%, var(--background));
-  --section-green: color-mix(in srgb, var(--paint-light-green) 7%, var(--background));
-  --section-pink: color-mix(in srgb, var(--paint-pink) 8%, var(--background));
-  --section-yellow: color-mix(in srgb, var(--paint-light-yellow) 7%, var(--background));
-  --stage-background: #0f1c17;
+  --pine: #1b554e;
+  --pine-dark: #131f44;
+  --pine-ink: #fff0c8;
+  --pine-soft: #254570;
+  --section-blue: #153c60;
+  --section-green: #114549;
+  --section-pink: #492645;
+  --section-yellow: #1c2c5c;
+  --stage-background: #101b40;
   --sun-icon-display: block;
   --swatch-ring: #5f7a6c;
-  --text: #edf3ee;
-  --text-soft: #b3c6ba;
+  --text: #fff9ed;
+  --text-soft: #dee6ff;
   color-scheme: dark;
 }
 
@@ -78,6 +82,7 @@
   --book-paper-background: #fff;
   --book-paper-shadow: 0 0 0 0.0625rem rgb(46 34 28 / 8%);
   --book-under-shade: rgb(46 34 28 / 30%);
+  --bulb-glow: none;
   --card-background: #fff;
   --cranberry: #b3313e;
   --cranberry-dark: #922431;
@@ -85,6 +90,9 @@
   --device-frame: #2d3540;
   --gold: #e8b54d;
   --gold-ink: #8a6417;
+  --hero-glow: transparent;
+  --hero-price-ink: var(--cranberry-ink);
+  --hero-stars: none;
   --line: #f1e4cf;
   --moon-icon-display: block;
   --navigation-hover-line: color-mix(in oklab, var(--cranberry) 40%, transparent);
@@ -106,7 +114,7 @@
 }
 
 html:has(> body > .store[data-theme="dark"]) {
-  --base-background: #101a16;
+  --base-background: #101b40;
 }
 
 html:has(> body > .store[data-theme="light"]) {

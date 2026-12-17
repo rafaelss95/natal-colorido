@@ -3,6 +3,7 @@ import DrawnUnderline from '#components/DrawnUnderline.astro';
 import CrayonDoodle from '#sections/hero/CrayonDoodle.astro';
 import CrayonGrain from '#sections/hero/CrayonGrain.astro';
 import HeroBuy from '#sections/hero/HeroBuy.astro';
+import NightStars from '#sections/hero/NightStars.astro';
 import ProductPair from '#sections/hero/ProductPair.astro';
 import Snowfall from '#sections/hero/Snowfall.astro';
 import { ageRangesInYears } from '#source/age-ranges';
@@ -22,6 +23,7 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
   data-checkout-location={checkoutLocation}
   data-part="hero"
 >
+  <NightStars />
   <Snowfall />
   <CrayonGrain />
   <div class="container hero-grid">
@@ -64,6 +66,7 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
   .hero {
     background-color: var(--section-yellow);
     background-image:
+      radial-gradient(ellipse at 55% 45%, var(--hero-glow), transparent 65%),
       radial-gradient(
         circle at 100% 0%,
         var(--blob-pink) 0 11rem,

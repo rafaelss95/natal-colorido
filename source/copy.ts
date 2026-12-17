@@ -223,11 +223,11 @@ export const copy = {
     gameZoomOut: 'Diminuir zoom',
     giftLinkLabel: 'Quero dar de presente',
     heroBookImageLabel: 'Capa do livro Natal Colorido, com o Papai Noel e páginas coloridas',
-    heroDigitalNote: 'Pagamento aprovado? O PDF chega por e-mail na hora.',
+    heroDigitalNote: 'O PDF chega por e-mail, prontinho para imprimir.',
     heroGameImageLabel: 'Tela do jogo de pintar, com o ursinho todo pintado e as cores usadas',
     heroGameLabel: 'Jogo de pintar na tela',
     heroLead:
-      'Receba o PDF por e-mail assim que o pagamento for aprovado. Imprima quantas vezes quiser e ganhe um jogo para pintar no celular ou tablet.',
+      'Receba o PDF por e-mail e imprima quantas vezes quiser. O jogo para pintar no celular ou tablet vai de presente.',
     heroSeeDrawings: 'Ver desenhos',
     heroTitleAccent: 'pintar em família',
     hoursUnit: 'horas',
