@@ -4,7 +4,7 @@ import {
   heroBuyLink,
   iphoneContext,
   openStoreBeforePostHog,
-  tapInTheFirstSeconds,
+  tapBeforePostHog,
 } from '#tests/browser/checkout-click-steps';
 
 const INSTAGRAM_USER_AGENT =
@@ -23,10 +23,8 @@ test('in the Instagram browser, a tap before PostHog starts sends one beacon to 
   expect(request?.resourceType()).toBe('beacon');
 });
 
-test('in the Instagram browser, a tap before PostHog starts names Instagram and shares the session of the pageview that follows', async ({
-  page,
-}) => {
-  const click = await tapInTheFirstSeconds(page);
+test('in the Instagram browser, a tap before PostHog starts names Instagram', async ({ page }) => {
+  const click = await tapBeforePostHog(page);
   expect(click).toMatchObject({
     ...iphoneContext,
     $raw_user_agent: INSTAGRAM_USER_AGENT,

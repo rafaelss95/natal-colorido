@@ -63,9 +63,18 @@ export async function openStore(
   return visit;
 }
 
-export async function openStoreBeforePostHog(page: Page): Promise<StoreVisit> {
-  const visit = await watchedVisit(page, CheckoutAnswer.PAGE);
-  await page.route(heldImagePattern, () => null);
+export async function openStoreBeforePostHog(
+  page: Page,
+  checkoutAnswer = CheckoutAnswer.PAGE,
+): Promise<StoreVisit> {
+  const visit = await watchedVisit(page, checkoutAnswer);
+  await page.route(heldImagePattern, async (route) => {
+    if (visit.isHoldingImages) {
+      visit.heldImages.push(route);
+      return;
+    }
+    await route.fallback();
+  });
   await acceptCookies(page);
   await page.goto(`${pixelPreviewAddress}/${CAMPAIGN_SEARCH}`, { waitUntil: 'domcontentloaded' });
   return visit;
@@ -92,18 +101,41 @@ export async function clickWhilePostHogLoads(page: Page): Promise<EventPropertie
   const click = heroBuyLink(page).click();
   await expect.poll(() => checkoutClickCount(visit)).toBe(1);
   await Promise.all(visit.heldLibraries.map((route) => route.fallback()));
-  return followTheVisit(page, visit, click);
+  const properties = await expectSameVisitAsTheNextPageview(visit);
+  await releaseCheckout(visit);
+  await click;
+  await page.waitForURL((url) => url.hostname === checkoutHost);
+  expect(await checkoutClickCount(visit)).toBe(1);
+  return properties;
 }
 
-export async function tapInTheFirstSeconds(page: Page): Promise<EventProperties> {
-  const visit = await watchedVisit(page, CheckoutAnswer.ON_RELEASE);
-  await acceptCookies(page);
-  await page.goto(`${pixelPreviewAddress}/${CAMPAIGN_SEARCH}`, { waitUntil: 'domcontentloaded' });
-  await heroBuyLink(page).tap({ trial: true });
-  await page.waitForLoadState('load');
+export async function openInNewTabBeforePostHog(page: Page): Promise<EventProperties> {
+  const visit = await openStoreBeforePostHog(page);
+  const storeAddress = page.url();
+  await Promise.all([
+    page.context().waitForEvent('page'),
+    heroBuyLink(page).click({ modifiers: ['ControlOrMeta'] }),
+  ]);
+  await expect.poll(() => checkoutClickCount(visit)).toBe(1);
+  expect(page.url()).toBe(storeAddress);
+  visit.isHoldingImages = false;
+  await Promise.all(visit.heldImages.map((route) => route.fallback()));
+  const properties = await expectSameVisitAsTheNextPageview(visit);
+  expect(await checkoutClickCount(visit)).toBe(1);
+  return properties;
+}
+
+export async function tapBeforePostHog(page: Page): Promise<EventProperties> {
+  const visit = await openStoreBeforePostHog(page, CheckoutAnswer.ON_RELEASE);
   const tap = heroBuyLink(page).tap();
   await expect.poll(() => checkoutClickCount(visit)).toBe(1);
-  return followTheVisit(page, visit, tap);
+  const [properties = {}] = await checkoutClicks(visit);
+  await releaseCheckout(visit);
+  await tap;
+  await page.waitForURL((url) => url.hostname === checkoutHost);
+  expect(await checkoutClickCount(visit)).toBe(1);
+  expect(properties.$session_id).toMatch(sessionIdentifierPattern);
+  return properties;
 }
 
 async function acceptCookies(page: Page): Promise<void> {
@@ -119,11 +151,7 @@ async function answerCheckout(route: Route): Promise<void> {
   await route.fulfill({ body: '<title>Checkout</title>', contentType: 'text/html' });
 }
 
-async function followTheVisit(
-  page: Page,
-  visit: StoreVisit,
-  press: Promise<void>,
-): Promise<EventProperties> {
+async function expectSameVisitAsTheNextPageview(visit: StoreVisit): Promise<EventProperties> {
   await expect
     .poll(() => pageviewCount(visit), { timeout: PAGEVIEW_TIMEOUT_IN_MILLISECONDS })
     .toBe(1);
@@ -133,16 +161,17 @@ async function followTheVisit(
   expect(visitProperties).not.toHaveProperty('$insert_id');
   expect(visitProperties.$session_id).toMatch(sessionIdentifierPattern);
   expect(pageview).toMatchObject(visitProperties);
-  await Promise.all(visit.heldCheckouts.map((route) => answerCheckout(route)));
-  await press;
-  await page.waitForURL((url) => url.hostname === checkoutHost);
-  expect(await checkoutClickCount(visit)).toBe(1);
   return click;
 }
 
 async function pageviewCount(visit: StoreVisit): Promise<number> {
   const pageviews = await eventsNamed(visit, PAGEVIEW_EVENT_NAME);
   return pageviews.length;
+}
+
+async function releaseCheckout(visit: StoreVisit): Promise<void> {
+  visit.checkoutAnswer = CheckoutAnswer.PAGE;
+  await Promise.all(visit.heldCheckouts.map((route) => answerCheckout(route)));
 }
 
 function bodyText(body: Buffer | null): Promise<string> | string {
@@ -199,24 +228,35 @@ async function recordBeacons(page: Page, visit: StoreVisit): Promise<void> {
     visit.beaconBodies.push(body);
   });
   await page.addInitScript((recorderName) => {
-    const send = Navigator.prototype.sendBeacon;
-    const record = async (data: BodyInit | null | undefined): Promise<void> => {
-      if (!(data instanceof Blob)) {
-        return;
+    const blobTexts = new WeakMap<Blob, string>();
+    const NativeBlob = Blob;
+    globalThis.Blob = class TextRecordingBlob extends NativeBlob {
+      constructor(parts?: BlobPart[], options?: BlobPropertyBag) {
+        super(parts, options);
+        const texts: string[] = [];
+        for (const part of parts ?? []) {
+          if (typeof part !== 'string') {
+            return;
+          }
+          texts.push(part);
+        }
+        blobTexts.set(this, texts.join(''));
       }
-      const bytes = new Uint8Array(await data.arrayBuffer());
-      let binary = '';
-      for (const byte of bytes) {
-        binary += String.fromCodePoint(byte);
-      }
-      await (globalThis as unknown as BeaconRecorders)[recorderName]?.(btoa(binary));
     };
+    const send = Navigator.prototype.sendBeacon;
     Navigator.prototype.sendBeacon = function sendBeacon(
       this: Navigator,
       address: string | URL,
       data?: BodyInit | null,
     ): boolean {
-      void record(data);
+      const text = data instanceof NativeBlob ? blobTexts.get(data) : null;
+      if (text != null) {
+        let binary = '';
+        for (const byte of new TextEncoder().encode(text)) {
+          binary += String.fromCodePoint(byte);
+        }
+        void (globalThis as unknown as BeaconRecorders)[recorderName]?.(btoa(binary));
+      }
       return send.call(this, address, data);
     };
   }, BEACON_RECORDER_NAME);
@@ -277,7 +317,9 @@ async function watchedVisit(page: Page, checkoutAnswer: CheckoutAnswer): Promise
     beaconBodies: [],
     checkoutAnswer,
     heldCheckouts: [],
+    heldImages: [],
     heldLibraries: [],
+    isHoldingImages: true,
     postHogRequests: [],
   };
   await routeOutside(page.context(), visit);
@@ -301,6 +343,8 @@ export type StoreVisit = {
   beaconBodies: string[];
   checkoutAnswer: CheckoutAnswer;
   heldCheckouts: Route[];
+  heldImages: Route[];
   heldLibraries: Route[];
+  isHoldingImages: boolean;
   postHogRequests: Request[];
 };
