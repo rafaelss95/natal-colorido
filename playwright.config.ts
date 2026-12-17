@@ -6,9 +6,11 @@ import {
 } from '#tests/browser/pixel-preview';
 
 const CONTINUOUS_INTEGRATION_RETRY_COUNT = 2;
+const DISCARD_PROXY_ADDRESS = 'http://127.0.0.1:9';
+const LOCAL_HOSTS = 'localhost,127.0.0.1';
 const PIXEL_PREVIEW_TIMEOUT_IN_MILLISECONDS = 180_000;
 const PREVIEW_PORT_NUMBER = 4321;
-const iphoneTestPattern = /checkout-click-iphone\.spec\.ts/u;
+const iphoneTestPattern = /checkout-click-(?:instagram|iphone)\.spec\.ts/u;
 const isContinuousIntegration = process.env.CI != null;
 
 export default defineConfig({
@@ -60,6 +62,7 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${String(PREVIEW_PORT_NUMBER)}`,
     locale: 'pt-BR',
+    proxy: { bypass: LOCAL_HOSTS, server: DISCARD_PROXY_ADDRESS },
     timezoneId: 'America/Sao_Paulo',
   },
   webServer: [

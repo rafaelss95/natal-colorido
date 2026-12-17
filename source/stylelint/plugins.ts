@@ -9,8 +9,14 @@ import { overrideProblems } from '#source/checks/css-override-rules';
 import { cssProblems } from '#source/checks/css-rules';
 import { cssSpacingProblems } from '#source/checks/css-spacing-rules';
 import { cssDepthProblems } from '#source/checks/depth-rules';
+import { durationProblems } from '#source/checks/duration-rules';
+import { fontSizeProblems } from '#source/checks/font-size-rules';
 import { globalProblems } from '#source/checks/global-rules';
+import { layerProblems } from '#source/checks/layer-rules';
+import { letterSpacingProblems } from '#source/checks/letter-spacing-rules';
+import { lineHeightProblems } from '#source/checks/line-height-rules';
 import { marginProblems } from '#source/checks/margin-rules';
+import { radiusProblems } from '#source/checks/radius-rules';
 import { ruleOrderProblems } from '#source/checks/rule-order-rules';
 import { spacingProblems } from '#source/checks/spacing-rules';
 
@@ -23,9 +29,15 @@ const styleChecks = [
   { check: componentClassProblems, name: 'component-class' },
   { check: customPropertyOrderProblems, name: 'custom-property-order' },
   { check: cssDepthProblems, name: 'depth' },
+  { check: durationProblems, name: 'duration-token' },
+  { check: fontSizeProblems, name: 'font-size-token' },
   { check: globalProblems, name: 'global-escape' },
+  { check: layerProblems, name: 'layer-token' },
+  { check: letterSpacingProblems, name: 'letter-spacing-token' },
+  { check: lineHeightProblems, name: 'line-height-token' },
   { check: marginProblems, name: 'margin' },
   { check: propertyOrderProblems, name: 'property-order' },
+  { check: radiusProblems, name: 'radius-token' },
   { check: ruleOrderProblems, name: 'rule-order' },
   { check: cssSpacingProblems, name: 'rule-spacing' },
   { check: spacingProblems, name: 'spacing-token' },

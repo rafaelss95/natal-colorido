@@ -28,6 +28,10 @@ test('a style sheet uses rem and variables', () => {
     'style.css border must use rem and a CSS variable',
   ]);
   expect(cssProblems('type.css', '.kicker { letter-spacing: 0.16em; }\n')).toEqual([]);
+  expect(cssProblems('tokens.css', ':root { --letter-spacing-wide: 0.05em; }\n')).toEqual([]);
+  expect(cssProblems('tokens.css', ':root { --space-wide: 0.05em; }\n')).toEqual([
+    'tokens.css uses px or em instead of rem',
+  ]);
   expect(cssProblems('type.css', '.kicker { letter-spacing: 1px; }\n')).toEqual([
     'type.css uses px or em instead of rem',
   ]);

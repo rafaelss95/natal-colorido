@@ -1,5 +1,7 @@
 const COMMENT_MARK_LENGTH = 2;
 const ESCAPED_PAIR_LENGTH = 2;
+const innermostGroupPattern = /\([^()]*\)/gu;
+export const lengthPattern = /(?<![\w.-])-?\d*\.?\d+(?:em|px|rem)\b/u;
 
 export function blankedStrings(text: string): string {
   let result = '';
@@ -83,6 +85,27 @@ export function skipGap(text: string, index: number, end: number): number {
   return cursor;
 }
 
+export function propertiesWithTopLevelValue(
+  style: string,
+  propertyPattern: RegExp,
+  valuePattern: RegExp,
+): ReadonlyArray<string> {
+  const declarationPattern = new RegExp(
+    String.raw`(?:^|[;{\s])(${propertyPattern.source})\s*:\s*([^;}]+)`,
+    'gu',
+  );
+  const properties: string[] = [];
+  for (const [, property = '', value = ''] of withoutComments(blankedStrings(style)).matchAll(
+    declarationPattern,
+  )) {
+    if (!valuePattern.test(topLevelValue(value))) {
+      continue;
+    }
+    properties.push(property);
+  }
+  return properties;
+}
+
 export function withoutComments(text: string): string {
   return text.replaceAll(/\/\*[\s\S]*?\*\//gu, ' ');
 }
@@ -101,4 +124,12 @@ function skippedQuoteOrComment(text: string, index: number, end: number): number
     cursor += text.charAt(cursor) === '\\' ? ESCAPED_PAIR_LENGTH : 1;
   }
   return Math.min(cursor + 1, end);
+}
+
+function topLevelValue(value: string): string {
+  let current = value;
+  while (innermostGroupPattern.test(current)) {
+    current = current.replaceAll(innermostGroupPattern, '');
+  }
+  return current;
 }

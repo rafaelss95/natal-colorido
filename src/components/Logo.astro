@@ -19,12 +19,12 @@ const { href = '/' } = Astro.props;
   }
 
   .logo-text {
-    --logo-font-size: 1.1875rem;
+    --logo-font-size: var(--font-size-20);
     display: inline-block;
     font-family: var(--font-festive);
     font-size: var(--logo-font-size);
     font-weight: 600;
-    letter-spacing: -0.01em;
+    letter-spacing: var(--letter-spacing-tight);
     position: relative;
   }
 </style>

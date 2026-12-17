@@ -7,22 +7,22 @@
 ></span>
 <style>
   .game-swatch-tooltip {
-    border-radius: 0.5rem;
+    border-radius: var(--radius-8);
     box-shadow:
       0 0 0 0.0625rem color-mix(in oklab, currentcolor 30%, transparent),
       0 0.5rem 1rem -0.5rem rgb(0 0 0 / 45%);
-    font-size: 0.75rem;
+    font-size: var(--font-size-12);
     font-weight: 600;
     left: var(--tooltip-center-x, 0);
-    line-height: 1.4;
+    line-height: var(--line-height-normal);
     padding: var(--space-4) var(--space-10);
     pointer-events: none;
     position: fixed;
     top: var(--tooltip-bottom-y, 0);
-    transition: opacity 0.15s var(--ease-standard);
+    transition: opacity var(--duration-150) var(--ease-standard);
     translate: -50% 0;
     white-space: nowrap;
-    z-index: 5;
+    z-index: var(--layer-game-swatch-tooltip);
   }
 
   .game-swatch-tooltip:not([data-backdrop='light']) {

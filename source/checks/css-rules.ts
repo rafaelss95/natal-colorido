@@ -255,7 +255,8 @@ function frameForPrelude(prelude: string, parent: FrameKind | null): FrameKind {
 }
 
 function hasForbiddenUnit(property: string, value: string): boolean {
-  const pattern = property === 'letter-spacing' ? pixelPattern : pixelOrEmPattern;
+  const isLetterSpacing = property === 'letter-spacing' || property.startsWith('--letter-spacing-');
+  const pattern = isLetterSpacing ? pixelPattern : pixelOrEmPattern;
   return pattern.test(value);
 }
 

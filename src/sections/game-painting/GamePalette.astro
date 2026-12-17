@@ -75,7 +75,7 @@ const freePaints = [
     position: relative;
 
     @media (--card-layout) {
-      border-bottom-left-radius: 1.125rem;
+      border-bottom-left-radius: var(--radius-20);
     }
 
     @media (--phone-screen) {
@@ -92,7 +92,7 @@ const freePaints = [
     }
 
     @media (--side-layout) {
-      border-top-left-radius: 1.125rem;
+      border-top-left-radius: var(--radius-20);
     }
 
     @media (--tablet-screen) and (--stacked-layout) {
@@ -106,15 +106,15 @@ const freePaints = [
 
   .game-palette-swatch {
     align-items: center;
-    border-radius: 624.9375rem;
+    border-radius: var(--radius-pill);
     display: flex;
     flex: none;
     position: relative;
     scroll-snap-align: center;
     transition:
-      background-color 0.15s var(--ease-standard),
-      opacity 0.3s var(--ease-standard),
-      transform 0.15s var(--ease-standard);
+      background-color var(--duration-150) var(--ease-standard),
+      opacity var(--duration-250) var(--ease-standard),
+      transform var(--duration-150) var(--ease-standard);
 
     @media (--rail-layout) {
       padding: var(--space-4);
@@ -131,7 +131,7 @@ const freePaints = [
     font-size: var(--swatch-font-size);
     font-weight: 700;
     justify-content: center;
-    transition: border-color 0.15s var(--ease-standard);
+    transition: border-color var(--duration-150) var(--ease-standard);
 
     @media (--rail-layout) {
       --swatch-font-size: calc(var(--swatch-dot-size, 2.625rem) * 0.36);
@@ -140,7 +140,7 @@ const freePaints = [
     }
 
     @media (--stacked-layout) {
-      --swatch-font-size: 1.0625rem;
+      --swatch-font-size: var(--font-size-18);
       height: 3.375rem;
       width: 3.375rem;
     }
@@ -158,10 +158,10 @@ const freePaints = [
   .game-palette-swatch-number {
     aspect-ratio: 1;
     background-color: color-mix(in oklab, var(--paper-white) 88%, transparent);
-    border-radius: 624.9375rem;
+    border-radius: var(--radius-pill);
     color: var(--base-text);
     display: grid;
-    line-height: 1;
+    line-height: var(--line-height-solid);
     min-width: 1.625rem;
     padding-inline: var(--space-4);
     place-items: center;
@@ -223,7 +223,7 @@ const freePaints = [
 
   .game-palette-swatch[data-just-done] {
     @media (prefers-reduced-motion: no-preference) {
-      animation: swatch-done 0.55s var(--ease-out);
+      animation: swatch-done var(--duration-600) var(--ease-out);
     }
   }
 
@@ -258,7 +258,8 @@ const freePaints = [
     .game-palette-swatch:not([data-just-done]) {
     @media (prefers-reduced-motion: no-preference) {
       --entry-delay: calc(var(--entry-index, 0) * 35ms);
-      animation: rise 0.4s var(--ease-out) var(--entry-delay) backwards;
+      animation: rise var(--duration-400) var(--ease-out) var(--entry-delay)
+        backwards;
     }
   }
 

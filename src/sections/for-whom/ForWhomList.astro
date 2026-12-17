@@ -30,9 +30,9 @@ const benefits = [
 <style>
   .for-whom-list {
     --paper-line: color-mix(in srgb, var(--paint-light-blue) 55%, transparent);
-    --paper-line-height: 1.75rem;
     --paper-margin: color-mix(in srgb, var(--paint-red) 45%, transparent);
     --paper-margin-room: 3.25rem;
+    --paper-ruling: 1.75rem;
     background-color: var(--card-background);
     background-image:
       linear-gradient(
@@ -44,23 +44,23 @@ const benefits = [
       ),
       repeating-linear-gradient(
         transparent 0,
-        transparent calc(var(--paper-line-height) - 0.0625rem),
-        var(--paper-line) calc(var(--paper-line-height) - 0.0625rem),
-        var(--paper-line) var(--paper-line-height)
+        transparent calc(var(--paper-ruling) - 0.0625rem),
+        var(--paper-line) calc(var(--paper-ruling) - 0.0625rem),
+        var(--paper-line) var(--paper-ruling)
       );
     background-position:
       0 0,
-      0 var(--paper-line-height);
+      0 var(--paper-ruling);
     box-shadow:
       0 0 0 0.0625rem var(--line),
       0 1rem 1.5rem -1rem rgb(0 0 0 / 35%);
     display: grid;
-    gap: var(--paper-line-height);
-    padding: var(--paper-line-height) var(--space-20) var(--paper-line-height)
+    gap: var(--paper-ruling);
+    padding: var(--paper-ruling) var(--space-20) var(--paper-ruling)
       var(--paper-margin-room);
     position: relative;
     rotate: 0.75deg;
-    z-index: 1;
+    z-index: var(--layer-raised);
 
     @media (--below-desktop-screen) {
       grid-column: 1;
@@ -85,7 +85,7 @@ const benefits = [
     color: var(--cranberry-ink);
     display: flex;
     flex: none;
-    height: var(--paper-line-height);
+    height: var(--paper-ruling);
   }
 
   .for-whom-list-item {
@@ -95,15 +95,15 @@ const benefits = [
 
   .for-whom-list-text {
     color: var(--text-soft);
-    font-size: 0.9375rem;
-    line-height: var(--paper-line-height);
+    font-size: var(--font-size-15);
+    line-height: var(--paper-ruling);
   }
 
   .for-whom-list-title {
     color: var(--text);
-    font-size: 1.0625rem;
+    font-size: var(--font-size-18);
     font-weight: 600;
-    line-height: var(--paper-line-height);
+    line-height: var(--paper-ruling);
   }
 
   .for-whom-list::before {
