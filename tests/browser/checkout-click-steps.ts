@@ -16,7 +16,6 @@ const BEACON_RECORDER_NAME = 'recordBeacon';
 const GZIP_FIRST_BYTE_VALUE = 31;
 const GZIP_SECOND_BYTE_VALUE = 139;
 const PAGEVIEW_EVENT_NAME = '$pageview';
-const PAGEVIEW_TIMEOUT_IN_MILLISECONDS = 15_000;
 export const visitorUserAgent = devices['Desktop Chrome'].userAgent;
 const CAMPAIGN_SEARCH = '?utm_campaign=natal&utm_content=video-ceia&utm_source=meta&fbclid=abc';
 export const checkoutHost = new URL(CHECKOUT_URL).hostname;
@@ -152,9 +151,7 @@ async function answerCheckout(route: Route): Promise<void> {
 }
 
 async function expectSameVisitAsTheNextPageview(visit: StoreVisit): Promise<EventProperties> {
-  await expect
-    .poll(() => pageviewCount(visit), { timeout: PAGEVIEW_TIMEOUT_IN_MILLISECONDS })
-    .toBe(1);
+  await expect.poll(() => pageviewCount(visit), { timeout: 15_000 }).toBe(1);
   const [click = {}] = await checkoutClicks(visit);
   const [pageview] = await eventsNamed(visit, PAGEVIEW_EVENT_NAME);
   const { cta_location: _location, ...visitProperties } = click;

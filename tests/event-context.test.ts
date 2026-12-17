@@ -10,9 +10,6 @@ const INSTAGRAM_USER_AGENT =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 389.0.0.36.84 (iPhone15,3; iOS 18_5; pt_BR; pt; scale=3.00; 1290x2796; 745093447) NW/3';
 const LONG_USER_AGENT_LENGTH = 1200;
 const MAXIMUM_USER_AGENT_LENGTH = 1000;
-const TABLET_PIXEL_RATIO = 2;
-const TABLET_SCREEN_HEIGHT_IN_PIXELS = 1600;
-const TABLET_SCREEN_WIDTH_IN_PIXELS = 2560;
 const iphone = {
   devicePixelRatio: 3,
   host: 'natalcolorido.com.br',
@@ -31,9 +28,9 @@ const iphone = {
 } as const;
 const androidTablet = {
   ...iphone,
-  devicePixelRatio: TABLET_PIXEL_RATIO,
-  screenHeight: TABLET_SCREEN_HEIGHT_IN_PIXELS,
-  screenWidth: TABLET_SCREEN_WIDTH_IN_PIXELS,
+  devicePixelRatio: 2,
+  screenHeight: 1600,
+  screenWidth: 2560,
   userAgent: ANDROID_DESKTOP_SITE_USER_AGENT,
   userAgentPlatform: 'Android',
   vendor: 'Google Inc.',

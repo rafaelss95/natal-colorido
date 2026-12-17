@@ -9,7 +9,6 @@ const SMALL_LAPTOP_WIDTH_IN_PIXELS = 1024;
 const SMALL_TABLET_WIDTH_IN_PIXELS = 640;
 const TABLET_WIDTH_IN_PIXELS = 820;
 const TOLERANCE_IN_PIXELS = 1;
-const VIEWPORT_HEIGHT_IN_PIXELS = 900;
 const cardThresholds: CardThresholds = {
   minimumHeightInPixels: 100,
   minimumRadiusInPixels: 12,
@@ -34,7 +33,7 @@ test('cards side by side line up at the top and the bottom at every width', asyn
   await page.waitForFunction(() => document.fonts.status === 'loaded');
   const problems: string[] = [];
   for (const width of viewportWidthsInPixels) {
-    await page.setViewportSize({ height: VIEWPORT_HEIGHT_IN_PIXELS, width });
+    await page.setViewportSize({ height: 900, width });
     for (const problem of await misalignedColumns(page)) {
       problems.push(`${String(width)}px: ${problem}`);
     }

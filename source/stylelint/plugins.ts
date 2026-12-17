@@ -21,7 +21,6 @@ import { ruleOrderProblems } from '#source/checks/rule-order-rules';
 import { spacingProblems } from '#source/checks/spacing-rules';
 
 const PLUGIN_NAMESPACE = 'natal-colorido';
-const PROBLEM_END_COLUMN_NUMBER = 2;
 const RULE_DOCUMENTATION_URL =
   'https://github.com/rafaelss95/natal-colorido/blob/main/docs/testing.md#what-each-check-enforces';
 const styleChecks = [
@@ -79,7 +78,7 @@ function reportProblem(
   const startLineNumber = root.source?.start?.line ?? 1;
   const problemLineNumber = lineNumber == null ? startLineNumber : startLineNumber + lineNumber - 1;
   stylelint.utils.report({
-    end: { column: PROBLEM_END_COLUMN_NUMBER, line: problemLineNumber },
+    end: { column: 2, line: problemLineNumber },
     message: `${message} (${ruleName})`,
     node: root,
     result,

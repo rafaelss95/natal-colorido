@@ -1,7 +1,5 @@
 const MAXIMUM_SCALE_DROP_NUMBER = 0.06;
 const PRESS_DEPTH_IN_PIXELS = 8;
-const PRESS_DURATION_IN_MILLISECONDS = 300;
-const PRESS_LOWEST_POINT_NUMBER = 0.35;
 const PRESS_TARGETS = 'a[href], button, summary, [role="button"]';
 const reducedMotionPreference = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -24,14 +22,10 @@ function press(element: HTMLElement | null): void {
     MAXIMUM_SCALE_DROP_NUMBER,
     PRESS_DEPTH_IN_PIXELS / Math.max(width, height, 1),
   );
-  element.animate(
-    [
-      { scale: '1' },
-      { offset: PRESS_LOWEST_POINT_NUMBER, scale: String(1 - drop) },
-      { scale: '1' },
-    ],
-    { duration: PRESS_DURATION_IN_MILLISECONDS, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-  );
+  element.animate([{ scale: '1' }, { offset: 0.35, scale: String(1 - drop) }, { scale: '1' }], {
+    duration: 300,
+    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+  });
 }
 
 document.addEventListener(

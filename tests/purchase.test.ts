@@ -6,7 +6,6 @@ import { productionUrl } from '#source/site-url';
 
 const shop = productionUrl(siteAddress);
 const TOKEN = 'synthetic';
-const AMOUNT = 1497;
 const PRODUCT_ID = '88c4d930-f673-11f1-9e79-3786c508b002';
 
 function message(path: string, body: string): Request {
@@ -47,7 +46,7 @@ test('only a signed approved purchase for a consenting click sends a conversion 
     );
     const tracking = await click.json();
     const order = {
-      Commissions: { charge_amount: AMOUNT, currency: 'BRL' },
+      Commissions: { charge_amount: 1497, currency: 'BRL' },
       Product: { product_id: PRODUCT_ID },
       TrackingParameters: tracking,
       approved_date: new Date().toISOString(),

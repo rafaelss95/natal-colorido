@@ -27,9 +27,7 @@ const FRAME_DURATION_IN_MILLISECONDS = MILLISECONDS_PER_SECOND / FRAME_RATE;
 const FRAME_NUMBER_DIGIT_COUNT = 5;
 const OPENING_HOLD_IN_MILLISECONDS = 900;
 const PAINTED_HEIGHT_IN_PIXELS = 1200;
-const PAINTED_VIEWPORT_WIDTH_IN_PIXELS = 480;
 const PAINTED_WIDTH_IN_PIXELS = 720;
-const PIXEL_RATIO = 2;
 const POSTER_QUALITY_SCALE = 4;
 const PREVIEW_PORT_NUMBER = 4331;
 const RANDOM_SEED = 2026;
@@ -39,7 +37,6 @@ const VIDEO_HEIGHT_IN_PIXELS = 960;
 const VIDEO_QUALITY_FACTOR = 26;
 const VIDEO_WIDTH_IN_PIXELS = 720;
 const VIEWPORT_HEIGHT_IN_PIXELS = 800;
-const VIEWPORT_WIDTH_IN_PIXELS = 600;
 const DRAWING_ID = 'teddy';
 const PAINTED_PATH = 'src/assets/videos/game-preview-painted.jpg';
 const paintedScale = `scale=${String(PAINTED_WIDTH_IN_PIXELS)}:${String(PAINTED_HEIGHT_IN_PIXELS)}:flags=lanczos`;
@@ -185,10 +182,10 @@ async function record(address: string): Promise<void> {
   try {
     const context = await browser.newContext({
       bypassCSP: true,
-      deviceScaleFactor: PIXEL_RATIO,
+      deviceScaleFactor: 2,
       hasTouch: true,
       isMobile: true,
-      viewport: { height: VIEWPORT_HEIGHT_IN_PIXELS, width: VIEWPORT_WIDTH_IN_PIXELS },
+      viewport: { height: VIEWPORT_HEIGHT_IN_PIXELS, width: 600 },
     });
     const page = await context.newPage();
     await openGame(page, address);
@@ -214,10 +211,7 @@ async function savePaintedDrawing(
   address: string,
 ): Promise<void> {
   const page = await context.newPage();
-  await page.setViewportSize({
-    height: VIEWPORT_HEIGHT_IN_PIXELS,
-    width: PAINTED_VIEWPORT_WIDTH_IN_PIXELS,
-  });
+  await page.setViewportSize({ height: VIEWPORT_HEIGHT_IN_PIXELS, width: 480 });
   await openGame(page, address);
   const viewButton = page.locator('[data-part="game-done-view"]');
   if (await viewButton.isVisible()) {
