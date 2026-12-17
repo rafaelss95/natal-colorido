@@ -4,7 +4,6 @@ import { prices } from '#source/prices';
 
 const CENTS_PER_REAL_COUNT = 100;
 const PRICE_DECIMAL_PLACES_COUNT = 2;
-const RETURN_WINDOW_DAYS_COUNT = 7;
 
 export function productStructuredData({ imageUrl, now, pageUrl }: ProductPage): string {
   const isOffer = pricePhaseOn(now) !== PricePhase.REGULAR;
@@ -22,7 +21,7 @@ export function productStructuredData({ imageUrl, now, pageUrl }: ProductPage): 
       hasMerchantReturnPolicy: {
         '@type': 'MerchantReturnPolicy',
         applicableCountry: 'BR',
-        merchantReturnDays: RETURN_WINDOW_DAYS_COUNT,
+        merchantReturnDays: 7,
         returnFees: 'https://schema.org/FreeReturn',
         returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
       },

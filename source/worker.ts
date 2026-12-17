@@ -2,7 +2,6 @@ import type { PurchaseEnvironment } from '#source/purchase';
 import { GAME_PATH } from '#source/game-drawings';
 import { purchase } from '#source/purchase';
 
-const NOT_FOUND_STATUS_NUMBER = 404;
 const REDIRECT_STATUS_NUMBER = 302;
 const WELL_KNOWN_PREFIX = '/.well-known/';
 
@@ -20,7 +19,7 @@ export function missingFileResponse(requestUrl: string): Response {
     return Response.redirect(target.href, REDIRECT_STATUS_NUMBER);
   }
   if (target.pathname.startsWith(WELL_KNOWN_PREFIX)) {
-    return new Response(null, { status: NOT_FOUND_STATUS_NUMBER });
+    return new Response(null, { status: 404 });
   }
   return homeRedirect(requestUrl);
 }
