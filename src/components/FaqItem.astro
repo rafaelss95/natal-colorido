@@ -63,7 +63,7 @@ const answerId = `faq-${slug(question)}-answer`;
     gap: var(--space-16);
     grid-template-columns: auto minmax(0, 1fr);
     line-height: var(--line-height-loose);
-    padding: 0 var(--space-20) var(--space-20) var(--space-12);
+    padding: 0 var(--space-20) var(--space-40) var(--space-12);
 
     @media (--phone-screen) {
       --faq-host-width: 3.5rem;
@@ -84,28 +84,25 @@ const answerId = `faq-${slug(question)}-answer`;
   }
 
   .faq-item-bubble::after {
-    background-image:
-      radial-gradient(
-        circle at calc(100% - 1.375rem) 0.125rem,
-        var(--card-background) 0.75rem,
-        transparent calc(0.75rem + 0.03125rem)
-      ),
-      radial-gradient(
-        circle at calc(100% - 2.625rem) -0.25rem,
-        var(--card-background) 0.625rem,
-        transparent calc(0.625rem + 0.03125rem)
-      ),
-      radial-gradient(
-        circle at calc(100% + 0.125rem) 1.375rem,
-        var(--card-background) 0.625rem,
-        transparent calc(0.625rem + 0.03125rem)
-      );
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--paint-beige) 80%, var(--paint-brown)),
+      var(--paint-beige) 40%,
+      color-mix(in oklab, var(--paint-beige) 60%, var(--paper-white)) 55%,
+      color-mix(in oklab, var(--paint-beige) 80%, var(--paint-brown))
+    );
+    border-color: var(--paint-black);
+    border-radius: 0 0 var(--radius-8) var(--radius-8);
+    border-style: none solid solid;
+    border-width: 0.09375rem;
     content: '';
-    height: 3.5rem;
+    height: 1.75rem;
     position: absolute;
-    right: 0;
-    top: 0;
-    width: 3.5rem;
+    right: 3rem;
+    rotate: -10deg;
+    top: calc(100% - 0.125rem);
+    transform-origin: center top;
+    width: 1rem;
   }
 
   .faq-item-bubble::before {
