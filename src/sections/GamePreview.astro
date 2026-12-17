@@ -5,12 +5,17 @@ import PointerIcon from '#components/icons/PointerIcon.astro';
 import PrinterIcon from '#components/icons/PrinterIcon.astro';
 import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
 import LoopVideo from '#components/LoopVideo.astro';
+import SectionEdge from '#components/SectionEdge.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import { copy, gamePreviewText } from '#source/copy';
 import { IconSize } from '#source/icons';
 import { ageRangesInYears } from '#source/age-ranges';
 import { StoryCharacter } from '#source/story-character';
+import type { EdgeSlope } from '#source/edge-slope';
 
+type Props = { slope: EdgeSlope };
+
+const { slope } = Astro.props;
 const PLAYBACK_SPEED_RATIO = 0.65;
 const POSTER_WIDTH_IN_PIXELS = 500;
 const VIDEO_HEIGHT_IN_PIXELS = 960;
@@ -23,9 +28,11 @@ const points = [
 ];
 ---
 <section class="section section-green" data-part="game-preview" id="bonus">
+  <SectionEdge slope={slope} />
   <div class="container game-preview-grid">
     <div class="game-preview-heading">
       <SectionHeading
+        slope={slope}
         character={StoryCharacter.MEL}
         shouldReveal
         eyebrow={copy.text.navigationBonus}

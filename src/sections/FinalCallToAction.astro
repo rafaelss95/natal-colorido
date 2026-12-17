@@ -5,6 +5,7 @@ import FloatCard from '#components/FloatCard.astro';
 import PhaseContent from '#components/PhaseContent.astro';
 import PhaseText from '#components/PhaseText.astro';
 import Price from '#components/Price.astro';
+import SectionEdge from '#components/SectionEdge.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import FinalFlow from '#sections/final-call-to-action/FinalFlow.astro';
 import FinalStars from '#sections/final-call-to-action/FinalStars.astro';
@@ -21,7 +22,11 @@ import { PricePlacement } from '#source/price-placement';
 import { BuyButtonEffect } from '#source/buy-button-effect';
 import { SectionHeadingTextWidth } from '#source/section-heading-text-width';
 import { SectionHeadingTone } from '#source/section-heading-tone';
+import type { EdgeSlope } from '#source/edge-slope';
 
+type Props = { slope: EdgeSlope };
+
+const { slope } = Astro.props;
 const checkoutLocation = CheckoutLocation.FINAL;
 ---
 <section
@@ -29,6 +34,7 @@ const checkoutLocation = CheckoutLocation.FINAL;
   data-checkout-location={checkoutLocation}
   data-part="final-call-to-action"
 >
+  <SectionEdge slope={slope} />
   <div class="container">
     <div class="final-call-to-action-card hover-lift reveal">
       <FinalStars />
@@ -36,6 +42,7 @@ const checkoutLocation = CheckoutLocation.FINAL;
         <div class="final-call-to-action-copy">
           <div class="final-call-to-action-intro">
             <SectionHeading
+              slope={slope}
               size={HeadingSize.EXTRA_LARGE}
               textWidth={SectionHeadingTextWidth.WIDE}
               title={copy.text.finalTitle}

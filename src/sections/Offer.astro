@@ -1,11 +1,16 @@
 ---
+import SectionEdge from '#components/SectionEdge.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import OfferGallery from '#sections/offer/OfferGallery.astro';
 import OfferPriceCard from '#sections/offer/OfferPriceCard.astro';
 import { CheckoutLocation } from '#source/checkout-location';
 import { copy } from '#source/copy';
 import { StoryCharacter } from '#source/story-character';
+import type { EdgeSlope } from '#source/edge-slope';
 
+type Props = { slope: EdgeSlope };
+
+const { slope } = Astro.props;
 const checkoutLocation = CheckoutLocation.OFFER;
 ---
 <section
@@ -14,9 +19,11 @@ const checkoutLocation = CheckoutLocation.OFFER;
   data-part="offer"
   id="livro"
 >
+  <SectionEdge slope={slope} />
   <div class="container offer-grid">
     <div class="offer-heading">
       <SectionHeading
+        slope={slope}
         character={StoryCharacter.CRISPIM}
         shouldReveal
         eyebrow={copy.text.navigationBook}
@@ -33,20 +40,26 @@ const checkoutLocation = CheckoutLocation.OFFER;
 </section>
 <style>
   .offer {
+    position: relative;
+
     @media (--desktop-screen) and (--short-screen) {
-      padding-block: var(--space-8);
+      padding-block: var(--space-8)
+        calc(var(--space-8) + var(--section-edge-rise));
     }
 
     @media (--desktop-screen) and (--tall-screen) {
-      padding-block: var(--space-40);
+      padding-block: var(--space-40)
+        calc(var(--space-40) + var(--section-edge-rise));
     }
 
     @media (--phone-screen) {
-      padding-block: var(--space-32);
+      padding-block: var(--space-32)
+        calc(var(--space-32) + var(--section-edge-rise));
     }
 
     @media (--tablet-screen) and (--below-desktop-screen) {
-      padding-block: var(--space-40);
+      padding-block: var(--space-40)
+        calc(var(--space-40) + var(--section-edge-rise));
     }
   }
 

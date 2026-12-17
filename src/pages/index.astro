@@ -8,21 +8,16 @@ import Hero from '#sections/Hero.astro';
 import Offer from '#sections/Offer.astro';
 import GamePreview from '#sections/GamePreview.astro';
 import Previews from '#sections/Previews.astro';
+import { EdgeSlope } from '#source/edge-slope';
 import { StorePage } from '#source/store-page';
 ---
 <StoreLayout page={StorePage.HOME}>
   <LightString />
   <Hero />
-  <LightString />
-  <Previews />
-  <LightString />
-  <ForWhom />
-  <LightString />
-  <GamePreview />
-  <LightString />
-  <Offer />
-  <LightString />
-  <Faq />
-  <LightString />
-  <FinalCallToAction />
+  <Previews slope={EdgeSlope.DOWNHILL} />
+  <ForWhom slope={EdgeSlope.UPHILL} />
+  <GamePreview slope={EdgeSlope.DOWNHILL} />
+  <Offer slope={EdgeSlope.UPHILL} />
+  <Faq slope={EdgeSlope.DOWNHILL} />
+  <FinalCallToAction slope={EdgeSlope.UPHILL} />
 </StoreLayout>

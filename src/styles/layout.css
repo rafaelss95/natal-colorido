@@ -25,12 +25,16 @@
 }
 
 .section {
+  position: relative;
+
   @media (--phone-screen) {
-    padding-block: var(--space-32);
+    padding-block: var(--space-32)
+      calc(var(--space-32) + var(--section-edge-rise));
   }
 
   @media (--tablet-screen) {
-    padding-block: var(--space-40);
+    padding-block: var(--space-40)
+      calc(var(--space-40) + var(--section-edge-rise));
   }
 }
 
@@ -52,6 +56,10 @@
   background-color: var(--section-pink);
 }
 
+.section-plain {
+  background-color: var(--base-background);
+}
+
 .section-stack {
   display: flex;
   flex-direction: column;
@@ -65,6 +73,8 @@
 }
 
 :root {
+  --section-edge-rise: clamp(var(--space-24), 4.4vw, var(--space-64));
+
   @media (--phone-screen) {
     --footer-height: 9.5rem;
     --page-gutter: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));

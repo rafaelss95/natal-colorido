@@ -152,14 +152,14 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
 
     @media (--below-desktop-screen) {
       gap: var(--space-40);
-      padding-bottom: var(--space-56);
+      padding-bottom: calc(var(--space-56) + var(--section-edge-rise));
     }
 
     @media (--desktop-screen) {
       align-items: end;
       gap: var(--space-64);
       grid-template-columns: 1.1fr 0.9fr;
-      padding-bottom: var(--space-80);
+      padding-bottom: calc(var(--space-80) + var(--section-edge-rise));
     }
 
     @media (--phone-screen) {
@@ -231,9 +231,10 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
     font-weight: 600;
     letter-spacing: var(--letter-spacing-tight);
     line-height: var(--line-height-tight);
+    text-wrap: balance;
 
     @media (--phone-screen) {
-      font-size: var(--font-size-36);
+      font-size: clamp(var(--font-size-28), 8.75vw, var(--font-size-36));
     }
 
     @media (--tablet-screen) {

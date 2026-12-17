@@ -1,6 +1,7 @@
 ---
 import FaqItem from '#components/FaqItem.astro';
 import PhaseContent from '#components/PhaseContent.astro';
+import SectionEdge from '#components/SectionEdge.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import { StoryCharacter } from '#source/story-character';
 import {
@@ -21,12 +22,18 @@ import { offerPriceText, regularPriceText } from '#source/price-texts';
 import { ageRangesInYears } from '#source/age-ranges';
 import { gameDrawings } from '#source/game-drawings';
 import { paperWeightsInGrams } from '#source/paper-weights';
+import type { EdgeSlope } from '#source/edge-slope';
 
+type Props = { slope: EdgeSlope };
+
+const { slope } = Astro.props;
 const contentsAnswer = faqContentsAnswer(gameDrawings.length);
 ---
-<section class="section" data-part="faq" id="duvidas">
+<section class="section section-plain" data-part="faq" id="duvidas">
+  <SectionEdge slope={slope} />
   <div class="container faq-layout">
     <SectionHeading
+      slope={slope}
       character={StoryCharacter.PICOLE}
       shouldReveal
       eyebrow={copy.text.navigationQuestions}

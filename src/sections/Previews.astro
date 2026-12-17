@@ -4,6 +4,7 @@ import BuyButton from '#components/BuyButton.astro';
 import DrawingCard from '#components/DrawingCard.astro';
 import DrawingMeta from '#components/DrawingMeta.astro';
 import PageZoom from '#components/PageZoom.astro';
+import SectionEdge from '#components/SectionEdge.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import SegmentedControl from '#components/SegmentedControl.astro';
 import { samplePhotoSizing } from '#source/art-image';
@@ -23,7 +24,11 @@ import {
 } from '#source/segmented-control';
 import { BuyButtonElement } from '#source/buy-button-element';
 import { BuyButtonPlacement } from '#source/buy-button-placement';
+import type { EdgeSlope } from '#source/edge-slope';
 
+type Props = { slope: EdgeSlope };
+
+const { slope } = Astro.props;
 const levelLabels = {
   [DrawingLevel.DETAILED]: copy.text.drawingLevelDetailed,
   [DrawingLevel.SIMPLE]: copy.text.drawingLevelSimple,
@@ -46,8 +51,10 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
   data-part="previews"
   id="desenhos"
 >
+  <SectionEdge slope={slope} />
   <div class="container section-stack">
     <SectionHeading
+      slope={slope}
       character={StoryCharacter.RUBI}
       shouldReveal
       eyebrow={copy.text.navigationDrawings}

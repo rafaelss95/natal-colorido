@@ -1,11 +1,16 @@
 ---
+import SectionEdge from '#components/SectionEdge.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import ForWhomList from '#sections/for-whom/ForWhomList.astro';
 import { StoryCharacter } from '#source/story-character';
 import { Image } from 'astro:assets';
 import tablePhoto from '#assets/photos/table-coloring.jpg';
 import { copy } from '#source/copy';
+import type { EdgeSlope } from '#source/edge-slope';
 
+type Props = { slope: EdgeSlope };
+
+const { slope } = Astro.props;
 const PHOTO_QUALITY_PERCENT = 70;
 const PHOTO_LARGE_WIDTH_IN_PIXELS = 1200;
 const PHOTO_MEDIUM_WIDTH_IN_PIXELS = 800;
@@ -19,8 +24,10 @@ const photoWidthsInPixels = [
 ] as const;
 ---
 <section class="section section-yellow" data-part="for-whom">
+  <SectionEdge slope={slope} />
   <div class="container section-stack">
     <SectionHeading
+      slope={slope}
       character={StoryCharacter.ALGODAO}
       shouldReveal
       eyebrow={copy.text.forWhomEyebrow}

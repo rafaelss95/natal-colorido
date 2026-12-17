@@ -1,0 +1,60 @@
+---
+import LightString from '#components/LightString.astro';
+import { EdgeSlope } from '#source/edge-slope';
+
+type Props = { slope: EdgeSlope };
+
+const { slope } = Astro.props;
+const slopeClasses = {
+  [EdgeSlope.DOWNHILL]: 'section-edge-downhill',
+  [EdgeSlope.UPHILL]: 'section-edge-uphill',
+} satisfies Record<EdgeSlope, string>;
+---
+<div aria-hidden="true" class:list={['section-edge', slopeClasses[slope]]}>
+  <div class="section-edge-lights">
+    <LightString />
+  </div>
+</div>
+<style>
+  .section-edge {
+    background-color: inherit;
+    bottom: 100%;
+    container-type: inline-size;
+    height: var(--section-edge-rise);
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    z-index: var(--layer-light-string);
+  }
+
+  .section-edge-downhill .section-edge-lights {
+    rotate: atan2(var(--section-edge-rise), 100cqw);
+  }
+
+  .section-edge-downhill::before {
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+  }
+
+  .section-edge-lights {
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 50%;
+  }
+
+  .section-edge-uphill .section-edge-lights {
+    rotate: calc(atan2(var(--section-edge-rise), 100cqw) * -1);
+  }
+
+  .section-edge-uphill::before {
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  }
+
+  .section-edge::before {
+    background-color: inherit;
+    content: '';
+    inset: 0;
+    position: absolute;
+  }
+</style>
