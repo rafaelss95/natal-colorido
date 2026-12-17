@@ -15,6 +15,7 @@ import { copy, sampleNote, samplesMoreCount } from '#source/copy';
 import { samplePages } from '#source/ebook';
 import { DrawingLevel, gameDrawings } from '#source/game-drawings';
 import { PageShape } from '#source/page-shape';
+import { StoryCharacter } from '#source/story-character';
 import {
   SegmentedControlRole,
   SegmentedControlSize,
@@ -47,6 +48,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
 >
   <div class="container section-stack">
     <SectionHeading
+      character={StoryCharacter.RUBI}
       shouldReveal
       eyebrow={copy.text.navigationDrawings}
       title={copy.text.previewsTitle}

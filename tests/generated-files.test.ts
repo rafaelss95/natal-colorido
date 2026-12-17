@@ -22,6 +22,7 @@ test('each output names the command that rebuilds it', () => {
     'npm run book:build',
     'npm run book:draw',
     'npm run book:gift',
+    'npm run book:portraits',
     'npm run record:video',
   ]);
 });
@@ -85,8 +86,9 @@ test('an output fingerprint is stable and can be read at any commit', () => {
   expect(baseFingerprint(root, GeneratedOutput.DRAWING, 'HEAD')).toMatch(/^[0-9a-f]{64}$/u);
 });
 
-test('the drawings come first and the book comes before the gift card', () => {
+test('the drawings come first, then the portraits, and the book comes before the gift card', () => {
   expect(generationOrder.indexOf(GeneratedOutput.DRAWING)).toBe(0);
+  expect(generationOrder.indexOf(GeneratedOutput.PORTRAITS)).toBe(1);
   expect(generationOrder.indexOf(GeneratedOutput.BOOK)).toBeLessThan(
     generationOrder.indexOf(GeneratedOutput.GIFT),
   );
@@ -95,6 +97,7 @@ test('the drawings come first and the book comes before the gift card', () => {
 test('a changed file names the outputs whose command makes it', () => {
   expect(outputsOfFile('public/videos/game-preview.mp4')).toEqual([GeneratedOutput.VIDEO]);
   expect(outputsOfFile('book/art/bells.svg')).toEqual([GeneratedOutput.DRAWING]);
+  expect(outputsOfFile('src/assets/characters/rubi.webp')).toEqual([GeneratedOutput.PORTRAITS]);
   expect(outputsOfFile('book/delivered-files.json')).toEqual([
     GeneratedOutput.BOOK,
     GeneratedOutput.GIFT,

@@ -40,6 +40,14 @@ const giftInputPrefixes = [
   'src/assets/videos/game-preview-poster.jpg',
 ] as const;
 const COPY_FILE_PATH = 'source/copy.ts';
+const portraitEntryPaths = ['book/build/build-portraits.ts'] as const;
+const portraitInputPrefixes = [
+  'book/art/crispim-color.svg',
+  'book/art/penguin-color.svg',
+  'book/art/rubi-color.svg',
+  'book/art/snowman-color.svg',
+  'book/art/teddy-color.svg',
+] as const;
 const videoEntryPaths = [
   'scripts/record-game-video.ts',
   'src/layouts/BaseLayout.astro',
@@ -53,11 +61,13 @@ export enum GeneratedOutput {
   BOOK = 'book',
   DRAWING = 'drawing',
   GIFT = 'gift',
+  PORTRAITS = 'portraits',
   VIDEO = 'video',
 }
 
 export const generationOrder = [
   GeneratedOutput.DRAWING,
+  GeneratedOutput.PORTRAITS,
   GeneratedOutput.BOOK,
   GeneratedOutput.VIDEO,
   GeneratedOutput.GIFT,
@@ -171,6 +181,8 @@ export function generatedCommand(output: GeneratedOutput): string {
       return 'npm run book:draw';
     case GeneratedOutput.GIFT:
       return 'npm run book:gift';
+    case GeneratedOutput.PORTRAITS:
+      return 'npm run book:portraits';
     case GeneratedOutput.VIDEO:
       return 'npm run record:video';
   }
@@ -230,6 +242,8 @@ export function generatedFiles(output: GeneratedOutput): ReadonlyArray<string> {
       return ['book/art/'];
     case GeneratedOutput.GIFT:
       return ['book/out/correio-do-crispim-cartao.png', 'book/out/correio-do-crispim.pdf'];
+    case GeneratedOutput.PORTRAITS:
+      return ['src/assets/characters/'];
     case GeneratedOutput.VIDEO:
       return [
         'public/videos/game-preview.mp4',
@@ -255,6 +269,8 @@ function inputPrefixes(output: GeneratedOutput): ReadonlyArray<string> {
       return ['book/drawing/', 'book/originals/'];
     case GeneratedOutput.GIFT:
       return giftInputPrefixes;
+    case GeneratedOutput.PORTRAITS:
+      return portraitInputPrefixes;
     case GeneratedOutput.VIDEO:
       return ['src/assets/game/teddy/', 'src/styles/'];
   }
@@ -268,6 +284,8 @@ function entryPaths(output: GeneratedOutput): ReadonlyArray<string> {
       return [];
     case GeneratedOutput.GIFT:
       return giftEntryPaths;
+    case GeneratedOutput.PORTRAITS:
+      return portraitEntryPaths;
     case GeneratedOutput.VIDEO:
       return videoEntryPaths;
   }

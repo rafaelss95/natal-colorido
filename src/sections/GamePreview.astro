@@ -9,6 +9,7 @@ import SectionHeading from '#components/SectionHeading.astro';
 import { copy, gamePreviewText } from '#source/copy';
 import { IconSize } from '#source/icons';
 import { ageRangesInYears } from '#source/age-ranges';
+import { StoryCharacter } from '#source/story-character';
 
 const PLAYBACK_SPEED_RATIO = 0.65;
 const POSTER_WIDTH_IN_PIXELS = 500;
@@ -25,6 +26,7 @@ const points = [
   <div class="container game-preview-grid">
     <div class="game-preview-heading">
       <SectionHeading
+        character={StoryCharacter.MEL}
         shouldReveal
         eyebrow={copy.text.navigationBonus}
         title={copy.text.gamePreviewTitle}

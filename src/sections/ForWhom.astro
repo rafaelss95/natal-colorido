@@ -1,6 +1,7 @@
 ---
 import SectionHeading from '#components/SectionHeading.astro';
 import ForWhomList from '#sections/for-whom/ForWhomList.astro';
+import { StoryCharacter } from '#source/story-character';
 import { Image } from 'astro:assets';
 import tablePhoto from '#assets/photos/table-coloring.jpg';
 import { copy } from '#source/copy';
@@ -20,6 +21,7 @@ const photoWidthsInPixels = [
 <section class="section section-yellow" data-part="for-whom">
   <div class="container section-stack">
     <SectionHeading
+      character={StoryCharacter.ALGODAO}
       shouldReveal
       eyebrow={copy.text.forWhomEyebrow}
       title={copy.text.forWhomTitle}

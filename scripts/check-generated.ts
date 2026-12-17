@@ -30,6 +30,9 @@ function runGenerator(output: GeneratedOutput): void {
     case GeneratedOutput.GIFT:
       runScript('book:gift', {});
       break;
+    case GeneratedOutput.PORTRAITS:
+      runScript('book:portraits', {});
+      break;
     case GeneratedOutput.VIDEO:
       runScript('build', { WORKERS_CI_BRANCH: 'main' });
       runScript('record:video', {});

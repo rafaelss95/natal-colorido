@@ -15,6 +15,7 @@ The repository is private and holds the whole book: the drawing sources, the rou
 - `npm run book:draw` redraws the scenes into `book/art`. It takes about a minute when the sprites have to be built, and under a second after that
 - `npm run book:build` writes the two PDFs, the game files, and the site images to `book/out` in about a minute
 - `npm run book:gift` writes the Correio do Crispim to `book/out` in a few seconds: `correio-do-crispim.pdf` and the gift card alone as `correio-do-crispim-cartao.png`
+- `npm run book:portraits` cuts five characters of the story out of their colored scenes in `book/art` along their own outline and writes them to `src/assets/characters`, where the section headings of the store show them
 - `npm run book:compare <folder>` compares the art in `book/art` with another folder pixel by pixel
 - `npm run book:sprites` rebuilds the character sprites
 - `npm run record:video` films the game preview video of the site from the built game: it serves `dist`, opens Mel, o ursinho in fullscreen at 600 by 800 pixels, paints every numbered part on a stepped clock, scales the frames to 720 by 960, and writes `public/videos/game-preview.mp4` and its poster `src/assets/videos/game-preview-poster.jpg`. It then opens the finished drawing again in a second page 480 pixels wide, where the drawing fills the screen and every color fits, paints the page behind it white, and writes it to `src/assets/videos/game-preview-painted.jpg`, which the hero shows beside the cover. Run `npm run build` first, and `npm run book:build` after it, since the book takes the poster
@@ -66,9 +67,9 @@ The full book in `book/out/natal-colorido.pdf` goes to the checkout platform, an
 
 ## Keeping generated files current
 
-Generated files are never edited by hand. `source/generated-files.ts` lists the command and the files of each output: `npm run book:draw` makes `book/art`, `npm run book:build` makes the book, the numbered book, and the game and site images, `npm run record:video` makes the video and its poster, and `npm run book:gift` makes the Correio do Crispim.
+Generated files are never edited by hand. `source/generated-files.ts` lists the command and the files of each output: `npm run book:draw` makes `book/art`, `npm run book:build` makes the book, the numbered book, and the game and site images, `npm run book:portraits` makes the character portraits, `npm run record:video` makes the video and its poster, and `npm run book:gift` makes the Correio do Crispim.
 
-`npm run generated` makes again every output that reads a file changed since `origin/main`, and nothing else. It compares a fingerprint of the inputs and the files of each output at `origin/main` with the working tree, runs the commands in the order drawings, book, video, gift card, and runs one again when a later command changed its inputs, such as a new video poster for the book. It then lists the generated files that changed.
+`npm run generated` makes again every output that reads a file changed since `origin/main`, and nothing else. It compares a fingerprint of the inputs and the files of each output at `origin/main` with the working tree, runs the commands in the order drawings, portraits, book, video, gift card, and runs one again when a later command changed its inputs, such as a new video poster for the book. It then lists the generated files that changed.
 
 CI runs `npm run check:generated` in its own job, which does the same and fails when a generated file comes out different from the committed one. A change that leaves every output the same passes without anything to commit. On a pull request the job compares with `main`, and on a push with the commit before it.
 

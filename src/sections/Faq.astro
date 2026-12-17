@@ -2,6 +2,7 @@
 import FaqItem from '#components/FaqItem.astro';
 import PhaseContent from '#components/PhaseContent.astro';
 import SectionHeading from '#components/SectionHeading.astro';
+import { StoryCharacter } from '#source/story-character';
 import {
   copy,
   faqAgeAnswer,
@@ -26,6 +27,7 @@ const contentsAnswer = faqContentsAnswer(gameDrawings.length);
 <section class="section" data-part="faq" id="duvidas">
   <div class="container faq-layout">
     <SectionHeading
+      character={StoryCharacter.PICOLE}
       shouldReveal
       eyebrow={copy.text.navigationQuestions}
       title={copy.text.faqTitle}
