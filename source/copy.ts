@@ -127,7 +127,6 @@ export const copy = {
     faqBonusAnswer:
       'Logo no começo do PDF, uma página traz o QR code e o link do jogo, que abre direto no navegador. Ali também está o link do PDF com os desenhos numerados para imprimir.',
     faqBonusQuestion: 'Como acesso o pinte por número?',
-    faqContactLead: 'Para pedir ajuda ou o cancelamento, escreva para',
     faqContentsQuestion: 'O que vem no livro?',
     faqFormatAnswer:
       'É um PDF. Assim que o pagamento é confirmado, chega um e-mail com o acesso ao livro. Guarde esse e-mail para baixar de novo quando quiser.',
@@ -581,7 +580,7 @@ export function faqContentsAnswer(drawingCount: number): string {
 }
 
 export function faqGuaranteeAnswer(dayCount: number): string {
-  return `Você tem ${countedText(dayCount, 'dia', 'dias')} para pedir o dinheiro de volta, e basta um e-mail.`;
+  return `Você tem ${countedText(dayCount, 'dia', 'dias')} para pedir o dinheiro de volta, e basta um e-mail. Para pedir ajuda ou o cancelamento, escreva para`;
 }
 
 export function faqPayment(paymentMethods: string): string {
