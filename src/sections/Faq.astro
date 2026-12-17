@@ -14,11 +14,7 @@ import {
   faqPrintAnswer,
 } from '#source/copy';
 import { ebook } from '#source/ebook';
-import {
-  OFFER_LAST_DAY_NUMBER,
-  offerPhases,
-  PricePhase,
-} from '#source/offer-calendar';
+import { OFFER_LAST_DAY_NUMBER, offerPhases } from '#source/offer-calendar';
 import { offerPriceText, regularPriceText } from '#source/price-texts';
 import { ageRangesInYears } from '#source/age-ranges';
 import { gameDrawings } from '#source/game-drawings';
@@ -50,11 +46,8 @@ const contentsAnswer = faqContentsAnswer(gameDrawings.length);
         <PhaseContent phases={offerPhases}>
           <span class="faq-nowrap">{offerPriceText}</span>{' '}
           {faqPriceUntil(OFFER_LAST_DAY_NUMBER)}{' '}
-          <span class="faq-nowrap">{regularPriceText}</span>
         </PhaseContent>
-        <PhaseContent phases={[PricePhase.REGULAR]}>
-          <span class="faq-nowrap">{regularPriceText}</span>
-        </PhaseContent>
+        <span class="faq-nowrap">{regularPriceText}</span>
         {faqPayment(ebook.paymentMethods)}
         {copy.text.faqPaymentTiming}
       </FaqItem>
