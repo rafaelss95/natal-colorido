@@ -1,5 +1,5 @@
 ---
-import finishedReindeer from '#assets/photos/finished-reindeer.jpg';
+import finishedPhoto from '#assets/photos/finished-santa.jpg';
 import BuyButton from '#components/BuyButton.astro';
 import FloatCard from '#components/FloatCard.astro';
 import PhaseContent from '#components/PhaseContent.astro';
@@ -81,7 +81,7 @@ const checkoutLocation = CheckoutLocation.FINAL;
           </div>
         </div>
         <div aria-hidden="true" class="final-call-to-action-visual">
-          <FloatCard image={finishedReindeer} />
+          <FloatCard image={finishedPhoto} />
         </div>
         <FinalShare />
       </div>
@@ -214,7 +214,7 @@ const checkoutLocation = CheckoutLocation.FINAL;
 
   .final-call-to-action-visual {
     margin-inline: auto;
-    max-width: 24rem;
+    max-width: 21rem;
     position: relative;
     width: 100%;
 
