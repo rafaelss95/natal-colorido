@@ -32,15 +32,23 @@ function colorImage(card: HTMLElement): HTMLImageElement | null {
   return image;
 }
 
+function afterNextFrame(callback: () => void): void {
+  globalThis.requestAnimationFrame(() => {
+    globalThis.requestAnimationFrame(callback);
+  });
+}
+
 function paintCard(card: HTMLElement, order: number): void {
   globalThis.setTimeout(() => {
-    if (previewGallery.dataset.mode !== 'line') {
-      return;
-    }
-    card.toggleAttribute('data-painted', true);
-    globalThis.setTimeout(() => {
-      card.toggleAttribute('data-painted', false);
-    }, PAINTED_TIME_IN_MILLISECONDS);
+    afterNextFrame(() => {
+      if (previewGallery.dataset.mode !== 'line') {
+        return;
+      }
+      card.toggleAttribute('data-painted', true);
+      globalThis.setTimeout(() => {
+        card.toggleAttribute('data-painted', false);
+      }, PAINTED_TIME_IN_MILLISECONDS);
+    });
   }, order * PAINT_STAGGER_IN_MILLISECONDS);
 }
 
@@ -71,7 +79,9 @@ for (const card of previewGallery.querySelectorAll<HTMLElement>('[data-part="sam
       return;
     }
     colorImage(card);
-    card.toggleAttribute('data-painted', true);
+    afterNextFrame(() => {
+      card.toggleAttribute('data-painted', card.matches(':hover'));
+    });
   });
   card.addEventListener('pointerleave', () => {
     card.toggleAttribute('data-painted', false);
