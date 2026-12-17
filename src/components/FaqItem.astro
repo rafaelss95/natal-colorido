@@ -1,11 +1,13 @@
 ---
+import CharacterPortrait from '#components/CharacterPortrait.astro';
 import ChevronDownIcon from '#components/icons/ChevronDownIcon.astro';
 import { IconSize } from '#source/icons';
 import { slug } from '#source/slug';
+import type { StoryCharacter } from '#source/story-character';
 
-type Props = { isOpen?: boolean; question: string };
+type Props = { isOpen?: boolean; question: string; speaker: StoryCharacter };
 
-const { isOpen = false, question } = Astro.props;
+const { isOpen = false, question, speaker } = Astro.props;
 const questionId = `faq-${slug(question)}-question`;
 const answerId = `faq-${slug(question)}-answer`;
 ---
@@ -35,17 +37,34 @@ const answerId = `faq-${slug(question)}-answer`;
   >
     <div class="faq-item-clip">
       <div class="faq-item-answer">
-        <slot />
+        <span class="faq-item-speaker">
+          <CharacterPortrait character={speaker} />
+        </span>
+        <div class="faq-item-bubble">
+          <slot />
+        </div>
       </div>
     </div>
   </div>
 </div>
 <style>
   .faq-item-answer {
+    align-items: end;
     color: var(--text-soft);
+    display: grid;
     font-size: var(--font-size-15);
+    gap: var(--space-8);
+    grid-template-columns: auto minmax(0, 1fr);
     line-height: var(--line-height-loose);
     padding: 0 var(--space-20) var(--space-20);
+  }
+
+  .faq-item-bubble {
+    background-color: var(--card-background);
+    border-radius: var(--radius-16) var(--radius-16) var(--radius-16)
+      var(--radius-2);
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    padding: var(--space-12) var(--space-16);
   }
 
   .faq-item-chevron {
@@ -95,6 +114,11 @@ const answerId = `faq-${slug(question)}-answer`;
     }
   }
 
+  .faq-item-speaker {
+    height: 2.5rem;
+    transform-origin: center bottom;
+  }
+
   .faq-item:not(:last-child) {
     border-bottom: 0.0625rem solid var(--line);
   }
@@ -138,5 +162,26 @@ const answerId = `faq-${slug(question)}-answer`;
 
   .faq-item[data-open] .faq-item-question {
     color: var(--pine-ink);
+  }
+
+  .faq-item[data-open] .faq-item-speaker {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: faq-item-speaker-pop var(--duration-600) var(--ease-standard)
+        var(--duration-150) both;
+    }
+  }
+
+  @keyframes faq-item-speaker-pop {
+    0% {
+      opacity: 0;
+      scale: 0.4;
+      translate: 0 0.5rem;
+    }
+
+    60% {
+      opacity: 1;
+      scale: 1.12;
+      translate: 0 -0.125rem;
+    }
   }
 </style>

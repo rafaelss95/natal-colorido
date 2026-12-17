@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import castSprite from '#assets/characters/cast.webp';
+import { StoryCharacter } from '#source/story-character';
+
+type Props = { character: StoryCharacter };
+
+const { character } = Astro.props;
+const characterClasses = {
+  [StoryCharacter.ALGODAO]: 'character-portrait-algodao',
+  [StoryCharacter.CRISPIM]: 'character-portrait-crispim',
+  [StoryCharacter.MEL]: 'character-portrait-mel',
+  [StoryCharacter.PICOLE]: 'character-portrait-picole',
+  [StoryCharacter.RUBI]: 'character-portrait-rubi',
+} satisfies Record<StoryCharacter, string>;
+---
+<Image
+  alt=""
+  class:list={['character-portrait', characterClasses[character]]}
+  sizes="20rem"
+  src={castSprite}
+  widths={[640, 1280]}
+/>
+<style>
+  .character-portrait {
+    aspect-ratio: 6 / 5;
+    display: block;
+    filter: drop-shadow(0 0.125rem 0.125rem rgb(0 0 0 / 18%));
+    height: 100%;
+    object-fit: cover;
+    width: auto;
+  }
+
+  .character-portrait-algodao {
+    object-position: 0 0;
+  }
+
+  .character-portrait-crispim {
+    object-position: 25% 0;
+  }
+
+  .character-portrait-mel {
+    object-position: 50% 0;
+  }
+
+  .character-portrait-picole {
+    object-position: 75% 0;
+  }
+
+  .character-portrait-rubi {
+    object-position: 100% 0;
+  }
+</style>

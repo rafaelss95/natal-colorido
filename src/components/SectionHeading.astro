@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import castSprite from '#assets/characters/cast.webp';
+import CharacterPortrait from '#components/CharacterPortrait.astro';
 import DrawnUnderline from '#components/DrawnUnderline.astro';
 import { EdgeSlope } from '#source/edge-slope';
 import { HeadingSize } from '#source/heading-size';
@@ -33,13 +32,6 @@ const {
   tone = SectionHeadingTone.DEFAULT,
 } = Astro.props;
 const { lastWord, leadingText } = splitLastWord(title);
-const characterClasses = {
-  [StoryCharacter.ALGODAO]: 'section-heading-character-algodao',
-  [StoryCharacter.CRISPIM]: 'section-heading-character-crispim',
-  [StoryCharacter.MEL]: 'section-heading-character-mel',
-  [StoryCharacter.PICOLE]: 'section-heading-character-picole',
-  [StoryCharacter.RUBI]: 'section-heading-character-rubi',
-} satisfies Record<StoryCharacter, string>;
 const labelSlopeClasses = {
   [EdgeSlope.DOWNHILL]: 'section-heading-label-downhill',
   [EdgeSlope.UPHILL]: 'section-heading-label-uphill',
@@ -82,16 +74,9 @@ const toneClasses = {
         ]}
       >
         {character != null && (
-          <Image
-            alt=""
-            class:list={[
-              'section-heading-character',
-              characterClasses[character],
-            ]}
-            sizes="20rem"
-            src={castSprite}
-            widths={[640, 1280]}
-          />
+          <span class="section-heading-character">
+            <CharacterPortrait character={character} />
+          </span>
         )}
         <p class="section-heading-eyebrow">
           <slot name="eyebrow-text">{eyebrow}</slot>
@@ -117,34 +102,11 @@ const toneClasses = {
   }
 
   .section-heading-character {
-    aspect-ratio: 6 / 5;
     bottom: 0;
-    filter: drop-shadow(0 0.125rem 0.125rem rgb(0 0 0 / 18%));
     height: var(--section-heading-character-height);
     left: 0;
-    object-fit: cover;
     position: absolute;
-    width: auto;
-  }
-
-  .section-heading-character-algodao {
-    object-position: 0 0;
-  }
-
-  .section-heading-character-crispim {
-    object-position: 25% 0;
-  }
-
-  .section-heading-character-mel {
-    object-position: 50% 0;
-  }
-
-  .section-heading-character-picole {
-    object-position: 75% 0;
-  }
-
-  .section-heading-character-rubi {
-    object-position: 100% 0;
+    transform-origin: center bottom;
   }
 
   .section-heading-extra-large .section-heading-title {
@@ -283,5 +245,29 @@ const toneClasses = {
 
   .section-heading:not(.section-heading-on-dark) .section-heading-title {
     color: var(--pine-ink);
+  }
+
+  .section-heading[data-visible] .section-heading-character {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: section-heading-hop var(--duration-800) var(--ease-standard)
+        var(--duration-600) both;
+    }
+  }
+
+  @keyframes section-heading-hop {
+    30% {
+      scale: 0.94 1.06;
+      translate: 0 -0.625rem;
+    }
+
+    55% {
+      scale: 1.08 0.92;
+      translate: 0 0;
+    }
+
+    75% {
+      scale: 1;
+      translate: 0 -0.125rem;
+    }
   }
 </style>
