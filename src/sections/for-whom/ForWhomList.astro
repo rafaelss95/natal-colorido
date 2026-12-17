@@ -3,7 +3,6 @@ import CheckIcon from '#components/icons/CheckIcon.astro';
 import { copy } from '#source/copy';
 import { IconSize } from '#source/icons';
 
-const CHECK_STROKE_WIDTH_IN_PIXELS = 3;
 const benefits = [
   { text: copy.text.benefitTableText, title: copy.text.benefitTableTitle },
   { text: copy.text.benefitHomeText, title: copy.text.benefitHomeTitle },
@@ -15,10 +14,7 @@ const benefits = [
   {benefits.map((benefit) => (
     <li class="for-whom-list-item">
       <span class="for-whom-list-check">
-        <CheckIcon
-          size={IconSize.SMALL}
-          strokeWidth={CHECK_STROKE_WIDTH_IN_PIXELS}
-        />
+        <CheckIcon size={IconSize.SMALL} strokeWidth={3} />
       </span>
       <div class="for-whom-list-body">
         <p class="for-whom-list-title">{benefit.title}</p>

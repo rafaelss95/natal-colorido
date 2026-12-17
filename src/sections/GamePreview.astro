@@ -16,10 +16,6 @@ import type { EdgeSlope } from '#source/edge-slope';
 type Props = { slope: EdgeSlope };
 
 const { slope } = Astro.props;
-const PLAYBACK_SPEED_RATIO = 0.65;
-const POSTER_WIDTH_IN_PIXELS = 500;
-const VIDEO_HEIGHT_IN_PIXELS = 960;
-const VIDEO_WIDTH_IN_PIXELS = 720;
 const points = [
   { icon: PointerIcon, label: copy.text.gamePreviewTap },
   { icon: ZoomInIcon, label: copy.text.gamePreviewZoom },
@@ -45,13 +41,13 @@ const points = [
       <div class="game-preview-tablet">
         <LoopVideo
           captionsPath="/videos/game-preview.vtt"
-          height={VIDEO_HEIGHT_IN_PIXELS}
+          height={960}
           label={copy.text.gamePreviewVideoLabel}
-          playbackRatio={PLAYBACK_SPEED_RATIO}
+          playbackRatio={0.65}
           poster={posterImage}
-          posterWidth={POSTER_WIDTH_IN_PIXELS}
+          posterWidth={500}
           sourcePath="/videos/game-preview.mp4"
-          width={VIDEO_WIDTH_IN_PIXELS}
+          width={720}
         />
       </div>
     </div>

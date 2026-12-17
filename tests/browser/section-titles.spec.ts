@@ -2,7 +2,6 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 
 const LARGE_PHONE_WIDTH_IN_PIXELS = 430;
-const PHONE_HEIGHT_IN_PIXELS = 844;
 const REGULAR_PHONE_WIDTH_IN_PIXELS = 390;
 const SMALL_PHONE_WIDTH_IN_PIXELS = 360;
 const TABLET_WIDTH_IN_PIXELS = 640;
@@ -24,7 +23,7 @@ test('the drawings title keeps to one line on small, regular, and large phones',
   await page.waitForFunction(() => document.fonts.status === 'loaded');
   const title = page.getByRole('heading', { name: copy.text.previewsTitle });
   for (const width of phoneWidthsInPixels) {
-    await page.setViewportSize({ height: PHONE_HEIGHT_IN_PIXELS, width });
+    await page.setViewportSize({ height: 844, width });
     const { height, lineHeight } = await title.evaluate((element) => ({
       height: element.getBoundingClientRect().height,
       lineHeight: getComputedStyle(element).lineHeight,

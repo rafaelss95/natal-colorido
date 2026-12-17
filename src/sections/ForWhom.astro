@@ -11,7 +11,6 @@ import type { EdgeSlope } from '#source/edge-slope';
 type Props = { slope: EdgeSlope };
 
 const { slope } = Astro.props;
-const PHOTO_QUALITY_PERCENT = 70;
 const PHOTO_LARGE_WIDTH_IN_PIXELS = 1200;
 const PHOTO_MEDIUM_WIDTH_IN_PIXELS = 800;
 const PHOTO_SMALL_WIDTH_IN_PIXELS = 480;
@@ -39,7 +38,7 @@ const photoWidthsInPixels = [
           alt={copy.text.familyPhotoLabel}
           class="for-whom-photo hover-zoom"
           loading="lazy"
-          quality={PHOTO_QUALITY_PERCENT}
+          quality={70}
           sizes="(min-width: 64rem) 34rem, 100vw"
           src={tablePhoto}
           widths={[...photoWidthsInPixels]}
