@@ -36,6 +36,7 @@ import { hexColorProblems } from '#source/checks/hex-color-rules';
 import { hrefProblems } from '#source/checks/href-rules';
 import { identifierProblems } from '#source/checks/identifier-rules';
 import { importCycleProblems, relativeImportProblems } from '#source/checks/import-rules';
+import { keyNumberProblems } from '#source/checks/key-number-rules';
 import { languageProblems } from '#source/checks/language-rules';
 import { markupProblems } from '#source/checks/markup-rules';
 import { reducedMotionProblems } from '#source/checks/motion-rules';
@@ -96,6 +97,7 @@ function fileProblems(root: string, { filePath, text }: SourceText): ReadonlyArr
     fileExtensionProblems(filePath, text),
     flakyTestProblems(filePath, text),
     hrefProblems(filePath, text),
+    keyNumberProblems(root, filePath, text),
     languageProblems(filePath, text),
     markupProblems(filePath, text),
     packageProblems(filePath, text),

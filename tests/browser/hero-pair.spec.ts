@@ -5,7 +5,6 @@ const LARGE_DESKTOP_WIDTH_IN_PIXELS = 1440;
 const NARROW_DESKTOP_WIDTH_IN_PIXELS = 1280;
 const SMALL_LAPTOP_WIDTH_IN_PIXELS = 1024;
 const TOLERANCE_IN_PIXELS = 1;
-const VIEWPORT_HEIGHT_IN_PIXELS = 900;
 const desktopWidthsInPixels = [
   SMALL_LAPTOP_WIDTH_IN_PIXELS,
   NARROW_DESKTOP_WIDTH_IN_PIXELS,
@@ -24,7 +23,7 @@ test('the captions of the cover and the game sit on one line, level with the her
   const buyButton = page.locator('[data-part="hero"] [data-part="buy-button"]');
   const labels = page.locator('[data-part="hero-pair"] [data-part="product-pair-caption"]');
   for (const width of desktopWidthsInPixels) {
-    await page.setViewportSize({ height: VIEWPORT_HEIGHT_IN_PIXELS, width });
+    await page.setViewportSize({ height: 900, width });
     const buttonEdges = await verticalEdges(buyButton);
     for (const label of await labels.all()) {
       const labelEdges = await verticalEdges(label);

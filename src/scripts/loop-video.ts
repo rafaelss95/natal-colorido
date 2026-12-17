@@ -1,6 +1,5 @@
 import { requiredElement } from '#scripts/elements';
 
-const VISIBLE_RATIO = 0.4;
 const reducedMotionQuery = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
 
@@ -42,7 +41,7 @@ function followVideo(video: HTMLVideoElement, toggle: HTMLButtonElement): void {
         }
       }
     },
-    { root: scroller, threshold: VISIBLE_RATIO },
+    { root: scroller, threshold: 0.4 },
   );
   observer.observe(video);
 }
