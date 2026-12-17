@@ -102,10 +102,8 @@ const toneClasses = {
   }
 
   .section-heading-character {
-    bottom: 0;
+    flex: none;
     height: var(--section-heading-character-height);
-    left: 0;
-    position: absolute;
     transform-origin: center bottom;
   }
 
@@ -156,9 +154,8 @@ const toneClasses = {
     transform-origin: left bottom;
   }
 
-  .section-heading-label-with-character {
-    padding-block-start: var(--space-16);
-    padding-inline-start: calc(var(--section-heading-character-height) * 0.92);
+  .section-heading-label-with-character .section-heading-eyebrow {
+    translate: calc(var(--section-heading-character-height) * -0.12) 0;
   }
 
   .section-heading-large .section-heading-title {

@@ -1,5 +1,5 @@
 import type { OverlayOptions } from 'sharp';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import type { RasterImage } from '#build/raster-image';
@@ -18,7 +18,8 @@ const PORTRAIT_WEBP_QUALITY = 82;
 const RENDER_WIDTH_IN_PIXELS = 1080;
 const RGBA_CHANNEL_COUNT = 4;
 const STANDING_HEIGHT_IN_PIXELS = 320;
-const portraitFrame = { height: 300, width: 360 } as const;
+const CELL_GAP_IN_PIXELS = 8;
+const PORTRAIT_HEIGHT_IN_PIXELS = 300;
 const TRANSPARENT_BACKGROUND = 'transparent';
 const characterPortraits = {
   [StoryCharacter.ALGODAO]: {
@@ -78,30 +79,34 @@ export async function writeCharacterPortraits(
 ): Promise<void> {
   mkdirSync(portraitFolder, { recursive: true });
   const cells: OverlayOptions[] = [];
-  for (const [index, character] of Object.values(StoryCharacter).entries()) {
+  const places: Partial<Record<StoryCharacter, CastPlace>> = {};
+  let left = 0;
+  for (const character of Object.values(StoryCharacter)) {
     const { art, crop } = characterPortraits[character];
     const image = await renderSvgAtWidth(join(artFolder, `${art}.svg`), RENDER_WIDTH_IN_PIXELS);
-    const cell = await rasterSharp(cutOutCharacter(image, crop))
-      .resize(portraitFrame.width, portraitFrame.height, {
-        background: TRANSPARENT_BACKGROUND,
-        fit: 'contain',
-        position: 'bottom',
-      })
-      .png()
-      .toBuffer();
-    cells.push({ input: cell, left: index * portraitFrame.width, top: 0 });
+    const figure = await rasterSharp(cutOutCharacter(image, crop)).trim().png().toBuffer();
+    const cell = await sharp(figure).resize({ height: PORTRAIT_HEIGHT_IN_PIXELS }).png().toBuffer();
+    const { width: cellWidth = 0 } = await sharp(cell).metadata();
+    cells.push({ input: cell, left, top: 0 });
+    places[character] = { left, width: cellWidth };
+    left += cellWidth + CELL_GAP_IN_PIXELS;
   }
+  const width = left - CELL_GAP_IN_PIXELS;
   await sharp({
     create: {
       background: TRANSPARENT_BACKGROUND,
       channels: RGBA_CHANNEL_COUNT,
-      height: portraitFrame.height,
-      width: portraitFrame.width * Object.values(StoryCharacter).length,
+      height: PORTRAIT_HEIGHT_IN_PIXELS,
+      width,
     },
   })
     .composite(cells)
     .webp({ alphaQuality: 100, quality: PORTRAIT_WEBP_QUALITY })
     .toFile(join(portraitFolder, 'cast.webp'));
+  writeFileSync(
+    join(portraitFolder, 'cast.json'),
+    castJson({ height: PORTRAIT_HEIGHT_IN_PIXELS, places, width }),
+  );
   const scene = await renderSvgAtWidth(
     join(artFolder, `${standingPicole.art}.svg`),
     RENDER_WIDTH_IN_PIXELS,
@@ -110,6 +115,23 @@ export async function writeCharacterPortraits(
     .resize({ height: STANDING_HEIGHT_IN_PIXELS })
     .webp({ alphaQuality: 100, quality: PORTRAIT_WEBP_QUALITY })
     .toFile(join(portraitFolder, 'picole-standing.webp'));
+}
+
+function castJson({ height, places, width }: CastLayout): string {
+  const placeLines = Object.entries(places).map(
+    ([character, place]) =>
+      `    "${character}": { "left": ${String(place.left)}, "width": ${String(place.width)} }`,
+  );
+  return [
+    '{',
+    `  "height": ${String(height)},`,
+    '  "places": {',
+    placeLines.join(',\n'),
+    '  },',
+    `  "width": ${String(width)}`,
+    '}',
+    '',
+  ].join('\n');
 }
 
 function drawnMask(image: RasterImage, crop: PortraitCrop, options: CutOutOptions): Mask {
@@ -157,6 +179,14 @@ function largestComponent(mask: Mask): Mask {
   }
   return { height, pixels, width: mask.width };
 }
+
+type CastLayout = {
+  height: number;
+  places: Partial<Record<StoryCharacter, CastPlace>>;
+  width: number;
+};
+
+type CastPlace = { left: number; width: number };
 
 type CharacterPortrait = { art: string; crop: PortraitCrop };
 
