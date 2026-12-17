@@ -1,6 +1,8 @@
 import { parse } from '@astrojs/compiler-rs';
 import typescript from 'typescript';
+import type { AstroNode } from '#source/checks/astro-nodes';
 import type { SourceText } from '#source/checks/files';
+import { isAstroNode, stringProperty } from '#source/checks/astro-nodes';
 import { templateText } from '#source/checks/astro-sections';
 import { isAstroFile, isCopyFile, isScriptFile, relativePath } from '#source/checks/file-kinds';
 import { parsedSource, scriptTexts } from '#source/checks/syntax-tree';
@@ -162,10 +164,6 @@ function hasScriptCopyText(node: typescript.Node, source: typescript.SourceFile)
   return typescript.forEachChild(node, (child) => hasScriptCopyText(child, source)) === true;
 }
 
-function isAstroNode(value: unknown): value is AstroNode {
-  return typeof value === 'object' && value != null;
-}
-
 function isCopyConsumer(root: string, filePath: string): boolean {
   const path = relativePath(root, filePath);
   return (
@@ -273,14 +271,6 @@ function isPlusOperand(node: typescript.Node): boolean {
   );
 }
 
-function stringProperty(value: unknown, property: string): string {
-  if (!isAstroNode(value)) {
-    return '';
-  }
-  const result = value[property];
-  return typeof result === 'string' ? result : '';
-}
-
 function textObjectLiteral(node: typescript.Node): typescript.ObjectLiteralExpression | null {
   if (!typescript.isPropertyAssignment(node) || propertyNameText(node.name) !== 'text') {
     return null;
@@ -291,5 +281,3 @@ function textObjectLiteral(node: typescript.Node): typescript.ObjectLiteralExpre
   }
   return typescript.isObjectLiteralExpression(initializer) ? initializer : null;
 }
-
-type AstroNode = Record<string, unknown>;
