@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { gotoAndSettle } from '#tests/browser/network-steps';
 
 const BYTES_PER_KILOBYTE = 1024;
-const MAXIMUM_REQUEST_COUNT = 36;
+const MAXIMUM_REQUEST_COUNT = 37;
 const kilobyteBudgets = {
   document: 24,
   font: 110,

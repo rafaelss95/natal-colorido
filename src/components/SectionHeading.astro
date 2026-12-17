@@ -1,12 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import { characterImages } from '#assets/character-images';
+import castSprite from '#assets/characters/cast.webp';
 import DrawnUnderline from '#components/DrawnUnderline.astro';
 import { HeadingSize } from '#source/heading-size';
 import { splitLastWord } from '#source/last-word';
 import { SectionHeadingTextWidth } from '#source/section-heading-text-width';
 import { SectionHeadingTone } from '#source/section-heading-tone';
-import type { StoryCharacter } from '#source/story-character';
+import { StoryCharacter } from '#source/story-character';
 
 type Props = {
   character?: StoryCharacter;
@@ -30,6 +30,13 @@ const {
   tone = SectionHeadingTone.DEFAULT,
 } = Astro.props;
 const { lastWord, leadingText } = splitLastWord(title);
+const characterClasses = {
+  [StoryCharacter.ALGODAO]: 'section-heading-character-algodao',
+  [StoryCharacter.CRISPIM]: 'section-heading-character-crispim',
+  [StoryCharacter.MEL]: 'section-heading-character-mel',
+  [StoryCharacter.PICOLE]: 'section-heading-character-picole',
+  [StoryCharacter.RUBI]: 'section-heading-character-rubi',
+} satisfies Record<StoryCharacter, string>;
 const hasEyebrowSlot = Astro.slots.has('eyebrow');
 const hasText = Astro.slots.has('default');
 const sizeClasses = {
@@ -68,10 +75,13 @@ const toneClasses = {
         {character != null && (
           <Image
             alt=""
-            class="section-heading-character"
-            sizes="5rem"
-            src={characterImages[character]}
-            widths={[96, 192]}
+            class:list={[
+              'section-heading-character',
+              characterClasses[character],
+            ]}
+            sizes="20rem"
+            src={castSprite}
+            widths={[640, 1280]}
           />
         )}
         <p class="section-heading-eyebrow">
@@ -98,12 +108,34 @@ const toneClasses = {
   }
 
   .section-heading-character {
+    aspect-ratio: 6 / 5;
     bottom: 0;
     filter: drop-shadow(0 0.125rem 0.125rem rgb(0 0 0 / 18%));
     height: var(--section-heading-character-height);
     left: 0;
+    object-fit: cover;
     position: absolute;
     width: auto;
+  }
+
+  .section-heading-character-algodao {
+    object-position: 0 0;
+  }
+
+  .section-heading-character-crispim {
+    object-position: 25% 0;
+  }
+
+  .section-heading-character-mel {
+    object-position: 50% 0;
+  }
+
+  .section-heading-character-picole {
+    object-position: 75% 0;
+  }
+
+  .section-heading-character-rubi {
+    object-position: 100% 0;
   }
 
   .section-heading-extra-large .section-heading-title {

@@ -1,5 +1,7 @@
+import type { OverlayOptions } from 'sharp';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import sharp from 'sharp';
 import type { RasterImage } from '#build/raster-image';
 import type { Mask } from '#drawing/sprites/mask';
 import { rasterSharp } from '#build/image-files';
@@ -17,33 +19,28 @@ const RENDER_WIDTH_IN_PIXELS = 1080;
 const RGBA_CHANNEL_COUNT = 4;
 const portraitFrame = { height: 300, width: 360 } as const;
 const TRANSPARENT_BACKGROUND = 'transparent';
-const characterPortraits = [
-  {
+const characterPortraits = {
+  [StoryCharacter.ALGODAO]: {
     art: 'snowman-color',
-    character: StoryCharacter.ALGODAO,
     crop: { bottom: 690, left: 360, right: 730, top: 190 },
   },
-  {
+  [StoryCharacter.CRISPIM]: {
     art: 'crispim-color',
-    character: StoryCharacter.CRISPIM,
     crop: { bottom: 700, left: 120, right: 1000, top: 130 },
   },
-  {
+  [StoryCharacter.MEL]: {
     art: 'teddy-color',
-    character: StoryCharacter.MEL,
     crop: { bottom: 740, left: 240, right: 1000, top: 150 },
   },
-  {
+  [StoryCharacter.PICOLE]: {
     art: 'penguin-color',
-    character: StoryCharacter.PICOLE,
     crop: { bottom: 790, left: 350, right: 745, top: 310 },
   },
-  {
+  [StoryCharacter.RUBI]: {
     art: 'rubi-color',
-    character: StoryCharacter.RUBI,
     crop: { bottom: 880, left: 190, right: 880, top: 170 },
   },
-] as const satisfies ReadonlyArray<CharacterPortrait>;
+} as const satisfies Readonly<Record<StoryCharacter, CharacterPortrait>>;
 
 export function cutOutCharacter(image: RasterImage, crop: PortraitCrop): RasterImage {
   const width = crop.right - crop.left;
@@ -67,17 +64,31 @@ export async function writeCharacterPortraits(
   portraitFolder: string,
 ): Promise<void> {
   mkdirSync(portraitFolder, { recursive: true });
-  for (const { art, character, crop } of characterPortraits) {
+  const cells: OverlayOptions[] = [];
+  for (const [index, character] of Object.values(StoryCharacter).entries()) {
+    const { art, crop } = characterPortraits[character];
     const image = await renderSvgAtWidth(join(artFolder, `${art}.svg`), RENDER_WIDTH_IN_PIXELS);
-    await rasterSharp(cutOutCharacter(image, crop))
+    const cell = await rasterSharp(cutOutCharacter(image, crop))
       .resize(portraitFrame.width, portraitFrame.height, {
         background: TRANSPARENT_BACKGROUND,
         fit: 'contain',
         position: 'bottom',
       })
-      .webp({ alphaQuality: 100, quality: PORTRAIT_WEBP_QUALITY })
-      .toFile(join(portraitFolder, `${character}.webp`));
+      .png()
+      .toBuffer();
+    cells.push({ input: cell, left: index * portraitFrame.width, top: 0 });
   }
+  await sharp({
+    create: {
+      background: TRANSPARENT_BACKGROUND,
+      channels: RGBA_CHANNEL_COUNT,
+      height: portraitFrame.height,
+      width: portraitFrame.width * Object.values(StoryCharacter).length,
+    },
+  })
+    .composite(cells)
+    .webp({ alphaQuality: 100, quality: PORTRAIT_WEBP_QUALITY })
+    .toFile(join(portraitFolder, 'cast.webp'));
 }
 
 function drawnMask(image: RasterImage, crop: PortraitCrop): Mask {
@@ -113,6 +124,6 @@ function largestComponent(mask: Mask): Mask {
   return { height, pixels, width: mask.width };
 }
 
-type CharacterPortrait = { art: string; character: StoryCharacter; crop: PortraitCrop };
+type CharacterPortrait = { art: string; crop: PortraitCrop };
 
 type PortraitCrop = { bottom: number; left: number; right: number; top: number };
