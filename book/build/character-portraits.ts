@@ -17,6 +17,7 @@ const OPAQUE_ALPHA = 255;
 const PORTRAIT_WEBP_QUALITY = 82;
 const RENDER_WIDTH_IN_PIXELS = 1080;
 const RGBA_CHANNEL_COUNT = 4;
+const STANDING_HEIGHT_IN_PIXELS = 320;
 const portraitFrame = { height: 300, width: 360 } as const;
 const TRANSPARENT_BACKGROUND = 'transparent';
 const characterPortraits = {
@@ -41,11 +42,23 @@ const characterPortraits = {
     crop: { bottom: 880, left: 190, right: 880, top: 170 },
   },
 } as const satisfies Readonly<Record<StoryCharacter, CharacterPortrait>>;
+const standingPicole = {
+  art: 'penguin-color',
+  crop: { bottom: 1175, left: 175, right: 905, top: 310 },
+  options: {
+    backgroundMinimumChannel: 130,
+    erased: { bottom: 793, left: 175, right: 345, top: 640 },
+  },
+} as const;
 
-export function cutOutCharacter(image: RasterImage, crop: PortraitCrop): RasterImage {
+export function cutOutCharacter(
+  image: RasterImage,
+  crop: PortraitCrop,
+  options: CutOutOptions = {},
+): RasterImage {
   const width = crop.right - crop.left;
   const height = crop.bottom - crop.top;
-  const character = largestComponent(interior(drawnMask(image, crop)));
+  const character = largestComponent(interior(drawnMask(image, crop, options)));
   const portrait = createRasterImage(width, height, RGBA_CHANNEL_COUNT);
   for (let row = 0; row < height; row += 1) {
     for (let column = 0; column < width; column += 1) {
@@ -89,41 +102,64 @@ export async function writeCharacterPortraits(
     .composite(cells)
     .webp({ alphaQuality: 100, quality: PORTRAIT_WEBP_QUALITY })
     .toFile(join(portraitFolder, 'cast.webp'));
+  const scene = await renderSvgAtWidth(
+    join(artFolder, `${standingPicole.art}.svg`),
+    RENDER_WIDTH_IN_PIXELS,
+  );
+  await rasterSharp(cutOutCharacter(scene, standingPicole.crop, standingPicole.options))
+    .resize({ height: STANDING_HEIGHT_IN_PIXELS })
+    .webp({ alphaQuality: 100, quality: PORTRAIT_WEBP_QUALITY })
+    .toFile(join(portraitFolder, 'picole-standing.webp'));
 }
 
-function drawnMask(image: RasterImage, crop: PortraitCrop): Mask {
+function drawnMask(image: RasterImage, crop: PortraitCrop, options: CutOutOptions): Mask {
+  const { backgroundMinimumChannel = BACKGROUND_MINIMUM_CHANNEL, erased = null } = options;
   const width = crop.right - crop.left;
   const height = crop.bottom - crop.top;
   const pixels = new Uint8Array(width * (height + 1)).fill(1);
   for (let row = 0; row < height; row += 1) {
     for (let column = 0; column < width; column += 1) {
-      const offset = ((crop.top + row) * image.width + crop.left + column) * image.channelCount;
+      const sourceColumn = crop.left + column;
+      const sourceRow = crop.top + row;
+      const offset = (sourceRow * image.width + sourceColumn) * image.channelCount;
       const lightest = Math.min(...image.pixels.subarray(offset, offset + ALPHA_CHANNEL_INDEX));
-      pixels[row * width + column] = lightest < BACKGROUND_MINIMUM_CHANNEL ? 1 : 0;
+      const isErased =
+        erased != null &&
+        sourceColumn >= erased.left &&
+        sourceColumn < erased.right &&
+        sourceRow >= erased.top &&
+        sourceRow < erased.bottom;
+      pixels[row * width + column] = !isErased && lightest < backgroundMinimumChannel ? 1 : 0;
     }
   }
   return { height: height + 1, pixels, width };
 }
 
 function largestComponent(mask: Mask): Mask {
-  const { areas, labels } = labelComponents(mask, Connectivity.EDGES);
+  const { labels } = labelComponents(mask, Connectivity.EDGES);
+  const height = mask.height - 1;
+  const pixels = new Uint8Array(mask.width * height);
+  const areas = new Map<number, number>();
+  for (const label of labels.subarray(0, pixels.length)) {
+    areas.set(label, (areas.get(label) ?? 0) + 1);
+  }
   let largestArea = 0;
   let largestLabel = 0;
-  for (const [label, area] of areas.entries()) {
+  for (const [label, area] of areas) {
     if (label === 0 || area <= largestArea) {
       continue;
     }
     largestArea = area;
     largestLabel = label;
   }
-  const height = mask.height - 1;
-  const pixels = new Uint8Array(mask.width * height);
   for (let index = 0; index < pixels.length; index += 1) {
-    pixels[index] = labels[index] === largestLabel ? 1 : 0;
+    pixels[index] = largestLabel !== 0 && labels[index] === largestLabel ? 1 : 0;
   }
   return { height, pixels, width: mask.width };
 }
 
 type CharacterPortrait = { art: string; crop: PortraitCrop };
+
+type CutOutOptions = { backgroundMinimumChannel?: number; erased?: PortraitCrop | null };
 
 type PortraitCrop = { bottom: number; left: number; right: number; top: number };

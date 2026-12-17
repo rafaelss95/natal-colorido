@@ -1,13 +1,13 @@
 ---
-import CharacterPortrait from '#components/CharacterPortrait.astro';
+import { Image } from 'astro:assets';
+import picoleStanding from '#assets/characters/picole-standing.webp';
 import ChevronDownIcon from '#components/icons/ChevronDownIcon.astro';
 import { IconSize } from '#source/icons';
 import { slug } from '#source/slug';
-import type { StoryCharacter } from '#source/story-character';
 
-type Props = { isOpen?: boolean; question: string; speaker: StoryCharacter };
+type Props = { isOpen?: boolean; question: string };
 
-const { isOpen = false, question, speaker } = Astro.props;
+const { isOpen = false, question } = Astro.props;
 const questionId = `faq-${slug(question)}-question`;
 const answerId = `faq-${slug(question)}-answer`;
 ---
@@ -37,13 +37,15 @@ const answerId = `faq-${slug(question)}-answer`;
   >
     <div class="faq-item-clip">
       <div class="faq-item-answer">
-        <span class="faq-item-speaker">
-          <CharacterPortrait character={speaker} />
-        </span>
-        <div class="faq-item-reply">
-          <div class="faq-item-bubble">
-            <slot />
-          </div>
+        <Image
+          alt=""
+          class="faq-item-host"
+          sizes="5rem"
+          src={picoleStanding}
+          widths={[96, 192]}
+        />
+        <div class="faq-item-bubble">
+          <slot />
         </div>
       </div>
     </div>
@@ -51,14 +53,23 @@ const answerId = `faq-${slug(question)}-answer`;
 </div>
 <style>
   .faq-item-answer {
-    align-items: end;
+    --faq-tail-top: calc(var(--faq-host-width) * 0.53 - 0.4375rem);
+    align-items: start;
     color: var(--text-soft);
     display: grid;
     font-size: var(--font-size-15);
     gap: var(--space-16);
     grid-template-columns: auto minmax(0, 1fr);
     line-height: var(--line-height-loose);
-    padding: var(--space-4) var(--space-20) 0 var(--space-12);
+    padding: 0 var(--space-20) var(--space-20) var(--space-12);
+
+    @media (--phone-screen) {
+      --faq-host-width: 3.5rem;
+    }
+
+    @media (--tablet-screen) {
+      --faq-host-width: 5rem;
+    }
   }
 
   .faq-item-bubble {
@@ -71,21 +82,22 @@ const answerId = `faq-${slug(question)}-answer`;
     border: 0.125rem solid var(--faq-bubble-line);
     border-radius: var(--radius-20);
     box-shadow: 0.25rem 0.25rem 0 var(--faq-bubble-line);
+    min-height: calc(var(--faq-host-width) * 1.185);
     padding: var(--space-12) var(--space-16);
     position: relative;
-    transform-origin: left bottom;
+    transform-origin: -0.5rem calc(var(--faq-tail-top) + 0.4375rem);
   }
 
   .faq-item-bubble::before {
     background-color: inherit;
     border-bottom: 0.125rem solid var(--faq-bubble-line);
     border-left: 0.125rem solid var(--faq-bubble-line);
-    bottom: var(--space-4);
     content: '';
     height: 0.875rem;
     left: -0.5rem;
     position: absolute;
     rotate: 45deg;
+    top: var(--faq-tail-top);
     width: 0.875rem;
   }
 
@@ -101,6 +113,12 @@ const answerId = `faq-${slug(question)}-answer`;
   .faq-item-clip {
     min-height: 0;
     overflow: hidden;
+  }
+
+  .faq-item-host {
+    height: auto;
+    transform-origin: center bottom;
+    width: var(--faq-host-width);
   }
 
   .faq-item-panel {
@@ -136,22 +154,6 @@ const answerId = `faq-${slug(question)}-answer`;
     }
   }
 
-  .faq-item-reply {
-    padding-block-end: var(--space-20);
-  }
-
-  .faq-item-speaker {
-    transform-origin: center bottom;
-
-    @media (--phone-screen) {
-      height: 3.25rem;
-    }
-
-    @media (--tablet-screen) {
-      height: 3.75rem;
-    }
-  }
-
   .faq-item:not(:last-child) {
     border-bottom: 0.0625rem solid var(--line);
   }
@@ -181,8 +183,8 @@ const answerId = `faq-${slug(question)}-answer`;
 
   .faq-item[data-open] .faq-item-bubble {
     @media (prefers-reduced-motion: no-preference) {
-      animation: faq-item-bubble-pop var(--duration-400) var(--ease-standard)
-        var(--duration-400) both;
+      animation: faq-item-bubble-inflate var(--duration-400)
+        var(--ease-standard) var(--duration-600) both;
     }
   }
 
@@ -196,6 +198,16 @@ const answerId = `faq-${slug(question)}-answer`;
       var(--duration-150);
   }
 
+  .faq-item[data-open] .faq-item-host {
+    @media (prefers-reduced-motion: no-preference) {
+      animation:
+        faq-item-host-skate var(--duration-600) var(--ease-standard)
+          var(--duration-150) both,
+        faq-item-host-talk var(--duration-400) var(--ease-standard)
+          var(--duration-800) 3;
+    }
+  }
+
   .faq-item[data-open] .faq-item-panel {
     grid-template-rows: 1fr;
   }
@@ -204,49 +216,42 @@ const answerId = `faq-${slug(question)}-answer`;
     color: var(--pine-ink);
   }
 
-  .faq-item[data-open] .faq-item-speaker {
-    @media (prefers-reduced-motion: no-preference) {
-      animation:
-        faq-item-speaker-pop var(--duration-600) var(--ease-standard)
-          var(--duration-150) both,
-        faq-item-speaker-talk var(--duration-400) var(--ease-standard)
-          var(--duration-800) 3;
-    }
-  }
-
-  @keyframes faq-item-bubble-pop {
+  @keyframes faq-item-bubble-inflate {
     0% {
       opacity: 0;
-      scale: 0.5;
+      scale: 0.1;
+    }
+
+    25% {
+      opacity: 1;
     }
 
     70% {
-      opacity: 1;
       scale: 1.04;
     }
   }
 
-  @keyframes faq-item-speaker-pop {
+  @keyframes faq-item-host-skate {
     0% {
       opacity: 0;
-      scale: 0.4;
-      translate: 0 0.5rem;
+      rotate: -12deg;
+      translate: -2rem 0;
     }
 
-    60% {
+    65% {
       opacity: 1;
-      scale: 1.12;
-      translate: 0 -0.125rem;
+      rotate: 6deg;
+      translate: 0.25rem 0;
     }
   }
 
-  @keyframes faq-item-speaker-talk {
+  @keyframes faq-item-host-talk {
     30% {
-      rotate: -7deg;
+      rotate: 6deg;
     }
 
     70% {
-      rotate: 5deg;
+      rotate: -3deg;
     }
   }
 </style>

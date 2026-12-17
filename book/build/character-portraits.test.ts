@@ -20,6 +20,24 @@ test('the background turns transparent, white inside the outline stays, and a st
   expect(opaqueRows(portrait)).toEqual(['.......', '.###...', '.###...', '.###...', '.###...']);
 });
 
+test('an erased area is left out of the character, so what it held opens up', () => {
+  const portrait = cutOutCharacter(
+    sceneImage(),
+    { bottom: 5, left: 0, right: 7, top: 0 },
+    { erased: { bottom: 5, left: 0, right: 7, top: 3 } },
+  );
+  expect(opaqueRows(portrait)).toEqual(['.......', '.###...', '.#.#...', '.......', '.......']);
+});
+
+test('a stricter ink threshold leaves out colors lighter than it', () => {
+  const portrait = cutOutCharacter(
+    sceneImage(),
+    { bottom: 5, left: 0, right: 7, top: 0 },
+    { backgroundMinimumChannel: 20 },
+  );
+  expect(opaqueRows(portrait)).toEqual(['.......', '.......', '.......', '.......', '.......']);
+});
+
 function opaqueRows(image: RasterImage): ReadonlyArray<string> {
   const rows: string[] = [];
   for (let row = 0; row < image.height; row += 1) {
