@@ -40,7 +40,7 @@ const photoWidthsInPixels = [
             class="for-whom-photo hover-zoom"
             loading="lazy"
             quality={70}
-            sizes="(min-width: 64rem) 34rem, 100vw"
+            sizes="(min-width: 64rem) 28rem, 100vw"
             src={tablePhoto}
             widths={[...photoWidthsInPixels]}
           />
@@ -61,7 +61,7 @@ const photoWidthsInPixels = [
 
     @media (--desktop-screen) {
       align-items: center;
-      grid-template-columns: minmax(0, 1.15fr) 4rem minmax(0, 1fr);
+      grid-template-columns: minmax(0, 24rem) 4rem minmax(0, 1fr);
     }
   }
 
@@ -90,10 +90,10 @@ const photoWidthsInPixels = [
   }
 
   .for-whom-photo {
-    aspect-ratio: 1;
+    aspect-ratio: 83 / 119;
     height: 100%;
     object-fit: cover;
-    object-position: center 37%;
+    object-position: center;
     width: 100%;
   }
 
@@ -102,9 +102,12 @@ const photoWidthsInPixels = [
     background-color: var(--paper-white);
     border-radius: var(--radius-8);
     display: grid;
+    margin-inline: auto;
+    max-width: 26rem;
     padding: var(--space-12) var(--space-12) var(--space-32);
     position: relative;
     rotate: -2deg;
+    width: 100%;
 
     @media (--below-desktop-screen) {
       grid-column: 1;
