@@ -82,19 +82,20 @@ const variantClasses = {
   }
 
   .product-pair-compact {
-    --product-pair-gap: var(--space-12);
+    --product-pair-gap: var(--space-8);
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
   }
 
   .product-pair-compact .product-pair-caption {
     align-items: center;
     display: flex;
-    font-size: clamp(0.625rem, 2.9vw, 0.8125rem);
+    font-size: clamp(0.75rem, 2.9vw, 0.8125rem);
+    text-wrap: balance;
   }
 
   .product-pair-compact .product-pair-item {
     display: flex;
-    gap: var(--space-8);
+    gap: var(--space-6);
   }
 
   .product-pair-image {
