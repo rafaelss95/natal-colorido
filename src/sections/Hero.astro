@@ -262,6 +262,10 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
       padding-bottom: calc(var(--space-20) + 0.8125rem * 1.4);
     }
 
+    @media (--phone-screen) {
+      display: none;
+    }
+
     @media (--tablet-screen) and (--below-desktop-screen) {
       max-width: 36rem;
     }
