@@ -56,16 +56,15 @@ test('the menu, its backdrop, and the price stay on the screen with letters twic
   const backdropTop = await menu.evaluate(menuBackdropTop);
   expect(menuBox?.y).toBe(headerBox?.height);
   expect(backdropTop).toBe(`${String(headerBox?.height)}px`);
-  await header.evaluate((element) => {
-    element.style.setProperty('height', '10rem');
-  });
+  await page.setViewportSize({ height: SCREEN_HEIGHT_IN_PIXELS, width: 700 });
   await expect(async () => {
-    const grownHeaderBox = await header.boundingBox();
+    const lowerHeaderBox = await header.boundingBox();
     const movedMenuBox = await menu.boundingBox();
-    expect(grownHeaderBox?.height).not.toBe(headerBox?.height);
-    expect(movedMenuBox?.y, 'the menu follows the header').toBe(grownHeaderBox?.height);
+    expect(lowerHeaderBox?.height).toBeLessThan(headerBox?.height ?? 0);
+    expect(movedMenuBox?.y, 'the menu follows the header').toBe(lowerHeaderBox?.height);
   }).toPass();
   await page.keyboard.press('Escape');
+  await page.setViewportSize({ height: SCREEN_HEIGHT_IN_PIXELS, width: 360 });
   await expect(bar).toBeInViewport({ ratio: 1 });
   const hasRoom = await bar.evaluate(({ clientWidth, scrollWidth }) => scrollWidth <= clientWidth);
   expect(hasRoom, 'the price fits the bar').toBe(true);
