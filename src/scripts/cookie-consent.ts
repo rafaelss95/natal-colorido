@@ -1,4 +1,5 @@
 import { trackClick } from '#scripts/ad-reference';
+import { savedText, saveText } from '#scripts/browser-storage';
 import { requiredElement } from '#scripts/elements';
 import { startSessionReplay } from '#scripts/session-replay';
 import { onShortcut } from '#scripts/shortcuts';
@@ -26,28 +27,15 @@ function applyChoice(choice: CookieChoice): void {
 }
 
 function readChoice(): CookieChoice | null {
-  try {
-    return cookieChoiceFrom(localStorage.getItem(COOKIE_CHOICE_STORAGE_KEY));
-  } catch {
-    return null;
-  }
-}
-
-function saveChoice(choice: CookieChoice): boolean {
-  try {
-    localStorage.setItem(COOKIE_CHOICE_STORAGE_KEY, choice);
-    return true;
-  } catch {
-    return false;
-  }
+  return cookieChoiceFrom(savedText(COOKIE_CHOICE_STORAGE_KEY));
 }
 
 acceptButton.addEventListener('click', () => {
-  saveChoice(CookieChoice.ACCEPTED);
+  saveText(COOKIE_CHOICE_STORAGE_KEY, CookieChoice.ACCEPTED);
   applyChoice(CookieChoice.ACCEPTED);
 });
 refuseButton.addEventListener('click', () => {
-  saveChoice(CookieChoice.REFUSED);
+  saveText(COOKIE_CHOICE_STORAGE_KEY, CookieChoice.REFUSED);
   applyChoice(CookieChoice.REFUSED);
 });
 
