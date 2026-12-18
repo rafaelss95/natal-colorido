@@ -14,13 +14,18 @@ for (const { height, width } of phoneScreens) {
   }) => {
     await page.setViewportSize({ height, width });
     await page.goto('/');
+    const steps = page.getByRole('list', { name: copy.text.finalFlowLabel });
     const card = await page.locator('[data-part="final-card"]').boundingBox();
-    const steps = await page.getByRole('list', { name: copy.text.finalFlowLabel }).boundingBox();
-    if (card == null || steps == null) {
+    const box = await steps.boundingBox();
+    if (card == null || box == null) {
       throw new Error('Missing the closing card');
     }
-    const roomBefore = steps.x - card.x;
-    const roomAfter = card.x + card.width - (steps.x + steps.width);
+    const roomBefore = box.x - card.x;
+    const roomAfter = card.x + card.width - (box.x + box.width);
     expect(Math.round(roomAfter)).toBeGreaterThanOrEqual(Math.round(roomBefore));
+    const heights = await steps
+      .getByRole('listitem')
+      .evaluateAll((items) => items.map((item) => item.getBoundingClientRect().height));
+    expect(new Set(heights).size, 'every step on one line').toBe(1);
   });
 }

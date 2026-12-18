@@ -144,10 +144,10 @@ export const copy = {
     faqText: 'O Picolé responde às perguntas mais comuns.',
     faqTitle: 'Do pedido à pintura',
     finalEyebrow: 'Receba por e-mail e pinte ainda hoje',
+    finalFlowDownload: 'Baixe o\u00A0PDF',
     finalFlowGet: 'Garanta',
     finalFlowLabel: 'Do pedido ao desenho',
     finalFlowPaint: 'Pinte',
-    finalFlowReceive: 'Receba',
     finalText:
       'Mas o desenho pintado hoje pode ir para lá amanhã. Vai ter árvore azul, Papai Noel de cabelo verde e neve cor-de-rosa.',
     finalTitle: 'Ninguém cola print de vídeo na geladeira',

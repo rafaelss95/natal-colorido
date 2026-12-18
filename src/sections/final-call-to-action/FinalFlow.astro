@@ -1,13 +1,13 @@
 ---
 import HoverIcon from '#components/HoverIcon.astro';
-import MailCheckIcon from '#components/icons/MailCheckIcon.astro';
+import DownloadIcon from '#components/icons/DownloadIcon.astro';
 import PencilLineIcon from '#components/icons/PencilLineIcon.astro';
 import ShoppingBagIcon from '#components/icons/ShoppingBagIcon.astro';
 import { copy } from '#source/copy';
 
 const flowSteps = [
   { icon: ShoppingBagIcon, label: copy.text.finalFlowGet },
-  { icon: MailCheckIcon, label: copy.text.finalFlowReceive },
+  { icon: DownloadIcon, label: copy.text.finalFlowDownload },
   { icon: PencilLineIcon, label: copy.text.finalFlowPaint },
 ];
 ---
@@ -28,8 +28,8 @@ const flowSteps = [
     display: flex;
 
     @media (--phone-screen) {
-      gap: var(--space-20);
-      padding: var(--space-10) var(--space-12);
+      gap: var(--space-16);
+      padding: var(--space-12) var(--space-10);
     }
 
     @media (--tablet-screen) {
@@ -40,15 +40,15 @@ const flowSteps = [
 
   .final-flow-step {
     --hover-icon-color: color-mix(in oklab, var(--gold) 42%, var(--snow));
-    align-items: center;
+    align-items: baseline;
     color: var(--snow);
     display: flex;
     flex: 1 1 auto;
     font-weight: 600;
     gap: var(--space-6);
     justify-content: center;
+    line-height: var(--line-height-solid);
     position: relative;
-    white-space: nowrap;
 
     @media (--phone-screen) {
       font-size: var(--font-size-13);
@@ -59,6 +59,15 @@ const flowSteps = [
     }
   }
 
+  /* Each drawing ends at its own height inside the box of the icon */
+  .final-flow-step:first-child {
+    --hover-icon-drop: calc(100% / 24);
+  }
+
+  .final-flow-step:last-child {
+    --hover-icon-drop: calc(100% / 8);
+  }
+
   .final-flow-step:not(:last-child)::after {
     border-right: 0.125rem solid var(--gold);
     border-top: 0.125rem solid var(--gold);
@@ -66,15 +75,19 @@ const flowSteps = [
     height: 0.3125rem;
     position: absolute;
     rotate: 45deg;
-    top: calc(50% - 0.21875rem);
+    top: 0.5625rem;
     width: 0.3125rem;
 
     @media (--phone-screen) {
-      right: -0.84375rem;
+      right: -0.71875rem;
     }
 
     @media (--tablet-screen) {
       right: -1.09375rem;
     }
+  }
+
+  .final-flow-step:nth-child(2) {
+    --hover-icon-drop: calc(100% / 12);
   }
 </style>
