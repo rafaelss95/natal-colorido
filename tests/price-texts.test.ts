@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { pricePerPage } from '#source/copy';
-import { PricePhase } from '#source/offer-calendar';
+import { copy, pricePerPage } from '#source/copy';
+import { PricePhase, offerPhases } from '#source/offer-calendar';
 import {
   formattedPrice,
   offerPriceText,
@@ -34,6 +34,18 @@ test('the price per page follows the price of each phase', () => {
   expect(phaseTexts.pricePerPage[PricePhase.REGULAR]).toBe(
     pricePerPage(formattedPrice(SIXTY_TWO_CENTS)),
   );
+});
+
+test('the exit offer says that the price doubles only while waiting doubles it', () => {
+  expect((OFFER_PRICE_IN_CENTS + OFFER_PRICE_IN_CENTS) / REGULAR_PRICE_IN_CENTS).toBeCloseTo(1);
+  expect(prices.offerInCents).toBe(OFFER_PRICE_IN_CENTS);
+  expect(prices.regularInCents).toBe(REGULAR_PRICE_IN_CENTS);
+  const priceRise = formattedPrice(REGULAR_PRICE_IN_CENTS - OFFER_PRICE_IN_CENTS);
+  for (const phase of offerPhases) {
+    expect(phaseTexts.exitOfferText[phase]).toContain(priceRise);
+  }
+  expect(phaseTexts.exitOfferText[PricePhase.REGULAR]).not.toContain(priceRise);
+  expect(phaseTexts.exitOfferTitle[PricePhase.REGULAR]).toBe(copy.text.exitOfferTitle);
 });
 
 test('phases that share a text render it once and a missing text renders nothing', () => {

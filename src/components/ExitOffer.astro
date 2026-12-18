@@ -1,25 +1,18 @@
 ---
 import { Image } from 'astro:assets';
-import { pageImages } from '#assets/page-images';
+import familyPhoto from '#assets/photos/family-coloring.webp';
 import BuyButton from '#components/BuyButton.astro';
 import CloseButton from '#components/CloseButton.astro';
 import Dialog from '#components/Dialog.astro';
 import OfferCountdown from '#components/OfferCountdown.astro';
-import { ART_IMAGE_QUALITY_PERCENT, artCardSizing } from '#source/art-image';
+import PhaseText from '#components/PhaseText.astro';
+import { ART_IMAGE_QUALITY_PERCENT, exitPhotoSizing } from '#source/art-image';
 import { BuyButtonVariant } from '#source/buy-button-variant';
 import { CheckoutLocation } from '#source/checkout-location';
-import { copy, exitOfferTitle } from '#source/copy';
+import { copy } from '#source/copy';
 import { DialogSize } from '#source/dialog-size';
-import { PageImage } from '#source/ebook';
-import { gameDrawings } from '#source/game-drawings';
+import { phaseTexts } from '#source/price-texts';
 
-const shownDrawings = [
-  pageImages[PageImage.COOKIES_COLOR],
-  pageImages[PageImage.TRAIN_LINE],
-  pageImages[PageImage.POLAR_BEAR_LINE],
-  pageImages[PageImage.GINGERBREAD_FAMILY_COLOR],
-] as const;
-const title = exitOfferTitle(gameDrawings.length);
 const checkoutLocation = CheckoutLocation.EXIT_OFFER;
 ---
 <Dialog
@@ -28,31 +21,27 @@ const checkoutLocation = CheckoutLocation.EXIT_OFFER;
   size={DialogSize.LARGE}
 >
   <div class="exit-offer-body" data-checkout-location={checkoutLocation}>
-    <div class="exit-offer-art">
-      <ul class="exit-offer-drawings">
-        {shownDrawings.map((image) => (
-          <li class="exit-offer-drawing">
-            <Image
-              alt=""
-              class="exit-offer-image"
-              loading="lazy"
-              quality={ART_IMAGE_QUALITY_PERCENT}
-              sizes={artCardSizing.sizes}
-              src={image}
-              widths={[...artCardSizing.widths]}
-            />
-          </li>
-        ))}
-      </ul>
+    <div class="exit-offer-photo">
+      <Image
+        alt={copy.text.exitOfferPhotoLabel}
+        class="exit-offer-image"
+        loading="lazy"
+        quality={ART_IMAGE_QUALITY_PERCENT}
+        sizes={exitPhotoSizing.sizes}
+        src={familyPhoto}
+        widths={[...exitPhotoSizing.widths]}
+      />
     </div>
     <div class="exit-offer-main">
       <div class="exit-offer-content">
         <div class="exit-offer-text">
           <p class="exit-offer-eyebrow">{copy.text.exitOfferEyebrow}</p>
           <h2 class="exit-offer-title" id="exit-offer-title">
-            {title}
+            <PhaseText texts={phaseTexts.exitOfferTitle} />
           </h2>
-          <p class="exit-offer-description">{copy.text.exitOfferText}</p>
+          <p class="exit-offer-description">
+            <PhaseText texts={phaseTexts.exitOfferText} />
+          </p>
         </div>
         <OfferCountdown />
       </div>
@@ -70,18 +59,6 @@ const checkoutLocation = CheckoutLocation.EXIT_OFFER;
   import '#scripts/exit-offer-trigger';
 </script>
 <style>
-  .exit-offer-art {
-    border-right: 0.125rem solid var(--frost);
-
-    @media (--phone-screen) {
-      display: none;
-    }
-
-    @media (--tablet-screen) {
-      display: grid;
-    }
-  }
-
   .exit-offer-body {
     clip-path: inset(0 round var(--dialog-radius));
     display: grid;
@@ -115,21 +92,6 @@ const checkoutLocation = CheckoutLocation.EXIT_OFFER;
     line-height: var(--line-height-loose);
   }
 
-  .exit-offer-drawing {
-    background-color: var(--paper-white);
-    min-height: 0;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .exit-offer-drawings {
-    background-color: var(--frost);
-    display: grid;
-    gap: var(--space-2);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-  }
-
   .exit-offer-eyebrow {
     color: var(--cranberry);
     font-size: var(--font-size-13);
@@ -150,6 +112,14 @@ const checkoutLocation = CheckoutLocation.EXIT_OFFER;
   .exit-offer-main {
     display: flex;
     flex-direction: column;
+  }
+
+  .exit-offer-photo {
+    position: relative;
+
+    @media (--phone-screen) {
+      display: none;
+    }
   }
 
   .exit-offer-text {
