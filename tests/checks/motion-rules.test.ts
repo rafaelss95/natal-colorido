@@ -10,11 +10,15 @@ test('an animation or a transition that moves waits for no-preference', () => {
     '.card { transition: color 1s, transform 1s; }',
     '@media (prefers-reduced-motion: no-preference) { .card { animation: fall 2s; } }',
     '.card { @media (prefers-reduced-motion: no-preference) { transition: transform 1s; } }',
+    '.card { animation: fade-in 1s, fall 2s; }',
+    '@media (prefers-reduced-motion: reduce) { .card { transition: clip-path 1s; } }',
     '',
   ].join('\n');
   expect(motionProblems(COMPONENT_PATH, style)).toEqual([
     `${COMPONENT_PATH}:1 moves with animation outside prefers-reduced-motion: no-preference`,
     `${COMPONENT_PATH}:2 moves with transition outside prefers-reduced-motion: no-preference`,
+    `${COMPONENT_PATH}:5 moves with animation outside prefers-reduced-motion: no-preference`,
+    `${COMPONENT_PATH}:6 moves with transition outside prefers-reduced-motion: no-preference`,
   ]);
 });
 

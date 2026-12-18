@@ -1,11 +1,13 @@
 import type { Container, Declaration, Document } from 'postcss';
-import { AtRule, parse, Rule } from 'postcss';
+import { AtRule, list, parse, Rule } from 'postcss';
 import { isAstroFile } from '#source/checks/file-kinds';
 
 const FADE_PREFIX = 'fade-';
-const REDUCED_MOTION_QUERY = 'prefers-reduced-motion';
-const fadePattern = /(?:^|[\s,])(?:none|fade-[\w-]+)(?=$|[\s,])/u;
-const movementPattern = /\b(?:all|height|left|rotate|scale|top|transform|translate|width)\b/u;
+const MOTION_QUERY = 'prefers-reduced-motion: no-preference';
+const fadePattern = /(?:^|\s)(?:none|fade-[\w-]+)(?=$|\s)/u;
+const motionQueryPattern = /^@media\b.*\bprefers-reduced-motion\s*:\s*no-preference\b/su;
+const movementPattern =
+  /^(?:all|bottom|clip-path|flex|gap|grid|height|inset|left|margin|max|min|padding|right|rotate|scale|top|transform|translate|width)\b/u;
 const movementProperties = new Set<string>(['rotate', 'scale', 'transform', 'translate']);
 const pointerStatePattern = /:(?:active|hover)\b/u;
 const transitionProperties = new Set<string>(['transition', 'transition-property']);
@@ -36,12 +38,13 @@ function declarationProblem(filePath: string, declaration: Declaration): string 
   if (isMovedByPointer && isAstroFile(filePath)) {
     return `writes its own hover movement with ${property}, use a class of animations.css`;
   }
+  const items = list.comma(value);
   const isMoving =
     isMovedByPointer ||
-    (/^animation(?:-name)?$/u.test(property) && !fadePattern.test(value)) ||
-    (transitionProperties.has(property) && movementPattern.test(value));
-  return isMoving && !ancestors.some((ancestor) => ancestor.includes(REDUCED_MOTION_QUERY))
-    ? `moves with ${property} outside ${REDUCED_MOTION_QUERY}: no-preference`
+    (/^animation(?:-name)?$/u.test(property) && items.some((item) => !fadePattern.test(item))) ||
+    (transitionProperties.has(property) && items.some((item) => movementPattern.test(item)));
+  return isMoving && !ancestors.some((ancestor) => motionQueryPattern.test(ancestor))
+    ? `moves with ${property} outside ${MOTION_QUERY}`
     : null;
 }
 
