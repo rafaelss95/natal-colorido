@@ -1,14 +1,30 @@
+import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import { copy } from '#source/copy';
 
 test.skip(({ hasTouch }) => hasTouch, 'a mouse paints the drawings on hover');
 
-test('a drawing stays painted while the pointer is over it', async ({ page }) => {
+test.use({ reducedMotion: 'reduce' });
+
+test('the pointer over a drawing shows the look that is not selected', async ({ page }) => {
   await page.goto('/');
   const card = page.locator('[data-part="sample-card"]').first();
   await card.scrollIntoViewIfNeeded();
-  await expect(card).not.toHaveAttribute('data-painted');
+  const lineClip = await readColorClip(card);
   await card.hover();
-  await expect(card).toHaveAttribute('data-painted');
+  await expect.poll(() => readColorClip(card)).not.toBe(lineClip);
+  const colorClip = await readColorClip(card);
   await page.mouse.move(0, 0);
-  await expect(card).not.toHaveAttribute('data-painted');
+  await expect.poll(() => readColorClip(card)).toBe(lineClip);
+  await page.getByRole('tab', { name: copy.text.previewColorTab }).click();
+  await expect.poll(() => readColorClip(card)).toBe(colorClip);
+  await card.hover();
+  await expect.poll(() => readColorClip(card)).toBe(lineClip);
 });
+
+function readColorClip(card: Locator): Promise<string> {
+  return card
+    .locator('[data-part="drawing-color"]')
+    .first()
+    .evaluate((layer) => getComputedStyle(layer).clipPath);
+}

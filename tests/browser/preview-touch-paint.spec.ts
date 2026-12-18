@@ -13,6 +13,7 @@ test('a drawing paints itself once as it comes into view and goes back to lines'
   expect(
     await card
       .locator('[data-part="drawing-color"] img')
+      .first()
       .evaluate((image: HTMLImageElement) => image.naturalWidth),
   ).toBeGreaterThan(0);
 });

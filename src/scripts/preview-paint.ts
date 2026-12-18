@@ -80,10 +80,10 @@ for (const card of previewGallery.querySelectorAll<HTMLElement>('[data-part="sam
     }
     colorImage(card);
     afterNextFrame(() => {
-      card.toggleAttribute('data-painted', card.matches(':hover'));
+      card.toggleAttribute('data-peeking', card.matches(':hover'));
     });
   });
   card.addEventListener('pointerleave', () => {
-    card.toggleAttribute('data-painted', false);
+    card.toggleAttribute('data-peeking', false);
   });
 }
