@@ -136,7 +136,8 @@ export const copy = {
     faqGiftAnswer: 'Sim. É só enviar o PDF para quem vai ganhar o presente.',
     faqGiftQuestion: 'Posso dar de presente?',
     faqGuaranteeQuestion: 'Como funcionam a garantia e o suporte?',
-    faqPaymentTiming: ', e o livro chega por e-mail em alguns instantes.',
+    faqPaymentTiming:
+      ', e o livro chega por e-mail em alguns instantes. A página de pagamento pede nome, e-mail, CPF e telefone para cobrar e entregar o livro.',
     faqPriceQuestion: 'Quanto custa e quais são as formas de pagamento?',
     faqPrintQuestion: 'Como imprimo as páginas?',
     faqScreenAnswer:
@@ -230,7 +231,7 @@ export const copy = {
     gameZoomOut: 'Diminuir zoom',
     giftLinkLabel: 'Quero dar de presente',
     heroBookImageLabel: 'Capa do livro Natal Colorido, com o Papai Noel e páginas coloridas',
-    heroDigitalNote: 'O PDF chega por e-mail, prontinho para imprimir.',
+    heroDigitalNote: 'Uma pausa nos vídeos. O PDF chega por e-mail.',
     heroGameImageLabel: 'Tela do jogo de pintar, com o ursinho todo pintado e as cores usadas',
     heroGameLabel: 'Jogo de pintar na tela',
     heroLead:
