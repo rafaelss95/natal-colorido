@@ -2,6 +2,7 @@
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import fridgeMagnet from '#assets/photos/fridge-magnet.webp';
+import redPencil from '#assets/photos/red-pencil.webp';
 import PhotoCaption from '#components/PhotoCaption.astro';
 import PrintedPhoto from '#components/PrintedPhoto.astro';
 
@@ -63,14 +64,13 @@ const { image } = Astro.props;
           </div>
         </div>
       </PrintedPhoto>
+      <Image alt="" class="float-card-pencil" loading="lazy" src={redPencil} />
     </div>
   </div>
 </div>
 <style>
   .float-card-caption {
-    display: flex;
-    justify-content: center;
-    padding-block: var(--space-12) var(--space-8);
+    padding: var(--space-12) 0 var(--space-8) 7%;
   }
 
   .float-card-caption-art {
@@ -150,6 +150,15 @@ const { image } = Astro.props;
     stroke: var(--paint-yellow);
     stroke-linecap: round;
     stroke-width: 1.8;
+  }
+
+  .float-card-pencil {
+    bottom: 2%;
+    height: auto;
+    position: absolute;
+    right: -11%;
+    width: 42%;
+    z-index: var(--layer-raised);
   }
 
   .float-card-photo {

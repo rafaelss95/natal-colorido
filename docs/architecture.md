@@ -63,7 +63,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 ## Final call to action parts
 
-`FinalCallToAction.astro` holds the dark card, the copy, the price, the buy button, and the floating pages. The rest lives in `src/sections/final-call-to-action`:
+`FinalCallToAction.astro` holds the dark card, the copy, the price, the buy button, and the printed photo on the fridge. The rest lives in `src/sections/final-call-to-action`:
 
 - `FinalFlow.astro` for the three steps from buying to painting
 - `FinalShare.astro` for the WhatsApp and copy link buttons, with the share script
