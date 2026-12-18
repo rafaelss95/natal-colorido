@@ -25,6 +25,7 @@ Remove the row in the same change that turns the rule back on.
 | `jest/prefer-strict-equal`            | The matcher is the one that describes the value the test cares about.                                                                                                    |
 | `jest/require-hook`                   | Browser code in `src` sets up the page at module top level. Tests keep the rule.                                                                                         |
 | `jest/require-top-level-describe`     | A test file does not wrap every case in describe.                                                                                                                        |
+| `max-lines`                           | `source/copy.ts` keeps every text in one place, so a person finds and changes it without looking for the file.                                                           |
 | `max-statements`                      | `max-depth`, `max-lines`, and `max-lines-per-function` already bound a function.                                                                                         |
 | `no-await-in-loop`                    | Files are formatted one after another so each write finishes before the next read.                                                                                       |
 | `no-continue`                         | An early `continue` keeps a loop body flat instead of wrapping it in an `if`.                                                                                            |
