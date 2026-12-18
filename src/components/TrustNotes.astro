@@ -2,7 +2,7 @@
 import MailCheckIcon from '#components/icons/MailCheckIcon.astro';
 import ShieldCheckIcon from '#components/icons/ShieldCheckIcon.astro';
 import ShoppingBagIcon from '#components/icons/ShoppingBagIcon.astro';
-import IconText from '#components/IconText.astro';
+import TextWithIcon from '#components/TextWithIcon.astro';
 import { copy, guaranteeNote } from '#source/copy';
 import { ebook } from '#source/ebook';
 
@@ -15,7 +15,7 @@ const notes = [
 <ul class="trust-notes">
   {notes.map((note) => (
     <li class="hover-group trust-notes-item">
-      <IconText icon={note.icon}>{note.text}</IconText>
+      <TextWithIcon icon={note.icon}>{note.text}</TextWithIcon>
     </li>
   ))}
 </ul>
@@ -28,7 +28,7 @@ const notes = [
 
   .trust-notes-item {
     --hover-icon-color: var(--pine-ink);
-    --icon-text-gap: var(--space-8);
+    --text-with-icon-gap: var(--space-8);
     color: var(--text-soft);
     display: flex;
     font-size: var(--font-size-15);
