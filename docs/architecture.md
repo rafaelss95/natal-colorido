@@ -103,6 +103,8 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 Each script in `src/scripts` handles one feature and is named after it, such as `faq.ts` or `loop-video.ts`. `elements.ts` holds the helpers they share.
 
+`browser-storage.ts` reads and saves what stays in the browser, such as the theme, the cookie choice, and the progress of the game. It returns `null` or `false` when the browser blocks the storage, so nothing else handles that. `checkout-links.ts` keeps its own two lines for `sessionStorage`: it imports no other script, so Astro writes it inside the page and the buy links are ready without another download.
+
 `press.ts` gives every button and link a short spring when it is pressed, by mouse, touch, or keyboard. A raised button that already sinks when pressed carries `data-press="own"`, so it keeps only its own press.
 
 `tooltip-backdrop.ts` gives a tooltip its dark version when the surface under it is light, such as the drawing, so it never fades into the page. Every tooltip opens below its control, centered on it, except one pinned to the edge of a dialog.
@@ -116,11 +118,21 @@ The mobile menu is a native popover, so the browser handles closing it with Esca
 The game scripts split by concern.
 
 - `game-canvas.ts` paints regions
+- `game-celebration.ts` opens the dialog of a finished drawing
+- `game-coach.ts` writes the hint and the short messages above the drawing
+- `game-colors.ts` reads the color of a number or a swatch
 - `game-drawings.ts` runs the drawing list
-- `game-effects.ts` holds the celebrations
-- `game-painting.ts` runs a drawing
+- `game-effects.ts` holds the confetti and the ripple
+- `game-fullscreen.ts` runs the fullscreen button
+- `game-labels.ts` places the numbers over the drawing
+- `game-painting-state.ts` holds the open drawing, the mode, and the selected color
+- `game-painting.ts` opens a drawing and answers each tap
+- `game-progress.ts` saves what was painted and its small picture
+- `game-regions.ts` answers which parts are open, done, or near a tap
+- `game-sheet.ts` draws the painted sheet and the colored version under it
 - `game-storage.ts` saves progress
 - `game-swatch-tooltip.ts` names a color under the mouse when its name is not on screen
+- `game-swatches.ts` fills the palettes
 - `game-view.ts` handles zoom and gestures
 
 The drawing always sits in a card with the toolbar attached to it. `game-view.ts` places the card from the fitted size of the drawing. The rest follows the screen.

@@ -1,0 +1,28 @@
+name: Update pull requests
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: update-pull-requests
+  cancel-in-progress: true
+
+jobs:
+  conflicts:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version-file: .node-version
+      - run: npm ci
+      - run: npm run update:pull-requests
+        env:
+          GH_TOKEN: ${{ github.token }}

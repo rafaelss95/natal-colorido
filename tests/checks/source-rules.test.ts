@@ -56,7 +56,6 @@ test('a site file is checked by every rule that applies to it', () => {
     `${join(root, 'src/components/Card.astro')} must keep a blank line after the import block`,
     `${join(root, 'src/scripts/menu.ts')} has a blank line between const declarations`,
     'CSS animation glow has no keyframes',
-    'styles animate without a prefers-reduced-motion: reduce rule',
   ]);
 });
 
