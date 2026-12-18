@@ -41,7 +41,9 @@ The Crispim with a gift, who offers the free sheet, comes from the sprite of his
 
 ### Free sheet
 
-`npm run book:free-sample` prints `public/crispim.pdf`, the A4 drawing that the store gives away. It is the page of the book with an invite at its foot: the address of the site and a QR code. Both open the store, the address with a click in the PDF and the code from the paper. The sheet has no AMOSTRA over it, since it is a gift to paint. That mark belongs to the previews of the pages that only the book has. `public/_headers` sends the file as a download, so the button that offers it is a plain link.
+`npm run book:free-sample` prints `public/crispim.pdf`, the A4 drawing that the store gives away. It is the page of the book with an invite at its foot: the address of the site and a QR code. Both open the store, the address with a click in the PDF and the code from the paper.
+
+The sheet has no AMOSTRA over it, since it is a gift to paint. That mark belongs to the previews of the pages that only the book has. `public/_headers` sends the file as a download, so the button that offers it is a plain link.
 
 The last page of the book and of the numbered book has the same invite, and the foot of each of their drawings has the address alone, so a painted page still says where it came from. `book/build/site-invite.ts` writes both.
 
@@ -78,11 +80,15 @@ The kit draws only the existing art, so the characters match the book. It never 
 
 The reply, the certificate, the gift card, the tags, and the top of the first page take the colored character poses from the sprites in `book/out/sprites`, which the drawing step builds from `book/originals/sheet`. The kit step builds a missing sprite itself, which needs `rsvg-convert`.
 
-The second page of tags takes the round portraits of the cast page from the colored pages in `book/art`, and the letter takes a line pose straight from `book/originals/sheet`. The cards to paint come in the two levels of the book, eight of each, and carry the level stars of the book in a corner: one star for Simples and two for Detalhados.
+The second page of tags takes the round portraits of the cast page from the colored pages in `book/art`, and the letter takes a line pose straight from `book/originals/sheet`.
+
+The cards to paint come in the two levels of the book, eight of each, and carry the level stars of the book in a corner: one star for Simples and two for Detalhados.
 
 A simple card shows one character, as a line pose of the three main characters from `book/originals/sheet` or as a friend cropped from a line art page in `book/art`. A detailed card shows a scene cropped from a detailed line art page, with the props and the background around the character.
 
-Each crop goes through `book/build/page-crop.ts` with its own box, which holds whole objects and cuts none in half at its edges, and each detailed crop was checked at the printed card size so its smallest areas still have room to paint. No character is on more than three cards, and the two cards of a column on a page never share a character.
+Each crop goes through `book/build/page-crop.ts` with its own box, which holds whole objects and cuts none in half at its edges, and each detailed crop was checked at the printed card size so its smallest areas still have room to paint.
+
+No character is on more than three cards, and the two cards of a column on a page never share a character.
 
 The intro page explains the two levels with the same stars. The cover follows the covers of the two books, with the green background, the stars, and three cards under the title, and its cards are the letter, the certificate, and the reply themselves, scaled down, so the cover always shows the real pages.
 
@@ -111,13 +117,34 @@ The full book in `book/out/natal-colorido.pdf` and the numbered one go to the ch
 
 ## Keeping generated files current
 
-Generated files are never edited by hand. `source/generated-files.ts` lists the command and the files of each output: `npm run book:draw` makes `book/art`, `npm run book:build` makes the book, the numbered book, and the game and site images, `npm run book:free-sample` makes the free sheet, `npm run book:portraits` makes the character portraits, `npm run record:video` makes the video and its poster, `npm run book:gift` makes the Correio do Crispim, and `npm run capture:share-image` makes the image that a shared link shows.
+Generated files are never edited by hand. `source/generated-files.ts` lists the command and the files of each output.
 
-`npm run generated` makes again every output that reads a file changed since `origin/main`, and nothing else. It compares a fingerprint of the inputs and the files of each output at `origin/main` with the working tree, runs the commands in the order drawings, portraits, free sheet, book, video, gift card, share image, and runs one again when a later command changed its inputs, such as a new video poster for the book. It then lists the generated files that changed.
+| Command                       | What it makes                                             |
+| ----------------------------- | --------------------------------------------------------- |
+| `npm run book:build`          | The book, the numbered book, and the game and site images |
+| `npm run book:draw`           | `book/art`                                                |
+| `npm run book:free-sample`    | The free sheet                                            |
+| `npm run book:gift`           | The Correio do Crispim                                    |
+| `npm run book:portraits`      | The character portraits                                   |
+| `npm run capture:share-image` | The image that a shared link shows                        |
+| `npm run record:video`        | The video and its poster                                  |
+
+`npm run generated` makes again every output that reads a file changed since `origin/main`, and nothing else. It works in this order.
+
+1. Compares a fingerprint of the inputs and the files of each output at `origin/main` with the working tree
+2. Runs the commands in the order drawings, portraits, free sheet, book, video, gift card, share image
+3. Runs one again when a later command changed its inputs, such as a new video poster for the book
+4. Lists the generated files that changed
 
 CI runs `npm run check:generated` in its own job, which does the same and fails when a generated file comes out different from the committed one. A change that leaves every output the same passes without anything to commit. On a pull request the job compares with `main`, and on a push with the commit before it.
 
-The committed files are the ones CI makes. Chromium antialiases text a little differently on each machine, so some files come out different elsewhere: the site samples, the gift card, the share image, the video with its poster and painted drawing, and the book page with a picture of the game. The drawings, the game, and the Correio do Crispim PDF match everywhere.
+The committed files are the ones CI makes. The drawings, the game, and the Correio do Crispim PDF match everywhere. Chromium antialiases text a little differently on each machine, so these come out different elsewhere.
+
+- The book page with a picture of the game
+- The gift card
+- The share image
+- The site samples
+- The video with its poster and painted drawing
 
 The Update generated files workflow runs on the pull request and commits the files, so nobody starts it by hand. `npm run generated` on another machine is for looking at a change before the workflow runs. The workflow does this in order.
 
@@ -127,13 +154,21 @@ The Update generated files workflow runs on the pull request and commits the fil
 
 [Testing](testing.md#updating-the-screenshots) explains the token it pushes with.
 
-The PDFs and the card in `book/out` go to the checkout platform and stay out of Git, so `book/delivered-files.json` keeps their digests. `npm run book:build` and `npm run book:gift` write it, so it changes only when one of those files changes, which also means the new file has to go to the checkout platform. CI fails when the job makes one of them differently from the saved digest.
+The PDFs and the card in `book/out` go to the checkout platform and stay out of Git, so `book/delivered-files.json` keeps their digests.
+
+`npm run book:build` and `npm run book:gift` write it, so it changes only when one of those files changes, which also means the new file has to go to the checkout platform. CI fails when the job makes one of them differently from the saved digest.
 
 `.gitattributes` marks every tracked generated file, `book/delivered-files.json`, and the screenshots of the browser tests with `linguist-generated`, so GitHub folds them in a diff, and with `-merge`, so Git never mixes two versions of one. A conflict on them is solved by running the command again. The check also fails when a generated file is missing from `.gitattributes`.
 
-The inputs of the book, the gift card and the video are the files their builds import, plus the art, styles and images they read by path. The video starts from the painting section, the game script and the base layout, since it films the game in full screen, so the header, the footer and the cookie notice are not inputs. From `source/copy.ts`, each output counts only the texts and functions its files use, so editing store copy never makes the book or the video again.
+The inputs of the book, the gift card and the video are the files their builds import, plus the art, styles and images they read by path.
 
-The checkout link lives alone in `source/checkout-link.ts` and is never an input, so a new checkout link does not ask for a new video or a new book. The drawing step reads `book/drawing` and `book/originals`. The book and the Correio do Crispim read `book/art`, `book/build`, `book/originals`, the copy, the drawing list, and the video poster, and the Correio also reads the sprite code.
+The video starts from the painting section, the game script and the base layout, since it films the game in full screen, so the header, the footer and the cookie notice are not inputs.
+
+From `source/copy.ts`, each output counts only the texts and functions its files use, so editing store copy never makes the book or the video again.
+
+The checkout link lives alone in `source/checkout-link.ts` and is never an input, so a new checkout link does not ask for a new video or a new book.
+
+The drawing step reads `book/drawing` and `book/originals`. The book and the Correio do Crispim read `book/art`, `book/build`, `book/originals`, the copy, the drawing list, and the video poster, and the Correio also reads the sprite code.
 
 The video reads the record script, every file the game page imports, followed through layouts, components, scripts, and `source`, the global styles, and the files of Mel, o ursinho. `source/import-graph.ts` follows those imports, so a change that only the store uses does not ask for a new video. Tests and checks are never inputs.
 

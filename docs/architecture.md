@@ -103,7 +103,9 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 Each script in `src/scripts` handles one feature and is named after it, such as `faq.ts` or `loop-video.ts`. `elements.ts` holds the helpers they share.
 
-`browser-storage.ts` reads and saves what stays in the browser, such as the theme, the cookie choice, and the progress of the game. It returns `null` or `false` when the browser blocks the storage, so nothing else handles that. `checkout-links.ts` keeps its own two lines for `sessionStorage`: it imports no other script, so Astro writes it inside the page and the buy links are ready without another download.
+`browser-storage.ts` reads and saves what stays in the browser, such as the theme, the cookie choice, and the progress of the game. It returns `null` or `false` when the browser blocks the storage, so nothing else handles that.
+
+`checkout-links.ts` keeps its own two lines for `sessionStorage`: it imports no other script, so Astro writes it inside the page and the buy links are ready without another download.
 
 `press.ts` gives every button and link a short spring when it is pressed, by mouse, touch, or keyboard. A raised button that already sinks when pressed carries `data-press="own"`, so it keeps only its own press.
 
