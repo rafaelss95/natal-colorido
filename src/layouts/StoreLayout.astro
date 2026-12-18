@@ -11,7 +11,11 @@ import BaseLayout from '#layouts/BaseLayout.astro';
 import { CHECKOUT_URL } from '#source/checkout-link';
 import { CookieBannerPlacement } from '#source/cookie-banner-placement';
 import { copy } from '#source/copy';
-import { inlineScripts, scriptHash } from '#source/inline-scripts';
+import {
+  inlineScripts,
+  scriptHash,
+  servedInlineScript,
+} from '#source/inline-scripts';
 import {
   isMetaPixelEnabled,
   metaPixelEnvironmentFrom,
@@ -41,7 +45,9 @@ const pixelIdentifier = isMetaPixelEnabled(metaPixelEnvironment.flag)
   ? metaPixelIdentifier(metaPixelEnvironment.identifier)
   : null;
 const pixelScript =
-  pixelIdentifier == null ? null : metaPixelScript(pixelIdentifier);
+  pixelIdentifier == null
+    ? null
+    : servedInlineScript(metaPixelScript(pixelIdentifier));
 const replayOptions = sessionReplayOptions(sessionReplay, isProduction);
 const canonicalUrl = new URL(Astro.url.pathname, productionUrl(siteAddress))
   .href;

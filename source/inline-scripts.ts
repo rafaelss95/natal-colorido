@@ -50,6 +50,10 @@ export function compactInlineScript(script: string): string {
   return code.trim();
 }
 
+export function servedInlineScript(script: string): string {
+  return import.meta.env.PROD ? compactInlineScript(script) : script;
+}
+
 export async function scriptHash(code: string): Promise<`sha256-${string}`> {
   const digest = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
   return `sha256-${btoa(String.fromCodePoint(...new Uint8Array(digest)))}`;
