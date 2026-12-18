@@ -2,15 +2,21 @@
 import { IconFill, IconSize } from '#source/icons';
 
 type Props = {
+  bottomEdge?: number;
   fill?: IconFill;
+  isOnTextLine?: boolean;
   path: string;
   size?: IconSize;
   strokeWidth?: number;
 };
 
+const BOX_HEIGHT_IN_PIXELS = 24;
+const DEFAULT_BOTTOM_EDGE_IN_PIXELS = 22;
 const DEFAULT_STROKE_WIDTH_IN_PIXELS = 2;
 const {
+  bottomEdge = DEFAULT_BOTTOM_EDGE_IN_PIXELS,
   fill = IconFill.OUTLINE,
+  isOnTextLine = false,
   path,
   size = IconSize.MEDIUM,
   strokeWidth = DEFAULT_STROKE_WIDTH_IN_PIXELS,
@@ -26,6 +32,7 @@ const fillValues = {
   [IconFill.OUTLINE]: 'none',
   [IconFill.SOLID]: 'currentColor',
 } satisfies Record<IconFill, string>;
+const boxTop = isOnTextLine ? bottomEdge - BOX_HEIGHT_IN_PIXELS : 0;
 ---
 <svg
   aria-hidden="true"
@@ -35,7 +42,7 @@ const fillValues = {
   stroke-linecap="round"
   stroke-linejoin="round"
   stroke-width={strokeWidth}
-  viewBox="0 0 24 24"
+  viewBox={`0 ${String(boxTop)} 24 24`}
 >
   <path d={path} />
 </svg>

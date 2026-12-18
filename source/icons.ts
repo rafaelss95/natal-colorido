@@ -13,4 +13,9 @@ export enum IconSize {
 
 export type IconComponent = (props: IconProps) => unknown;
 
-export type IconProps = { fill?: IconFill; size?: IconSize; strokeWidth?: number };
+export type IconProps = {
+  fill?: IconFill;
+  isOnTextLine?: boolean;
+  size?: IconSize;
+  strokeWidth?: number;
+};

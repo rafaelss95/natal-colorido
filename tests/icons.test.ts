@@ -14,6 +14,6 @@ test('every icon component draws a path of its own through the shared icon path'
 
 function iconPath(name: string): string {
   const text = readFileSync(join(iconFolder, name), 'utf8');
-  const { path = '' } = /<IconPath\s+path="(?<path>[^"]+)"/u.exec(text)?.groups ?? {};
+  const { path = '' } = /<IconPath\s[^>]*?path="(?<path>[^"]+)"/u.exec(text)?.groups ?? {};
   return path;
 }
