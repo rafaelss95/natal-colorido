@@ -1,9 +1,10 @@
 import type { ScreenshotChange } from '#source/screenshot-report';
+import { isConventionalCommitSubject } from '#source/checks/commit-type';
 import { ScreenshotStatus } from '#source/screenshot-report';
 import { commandLines, commandText, isCommandSuccessful, runCommand } from '#source/shell';
 
 export const BOT_NAME = 'github-actions[bot]';
-const MAIN_MERGE_MESSAGE = 'chore: merge main';
+const MAIN_MERGE_MESSAGE = 'build: merge main';
 const MAIN_REF = 'origin/main';
 const SCREENSHOT_FOLDER = 'tests/browser/screenshots';
 const screenshotStatuses = new Map<string, ScreenshotStatus>([
@@ -28,14 +29,14 @@ export function bringMainIn(root: string): void {
     }
     git(root, ['rm', '--force', '--', path]);
   }
-  git(root, ['commit', '--message', MAIN_MERGE_MESSAGE]);
+  commit(root, MAIN_MERGE_MESSAGE);
 }
 
 export function commitChanges(root: string, path: string, message: string): ReadonlyArray<string> {
   git(root, ['add', '--all', '--', path]);
   const stagedPaths = gitLines(root, ['diff', '--cached', '--name-only']);
   if (stagedPaths.length > 0) {
-    git(root, ['commit', '--message', message]);
+    commit(root, message);
   }
   return stagedPaths;
 }
@@ -76,6 +77,13 @@ export function screenshotChangesOf(root: string, ref: string): ScreenshotChange
     changes.push({ path, status: screenshotStatuses.get(letter) ?? ScreenshotStatus.CHANGED });
   }
   return { beforeRef, changes };
+}
+
+function commit(root: string, message: string): void {
+  if (!isConventionalCommitSubject(message)) {
+    throw new Error(`${message} is not a Conventional Commit`);
+  }
+  git(root, ['commit', '--message', message]);
 }
 
 function git(root: string, parameters: ReadonlyArray<string>): void {
