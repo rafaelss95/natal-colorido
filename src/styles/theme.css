@@ -39,7 +39,7 @@
   --blob-green: #185063;
   --blob-pink: #513869;
   --book-ink: #f3eadf;
-  --book-paper-background: #24382e;
+  --book-paper-background: #202f58;
   --book-paper-shadow: 0 0 0 0.0625rem rgb(243 234 223 / 10%);
   --book-under-shade: rgb(0 0 0 / 60%);
   --bulb-glow: brightness(1.2) drop-shadow(0 0 0.3125rem #ffdc79);
@@ -51,7 +51,6 @@
   --gold: #ffd477;
   --gold-ink: #e8b54d;
   --hero-glow: #4967ab66;
-  --hero-price-ink: #ffda83;
   --hero-stars: block;
   --line: #495987;
   --moon-icon-display: none;
@@ -61,6 +60,7 @@
   --pine-dark: #131f44;
   --pine-ink: #fff0c8;
   --pine-soft: #254570;
+  --price-ink: #ffda83;
   --section-blue: #153c60;
   --section-green: #114549;
   --section-pink: #492645;
@@ -91,7 +91,6 @@
   --gold: #e8b54d;
   --gold-ink: #8a6417;
   --hero-glow: transparent;
-  --hero-price-ink: var(--cranberry-ink);
   --hero-stars: none;
   --line: #f1e4cf;
   --moon-icon-display: block;
@@ -101,7 +100,8 @@
   --pine-dark: #15362a;
   --pine-ink: #1f4a39;
   --pine-soft: #e3eee7;
-  --section-blue: color-mix(in srgb, var(--paint-light-blue) 22%, var(--background));
+  --price-ink: var(--cranberry-ink);
+  --section-blue: #dcecf8;
   --section-green: color-mix(in srgb, var(--paint-light-green) 16%, var(--background));
   --section-pink: color-mix(in srgb, var(--paint-pink) 18%, var(--background));
   --section-yellow: color-mix(in srgb, var(--paint-light-yellow) 26%, var(--background));
