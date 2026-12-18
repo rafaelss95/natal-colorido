@@ -56,3 +56,22 @@ test('only the last run of a check counts, and the merge job never waits for its
   expect(checkState([queued, second])).toBe(CheckState.RUNNING);
   expect(checkState([second, queued])).toBe(CheckState.RUNNING);
 });
+
+test('all-checks has to pass in its latest run, including one that has not started', () => {
+  const passed = {
+    conclusion: 'SUCCESS',
+    name: 'all-checks',
+    startedAt: '2026-12-18T10:00:00Z',
+    status: 'COMPLETED',
+  };
+  const queued = { conclusion: null, name: 'all-checks', startedAt: null, status: 'QUEUED' };
+  const waiting = ['a check failed or still runs', 'all-checks did not pass'];
+  expect(waitingReasons({ ...ready, contexts: [passed, queued] })).toEqual(waiting);
+  expect(waitingReasons({ ...ready, contexts: [queued, passed] })).toEqual(waiting);
+  const failed = { ...passed, conclusion: 'FAILURE', startedAt: '2026-12-18T11:00:00Z' };
+  expect(waitingReasons({ ...ready, contexts: [passed, failed] })).toEqual(waiting);
+  expect(waitingReasons({ ...ready, contexts: [failed, passed] })).toEqual(waiting);
+  const earlier = { ...failed, startedAt: '2026-12-18T09:00:00Z' };
+  expect(waitingReasons({ ...ready, contexts: [earlier, passed] })).toEqual([]);
+  expect(waitingReasons({ ...ready, contexts: [passed, earlier] })).toEqual([]);
+});

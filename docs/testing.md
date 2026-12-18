@@ -144,7 +144,7 @@ The Merge pull requests workflow merges the oldest pull request that is ready, s
 
 - It is not a draft and comes from a branch of this repository
 - It does not conflict with `main`
-- Every check on its last commit passed, `all-checks` included
+- Every check on its last commit passed. The latest run is the one that counts. A run that has not started yet is the latest, and `all-checks` has to pass in that run
 - No review comment is open
 - Its title does not start with `revert`, since a person decides on undoing a merge
 
