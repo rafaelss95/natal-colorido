@@ -19,15 +19,18 @@ test('the download icon ends on the line where the text sits', async ({ page }) 
   const gapInPixels = await page
     .getByRole('link', { name: copy.text.freeSampleButton })
     .evaluate((link) => {
-      const icon = link.querySelector<SVGPathElement>('[data-part="free-sample-icon"] path');
-      const text = link.querySelector<HTMLElement>('[data-part="free-sample-action-text"]');
+      const icon = link.querySelector<SVGPathElement>('[data-part="button-icon"] path');
+      const text = link.querySelector<HTMLElement>('[data-part="button-text"]');
       const matrix = icon?.getScreenCTM();
       if (icon == null || text == null || matrix == null) {
         throw new Error('Expected an icon beside a text');
       }
-      const { height, y } = icon.getBBox();
-      const strokeWidth = Number.parseFloat(getComputedStyle(icon).strokeWidth);
-      const iconBottom = new DOMPoint(0, y + height + strokeWidth / 2).matrixTransform(matrix).y;
+      const STROKE_SIDE_COUNT = 2;
+      const { bottom } = DOMRect.fromRect(icon.getBBox());
+      const strokeWidth = Number(getComputedStyle(icon).strokeWidth.replace('px', ''));
+      const iconBottom = new DOMPoint(0, bottom + strokeWidth / STROKE_SIDE_COUNT).matrixTransform(
+        matrix,
+      ).y;
       const baselineMark = document.createElement('span');
       baselineMark.style.display = 'inline-block';
       text.append(baselineMark);

@@ -12,6 +12,7 @@ type Props = {
 
 const { download, href, part, size = ButtonSize.REGULAR, tone } = Astro.props;
 const Element = href == null ? 'button' : 'a';
+const hasIcon = Astro.slots.has('icon');
 const elementAttributes =
   href == null ? ({ type: 'button' } as const) : { download, href };
 const sizeClasses = {
@@ -30,7 +31,18 @@ const toneClasses = {
   data-press="own"
   {...elementAttributes}
 >
-  <slot />
+  {hasIcon ? (
+    <span class="button-content">
+      <span class="button-icon" data-part="button-icon">
+        <slot name="icon" />
+      </span>
+      <span data-part="button-text">
+        <slot />
+      </span>
+    </span>
+  ) : (
+    <slot />
+  )}
 </Element>
 <style>
   .button {
@@ -49,9 +61,21 @@ const toneClasses = {
     min-height: 2.75rem;
   }
 
+  .button-content {
+    align-items: baseline;
+    display: inline-flex;
+    gap: var(--space-6);
+  }
+
   .button-danger {
     background-color: var(--cranberry);
     color: var(--paper-white);
+  }
+
+  .button-icon {
+    --icon-room-below-drawing: calc(100% / 12);
+    display: flex;
+    translate: 0 var(--icon-room-below-drawing);
   }
 
   .button-primary {

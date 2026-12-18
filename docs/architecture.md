@@ -26,7 +26,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 ## Shared components
 
-- `Button.astro` for a raised button
+- `Button.astro` for a raised button. An icon goes in its `icon` slot, and the button ends it on the line where the text sits
 - `BuyButton.astro` for the checkout button
 - `CloseButton.astro` for the close button of a dialog, an `IconButton` with the close look
 - `Dialog.astro` for the dialog shell
