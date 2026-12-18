@@ -1,4 +1,6 @@
+import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import { copy } from '#source/copy';
 import { pixelPreviewAddress } from '#tests/browser/pixel-preview';
 
 const HIGHEST_NOTICE_IN_PIXELS = 64;
@@ -24,6 +26,14 @@ test.beforeEach(async ({ page }) => {
     (route) => route.abort(),
   );
 });
+
+async function heightOf(notice: Locator): Promise<number> {
+  const box = await notice.boundingBox();
+  if (box == null) {
+    throw new Error('Missing the cookie notice');
+  }
+  return box.height;
+}
 
 for (const { address, label } of storeBuilds) {
   test(`the phone cookie notice leaves the price and a buy button on the first screen ${label}`, async ({
@@ -69,7 +79,23 @@ for (const { height, width } of phoneScreens) {
   }) => {
     await page.setViewportSize({ height, width });
     await page.goto(`${pixelPreviewAddress}/`);
-    const box = await page.locator('[data-part="cookie-banner"]').boundingBox();
-    expect(box?.height).toBeLessThanOrEqual(HIGHEST_NOTICE_IN_PIXELS);
+    const notice = page.locator('[data-part="cookie-banner"]');
+    await expect.poll(() => heightOf(notice)).toBeLessThanOrEqual(HIGHEST_NOTICE_IN_PIXELS);
   });
 }
+
+test('the phone cookie notice keeps both buttons on the screen with enlarged text', async ({
+  page,
+}) => {
+  await page.setViewportSize({ height: 664, width: 390 });
+  await page.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      document.documentElement.style.fontSize = '200%';
+    });
+  });
+  await page.goto('/');
+  for (const name of [copy.text.cookieAcceptLabel, copy.text.cookieRefuseLabel]) {
+    const button = page.getByRole('button', { name });
+    await expect(button).toBeInViewport({ ratio: 1 });
+  }
+});

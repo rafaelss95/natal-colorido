@@ -111,14 +111,21 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 
   .cookie-banner-compact .cookie-banner-actions {
     @media (--phone-screen) {
-      --button-padding: var(--space-12);
-      flex-shrink: 0;
+      --button-padding: var(--space-10);
+      flex-grow: 1;
+    }
+  }
+
+  .cookie-banner-compact .cookie-banner-copy {
+    @media (--phone-screen) {
+      flex: 99 1 8.5rem;
     }
   }
 
   .cookie-banner-compact .cookie-banner-inner {
     @media (--phone-screen) {
       align-items: center;
+      flex-wrap: wrap;
       gap: var(--space-8);
     }
   }
