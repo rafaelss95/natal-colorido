@@ -36,11 +36,11 @@ for (const { address, name } of pages) {
   }
 }
 
-test('the menu, its backdrop, and the price stay on the screen with letters twice as large', async ({
+test('the open menu and its backdrop follow the header as it grows, and the price stays on the screen, with letters twice as large', async ({
   page,
 }) => {
   await enlargeLetters(page, HUGE_LETTERS_RATIO);
-  await page.setViewportSize({ height: SCREEN_HEIGHT_IN_PIXELS, width: 360 });
+  await page.setViewportSize({ height: SCREEN_HEIGHT_IN_PIXELS, width: 700 });
   await page.goto('/');
   await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
   const header = page.locator('header');
@@ -56,15 +56,18 @@ test('the menu, its backdrop, and the price stay on the screen with letters twic
   const backdropTop = await menu.evaluate(menuBackdropTop);
   expect(menuBox?.y).toBe(headerBox?.height);
   expect(backdropTop).toBe(`${String(headerBox?.height)}px`);
-  await page.setViewportSize({ height: SCREEN_HEIGHT_IN_PIXELS, width: 700 });
+  await page.setViewportSize({ height: SCREEN_HEIGHT_IN_PIXELS, width: 360 });
   await expect(async () => {
-    const lowerHeaderBox = await header.boundingBox();
+    const grownHeaderBox = await header.boundingBox();
     const movedMenuBox = await menu.boundingBox();
-    expect(lowerHeaderBox?.height).toBeLessThan(headerBox?.height ?? 0);
-    expect(movedMenuBox?.y, 'the menu follows the header').toBe(lowerHeaderBox?.height);
+    const movedBackdropTop = await menu.evaluate(menuBackdropTop);
+    expect(grownHeaderBox?.height).toBeGreaterThan(headerBox?.height ?? 0);
+    expect(movedMenuBox?.y, 'the menu follows the header').toBe(grownHeaderBox?.height);
+    expect(movedBackdropTop, 'the backdrop follows the header').toBe(
+      `${String(grownHeaderBox?.height)}px`,
+    );
   }).toPass();
   await page.keyboard.press('Escape');
-  await page.setViewportSize({ height: SCREEN_HEIGHT_IN_PIXELS, width: 360 });
   await expect(bar).toBeInViewport({ ratio: 1 });
   const hasRoom = await bar.evaluate(({ clientWidth, scrollWidth }) => scrollWidth <= clientWidth);
   expect(hasRoom, 'the price fits the bar').toBe(true);
