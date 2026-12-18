@@ -9,7 +9,7 @@ const directQueryPattern = /^(?!not\b)(?!\(\s*not\b)/iu;
 const fadePattern = /(?:^|\s)(?:none|fade-[\w-]+)(?=$|\s)/u;
 const motionFeaturePattern = /\bprefers-reduced-motion\s*:\s*no-preference\b/iu;
 const movementPattern =
-  /^(?:all|bottom|clip-path|flex|gap|grid|height|inset|left|margin|max|min|padding|right|rotate|scale|top|transform|translate|width)\b/u;
+  /^(?:all|block-size|bottom|clip-path|column-gap|flex|gap|grid|height|inline-size|inset|left|margin|max|min|padding|right|rotate|row-gap|scale|top|transform|translate|width)\b/u;
 const movementProperties = new Set<string>(['rotate', 'scale', 'transform', 'translate']);
 const pointerStatePattern = /:(?:active|hover)\b/u;
 const transitionProperties = new Set<string>(['transition', 'transition-property']);

@@ -22,6 +22,33 @@ test('an animation or a transition that moves waits for no-preference', () => {
   ]);
 });
 
+test('a layout property waits for no-preference', () => {
+  const style = [
+    '.card { transition: clip-path 1s; }',
+    '.card { transition: grid-template-rows 1s; }',
+    '.card { transition: inset 1s; }',
+    '.card { transition: margin 1s; }',
+    '.card { transition: padding 1s; }',
+    '.card { transition: block-size 1s; }',
+    '.card { transition: column-gap 1s; }',
+    '.card { transition: inline-size 1s; }',
+    '.card { transition: row-gap 1s; }',
+    '@media (prefers-reduced-motion: no-preference) { .card { transition: grid-template-rows 1s; } }',
+    '',
+  ].join('\n');
+  expect(motionProblems(SHEET_PATH, style)).toEqual([
+    `${SHEET_PATH}:1 moves with transition outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:2 moves with transition outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:3 moves with transition outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:4 moves with transition outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:5 moves with transition outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:6 moves with transition outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:7 moves with transition outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:8 moves with transition outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:9 moves with transition outside prefers-reduced-motion: no-preference`,
+  ]);
+});
+
 test('only a no-preference media query guards movement', () => {
   const style = [
     '@media (prefers-reduced-motion: no-preference) { .card { animation: fall 2s; } }',
