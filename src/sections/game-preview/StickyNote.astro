@@ -40,12 +40,12 @@ const colorClasses = {
     height: 100%;
     position: relative;
 
-    @media (--phone-screen) {
-      padding: var(--space-24) var(--space-12) var(--space-16);
+    @media (--below-wide-screen) {
+      padding: var(--space-32) var(--space-16) var(--space-16);
     }
 
-    @media (--tablet-screen) {
-      padding: var(--space-24) var(--space-20) var(--space-20);
+    @media (--wide-screen) {
+      padding: var(--space-32) var(--space-12) var(--space-16);
     }
   }
 
@@ -85,16 +85,38 @@ const colorClasses = {
     --note-color: var(--paint-light-yellow);
   }
 
-  .sticky-note::before {
-    background-color: color-mix(in srgb, var(--paper-white) 62%, transparent);
-    box-shadow: 0 0.1rem 0.2rem rgb(0 0 0 / 12%);
+  .sticky-note::after {
+    background-image: linear-gradient(
+      color-mix(in srgb, var(--paint-gray) 30%, var(--paper-white)),
+      var(--paint-gray)
+    );
+    border-radius: var(--radius-2);
     content: '';
-    height: 1.2rem;
+    height: 0.25rem;
     left: 50%;
     position: absolute;
-    rotate: -3deg;
-    top: -0.6rem;
+    top: 0;
     translate: -50% 0;
-    width: 4rem;
+    width: 1.0625rem;
+  }
+
+  .sticky-note::before {
+    --peg-shade: color-mix(in srgb, var(--paint-beige) 45%, var(--paint-brown));
+    --peg-side: color-mix(in srgb, var(--paint-beige) 72%, var(--paint-brown));
+    background-image: linear-gradient(
+      90deg,
+      var(--peg-side) 46%,
+      var(--peg-shade) 46% 54%,
+      var(--peg-side) 54%
+    );
+    border-radius: var(--radius-2);
+    box-shadow: 0 0.15rem 0.25rem rgb(0 0 0 / 35%);
+    content: '';
+    height: 2.25rem;
+    left: 50%;
+    position: absolute;
+    top: -0.9375rem;
+    translate: -50% 0;
+    width: 0.9375rem;
   }
 </style>

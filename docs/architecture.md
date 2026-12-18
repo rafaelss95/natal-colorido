@@ -60,7 +60,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 ## Game preview parts
 
-`GamePreview.astro` holds the title and the video. `src/sections/game-preview/StickyNote.astro` draws one taped note with a point of the game, in the color that `NoteColor` names.
+`GamePreview.astro` holds the title and the video. `src/sections/game-preview/StickyNote.astro` draws one sticky note, held by a clothespin, with a point of the game, in the color that `NoteColor` names.
 
 ## Final call to action parts
 
