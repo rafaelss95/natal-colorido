@@ -138,6 +138,22 @@ Do not commit screenshots updated on another machine. They differ from the ones 
 
 The workflow pushes with the `GENERATED_FILES_TOKEN` secret, a fine-grained token of the repository owner that can write the contents of this repository, so its commit starts CI like any push of the owner. Without the secret it pushes with the token of the workflow, and GitHub holds CI on that commit until someone approves it.
 
+### Merging
+
+The Merge pull requests workflow merges the oldest pull request that is ready, so nobody presses the button. `source/merge-readiness.ts` decides. A pull request is ready when all of these hold.
+
+- It is not a draft and comes from a branch of this repository
+- It does not conflict with `main`
+- Every check on its last commit passed, `all-checks` included
+- No review comment is open
+- Its title does not start with `revert`, since a person decides on undoing a merge
+
+It merges one at a time and only while the last run of CI and of Check the live site on `main` passed, so a broken `main` stops the line. Convert a pull request to a draft to hold it.
+
+The commit keeps the title and the description of the pull request. `source/merge-message.ts` drops what the tools add to the description, such as the summary of a review bot or the signature of an agent.
+
+The workflow merges with `GENERATED_FILES_TOKEN`, so the push to `main` starts the other workflows. Without the secret it only lists what is ready.
+
 ## What each check enforces
 
 <!-- sort:automated-checks -->

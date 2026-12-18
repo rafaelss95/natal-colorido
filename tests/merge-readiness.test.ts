@@ -1,0 +1,51 @@
+import { expect, test } from 'vitest';
+import type { PullRequest } from '#source/merge-readiness';
+import { CheckState, MergeableState, checkState, waitingReasons } from '#source/merge-readiness';
+
+const ready: PullRequest = {
+  contexts: [
+    { conclusion: 'SUCCESS', name: 'all-checks', status: 'COMPLETED' },
+    { conclusion: 'NEUTRAL', name: 'Cursor Bugbot', status: 'COMPLETED' },
+    { context: 'Workers Builds', state: 'SUCCESS' },
+  ],
+  isCrossRepository: false,
+  isDraft: false,
+  mergeable: MergeableState.MERGEABLE,
+  openThreadCount: 0,
+  title: 'fix: lower the notice',
+};
+
+test('a pull request with everything passed and answered is ready', () => {
+  expect(waitingReasons(ready)).toEqual([]);
+});
+
+test('a pull request waits for each thing that is still open', () => {
+  expect(waitingReasons({ ...ready, isDraft: true })).toEqual(['it is a draft']);
+  expect(waitingReasons({ ...ready, isCrossRepository: true })).toEqual([
+    'it comes from another repository',
+  ]);
+  expect(waitingReasons({ ...ready, title: 'revert: fix: lower the notice' })).toEqual([
+    'a person decides on a revert',
+  ]);
+  expect(waitingReasons({ ...ready, mergeable: MergeableState.CONFLICTING })).toEqual([
+    'it conflicts with main',
+  ]);
+  expect(waitingReasons({ ...ready, openThreadCount: 1 })).toEqual(['a review comment is open']);
+  expect(waitingReasons({ ...ready, contexts: [] })).toEqual(['all-checks did not pass']);
+});
+
+test('one failed check fails them all and one running check keeps them running', () => {
+  const running = { conclusion: null, name: 'update', status: 'IN_PROGRESS' };
+  const failed = { conclusion: 'CANCELLED', name: 'browser', status: 'COMPLETED' };
+  expect(checkState([running, ready.contexts].flat())).toBe(CheckState.RUNNING);
+  expect(checkState([running, failed])).toBe(CheckState.FAILED);
+  expect(checkState([{ context: 'Workers Builds', state: 'PENDING' }])).toBe(CheckState.RUNNING);
+  expect(checkState([])).toBe(CheckState.PASSED);
+});
+
+test('only the last run of a check counts, and the merge job never waits for itself', () => {
+  const first = { conclusion: 'FAILURE', name: 'check', startedAt: '2026-12-18T10:00:00Z' };
+  const second = { conclusion: 'SUCCESS', name: 'check', startedAt: '2026-12-18T11:00:00Z' };
+  const merging = { conclusion: null, name: 'merge', status: 'IN_PROGRESS' };
+  expect(checkState([second, first, merging])).toBe(CheckState.PASSED);
+});
