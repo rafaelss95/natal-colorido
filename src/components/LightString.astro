@@ -38,18 +38,20 @@ const wirePath = [
     {isFirst ? (
       <g id="christmas-lights">
         <path class="light-string-wire" d={wirePath} />
-        {bulbs.map(({ colorClass, middle }) => (
-          <g>
-            <rect
-              class="light-string-socket"
-              height={4}
-              width={5}
-              x={middle - BULB_SOCKET_LEFT_OFFSET_IN_PIXELS}
-              y={12}
-            />
-            <ellipse class={colorClass} cx={middle} cy={19} rx={4} ry={6} />
-          </g>
+        {bulbs.map(({ middle }) => (
+          <rect
+            class="light-string-socket"
+            height={4}
+            width={5}
+            x={middle - BULB_SOCKET_LEFT_OFFSET_IN_PIXELS}
+            y={12}
+          />
         ))}
+        <g class="light-string-bulbs">
+          {bulbs.map(({ colorClass, middle }) => (
+            <ellipse class={colorClass} cx={middle} cy={19} rx={4} ry={6} />
+          ))}
+        </g>
       </g>
     ) : (
       <use href="#christmas-lights" />
@@ -74,10 +76,6 @@ const wirePath = [
     width: 100%;
   }
 
-  .light-string-art ellipse {
-    filter: var(--bulb-glow);
-  }
-
   .light-string-bulb-blue {
     fill: var(--paint-light-blue);
   }
@@ -92,6 +90,10 @@ const wirePath = [
 
   .light-string-bulb-yellow {
     fill: var(--paint-yellow);
+  }
+
+  .light-string-bulbs {
+    filter: var(--bulb-glow);
   }
 
   .light-string-socket {
