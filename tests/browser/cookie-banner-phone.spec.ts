@@ -84,20 +84,27 @@ for (const { height, width } of phoneScreens) {
   });
 }
 
-test('the phone cookie notice keeps both buttons on the screen with enlarged text', async ({
-  page,
-}) => {
-  await page.setViewportSize({ height: 640, width: 360 });
-  await page.addInitScript(() => {
-    document.addEventListener('DOMContentLoaded', () => {
-      document.documentElement.style.fontSize = '200%';
-    });
+const enlargements = [
+  { label: 'the whole page enlarged', selector: 'html', size: '200%' },
+  { label: 'only the letters enlarged', selector: '[data-part^="cookie-"]', size: '1.875rem' },
+] as const;
+
+for (const { label, selector, size } of enlargements) {
+  test(`the phone cookie notice fits the label of each button with ${label}`, async ({ page }) => {
+    await page.setViewportSize({ height: 640, width: 360 });
+    await page.addInitScript((rule) => {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(rule);
+      document.adoptedStyleSheets = [sheet];
+    }, `${selector} { font-size: ${size} !important; }`);
+    await page.goto('/');
+    for (const name of [copy.text.cookieAcceptLabel, copy.text.cookieRefuseLabel]) {
+      const button = page.getByRole('button', { name });
+      await expect(button).toBeInViewport({ ratio: 1 });
+      const hasRoom = await button.evaluate(
+        (element) => element.scrollWidth <= element.clientWidth,
+      );
+      expect(hasRoom, name).toBe(true);
+    }
   });
-  await page.goto('/');
-  for (const name of [copy.text.cookieAcceptLabel, copy.text.cookieRefuseLabel]) {
-    const button = page.getByRole('button', { name });
-    await expect(button).toBeInViewport({ ratio: 1 });
-    const hasRoom = await button.evaluate((element) => element.scrollWidth <= element.clientWidth);
-    expect(hasRoom, name).toBe(true);
-  }
-});
+}

@@ -55,20 +55,24 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
       </p>
     </div>
     <div class="cookie-banner-actions">
-      <Button
-        part="cookie-refuse"
-        size={ButtonSize.COMPACT}
-        tone={ButtonTone.SECONDARY}
-      >
-        {copy.text.cookieRefuseLabel}
-      </Button>
-      <Button
-        part="cookie-accept"
-        size={ButtonSize.COMPACT}
-        tone={ButtonTone.PRIMARY}
-      >
-        {copy.text.cookieAcceptLabel}
-      </Button>
+      <div class="cookie-banner-action">
+        <Button
+          part="cookie-refuse"
+          size={ButtonSize.COMPACT}
+          tone={ButtonTone.SECONDARY}
+        >
+          {copy.text.cookieRefuseLabel}
+        </Button>
+      </div>
+      <div class="cookie-banner-action">
+        <Button
+          part="cookie-accept"
+          size={ButtonSize.COMPACT}
+          tone={ButtonTone.PRIMARY}
+        >
+          {copy.text.cookieAcceptLabel}
+        </Button>
+      </div>
     </div>
   </div>
 </div>
@@ -84,10 +88,16 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     }
   }
 
-  .cookie-banner-actions {
+  .cookie-banner-action {
     display: grid;
+    flex: 1 1 0;
+    min-width: max-content;
+  }
+
+  .cookie-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--space-8);
-    grid-template-columns: repeat(auto-fit, minmax(4.75rem, 1fr));
   }
 
   .cookie-banner-compact {
