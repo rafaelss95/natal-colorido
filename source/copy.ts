@@ -125,20 +125,20 @@ export const copy = {
       'Um menino e uma menina riem juntos à mesa com desenhos de Natal e lápis de cor.',
     faqAgeQuestion: 'Qual é a faixa etária indicada?',
     faqBonusAnswer:
-      'Logo no começo do PDF, uma página traz o QR code e o link do jogo, que abre direto no navegador. Ali também está o link do PDF com os desenhos numerados para imprimir.',
+      'Uma das primeiras páginas do livro traz o QR code e o link do jogo, que abre direto no navegador. Nela você também baixa os desenhos numerados para imprimir.',
     faqBonusQuestion: 'Como acesso o pinte por número?',
     faqContentsQuestion: 'O que vem no livro?',
     faqFormatAnswer:
-      'É um PDF. Assim que o pagamento é confirmado, chega um e-mail com o acesso ao livro. Guarde esse e-mail para baixar de novo quando quiser.',
+      'Por e-mail, em PDF, assim que o pagamento é confirmado. Guarde a mensagem para baixar de novo quando quiser.',
     faqFormatQuestion: 'Como recebo o livro?',
     faqGiftAnswer: 'Sim. Depois da compra, é só enviar o PDF para quem vai ganhar o presente.',
     faqGiftQuestion: 'Posso dar de presente?',
     faqGuaranteeQuestion: 'Como funcionam a garantia e o suporte?',
-    faqPaymentTiming: '. No Pix e no cartão, o livro chega na hora.',
+    faqPaymentTiming: ', e o livro chega na hora.',
     faqPriceQuestion: 'Quanto custa e quais são as formas de pagamento?',
     faqPrintQuestion: 'Como imprimo as páginas?',
     faqScreenAnswer:
-      'Sim. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. No bônus pinte por número, o jogo abre no navegador: escolha uma cor e toque nas áreas com o mesmo número.',
+      'Sim. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. O bônus pinte por número abre no navegador: é só escolher uma cor e tocar nas áreas dela.',
     faqScreenQuestion: 'Dá para pintar no celular ou no tablet?',
     faqText: 'O Picolé responde as perguntas mais comuns.',
     faqTitle: 'Do pedido à pintura',
@@ -584,11 +584,11 @@ export function faqContentsAnswer(drawingCount: number): string {
 }
 
 export function faqGuaranteeAnswer(dayCount: number): string {
-  return `Você tem ${countedText(dayCount, 'dia', 'dias')} para pedir o dinheiro de volta, e basta um e-mail. Para pedir ajuda ou o cancelamento, escreva para`;
+  return `Você tem ${countedText(dayCount, 'dia', 'dias')} para pedir o dinheiro de volta. Nesse caso, ou se precisar de ajuda, escreva para`;
 }
 
 export function faqPayment(paymentMethods: string): string {
-  return `. Formas de pagamento: ${paymentMethods}`;
+  return `. Você paga com ${paymentMethods}`;
 }
 
 export function faqPriceUntil(lastDayNumber: number): string {
