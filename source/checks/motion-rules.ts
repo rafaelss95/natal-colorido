@@ -9,7 +9,9 @@ const directQueryPattern = /^(?!not\b)(?!\(\s*not\b)/iu;
 const fadePattern = /(?:^|\s)(?:none|fade-[\w-]+)(?=$|\s)/u;
 const motionFeaturePattern = /\bprefers-reduced-motion\s*:\s*no-preference\b/iu;
 const movementPattern =
-  /^(?:all|block-size|bottom|clip-path|column-gap|flex|gap|grid|height|inline-size|inset|left|margin|max|min|padding|right|rotate|row-gap|scale|top|transform|translate|width)\b/u;
+  /^(?:all|block-size|bottom|clip-path|flex|grid|height|inline-size|inset|left|margin|max|min|padding|right|rotate|scale|top|transform|translate|width|(?:column-|row-)?gap)(?:-|$)/u;
+const timingPattern =
+  /^(?:[-+]?[\d.]|allow-discrete|cubic-bezier|ease|linear|normal|steps?\b|var\(--(?:duration|ease|delay|reveal-delay))/u;
 const movementProperties = new Set<string>(['rotate', 'scale', 'transform', 'translate']);
 const pointerStatePattern = /:(?:active|hover)\b/u;
 const timePattern = /^(?:\d+\.?\d*|\.\d+)m?s$/iu;
@@ -57,7 +59,9 @@ function declarationProblem(filePath: string, declaration: Declaration): string 
   const isMoving =
     isMovedByPointer ||
     (/^animation(?:-name)?$/u.test(property) && items.some((item) => !fadePattern.test(item))) ||
-    (transitionProperties.has(property) && items.some((item) => transitionItemMoves(item)));
+  /^(?:all|block-size|bottom|clip-path|flex|grid|height|inline-size|inset|left|margin|max|min|padding|right|rotate|scale|top|transform|translate|width|(?:column-|row-)?gap)(?:-|$)/u;
+const timingPattern =
+  /^(?:[-+]?[\d.]|allow-discrete|cubic-bezier|ease|linear|normal|steps?\b|var\(--(?:duration|ease|delay|reveal-delay))/u;
   return isMoving && !ancestors.some((ancestor) => isMotionGuard(ancestor))
     ? `moves with ${property} outside ${MOTION_QUERY}`
     : null;
@@ -82,7 +86,14 @@ function transitionItemMoves(item: string): boolean {
 
 function isMotionAlternative(alternative: string): boolean {
   const query = alternative.trim();
-  return directQueryPattern.test(query) && motionFeaturePattern.test(query);
+  return (
+    directQueryPattern.test(query) && !/\bor\b/iu.test(query) && motionFeaturePattern.test(query)
+  );
+}
+
+function isMovingTransition(item: string): boolean {
+  const property = list.space(item).find((part) => !timingPattern.test(part)) ?? 'all';
+  return movementPattern.test(property);
 }
 
 function isMotionGuard(ancestor: string): boolean {

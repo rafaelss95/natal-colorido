@@ -81,6 +81,7 @@ test('only a no-preference media query guards movement', () => {
     '@media not (prefers-reduced-motion: no-preference) { .card { animation: fall 2s; } }',
     '@media (not (prefers-reduced-motion: no-preference)) { .card { animation: fall 2s; } }',
     '@media (prefers-reduced-motion: no-preference), (min-width: 1px) { .card { animation: fall 2s; } }',
+    '@media (prefers-reduced-motion: no-preference) or (hover: hover) { .card { animation: fall 2s; } }',
     '',
   ].join('\n');
   expect(motionProblems(SHEET_PATH, style)).toEqual([
@@ -90,6 +91,24 @@ test('only a no-preference media query guards movement', () => {
     `${SHEET_PATH}:6 moves with animation outside prefers-reduced-motion: no-preference`,
     `${SHEET_PATH}:7 moves with animation outside prefers-reduced-motion: no-preference`,
     `${SHEET_PATH}:8 moves with animation outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:9 moves with animation outside prefers-reduced-motion: no-preference`,
+  ]);
+});
+
+test('a transition names what moves anywhere in the list, and moves everything without a name', () => {
+  const transitions = [
+    '200ms ease-in transform',
+    '200ms',
+    'row-gap 1s',
+    'var(--duration-150) var(--ease-out) color',
+    '0.2s cubic-bezier(0, 0, 1, 1) opacity, color 1s',
+    'none',
+  ];
+  const style = transitions.map((value) => `.card { transition: ${value}; }`).join('\n');
+  expect(motionProblems(SHEET_PATH, `${style}\n`)).toEqual([
+    `${SHEET_PATH}:1 moves with transition outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:2 moves with transition outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:3 moves with transition outside prefers-reduced-motion: no-preference`,
   ]);
 });
 
