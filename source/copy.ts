@@ -13,7 +13,7 @@ export const copy = {
       'Crispim, Rubi, Algodão e a turma toda com nome, como o ursinho Mel e o pinguim Picolé.',
     benefitCastTitle: 'Uma turma com nome',
     benefitPauseText:
-      'Em vez de rolar a tela, a criança escolhe um desenho, pinta e termina. Vale no papel e no jogo.',
+      'Em vez de rolar a tela, seu filho escolhe, pinta e termina. Vale no papel e no jogo.',
     benefitPauseTitle: 'Uma pausa nos vídeos',
     benefitTableText:
       'Uma página por vez, com lápis na mão e a família por perto, nas férias ou na véspera.',
