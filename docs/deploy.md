@@ -8,15 +8,21 @@ A push to any other branch runs `npx wrangler preview`, which creates a Preview 
 
 After a build, `npx wrangler deploy --dry-run` checks the configuration without publishing.
 
-Links shared on WhatsApp, Instagram, and other apps show `public/share-image.jpg`, a 1200 by 630 capture of the hero without the header, price, and buttons. `npm run capture:share-image` takes it from `dist`, and CI asks for a new one when the hero changes. Apps keep the old preview of a link for a while, and the [Sharing Debugger](https://developers.facebook.com/tools/debug/) of Meta reads the page again. The share tags need absolute URLs, so `astro.config.ts` picks the address at build time with `source/site-url.ts`: the production domain `natalcolorido.com.br` on `main` and locally, and the branch Preview address on other branches, read from `WORKERS_CI_BRANCH`. `source/site-address.ts` holds the domain and the `workers.dev` host.
+## Addresses and previews of a link
 
-Every page names its production address in a canonical link, so search engines treat the Previews as copies. `wrangler.jsonc` turns off the `workers.dev` address of the production Worker, so the site answers only on its domain, and keeps `preview_urls` on, so the Previews still get their `workers.dev` addresses, which Cloudflare serves with `X-Robots-Tag: noindex`. `src/pages/sitemap.xml.ts` lists the pages at the production address, and `src/pages/robots.txt.ts` points to it. The robots rules let search engines in only when the build serves the production address, so Previews stay out of search results.
+Links shared on WhatsApp, Instagram, and other apps show `public/share-image.jpg`, a 1200 by 630 capture of the hero without the header, price, and buttons. `npm run capture:share-image` takes it from `dist`, and CI asks for a new one when the hero changes. Apps keep the old preview of a link for a while, and the [Sharing Debugger](https://developers.facebook.com/tools/debug/) of Meta reads the page again.
+
+The share tags need absolute URLs, so `astro.config.ts` picks the address at build time with `source/site-url.ts`. It is the production domain `natalcolorido.com.br` on `main` and locally, and the branch Preview address on other branches, read from `WORKERS_CI_BRANCH`. `source/site-address.ts` holds the domain and the `workers.dev` host.
+
+Every page names its production address in a canonical link, so search engines treat the Previews as copies. `wrangler.jsonc` turns off the `workers.dev` address of the production Worker, so the site answers only on its domain. It keeps `preview_urls` on, so the Previews still get their `workers.dev` addresses, which Cloudflare serves with `X-Robots-Tag: noindex`.
+
+`src/pages/sitemap.xml.ts` lists the pages at the production address, and `src/pages/robots.txt.ts` points to it. The robots rules let search engines in only when the build serves the production address, so Previews stay out of search results.
 
 The home page also carries product data for search engines, built by `source/structured-data.ts`: the name, description, share image, price in reais, and the 7 day return window. During the Christmas offer the price is the offer price and it says the price holds until December 24, so a search engine drops it on its own if no deploy runs after that day.
 
-Every page carries a content security policy that Astro writes into a `meta` tag. It lets the page load files only from the site itself, plus the Cloudflare Web Analytics and PostHog hosts listed in `source/content-security.ts`. Astro adds a hash for each bundled script and style.
+## Security headers
 
-The Meta pixel stays off unless the build environment sets `META_PIXEL_ENABLED` to `on`. The pixel id is read from `META_PIXEL_ID` at build time and is never stored in the repository. With the switch off, the policy does not allow the Meta hosts, the store sends no events, and the privacy page hides the ad topic. With the switch on, the policy allows `https://connect.facebook.net` for the pixel script and `https://www.facebook.com` for its image, its connection, its event form, and its hidden frame. Store pages send their events, listed in `docs/conversion.md`, on load unless the visitor has refused the cookie banner. Refusing the banner stops later events on that page and keeps the pixel from loading on the next visit. Visit measurement does not use cookies and keeps running. The purchase is still reported by the checkout. The privacy page names each tool by what it does, not by company. Set both variables in the Cloudflare build environment, outside the repository, before turning the switch on.
+Every page carries a content security policy that Astro writes into a `meta` tag. It lets the page load files only from the site itself, plus the Cloudflare Web Analytics and PostHog hosts listed in `source/content-security.ts`. Astro adds a hash for each bundled script and style.
 
 An inline script that has to run before the page paints lives in `source/inline-scripts.ts`, and `StoreLayout.astro` registers its hash, so a script written straight into the markup is blocked. A new outside service has to be added to `source/content-security.ts` first.
 
@@ -24,7 +30,26 @@ An inline script that has to run before the page paints lives in `source/inline-
 
 It also lets browsers keep every file under `/_astro/` for a year without asking again, since Astro puts a hash of the content in those names, so a changed file gets a new name. Cloudflare sends `max-age=0, must-revalidate` by default, which makes a returning visitor check every script, style sheet, image, and font again.
 
+## Ad pixel
+
+The Meta pixel stays off unless the build environment sets `META_PIXEL_ENABLED` to `on`. The pixel id is read from `META_PIXEL_ID` at build time and is never stored in the repository. Set both variables in the Cloudflare build environment, outside the repository, before turning the switch on.
+
+With the switch off, the content security policy does not allow the Meta hosts, the store sends no events, and the privacy page hides the ad topic.
+
+With the switch on, the policy allows two hosts.
+
+- `https://connect.facebook.net` for the pixel script
+- `https://www.facebook.com` for its image, its connection, its event form, and its hidden frame
+
+Store pages then send their events on load unless the visitor has refused the cookie notice. [Conversion](conversion.md) lists the events and what a refusal stops.
+
+The visit measurement uses no cookies and keeps running either way, and the checkout still reports the purchase. The privacy page names each tool by what it does, not by company.
+
+## Domain
+
 Before the first deploy to `main`, the domain has to serve the Worker. In the Cloudflare dashboard, add `natalcolorido.com.br` as a zone, open the Worker, and add the domain under Domains and Routes. Then add a proxied DNS record for `www`, since a redirect rule only runs on a name that resolves, and redirect `www.natalcolorido.com.br` to the apex with a redirect rule. Turn on Always Use HTTPS under SSL/TLS, Edge Certificates, so a visit over plain `http` moves to `https` instead of loading the page unencrypted.
+
+## Game page
 
 The game page under `/jogo/` stays out of search results three ways: it is missing from the sitemap, its layout carries a `noindex, nofollow` robots tag, and `public/_headers` sends `X-Robots-Tag: noindex, nofollow` for every file under `/jogo/`, including the numbered PDF. It loads only the Cloudflare Web Analytics beacon.
 
