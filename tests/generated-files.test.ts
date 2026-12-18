@@ -115,3 +115,13 @@ test('the delivered digests are saved sorted, one file per line', () => {
   );
   expect(text).toBe('{\n  "book/out/a.pdf": "one",\n  "book/out/b.pdf": "two"\n}\n');
 });
+
+test('the four files for the checkout platform have a saved digest', () => {
+  const text = readFileSync(join(repositoryRoot(), 'book', 'delivered-files.json'), 'utf8');
+  expect(Object.keys(JSON.parse(text) as Record<string, string>)).toEqual([
+    'book/out/correio-do-crispim-cartao.png',
+    'book/out/correio-do-crispim.pdf',
+    'book/out/natal-colorido.pdf',
+    'book/out/pinte-por-numero.pdf',
+  ]);
+});
