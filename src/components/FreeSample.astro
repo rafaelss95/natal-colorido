@@ -14,7 +14,7 @@ import { FREE_SAMPLE_PATH } from '#source/free-sample';
       alt=""
       class="free-sample-crispim"
       loading="lazy"
-      sizes="(min-width: 40rem) 7.5rem, 5rem"
+      sizes="(min-width: 40rem) 7.5rem, 4.5rem"
       src={crispimWithGift}
       widths={[120, 240, crispimWithGift.width]}
     />
@@ -26,27 +26,54 @@ import { FREE_SAMPLE_PATH } from '#source/free-sample';
       </div>
     </SpeechBubble>
   </div>
-  <Button href={FREE_SAMPLE_PATH} icon={DownloadIcon} tone={ButtonTone.PRIMARY}>
-    {copy.text.freeSampleButton}
-  </Button>
+  <div class="free-sample-action">
+    <Button
+      href={FREE_SAMPLE_PATH}
+      icon={DownloadIcon}
+      tone={ButtonTone.PRIMARY}
+    >
+      {copy.text.freeSampleButton}
+    </Button>
+  </div>
 </div>
 <style>
   .free-sample {
-    align-items: center;
     background-color: var(--card-background);
     border-radius: var(--radius-20);
     color: var(--text-soft);
     display: flex;
-    flex-wrap: wrap;
     gap: var(--space-20);
-    justify-content: space-evenly;
+
+    @media (--below-laptop-screen) {
+      flex-direction: column;
+    }
+
+    @media (--laptop-screen) {
+      align-items: center;
+      justify-content: space-evenly;
+    }
 
     @media (--phone-screen) {
+      --crispim-gap: var(--space-8);
+      --crispim-width: 4.5rem;
+      --speech-tail-height: 1.125rem;
       padding: var(--space-20) var(--space-12);
     }
 
     @media (--tablet-screen) {
+      --crispim-gap: var(--space-16);
+      --crispim-width: 7.5rem;
+      --speech-tail-height: 1.5rem;
       padding: var(--space-24);
+    }
+  }
+
+  .free-sample-action {
+    display: grid;
+    flex-shrink: 0;
+
+    @media (--below-laptop-screen) {
+      padding-left: calc(var(--crispim-width) + var(--crispim-gap));
     }
   }
 
@@ -67,18 +94,6 @@ import { FREE_SAMPLE_PATH } from '#source/free-sample';
     display: grid;
     gap: var(--crispim-gap);
     grid-template-columns: auto minmax(0, 1fr);
-
-    @media (--phone-screen) {
-      --crispim-gap: var(--space-8);
-      --crispim-width: 5rem;
-      --speech-tail-height: 1.125rem;
-    }
-
-    @media (--tablet-screen) {
-      --crispim-gap: var(--space-16);
-      --crispim-width: 7.5rem;
-      --speech-tail-height: 1.5rem;
-    }
   }
 
   .free-sample-label {

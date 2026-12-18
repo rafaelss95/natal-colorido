@@ -21,11 +21,12 @@ const slopeClasses = {
 </div>
 <style>
   .section-edge {
-    bottom: 100%;
+    --lights-room: 2rem;
+    bottom: calc(100% - var(--lights-room));
     container-type: inline-size;
-    height: var(--section-edge-rise);
+    height: calc(var(--section-edge-rise) + var(--lights-room) * 2);
     left: 0;
-    overflow-x: clip;
+    overflow: clip;
     pointer-events: none;
     position: absolute;
     right: 0;
@@ -58,7 +59,7 @@ const slopeClasses = {
   .section-edge::before {
     background-color: var(--section-background);
     content: '';
-    inset: 0;
+    inset: var(--lights-room) 0;
     position: absolute;
   }
 </style>
