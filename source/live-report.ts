@@ -1,4 +1,5 @@
 import { commandLines, commandText, isCommandSuccessful, runCommand } from '#source/shell';
+import { undoBranchName } from '#source/undo-branch';
 
 const DEPLOY_CHECK_PREFIX = 'Workers Builds';
 const ISSUE_TITLE = 'The live site needs attention';
@@ -8,6 +9,18 @@ const PAUSE_IN_SECONDS = 10;
 export function closeLiveIssue(root: string): void {
   for (const number of liveIssueNumbers(root)) {
     gh(root, ['issue', 'close', number, '--comment', 'The site and the checkout are right again.']);
+  }
+}
+
+export function closeUndo(root: string): void {
+  const branch = undoBranchName(lastCommit(root));
+  const numbers = commandLines({
+    parameters: ['pr', 'list', `--head=${branch}`, '--json=number', '--jq=.[].number'],
+    program: 'gh',
+    root,
+  });
+  for (const number of numbers) {
+    gh(root, ['pr', 'close', number, '--comment', 'The site works again.', '--delete-branch']);
   }
 }
 
@@ -29,7 +42,7 @@ export function isDeployed(root: string): boolean {
 
 export function undoLastMerge(root: string, body: string): void {
   const commit = lastCommit(root);
-  const branch = `revert/${commit}`;
+  const branch = undoBranchName(commit);
   const isOpen = isGitSuccessful(root, ['ls-remote', '--exit-code', 'origin', branch]);
   const [mainReference = ''] = commandLines({
     parameters: ['ls-remote', 'origin', 'refs/heads/main'],

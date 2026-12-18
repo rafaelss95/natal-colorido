@@ -1,6 +1,7 @@
 import type { LiveAnswer, LiveProblem } from '#source/live-site';
 import {
   closeLiveIssue,
+  closeUndo,
   hasDeployEnded,
   isDeployed,
   openLiveIssue,
@@ -59,7 +60,9 @@ if (isReporting && problems.length === 0) {
 } else if (isReporting) {
   openLiveIssue(root, problemList(problems));
 }
-if (isWorkingBeforeDeploy && hasSiteProblem(problems)) {
+if (isReporting && !hasSiteProblem(problems)) {
+  closeUndo(root);
+} else if (isWorkingBeforeDeploy) {
   undoLastMerge(root, problemList(problems));
 }
 process.exitCode = problems.length === 0 ? 0 : 1;

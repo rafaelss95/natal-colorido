@@ -1,4 +1,5 @@
 import { isConventionalCommitSubject } from '#source/checks/commit-type';
+import { undoBranchName } from '#source/undo-branch';
 
 export enum CheckState {
   FAILED = 'failed',
@@ -39,9 +40,21 @@ export function requiredRun(runs: ReadonlyArray<CheckContext>, workflowName: str
   return run;
 }
 
-export function waitingReasons(pullRequest: PullRequest): ReadonlyArray<string> {
-  const { contexts, hasUnreadPage, isCrossRepository, isDraft, mergeable, openThreadCount, title } =
-    pullRequest;
+export function waitingReasons(
+  pullRequest: PullRequest,
+  { ciState, commit, liveSiteState }: MainBranch,
+): ReadonlyArray<string> {
+  const {
+    contexts,
+    hasUnreadPage,
+    headRefName,
+    isCrossRepository,
+    isDraft,
+    mergeable,
+    openThreadCount,
+    title,
+  } = pullRequest;
+  const isUndo = headRefName === undoBranchName(commit);
   const hasPassedAllChecks = latestContexts(contexts).some(
     ({ conclusion, name }) => name === ALL_CHECKS_NAME && conclusion === 'SUCCESS',
   );
@@ -52,12 +65,27 @@ export function waitingReasons(pullRequest: PullRequest): ReadonlyArray<string> 
       isWaiting: !isConventionalCommitSubject(title),
       text: 'its title is not a Conventional Commit',
     },
-    { isWaiting: title.startsWith(REVERT_TITLE_PREFIX), text: 'a person decides on a revert' },
+    {
+      isWaiting: !isUndo && title.startsWith(REVERT_TITLE_PREFIX),
+      text: 'a person decides on a revert',
+    },
+    {
+      isWaiting: isUndo && liveSiteState !== CheckState.FAILED,
+      text: 'the live site did not fail, so there is nothing to undo',
+    },
+    {
+      isWaiting: !isUndo && ciState !== CheckState.PASSED,
+      text: `the CI of main ${stateText(ciState)}`,
+    },
+    {
+      isWaiting: !isUndo && liveSiteState !== CheckState.PASSED,
+      text: `the check of the live site ${stateText(liveSiteState)}`,
+    },
     { isWaiting: mergeable !== MERGEABLE_STATE_NAME, text: 'it conflicts with main' },
     { isWaiting: checkState(contexts) !== CheckState.PASSED, text: 'a check failed or still runs' },
     { isWaiting: !hasPassedAllChecks, text: `${ALL_CHECKS_NAME} did not pass` },
     { isWaiting: hasUnreadPage, text: 'it has more checks or comments than one page' },
-    { isWaiting: openThreadCount > 0, text: 'a review comment is open' },
+    { isWaiting: !isUndo && openThreadCount > 0, text: 'a review comment is open' },
   ];
   return reasons.flatMap(({ isWaiting, text }) => (isWaiting ? [text] : []));
 }
@@ -73,6 +101,10 @@ function latestContexts(contexts: ReadonlyArray<CheckContext>): ReadonlyArray<Ch
     latest.set(name, context);
   }
   return [...latest.values()];
+}
+
+function stateText(state: CheckState): string {
+  return state === CheckState.RUNNING ? 'still runs' : state;
 }
 
 function startOf({ startedAt, status }: CheckContext): string {
@@ -91,9 +123,12 @@ export type CheckContext = {
   status?: string;
 };
 
+export type MainBranch = { ciState: CheckState; commit: string; liveSiteState: CheckState };
+
 export type PullRequest = {
   contexts: ReadonlyArray<CheckContext>;
   hasUnreadPage: boolean;
+  headRefName: string;
   isCrossRepository: boolean;
   isDraft: boolean;
   mergeable: string;

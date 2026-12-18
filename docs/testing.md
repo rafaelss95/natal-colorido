@@ -154,9 +154,11 @@ The Merge pull requests workflow merges the oldest pull request that is ready, s
 - It does not conflict with `main`
 - Every check on its last commit passed. The latest run is the one that counts. A run that has not started yet is the latest, and `all-checks` has to pass in that run
 - No review comment is open, and it has no more checks or review comments than one page
-- Its title is a Conventional Commit and does not start with `revert`, since a person decides on undoing a merge
+- Its title is a Conventional Commit and does not start with `revert`, since a person decides on undoing an older merge
 
 It merges one at a time and only while CI and Check the live site passed for the current commit of `main`. A missing run counts as still running, so a broken `main` stops the line. Convert a pull request to a draft to hold it.
+
+The pull request that Check the live site opens to undo the last merge is the exception, since it exists to fix a broken `main`. It merges only while the last check of the live site failed for the current commit of `main`. It needs every check to pass like the others, and it does not wait for review comments, since it only brings back a version that was already live.
 
 The workflow always runs the script of `main`, so a branch cannot change the code that holds the token.
 
