@@ -49,7 +49,7 @@ async function lastingProblems(attemptNumber = 1): Promise<ReadonlyArray<LivePro
 
 const isWorkingBeforeDeploy =
   isAfterMerge && !isDeployed(root) && !hasSiteProblem(await problemsNow());
-const deployProblems = isAfterMerge && !hasDeployEnded(root) ? [slowDeployProblem] : [];
+const deployProblems = isReporting && !hasDeployEnded(root) ? [slowDeployProblem] : [];
 const problems = [deployProblems, await lastingProblems()].flat();
 for (const { text } of problems) {
   process.stdout.write(`${text}\n`);
