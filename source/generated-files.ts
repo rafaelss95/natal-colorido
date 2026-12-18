@@ -2,7 +2,14 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import type { FileIdentity } from '#source/file-identities';
 import { usedCopyText } from '#source/copy-usage';
+import {
+  baseFileIdentities,
+  currentFileIdentities,
+  gitText,
+  repositoryPaths,
+} from '#source/file-identities';
 import { freeSample } from '#source/free-sample';
 import { NUMBERED_BOOK_PATH } from '#source/game-drawings';
 import { importedFiles } from '#source/import-graph';
@@ -27,6 +34,7 @@ const excludedInputPrefixes = [
   'source/checkout-link.ts',
   'source/checks/',
   'source/copy-usage.ts',
+  'source/file-identities.ts',
   'source/generated-files.ts',
   'source/import-graph.ts',
   'source/stylelint/',
@@ -327,39 +335,6 @@ function entryPaths(output: GeneratedOutput): ReadonlyArray<string> {
   }
 }
 
-function baseFileIdentities(root: string, baseRef: string): ReadonlyMap<string, string> {
-  const identities = new Map<string, string>();
-  const listing = gitText(root, ['ls-tree', '-r', '--full-tree', baseRef]);
-  if (listing == null) {
-    return identities;
-  }
-  for (const line of listing.split('\n')) {
-    const [details = '', path] = line.split('\t');
-    const identity = details.slice(details.lastIndexOf(' ') + 1);
-    if (path == null) {
-      continue;
-    }
-    identities.set(path, identity);
-  }
-  return identities;
-}
-
-function currentFileIdentities(
-  root: string,
-  paths: ReadonlyArray<string>,
-): ReadonlyMap<string, string> {
-  const existingPaths = paths.filter((path) => existsSync(join(root, path)));
-  if (existingPaths.length === 0) {
-    return new Map();
-  }
-  const identities = execFileSync('git', ['hash-object', '--stdin-paths'], {
-    cwd: root,
-    encoding: 'utf8',
-    input: existingPaths.join('\n'),
-  }).split('\n');
-  return new Map(existingPaths.map((path, index) => [path, identities[index] ?? '']));
-}
-
 function fingerprintPaths(
   root: string,
   output: GeneratedOutput,
@@ -368,14 +343,6 @@ function fingerprintPaths(
   const paths = [...new Set([repositoryPaths(root), extraPaths].flat())];
   const importedPaths = importedFiles(root, entryPaths(output));
   return [inputPaths(output, paths, importedPaths), outputPaths(output, paths)].flat().toSorted();
-}
-
-function gitText(root: string, gitArguments: ReadonlyArray<string>): string | null {
-  try {
-    return execFileSync('git', gitArguments, { cwd: root, encoding: 'utf8' });
-  } catch {
-    return null;
-  }
 }
 
 function usedCopyIdentity(root: string, output: GeneratedOutput, copyText: string): string {
@@ -393,13 +360,3 @@ function usedCopyIdentity(root: string, output: GeneratedOutput, copyText: strin
     .update(usedCopyText(copyText, consumerTexts.join('\n')))
     .digest('hex');
 }
-
-function repositoryPaths(root: string): ReadonlyArray<string> {
-  const output = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], {
-    cwd: root,
-    encoding: 'utf8',
-  });
-  return output.split('\n').filter((path) => path.length > 0 && existsSync(join(root, path)));
-}
-
-export type FileIdentity = { identity: string; path: string };

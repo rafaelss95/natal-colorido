@@ -118,11 +118,21 @@ The mobile menu is a native popover, so the browser handles closing it with Esca
 The game scripts split by concern.
 
 - `game-canvas.ts` paints regions
+- `game-celebration.ts` opens the dialog of a finished drawing
+- `game-coach.ts` writes the hint and the short messages above the drawing
+- `game-colors.ts` reads the color of a number or a swatch
 - `game-drawings.ts` runs the drawing list
-- `game-effects.ts` holds the celebrations
-- `game-painting.ts` runs a drawing
+- `game-effects.ts` holds the confetti and the ripple
+- `game-fullscreen.ts` runs the fullscreen button
+- `game-labels.ts` places the numbers over the drawing
+- `game-painting-state.ts` holds the open drawing, the mode, and the selected color
+- `game-painting.ts` opens a drawing and answers each tap
+- `game-progress.ts` saves what was painted and its small picture
+- `game-regions.ts` answers which parts are open, done, or near a tap
+- `game-sheet.ts` draws the painted sheet and the colored version under it
 - `game-storage.ts` saves progress
 - `game-swatch-tooltip.ts` names a color under the mouse when its name is not on screen
+- `game-swatches.ts` fills the palettes
 - `game-view.ts` handles zoom and gestures
 
 The drawing always sits in a card with the toolbar attached to it. `game-view.ts` places the card from the fitted size of the drawing. The rest follows the screen.
