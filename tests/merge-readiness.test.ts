@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { PullRequest } from '#source/merge-readiness';
-import { CheckState, checkState, waitingReasons } from '#source/merge-readiness';
+import { CheckState, checkState, requiredRun, waitingReasons } from '#source/merge-readiness';
 
 const ready: PullRequest = {
   contexts: [
@@ -15,6 +15,15 @@ const ready: PullRequest = {
   openThreadCount: 0,
   title: 'fix: lower the notice',
 };
+
+test('a missing run counts as still running', () => {
+  const passed = { conclusion: 'SUCCESS', name: 'CI', status: 'COMPLETED' };
+  expect(checkState([requiredRun([], 'CI')])).toBe(CheckState.RUNNING);
+  expect(checkState([requiredRun([passed], 'CI')])).toBe(CheckState.PASSED);
+  expect(checkState([requiredRun([{ ...passed, conclusion: 'FAILURE' }], 'CI')])).toBe(
+    CheckState.FAILED,
+  );
+});
 
 test('a pull request with everything passed and answered is ready', () => {
   expect(waitingReasons(ready)).toEqual([]);

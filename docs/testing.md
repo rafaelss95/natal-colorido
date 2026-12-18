@@ -148,7 +148,7 @@ The Merge pull requests workflow merges the oldest pull request that is ready, s
 - No review comment is open
 - Its title does not start with `revert`, since a person decides on undoing a merge
 
-It merges one at a time and only while the last run of CI and of Check the live site on `main` passed, so a broken `main` stops the line. Convert a pull request to a draft to hold it.
+It merges one at a time and only while CI and Check the live site passed for the current commit of `main`. A missing run counts as still running, so a broken `main` stops the line. Convert a pull request to a draft to hold it.
 
 The workflow on `main` is the one that runs. A schedule starts it, a manual run starts it from `main`, and it also starts after CI, Check the live site, or Update generated files finishes. The job checks out `main` before it installs or merges, so the script that holds the token is the one on `main`. A comment on a review runs the workflow of the pull request, so this workflow does not listen for that comment. A branch that adds the listener can read `GENERATED_FILES_TOKEN` when that run starts, because a repository secret is available to a pull request from this repository. `source/checks/workflow-rules.ts` fails that change, which keeps it from merging. It also fails this workflow when it listens to a pull request event or checks out another ref.
 

@@ -10,6 +10,7 @@ const MERGEABLE_STATE_NAME = 'MERGEABLE';
 const MERGE_JOB_NAME = 'merge';
 const REVERT_TITLE_PREFIX = 'revert';
 const COMPLETED_STATUS_NAME = 'COMPLETED';
+const QUEUED_STATUS_NAME = 'QUEUED';
 const passingConclusions = new Set<string>(['NEUTRAL', 'SKIPPED', 'SUCCESS']);
 
 export function checkState(contexts: ReadonlyArray<CheckContext>): CheckState {
@@ -25,6 +26,11 @@ export function checkState(contexts: ReadonlyArray<CheckContext>): CheckState {
     }
   }
   return isRunning ? CheckState.RUNNING : CheckState.PASSED;
+}
+
+export function requiredRun(runs: ReadonlyArray<CheckContext>, workflowName: string): CheckContext {
+  const [run = { name: workflowName, status: QUEUED_STATUS_NAME }] = runs;
+  return run;
 }
 
 export function waitingReasons(pullRequest: PullRequest): ReadonlyArray<string> {

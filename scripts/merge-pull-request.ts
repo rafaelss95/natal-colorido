@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import type { CheckContext, PullRequest } from '#source/merge-readiness';
 import { mergeMessage } from '#source/merge-message';
-import { CheckState, checkState, waitingReasons } from '#source/merge-readiness';
+import { CheckState, checkState, requiredRun, waitingReasons } from '#source/merge-readiness';
 
 const OPEN_PULL_REQUESTS_QUERY = `query($name: String!, $owner: String!) {
   repository(name: $name, owner: $owner) {
@@ -46,10 +46,8 @@ function mainContexts(workflowName: string): ReadonlyArray<CheckContext> {
     `--jq=${RUNS_FILTER}`,
     `--workflow=${workflowName}`,
   ]);
-  const [run = { name: workflowName, status: 'QUEUED' }] = JSON.parse(
-    text,
-  ) as ReadonlyArray<CheckContext>;
-  return [run];
+  const runs = JSON.parse(text) as ReadonlyArray<CheckContext>;
+  return [requiredRun(runs, workflowName)];
 }
 
 function merge({ body, headRefOid, number, title }: OpenPullRequest): void {
