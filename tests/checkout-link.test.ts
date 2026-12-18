@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { CHECKOUT_URL, checkoutLink } from '#source/checkout-link';
+import { CHECKOUT_URL, checkoutLink, mergedVisitSearch } from '#source/checkout-link';
 
 const EXAMPLE_CHECKOUT_URL = 'https://checkout.example/winter-book';
 
@@ -16,10 +16,33 @@ test('the campaign of the visit goes along to the checkout', () => {
   ).toBe('https://checkout.example/winter-book?src=site&utm_campaign=winter&utm_source=newsletter');
 });
 
-test('the site source cannot be replaced by the visit', () => {
-  expect(checkoutLink(`${EXAMPLE_CHECKOUT_URL}?src=old`, '?src=forum')).toBe(
+test('the site source stays when the visit has none', () => {
+  expect(checkoutLink(`${EXAMPLE_CHECKOUT_URL}?src=old`)).toBe(
     'https://checkout.example/winter-book?src=site',
   );
+});
+
+test('a visit source replaces the site source and a checkout code goes along', () => {
+  expect(
+    checkoutLink(
+      EXAMPLE_CHECKOUT_URL,
+      '?utm_source=meta&utm_medium=adset&utm_campaign=camp&utm_content=ad1&utm_term=holiday&src=ad1&sck=code',
+    ),
+  ).toBe(
+    'https://checkout.example/winter-book?src=ad1&sck=code&utm_campaign=camp&utm_content=ad1&utm_medium=adset&utm_source=meta&utm_term=holiday',
+  );
+});
+
+test('a later page keeps saved parameters and a new value replaces its saved one', () => {
+  expect(mergedVisitSearch(null, '')).toBe('');
+  expect(mergedVisitSearch('not a search', '?page=2')).toBe('');
+  expect(
+    mergedVisitSearch(
+      'utm_source=newsletter&utm_campaign=winter&src=old',
+      '?utm_source=meta&utm_medium=adset&utm_campaign=camp&utm_content=ad1&src=ad1',
+    ),
+  ).toBe('src=ad1&utm_campaign=camp&utm_content=ad1&utm_medium=adset&utm_source=meta');
+  expect(mergedVisitSearch('utm_source=meta&src=ad1', '')).toBe('src=ad1&utm_source=meta');
 });
 
 test('an ad click id goes along so the ad platform can credit the sale', () => {
