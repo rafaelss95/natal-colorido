@@ -11,9 +11,10 @@ The repository holds the whole book: the drawing sources, the routine that draws
 
 ## Commands
 
-- `npm run book` runs the drawing step, the build step, and the Correio do Crispim step in order
+- `npm run book` runs the drawing step, the free sheet, the build step, and the Correio do Crispim step in order
 - `npm run book:draw` redraws the scenes into `book/art`. It takes about a minute when the sprites have to be built, and under a second after that
 - `npm run book:build` writes the two PDFs, the game files, and the site images to `book/out` in about a minute
+- `npm run book:free-sample` prints the free sheet of Crispim, as [Free sheet](#free-sheet) explains
 - `npm run book:gift` writes the Correio do Crispim to `book/out` in a few seconds: `correio-do-crispim.pdf` and the gift card alone as `correio-do-crispim-cartao.png`
 - `npm run book:portraits` cuts the story characters out of their colored scenes, as [Character portraits](#character-portraits) explains
 - `npm run book:compare <folder>` compares the art in `book/art` with another folder pixel by pixel
@@ -34,6 +35,12 @@ An enriched page builds on a base page and can change it in two ways.
 `npm run book:portraits` cuts five characters out of `book/art` along their own outline and trims each to its own width. It writes them side by side to one sprite, `src/assets/characters/cast.webp`, with the place of each in `cast.json`. The section headings of the store show them, so each label starts right after its character.
 
 It also cuts the whole penguin, skates included, who answers the store questions. The penguin scene sets a darker ink and leaves out the igloo behind it, so the ice and the igloo do not join its outline.
+
+### Free sheet
+
+`npm run book:free-sample` prints `public/crispim.pdf`, the A4 drawing that the store gives away. It is the page of the book with one line more at its foot: the address of the site and a QR code. Both open the store, the address with a click in the PDF and the code from the paper.
+
+The link carries `utm_source=folha-gratis`, so the visits and the sales that come from the sheet can be told apart. `source/free-sample.ts` holds the link, the drawing, and the path.
 
 ### Game video
 
@@ -99,9 +106,9 @@ The full book in `book/out/natal-colorido.pdf` goes to the checkout platform, an
 
 ## Keeping generated files current
 
-Generated files are never edited by hand. `source/generated-files.ts` lists the command and the files of each output: `npm run book:draw` makes `book/art`, `npm run book:build` makes the book, the numbered book, and the game and site images, `npm run book:portraits` makes the character portraits, `npm run record:video` makes the video and its poster, and `npm run book:gift` makes the Correio do Crispim.
+Generated files are never edited by hand. `source/generated-files.ts` lists the command and the files of each output: `npm run book:draw` makes `book/art`, `npm run book:build` makes the book, the numbered book, and the game and site images, `npm run book:free-sample` makes the free sheet, `npm run book:portraits` makes the character portraits, `npm run record:video` makes the video and its poster, and `npm run book:gift` makes the Correio do Crispim.
 
-`npm run generated` makes again every output that reads a file changed since `origin/main`, and nothing else. It compares a fingerprint of the inputs and the files of each output at `origin/main` with the working tree, runs the commands in the order drawings, portraits, book, video, gift card, and runs one again when a later command changed its inputs, such as a new video poster for the book. It then lists the generated files that changed.
+`npm run generated` makes again every output that reads a file changed since `origin/main`, and nothing else. It compares a fingerprint of the inputs and the files of each output at `origin/main` with the working tree, runs the commands in the order drawings, portraits, free sheet, book, video, gift card, and runs one again when a later command changed its inputs, such as a new video poster for the book. It then lists the generated files that changed.
 
 CI runs `npm run check:generated` in its own job, which does the same and fails when a generated file comes out different from the committed one. A change that leaves every output the same passes without anything to commit. On a pull request the job compares with `main`, and on a push with the commit before it.
 

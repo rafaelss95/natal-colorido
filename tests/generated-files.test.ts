@@ -21,6 +21,7 @@ test('each output names the command that rebuilds it', () => {
   expect(Object.values(GeneratedOutput).map((output) => generatedCommand(output))).toEqual([
     'npm run book:build',
     'npm run book:draw',
+    'npm run book:free-sample',
     'npm run book:gift',
     'npm run book:portraits',
     'npm run record:video',

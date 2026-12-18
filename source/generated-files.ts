@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { usedCopyText } from '#source/copy-usage';
+import { FREE_SAMPLE_DRAWING, FREE_SAMPLE_PATH } from '#source/free-sample';
 import { NUMBERED_BOOK_PATH } from '#source/game-drawings';
 import { importedFiles } from '#source/import-graph';
 
@@ -28,6 +29,12 @@ const excludedInputPrefixes = [
   'source/import-graph.ts',
   'source/stylelint/',
   'source/worker.ts',
+] as const;
+const freeSampleEntryPaths = ['book/build/build-free-sample.ts'] as const;
+const freeSampleInputPrefixes = [
+  `book/art/${FREE_SAMPLE_DRAWING}.svg`,
+  'book/build/book.css',
+  'book/build/free-sample.css',
 ] as const;
 const giftEntryPaths = ['book/build/build-crispim-mail.ts'] as const;
 const giftInputPrefixes = [
@@ -60,6 +67,7 @@ const textInputExtensions = ['.astro', '.css', '.ts'] as const;
 export enum GeneratedOutput {
   BOOK = 'book',
   DRAWING = 'drawing',
+  FREE_SAMPLE = 'free-sample',
   GIFT = 'gift',
   PORTRAITS = 'portraits',
   VIDEO = 'video',
@@ -68,6 +76,7 @@ export enum GeneratedOutput {
 export const generationOrder = [
   GeneratedOutput.DRAWING,
   GeneratedOutput.PORTRAITS,
+  GeneratedOutput.FREE_SAMPLE,
   GeneratedOutput.BOOK,
   GeneratedOutput.VIDEO,
   GeneratedOutput.GIFT,
@@ -179,6 +188,8 @@ export function generatedCommand(output: GeneratedOutput): string {
       return 'npm run book:build';
     case GeneratedOutput.DRAWING:
       return 'npm run book:draw';
+    case GeneratedOutput.FREE_SAMPLE:
+      return 'npm run book:free-sample';
     case GeneratedOutput.GIFT:
       return 'npm run book:gift';
     case GeneratedOutput.PORTRAITS:
@@ -240,6 +251,8 @@ export function generatedFiles(output: GeneratedOutput): ReadonlyArray<string> {
       ];
     case GeneratedOutput.DRAWING:
       return ['book/art/'];
+    case GeneratedOutput.FREE_SAMPLE:
+      return [`public${FREE_SAMPLE_PATH}`];
     case GeneratedOutput.GIFT:
       return ['book/out/correio-do-crispim-cartao.png', 'book/out/correio-do-crispim.pdf'];
     case GeneratedOutput.PORTRAITS:
@@ -267,6 +280,8 @@ function inputPrefixes(output: GeneratedOutput): ReadonlyArray<string> {
       return bookInputPrefixes;
     case GeneratedOutput.DRAWING:
       return ['book/drawing/', 'book/originals/'];
+    case GeneratedOutput.FREE_SAMPLE:
+      return freeSampleInputPrefixes;
     case GeneratedOutput.GIFT:
       return giftInputPrefixes;
     case GeneratedOutput.PORTRAITS:
@@ -282,6 +297,8 @@ function entryPaths(output: GeneratedOutput): ReadonlyArray<string> {
       return bookEntryPaths;
     case GeneratedOutput.DRAWING:
       return [];
+    case GeneratedOutput.FREE_SAMPLE:
+      return freeSampleEntryPaths;
     case GeneratedOutput.GIFT:
       return giftEntryPaths;
     case GeneratedOutput.PORTRAITS:

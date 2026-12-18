@@ -3,6 +3,7 @@ import Button from '#components/Button.astro';
 import DownloadIcon from '#components/icons/DownloadIcon.astro';
 import { ButtonTone } from '#source/button-tone';
 import { copy } from '#source/copy';
+import { FREE_SAMPLE_PATH } from '#source/free-sample';
 ---
 <div class="free-sample hover-lift">
   <div class="free-sample-copy">
@@ -12,7 +13,7 @@ import { copy } from '#source/copy';
   </div>
   <Button
     downloadName="crispim.pdf"
-    href="/crispim.pdf"
+    href={FREE_SAMPLE_PATH}
     icon={DownloadIcon}
     tone={ButtonTone.PRIMARY}
   >

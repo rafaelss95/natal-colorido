@@ -27,6 +27,9 @@ function runGenerator(output: GeneratedOutput): void {
     case GeneratedOutput.DRAWING:
       runScript('book:draw', {});
       break;
+    case GeneratedOutput.FREE_SAMPLE:
+      runScript('book:free-sample', {});
+      break;
     case GeneratedOutput.GIFT:
       runScript('book:gift', {});
       break;

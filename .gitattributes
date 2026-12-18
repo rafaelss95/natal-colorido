@@ -1,7 +1,8 @@
 * text=auto eol=lf
+*.pdf binary
 book/art/** -merge linguist-generated
 book/delivered-files.json -merge linguist-generated
-public/crispim.pdf binary
+public/crispim.pdf -merge linguist-generated
 public/jogo/ks58zsgarhndfkrw/pinte-por-numero.pdf -merge linguist-generated
 public/videos/game-preview.mp4 -merge linguist-generated
 src/assets/characters/** -merge linguist-generated
