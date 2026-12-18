@@ -28,6 +28,10 @@ export function checkState(contexts: ReadonlyArray<CheckContext>): CheckState {
   return isRunning ? CheckState.RUNNING : CheckState.PASSED;
 }
 
+export function hasHiddenPage(totalCount: number | null, shownCount: number): boolean {
+  return totalCount != null && totalCount > shownCount;
+}
+
 export function requiredRun(runs: ReadonlyArray<CheckContext>, workflowName: string): CheckContext {
   const [run = { name: workflowName, status: QUEUED_STATUS_NAME }] = runs;
   return run;

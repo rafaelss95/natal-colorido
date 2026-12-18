@@ -1,7 +1,13 @@
 import { execFileSync } from 'node:child_process';
 import type { CheckContext, PullRequest } from '#source/merge-readiness';
 import { mergeMessage } from '#source/merge-message';
-import { CheckState, checkState, requiredRun, waitingReasons } from '#source/merge-readiness';
+import {
+  CheckState,
+  checkState,
+  hasHiddenPage,
+  requiredRun,
+  waitingReasons,
+} from '#source/merge-readiness';
 
 const OPEN_PULL_REQUESTS_QUERY = `query($name: String!, $owner: String!) {
   repository(name: $name, owner: $owner) {
@@ -16,9 +22,12 @@ const OPEN_PULL_REQUESTS_QUERY = `query($name: String!, $owner: String!) {
   }
 }`;
 const PULL_REQUESTS_FILTER = `[.data.repository.pullRequests.nodes[] | . + {
-  hasUnreadPage: ([.commits.nodes[0].commit.statusCheckRollup.contexts, .reviewThreads] | any(.totalCount > (.nodes | length))),
+  checkTotalCount: (.commits.nodes[0].commit.statusCheckRollup.contexts.totalCount // null),
   contexts: (.commits.nodes[0].commit.statusCheckRollup.contexts.nodes // []),
-  openThreadCount: ([.reviewThreads.nodes[] | select(.isResolved | not)] | length)
+  openThreadCount: ([.reviewThreads.nodes[] | select(.isResolved | not)] | length),
+  shownCheckCount: ((.commits.nodes[0].commit.statusCheckRollup.contexts.nodes // []) | length),
+  shownThreadCount: ((.reviewThreads.nodes // []) | length),
+  threadTotalCount: (.reviewThreads.totalCount // null)
 }]`;
 const RUNS_FILTER = `[.[] | {
   conclusion: (.conclusion | ascii_upcase), name: .workflowName, status: (.status | ascii_upcase)
@@ -74,8 +83,11 @@ const pullRequestsText = gh([
   `--raw-field=owner=${owner}`,
   `--raw-field=query=${OPEN_PULL_REQUESTS_QUERY}`,
 ]);
-const candidates = (JSON.parse(pullRequestsText) as ReadonlyArray<OpenPullRequest>).map(
-  (pullRequest) => ({ pullRequest, reasons: waitingReasons(pullRequest) }),
+const candidates = (JSON.parse(pullRequestsText) as ReadonlyArray<ListedPullRequest>).map(
+  (listed) => {
+    const pullRequest = openPullRequest(listed);
+    return { pullRequest, reasons: waitingReasons(pullRequest) };
+  },
 );
 for (const { pullRequest, reasons } of candidates) {
   const state = reasons.length === 0 ? 'is ready' : `waits: ${reasons.join(', ')}`;
@@ -89,6 +101,30 @@ if (mainState !== CheckState.PASSED) {
   merge(nextCandidate.pullRequest);
 }
 
+function openPullRequest({
+  checkTotalCount,
+  shownCheckCount,
+  shownThreadCount,
+  threadTotalCount,
+  ...pullRequest
+}: ListedPullRequest): OpenPullRequest {
+  return {
+    ...pullRequest,
+    hasUnreadPage:
+      hasHiddenPage(checkTotalCount, shownCheckCount) ||
+      hasHiddenPage(threadTotalCount, shownThreadCount),
+  };
+}
+
+type ListedPullRequest = Omit<PullRequest, 'hasUnreadPage'> & MergeInput & PageCounts;
+
 type MergeInput = { body: string; headRefOid: string; number: number };
 
 type OpenPullRequest = MergeInput & PullRequest;
+
+type PageCounts = {
+  checkTotalCount: number | null;
+  shownCheckCount: number;
+  shownThreadCount: number;
+  threadTotalCount: number | null;
+};

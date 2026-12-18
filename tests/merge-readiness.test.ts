@@ -1,6 +1,12 @@
 import { expect, test } from 'vitest';
 import type { PullRequest } from '#source/merge-readiness';
-import { CheckState, checkState, requiredRun, waitingReasons } from '#source/merge-readiness';
+import {
+  CheckState,
+  checkState,
+  hasHiddenPage,
+  requiredRun,
+  waitingReasons,
+} from '#source/merge-readiness';
 
 const ready: PullRequest = {
   contexts: [
@@ -40,9 +46,12 @@ test('a pull request waits for each thing that is still open', () => {
   expect(waitingReasons({ ...ready, mergeable: 'CONFLICTING' })).toEqual([
     'it conflicts with main',
   ]);
-  expect(waitingReasons({ ...ready, hasUnreadPage: true })).toEqual([
-    'it has more checks or comments than one page',
-  ]);
+  const shownCount = 100;
+  expect(
+    waitingReasons({ ...ready, hasUnreadPage: hasHiddenPage(shownCount + 1, shownCount) }),
+  ).toEqual(['it has more checks or comments than one page']);
+  expect(hasHiddenPage(shownCount, shownCount)).toBe(false);
+  expect(hasHiddenPage(null, 0)).toBe(false);
   expect(waitingReasons({ ...ready, openThreadCount: 1 })).toEqual(['a review comment is open']);
   expect(waitingReasons({ ...ready, contexts: [] })).toEqual(['all-checks did not pass']);
 });
