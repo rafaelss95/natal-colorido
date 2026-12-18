@@ -34,7 +34,7 @@ const checkoutLocation = CheckoutLocation.EXIT_OFFER;
           <li class="exit-offer-drawing">
             <Image
               alt=""
-              class="exit-offer-image"
+              class="exit-offer-image fill-parent"
               loading="lazy"
               quality={ART_IMAGE_QUALITY_PERCENT}
               sizes={artCardSizing.sizes}
@@ -140,11 +140,7 @@ const checkoutLocation = CheckoutLocation.EXIT_OFFER;
 
   .exit-offer-image {
     display: block;
-    height: 100%;
-    inset: 0;
     object-fit: cover;
-    position: absolute;
-    width: 100%;
   }
 
   .exit-offer-main {

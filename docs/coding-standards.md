@@ -60,7 +60,7 @@ A boolean prop only turns a state on or off, such as `isOpen`. A parent that nee
 
 A primary button comes after the secondary one: on the right when they sit side by side, and below when they stack on a phone. The markup keeps that order and the style sheet never reverses it, so the order a screen reader and the Tab key follow is the order the eye sees.
 
-Repeated UI has one component, and a page or section uses it instead of styling its own copy. A button or a link that shows only an icon is an `IconButton`, so it always has a tooltip and the same hover and press as the others.
+Repeated UI has one component, and a page or section uses it instead of styling its own copy. An icon beside a text is an `IconText`, so the icon always sits in the middle of the letters. An image or a drawing that covers its parent carries `fill-parent`. A button or a link that shows only an icon is an `IconButton`, so it always has a tooltip and the same hover and press as the others.
 
 A component keeps its own rules in its `<style>` block and imports its own behavior from `src/scripts` in a `<script>` block. Each script handles one feature. An element made at runtime is cloned from a `<template>` in the component, so the scoped styles reach it.
 

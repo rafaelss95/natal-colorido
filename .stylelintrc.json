@@ -45,6 +45,7 @@
     "selector-no-qualifying-type": [true, { "ignore": ["attribute"] }],
     "unit-allowed-list": [
       "%",
+      "cap",
       "cqh",
       "cqw",
       "deg",

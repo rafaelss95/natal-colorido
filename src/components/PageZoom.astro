@@ -61,7 +61,7 @@ const titleId = `${dialogId}-title`;
         <p class="page-zoom-loading">{copy.text.gameLoading}</p>
         <Image
           alt={title}
-          class="page-zoom-image"
+          class="fill-parent page-zoom-image"
           loading="lazy"
           quality={ART_IMAGE_QUALITY_PERCENT}
           src={line}
@@ -75,7 +75,7 @@ const titleId = `${dialogId}-title`;
           >
             <Image
               alt=""
-              class="page-zoom-image"
+              class="fill-parent page-zoom-image"
               loading="lazy"
               quality={ART_IMAGE_QUALITY_PERCENT}
               src={color}
@@ -174,11 +174,7 @@ const titleId = `${dialogId}-title`;
   }
 
   .page-zoom-image {
-    height: 100%;
-    inset: 0;
     object-fit: contain;
-    position: absolute;
-    width: 100%;
   }
 
   .page-zoom-loading {

@@ -4,7 +4,7 @@ import type { IconComponent, IconSize } from '#source/icons';
 
 type Props = { icon: IconComponent; size?: IconSize };
 ---
-<span class="icon-text">
+<span class="icon-text" data-part="icon-text">
   <span class="icon-text-icon">
     <HoverIcon {...Astro.props} />
   </span>
@@ -14,12 +14,15 @@ type Props = { icon: IconComponent; size?: IconSize };
 </span>
 <style>
   .icon-text {
-    align-items: center;
+    align-items: baseline;
     display: inline-flex;
-    gap: var(--space-6);
+    gap: var(--icon-text-gap, var(--space-6));
   }
 
   .icon-text-icon {
-    translate: 0 0.0156rem;
+    align-items: center;
+    contain: layout;
+    display: flex;
+    height: 1cap;
   }
 </style>

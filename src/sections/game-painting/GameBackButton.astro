@@ -1,54 +1,22 @@
 ---
+import IconButton from '#components/IconButton.astro';
 import ArrowLeftIcon from '#components/icons/ArrowLeftIcon.astro';
 import { copy } from '#source/copy';
+import { IconButtonVariant } from '#source/icon-button-variant';
 import { IconSize } from '#source/icons';
 ---
-<button
-  aria-label={copy.text.gameBackLabel}
-  class="game-back-button hover-press tooltip"
-  data-part="game-back"
-  data-tooltip={copy.text.gameBackLabel}
-  type="button"
->
-  <ArrowLeftIcon size={IconSize.EXTRA_LARGE} />
-  <span class="visually-hidden-on-side-layout">{copy.text.gameBackText}</span>
-</button>
+<div class="game-back-button">
+  <IconButton
+    label={copy.text.gameBackLabel}
+    part="game-back"
+    text={copy.text.gameBackText}
+    variant={IconButtonVariant.OUTLINED_WITH_TEXT}
+  >
+    <ArrowLeftIcon size={IconSize.EXTRA_LARGE} />
+  </IconButton>
+</div>
 <style>
   .game-back-button {
-    align-items: center;
-    border-radius: var(--radius-12);
-    box-shadow: 0 0 0 0.0625rem var(--line);
-    color: var(--pine-ink);
-    display: flex;
-    font-size: var(--font-size-15);
-    font-weight: 600;
-    gap: var(--space-6);
-    height: 2.5rem;
     pointer-events: auto;
-    position: relative;
-
-    @media (--phone-screen) {
-      padding-inline: var(--space-10);
-    }
-
-    @media (--tablet-screen) {
-      padding-inline: var(--space-12);
-    }
-  }
-
-  .game-back-button::after {
-    @media (--card-layout) {
-      display: none;
-    }
-
-    @media (--stacked-layout) {
-      display: none;
-    }
-  }
-
-  .game-back-button:hover:not(:active) {
-    @media (hover: hover) {
-      background-color: var(--hover-background);
-    }
   }
 </style>
