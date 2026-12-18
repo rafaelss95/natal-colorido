@@ -12,7 +12,6 @@ import { hasSiteProblem, problemList, slowDeployProblem } from '#source/live-sit
 const isReporting = process.argv.includes('--report');
 const isAfterMerge = isReporting && process.env.GITHUB_EVENT_NAME === 'push';
 const root = process.cwd();
-
 const isWorkingBeforeDeploy =
   isAfterMerge && !isDeployed(root) && !hasSiteProblem(await problemsNow());
 const deployProblems = isReporting && !hasDeployEnded(root) ? [slowDeployProblem] : [];
