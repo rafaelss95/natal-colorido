@@ -9,6 +9,11 @@ const controls = [
   { name: copy.text.themeDarkLabel, role: 'button' },
 ] as const;
 
+const thumbnailCases = [
+  { isSelected: 'false', transform: 'matrix(1, 0, 0, 1, 0, -2)' },
+  { isSelected: 'true', transform: 'none' },
+] as const;
+
 test.skip(({ isMobile }) => isMobile, 'a touch screen has no hover');
 
 async function expectTop(control: Locator, top: number): Promise<void> {
@@ -51,3 +56,15 @@ for (const { name, role } of controls) {
     await page.mouse.up();
   });
 }
+
+test('a thumbnail of the book rises on hover, and the selected one stays in place', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  for (const { isSelected, transform } of thumbnailCases) {
+    const thumbnail = page.locator(`[data-part="offer-thumb"][aria-pressed="${isSelected}"]`);
+    await thumbnail.first().hover();
+    await expect(thumbnail.first()).toHaveCSS('transform', transform);
+  }
+});

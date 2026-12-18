@@ -240,7 +240,10 @@ import { PaperCardSize } from '#source/paper-card-size';
     height: 100%;
     transform: scaleX(var(--progress-ratio, 0));
     transform-origin: left;
-    transition: transform var(--duration-600) var(--ease-out);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform var(--duration-600) var(--ease-out);
+    }
   }
 
   .game-drawings-grid:not([data-sorting]) > .game-drawings-grid-loading {

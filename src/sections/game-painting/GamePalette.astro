@@ -32,7 +32,7 @@ const freePaints = [
     <button
       aria-label={copy.text.gameEraserLabel}
       aria-pressed="false"
-      class="game-palette-swatch game-palette-swatch-eraser"
+      class="game-palette-swatch game-palette-swatch-eraser hover-raise"
       data-free="-1"
       data-part="game-free-swatch"
       type="button"
@@ -45,7 +45,7 @@ const freePaints = [
       <button
         aria-label={colorNameText(color)}
         aria-pressed={savedNumber === 0}
-        class="game-palette-swatch"
+        class="game-palette-swatch hover-raise"
         data-free={String(savedNumber)}
         data-paint={color}
         data-part="game-free-swatch"
@@ -59,7 +59,7 @@ const freePaints = [
 <template data-part="game-swatch-template">
   <button
     aria-pressed="false"
-    class="game-palette-swatch"
+    class="game-palette-swatch hover-raise"
     data-part="game-swatch"
     type="button"
   >
@@ -111,10 +111,6 @@ const freePaints = [
     flex: none;
     position: relative;
     scroll-snap-align: center;
-    transition:
-      background-color var(--duration-150) var(--ease-standard),
-      opacity var(--duration-250) var(--ease-standard),
-      transform var(--duration-150) var(--ease-standard);
 
     @media (--rail-layout) {
       padding: var(--space-4);
@@ -181,11 +177,6 @@ const freePaints = [
   .game-palette-swatch[aria-pressed='false']:hover {
     @media (--rail-layout) and (hover: hover) {
       background-color: var(--hover-background);
-      transform: translateY(-0.125rem);
-    }
-
-    @media (--stacked-layout) and (hover: hover) {
-      transform: translateY(-0.125rem);
     }
   }
 
