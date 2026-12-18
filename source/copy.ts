@@ -278,7 +278,7 @@ export const copy = {
     privacyDescription:
       'Como o Natal Colorido trata seus dados: medição de visitas sem cookies, gravação da navegação e anúncios só com o seu aceite, pagamento e entrega por uma plataforma parceira e contato por e-mail.',
     privacyDeviceText:
-      'O navegador guarda o tema que você escolheu, claro ou escuro, e se o aviso de saída já apareceu. Essas informações não saem do seu dispositivo.',
+      'O navegador guarda o tema que você escolheu, claro ou escuro, e se o aviso de saída já apareceu. Essas informações não saem do seu dispositivo. Até você fechar a aba, ele guarda também o nome da campanha que trouxe você, e esse nome vai para a plataforma de pagamento quando você clica em comprar.',
     privacyDeviceTitle: 'O que fica no seu dispositivo',
     privacyIntro:
       'Esta página explica quais dados o site do Natal Colorido usa e por quê. O site não tem cadastro nem formulário.',
