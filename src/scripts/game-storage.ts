@@ -1,26 +1,18 @@
 import type { SavedProgress } from '#source/paint-progress';
+import { savedText, saveText } from '#scripts/browser-storage';
 
 const PROGRESS_STORAGE_KEY = 'natal-colorido:jogo';
 
 export function loadProgress(): ProgressBook {
   try {
-    const text = localStorage.getItem(PROGRESS_STORAGE_KEY);
-    return text == null ? {} : (JSON.parse(text) as ProgressBook);
+    return JSON.parse(savedText(PROGRESS_STORAGE_KEY) ?? '{}') as ProgressBook;
   } catch {
     return {};
   }
 }
 
 export function saveDrawingProgress(id: string, progress: DrawingProgress): boolean {
-  try {
-    localStorage.setItem(
-      PROGRESS_STORAGE_KEY,
-      JSON.stringify({ ...loadProgress(), [id]: progress }),
-    );
-    return true;
-  } catch {
-    return false;
-  }
+  return saveText(PROGRESS_STORAGE_KEY, JSON.stringify({ ...loadProgress(), [id]: progress }));
 }
 
 export type DrawingProgress = ProgressDetails & SavedProgress;
