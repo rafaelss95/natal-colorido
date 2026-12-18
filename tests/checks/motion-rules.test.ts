@@ -102,7 +102,7 @@ test('a query that can match without no-preference is not a guard', () => {
   ];
   for (const query of queries) {
     const style = `@media ${query} { .card { animation: fall 2s; } }\n`;
-    expect(motionProblems(SHEET_PATH, style), query).toHaveLength(1);
+    expect(motionProblems(SHEET_PATH, style)).toHaveLength(1);
   }
 });
 
