@@ -94,7 +94,7 @@ const slides = [
     <button
       aria-label={viewSlide(slide.label)}
       aria-pressed={index === 0 ? 'true' : 'false'}
-      class="offer-gallery-thumb"
+      class="hover-raise offer-gallery-thumb"
       data-active={index === 0 ? '' : undefined}
       data-part="offer-thumb"
       type="button"
@@ -193,7 +193,6 @@ const slides = [
     border-radius: var(--radius-8);
     overflow: hidden;
     position: relative;
-    transition: transform var(--duration-250) var(--ease-standard);
 
     @media (--below-desktop-screen) {
       aspect-ratio: 3 / 4;
@@ -214,12 +213,6 @@ const slides = [
     pointer-events: none;
     position: absolute;
     transition: box-shadow var(--duration-250) var(--ease-standard);
-  }
-
-  .offer-gallery-thumb:hover {
-    @media (hover: hover) {
-      transform: translateY(-0.125rem);
-    }
   }
 
   .offer-gallery-thumb:hover:not([data-active])::after {
