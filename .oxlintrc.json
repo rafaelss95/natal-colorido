@@ -24,7 +24,17 @@
       "rules": { "no-magic-numbers": "off" }
     },
     { "files": ["source/stylelint/lint.ts"], "rules": { "id-denylist": "off" } },
-    { "files": ["src/**"], "rules": { "jest/require-hook": "off", "vitest/require-hook": "off" } }
+    { "files": ["src/**"], "rules": { "jest/require-hook": "off", "vitest/require-hook": "off" } },
+    {
+      "files": ["src/scripts/**"],
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          { "message": "Use browser-storage.ts", "name": "localStorage" }
+        ]
+      }
+    },
+    { "files": ["src/scripts/browser-storage.ts"], "rules": { "no-restricted-globals": "off" } }
   ],
   "plugins": ["eslint", "import", "jest", "oxc", "typescript", "unicorn", "vitest"],
   "rules": {

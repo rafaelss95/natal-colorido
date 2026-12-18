@@ -256,6 +256,7 @@ export function generatedFiles(output: GeneratedOutput): ReadonlyArray<string> {
     case GeneratedOutput.BOOK:
       return [
         'book/out/natal-colorido.pdf',
+        'book/out/pinte-por-numero.pdf',
         `public${NUMBERED_BOOK_PATH}`,
         'src/assets/game/',
         'src/assets/pages/',

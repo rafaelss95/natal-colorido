@@ -13,7 +13,7 @@ The repository holds the whole book: the drawing sources, the routine that draws
 
 - `npm run book` runs the drawing step, the free sheet, the build step, and the Correio do Crispim step in order
 - `npm run book:draw` redraws the scenes into `book/art`. It takes about a minute when the sprites have to be built, and under a second after that
-- `npm run book:build` writes the two PDFs, the game files, and the site images to `book/out` in about a minute
+- `npm run book:build` writes the PDFs, the game files, and the site images to `book/out` in about a minute
 - `npm run book:free-sample` prints the free sheet of Crispim, as [Free sheet](#free-sheet) explains
 - `npm run book:gift` writes the Correio do Crispim to `book/out` in a few seconds: `correio-do-crispim.pdf` and the gift card alone as `correio-do-crispim-cartao.png`
 - `npm run book:portraits` cuts the story characters out of their colored scenes, as [Character portraits](#character-portraits) explains
@@ -127,7 +127,7 @@ The Update generated files workflow runs on the pull request and commits the fil
 
 [Testing](testing.md#updating-the-screenshots) explains the token it pushes with.
 
-The two PDFs and the card in `book/out` go to the checkout platform and stay out of Git, so `book/delivered-files.json` keeps their digests. `npm run book:build` and `npm run book:gift` write it, so it changes only when one of those files changes, which also means the new file has to go to the checkout platform. CI fails when the job makes one of them differently from the saved digest.
+The PDFs and the card in `book/out` go to the checkout platform and stay out of Git, so `book/delivered-files.json` keeps their digests. `npm run book:build` and `npm run book:gift` write it, so it changes only when one of those files changes, which also means the new file has to go to the checkout platform. CI fails when the job makes one of them differently from the saved digest.
 
 `.gitattributes` marks every tracked generated file, `book/delivered-files.json`, and the screenshots of the browser tests with `linguist-generated`, so GitHub folds them in a diff, and with `-merge`, so Git never mixes two versions of one. A conflict on them is solved by running the command again. The check also fails when a generated file is missing from `.gitattributes`.
 
