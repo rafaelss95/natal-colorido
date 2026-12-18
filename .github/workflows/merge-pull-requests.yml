@@ -1,9 +1,6 @@
 name: Merge pull requests
 
 on:
-  push:
-    branches:
-      - ci/automatic-merge
   pull_request_review_comment:
     types:
       - created
@@ -40,4 +37,5 @@ jobs:
       - name: Merge the oldest pull request that is ready
         env:
           GH_TOKEN: ${{ github.token }}
+          MERGE_TOKEN: ${{ secrets.GENERATED_FILES_TOKEN }}
         run: npm run merge:pull-request

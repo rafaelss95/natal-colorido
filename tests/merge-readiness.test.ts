@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { PullRequest } from '#source/merge-readiness';
-import { CheckState, MergeableState, checkState, waitingReasons } from '#source/merge-readiness';
+import { CheckState, checkState, waitingReasons } from '#source/merge-readiness';
 
 const ready: PullRequest = {
   contexts: [
@@ -10,7 +10,7 @@ const ready: PullRequest = {
   ],
   isCrossRepository: false,
   isDraft: false,
-  mergeable: MergeableState.MERGEABLE,
+  mergeable: 'MERGEABLE',
   openThreadCount: 0,
   title: 'fix: lower the notice',
 };
@@ -27,7 +27,7 @@ test('a pull request waits for each thing that is still open', () => {
   expect(waitingReasons({ ...ready, title: 'revert: fix: lower the notice' })).toEqual([
     'a person decides on a revert',
   ]);
-  expect(waitingReasons({ ...ready, mergeable: MergeableState.CONFLICTING })).toEqual([
+  expect(waitingReasons({ ...ready, mergeable: 'CONFLICTING' })).toEqual([
     'it conflicts with main',
   ]);
   expect(waitingReasons({ ...ready, openThreadCount: 1 })).toEqual(['a review comment is open']);

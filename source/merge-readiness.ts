@@ -4,13 +4,8 @@ export enum CheckState {
   RUNNING = 'running',
 }
 
-export enum MergeableState {
-  CONFLICTING = 'CONFLICTING',
-  MERGEABLE = 'MERGEABLE',
-  UNKNOWN = 'UNKNOWN',
-}
-
 const ALL_CHECKS_NAME = 'all-checks';
+const MERGEABLE_STATE_NAME = 'MERGEABLE';
 const MERGE_JOB_NAME = 'merge';
 const REVERT_TITLE_PREFIX = 'revert';
 const passingConclusions = new Set<string>(['NEUTRAL', 'SKIPPED', 'SUCCESS']);
@@ -39,7 +34,7 @@ export function waitingReasons(pullRequest: PullRequest): ReadonlyArray<string> 
     { isWaiting: isDraft, text: 'it is a draft' },
     { isWaiting: isCrossRepository, text: 'it comes from another repository' },
     { isWaiting: title.startsWith(REVERT_TITLE_PREFIX), text: 'a person decides on a revert' },
-    { isWaiting: mergeable !== MergeableState.MERGEABLE, text: 'it conflicts with main' },
+    { isWaiting: mergeable !== MERGEABLE_STATE_NAME, text: 'it conflicts with main' },
     { isWaiting: checkState(contexts) !== CheckState.PASSED, text: 'a check failed or still runs' },
     { isWaiting: !hasPassedAllChecks, text: `${ALL_CHECKS_NAME} did not pass` },
     { isWaiting: openThreadCount > 0, text: 'a review comment is open' },
@@ -73,7 +68,7 @@ export type PullRequest = {
   contexts: ReadonlyArray<CheckContext>;
   isCrossRepository: boolean;
   isDraft: boolean;
-  mergeable: MergeableState;
+  mergeable: string;
   openThreadCount: number;
   title: string;
 };
