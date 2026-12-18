@@ -40,24 +40,28 @@
 
 .section-blue {
   --section-accent: var(--paint-blue);
+  --section-background: var(--section-blue);
   --section-label-background: var(--paint-light-blue);
-  background-color: var(--section-blue);
+  background-color: var(--section-background);
 }
 
 .section-green {
   --section-accent: var(--paint-green);
+  --section-background: var(--section-green);
   --section-label-background: var(--paint-light-green);
-  background-color: var(--section-green);
+  background-color: var(--section-background);
 }
 
 .section-pink {
   --section-accent: var(--paint-red);
+  --section-background: var(--section-pink);
   --section-label-background: var(--paint-pink);
-  background-color: var(--section-pink);
+  background-color: var(--section-background);
 }
 
 .section-plain {
-  background-color: var(--base-background);
+  --section-background: var(--base-background);
+  background-color: var(--section-background);
 }
 
 .section-stack {
@@ -68,8 +72,9 @@
 
 .section-yellow {
   --section-accent: var(--paint-orange);
+  --section-background: var(--section-yellow);
   --section-label-background: var(--paint-yellow);
-  background-color: var(--section-yellow);
+  background-color: var(--section-background);
 }
 
 :root {

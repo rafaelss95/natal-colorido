@@ -10,14 +10,17 @@ const slopeClasses = {
   [EdgeSlope.UPHILL]: 'section-edge-uphill',
 } satisfies Record<EdgeSlope, string>;
 ---
-<div aria-hidden="true" class:list={['section-edge', slopeClasses[slope]]}>
+<div
+  aria-hidden="true"
+  class:list={['section-edge', slopeClasses[slope]]}
+  data-part="section-edge"
+>
   <div class="section-edge-lights">
     <LightString />
   </div>
 </div>
 <style>
   .section-edge {
-    background-color: inherit;
     bottom: 100%;
     container-type: inline-size;
     height: var(--section-edge-rise);
@@ -52,7 +55,7 @@ const slopeClasses = {
   }
 
   .section-edge::before {
-    background-color: inherit;
+    background-color: var(--section-background);
     content: '';
     inset: 0;
     position: absolute;
