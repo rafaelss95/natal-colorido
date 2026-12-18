@@ -2,7 +2,11 @@
 import { bookPageImages } from '#assets/page-images';
 import PageZoom from '#components/PageZoom.astro';
 import PaperCard from '#components/PaperCard.astro';
-import { ART_IMAGE_QUALITY_PERCENT, artThumbSizing } from '#source/art-image';
+import {
+  ART_IMAGE_QUALITY_PERCENT,
+  artThumbSizing,
+  bookPageSizing,
+} from '#source/art-image';
 import { copy, includedPages, viewSlide } from '#source/copy';
 import { BookPage } from '#source/ebook';
 import { gameDrawings } from '#source/game-drawings';
@@ -69,7 +73,9 @@ const slides = [
               class="offer-gallery-art-image"
               loading="lazy"
               quality={ART_IMAGE_QUALITY_PERCENT}
+              sizes={bookPageSizing.sizes}
               src={slide.image}
+              widths={[...bookPageSizing.widths]}
             />
             <PageZoom
               line={slide.image}

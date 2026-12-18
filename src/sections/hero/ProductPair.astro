@@ -1,12 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import { bookPageImages } from '#assets/page-images';
 import gamePreviewPainted from '#assets/videos/game-preview-painted.jpg';
 import EbookCover from '#components/EbookCover.astro';
 import PointerIcon from '#components/icons/PointerIcon.astro';
 import PrinterIcon from '#components/icons/PrinterIcon.astro';
 import DeviceFrame from '#sections/hero/DeviceFrame.astro';
-import { productPairSizing } from '#source/art-image';
+import PhonePicture from '#sections/hero/PhonePicture.astro';
 import { copy, heroBookLabel } from '#source/copy';
 import { BookPage } from '#source/ebook';
 import { gameDrawings } from '#source/game-drawings';
@@ -27,13 +26,9 @@ const variantClasses = {
     {isShowcase ? (
       <EbookCover />
     ) : (
-      <Image
+      <PhonePicture
         alt={copy.text.heroBookImageLabel}
-        class="product-pair-image"
-        loading="lazy"
-        sizes={productPairSizing.sizes}
-        src={bookPageImages[BookPage.COVER]}
-        widths={[...productPairSizing.widths]}
+        image={bookPageImages[BookPage.COVER]}
       />
     )}
     <span class="product-pair-caption" data-part="product-pair-caption">
@@ -52,13 +47,9 @@ const variantClasses = {
           image={gamePreviewPainted}
         />
       ) : (
-        <Image
+        <PhonePicture
           alt={copy.text.heroGameImageLabel}
-          class="product-pair-image"
-          loading="lazy"
-          sizes={productPairSizing.sizes}
-          src={gamePreviewPainted}
-          widths={[...productPairSizing.widths]}
+          image={gamePreviewPainted}
         />
       )}
     </span>
@@ -96,16 +87,6 @@ const variantClasses = {
   .product-pair-compact .product-pair-item {
     display: flex;
     gap: var(--space-6);
-  }
-
-  .product-pair-image {
-    border-radius: var(--radius-8);
-    box-shadow:
-      0 0 0 0.0625rem var(--line),
-      0 0.5rem 1rem -0.5rem rgb(0 0 0 / 35%);
-    display: block;
-    height: auto;
-    width: 100%;
   }
 
   .product-pair-item {
