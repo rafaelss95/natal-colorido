@@ -29,6 +29,7 @@ Remove the row in the same change that turns the rule back on.
 | `no-await-in-loop`                    | Files are formatted one after another so each write finishes before the next read.                                                                                       |
 | `no-continue`                         | An early `continue` keeps a loop body flat instead of wrapping it in an `if`.                                                                                            |
 | `no-magic-numbers`                    | Drawing coordinates and pose data in `book/drawing/parts/**`, `book/drawing/scenes/**`, and `book/drawing/sprites/sheet-poses.ts` are scene data, not tunable constants. |
+| `no-restricted-globals`               | `src/scripts/browser-storage.ts` is the one script that touches `localStorage`.                                                                                          |
 | `no-ternary`                          | A short choice stays a ternary and `no-nested-ternary` stops nesting.                                                                                                    |
 | `one-var`                             | Each binding stays its own declaration.                                                                                                                                  |
 | `prefer-named-capture-group`          | A match is read with array destructuring.                                                                                                                                |
