@@ -38,37 +38,41 @@ test('the production page loads the pixel in the head, before the store it repor
   expect(html.indexOf('fbevents.js')).toBeLessThan(html.indexOf('data-part="store"'));
 });
 
-test('a first visit sends nothing until the cookies are accepted, then reports the store once', async ({
+test('a first visit reports the store while the cookie notice is still open', async ({ page }) => {
+  const pixel = await recordPixel(page);
+  await page.goto('/');
+  await expect(page.locator('[data-part="cookie-banner"]')).toBeVisible();
+  await expect
+    .poll(() => eventDetails(pixel, 'ViewContent'))
+    .toEqual({ ...productDetails, content_name: expect.any(String), value: OFFER_VALUE });
+  expect(pixel.libraryLoadCount).toBe(1);
+  expect(callsNamed(pixel, 'PageView')).toHaveLength(1);
+  await expectStoreVisit(page, pixel);
+  await page.locator('[data-part="cookie-accept"]').click();
+  await expect(page.locator('[data-part="cookie-banner"]')).toBeHidden();
+  expect(callsNamed(pixel, 'PageView')).toHaveLength(1);
+  expect(callsNamed(pixel, 'ViewContent')).toHaveLength(1);
+  expect(pixel.libraryLoadCount).toBe(1);
+});
+
+test('refusing cookies stops later events and blocks the pixel on the next load', async ({
   page,
 }) => {
   const pixel = await recordPixel(page);
   await page.goto('/');
-  await expect(page.locator('[data-part="cookie-banner"]')).toBeVisible();
-  await page.locator('[data-part="previews"]').scrollIntoViewIfNeeded();
-  expect(pixel.libraryLoadCount).toBe(0);
-  expect(pixel.calls).toEqual([]);
-  await page.locator('[data-part="cookie-accept"]').click();
-  await expect
-    .poll(() => eventDetails(pixel, 'ViewContent'))
-    .toEqual({ ...productDetails, content_name: expect.any(String), value: OFFER_VALUE });
-  await expectStoreVisit(page, pixel);
-  expect(pixel.libraryLoadCount).toBe(1);
-  expect(callsNamed(pixel, 'PageView')).toHaveLength(1);
-  expect(callsNamed(pixel, 'ViewContent')).toHaveLength(1);
-});
-
-test('a first visit that refuses the cookies never loads the pixel', async ({ page }) => {
-  const pixel = await recordPixel(page);
-  await page.goto('/');
+  await expect.poll(() => callsNamed(pixel, 'ViewContent')).toHaveLength(1);
   await page.locator('[data-part="cookie-refuse"]').click();
+  await expect(page.locator('[data-part="cookie-banner"]')).toBeHidden();
+  const counts = eventCounts(pixel);
   await page.locator('[data-part="previews"] [data-part="page-zoom"]').first().click();
   await page.keyboard.press('Escape');
   await page.locator('[data-part="offer"]').scrollIntoViewIfNeeded();
   await page.locator('[data-part="offer"] [data-part="buy-button"]').first().click();
+  expect(eventCounts(pixel)).toEqual(counts);
   await page.reload();
   await expect(page.locator('[data-part="cookie-banner"]')).toBeHidden();
-  expect(pixel.libraryLoadCount).toBe(0);
-  expect(pixel.calls).toEqual([]);
+  expect(pixel.libraryLoadCount).toBe(1);
+  expect(eventCounts(pixel)).toEqual(counts);
   expect(pixel.blockedHosts.filter((host) => host.includes('facebook'))).toEqual([]);
 });
 
@@ -141,6 +145,17 @@ function buyLocations(page: Page, hasTouch: boolean): ReadonlyArray<CheckoutLoca
     CheckoutLocation.FINAL,
   );
   return locations;
+}
+
+function eventCounts(pixel: PixelRecording): Record<string, number> {
+  return {
+    BuyButtonClick: callsNamed(pixel, 'BuyButtonClick').length,
+    OpenSample: callsNamed(pixel, 'OpenSample').length,
+    PageView: callsNamed(pixel, 'PageView').length,
+    ViewContent: callsNamed(pixel, 'ViewContent').length,
+    ViewOffer: callsNamed(pixel, 'ViewOffer').length,
+    ViewSamples: callsNamed(pixel, 'ViewSamples').length,
+  };
 }
 
 async function expectStoreVisit(page: Page, pixel: PixelRecording): Promise<void> {

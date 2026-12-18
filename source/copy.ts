@@ -55,7 +55,7 @@ export const copy = {
     colorTurquoise: 'Turquesa',
     colorYellow: 'Amarelo',
     cookieAcceptLabel: 'Aceitar',
-    cookieBannerPixelText: 'Nada disso começa antes de você aceitar.',
+    cookieBannerPixelText: 'O anúncio já é medido. Recusar interrompe.',
     cookieBannerText:
       'Tudo bem medirmos como você usa o site e de qual anúncio veio? A compra funciona igual.',
     cookieBannerTitle: 'Cookies de publicidade',
@@ -274,7 +274,7 @@ export const copy = {
     priceNoteLastDay: 'só até hoje',
     privacyBackLabel: 'Voltar para o livro',
     privacyDescription:
-      'Como o Natal Colorido trata seus dados: medição de visitas sem cookies, gravação da navegação e anúncios só com o seu aceite, pagamento e entrega por uma plataforma parceira e contato por e-mail.',
+      'Como o Natal Colorido trata seus dados: medição de visitas sem cookies, gravação da navegação com o seu aceite, anúncios até você recusar, pagamento e entrega por uma plataforma parceira e contato por e-mail.',
     privacyDeviceText:
       'O navegador guarda o tema que você escolheu, claro ou escuro, e se o aviso de saída já apareceu. Essas informações não saem do seu dispositivo.',
     privacyDeviceTitle: 'O que fica no seu dispositivo',
@@ -285,7 +285,7 @@ export const copy = {
       'Os botões de compra informam à plataforma de pagamento e entrega que a pessoa veio do site e de qual anúncio ou campanha, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam. Com seu aceite, guardamos a referência do clique no anúncio por até 30 dias. A plataforma de pagamento recebe um código aleatório. Se o pagamento for aprovado, enviamos ao serviço de anúncios a referência, o identificador do pedido, a data, o valor e a moeda.',
     privacyLinksTitle: 'Origem das vendas',
     privacyMetaText:
-      'O pixel de anúncios só carrega se você clicar em Aceitar. Se você recusar, ele não carrega. Quando carrega, registra que a pessoa abriu a loja, se viu os desenhos e a oferta, se ampliou um desenho e em qual botão de compra clicou. A compra é avisada pela plataforma de pagamento quando o pagamento é aprovado. Serve para medir anúncios e achar pessoas parecidas com quem compra. A loja não envia e-mail nem telefone para o serviço de anúncios.',
+      'O pixel de anúncios carrega ao abrir a página, a menos que você tenha clicado em Recusar. Um clique em Recusar para o pixel na hora e vale nas próximas visitas. Quando ele carrega, registra que a pessoa abriu a loja, se viu os desenhos e a oferta, se ampliou um desenho e em qual botão de compra clicou. A compra é avisada pela plataforma de pagamento quando o pagamento é aprovado. Serve para medir anúncios e achar pessoas parecidas com quem compra. A loja não envia e-mail nem telefone para o serviço de anúncios.',
     privacyMetaTitle: 'Anúncios com pixel de terceiros',
     privacyPageTitle: 'Política de privacidade | Natal Colorido',
     privacyPurchaseText:

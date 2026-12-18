@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest';
 import {
   CookieChoice,
-  COOKIE_ACCEPTED_EVENT_NAME,
   COOKIE_CHOICE_STORAGE_KEY,
+  COOKIE_REFUSED_EVENT_NAME,
 } from '#source/cookie-consent';
 import {
   isMetaPixelEnabled,
@@ -39,9 +39,14 @@ test('the page view script reads a numeric id and ignores anything else', () => 
     `fbq(${JSON.stringify(startCommand)},${JSON.stringify(SAMPLE_IDENTIFIER)})`,
   );
   expect(script).toContain(COOKIE_CHOICE_STORAGE_KEY);
-  expect(script).toContain(CookieChoice.ACCEPTED);
-  expect(script).toContain(COOKIE_ACCEPTED_EVENT_NAME);
-  expect(script).not.toContain(CookieChoice.REFUSED);
+  expect(script).toContain(CookieChoice.REFUSED);
+  expect(script).toContain(COOKIE_REFUSED_EVENT_NAME);
+  expect(script).toContain("fbq('consent', 'revoke')");
+  expect(script).toContain('fbq.queue.length = 0');
+  expect(script).not.toContain(CookieChoice.ACCEPTED);
+  const refusedCheck = `if (readChoice() === ${JSON.stringify(CookieChoice.REFUSED)}) return;`;
+  expect(script.indexOf(refusedCheck)).toBeGreaterThan(-1);
+  expect(script.indexOf(refusedCheck)).toBeLessThan(script.indexOf('\n  start();\n'));
 });
 
 test('the store events go out only after the pixel starts and carry the product', () => {
@@ -50,7 +55,9 @@ test('the store events go out only after the pixel starts and carry the product'
   expect(startIndex).toBeGreaterThan(-1);
   expect(script.indexOf('whenDocumentReady(trackStore);', startIndex)).toBeGreaterThan(startIndex);
   expect(script.match(/whenDocumentReady\(trackStore\);/gu)).toHaveLength(1);
-  expect(script).toContain('if (hasStarted) return;');
+  expect(script).toContain('if (hasStarted || isHalted) return;');
+  expect(script).toContain('if (isHalted || storeElement() == null) return;');
+  expect(script).toContain('if (isHalted) return;');
   expect(script).not.toMatch(/const \w+ = document\.querySelector\('\[data-price-phase\]'\);/u);
   for (const eventName of [
     'BuyButtonClick',

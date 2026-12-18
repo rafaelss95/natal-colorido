@@ -4,9 +4,9 @@ import { startSessionReplay } from '#scripts/session-replay';
 import { onShortcut } from '#scripts/shortcuts';
 import {
   CookieChoice,
-  COOKIE_ACCEPTED_EVENT_NAME,
   cookieChoiceFrom,
   COOKIE_CHOICE_STORAGE_KEY,
+  COOKIE_REFUSED_EVENT_NAME,
   isCookieChoiceAccepted,
 } from '#source/cookie-consent';
 import { Shortcut } from '#source/typed-shortcut';
@@ -17,12 +17,14 @@ const refuseButton = requiredElement<HTMLButtonElement>('[data-part="cookie-refu
 
 function applyChoice(choice: CookieChoice): void {
   banner.hidden = true;
-  if (!isCookieChoiceAccepted(choice)) {
-    return;
+  switch (choice) {
+    case CookieChoice.ACCEPTED:
+      startSessionReplay();
+      trackClick();
+      return;
+    case CookieChoice.REFUSED:
+      document.dispatchEvent(new Event(COOKIE_REFUSED_EVENT_NAME));
   }
-  startSessionReplay();
-  trackClick();
-  document.dispatchEvent(new Event(COOKIE_ACCEPTED_EVENT_NAME));
 }
 
 function readChoice(): CookieChoice | null {
@@ -53,10 +55,18 @@ refuseButton.addEventListener('click', () => {
 
 function syncChoice(): void {
   const choice = readChoice();
-  if (choice == null) {
-    banner.hidden = false;
-  } else if (!banner.hidden) {
-    applyChoice(choice);
+  switch (choice) {
+    case CookieChoice.ACCEPTED:
+      if (banner.hidden) {
+        return;
+      }
+      applyChoice(choice);
+      return;
+    case CookieChoice.REFUSED:
+      applyChoice(choice);
+      return;
+    case null:
+      banner.hidden = false;
   }
 }
 
