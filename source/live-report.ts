@@ -59,14 +59,14 @@ export function undoLastMerge(root: string, body: string): void {
   startChecks(root, branch);
 }
 
-export function waitForDeploy(root: string, attemptNumber = 1): void {
+export function hasDeployEnded(root: string, attemptNumber = 1): boolean {
   if (isDeployed(root)) {
-    return;
+    return true;
   } else if (attemptNumber === MAXIMUM_ATTEMPT_COUNT) {
-    throw new Error('The deploy did not finish in 10 minutes');
+    return false;
   }
   runCommand({ parameters: [String(PAUSE_IN_SECONDS)], program: 'sleep', root });
-  waitForDeploy(root, attemptNumber + 1);
+  return hasDeployEnded(root, attemptNumber + 1);
 }
 
 function gh(root: string, parameters: ReadonlyArray<string>): void {

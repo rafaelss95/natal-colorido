@@ -1,12 +1,12 @@
 import type { LiveAnswer, LiveProblem } from '#source/live-site';
 import {
   closeLiveIssue,
+  hasDeployEnded,
   isDeployed,
   openLiveIssue,
   undoLastMerge,
-  waitForDeploy,
 } from '#source/live-report';
-import { LiveProblemKind, liveProblems, problemList } from '#source/live-site';
+import { LiveProblemKind, liveProblems, problemList, slowDeployProblem } from '#source/live-site';
 import { runCommand } from '#source/shell';
 import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
@@ -49,10 +49,8 @@ async function lastingProblems(attemptNumber = 1): Promise<ReadonlyArray<LivePro
 
 const isWorkingBeforeDeploy =
   isAfterMerge && !isDeployed(root) && !hasSiteProblem(await problemsNow());
-if (isAfterMerge) {
-  waitForDeploy(root);
-}
-const problems = await lastingProblems();
+const deployProblems = isAfterMerge && !hasDeployEnded(root) ? [slowDeployProblem] : [];
+const problems = [deployProblems, await lastingProblems()].flat();
 for (const { text } of problems) {
   process.stdout.write(`${text}\n`);
 }
