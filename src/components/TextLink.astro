@@ -50,6 +50,12 @@ const { href, icon, ...attributes } = Astro.props;
     }
   }
 
+  .text-link:not(.text-link-with-icon) {
+    @media (--touch-screen) {
+      padding-block: var(--space-12);
+    }
+  }
+
   .text-link:not(:hover) {
     color: var(--pine-ink);
   }
