@@ -100,7 +100,7 @@ Hover motion comes from the shared classes in `animations.css`, and a component 
 
 A photo, drawing, cover, or video inside a card carries `hover-zoom` and scales to 1.04 inside a frame that clips it while the card is hovered. A slide that thumbnails switch, such as the book viewer of the offer, stays still, so a pointer on a thumbnail moves only that thumbnail. An icon that marks a card or a row carries `hover-tilt` and tilts while the `hover-group` around it is hovered. A surface inside a card moves with its card and does not lift on its own.
 
-Buttons, links, tabs, and thumbnails are controls, not cards. They keep their own hover color and the press spring. The motion runs only where `hover: hover` matches. With reduced motion nothing moves, and a hovered card only gains its shadow.
+Buttons, links, tabs, and thumbnails are controls, not cards. They keep their own hover color and the press spring, and one that rises on hover and sinks when pressed carries `hover-press`. It sets `--hover-rise` when it needs another height, as the bar fixed to the bottom of the phone does to stay in place. The motion runs only where `hover: hover` matches. With reduced motion nothing moves, and a hovered card only gains its shadow.
 
 Give `:hover` a `(hover: none)` fallback, because a tap leaves touch screens in the hover state.
 

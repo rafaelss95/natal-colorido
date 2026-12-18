@@ -59,6 +59,33 @@
   box-shadow: var(--card-shadow, 0 0 transparent);
 }
 
+.hover-press {
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color var(--duration-150) var(--ease-standard),
+      color var(--duration-150) var(--ease-standard),
+      transform var(--duration-150) var(--ease-standard);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition:
+      background-color var(--duration-150) var(--ease-standard),
+      color var(--duration-150) var(--ease-standard);
+  }
+}
+
+.hover-press:active:not(:disabled) {
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0.1875rem);
+  }
+}
+
+.hover-press:hover:not(:active, :disabled, [aria-pressed='true'], [aria-selected='true']) {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    transform: translateY(calc(var(--hover-rise, 0.125rem) * -1));
+  }
+}
+
 .hover-swing {
   transform-origin: center top;
 

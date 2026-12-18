@@ -17,7 +17,7 @@ const answerId = `faq-${slug(question)}-answer`;
     <button
       aria-controls={answerId}
       aria-expanded={isOpen ? 'true' : 'false'}
-      class="faq-item-question"
+      class="faq-item-question hover-press"
       data-part="faq-button"
       id={questionId}
       type="button"
@@ -151,20 +151,7 @@ const answerId = `faq-${slug(question)}-answer`;
     justify-content: space-between;
     padding: var(--space-16) var(--space-20);
     text-align: left;
-    transition:
-      background-color var(--duration-150) var(--ease-standard),
-      transform var(--duration-150) var(--ease-standard);
     width: 100%;
-  }
-
-  .faq-item-question:active {
-    transform: translateY(0.1875rem);
-  }
-
-  .faq-item-question:hover:not(:active) {
-    @media (hover: hover) {
-      transform: translateY(-0.125rem);
-    }
   }
 
   .faq-item:not(:last-child) {

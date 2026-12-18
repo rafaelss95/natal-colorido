@@ -13,7 +13,7 @@ const variantClasses = {
 } satisfies Record<FooterLinkVariant, string>;
 ---
 <Element
-  class:list={['footer-link', variantClasses[variant]]}
+  class:list={['footer-link', 'hover-press', variantClasses[variant]]}
   data-part={part}
   {...elementAttributes}
 >
@@ -26,9 +26,6 @@ const variantClasses = {
     font-size: var(--footer-link-size, var(--font-size-14));
     text-decoration: underline;
     text-underline-offset: 0.1875rem;
-    transition:
-      color var(--duration-150) var(--ease-standard),
-      transform var(--duration-150) var(--ease-standard);
 
     @media (--phone-screen) {
       min-height: 2.75rem;
@@ -51,14 +48,9 @@ const variantClasses = {
     color: var(--pine-ink);
   }
 
-  .footer-link:active {
-    transform: translateY(0.1875rem);
-  }
-
   .footer-link:hover:not(:active) {
     @media (hover: hover) {
       color: var(--text);
-      transform: translateY(-0.125rem);
     }
 
     @media (hover: none) {

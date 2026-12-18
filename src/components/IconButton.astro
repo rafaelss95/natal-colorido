@@ -48,6 +48,7 @@ const variantClasses = {
 <Element
   aria-label={label}
   class:list={[
+    'hover-press',
     'icon-button',
     variantClasses[variant],
     'tooltip',
@@ -74,10 +75,6 @@ const variantClasses = {
     flex-shrink: 0;
     justify-content: center;
     position: relative;
-    transition:
-      background-color var(--duration-150) var(--ease-standard),
-      color var(--duration-150) var(--ease-standard),
-      transform var(--duration-150) var(--ease-standard);
   }
 
   .icon-button-close {
@@ -186,16 +183,6 @@ const variantClasses = {
 
   .icon-button-plain-text:not(:disabled) {
     color: var(--text);
-  }
-
-  .icon-button:active:not(:disabled) {
-    transform: translateY(0.1875rem);
-  }
-
-  .icon-button:hover:not(:active, :disabled, [aria-pressed='true']) {
-    @media (hover: hover) {
-      transform: translateY(-0.125rem);
-    }
   }
 
   .icon-button:not([data-toggled]) .icon-button-icon,

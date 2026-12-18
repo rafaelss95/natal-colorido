@@ -44,7 +44,11 @@ const widthClasses = {
   switch (variant) {
     case BuyButtonVariant.BAR:
       return (
-        <a class="buy-button buy-button-bar" data-part="buy-button" href={href}>
+        <a
+          class="buy-button buy-button-bar hover-press"
+          data-part="buy-button"
+          href={href}
+        >
           <span class="buy-button-text">
             <span class="buy-button-title">{copy.text.buyFullTitle}</span>
             <span class="buy-button-subtitle">
@@ -65,7 +69,7 @@ const widthClasses = {
               'buy-button-compact',
               'buy-button-priced',
               widthClasses[width],
-              { 'buy-button-flush': isFlush },
+              { 'buy-button-flush': isFlush, 'hover-press': !isFlush },
             ]}
             data-buy-face=""
           >
@@ -89,7 +93,7 @@ const widthClasses = {
             'buy-button',
             'buy-button-compact',
             widthClasses[width],
-            { 'buy-button-flush': isFlush },
+            { 'buy-button-flush': isFlush, 'hover-press': !isFlush },
           ]}
           data-buy-face=""
         >
@@ -104,7 +108,7 @@ const widthClasses = {
             'buy-button',
             'buy-button-compact',
             widthClasses[width],
-            { 'buy-button-flush': isFlush },
+            { 'buy-button-flush': isFlush, 'hover-press': !isFlush },
           ]}
           data-part="buy-button"
           data-press="own"
@@ -123,7 +127,7 @@ const widthClasses = {
             'buy-button',
             'buy-button-full',
             widthClasses[width],
-            { 'buy-button-flush': isFlush },
+            { 'buy-button-flush': isFlush, 'hover-press': !isFlush },
             { 'buy-button-shine': hasShine },
           ]}
           data-part="buy-button"
@@ -179,10 +183,6 @@ const widthClasses = {
     text-align: center;
   }
 
-  .buy-button-bar:active {
-    transform: translateY(0.1875rem);
-  }
-
   .buy-button-bar:hover,
   .buy-button-compact:hover,
   .buy-button-full:hover {
@@ -210,20 +210,7 @@ const widthClasses = {
     font-weight: 600;
     gap: var(--space-8);
     padding-inline: var(--space-16);
-    transition:
-      background-color var(--duration-150) var(--ease-standard),
-      transform var(--duration-150) var(--ease-standard);
     white-space: nowrap;
-  }
-
-  .buy-button-compact:active {
-    transform: translateY(0.1875rem);
-  }
-
-  .buy-button-compact:hover:not(:active) {
-    @media (hover: hover) {
-      transform: translateY(-0.125rem);
-    }
   }
 
   .buy-button-compact:not(.buy-button-priced) {
@@ -236,19 +223,6 @@ const widthClasses = {
     max-width: 100%;
     min-height: 3.25rem;
     padding: var(--space-10) var(--space-20);
-    transition:
-      background-color var(--duration-150) var(--ease-standard),
-      transform var(--duration-150) var(--ease-standard);
-  }
-
-  .buy-button-full:active {
-    transform: translateY(0.1875rem);
-  }
-
-  .buy-button-full:hover:not(.buy-button-flush, :active) {
-    @media (hover: hover) {
-      transform: translateY(-0.125rem);
-    }
   }
 
   .buy-button-label {
@@ -323,6 +297,7 @@ const widthClasses = {
   }
 
   .buy-button.buy-button-bar {
+    --hover-rise: 0rem;
     border-radius: 0;
     display: grid;
     gap: var(--space-12);
@@ -330,7 +305,6 @@ const widthClasses = {
     min-height: 4rem;
     padding: var(--space-10) var(--space-20)
       calc(var(--space-10) + env(safe-area-inset-bottom));
-    transition: transform var(--duration-150) var(--ease-standard);
     width: 100%;
   }
 
@@ -369,7 +343,6 @@ const widthClasses = {
   [data-buy-face].buy-button.buy-button-flush {
     border-radius: 0 0 var(--buy-flush-radius, var(--radius-20))
       var(--buy-flush-radius, var(--radius-20));
-    transform: none;
   }
 
   [data-buy-face].buy-button.buy-button-flush:not(.buy-button-priced) {
@@ -379,7 +352,6 @@ const widthClasses = {
   [data-part='buy-button'].buy-button.buy-button-flush {
     border-radius: 0 0 var(--buy-flush-radius, var(--radius-20))
       var(--buy-flush-radius, var(--radius-20));
-    transform: none;
   }
 
   @keyframes buy-shine {
