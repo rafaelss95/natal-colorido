@@ -147,7 +147,7 @@ export const copy = {
     finalFlowGet: 'Garanta',
     finalFlowLabel: 'Do pedido ao desenho',
     finalFlowPaint: 'Pinte',
-    finalFlowReceive: 'Receba o PDF',
+    finalFlowReceive: 'Receba',
     finalText:
       'Mas o desenho pintado hoje pode ir para lá amanhã. Vai ter árvore azul, Papai Noel de cabelo verde e neve cor-de-rosa.',
     finalTitle: 'Ninguém cola print de vídeo na geladeira',
