@@ -18,3 +18,24 @@ test('the page loads without console errors', async ({ page }) => {
   await expect(question).toBeInViewport();
   expect(errors).toEqual([]);
 });
+
+test('the inline scripts arrive compact in the built page', async ({ request }) => {
+  const response = await request.get('/');
+  const pageMarkup = await response.text();
+  const inlineCodes = [...pageMarkup.matchAll(/<script>(?<code>[^<]*)<\/script>/gu)].map(
+    (match) => match.groups?.code ?? '',
+  );
+  const scriptMarkers = [
+    'dataset.enhanced',
+    'natal-colorido:theme',
+    'America/Sao_Paulo',
+    'data-phase-text',
+  ];
+  const compactedScripts = inlineCodes.filter((code) =>
+    scriptMarkers.some((marker) => code.includes(marker)),
+  );
+  expect(compactedScripts).toHaveLength(scriptMarkers.length);
+  for (const code of compactedScripts) {
+    expect(code).not.toContain('\n');
+  }
+});
