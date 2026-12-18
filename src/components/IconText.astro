@@ -1,13 +1,12 @@
 ---
+import HoverIcon from '#components/HoverIcon.astro';
 import type { IconComponent, IconSize } from '#source/icons';
 
 type Props = { icon: IconComponent; size?: IconSize };
-
-const { icon: Icon, ...iconProps } = Astro.props;
 ---
 <span class="icon-text">
-  <span class="hover-tilt icon-text-icon">
-    <Icon isOnTextLine {...iconProps} />
+  <span class="icon-text-icon">
+    <HoverIcon {...Astro.props} />
   </span>
   <span>
     <slot />
@@ -15,14 +14,12 @@ const { icon: Icon, ...iconProps } = Astro.props;
 </span>
 <style>
   .icon-text {
-    align-items: baseline;
+    align-items: center;
     display: inline-flex;
     gap: var(--space-6);
   }
 
   .icon-text-icon {
-    color: var(--hover-icon-color, currentcolor);
-    display: flex;
-    flex-shrink: 0;
+    translate: 0 0.015625rem;
   }
 </style>

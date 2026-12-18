@@ -9,7 +9,7 @@ const phoneScreens = [
 test.skip(({ isMobile }) => isMobile, 'the test sets each screen itself');
 
 for (const { height, width } of phoneScreens) {
-  test(`the closing steps keep the room of their card at ${String(width)} pixels`, async ({
+  test(`the closing steps stay on one line inside their card at ${String(width)} pixels`, async ({
     page,
   }) => {
     await page.setViewportSize({ height, width });
@@ -23,9 +23,9 @@ for (const { height, width } of phoneScreens) {
     const roomBefore = box.x - card.x;
     const roomAfter = card.x + card.width - (box.x + box.width);
     expect(Math.round(roomAfter)).toBeGreaterThanOrEqual(Math.round(roomBefore));
-    const heights = await steps
+    const tops = await steps
       .getByRole('listitem')
-      .evaluateAll((items) => items.map((item) => item.getBoundingClientRect().height));
-    expect(new Set(heights).size, 'every step on one line').toBe(1);
+      .evaluateAll((items) => items.map((item) => item.getBoundingClientRect().top));
+    expect(new Set(tops).size, 'every step on one line').toBe(1);
   });
 }
