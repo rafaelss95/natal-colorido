@@ -1,6 +1,7 @@
 import { requiredElement } from '#scripts/elements';
 
 const header = requiredElement<HTMLElement>('header');
+const headerSizeObserver = new ResizeObserver(keepHeaderHeight);
 const laptopQuery = globalThis.matchMedia('(min-width: 48rem)');
 const menu = requiredElement<HTMLElement>('[data-part="mobile-menu"]');
 const menuBars = requiredElement<HTMLElement>('[data-part="menu-bars"]');
@@ -12,9 +13,11 @@ function closeMenu(): void {
   }
 }
 
-menu.addEventListener('beforetoggle', () => {
+function keepHeaderHeight(): void {
   menu.style.setProperty('--header-height', `${String(header.offsetHeight)}px`);
-});
+}
+
+headerSizeObserver.observe(header);
 menu.addEventListener('toggle', (event) => {
   const isOpen = event.newState === 'open';
   menuBars.toggleAttribute('data-open', isOpen);
