@@ -8,7 +8,7 @@ The site is an Astro app that builds static pages, served by Cloudflare Workers 
 - `public` holds the files served as they are, such as the game preview video, the numbered PDF, and the security headers
 - `scripts` holds the commands behind `npm run`, such as the checks and the video recording
 - `source` holds the TypeScript that the site, the book, and the checks share, such as the visitor copy, the book facts, and the worker. The project checks live in `source/checks`
-- `src/assets` holds the photos, the pages, the samples, the video poster, and the game drawings
+- `src/assets` holds the photos, with the address of the site in a corner of each photo of children, the pages, the samples, the video poster, and the game drawings
 - `src/components` holds the pieces that more than one page or section uses
 - `src/layouts` holds the page shells
 - `src/pages` holds the routes, named in Portuguese
@@ -53,9 +53,13 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 - `DeviceFrame.astro` for the tablet frame around the game still, in the `--device-frame` color of each theme
 - `HeroBuy.astro` for the price, the two buttons, and the payment line
 - `HeroPrice.astro` for the price, the price per page, and the note under them
-- `PhoneCoverPreload.astro` for the link in the head that asks for the cover of the phone copy early, since it is the largest picture of the first screen there. Wider screens draw the cover and skip it
+- `PhonePicture.astro` for the book and the game in the phone copy. They load first on a phone, and a wider screen, which shows the showcase variant, does not download them
 - `ProductPair.astro` for the book and the game side by side with a plus between them. The compact variant sits in the phone copy, and the showcase variant fills the hero art from the tablet up, with the captions that line up with the buttons
 - `Snowfall.astro` for the snow falling behind the hero
+
+## Game preview parts
+
+`GamePreview.astro` holds the title and the video. `src/sections/game-preview/StickyNote.astro` draws one taped note with a point of the game, in the color that `NoteColor` names.
 
 ## Final call to action parts
 

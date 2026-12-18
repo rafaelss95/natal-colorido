@@ -14,7 +14,7 @@ type Props = { slope: EdgeSlope };
 const { slope } = Astro.props;
 const PHOTO_LARGE_WIDTH_IN_PIXELS = 1200;
 const PHOTO_MEDIUM_WIDTH_IN_PIXELS = 800;
-const PHOTO_SMALL_WIDTH_IN_PIXELS = 480;
+const PHOTO_SMALL_WIDTH_IN_PIXELS = 400;
 const PHOTO_MIDDLE_WIDTH_IN_PIXELS = 640;
 const photoWidthsInPixels = [
   PHOTO_SMALL_WIDTH_IN_PIXELS,
@@ -32,13 +32,15 @@ const photoWidthsInPixels = [
       shouldReveal
       eyebrow={copy.text.forWhomEyebrow}
       title={copy.text.forWhomTitle}
-    />
+    >
+      {copy.text.forWhomText}
+    </SectionHeading>
     <div class="for-whom-body">
       <div class="for-whom-scene hover-lift">
         <PrintedPhoto
           alt={copy.text.familyPhotoLabel}
           image={tablePhoto}
-          sizes="(min-width: 64rem) 26rem, 100vw"
+          sizes="min(24.5rem, calc(100vw - 3.5rem))"
           widths={photoWidthsInPixels}
         />
       </div>
