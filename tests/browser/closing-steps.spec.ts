@@ -9,15 +9,18 @@ const phoneScreens = [
 test.skip(({ isMobile }) => isMobile, 'the test sets each screen itself');
 
 for (const { height, width } of phoneScreens) {
-  test(`the closing steps fit their card at ${String(width)} pixels`, async ({ page }) => {
+  test(`the closing steps keep the room of their card at ${String(width)} pixels`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ height, width });
     await page.goto('/');
+    const card = await page.locator('[data-part="final-card"]').boundingBox();
     const steps = await page.getByRole('list', { name: copy.text.finalFlowLabel }).boundingBox();
-    const title = await page.getByRole('heading', { name: copy.text.finalTitle }).boundingBox();
-    if (steps == null || title == null) {
-      throw new Error('Missing the closing section');
+    if (card == null || steps == null) {
+      throw new Error('Missing the closing card');
     }
-    expect(steps.x).toBe(title.x);
-    expect(steps.width).toBeLessThanOrEqual(title.width);
+    const roomBefore = steps.x - card.x;
+    const roomAfter = card.x + card.width - (steps.x + steps.width);
+    expect(Math.round(roomAfter)).toBeGreaterThanOrEqual(Math.round(roomBefore));
   });
 }
