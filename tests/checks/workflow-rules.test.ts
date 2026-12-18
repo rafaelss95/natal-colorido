@@ -104,25 +104,6 @@ test('the job that sums up the checks waits for every other job', () => {
   ]);
 });
 
-const MERGE_WORKFLOW = '.github/workflows/merge-pull-requests.yml';
-const ownerToken = `MERGE_TOKEN: ${'$'}{{ secrets.GENERATED_FILES_TOKEN }}`;
-
-function reviewWorkflow(eventName: string): string {
-  return [
-    'on:',
-    `  ${eventName}:`,
-    '    types:',
-    '      - created',
-    'jobs:',
-    '  merge:',
-    '    steps:',
-    '      - run: npm run merge:pull-request',
-    '        env:',
-    `          ${ownerToken}`,
-    '',
-  ].join('\n');
-}
-
 test('a workflow calls a script instead of carrying code', () => {
   const steps = [
     'on:',
