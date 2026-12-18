@@ -21,7 +21,7 @@ const responsiveImage =
   <Image
     {...responsiveImage}
     alt=""
-    class="drawing-art-image hover-zoom"
+    class="drawing-art-image fill-parent hover-zoom"
     data-part={imagePart}
     loading="lazy"
     quality={ART_IMAGE_QUALITY_PERCENT}
@@ -37,7 +37,7 @@ const responsiveImage =
       <Image
         {...responsiveImage}
         alt=""
-        class="drawing-art-image hover-zoom"
+        class="drawing-art-image fill-parent hover-zoom"
         loading="lazy"
         quality={ART_IMAGE_QUALITY_PERCENT}
         src={colorImage}
@@ -64,10 +64,6 @@ const responsiveImage =
 
   .drawing-art-image {
     filter: var(--page-photo-filter);
-    height: 100%;
-    inset: 0;
     object-fit: contain;
-    position: absolute;
-    width: 100%;
   }
 </style>

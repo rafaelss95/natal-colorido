@@ -63,6 +63,8 @@
     "book:gift": "tsx book/build/build-crispim-mail.ts",
     "book:portraits": "tsx book/build/build-portraits.ts",
     "book:sprites": "tsx book/drawing/build-sprites.ts",
+    "branch:push": "tsx scripts/push-branch.ts",
+    "branch:update": "tsx scripts/update-branch.ts",
     "build": "astro build",
     "capture:share-image": "tsx scripts/capture-share-image.ts",
     "check": "npm run lint && npm run lint:styles && npm run format:check && npm run typecheck && npm run check:sorted && npm run check:line-endings && npm run check:source && npm run check:dead-code && npm run test",
@@ -72,6 +74,7 @@
     "check:generated": "tsx scripts/check-generated.ts --check",
     "check:lighthouse": "tsx scripts/check-lighthouse.ts",
     "check:line-endings": "tsx scripts/check-line-endings.ts",
+    "check:live-site": "tsx scripts/check-live-site.ts",
     "check:secrets": "gitleaks git --no-banner --redact --verbose",
     "check:sorted": "tsx scripts/check-sorted.ts",
     "check:source": "tsx scripts/check-source-rules.ts",
@@ -79,6 +82,7 @@
     "format": "oxfmt && tsx scripts/format-astro.ts && tsx scripts/strip-function-blank-lines.ts",
     "format:check": "oxfmt --check && tsx scripts/format-astro.ts --check && tsx scripts/strip-function-blank-lines.ts --check",
     "generated": "tsx scripts/check-generated.ts",
+    "install:gitleaks": "tsx scripts/install-gitleaks.ts",
     "lint": "oxlint",
     "lint:styles": "tsx scripts/check-styles.ts",
     "preview": "astro preview",
@@ -87,7 +91,9 @@
     "test:browser": "playwright test",
     "test:browser:repeat": "playwright test --only-changed=origin/main --pass-with-no-tests --repeat-each=3",
     "test:browser:update": "playwright test --update-snapshots",
-    "typecheck": "astro check --minimumFailingSeverity hint && tsc --noEmit"
+    "typecheck": "astro check --minimumFailingSeverity hint && tsc --noEmit",
+    "update:pull-requests": "tsx scripts/update-pull-requests.ts",
+    "watch:live-site": "tsx scripts/check-live-site.ts --report"
   },
   "type": "module",
   "version": "0.1.0"

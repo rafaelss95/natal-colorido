@@ -11,12 +11,21 @@ const wordStartPattern = /(?<!^)(?=[A-Z])/gu;
 let sharedClasses: ReadonlySet<string> | null = null;
 
 export function componentClassProblems(filePath: string, style: string): ReadonlyArray<string> {
+  const problems: string[] = [];
+  const styledClasses = classNames(style);
+  for (const className of styledClasses) {
+    const words = className.split('-');
+    const repeatedWord = words.find((word, index) => words.indexOf(word) !== index);
+    if (repeatedWord == null) {
+      continue;
+    }
+    problems.push(`${filePath} repeats ${repeatedWord} in .${className}, say what the part is for`);
+  }
   if (extname(filePath) !== ASTRO_EXTENSION) {
-    return [];
+    return problems;
   }
   const name = componentClassName(filePath);
-  const problems: string[] = [];
-  for (const className of classNames(style)) {
+  for (const className of styledClasses) {
     if (
       className === name ||
       className.startsWith(`${name}-`) ||

@@ -16,6 +16,7 @@ import { layerProblems } from '#source/checks/layer-rules';
 import { letterSpacingProblems } from '#source/checks/letter-spacing-rules';
 import { lineHeightProblems } from '#source/checks/line-height-rules';
 import { marginProblems } from '#source/checks/margin-rules';
+import { motionProblems } from '#source/checks/motion-rules';
 import { radiusProblems } from '#source/checks/radius-rules';
 import { ruleOrderProblems } from '#source/checks/rule-order-rules';
 import { spacingProblems } from '#source/checks/spacing-rules';
@@ -35,6 +36,7 @@ const styleChecks = [
   { check: letterSpacingProblems, name: 'letter-spacing-token' },
   { check: lineHeightProblems, name: 'line-height-token' },
   { check: marginProblems, name: 'margin' },
+  { check: motionProblems, name: 'motion' },
   { check: propertyOrderProblems, name: 'property-order' },
   { check: radiusProblems, name: 'radius-token' },
   { check: ruleOrderProblems, name: 'rule-order' },

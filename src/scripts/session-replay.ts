@@ -2,6 +2,7 @@ import type { PostHog } from 'posthog-js';
 import type { CheckoutClickProperties } from '#source/checkout-click';
 import type { BrowserReading } from '#source/event-context';
 import type { SessionReplay } from '#source/session-replay';
+import { savedText } from '#scripts/browser-storage';
 import { listenToCheckoutClicks } from '#scripts/checkout-click';
 import {
   CHECKOUT_CLICKED_EVENT_NAME,
@@ -111,13 +112,7 @@ function browserReading(): BrowserReading {
 }
 
 function isRecordingAllowed(): boolean {
-  try {
-    return isCookieChoiceAccepted(
-      cookieChoiceFrom(localStorage.getItem(COOKIE_CHOICE_STORAGE_KEY)),
-    );
-  } catch {
-    return false;
-  }
+  return isCookieChoiceAccepted(cookieChoiceFrom(savedText(COOKIE_CHOICE_STORAGE_KEY)));
 }
 
 function savedReplay(): SessionReplay | null {

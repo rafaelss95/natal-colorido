@@ -1,4 +1,5 @@
 import { trackClick } from '#scripts/ad-reference';
+import { savedText, saveText } from '#scripts/browser-storage';
 import { requiredElement } from '#scripts/elements';
 import { startSessionReplay } from '#scripts/session-replay';
 import { onShortcut } from '#scripts/shortcuts';
@@ -7,7 +8,6 @@ import {
   cookieChoiceFrom,
   COOKIE_CHOICE_STORAGE_KEY,
   COOKIE_REFUSED_EVENT_NAME,
-  isCookieChoiceAccepted,
 } from '#source/cookie-consent';
 import { Shortcut } from '#source/typed-shortcut';
 
@@ -28,45 +28,24 @@ function applyChoice(choice: CookieChoice): void {
 }
 
 function readChoice(): CookieChoice | null {
-  try {
-    return cookieChoiceFrom(localStorage.getItem(COOKIE_CHOICE_STORAGE_KEY));
-  } catch {
-    return null;
-  }
-}
-
-function saveChoice(choice: CookieChoice): boolean {
-  try {
-    localStorage.setItem(COOKIE_CHOICE_STORAGE_KEY, choice);
-    return true;
-  } catch {
-    return false;
-  }
+  return cookieChoiceFrom(savedText(COOKIE_CHOICE_STORAGE_KEY));
 }
 
 acceptButton.addEventListener('click', () => {
-  saveChoice(CookieChoice.ACCEPTED);
+  saveText(COOKIE_CHOICE_STORAGE_KEY, CookieChoice.ACCEPTED);
   applyChoice(CookieChoice.ACCEPTED);
 });
 refuseButton.addEventListener('click', () => {
-  saveChoice(CookieChoice.REFUSED);
+  saveText(COOKIE_CHOICE_STORAGE_KEY, CookieChoice.REFUSED);
   applyChoice(CookieChoice.REFUSED);
 });
 
 function syncChoice(): void {
   const choice = readChoice();
-  switch (choice) {
-    case CookieChoice.ACCEPTED:
-      if (banner.hidden) {
-        return;
-      }
-      applyChoice(choice);
-      return;
-    case CookieChoice.REFUSED:
-      applyChoice(choice);
-      return;
-    case null:
-      banner.hidden = false;
+  if (choice == null) {
+    banner.hidden = false;
+  } else if (!banner.hidden || choice === CookieChoice.REFUSED) {
+    applyChoice(choice);
   }
 }
 
@@ -81,9 +60,8 @@ globalThis.addEventListener('pageshow', (event) => {
   }
 });
 const savedChoice = readChoice();
-if (isCookieChoiceAccepted(savedChoice)) {
-  startSessionReplay();
-  trackClick();
+if (savedChoice != null) {
+  applyChoice(savedChoice);
 }
 if (document.querySelector('[data-part="cookie-preview"]') != null) {
   onShortcut(Shortcut.COOKIES, previewBanner);

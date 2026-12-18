@@ -2,7 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import type { PixelRecording } from '#tests/browser/pixel-steps';
 import { CheckoutLocation } from '#source/checkout-location';
-import { CookieChoice } from '#source/cookie-consent';
+import { COOKIE_CHOICE_STORAGE_KEY, CookieChoice } from '#source/cookie-consent';
 import { leaveThroughTop, settleVisit } from '#tests/browser/exit-offer-steps';
 import { pixelPreviewAddress } from '#tests/browser/pixel-preview';
 import { callsNamed, eventDetails, recordPixel, savedChoice } from '#tests/browser/pixel-steps';
@@ -74,6 +74,28 @@ test('refusing cookies stops later events and blocks the pixel on the next load'
   expect(pixel.libraryLoadCount).toBe(1);
   expect(eventCounts(pixel)).toEqual(counts);
   expect(pixel.blockedHosts.filter((host) => host.includes('facebook'))).toEqual([]);
+});
+
+test('a refusal saved in another tab while the page loads stops the pixel too', async ({
+  page,
+}) => {
+  const pixel = await recordPixel(page);
+  await page.addInitScript(
+    ({ choice, key }) => {
+      document.addEventListener('readystatechange', () => {
+        if (document.readyState === 'interactive') {
+          localStorage.setItem(key, choice);
+        }
+      });
+    },
+    { choice: CookieChoice.REFUSED, key: COOKIE_CHOICE_STORAGE_KEY },
+  );
+  await page.goto('/');
+  await expect(page.locator('[data-part="cookie-banner"]')).toBeHidden();
+  const counts = eventCounts(pixel);
+  await page.locator('[data-part="offer"]').scrollIntoViewIfNeeded();
+  await page.locator('[data-part="offer"] [data-part="buy-button"]').first().click();
+  expect(eventCounts(pixel)).toEqual(counts);
 });
 
 test('a returning visitor with saved consent is reported on every load, once per page', async ({

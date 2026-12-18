@@ -40,7 +40,10 @@ const checkoutLocation = CheckoutLocation.MOBILE_BAR;
   }
 
   .mobile-bar[data-state='leaving'] {
-    animation: mobile-bar-out var(--duration-250) var(--ease-standard) forwards;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mobile-bar-out var(--duration-250) var(--ease-standard)
+        forwards;
+    }
   }
 
   @keyframes mobile-bar-in {

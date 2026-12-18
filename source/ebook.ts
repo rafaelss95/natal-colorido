@@ -16,12 +16,8 @@ export enum BookPage {
 }
 
 export enum PageImage {
-  COOKIES_COLOR = 'cookies-color',
-  GINGERBREAD_FAMILY_COLOR = 'gingerbread-family-color',
-  POLAR_BEAR_LINE = 'polar-bear',
   REINDEER_FOREST_LINE = 'reindeer-forest',
   SNOWMAN_FAMILY_COLOR = 'snowman-family-color',
-  TRAIN_LINE = 'train',
   WORKSHOP_COLOR = 'workshop-color',
 }
 

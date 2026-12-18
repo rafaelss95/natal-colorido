@@ -1,35 +1,31 @@
-import {
-  CHECKOUT_URL,
-  checkoutLink,
-  mergedVisitSearch,
-  VISIT_PARAMETER_STORAGE_KEY,
-} from '#source/checkout-link';
+import { CAMPAIGN_STORAGE_KEY, campaignOf, checkoutLink } from '#source/checkout-link';
 
-const checkoutHost = new URL(CHECKOUT_URL).host;
-const visitSearch = mergedVisitSearch(readVisitSearch(), globalThis.location.search);
-saveVisitSearch(visitSearch);
+const visitSearch = globalThis.location.search;
+const savedCampaign = readCampaign();
 for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-part="buy-button"]')) {
-  if (link.host !== checkoutHost) {
+  if (link.origin === globalThis.location.origin) {
     continue;
   }
-  link.href = checkoutLink(link.href, visitSearch);
+  link.href = checkoutLink(link.href, visitSearch, savedCampaign);
+}
+const campaign = campaignOf(visitSearch, savedCampaign);
+if (campaign.length > 0) {
+  saveCampaign(campaign);
 }
 
-function readVisitSearch(): string | null {
+function readCampaign(): string | null {
   try {
-    return sessionStorage.getItem(VISIT_PARAMETER_STORAGE_KEY);
+    return sessionStorage.getItem(CAMPAIGN_STORAGE_KEY);
   } catch {
     return null;
   }
 }
 
-function saveVisitSearch(search: string): void {
-  if (search.length === 0) {
-    return;
-  }
+function saveCampaign(campaignSearch: string): boolean {
   try {
-    sessionStorage.setItem(VISIT_PARAMETER_STORAGE_KEY, search);
+    sessionStorage.setItem(CAMPAIGN_STORAGE_KEY, campaignSearch);
+    return true;
   } catch {
-    // A blocked store still leaves the parameters on the links for this page.
+    return false;
   }
 }

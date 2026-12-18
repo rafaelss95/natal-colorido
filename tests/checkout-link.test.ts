@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { CHECKOUT_URL, checkoutLink, mergedVisitSearch } from '#source/checkout-link';
+import { campaignOf, CHECKOUT_URL, checkoutLink } from '#source/checkout-link';
 
 const EXAMPLE_CHECKOUT_URL = 'https://checkout.example/winter-book';
 
@@ -16,33 +16,36 @@ test('the campaign of the visit goes along to the checkout', () => {
   ).toBe('https://checkout.example/winter-book?src=site&utm_campaign=winter&utm_source=newsletter');
 });
 
-test('the site source stays when the visit has none', () => {
-  expect(checkoutLink(`${EXAMPLE_CHECKOUT_URL}?src=old`)).toBe(
+test('a visit with its own source replaces the site source', () => {
+  expect(checkoutLink(`${EXAMPLE_CHECKOUT_URL}?src=old`, '?src=ad1')).toBe(
+    'https://checkout.example/winter-book?src=ad1',
+  );
+  expect(checkoutLink(`${EXAMPLE_CHECKOUT_URL}?src=old`, '?src=')).toBe(
     'https://checkout.example/winter-book?src=site',
   );
 });
 
-test('a visit source replaces the site source and a checkout code goes along', () => {
-  expect(
-    checkoutLink(
-      EXAMPLE_CHECKOUT_URL,
-      '?utm_source=meta&utm_medium=adset&utm_campaign=camp&utm_content=ad1&utm_term=holiday&src=ad1&sck=code',
-    ),
-  ).toBe(
-    'https://checkout.example/winter-book?src=ad1&sck=code&utm_campaign=camp&utm_content=ad1&utm_medium=adset&utm_source=meta&utm_term=holiday',
+test('the saved campaign goes along when the page has none', () => {
+  expect(checkoutLink(EXAMPLE_CHECKOUT_URL, '', 'src=ad1&utm_source=meta')).toBe(
+    'https://checkout.example/winter-book?src=ad1&utm_source=meta',
   );
 });
 
-test('a later page keeps saved parameters and a new value replaces its saved one', () => {
-  expect(mergedVisitSearch(null, '')).toBe('');
-  expect(mergedVisitSearch('not a search', '?page=2')).toBe('');
-  expect(
-    mergedVisitSearch(
-      'utm_source=newsletter&utm_campaign=winter&src=old',
-      '?utm_source=meta&utm_medium=adset&utm_campaign=camp&utm_content=ad1&src=ad1',
-    ),
-  ).toBe('src=ad1&utm_campaign=camp&utm_content=ad1&utm_medium=adset&utm_source=meta');
-  expect(mergedVisitSearch('utm_source=meta&src=ad1', '')).toBe('src=ad1&utm_source=meta');
+test('the code of the store is not read from the visit', () => {
+  expect(checkoutLink(EXAMPLE_CHECKOUT_URL, '?sck=visit', 'sck=saved')).toBe(
+    'https://checkout.example/winter-book?src=site',
+  );
+});
+
+test('a new campaign replaces the whole saved one', () => {
+  expect(campaignOf('?utm_source=newsletter', 'src=ad1&utm_source=meta')).toBe(
+    'utm_source=newsletter',
+  );
+});
+
+test('the saved campaign stays when the page has none, without anything else', () => {
+  expect(campaignOf('?page=2', 'fbclid=click&utm_source=meta&other=1')).toBe('utm_source=meta');
+  expect(campaignOf('', null)).toBe('');
 });
 
 test('an ad click id goes along so the ad platform can credit the sale', () => {

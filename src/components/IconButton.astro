@@ -12,6 +12,7 @@ type Props = {
   popovertarget?: string;
   rel?: string;
   target?: string;
+  text?: string;
   tooltip?: string;
   tooltipAlign?: TooltipAlign;
   variant: IconButtonVariant;
@@ -22,6 +23,7 @@ const {
   isDisabled,
   label,
   part,
+  text,
   tooltip = label,
   tooltipAlign = TooltipAlign.CENTER,
   variant,
@@ -40,6 +42,7 @@ const variantClasses = {
   [IconButtonVariant.FLOATING]: 'icon-button-floating',
   [IconButtonVariant.ON_DARK]: 'icon-button-on-dark',
   [IconButtonVariant.OUTLINED]: 'icon-button-outlined',
+  [IconButtonVariant.OUTLINED_WITH_TEXT]: 'icon-button-outlined-with-text',
   [IconButtonVariant.PLAIN_CRANBERRY]: 'icon-button-plain-cranberry',
   [IconButtonVariant.PLAIN_PINE]: 'icon-button-plain-pine',
   [IconButtonVariant.PLAIN_TEXT]: 'icon-button-plain-text',
@@ -59,14 +62,15 @@ const variantClasses = {
   {...tagAttributes}
   {...attributes}
 >
-  <span class="icon-button-icon">
+  <span class="icon-button-symbol">
     <slot />
   </span>
   {hasToggledIcon && (
-    <span class="icon-button-toggled-icon">
+    <span class="icon-button-toggled-symbol">
       <slot name="toggled" />
     </span>
   )}
+  {text != null && <span class="visually-hidden-on-side-layout">{text}</span>}
 </Element>
 <style>
   .icon-button {
@@ -85,6 +89,7 @@ const variantClasses = {
   }
 
   .icon-button-close:hover:not(:active),
+  .icon-button-outlined-with-text:hover:not(:active),
   .icon-button-outlined:hover:not(:active, [aria-expanded='true']),
   .icon-button-plain-pine:hover:not(:active, [aria-pressed='true']),
   .icon-button-plain-text:hover:not(:active, :disabled) {
@@ -142,6 +147,34 @@ const variantClasses = {
     width: 2.75rem;
   }
 
+  .icon-button-outlined-with-text {
+    border-radius: var(--radius-12);
+    box-shadow: 0 0 0 0.0625rem var(--line);
+    color: var(--pine-ink);
+    font-size: var(--font-size-15);
+    font-weight: 600;
+    gap: var(--space-6);
+    height: 2.5rem;
+
+    @media (--phone-screen) {
+      padding-inline: var(--space-10);
+    }
+
+    @media (--tablet-screen) {
+      padding-inline: var(--space-12);
+    }
+  }
+
+  .icon-button-outlined-with-text::after {
+    @media (--card-layout) {
+      display: none;
+    }
+
+    @media (--stacked-layout) {
+      display: none;
+    }
+  }
+
   .icon-button-outlined[aria-expanded='true'] {
     background-color: var(--selected-background);
   }
@@ -185,13 +218,13 @@ const variantClasses = {
     color: var(--text);
   }
 
-  .icon-button:not([data-toggled]) .icon-button-icon,
-  .icon-button[data-toggled] .icon-button-toggled-icon {
+  .icon-button:not([data-toggled]) .icon-button-symbol,
+  .icon-button[data-toggled] .icon-button-toggled-symbol {
     display: flex;
   }
 
-  .icon-button:not([data-toggled]) .icon-button-toggled-icon,
-  .icon-button[data-toggled] .icon-button-icon {
+  .icon-button:not([data-toggled]) .icon-button-toggled-symbol,
+  .icon-button[data-toggled] .icon-button-symbol {
     display: none;
   }
 </style>

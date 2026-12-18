@@ -4,7 +4,6 @@
 @custom-media --card-layout (min-width: 48rem) and (orientation: landscape) and (height >= 30rem);
 @custom-media --desktop-screen (min-width: 64rem);
 @custom-media --laptop-screen (min-width: 48rem);
-@custom-media --lowest-screen (height <= 40rem);
 @custom-media --phone-screen (width < 40rem);
 @custom-media --rail-layout (min-width: 48rem) and (orientation: landscape), (orientation: landscape) and (height < 30rem);
 @custom-media --short-screen (height <= 55rem);

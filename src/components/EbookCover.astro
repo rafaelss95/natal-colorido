@@ -27,7 +27,7 @@ const shapeClasses = {
 } satisfies Record<CoverShape, string | null>;
 ---
 <div class:list={['ebook-cover', shapeClasses[shape]]}>
-  <svg aria-hidden="true" class="ebook-cover-art" viewBox="0 0 300 400">
+  <svg aria-hidden="true" class="fill-parent" viewBox="0 0 300 400">
     {stars.map((star) => (
       <path
         class="ebook-cover-star"
@@ -99,13 +99,6 @@ const shapeClasses = {
     container-type: inline-size;
     overflow: hidden;
     position: relative;
-    width: 100%;
-  }
-
-  .ebook-cover-art {
-    height: 100%;
-    inset: 0;
-    position: absolute;
     width: 100%;
   }
 

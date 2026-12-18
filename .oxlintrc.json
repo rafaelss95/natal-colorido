@@ -23,8 +23,19 @@
       ],
       "rules": { "no-magic-numbers": "off" }
     },
+    { "files": ["source/copy.ts"], "rules": { "max-lines": ["error", { "max": 720 }] } },
     { "files": ["source/stylelint/lint.ts"], "rules": { "id-denylist": "off" } },
-    { "files": ["src/**"], "rules": { "jest/require-hook": "off", "vitest/require-hook": "off" } }
+    { "files": ["src/**"], "rules": { "jest/require-hook": "off", "vitest/require-hook": "off" } },
+    {
+      "files": ["src/scripts/**"],
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          { "message": "Use browser-storage.ts", "name": "localStorage" }
+        ]
+      }
+    },
+    { "files": ["src/scripts/browser-storage.ts"], "rules": { "no-restricted-globals": "off" } }
   ],
   "plugins": ["eslint", "import", "jest", "oxc", "typescript", "unicorn", "vitest"],
   "rules": {
@@ -79,7 +90,7 @@
     "jest/prefer-strict-equal": "off",
     "jest/require-top-level-describe": "off",
     "max-depth": ["error", 3],
-    "max-lines": ["error", { "max": 1000 }],
+    "max-lines": ["error", { "max": 400 }],
     "max-nested-callbacks": ["error", 3],
     "max-params": ["error", { "max": 4 }],
     "max-statements": "off",

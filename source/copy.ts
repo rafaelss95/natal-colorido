@@ -55,12 +55,12 @@ export const copy = {
     colorTurquoise: 'Turquesa',
     colorYellow: 'Amarelo',
     cookieAcceptLabel: 'Aceitar',
-    cookieBannerPixelText: 'O anúncio já é medido. Recusar interrompe.',
-    cookieBannerText:
-      'Tudo bem medirmos como você usa o site e de qual anúncio veio? O site funciona igual.',
+    cookieBannerPixelReassurance: 'Se recusar, paramos na hora. O site funciona igual.',
+    cookieBannerPixelText: 'Medimos de qual anúncio você veio. Podemos ver o uso do site?',
+    cookieBannerReassurance: 'O site funciona igual.',
+    cookieBannerText: 'Tudo bem medirmos como você usa o site e de qual anúncio veio?',
     cookieBannerTitle: 'Cookies de publicidade',
-    cookiePrivacyLead: 'Detalhes na',
-    cookiePrivacyLink: 'política de privacidade',
+    cookiePrivacyLink: 'Saiba mais',
     cookieRefuseLabel: 'Recusar',
     countdownLabel: 'A oferta acaba em',
     coverKicker: 'Livro de colorir',
@@ -120,8 +120,9 @@ export const copy = {
     ebookTitle: 'Natal Colorido',
     exitOfferCloseLabel: 'Fechar',
     exitOfferEyebrow: 'Antes de você ir',
-    exitOfferText:
-      'De bônus, o livro traz o pinte por número no celular ou no tablet. É só escolher uma cor e tocar nas partes com o mesmo número.',
+    exitOfferPhotoLabel:
+      'Uma menina pinta um desenho do livro com giz de cera entre um homem e uma mulher, e os três sorriem.',
+    exitOfferTitle: 'Ainda dá tempo de pintar em família',
     familyPhotoLabel:
       'Um menino e uma menina riem juntos à mesa com desenhos de Natal e lápis de cor.',
     faqAgeQuestion: 'Qual é a faixa etária indicada?',
@@ -157,7 +158,7 @@ export const copy = {
     footerHomeLink: 'Início',
     footerNavigationLabel: 'Links do rodapé',
     footerQuestionsLink: 'Dúvidas',
-    footerText: 'Livro de colorir 100% digital. Baixe, imprima e pinte.',
+    footerText: 'Livro de colorir 100% digital. Receba por e-mail, imprima e pinte.',
     forWhomEyebrow: 'Para a família',
     forWhomTitle: 'Férias em casa, com lápis na mão',
     freeSampleButton: 'Baixar desenho grátis',
@@ -277,9 +278,9 @@ export const copy = {
     priceNoteLastDay: 'só até hoje',
     privacyBackLabel: 'Voltar para o livro',
     privacyDescription:
-      'Como o Natal Colorido trata seus dados: medição de visitas sem cookies, gravação da navegação com o seu aceite, anúncios até você recusar, pagamento e entrega por uma plataforma parceira e contato por e-mail.',
+      'Como o Natal Colorido trata seus dados: medição de visitas sem cookies, gravação da navegação só com o seu aceite, pixel de anúncios até você recusar, pagamento e entrega por uma plataforma parceira e contato por e-mail.',
     privacyDeviceText:
-      'O navegador guarda o tema que você escolheu, claro ou escuro, e se o aviso de saída já apareceu. Essas informações não saem do seu dispositivo.',
+      'O navegador guarda o tema que você escolheu, claro ou escuro, e se o aviso de saída já apareceu. Essas informações não saem do seu dispositivo. Até você fechar a aba, ele guarda também o nome da campanha que trouxe você, e esse nome vai para a plataforma de pagamento quando você clica em comprar.',
     privacyDeviceTitle: 'O que fica no seu dispositivo',
     privacyIntro:
       'Esta página explica quais dados o site do Natal Colorido usa e por quê. O site não tem cadastro nem formulário.',
@@ -288,7 +289,7 @@ export const copy = {
       'Os botões de compra informam à plataforma de pagamento e entrega que a pessoa veio do site e de qual anúncio ou campanha, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam. Com seu aceite, guardamos a referência do clique no anúncio por até 30 dias. A plataforma de pagamento recebe um código aleatório. Se o pagamento for aprovado, enviamos ao serviço de anúncios a referência, o identificador do pedido, a data, o valor e a moeda.',
     privacyLinksTitle: 'Origem das vendas',
     privacyMetaText:
-      'O pixel de anúncios carrega ao abrir a página, a menos que você tenha clicado em Recusar. Um clique em Recusar para o pixel na hora e vale nas próximas visitas. Quando ele carrega, registra que a pessoa abriu a loja, se viu os desenhos e a oferta, se ampliou um desenho e em qual botão de compra clicou. A compra é avisada pela plataforma de pagamento quando o pagamento é aprovado. Serve para medir anúncios e achar pessoas parecidas com quem compra. A loja não envia e-mail nem telefone para o serviço de anúncios.',
+      'O pixel de anúncios carrega quando você abre a loja. Se você clicar em Recusar, ele é interrompido na hora e não carrega nas próximas visitas. Quando carrega, registra que a pessoa abriu a loja, se viu os desenhos e a oferta, se ampliou um desenho e em qual botão de compra clicou. A compra é avisada pela plataforma de pagamento quando o pagamento é aprovado. Serve para medir anúncios e achar pessoas parecidas com quem compra. A loja não envia e-mail nem telefone para o serviço de anúncios.',
     privacyMetaTitle: 'Anúncios com pixel de terceiros',
     privacyPageTitle: 'Política de privacidade | Natal Colorido',
     privacyPurchaseText:
@@ -576,8 +577,16 @@ export function discountPercent(percent: number): string {
   return `${String(percent)}%`;
 }
 
-export function exitOfferTitle(drawingCount: number): string {
-  return `${countedText(drawingCount, 'desenho', 'desenhos')} para pintar também na tela`;
+export function exitOfferPriceText(drawingCount: number, priceRise: string): string {
+  return `${countForm(drawingCount, 'É o mesmo', 'São os mesmos')} ${countedText(drawingCount, 'desenho', 'desenhos')}, só que ${priceRise} mais ${countForm(drawingCount, 'caro', 'caros')}. Compre agora e receba no seu e-mail em alguns instantes.`;
+}
+
+export function exitOfferPriceTitle(regularPriceDayNumber: number): string {
+  return `No dia ${groupedNumber(regularPriceDayNumber)}, você paga o dobro`;
+}
+
+export function exitOfferText(drawingCount: number): string {
+  return `O livro chega no seu e-mail em alguns instantes. Imprima hoje, junte todo mundo na mesa e ${countForm(drawingCount, 'pinte o', 'escolha o primeiro dos')} ${countedText(drawingCount, 'desenho', 'desenhos')}.`;
 }
 
 export function faqAgeAnswer(minimumAge: number, maximumAge: number): string {

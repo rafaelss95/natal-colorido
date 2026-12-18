@@ -2,6 +2,7 @@ const artCardWidthsInPixels = { large: 400, medium: 300, small: 200 } as const;
 const artThumbWidthsInPixels = { large: 160, small: 80 } as const;
 const bookPageWidthsInPixels = { large: 600, medium: 480, small: 360 } as const;
 const deviceFrameWidthsInPixels = { large: 600, small: 300 } as const;
+const exitPhotoWidthsInPixels = { large: 768, medium: 512, small: 256 } as const;
 const loopVideoWidthsInPixels = { large: 720, medium: 560, small: 420, tiny: 300 } as const;
 const productPairWidthsInPixels = { large: 600, medium: 400, small: 200 } as const;
 const samplePhotoWidthsInPixels = { large: 640, medium: 480, small: 320, tiny: 240 } as const;
@@ -27,6 +28,14 @@ export const bookPageSizing = {
 export const deviceFrameSizing = {
   sizes: '(min-width: 64rem) 16rem, 15rem',
   widths: [deviceFrameWidthsInPixels.small, deviceFrameWidthsInPixels.large],
+} as const satisfies ImageSizing;
+export const exitPhotoSizing = {
+  sizes: '16rem',
+  widths: [
+    exitPhotoWidthsInPixels.small,
+    exitPhotoWidthsInPixels.medium,
+    exitPhotoWidthsInPixels.large,
+  ],
 } as const satisfies ImageSizing;
 export const loopVideoSizing = {
   sizes:
