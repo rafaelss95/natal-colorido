@@ -1,35 +1,44 @@
 ---
 import FaqItem from '#components/FaqItem.astro';
 import PhaseContent from '#components/PhaseContent.astro';
+import SectionEdge from '#components/SectionEdge.astro';
 import SectionHeading from '#components/SectionHeading.astro';
+import TextLink from '#components/TextLink.astro';
+import { StoryCharacter } from '#source/story-character';
 import {
   copy,
   faqAgeAnswer,
   faqContentsAnswer,
   faqGuaranteeAnswer,
+  faqPayment,
   faqPriceUntil,
   faqPrintAnswer,
 } from '#source/copy';
 import { ebook } from '#source/ebook';
-import {
-  OFFER_LAST_DAY_NUMBER,
-  offerPhases,
-  PricePhase,
-} from '#source/offer-calendar';
+import { OFFER_LAST_DAY_NUMBER, offerPhases } from '#source/offer-calendar';
 import { offerPriceText, regularPriceText } from '#source/price-texts';
 import { ageRangesInYears } from '#source/age-ranges';
 import { gameDrawings } from '#source/game-drawings';
 import { paperWeightsInGrams } from '#source/paper-weights';
+import type { EdgeSlope } from '#source/edge-slope';
 
+type Props = { slope: EdgeSlope };
+
+const { slope } = Astro.props;
 const contentsAnswer = faqContentsAnswer(gameDrawings.length);
 ---
-<section class="section" data-part="faq" id="duvidas">
+<section class="section section-plain" data-part="faq" id="duvidas">
+  <SectionEdge slope={slope} />
   <div class="container faq-layout">
     <SectionHeading
+      slope={slope}
+      character={StoryCharacter.PICOLE}
       shouldReveal
       eyebrow={copy.text.navigationQuestions}
       title={copy.text.faqTitle}
-    />
+    >
+      {copy.text.faqText}
+    </SectionHeading>
     <div class="faq-list hover-lift reveal">
       <FaqItem isOpen question={copy.text.faqFormatQuestion}>
         {copy.text.faqFormatAnswer}
@@ -38,12 +47,9 @@ const contentsAnswer = faqContentsAnswer(gameDrawings.length);
         <PhaseContent phases={offerPhases}>
           <span class="faq-nowrap">{offerPriceText}</span>{' '}
           {faqPriceUntil(OFFER_LAST_DAY_NUMBER)}{' '}
-          <span class="faq-nowrap">{regularPriceText}</span>
         </PhaseContent>
-        <PhaseContent phases={[PricePhase.REGULAR]}>
-          <span class="faq-nowrap">{regularPriceText}</span>
-        </PhaseContent>
-        {copy.text.faqPaymentLead} {ebook.paymentMethods}
+        <span class="faq-nowrap">{regularPriceText}</span>
+        {faqPayment(ebook.paymentMethods)}
         {copy.text.faqPaymentTiming}
       </FaqItem>
       <FaqItem question={copy.text.faqPrintQuestion}>
@@ -68,10 +74,10 @@ const contentsAnswer = faqContentsAnswer(gameDrawings.length);
         {copy.text.faqGiftAnswer}
       </FaqItem>
       <FaqItem question={copy.text.faqGuaranteeQuestion}>
-        {faqGuaranteeAnswer(ebook.guaranteeInDays)} {copy.text.faqContactLead}{' '}
-        <a class="faq-link" href={`mailto:${ebook.supportEmail}`}>
+        {faqGuaranteeAnswer(ebook.guaranteeInDays)}{' '}
+        <TextLink href={`mailto:${ebook.supportEmail}`}>
           {ebook.supportEmail}
-        </a>
+        </TextLink>
       </FaqItem>
     </div>
   </div>
@@ -91,28 +97,6 @@ const contentsAnswer = faqContentsAnswer(gameDrawings.length);
       gap: var(--space-56);
       grid-template-columns: 0.8fr 1.2fr;
     }
-  }
-
-  .faq-link {
-    font-weight: 600;
-    overflow-wrap: anywhere;
-    text-decoration: underline;
-    text-underline-offset: 0.1875rem;
-    transition: color var(--duration-150) var(--ease-standard);
-  }
-
-  .faq-link:hover {
-    @media (hover: hover) {
-      color: var(--text);
-    }
-
-    @media (hover: none) {
-      color: var(--pine-ink);
-    }
-  }
-
-  .faq-link:not(:hover) {
-    color: var(--pine-ink);
   }
 
   .faq-list {

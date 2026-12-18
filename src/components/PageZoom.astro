@@ -3,11 +3,11 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import CloseButton from '#components/CloseButton.astro';
 import Dialog from '#components/Dialog.astro';
+import PreviewModeSwitch from '#components/PreviewModeSwitch.astro';
 import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
 import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
 import { copy, zoomPageLabel } from '#source/copy';
 import { DialogSize } from '#source/dialog-size';
-import { IconSize } from '#source/icons';
 import { PageShape } from '#source/page-shape';
 
 type Props = {
@@ -34,7 +34,7 @@ const titleId = `${dialogId}-title`;
   type="button"
 >
   <span aria-hidden="true" class="page-zoom-hint">
-    <ZoomInIcon size={IconSize.MEDIUM} />
+    <ZoomInIcon />
     {copy.text.zoomHint}
   </span>
 </button>
@@ -51,24 +51,38 @@ const titleId = `${dialogId}-title`;
       </h3>
       <CloseButton label={copy.text.zoomCloseLabel} part="page-zoom-close" />
     </div>
+    {color != null && (
+      <div class="page-zoom-mode">
+        <PreviewModeSwitch />
+      </div>
+    )}
     <div class="page-zoom-art">
-      <p class="page-zoom-loading">{copy.text.gameLoading}</p>
-      <Image
-        alt={title}
-        class:list={['page-zoom-image', { 'page-zoom-line': color != null }]}
-        loading="lazy"
-        quality={ART_IMAGE_QUALITY_PERCENT}
-        src={line}
-      />
-      {color != null && (
+      <div class="page-zoom-sheet">
+        <p class="page-zoom-loading">{copy.text.gameLoading}</p>
         <Image
           alt={title}
-          class="page-zoom-image page-zoom-color"
+          class="page-zoom-image"
           loading="lazy"
           quality={ART_IMAGE_QUALITY_PERCENT}
-          src={color}
+          src={line}
         />
-      )}
+        {color != null && (
+          <span
+            aria-hidden="true"
+            class="page-zoom-color"
+            data-part="drawing-color"
+            hidden
+          >
+            <Image
+              alt=""
+              class="page-zoom-image"
+              loading="lazy"
+              quality={ART_IMAGE_QUALITY_PERCENT}
+              src={color}
+            />
+          </span>
+        )}
+      </div>
     </div>
     <p class="page-zoom-note">{copy.text.zoomNote}</p>
   </div>
@@ -87,8 +101,7 @@ const titleId = `${dialogId}-title`;
   .page-zoom-art {
     background-color: var(--book-paper-background);
     border-block: 0.0625rem solid var(--line);
-    display: grid;
-    place-items: center;
+    min-height: 0;
     position: relative;
     width: 100%;
   }
@@ -103,20 +116,32 @@ const titleId = `${dialogId}-title`;
     width: min(36rem, calc(100vw - 2rem), calc((100dvh - 11rem) * 3 / 4));
   }
 
-  .page-zoom-body-page .page-zoom-art {
+  .page-zoom-body-page .page-zoom-art,
+  .page-zoom-body-page .page-zoom-sheet {
     aspect-ratio: 3 / 4;
   }
 
   .page-zoom-body-sample {
-    width: min(36rem, calc(100vw - 2rem), calc((100dvh - 11rem) * 4 / 5));
+    width: clamp(
+      min(20rem, calc(100vw - 2rem)),
+      calc((100dvh - 14.5rem) * 4 / 5),
+      min(36rem, calc(100vw - 2rem))
+    );
   }
 
-  .page-zoom-body-sample .page-zoom-art {
+  .page-zoom-body-sample .page-zoom-art,
+  .page-zoom-body-sample .page-zoom-sheet {
     aspect-ratio: 4 / 5;
   }
 
   .page-zoom-color {
-    display: var(--color-page-display);
+    clip-path: var(--selected-mode-clip);
+    inset: 0;
+    position: absolute;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: clip-path var(--duration-1200) var(--ease-standard);
+    }
   }
 
   .page-zoom-header {
@@ -157,10 +182,6 @@ const titleId = `${dialogId}-title`;
     width: 100%;
   }
 
-  .page-zoom-line {
-    display: var(--line-page-display);
-  }
-
   .page-zoom-loading {
     color: var(--text-soft);
     font-size: var(--font-size-14);
@@ -171,12 +192,27 @@ const titleId = `${dialogId}-title`;
     }
   }
 
+  .page-zoom-mode {
+    display: flex;
+    justify-content: center;
+    padding: 0 var(--space-16) var(--space-12);
+  }
+
   .page-zoom-note {
     color: var(--text-soft);
     font-size: var(--font-size-13);
     line-height: var(--line-height-relaxed);
     padding: var(--space-12) var(--space-20) var(--space-20);
     text-align: center;
+  }
+
+  .page-zoom-sheet {
+    display: grid;
+    inset-block: 0;
+    left: 50%;
+    place-items: center;
+    position: absolute;
+    translate: -50% 0;
   }
 
   .page-zoom-title {

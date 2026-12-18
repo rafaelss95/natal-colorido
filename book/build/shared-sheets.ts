@@ -4,9 +4,11 @@ import { castMembers, portraitPlacement } from '#build/cast';
 import { copyHtml, escapeHtml, strongHtml } from '#build/html-text';
 import { levelStarsHtml } from '#build/level-stars';
 import { logoHtml } from '#build/logo';
+import { siteInviteHtml } from '#build/site-invite';
 import { bookClosingHelp, bookCopy } from '#source/copy';
 import { ebook } from '#source/ebook';
 import { gameDrawings } from '#source/game-drawings';
+import { PrintedSource } from '#source/printed-link';
 import { starPath } from '#source/star-path';
 
 const ADVENT_CELL_HEIGHT_IN_PIXELS = 118;
@@ -176,7 +178,12 @@ export function closingSheet(assets: BookAssets): string {
   const bookClosingTextHtml = escapeHtml(bookCopy.text.bookClosingText);
   const bookClosingHelpHtml = copyHtml(bookClosingHelp, strongHtml(ebook.supportEmail));
   const bookNameHtml = logoHtml(bookCopy.text.bookName);
-  return `<section class="sheet text-sheet closing"><img alt="" class="closing-art" src="${artUrl(assets, colorVariant('tree-friends'))}"><h2 class="page-heading center">${bookClosingTitleHtml}</h2><p class="intro center">${bookClosingTextHtml}</p><p class="help center">${bookClosingHelpHtml}</p><p class="closing-brand">${bookNameHtml}</p></section>`;
+  const invite = siteInviteHtml({
+    lead: bookCopy.text.bookClosingInviteLead,
+    source: PrintedSource.BOOK,
+    text: bookCopy.text.bookClosingInviteText,
+  });
+  return `<section class="sheet text-sheet closing"><img alt="" class="closing-art" src="${artUrl(assets, colorVariant('tree-friends'))}"><h2 class="page-heading center">${bookClosingTitleHtml}</h2><p class="intro center">${bookClosingTextHtml}</p><p class="help center">${bookClosingHelpHtml}</p>${invite}<p class="closing-brand">${bookNameHtml}</p></section>`;
 }
 
 export function coverStarsSvg(stars: ReadonlyArray<CoverStar>): string {

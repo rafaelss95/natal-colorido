@@ -40,9 +40,9 @@ const variantClasses = {
   [IconButtonVariant.FLOATING]: 'icon-button-floating',
   [IconButtonVariant.ON_DARK]: 'icon-button-on-dark',
   [IconButtonVariant.OUTLINED]: 'icon-button-outlined',
-  [IconButtonVariant.TOOLBAR_CRANBERRY]: 'icon-button-toolbar-cranberry',
-  [IconButtonVariant.TOOLBAR_PINE]: 'icon-button-toolbar-pine',
-  [IconButtonVariant.TOOLBAR_TEXT]: 'icon-button-toolbar-text',
+  [IconButtonVariant.PLAIN_CRANBERRY]: 'icon-button-plain-cranberry',
+  [IconButtonVariant.PLAIN_PINE]: 'icon-button-plain-pine',
+  [IconButtonVariant.PLAIN_TEXT]: 'icon-button-plain-text',
 } satisfies Record<IconButtonVariant, string>;
 ---
 <Element
@@ -83,14 +83,14 @@ const variantClasses = {
   .icon-button-close {
     border-radius: var(--radius-pill);
     color: var(--text-soft);
-    height: 2.5rem;
-    width: 2.5rem;
+    height: 2.75rem;
+    width: 2.75rem;
   }
 
   .icon-button-close:hover:not(:active),
   .icon-button-outlined:hover:not(:active, [aria-expanded='true']),
-  .icon-button-toolbar-pine:hover:not(:active, [aria-pressed='true']),
-  .icon-button-toolbar-text:hover:not(:active, :disabled) {
+  .icon-button-plain-pine:hover:not(:active, [aria-pressed='true']),
+  .icon-button-plain-text:hover:not(:active, :disabled) {
     @media (hover: hover) {
       background-color: var(--hover-background);
     }
@@ -141,27 +141,27 @@ const variantClasses = {
     border-radius: var(--radius-12);
     box-shadow: 0 0 0 0.0625rem var(--line);
     color: var(--pine-ink);
-    height: 2.5rem;
-    width: 2.5rem;
+    height: 2.75rem;
+    width: 2.75rem;
   }
 
   .icon-button-outlined[aria-expanded='true'] {
     background-color: var(--selected-background);
   }
 
-  .icon-button-toolbar-cranberry {
+  .icon-button-plain-cranberry {
     color: var(--cranberry-ink);
   }
 
-  .icon-button-toolbar-cranberry,
-  .icon-button-toolbar-pine,
-  .icon-button-toolbar-text {
+  .icon-button-plain-cranberry,
+  .icon-button-plain-pine,
+  .icon-button-plain-text {
     border-radius: var(--radius-pill);
     height: var(--toolbar-button-height);
     width: var(--toolbar-button-width);
   }
 
-  .icon-button-toolbar-cranberry:hover:not(:active) {
+  .icon-button-plain-cranberry:hover:not(:active) {
     @media (hover: hover) {
       background-color: color-mix(
         in oklab,
@@ -171,20 +171,20 @@ const variantClasses = {
     }
   }
 
-  .icon-button-toolbar-pine:not([aria-pressed='true']) {
+  .icon-button-plain-pine:not([aria-pressed='true']) {
     color: var(--pine-ink);
   }
 
-  .icon-button-toolbar-pine[aria-pressed='true'] {
+  .icon-button-plain-pine[aria-pressed='true'] {
     background-color: var(--pine);
     color: var(--snow);
   }
 
-  .icon-button-toolbar-text:disabled {
+  .icon-button-plain-text:disabled {
     color: color-mix(in oklab, var(--text) 35%, transparent);
   }
 
-  .icon-button-toolbar-text:not(:disabled) {
+  .icon-button-plain-text:not(:disabled) {
     color: var(--text);
   }
 

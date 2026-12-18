@@ -1,37 +1,90 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
-import { ART_IMAGE_QUALITY_PERCENT, artCardSizing } from '#source/art-image';
+import fridgeMagnet from '#assets/photos/fridge-magnet.webp';
+import redPencil from '#assets/photos/red-pencil.webp';
+import PhotoCaption from '#components/PhotoCaption.astro';
+import PrintedPhoto from '#components/PrintedPhoto.astro';
 
 type Props = { image: ImageMetadata };
 
 const { image } = Astro.props;
 ---
 <div aria-hidden="true" class="float-card-motion">
-  <div class="float-card">
-    <div class="float-card-frame">
+  <div class="float-card-scene">
+    <div class="float-card-paper">
+      <svg
+        aria-hidden="true"
+        class="float-card-paper-art"
+        preserveAspectRatio="none"
+        viewBox="0 0 100 168"
+      >
+        <circle
+          class="float-card-paper-sun-disc"
+          cx="13"
+          cy="24"
+          r="5.3"
+        ></circle>
+        <path
+          class="float-card-paper-sun-rays"
+          d="M21 24h4.2M18.66 18.34l2.97-2.97M13 16v-4.2M7.34 18.34L4.37 15.37M5 24H0.8M7.34 29.66L4.37 32.63M13 32v4.2M18.66 29.66l2.97 2.97"
+        ></path>
+        <g class="float-card-paper-snowflake">
+          <path d="M3.5 64h15M6 61.5L3.5 64l2.5 2.5M15 61.5l2.5 2.5L15 66.5"></path>
+          <path
+            d="M3.5 64h15M6 61.5L3.5 64l2.5 2.5M15 61.5l2.5 2.5L15 66.5"
+            transform="rotate(60 11 64)"
+          ></path>
+          <path
+            d="M3.5 64h15M6 61.5L3.5 64l2.5 2.5M15 61.5l2.5 2.5L15 66.5"
+            transform="rotate(120 11 64)"
+          ></path>
+        </g>
+        <path class="float-card-paper-dash" d="M6 90l12-4"></path>
+        <path class="float-card-paper-dash-light" d="M3 101h11"></path>
+      </svg>
+    </div>
+    <span class="float-card-tape"></span>
+    <div class="float-card-photo">
       <Image
         alt=""
-        class="art hover-zoom"
+        class="float-card-magnet"
         loading="lazy"
-        quality={ART_IMAGE_QUALITY_PERCENT}
-        sizes={artCardSizing.sizes}
-        src={image}
-        widths={[...artCardSizing.widths]}
+        src={fridgeMagnet}
       />
+      <PrintedPhoto
+        alt=""
+        image={image}
+        sizes="(min-width: 40rem) 18rem, 80vw"
+        widths={[320, 480, image.width]}
+      >
+        <div class="float-card-caption">
+          <div class="float-card-caption-art">
+            <PhotoCaption />
+          </div>
+        </div>
+      </PrintedPhoto>
+      <Image alt="" class="float-card-pencil" loading="lazy" src={redPencil} />
     </div>
   </div>
 </div>
 <style>
-  .float-card {
-    background-color: var(--paper-white);
-    border-radius: var(--radius-12);
-    box-shadow: 0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 25%);
-    overflow: hidden;
+  .float-card-caption {
+    padding: var(--space-12) 0 var(--space-8) 7%;
   }
 
-  .float-card-frame {
-    overflow: hidden;
+  .float-card-caption-art {
+    width: 62%;
+  }
+
+  .float-card-magnet {
+    height: auto;
+    left: 50%;
+    position: absolute;
+    top: 0;
+    translate: -46% -42%;
+    width: 2.625rem;
+    z-index: var(--layer-raised);
   }
 
   .float-card-motion {
@@ -39,19 +92,115 @@ const { image } = Astro.props;
 
     @media (prefers-reduced-motion: no-preference) {
       animation: float var(--float-duration) ease-in-out infinite;
-      transform: rotate(var(--float-rotate, 0deg));
     }
+  }
+
+  .float-card-paper {
+    aspect-ratio: 100 / 168;
+    background-color: color-mix(
+      in srgb,
+      var(--paint-light-yellow) 28%,
+      var(--paper-white)
+    );
+    border-radius: var(--radius-2);
+    box-shadow: 0 0.75rem 1.5rem -0.5rem rgb(0 0 0 / 30%);
+    left: 6%;
+    position: absolute;
+    rotate: -6deg;
+    top: var(--space-24);
+    width: 75%;
+  }
+
+  .float-card-paper-art {
+    display: block;
+    height: 100%;
+    width: 100%;
+  }
+
+  .float-card-paper-dash {
+    fill: none;
+    stroke: color-mix(in srgb, var(--paint-blue) 55%, var(--paper-white));
+    stroke-linecap: round;
+    stroke-width: 1.7;
+  }
+
+  .float-card-paper-dash-light {
+    fill: none;
+    stroke: var(--paint-light-blue);
+    stroke-linecap: round;
+    stroke-width: 1.6;
+  }
+
+  .float-card-paper-snowflake {
+    fill: none;
+    stroke: color-mix(in srgb, var(--paint-blue) 52%, var(--paper-white));
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.4;
+  }
+
+  .float-card-paper-sun-disc {
+    fill: var(--paint-light-yellow);
+    stroke: var(--paint-yellow);
+    stroke-width: 1.7;
+  }
+
+  .float-card-paper-sun-rays {
+    fill: none;
+    stroke: var(--paint-yellow);
+    stroke-linecap: round;
+    stroke-width: 1.8;
+  }
+
+  .float-card-pencil {
+    bottom: 2%;
+    height: auto;
+    position: absolute;
+    right: -11%;
+    width: 42%;
+    z-index: var(--layer-raised);
+  }
+
+  .float-card-photo {
+    border-radius: var(--radius-2);
+    box-shadow: 0 1.5rem 2.5rem -0.75rem rgb(0 0 0 / 40%);
+    position: relative;
+    rotate: 2deg;
+    width: 82%;
+  }
+
+  .float-card-scene {
+    display: flex;
+    justify-content: flex-end;
+    padding-block: var(--space-24) var(--space-16);
+    position: relative;
+    width: 100%;
+  }
+
+  .float-card-tape {
+    background-color: color-mix(
+      in srgb,
+      var(--paint-light-yellow) 55%,
+      var(--paper-white)
+    );
+    box-shadow: 0 0.25rem 0.5rem -0.25rem rgb(0 0 0 / 25%);
+    height: 1.45rem;
+    opacity: 0.9;
+    position: absolute;
+    right: 15%;
+    rotate: -14deg;
+    top: var(--space-6);
+    width: 4.75rem;
   }
 
   @keyframes float {
     0%,
     100% {
-      transform: translateY(0) rotate(var(--float-rotate, 0deg));
+      transform: translateY(0);
     }
 
     50% {
-      transform: translateY(-0.625rem)
-        rotate(calc(var(--float-rotate, 0deg) + 1.5deg));
+      transform: translateY(-0.625rem);
     }
   }
 </style>

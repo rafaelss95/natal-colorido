@@ -1,0 +1,25 @@
+<svg aria-hidden="true" class="crayon-grain" focusable="false">
+  <filter height="140%" id="crayon-grain" width="140%" x="-20%" y="-20%">
+    <feTurbulence
+      baseFrequency="0.9"
+      result="noise"
+      seed="7"
+      type="fractalNoise"
+    />
+    <feColorMatrix
+      in="noise"
+      result="grain"
+      type="matrix"
+      values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 2.3"
+    />
+    <feComposite in="SourceGraphic" in2="grain" operator="in" result="grainy" />
+    <feDisplacementMap in="grainy" in2="noise" scale="1.5" />
+  </filter>
+</svg>
+<style>
+  .crayon-grain {
+    height: 0;
+    position: absolute;
+    width: 0;
+  }
+</style>

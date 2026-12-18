@@ -5,7 +5,7 @@ import { offerPhases } from '#source/offer-calendar';
 import { prices } from '#source/prices';
 ---
 <PhaseContent phases={offerPhases}>
-  <span class="discount-seal">
+  <span class="discount-seal" data-part="discount-seal">
     <span class="discount-seal-percent">
       {discountPercent(prices.discountPercent)}
     </span>
@@ -34,8 +34,8 @@ import { prices } from '#source/prices';
     top: var(--discount-seal-inset, 1rem);
 
     @media (--phone-screen) {
-      height: 3.5rem;
-      width: 3.5rem;
+      height: 3.25rem;
+      width: 3.25rem;
     }
 
     @media (--tablet-screen) {

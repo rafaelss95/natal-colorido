@@ -12,9 +12,9 @@ export const copy = {
     benefitCastText:
       'Crispim, Rubi, Algodão e a turma toda com nome, como o ursinho Mel e o pinguim Picolé.',
     benefitCastTitle: 'Uma turma com nome',
-    benefitHomeText:
-      'Os pequenos pintam pertinho de você, com tudo pronto ali mesmo, na mesa de casa.',
-    benefitHomeTitle: 'Tarde ocupada',
+    benefitPauseText:
+      'Em vez de rolar a tela, a criança escolhe, pinta e termina. Vale no papel e no jogo.',
+    benefitPauseTitle: 'Uma pausa nos vídeos',
     benefitTableText:
       'Uma página por vez, com lápis na mão e a família por perto, nas férias ou na véspera.',
     benefitTableTitle: 'Na mesa, com você',
@@ -23,7 +23,7 @@ export const copy = {
     benefitTabletTitle: 'No tablet',
     buyFullTitle: 'Quero meu livro digital',
     buyShortTitle: 'Quero o livro',
-    checkoutNote: 'Você conclui a compra na Kiwify, com Pix ou cartão.',
+    checkoutNote: 'Pix ou cartão de crédito.',
     christmasOfferLabel: 'Oferta de Natal',
     colorBeige: 'Bege',
     colorBlack: 'Preto',
@@ -57,13 +57,12 @@ export const copy = {
     cookieAcceptLabel: 'Aceitar',
     cookieBannerPixelText: 'Nada disso começa antes de você aceitar.',
     cookieBannerText:
-      'Tudo bem medirmos como você usa o site e de qual anúncio veio? A compra funciona igual.',
+      'Tudo bem medirmos como você usa o site e de qual anúncio veio? O site funciona igual.',
     cookieBannerTitle: 'Cookies de publicidade',
     cookiePrivacyLead: 'Detalhes na',
     cookiePrivacyLink: 'política de privacidade',
     cookieRefuseLabel: 'Recusar',
     countdownLabel: 'A oferta acaba em',
-    coverBadge: 'Inclui jogo de pintar',
     coverKicker: 'Livro de colorir',
     daysUnit: 'dias',
     discountOff: 'OFF',
@@ -117,40 +116,41 @@ export const copy = {
     drawingVillage: 'Vila de Natal',
     drawingWorkshop: 'A oficina do Crispim',
     drawingWreath: 'Guirlanda',
+    ebookText: 'Livro para imprimir e jogo de pintar na tela.',
     ebookTitle: 'Natal Colorido',
     exitOfferCloseLabel: 'Fechar',
     exitOfferEyebrow: 'Antes de você ir',
     exitOfferText:
       'De bônus, o livro traz o pinte por número no celular ou no tablet. É só escolher uma cor e tocar nas partes com o mesmo número.',
     familyPhotoLabel:
-      'Duas páginas do Natal Colorido impressas sobre a mesa, uma com a Rubi já começando a ser pintada, e lápis de cor ao lado.',
+      'Um menino e uma menina riem juntos à mesa com desenhos de Natal e lápis de cor.',
     faqAgeQuestion: 'Qual é a faixa etária indicada?',
     faqBonusAnswer:
-      'Logo no começo do PDF, uma página traz o QR code e o link do jogo, que abre direto no navegador. Ali também está o link do PDF com os desenhos numerados para imprimir.',
+      'Uma das primeiras páginas do livro traz o QR code e o link do jogo, que abre direto no navegador. Nela você também baixa os desenhos numerados para imprimir.',
     faqBonusQuestion: 'Como acesso o pinte por número?',
-    faqContactLead: 'Para pedir ajuda ou o cancelamento, escreva para',
     faqContentsQuestion: 'O que vem no livro?',
     faqFormatAnswer:
-      'É um PDF. Assim que o pagamento é confirmado, chega um e-mail com o acesso ao livro. Guarde esse e-mail para baixar de novo quando quiser.',
+      'Por e-mail, em PDF, depois que o pedido é confirmado. Pode levar alguns instantes, e vale olhar também o spam. Guarde a mensagem para baixar de novo quando quiser.',
     faqFormatQuestion: 'Como recebo o livro?',
-    faqGiftAnswer: 'Sim. Depois da compra, é só enviar o PDF para quem vai ganhar o presente.',
+    faqGiftAnswer: 'Sim. É só enviar o PDF para quem vai ganhar o presente.',
     faqGiftQuestion: 'Posso dar de presente?',
     faqGuaranteeQuestion: 'Como funcionam a garantia e o suporte?',
-    faqPaymentLead: '. Formas de pagamento:',
-    faqPaymentTiming: '. No Pix e no cartão, o livro chega na hora.',
+    faqPaymentTiming: ', e o livro chega por e-mail em alguns instantes.',
     faqPriceQuestion: 'Quanto custa e quais são as formas de pagamento?',
     faqPrintQuestion: 'Como imprimo as páginas?',
     faqScreenAnswer:
-      'Sim. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. No bônus pinte por número, o jogo abre no navegador: escolha uma cor e toque nas áreas com o mesmo número.',
+      'Sim. Abra o PDF num app de desenho ou de anotação e pinte com o dedo ou com uma caneta digital. O bônus pinte por número abre no navegador: é só escolher uma cor e tocar nas áreas dela.',
     faqScreenQuestion: 'Dá para pintar no celular ou no tablet?',
+    faqText: 'O Picolé responde às perguntas mais comuns.',
     faqTitle: 'Do pedido à pintura',
-    finalEyebrow: 'Receba na hora e pinte ainda hoje',
+    finalEyebrow: 'Receba por e-mail e pinte ainda hoje',
     finalFlowDownload: 'Baixe o PDF',
     finalFlowGet: 'Garanta',
     finalFlowLabel: 'Do pedido ao desenho',
     finalFlowPaint: 'Pinte',
-    finalText: 'Crispim, Rubi, Algodão e a turma toda, para pintar do seu jeito.',
-    finalTitle: 'Um Natal para pintar',
+    finalText:
+      'Mas o desenho pintado hoje pode ir para lá amanhã. Vai ter árvore azul, Papai Noel de cabelo verde e neve cor-de-rosa.',
+    finalTitle: 'Ninguém cola print de vídeo na geladeira',
     footerCookiesLink: 'Cookies',
     footerExitOfferLink: 'Oferta de saída',
     footerGameLink: 'Jogo',
@@ -160,13 +160,14 @@ export const copy = {
     footerText: 'Livro de colorir 100% digital. Baixe, imprima e pinte.',
     forWhomEyebrow: 'Para a família',
     forWhomTitle: 'Férias em casa, com lápis na mão',
+    freeSampleButton: 'Baixar desenho grátis',
+    freeSampleDescription: 'Baixe o meu desenho, imprima em A4 e separe os lápis de cor.',
+    freeSampleLabel: 'Um presente para você',
+    freeSampleTitle: 'Vamos pintar juntos?',
     gameBackLabel: 'Voltar para os desenhos',
     gameBackText: 'Desenhos',
     gameBadgeContinue: 'Continuar',
     gameBadgeDone: 'Pintado',
-    gameBookDownloadName: 'Natal Colorido - Pinte por numero.pdf',
-    gameBookLabel: 'Baixar o livro digital',
-    gameBookLink: 'Livro digital',
     gameCoachDone: 'Desenho completo!',
     gameCoachFreeClick: 'Clique nas partes que quiser pintar',
     gameCoachFreeTouch: 'Toque nas partes que quiser pintar',
@@ -199,14 +200,18 @@ export const copy = {
     gamePageTitle: 'Natal Colorido: pinte na tela',
     gamePeek: 'Espiar',
     gamePeekBack: 'Voltar a pintar',
-    gamePreviewFree: 'Ou pinte livre, com as cores que quiser',
-    gamePreviewPaper: 'No papel também: todos os desenhos numerados em PDF',
-    gamePreviewTap: 'Toque na área e a cor do número aparece',
+    gamePreviewFreeText: 'Com as cores que quiser.',
+    gamePreviewFreeTitle: 'Ou pinte livre',
+    gamePreviewPaperText: 'Todos numerados, em PDF.',
+    gamePreviewPaperTitle: 'No papel também',
+    gamePreviewTapText: 'A cor do número aparece.',
+    gamePreviewTapTitle: 'Toque na área',
     gamePreviewTitle: 'Pinte por número na tela',
     gamePreviewVideoCaption:
       'Sem som. O Mel, o ursinho, vai sendo pintado por número no tablet, uma parte de cada vez.',
     gamePreviewVideoLabel: 'Vídeo do Mel, o ursinho, sendo pintado por número no tablet',
-    gamePreviewZoom: 'Aproxime para pintar as partes pequenas',
+    gamePreviewZoomText: 'Para pintar as partes pequenas.',
+    gamePreviewZoomTitle: 'Chegue mais perto',
     gameProgressLabel: 'Progresso',
     gameRestart: 'Recomeçar',
     gameRestartCancel: 'Cancelar',
@@ -224,11 +229,11 @@ export const copy = {
     gameZoomOut: 'Diminuir zoom',
     giftLinkLabel: 'Quero dar de presente',
     heroBookImageLabel: 'Capa do livro Natal Colorido, com o Papai Noel e páginas coloridas',
-    heroDigitalNote: 'O PDF chega por e-mail e você imprime quantas vezes quiser.',
+    heroDigitalNote: 'O PDF chega por e-mail, prontinho para imprimir.',
     heroGameImageLabel: 'Tela do jogo de pintar, com o ursinho todo pintado e as cores usadas',
     heroGameLabel: 'Jogo de pintar na tela',
     heroLead:
-      'Imprima quantas vezes quiser e ganhe um jogo para pintar os mesmos desenhos no celular ou no tablet. O PDF chega por e-mail.',
+      'Receba o PDF por e-mail e imprima quantas vezes quiser. O jogo para pintar no celular ou tablet vai de presente.',
     heroSeeDrawings: 'Ver desenhos',
     heroTitleAccent: 'pintar em família',
     hoursUnit: 'horas',
@@ -239,10 +244,9 @@ export const copy = {
     includedCertificatePurpose: 'Para entregar quando a criança terminar o livro.',
     includedColorIdeas: 'Ideias de cores para cada desenho',
     includedColorIdeasPurpose: 'Os desenhos já pintados, para quando faltar ideia.',
-    includedGame: 'Pinte por número no papel, no celular ou no tablet',
-    includedGamePurpose: 'Cada área traz o número da cor, para pintar sem errar.',
-    includedPagesPurpose: 'Simples para os pequenos, detalhados para quem já pinta.',
-    includedTag: 'Incluso',
+    includedGame: 'Pinte por número no papel e no jogo',
+    includedGamePurpose: 'Com a pintura livre, são 3 jeitos de pintar.',
+    includedPagesPurpose: 'Simples para as crianças menores, detalhados para as maiores.',
     includedTitle: 'O que vem no livro',
     llmsHomeLink: 'Loja do livro',
     llmsPagesTitle: 'Páginas',
@@ -258,18 +262,17 @@ export const copy = {
     navigationQuestions: 'Dúvidas',
     offerLabelLastDay: 'Último dia da oferta',
     offerLabelLastDays: 'Últimos dias da oferta',
-    offerSubtitle: 'Livro para imprimir + jogo de pintar na tela.',
     pageGingerbreadHouse: 'A casinha do Gengibrinho',
     pageSleigh: 'Crispim e Rubi no trenó',
     pageTitle: 'Natal Colorido: livro de colorir de Natal em PDF',
     paymentMethods: 'Pix ou cartão de crédito',
-    paymentNote: 'O livro chega no seu e-mail assim que o pagamento é aprovado.',
+    paymentNote: 'O livro chega no seu e-mail em alguns instantes.',
     previewColorTab: 'Colorido (inspiração)',
     previewLineTab: 'Preto e branco',
     previewModeLabel: 'Modo de prévia',
     previewsText:
-      'Simples para os pequenos e detalhados para os maiores, em traço preto. O modo colorido mostra uma ideia de como pode ficar.',
-    previewsTitle: 'O que os pequenos vão pintar',
+      'Simples para as crianças menores e detalhados para as maiores, em traço preto. O modo colorido mostra uma ideia de como pode ficar.',
+    previewsTitle: 'O que as crianças vão pintar',
     priceLabel: 'Preço',
     priceNoteLastDay: 'só até hoje',
     privacyBackLabel: 'Voltar para o livro',
@@ -307,7 +310,7 @@ export const copy = {
     shareCopied: 'Link copiado!',
     shareCopyLabel: 'Copiar link',
     shareImageAlt:
-      'Capa do livro Natal Colorido ao lado de páginas do Crispim e da Rubi para pintar',
+      'Capa do livro Natal Colorido ao lado do jogo de pintar, com o ursinho todo pintado',
     shareLabel: 'Compartilhe com quem vai gostar',
     shareTitle: 'Natal Colorido, livro de colorir digital',
     shareWhatsAppLabel: 'Compartilhar no WhatsApp',
@@ -375,6 +378,8 @@ export const bookCopy = {
     bookCharacterRubiRole: 'a rena',
     bookCharacterTicoName: 'Tico',
     bookCharacterTicoRole: 'o duende',
+    bookClosingInviteLead: 'Gostou do livro?',
+    bookClosingInviteText: 'Mostre para quem também vai amar pintar:',
     bookClosingText:
       'Obrigado por levar o Natal Colorido para a sua casa. Quando terminar, imprima de novo e invente outras cores.',
     bookClosingTitle: 'Feliz Natal!',
@@ -490,6 +495,8 @@ export const bookCopy = {
     crispimMailUseLetter: 'Deixe a cartinha perto da árvore para o Crispim buscar.',
     crispimMailUseReply: 'Na véspera, troque a cartinha pela resposta e pelo certificado.',
     crispimMailUseTitle: 'Como usar',
+    freeSampleInviteLead: 'Gostou do Crispim?',
+    freeSampleInviteText: 'Venha pintar a turma toda:',
     numberedBookExample:
       'No fim, o desenho fica como este. As últimas páginas mostram todos os desenhos pintados, para conferir. Se a impressora for preto e branco, use o nome da cor que aparece embaixo de cada número.',
     numberedBookHelp: 'Imprima em folha A4, na vertical, com a opção "Ajustar à página".',
@@ -522,7 +529,7 @@ export function bookHelp(email: string): string {
 }
 
 export function bookHowToIntro(drawingCount: number): string {
-  return `${countForm(drawingCount, 'É', 'São')} ${countedText(drawingCount, 'desenho', 'desenhos')} para pintar do jeito que os pequenos quiserem. Escolha um, imprima e pinte. Pode imprimir de novo sempre que quiser.`;
+  return `${countForm(drawingCount, 'É', 'São')} ${countedText(drawingCount, 'desenho', 'desenhos')} para a criança pintar do jeito que quiser. Escolha um, imprima e pinte. Pode imprimir de novo sempre que quiser.`;
 }
 
 export function bookHowToLevelDetailed(minimumAge: number, maximumAge: number): string {
@@ -574,7 +581,7 @@ export function exitOfferTitle(drawingCount: number): string {
 }
 
 export function faqAgeAnswer(minimumAge: number, maximumAge: number): string {
-  return `De ${ageRange(minimumAge, maximumAge)}. Os desenhos simples, com uma estrela, têm formas grandes para os pequenos. Os detalhados, com duas estrelas, trazem cenas para os maiores.`;
+  return `De ${ageRange(minimumAge, maximumAge)}. Os desenhos simples, com uma estrela, têm formas grandes, para as crianças menores. Os detalhados, com duas estrelas, trazem cenas para as maiores.`;
 }
 
 export function faqContentsAnswer(drawingCount: number): string {
@@ -582,7 +589,11 @@ export function faqContentsAnswer(drawingCount: number): string {
 }
 
 export function faqGuaranteeAnswer(dayCount: number): string {
-  return `Você tem ${countedText(dayCount, 'dia', 'dias')} para pedir o dinheiro de volta, e basta um e-mail.`;
+  return `Você tem ${countedText(dayCount, 'dia', 'dias')} para pedir o dinheiro de volta. Nesse caso, ou se precisar de ajuda, escreva para`;
+}
+
+export function faqPayment(paymentMethods: string): string {
+  return `. Aceitamos ${paymentMethods}`;
 }
 
 export function faqPriceUntil(lastDayNumber: number): string {
@@ -651,6 +662,10 @@ export function numberedBookStepOrder(firstNumber: number): string {
 
 export function paymentSummary(guaranteeDayCount: number): string {
   return `Pix ou cartão · Garantia de ${countedText(guaranteeDayCount, 'dia', 'dias')}`;
+}
+
+export function priceDeadline(lastDayNumber: number): string {
+  return `até ${groupedNumber(lastDayNumber)}/12`;
 }
 
 export function priceNote(lastDayNumber: number): string {

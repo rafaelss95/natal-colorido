@@ -6,17 +6,19 @@ import { pagedGrid, pageFooterHtml } from '#build/book-sheets';
 import { escapeHtml } from '#build/html-text';
 import { logoHtml } from '#build/logo';
 import { coverStarsSvg, DRAWING_VIEW_BOX } from '#build/shared-sheets';
+import { siteLineHtml } from '#build/site-invite';
 import { ageRangesInYears } from '#source/age-ranges';
 import { colorNameText } from '#source/color-name';
 import { bookCopy, minimumAgeNote, numberedBookLead, numberedBookStepOrder } from '#source/copy';
 import { shownColorNumbers } from '#source/drawing-data';
 import { gameDrawings } from '#source/game-drawings';
+import { PrintedSource } from '#source/printed-link';
 
 const FIRST_COLOR_NUMBER = 1;
 const ANSWERS_PAGE_DRAWING_COUNT = 12;
 const LABEL_FONT_SCALE_RATIO = 0.78;
 const coverStars = [
-  { column: 20, radius: 3, row: 30 },
+  { column: 140, radius: 3, row: 44 },
   { column: 180, radius: 2.4, row: 22 },
   { column: 160, radius: 3.2, row: 90 },
   { column: 30, radius: 2.2, row: 120 },
@@ -108,7 +110,7 @@ function numberedSheet(
   if (analysis == null) {
     throw new Error(`Missing analysis for ${id}`);
   }
-  return `<section class="sheet page numbered-page"><div class="legend">${legendHtml(analysis)}</div><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"><svg class="numbers-overlay" viewBox="${DRAWING_VIEW_BOX}" xmlns="http://www.w3.org/2000/svg">${labelsSvg(analysis)}</svg></div>${pageFooterHtml({ level, number, title })}</section>`;
+  return `<section class="sheet page numbered-page"><div class="legend">${legendHtml(analysis)}</div><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"><svg class="numbers-overlay" viewBox="${DRAWING_VIEW_BOX}" xmlns="http://www.w3.org/2000/svg">${labelsSvg(analysis)}</svg></div>${pageFooterHtml({ level, number, title })}${number == null ? '' : siteLineHtml(PrintedSource.BOOK)}</section>`;
 }
 
 function labelsSvg({ palette, regions }: DrawingAnalysis): string {

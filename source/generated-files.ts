@@ -3,8 +3,10 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { usedCopyText } from '#source/copy-usage';
+import { freeSample } from '#source/free-sample';
 import { NUMBERED_BOOK_PATH } from '#source/game-drawings';
 import { importedFiles } from '#source/import-graph';
+import { shareImage } from '#source/share-image';
 
 const DELIVERED_FILE_NAME = 'book/delivered-files.json';
 const GENERATED_ATTRIBUTES = '-merge linguist-generated';
@@ -17,6 +19,7 @@ const bookInputPrefixes = [
   'book/build/book.css',
   'book/build/logo-mark.svg',
   'book/build/numbered-book.css',
+  'book/build/site-invite.css',
   'book/originals/',
   'src/assets/videos/game-preview-poster.jpg',
 ] as const;
@@ -29,6 +32,12 @@ const excludedInputPrefixes = [
   'source/stylelint/',
   'source/worker.ts',
 ] as const;
+const freeSampleEntryPaths = ['book/build/build-free-sample.ts'] as const;
+const freeSampleInputPrefixes = [
+  `book/art/${freeSample.drawing}.svg`,
+  'book/build/book.css',
+  'book/build/site-invite.css',
+] as const;
 const giftEntryPaths = ['book/build/build-crispim-mail.ts'] as const;
 const giftInputPrefixes = [
   'book/art/',
@@ -40,6 +49,20 @@ const giftInputPrefixes = [
   'src/assets/videos/game-preview-poster.jpg',
 ] as const;
 const COPY_FILE_PATH = 'source/copy.ts';
+const portraitEntryPaths = ['book/build/build-portraits.ts'] as const;
+const portraitInputPrefixes = [
+  'book/art/crispim-color.svg',
+  'book/art/penguin-color.svg',
+  'book/art/rubi-color.svg',
+  'book/art/snowman-color.svg',
+  'book/art/teddy-color.svg',
+  'book/originals/sheet/crispim/kneeling-with-gift.svg',
+] as const;
+const shareImageEntryPaths = [
+  'scripts/capture-share-image.ts',
+  'src/components/SectionEdge.astro',
+  'src/sections/Hero.astro',
+] as const;
 const videoEntryPaths = [
   'scripts/record-game-video.ts',
   'src/layouts/BaseLayout.astro',
@@ -52,15 +75,21 @@ const textInputExtensions = ['.astro', '.css', '.ts'] as const;
 export enum GeneratedOutput {
   BOOK = 'book',
   DRAWING = 'drawing',
+  FREE_SAMPLE = 'free-sample',
   GIFT = 'gift',
+  PORTRAITS = 'portraits',
+  SHARE_IMAGE = 'share-image',
   VIDEO = 'video',
 }
 
 export const generationOrder = [
   GeneratedOutput.DRAWING,
+  GeneratedOutput.PORTRAITS,
+  GeneratedOutput.FREE_SAMPLE,
   GeneratedOutput.BOOK,
   GeneratedOutput.VIDEO,
   GeneratedOutput.GIFT,
+  GeneratedOutput.SHARE_IMAGE,
 ] as const;
 
 export function baseFingerprint(root: string, output: GeneratedOutput, baseRef: string): string {
@@ -169,8 +198,14 @@ export function generatedCommand(output: GeneratedOutput): string {
       return 'npm run book:build';
     case GeneratedOutput.DRAWING:
       return 'npm run book:draw';
+    case GeneratedOutput.FREE_SAMPLE:
+      return 'npm run book:free-sample';
     case GeneratedOutput.GIFT:
       return 'npm run book:gift';
+    case GeneratedOutput.PORTRAITS:
+      return 'npm run book:portraits';
+    case GeneratedOutput.SHARE_IMAGE:
+      return 'npm run capture:share-image';
     case GeneratedOutput.VIDEO:
       return 'npm run record:video';
   }
@@ -228,8 +263,14 @@ export function generatedFiles(output: GeneratedOutput): ReadonlyArray<string> {
       ];
     case GeneratedOutput.DRAWING:
       return ['book/art/'];
+    case GeneratedOutput.FREE_SAMPLE:
+      return [`public${freeSample.path}`];
     case GeneratedOutput.GIFT:
       return ['book/out/correio-do-crispim-cartao.png', 'book/out/correio-do-crispim.pdf'];
+    case GeneratedOutput.PORTRAITS:
+      return ['src/assets/characters/'];
+    case GeneratedOutput.SHARE_IMAGE:
+      return [`public${shareImage.path}`];
     case GeneratedOutput.VIDEO:
       return [
         'public/videos/game-preview.mp4',
@@ -253,8 +294,14 @@ function inputPrefixes(output: GeneratedOutput): ReadonlyArray<string> {
       return bookInputPrefixes;
     case GeneratedOutput.DRAWING:
       return ['book/drawing/', 'book/originals/'];
+    case GeneratedOutput.FREE_SAMPLE:
+      return freeSampleInputPrefixes;
     case GeneratedOutput.GIFT:
       return giftInputPrefixes;
+    case GeneratedOutput.PORTRAITS:
+      return portraitInputPrefixes;
+    case GeneratedOutput.SHARE_IMAGE:
+      return ['src/styles/'];
     case GeneratedOutput.VIDEO:
       return ['src/assets/game/teddy/', 'src/styles/'];
   }
@@ -266,8 +313,14 @@ function entryPaths(output: GeneratedOutput): ReadonlyArray<string> {
       return bookEntryPaths;
     case GeneratedOutput.DRAWING:
       return [];
+    case GeneratedOutput.FREE_SAMPLE:
+      return freeSampleEntryPaths;
     case GeneratedOutput.GIFT:
       return giftEntryPaths;
+    case GeneratedOutput.PORTRAITS:
+      return portraitEntryPaths;
+    case GeneratedOutput.SHARE_IMAGE:
+      return shareImageEntryPaths;
     case GeneratedOutput.VIDEO:
       return videoEntryPaths;
   }

@@ -110,7 +110,7 @@ export async function openDrawing(id: string): Promise<boolean> {
   state.drawing = drawing;
   setPeeking(false);
   fillLeftovers(drawing);
-  state.selectedNumber = firstOpenNumber(drawing);
+  state.selectedNumber = numberToSelect(drawing);
   renderLabels(drawing);
   loading.hidden = true;
   sheet.style.visibility = 'visible';
@@ -185,7 +185,7 @@ function animateFill(drawing: ActiveDrawing, region: number): void {
   const start = performance.now();
   drawing.animating.add(region);
   const step = (now: number): void => {
-    if (state.drawing !== drawing) {
+    if (state.drawing !== drawing || !drawing.animating.has(region)) {
       return;
     }
     const progress = Math.min(1, (now - start) / FILL_DURATION_IN_MILLISECONDS);
@@ -199,6 +199,17 @@ function animateFill(drawing: ActiveDrawing, region: number): void {
     drawing.animating.delete(region);
   };
   globalThis.requestAnimationFrame(step);
+}
+
+function settleAnimations(drawing: ActiveDrawing): void {
+  if (drawing.animating.size === 0) {
+    return;
+  }
+  for (const region of drawing.animating) {
+    paintRegion(drawing.image, drawing.regions, region, regionColor(drawing, region));
+  }
+  drawing.animating.clear();
+  paintContext?.putImageData(drawing.image, 0, 0);
 }
 
 function celebrate(drawing: ActiveDrawing): void {
@@ -233,7 +244,8 @@ function completeDrawing(): void {
       drawing.freeColors.set(position + 1, state.freeIndex);
     }
   }
-  state.selectedNumber = firstOpenNumber(drawing);
+  state.selectedNumber = numberToSelect(drawing);
+  settleAnimations(drawing);
   drawAll();
   renderSwatches();
   refreshSheet();
@@ -305,8 +317,9 @@ function fillLeftovers(drawing: ActiveDrawing): void {
   }
 }
 
-function firstOpenNumber(drawing: ActiveDrawing): number {
-  return drawing.data.palette.find((entry) => !isColorDone(drawing, entry.number))?.number ?? 1;
+function numberToSelect(drawing: ActiveDrawing): number {
+  const numbers = [...drawing.shownNumbers.keys()];
+  return numbers.find((number) => !isColorDone(drawing, number)) ?? numbers.at(-1) ?? 1;
 }
 
 function isColorDone(drawing: ActiveDrawing, number: number): boolean {
@@ -574,9 +587,13 @@ function tapDrawing(clientX: number, clientY: number): void {
     const wasCovered = coveredRatio(drawing.data.regions, drawing.freeColors) >= 1;
     drawing.freeColors.set(region, state.freeIndex);
     showRipple(clientX, clientY, colorText(freeColor(state.freeIndex)));
+    const isFinished = !wasCovered && coveredRatio(drawing.data.regions, drawing.freeColors) >= 1;
     animateFill(drawing, region);
+    if (isFinished) {
+      settleAnimations(drawing);
+    }
     persist(drawing);
-    if (!wasCovered && coveredRatio(drawing.data.regions, drawing.freeColors) >= 1) {
+    if (isFinished) {
       celebrate(drawing);
     }
     return;
@@ -614,8 +631,9 @@ function finishTap(drawing: ActiveDrawing, region: number, number: number): void
   const isFinished = isDrawingDone(drawing);
   if (isFinished) {
     fillLeftovers(drawing);
+    settleAnimations(drawing);
   } else {
-    state.selectedNumber = firstOpenNumber(drawing);
+    state.selectedNumber = numberToSelect(drawing);
     showToast(copy.text.gameToastColorDone);
   }
   drawAll();
@@ -737,7 +755,7 @@ requiredElement<HTMLButtonElement>('[data-part="game-restart-confirm"]').addEven
     } else {
       drawing.numberColors.clear();
     }
-    state.selectedNumber = firstOpenNumber(drawing);
+    state.selectedNumber = numberToSelect(drawing);
     drawAll();
     renderSwatches();
     refreshSheet();

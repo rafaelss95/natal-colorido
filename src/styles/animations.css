@@ -59,6 +59,40 @@
   box-shadow: var(--card-shadow, 0 0 transparent);
 }
 
+.hover-swing {
+  transform-origin: center top;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      box-shadow var(--duration-250) var(--ease-standard),
+      rotate var(--duration-1200) var(--ease-swing);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: box-shadow var(--duration-250) var(--ease-standard);
+  }
+}
+
+.hover-swing:hover {
+  @media (hover: hover) {
+    box-shadow:
+      var(--card-shadow, 0 0 transparent),
+      0 1.125rem 1.875rem -1.125rem rgb(0 0 0 / 50%);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    rotate: var(--swing-angle);
+  }
+
+  @media (hover: none) {
+    box-shadow: var(--card-shadow, 0 0 transparent);
+  }
+}
+
+.hover-swing:not(:hover) {
+  box-shadow: var(--card-shadow, 0 0 transparent);
+}
+
 .hover-tilt {
   @media (prefers-reduced-motion: no-preference) {
     transition:

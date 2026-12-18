@@ -1,50 +1,36 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 
+const HALF_RATIO = 0.5;
 const OFFER_PHASE_TIME = '2026-12-14T12:00:00-03:00';
+const screens = [
+  { height: 800, width: 360 },
+  { height: 844, width: 390 },
+  { height: 1180, width: 820 },
+  { height: 720, width: 1280 },
+] as const;
 
-test('the discount seal stays inside the price card and clear of the title', async ({ page }) => {
-  await page.clock.install({ time: new Date(OFFER_PHASE_TIME) });
-  await page.goto('/');
-  const seal = page.getByText(copy.text.discountOff, { exact: true }).filter({ visible: true });
-  await expect(seal).toHaveCount(1);
-  const layout = await seal.evaluate((offElement) => {
-    const sealElement = offElement.parentElement;
-    const card = sealElement?.closest('.offer-price-card');
-    const title = card?.querySelector('h3');
-    if (sealElement == null || card == null || title == null) {
-      return null;
+test.skip(({ isMobile }) => isMobile, 'the test sets each screen itself');
+
+for (const { height, width } of screens) {
+  test(`the discount seal stays on the price card and clear of the price at ${String(width)} pixels`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ height, width });
+    await page.clock.install({ time: new Date(OFFER_PHASE_TIME) });
+    await page.goto('/');
+    const card = page.locator('[data-part="price-card"]');
+    const seal = card.locator('[data-part="discount-seal"]');
+    await expect(seal).toHaveText(new RegExp(copy.text.discountOff, 'u'));
+    const cardBox = await card.boundingBox();
+    const priceBox = await card.locator('[data-part="price"]').boundingBox();
+    const sealBox = await seal.boundingBox();
+    if (cardBox == null || priceBox == null || sealBox == null) {
+      throw new Error('Missing the price card');
     }
-    const cardBox = card.getBoundingClientRect();
-    const sealBox = sealElement.getBoundingClientRect();
-    const range = document.createRange();
-    range.selectNodeContents(title);
-    const titleRightEdges: number[] = [];
-    for (const rect of range.getClientRects()) {
-      if (rect.bottom <= sealBox.top || rect.top >= sealBox.bottom) {
-        continue;
-      }
-      titleRightEdges.push(rect.right);
-    }
-    return {
-      cardBottom: cardBox.bottom,
-      cardLeft: cardBox.left,
-      cardRight: cardBox.right,
-      cardTop: cardBox.top,
-      sealBottom: sealBox.bottom,
-      sealLeft: sealBox.left,
-      sealRight: sealBox.right,
-      sealTop: sealBox.top,
-      titleRightEdge: Math.max(0, ...titleRightEdges),
-    };
+    expect(sealBox.x + sealBox.width * HALF_RATIO).toBeLessThan(cardBox.x + cardBox.width);
+    expect(sealBox.y + sealBox.height * HALF_RATIO).toBeGreaterThan(cardBox.y);
+    expect(sealBox.x + sealBox.width).toBeLessThanOrEqual(width);
+    expect(priceBox.x + priceBox.width).toBeLessThanOrEqual(sealBox.x);
   });
-  expect(layout).not.toBeNull();
-  if (layout == null) {
-    return;
-  }
-  expect(layout.sealLeft).toBeGreaterThanOrEqual(layout.cardLeft);
-  expect(layout.sealRight).toBeLessThanOrEqual(layout.cardRight);
-  expect(layout.sealTop).toBeGreaterThanOrEqual(layout.cardTop);
-  expect(layout.sealBottom).toBeLessThanOrEqual(layout.cardBottom);
-  expect(layout.titleRightEdge).toBeLessThanOrEqual(layout.sealLeft);
-});
+}

@@ -21,12 +21,11 @@ export async function labelCenters(page: Page): Promise<ReadonlyArray<Point>> {
   return centers;
 }
 
-export async function paintNextPart(page: Page): Promise<boolean> {
-  const label = paintableLabels(page);
+async function paintLabel(page: Page, label: Locator): Promise<boolean> {
   if ((await label.count()) === 0) {
     return false;
   }
-  const box = await label.first().boundingBox();
+  const box = await label.boundingBox();
   if (box == null) {
     return false;
   }
@@ -34,19 +33,36 @@ export async function paintNextPart(page: Page): Promise<boolean> {
   return true;
 }
 
-export async function paintWholeDrawing(page: Page): Promise<void> {
+export function paintNextPart(page: Page): Promise<boolean> {
+  return paintLabel(page, paintableLabels(page).first());
+}
+
+export async function paintWholeDrawing(page: Page): Promise<PaintedLabel | null> {
   const doneDialog = page.getByRole('dialog', { name: copy.text.gameDoneTitle });
+  let last: PaintedLabel | null = null;
   for (let tap = 0; tap < MAXIMUM_TAP_COUNT; tap += 1) {
     if (await doneDialog.isVisible()) {
-      return;
+      return last;
     }
-    if (await paintNextPart(page)) {
-      continue;
+    const label = paintableLabels(page).first();
+    if ((await label.count()) > 0) {
+      const [column, row, shownNumber] = await Promise.all([
+        label.getAttribute('x'),
+        label.getAttribute('y'),
+        label.textContent(),
+      ]);
+      if (await paintLabel(page, label)) {
+        last = { column: Number(column), row: Number(row), shownNumber: shownNumber ?? '' };
+        continue;
+      }
     }
     await expect
       .poll(async () => (await doneDialog.isVisible()) || (await paintableLabels(page).count()) > 0)
       .toBe(true);
   }
+  return last;
 }
+
+export type PaintedLabel = { column: number; row: number; shownNumber: string };
 
 type Point = { left: number; top: number };

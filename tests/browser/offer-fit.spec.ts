@@ -1,17 +1,20 @@
 import { expect, test } from '@playwright/test';
-import { copy, guaranteeNote } from '#source/copy';
-import { ebook } from '#source/ebook';
+import { copy } from '#source/copy';
+import { laptopScreens } from '#tests/browser/laptop-screens';
 
-test.skip(({ isMobile }) => isMobile, 'the test sets the laptop size itself');
+test.skip(({ isMobile }) => isMobile, 'the test sets each screen itself');
 
-test('on a 13-inch laptop the whole book offer fits one screen', async ({ page }) => {
-  await page.setViewportSize({ height: 760, width: 1440 });
-  await page.goto('/');
-  await page.getByRole('link', { exact: true, name: copy.text.navigationBook }).first().click();
-  await expect(page.getByText(copy.text.includedTitle, { exact: true })).toBeInViewport();
-  await expect(page.getByText(guaranteeNote(ebook.guaranteeInDays)).first()).toBeInViewport({
-    ratio: 1,
+for (const { height, name, width } of laptopScreens) {
+  test(`the whole book offer fits ${name}`, async ({ page }) => {
+    await page.setViewportSize({ height, width });
+    await page.goto('/');
+    await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
+    await page.getByRole('link', { exact: true, name: copy.text.navigationBook }).first().click();
+    const offer = page.locator('[data-part="offer"]');
+    const title = offer.getByRole('heading', { name: copy.text.ebookTitle });
+    const buyButton = offer.locator('[data-part="price-card"] [data-part="buy-button"]').last();
+    await expect(title).toBeInViewport({ ratio: 1 });
+    await expect(buyButton).toBeInViewport({ ratio: 1 });
+    await expect(offer.locator('[data-part="offer-label"]')).toBeInViewport({ ratio: 1 });
   });
-  await expect(page.locator('[data-part="offer-label"]')).toHaveText(copy.text.slideCover);
-  await expect(page.locator('[data-part="offer-label"]')).toBeInViewport({ ratio: 1 });
-});
+}

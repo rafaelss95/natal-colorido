@@ -11,7 +11,7 @@ import { IconSize } from '#source/icons';
   type="button"
 >
   <ArrowLeftIcon size={IconSize.EXTRA_LARGE} />
-  <span class="game-back-button-text">{copy.text.gameBackText}</span>
+  <span class="visually-hidden-on-side-layout">{copy.text.gameBackText}</span>
 </button>
 <style>
   .game-back-button {
@@ -36,17 +36,6 @@ import { IconSize } from '#source/icons';
 
     @media (--tablet-screen) {
       padding-inline: var(--space-12);
-    }
-  }
-
-  .game-back-button-text {
-    @media (--side-layout) {
-      clip-path: inset(50%);
-      height: 0.0625rem;
-      overflow: hidden;
-      position: absolute;
-      white-space: nowrap;
-      width: 0.0625rem;
     }
   }
 

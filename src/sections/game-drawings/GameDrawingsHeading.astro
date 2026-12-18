@@ -1,57 +1,16 @@
 ---
-import DownloadIcon from '#components/icons/DownloadIcon.astro';
 import { copy } from '#source/copy';
-import { NUMBERED_BOOK_PATH } from '#source/game-drawings';
-import { IconSize } from '#source/icons';
 ---
 <div class="game-drawings-heading">
-  <div class="game-drawings-heading-title-row">
-    <h1 class="game-drawings-heading-title" id="game-title">
-      {copy.text.gameTitle}
-    </h1>
-    <a
-      aria-label={copy.text.gameBookLabel}
-      class="game-drawings-heading-book"
-      download={copy.text.gameBookDownloadName}
-      href={NUMBERED_BOOK_PATH}
-    >
-      <DownloadIcon size={IconSize.MEDIUM} />
-      {copy.text.gameBookLink}
-    </a>
-  </div>
+  <h1 class="game-drawings-heading-title" id="game-title">
+    {copy.text.gameTitle}
+  </h1>
   <p class="game-drawings-heading-intro">{copy.text.gameIntro}</p>
 </div>
 <style>
   .game-drawings-heading {
     display: grid;
     gap: var(--space-10);
-  }
-
-  .game-drawings-heading-book {
-    align-items: center;
-    border: 0.0625rem solid var(--pine-ink);
-    border-radius: var(--radius-pill);
-    color: var(--pine-ink);
-    display: inline-flex;
-    font-size: var(--font-size-15);
-    font-weight: 600;
-    gap: var(--space-6);
-    min-height: 2.75rem;
-    padding-inline: var(--space-16);
-    transition:
-      background-color var(--duration-150) var(--ease-standard),
-      transform var(--duration-150) var(--ease-standard);
-  }
-
-  .game-drawings-heading-book:active {
-    transform: translateY(0.1875rem);
-  }
-
-  .game-drawings-heading-book:hover:not(:active) {
-    @media (hover: hover) {
-      background-color: var(--hover-background);
-      transform: translateY(-0.125rem);
-    }
   }
 
   .game-drawings-heading-intro {
@@ -64,13 +23,5 @@ import { IconSize } from '#source/icons';
     font-family: var(--font-festive);
     font-size: clamp(2rem, 6vw, 3rem);
     line-height: var(--line-height-tight);
-  }
-
-  .game-drawings-heading-title-row {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-8) var(--space-16);
-    justify-content: space-between;
   }
 </style>

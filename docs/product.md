@@ -15,32 +15,40 @@ Parents and relatives of children from 2 to 8 who want a cheap activity for the 
 ## Product
 
 - 48 drawings to paint in one PDF, sized for A4 paper, with an Advent calendar, an artist certificate, and every page already colored as ideas
-- Bonus: the same pages numbered for color by number, as a PDF to print and as a game in the browser, both at a hidden address printed in the numbered PDF
+- Bonus: the same pages numbered for color by number, as a PDF to print and as a game in the browser, both at a hidden address printed in the book
 - The child colors on paper from any printer, or on a tablet or phone in a drawing app
 - Three recurring characters: Santa (Crispim), the reindeer (Rubi), and the snowman
 - R$ 14,97 until December 24, then R$ 29,90
+- The Correio do Crispim, sold next to the book at the checkout as the order bump
 - The checkout platform sends an email that leads the buyer to the book
 - 7 day money back guarantee
-- Pix or credit card, as the checkout offers, and both deliver right away
+- Pix or credit card, as the checkout offers. The email comes after the payment is confirmed and can take a few moments, so the copy never promises the book on the spot
 
 ## Page
 
 The sections run in this order.
 
 1. Hero with the title, the price, and the buy button
-2. Drawings, a grid of three marked samples with zoom, a switch between line art and colored pages, and a card with the remaining drawing count and a buy button
-3. Advent grid, one drawing a day for the 24 days of December
-4. Who it is for
+2. Drawings, a grid of three marked samples with zoom, a switch between line art and colored pages that the zoom repeats, and a card with the remaining drawing count and a buy button. Visitors can download one free A4 drawing of Crispim without signing up. The sheet carries the address of the site and a QR code, so whoever sees it can find the store
+3. Who it is for
+4. Bonus, the color by number game
 5. Offer with the details, the price, the buy button, and the guarantee and delivery notes
-6. How it works, from buying to coloring
-7. Questions about format, delivery, printing, tablets, apps, what comes in the book, access time, price, and the guarantee
-8. Final call with the countdown to Christmas, the buy button, and a link to share the site on WhatsApp
+6. Questions about format, delivery, printing, tablets, apps, what comes in the book, access time, price, and the guarantee
+7. Final call with the steps from the order to the drawing, the buy button, and the links to share the site
+
+The header links to the sections a visitor looks for: the drawings, the bonus, the book, and the questions. Who it is for and the final call are read on the way, so the header leaves them out.
 
 ## Words
 
 The site counts the book in drawings, not in pages, since the PDF also holds the Advent calendar and the certificate. What the child does uses the verb pintar, as in pinte and pintado. The verb colorir appears only in the product category, livro de colorir, which is the term people search for. The word colorido is the brand name and also names the colored version of the samples.
 
 The product has one name for each job. Where the page sells it, in the buy buttons, the offer, and the price, it is the livro digital, which says what it is and that nothing comes by mail. Where the copy talks about the file, as in getting it by e-mail, downloading, printing, or opening it in an app, it is the PDF. Livro alone names it once the context already says it is digital, and in the category livro de colorir. The copy does not call it produto digital or e-book.
+
+The words comprar, compra, pagar, and pagamento stay out of the sales copy, which speaks of the book and of what the child does. They stay where the visitor asks about them or the law needs them: the price question and the privacy page. The price itself always shows.
+
+The copy has one word for the child, the plain one, singular when one child paints and plural for an age. It does not say pequenos, since pequeno already describes the parts of a drawing, nor filho, since the buyer may be a grandparent, an aunt, or a teacher.
+
+The case against the screen is against the endless video, never against the phone or the tablet, since the bonus game runs on both. A drawing has a start and an end, on paper and on the screen.
 
 ## Requirements
 
@@ -54,7 +62,7 @@ The product has one name for each job. Where the page sells it, in the buy butto
 ### Trust
 
 - Urgency comes only from the real December 24 deadline
-- The guarantee and the instant delivery are stated next to the buy button
+- The guarantee and the delivery by email are stated next to the buy button
 - No page names the payment platform, and the privacy page calls it a partner platform
 
 ### Exit offer
@@ -77,6 +85,8 @@ The product has one name for each job. Where the page sells it, in the buy butto
 
 The game page lives at the address in `GAME_PATH` in `source/game-drawings.ts`. In production nothing on the site links to it, and only the numbered PDF prints it. Builds outside production, such as the previews, add a Jogo link to the store footer so the game is easy to reach while testing. The code in the address is random and stays fixed, since buyers keep the PDF.
 
+The game is for whoever has the book. So no page offers to share it, and the game page does not offer the numbered PDF, which comes with the book.
+
 - It uses the site header, with the logo leading back to the drawing list and the theme toggle
 - The list shows every drawing with its level and color count, filters by level, and fills the last row with a card for the other level
 - Started drawings come first with a continue badge, and finished drawings go last with a done badge
@@ -92,6 +102,5 @@ The game page lives at the address in `GAME_PATH` in `source/game-drawings.ts`. 
 
 ## Open items
 
-- The order bump, the gift kit, set up in the checkout
 - Whether to collect leads with a free product on the checkout platform
 - When to merge to `main` and publish

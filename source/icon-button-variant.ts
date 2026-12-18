@@ -3,7 +3,7 @@ export enum IconButtonVariant {
   FLOATING = 'floating',
   ON_DARK = 'on-dark',
   OUTLINED = 'outlined',
-  TOOLBAR_CRANBERRY = 'toolbar-cranberry',
-  TOOLBAR_PINE = 'toolbar-pine',
-  TOOLBAR_TEXT = 'toolbar-text',
+  PLAIN_CRANBERRY = 'plain-cranberry',
+  PLAIN_PINE = 'plain-pine',
+  PLAIN_TEXT = 'plain-text',
 }

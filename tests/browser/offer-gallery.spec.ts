@@ -5,7 +5,7 @@ import { ColorScheme } from '#tests/browser/color-scheme';
 
 const adventLabel = copy.text.includedAdvent;
 const lightSelectionRing = /rgb\(31, 74, 57\)/u;
-const darkSelectionRing = /rgb\(167, 215, 187\)/u;
+const darkSelectionRing = /rgb\(255, 240, 200\)/u;
 
 test.use({ reducedMotion: 'reduce' });
 

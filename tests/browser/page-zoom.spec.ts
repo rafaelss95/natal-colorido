@@ -31,6 +31,30 @@ test('the zoom dialog keeps its size while the drawing loads', async ({ page }) 
   expect(sizeOf(await dialog.boundingBox())).toEqual(loadingSize);
 });
 
+test('a zoomed drawing switches between line art and color', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
+  await page.locator('[data-part="previews"] [data-part="page-zoom"]').first().click();
+  const dialog = page.getByRole('dialog');
+  const colorLayer = dialog.locator('[data-part="drawing-color"]');
+  const readClip = (): Promise<string> =>
+    colorLayer.evaluate((layer) => getComputedStyle(layer).clipPath);
+  const lineClip = await readClip();
+  const colorTab = dialog.getByRole('tab', { name: copy.text.previewColorTab });
+  await colorTab.click();
+  await expect(colorTab).toHaveAttribute('aria-selected', 'true');
+  expect(await readClip()).not.toBe(lineClip);
+  await expect
+    .poll(() => colorLayer.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
+  await dialog.getByRole('button', { name: copy.text.zoomCloseLabel }).click();
+  await expect(page.getByRole('tab', { name: copy.text.previewColorTab })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+});
+
 function sizeOf(box: DialogBox | null): DialogBox | null {
   if (box == null) {
     return null;

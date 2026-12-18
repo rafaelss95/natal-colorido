@@ -1,0 +1,26 @@
+---
+import SegmentedControl from '#components/SegmentedControl.astro';
+import { copy } from '#source/copy';
+import {
+  SegmentedControlRole,
+  SegmentedControlSize,
+  SegmentedControlWidth,
+} from '#source/segmented-control';
+
+const previewModes = [
+  { label: copy.text.previewLineTab, mode: 'line' },
+  { label: copy.text.previewColorTab, mode: 'color' },
+] as const;
+---
+<SegmentedControl
+  label={copy.text.previewModeLabel}
+  modes={previewModes}
+  role={SegmentedControlRole.TABLIST}
+  segmentPart="preview-tab"
+  selectedMode="line"
+  size={SegmentedControlSize.LARGE}
+  width={SegmentedControlWidth.FULL_ON_PHONE}
+/>
+<script>
+  import '#scripts/preview-mode';
+</script>

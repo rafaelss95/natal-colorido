@@ -14,28 +14,6 @@ import { isNumericLiteralExpression } from '#source/checks/numeric-literals';
 import { parsedSource } from '#source/checks/syntax-tree';
 
 const checkedRootNames = new Set<string>(['scripts', 'source', 'src', 'tests']);
-const pathsWaitingForColorfulSections = new Set<string>([
-  'source/copy.ts',
-  'source/last-word.ts',
-  'src/components/CookieBanner.astro',
-  'src/components/DrawnUnderline.astro',
-  'src/components/EbookCover.astro',
-  'src/components/FeatureCard.astro',
-  'src/components/LightString.astro',
-  'src/components/SectionHeading.astro',
-  'src/pages/index.astro',
-  'src/sections/FinalCallToAction.astro',
-  'src/sections/ForWhom.astro',
-  'src/sections/GamePreview.astro',
-  'src/sections/Hero.astro',
-  'src/sections/Offer.astro',
-  'src/sections/Previews.astro',
-  'src/sections/for-whom/ForWhomList.astro',
-  'src/sections/offer/OfferIncluded.astro',
-  'src/sections/offer/OfferPriceCard.astro',
-  'tests/browser/loop-video.spec.ts',
-]);
-
 export function keyNumberProblems(
   root: string,
   filePath: string,
@@ -43,7 +21,7 @@ export function keyNumberProblems(
 ): ReadonlyArray<string> {
   const path = relativePath(root, filePath);
   const [rootName = ''] = path.split('/');
-  if (!checkedRootNames.has(rootName) || pathsWaitingForColorfulSections.has(path)) {
+  if (!checkedRootNames.has(rootName)) {
     return [];
   }
   if (isScriptFile(path)) {

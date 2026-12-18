@@ -42,7 +42,13 @@ test('cards side by side line up at the top and the bottom at every width', asyn
 });
 
 async function misalignedColumns(page: Page): Promise<ReadonlyArray<string>> {
-  const boxes = await page.evaluate(cardBoxes, cardThresholds);
+  const { cards, headings } = await page.evaluate(sectionBoxes, cardThresholds);
+  const columnHeadings = headings.filter(
+    (heading) =>
+      cards.some((card) => isSideBySide(heading, card)) &&
+      cards.some((card) => isRightBelow(heading, card)),
+  );
+  const boxes = [cards, columnHeadings].flat();
   const problems: string[] = [];
   for (const cluster of groups(boxes, isSideBySide)) {
     const columns = groups(cluster, sharesColumn).map((column) => columnExtent(column));
@@ -63,7 +69,7 @@ async function misalignedColumns(page: Page): Promise<ReadonlyArray<string>> {
   return problems;
 }
 
-function cardBoxes(thresholds: CardThresholds): ReadonlyArray<CardBox> {
+function sectionBoxes(thresholds: CardThresholds): SectionBoxes {
   const scroller = document.querySelector('[data-part="scroll-root"]');
   const scrollOffset = scroller?.scrollTop ?? 0;
   const sections = [...document.querySelectorAll('main > section')];
@@ -90,18 +96,26 @@ function cardBoxes(thresholds: CardThresholds): ReadonlyArray<CardBox> {
   const cards = candidates.filter(
     (card) => !candidates.some((other) => other !== card && other.contains(card)),
   );
-  return cards.map((card) => {
-    const box = card.getBoundingClientRect();
-    const section = card.closest('section');
+  const headings = [
+    ...document.querySelectorAll<HTMLElement>('main section [data-part="section-heading"]'),
+  ];
+  const measure = (element: HTMLElement): CardBox => {
+    const box = element.getBoundingClientRect();
+    const section = element.closest('section');
     return {
       bottom: box.bottom + scrollOffset,
-      label: card.className.split(' ').find((name) => !name.startsWith('astro-')) ?? card.tagName,
+      label:
+        element.className.split(' ').find((name) => !name.startsWith('astro-')) ?? element.tagName,
       left: box.left,
       right: box.right,
       sectionNumber: section == null ? -1 : sections.indexOf(section),
       top: box.top + scrollOffset,
     };
-  });
+  };
+  return {
+    cards: cards.map((card) => measure(card)),
+    headings: headings.map((heading) => measure(heading)),
+  };
 }
 
 function columnExtent(column: ReadonlyArray<CardBox>): ColumnExtent {
@@ -132,6 +146,14 @@ function groups(
   return result;
 }
 
+function isRightBelow(heading: CardBox, card: CardBox): boolean {
+  return (
+    heading.sectionNumber === card.sectionNumber &&
+    sharesColumn(heading, card) &&
+    card.top >= heading.bottom - TOLERANCE_IN_PIXELS
+  );
+}
+
 function isSideBySide(one: CardBox, other: CardBox): boolean {
   const isApart =
     one.right <= other.left + TOLERANCE_IN_PIXELS || other.right <= one.left + TOLERANCE_IN_PIXELS;
@@ -159,3 +181,5 @@ type CardThresholds = {
 };
 
 type ColumnExtent = { bottom: number; labels: ReadonlyArray<string>; top: number };
+
+type SectionBoxes = { cards: ReadonlyArray<CardBox>; headings: ReadonlyArray<CardBox> };
