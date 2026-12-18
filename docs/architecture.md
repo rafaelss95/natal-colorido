@@ -137,6 +137,7 @@ The colors take as many columns as the drawing's own colors need, and the free c
 - `layout.css` holds the container, the section spacing, and `.page-scroller`, the scrolling area of both pages, whose scrollbar stops above the footer
 - `media.css` sizes page art
 - `reset.css` sets element defaults
+- `speech-tail.css` draws the tail of a speech bubble, for `SpeechBubble.astro` and for the labels of the section headings
 - `theme.css` holds the light and dark colors and the theme icon each theme shows
 - `tokens.css` holds the design tokens
 - `visually-hidden.css` hides a text from the eye and keeps it for screen readers: always, on phones, or on a phone on its side

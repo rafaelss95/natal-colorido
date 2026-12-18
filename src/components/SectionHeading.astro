@@ -78,7 +78,12 @@ const toneClasses = {
             <CharacterPortrait character={character} />
           </span>
         )}
-        <p class="section-heading-eyebrow">
+        <p
+          class:list={[
+            'section-heading-eyebrow',
+            { 'speech-tail': character != null },
+          ]}
+        >
           <slot name="eyebrow-text">{eyebrow}</slot>
         </p>
       </div>
@@ -155,7 +160,14 @@ const toneClasses = {
   }
 
   .section-heading-label-with-character {
-    gap: var(--space-4);
+    --speech-tail-height: 0.875rem;
+    --speech-tail-length: 1.25rem;
+    gap: var(--space-10);
+  }
+
+  .section-heading-label-with-character .section-heading-eyebrow::before {
+    left: -0.625rem;
+    top: calc(50% - var(--speech-tail-height) * 0.6);
   }
 
   .section-heading-large .section-heading-title {

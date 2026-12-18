@@ -1,4 +1,4 @@
-<div class="speech-bubble">
+<div class="speech-bubble speech-tail">
   <slot />
 </div>
 <style>
@@ -11,15 +11,7 @@
   }
 
   .speech-bubble::before {
-    background-color: inherit;
-    content: '';
-    height: var(--speech-tail-height);
     left: calc(var(--speech-tail-length) * -1 + 0.0625rem);
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 100 100'%3E%3Cpath d='M100 0C55 8 22 42 0 72C32 60 62 86 100 100Z'/%3E%3C/svg%3E");
-    mask-repeat: no-repeat;
-    mask-size: 100% 100%;
-    position: absolute;
     top: calc(var(--speech-mouth-top) - var(--speech-tail-height) * 0.72);
-    width: var(--speech-tail-length);
   }
 </style>

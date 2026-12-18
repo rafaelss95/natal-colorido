@@ -36,7 +36,7 @@ An enriched page builds on a base page and can change it in two ways.
 
 It also cuts the whole penguin, skates included, who answers the store questions. The penguin scene sets a darker ink and leaves out the igloo behind it, so the ice and the igloo do not join its outline.
 
-The Crispim with a gift, who offers the free sheet, comes from the sprite of his kneeling pose on the character sheet. The page speaks for a character in two places only: the penguin answers the questions, and Crispim gives his own drawing. Both say something to the visitor, and a bubble in every section would take that meaning away.
+The Crispim with a gift, who offers the free sheet, comes from the sprite of his kneeling pose on the character sheet. A character says a whole sentence in two places only: the penguin answers the questions, and Crispim gives his own drawing. In the section headings the label alone is the bubble, small enough to stay a label.
 
 ### Free sheet
 
