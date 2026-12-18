@@ -26,14 +26,14 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 ## Shared components
 
-- `Button.astro` for a raised button. An icon goes in its `icon` slot, and the button ends it on the line where the text sits
+- `Button.astro` for a raised button. It takes the icon component in its `icon` prop, picks the icon size, and ends the icon on the line where the text sits
 - `BuyButton.astro` for the checkout button
 - `CloseButton.astro` for the close button of a dialog, an `IconButton` with the close look
 - `Dialog.astro` for the dialog shell
 - `DrawingCard.astro` for a drawing with its caption, on the store and in the game
 - `EbookCover.astro` for the cover drawn on the hero. The offer gallery shows the real cover, captured from the book with its other pages
 - `FooterLink.astro` for a link or a button in the footer, dashed for the links that only a build outside production shows
-- `IconButton.astro` for a button or a link that shows only an icon, with a tooltip that names it. Its variant picks the look: the close button, the outlined header buttons, the button floating over a video, the buttons on the dark share card, and the three tones of the game toolbar, whose size the toolbar sets in `--toolbar-button-height` and `--toolbar-button-width`. An icon in its `toggled` slot replaces the first one while the button carries `data-toggled`, as the pause of the video and the fullscreen exit of the game do
+- `IconButton.astro` for a button or a link that shows only an icon, with a tooltip that names it. Its variant picks the look, and the three tones of the game toolbar take their size from `--toolbar-button-height` and `--toolbar-button-width`. An icon in its `toggled` slot replaces the first one while the button carries `data-toggled`, as the pause of the video does
 - `LoopVideo.astro` for a silent video that loops while it is on screen, with its pause button and captions
 - `PageScrollIndicator.astro` for the scroll indicator of touch screens
 - `PaperCard.astro` for the paper surface under a drawing and under the book viewer, full bleed in both, so the drawing and the book reach the top and the sides of the card
@@ -113,7 +113,14 @@ The game scripts split by concern.
 - `game-swatch-tooltip.ts` names a color under the mouse when its name is not on screen
 - `game-view.ts` handles zoom and gestures
 
-The drawing always sits in a card with the toolbar attached to it. On wide screens in landscape and on screens in portrait the toolbar is the top row of the card. On wide screens the colors sit at its side, and on phones and in portrait they get the whole bar at the bottom. A phone on its side has too little height, so the page hides its header and the card holds the colors on the left and the toolbar on the right of a full-height drawing. The colors take as many columns as the drawing's own colors need, and the free colors scroll when they need more room. A short phone also hides the drawing name to give the drawing more width. `game-view.ts` places the card from the fitted size of the drawing.
+The drawing always sits in a card with the toolbar attached to it. `game-view.ts` places the card from the fitted size of the drawing. The rest follows the screen.
+
+- On a phone on its side the page hides its header, and the card holds the colors on the left and the toolbar on the right of a full-height drawing
+- On a short phone the drawing name hides too, to give the drawing more width
+- On phones and in portrait the toolbar is the top row of the card, and the colors get the whole bar at the bottom
+- On wide screens in landscape the toolbar is the top row of the card, and the colors sit at its side
+
+The colors take as many columns as the drawing's own colors need, and the free colors scroll when they need more room.
 
 `src/assets/game-files.ts` finds the drawing files with `import.meta.glob`, so the page links each file and fetches it only when the drawing opens. `src/assets/game-data.ts` imports the data module of a drawing the same way.
 

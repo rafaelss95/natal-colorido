@@ -1,12 +1,12 @@
 # Artwork
 
-The repository is private and holds the whole book: the drawing sources, the routine that draws the scenes, and the routine that builds the PDFs, the game files, and the site images. Nobody outside the project can open it, so the full quality art may live here.
+The repository holds the whole book: the drawing sources, the routine that draws the scenes, and the routine that builds the PDFs, the game files, and the site images.
 
 ## Sources
 
 - `book/originals` holds the hand-made characters, in `base-pages` the pages that the enriched pages build on, and in `sheet` the character sheet poses, one folder per character, each file named after what the character does
 - `book/art` holds every page of the book as line art and as a colored version, in SVG. The drawing routine writes the scenes here, and the hand-made pages sit next to them. The book takes the paint by number poster from `src/assets/videos`, so the picture exists once
-- `book/drawing` draws the scenes, the bonus pages, and the enriched pages, and keeps the character sprites in `book/out/sprites`. An enriched page can hide part of its base page with `hiddenArea`, so a character drawn off model gives way to a pose from the character sheet. It can also repaint areas of the color version with `recolor`, which fills the areas and draws the outlines of the base page on top again, so a prop of a hand-made page takes the colors of the character sheet
+- `book/drawing` draws the scenes, the bonus pages, and the enriched pages, and keeps the character sprites in `book/out/sprites`
 - `book/build` reads `book/art` and writes everything else to `book/out`, which Git ignores
 
 ## Commands
@@ -15,16 +15,48 @@ The repository is private and holds the whole book: the drawing sources, the rou
 - `npm run book:draw` redraws the scenes into `book/art`. It takes about a minute when the sprites have to be built, and under a second after that
 - `npm run book:build` writes the two PDFs, the game files, and the site images to `book/out` in about a minute
 - `npm run book:gift` writes the Correio do Crispim to `book/out` in a few seconds: `correio-do-crispim.pdf` and the gift card alone as `correio-do-crispim-cartao.png`
-- `npm run book:portraits` cuts five characters of the story out of their colored scenes in `book/art` along their own outline, trims each to its own width, and writes them side by side to one sprite, `src/assets/characters/cast.webp`, with the place of each in `cast.json`. The section headings of the store show them, so each label starts right after its character. It also cuts the whole penguin, skates included, who answers the store questions. The penguin scene sets a darker ink and leaves out the igloo behind it, so the ice and the igloo do not join its outline
+- `npm run book:portraits` cuts the story characters out of their colored scenes, as [Character portraits](#character-portraits) explains
 - `npm run book:compare <folder>` compares the art in `book/art` with another folder pixel by pixel
 - `npm run book:sprites` rebuilds the character sprites
-- `npm run record:video` films the game preview video of the site from the built game: it serves `dist`, opens Mel, o ursinho in fullscreen at 600 by 800 pixels, paints every numbered part on a stepped clock, scales the frames to 720 by 960, and writes `public/videos/game-preview.mp4` and its poster `src/assets/videos/game-preview-poster.jpg`. It then opens the finished drawing again in a second page 480 pixels wide, where the drawing fills the screen and every color fits, paints the page behind it white, and writes it to `src/assets/videos/game-preview-painted.jpg`, which the hero shows beside the cover. Run `npm run build` first, and `npm run book:build` after it, since the book takes the poster
+- `npm run record:video` films the game for the site, as [Game video](#game-video) explains
 
 The drawing step needs `rsvg-convert`, and the build step needs Playwright's Chromium and the DejaVu Sans font for the sample mark.
 
+### Enriched pages
+
+An enriched page builds on a base page and can change it in two ways.
+
+- `hiddenArea` hides part of the base page, so a character drawn off model gives way to a pose from the character sheet
+- `recolor` fills areas of the color version and draws the outlines of the base page on top again, so a prop of a hand-made page takes the colors of the character sheet
+
+### Character portraits
+
+`npm run book:portraits` cuts five characters out of `book/art` along their own outline and trims each to its own width. It writes them side by side to one sprite, `src/assets/characters/cast.webp`, with the place of each in `cast.json`. The section headings of the store show them, so each label starts right after its character.
+
+It also cuts the whole penguin, skates included, who answers the store questions. The penguin scene sets a darker ink and leaves out the igloo behind it, so the ice and the igloo do not join its outline.
+
+### Game video
+
+`npm run record:video` serves `dist` and films Mel, o ursinho in fullscreen at 600 by 800 pixels. It paints every numbered part on a stepped clock and scales the frames to 720 by 960. It writes three files.
+
+- `public/videos/game-preview.mp4`, the video
+- `src/assets/videos/game-preview-painted.jpg`, the finished drawing that the hero shows beside the cover. It comes from a second page 480 pixels wide, where the drawing fills the screen and every color fits, on a white background
+- `src/assets/videos/game-preview-poster.jpg`, the poster of the video
+
+Run `npm run build` first, and `npm run book:build` after it, since the book takes the poster.
+
 ## Correio do Crispim
 
-The Correio do Crispim is the extra sold next to the book at the checkout, made for every family with kids at Christmas. Its A4 PDF has twelve pages: a cover, a page on what comes in it and how to print, cut, and use the pieces, a letter the child writes to Crispim, the reply from Crispim that a parent completes, the Lista dos Bonzinhos certificate, two pages of tags for the presents of the family, four pages of cards to paint, and last, for anyone who gives the book as a present, the card that tells the child about the book.
+The Correio do Crispim is the extra sold next to the book at the checkout, made for every family with kids at Christmas. Its A4 PDF has twelve pages, in this order.
+
+1. The cover
+2. What comes in it and how to print, cut, and use the pieces
+3. A letter the child writes to Crispim
+4. The reply from Crispim that a parent completes
+5. The Lista dos Bonzinhos certificate
+6. Two pages of tags for the presents of the family
+7. Four pages of cards to paint
+8. The card that tells the child about the book, for anyone who gives it as a present
 
 Every piece sits inside the print margins, and the pieces to cut have a light dashed line to cut along. The reply, the certificate, the tags, and the gift card are in color. The letter and the cards to paint are black line art on white with hollow letters, so they print well in black and white.
 
@@ -73,7 +105,15 @@ Generated files are never edited by hand. `source/generated-files.ts` lists the 
 
 CI runs `npm run check:generated` in its own job, which does the same and fails when a generated file comes out different from the committed one. A change that leaves every output the same passes without anything to commit. On a pull request the job compares with `main`, and on a push with the commit before it.
 
-The committed files are the ones CI makes. Chromium antialiases text a little differently on each machine, as the screenshots of the browser tests show, so the site samples, the gift card, the video, its poster and the painted drawing, and the book page with a picture of the game come out different elsewhere, while the drawings, the game, and the Correio do Crispim PDF match. When the job fails, run the Update generated files workflow on the branch in GitHub Actions. It runs `npm run generated`, commits the files, updates the screenshots, which show the samples and the poster, and commits them. When the digests in `book/delivered-files.json` change, the run also attaches the PDFs and the card as `delivered-files`, to download from the page of the run and upload to the checkout platform. The workflow pushes with the `GENERATED_FILES_TOKEN` secret, a fine-grained token of the repository owner that can write the contents of this repository, so its commit starts CI like any push of the owner. Without the secret it pushes with the token of the workflow, and GitHub holds CI on that commit until someone approves it. `npm run generated` on another machine is for looking at a change before the workflow runs.
+The committed files are the ones CI makes. Chromium antialiases text a little differently on each machine, so some files come out different elsewhere: the site samples, the gift card, the video with its poster and painted drawing, and the book page with a picture of the game. The drawings, the game, and the Correio do Crispim PDF match everywhere.
+
+When the job fails, run the Update generated files workflow on the branch in GitHub Actions. `npm run generated` on another machine is for looking at a change before the workflow runs. The workflow does this in order.
+
+1. Runs `npm run generated` and commits the files
+2. Updates the screenshots, which show the samples and the poster, and commits them
+3. Attaches the PDFs and the card as `delivered-files` when the digests in `book/delivered-files.json` change, to download from the page of the run and upload to the checkout platform
+
+[Testing](testing.md#updating-the-screenshots) explains the token it pushes with.
 
 The two PDFs and the card in `book/out` go to the checkout platform and stay out of Git, so `book/delivered-files.json` keeps their digests. `npm run book:build` and `npm run book:gift` write it, so it changes only when one of those files changes, which also means the new file has to go to the checkout platform. CI fails when the job makes one of them differently from the saved digest.
 
@@ -85,4 +125,19 @@ The checkout link lives alone in `source/checkout-link.ts` and is never an input
 
 The video reads the record script, every file the game page imports, followed through layouts, components, scripts, and `source`, the global styles, and the files of Mel, o ursinho. `source/import-graph.ts` follows those imports, so a change that only the store uses does not ask for a new video. Tests and checks are never inputs.
 
-The build step writes images that come out the same for the same inputs, and the printer gives every PDF a fixed date. The video recording pauses the page clock and moves it only between frames, starts filming on a whole second, seeds the random numbers of the confetti, hides the tap flash, waits after each tap until Chromium releases the pressed state, which it keeps for a moment of real time, films at twice the pixel density, since Chromium antialiases a fractional density a little differently on each run, and keeps a frame only once two screenshots in a row match. The encoder runs on one thread, since x264 splits the work by thread and the number of threads follows the number of processors, which changes from one CI machine to another. So running a generator with unchanged inputs leaves the repository unchanged on the same machine. On another processor, Chromium still draws blurs, shadows, and confetti a few shades apart, so after each command `npm run generated` compares every image and the video with the committed file, frame by frame, at 360 × 480. When no frame has more than 0.1% of its pixels off by more than 32 shades in a channel, the committed file stays. The book shows the video poster, so `npm run generated` runs the book again after a new video.
+### Same inputs, same files
+
+Running a generator with unchanged inputs leaves the repository unchanged on the same machine. The build step writes images that come out the same for the same inputs, and the printer gives every PDF a fixed date.
+
+The video recording removes every source of chance.
+
+- It films at twice the pixel density, since Chromium antialiases a fractional density a little differently on each run
+- It hides the tap flash and waits after each tap until Chromium releases the pressed state, which it keeps for a moment of real time
+- It keeps a frame only once two screenshots in a row match
+- It pauses the page clock and moves it only between frames, and starts filming on a whole second
+- It runs the encoder on one thread, since x264 splits the work by thread and the number of processors changes from one CI machine to another
+- It seeds the random numbers of the confetti
+
+On another processor, Chromium still draws blurs, shadows, and confetti a few shades apart. So after each command `npm run generated` compares every image and the video with the committed file, frame by frame, at 360 × 480. When no frame has more than 0.1% of its pixels off by more than 32 shades in a channel, the committed file stays.
+
+The book shows the video poster, so `npm run generated` runs the book again after a new video.
