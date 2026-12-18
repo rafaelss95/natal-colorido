@@ -1,20 +1,33 @@
 ---
 import { ButtonSize } from '#source/button-size';
 import { ButtonTone } from '#source/button-tone';
+import type { IconComponent } from '#source/icons';
+import { IconSize } from '#source/icons';
 
 type Props = {
   download?: boolean;
   href?: string;
+  icon?: IconComponent;
   part?: string;
   size?: ButtonSize;
   tone: ButtonTone;
 };
 
-const { download, href, part, size = ButtonSize.REGULAR, tone } = Astro.props;
+const {
+  download,
+  href,
+  icon: Icon,
+  part,
+  size = ButtonSize.REGULAR,
+  tone,
+} = Astro.props;
 const Element = href == null ? 'button' : 'a';
-const hasIcon = Astro.slots.has('icon');
 const elementAttributes =
   href == null ? ({ type: 'button' } as const) : { download, href };
+const iconSizes = {
+  [ButtonSize.COMPACT]: IconSize.MEDIUM,
+  [ButtonSize.REGULAR]: IconSize.LARGE,
+} satisfies Record<ButtonSize, IconSize>;
 const sizeClasses = {
   [ButtonSize.COMPACT]: 'button-compact',
   [ButtonSize.REGULAR]: 'button-regular',
@@ -31,10 +44,10 @@ const toneClasses = {
   data-press="own"
   {...elementAttributes}
 >
-  {hasIcon ? (
+  {Icon != null ? (
     <span class="button-content">
       <span class="button-icon" data-part="button-icon">
-        <slot name="icon" />
+        <Icon size={iconSizes[size]} />
       </span>
       <span data-part="button-text">
         <slot />
