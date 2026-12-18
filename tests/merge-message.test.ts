@@ -17,6 +17,7 @@ test('the commit keeps what the author wrote and drops what the tools added', ()
     '',
     '<div><a href="https://cursor.com/agents/1"><img alt="Open in Web"></a>&nbsp;</div>',
     '',
+    '<sub>To show artifacts inline, <a href="https://cursor.com/dashboard">enable</a>.</sub>',
     '<!-- CURSOR_SUMMARY -->',
     '---',
     '',
