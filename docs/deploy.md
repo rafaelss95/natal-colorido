@@ -47,13 +47,21 @@ The visit measurement uses no cookies and keeps running either way, and the chec
 
 ## Domain
 
-Before the first deploy to `main`, the domain has to serve the Worker. In the Cloudflare dashboard, add `natalcolorido.com.br` as a zone, open the Worker, and add the domain under Domains and Routes. Then add a proxied DNS record for `www`, since a redirect rule only runs on a name that resolves, and redirect `www.natalcolorido.com.br` to the apex with a redirect rule. Turn on Always Use HTTPS under SSL/TLS, Edge Certificates, so a visit over plain `http` moves to `https` instead of loading the page unencrypted.
+Before the first deploy to `main`, the domain has to serve the Worker. In the Cloudflare dashboard, do this.
+
+1. Add `natalcolorido.com.br` as a zone
+2. Open the Worker and add the domain under Domains and Routes
+3. Add a proxied DNS record for `www`, since a redirect rule only runs on a name that resolves
+4. Redirect `www.natalcolorido.com.br` to the apex with a redirect rule
+5. Turn on Always Use HTTPS under SSL/TLS, Edge Certificates, so a visit over plain `http` moves to `https` instead of loading the page unencrypted
 
 ## Game page
 
 The game page under `/jogo/` stays out of search results three ways: it is missing from the sitemap, its layout carries a `noindex, nofollow` robots tag, and `public/_headers` sends `X-Robots-Tag: noindex, nofollow` for every file under `/jogo/`, including the numbered PDF. It loads only the Cloudflare Web Analytics beacon.
 
-Builds outside production, such as the branch Previews and local builds, add a Jogo link to the store footer and a link home to the game footer, so both pages are easy to reach while testing. The production build leaves those links out. Typing `jogo` on any page opens the game in every build, production included, so the owner can reach it without the address.
+Builds outside production, such as the branch Previews and local builds, add a Jogo link to the store footer and a link home to the game footer, so both pages are easy to reach while testing. The production build leaves those links out.
+
+Typing `jogo` on any page opens the game in every build, production included, so the owner can reach it without the address.
 
 For this shortcut every page carries the game address in base64, so the address never shows as plain text on the published site. Base64 only hides the address from a quick look, it does not protect it, which is enough here because every buyer gets the same address in the book.
 
@@ -65,4 +73,6 @@ The Check the live site workflow runs after every deploy and 7 minutes past ever
 
 A problem that lasts three attempts opens an issue assigned to the repository owner, and the issue closes itself once everything is right.
 
-After a merge the workflow first opens the pages while the old version is still up, and again once the deploy ends. When they worked before and break after, and no other merge came since, it also opens a pull request that undoes that merge. It never undoes a merge because of the checkout, since the price there is changed by hand. When it cannot push the branch, such as for a change to a workflow, an issue asks for the undo.
+After a merge the workflow first opens the pages while the old version is still up, and again once the deploy ends. When they worked before and break after, and no other merge came since, it also opens a pull request that undoes that merge.
+
+It never undoes a merge because of the checkout, since the price there is changed by hand. When it cannot push the branch, such as for a change to a workflow, an issue asks for the undo.

@@ -18,7 +18,9 @@ Oxlint sets `correctness`, `suspicious`, `perf`, `pedantic`, and `style` to erro
 
 Oxfmt formats scripts and ignores `*.css` and `*.astro`. Prettier formats Astro files through `scripts/format-astro.ts`, which then removes blank lines from the markup. Both write single quotes and collapse an object onto one line when it fits.
 
-Stylelint checks every style sheet and every `<style>` block. `.stylelintrc.json` extends `stylelint-config-standard` and adds stricter rules, such as an allowed list of units. The project rules run inside Stylelint as plugins in `source/stylelint/plugins.ts`, under the `natal-colorido/` prefix, so `npm run lint:styles` reports them with the file and line. Rules that need every file at once, such as keyframes declared in another file, stay in `npm run check:source`.
+Stylelint checks every style sheet and every `<style>` block. `.stylelintrc.json` extends `stylelint-config-standard` and adds stricter rules, such as an allowed list of units.
+
+The project rules run inside Stylelint as plugins in `source/stylelint/plugins.ts`, under the `natal-colorido/` prefix, so `npm run lint:styles` reports them with the file and line. Rules that need every file at once, such as keyframes declared in another file, stay in `npm run check:source`.
 
 The project checks read TypeScript with `createSourceFile` from the TypeScript 5.9 compiler.
 
@@ -65,7 +67,9 @@ Other tests check that the price and the buy button show before scrolling and le
 - Sends one beacon
 - Still opens the checkout
 
-A tap on WebKit stops the page from loading, the PostHog library included, so PostHog never starts on that page. To check that the click and the pageview PostHog sends next share one session, one visitor, and one device, the WebKit test uses a click that opens the checkout in a new tab and leaves the store loading. The Chromium projects check the same after a click on the same tab, holding the PostHog library until after the click.
+A tap on WebKit stops the page from loading, the PostHog library included, so PostHog never starts on that page.
+
+To check that the click and the pageview PostHog sends next share one session, one visitor, and one device, the WebKit test uses a click that opens the checkout in a new tab and leaves the store loading. The Chromium projects check the same after a click on the same tab, holding the PostHog library until after the click.
 
 WebKit does not let a test read a beacon body. So `checkout-click-steps.ts` copies the text of each beacon body to the test through a page binding as the page sends it.
 

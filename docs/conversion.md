@@ -49,7 +49,9 @@ The Web Analytics site token lives in `source/web-analytics.ts`. In the Cloudfla
 
 Leave the automatic setup of Web Analytics off for the zone. With it on, Cloudflare injects a second beacon with its own token into every page, so each visit is counted twice, in two Web Analytics sites.
 
-Visits that did not end in a sale are the Web Analytics visits minus the platform sales with `src=site` or the `src` of a campaign for the same dates. Web Analytics counts visits, not people, because it sets no cookie, so a person who comes back twice counts twice. Visitors who reach the checkout and leave without paying show up on the checkout platform, not in Web Analytics.
+Visits that did not end in a sale are the Web Analytics visits minus the platform sales with `src=site` or the `src` of a campaign for the same dates.
+
+Web Analytics counts visits, not people, because it sets no cookie, so a person who comes back twice counts twice. Visitors who reach the checkout and leave without paying show up on the checkout platform, not in Web Analytics.
 
 ## Recordings
 
