@@ -1,0 +1,97 @@
+---
+import HoverIcon from '#components/HoverIcon.astro';
+import type { IconComponent } from '#source/icons';
+import { IconSize } from '#source/icons';
+import { NoteColor } from '#source/note-color';
+
+type Props = {
+  color: NoteColor;
+  icon: IconComponent;
+  text: string;
+  title: string;
+};
+
+const { color, icon, text, title } = Astro.props;
+const colorClasses = {
+  [NoteColor.BLUE]: 'sticky-note-blue',
+  [NoteColor.GREEN]: 'sticky-note-green',
+  [NoteColor.PINK]: 'sticky-note-pink',
+  [NoteColor.YELLOW]: 'sticky-note-yellow',
+} satisfies Record<NoteColor, string>;
+---
+<div class:list={['hover-group', 'sticky-note', colorClasses[color]]}>
+  <HoverIcon icon={icon} size={IconSize.EXTRA_LARGE} />
+  <p class="sticky-note-title">{title}</p>
+  <p class="sticky-note-text">{text}</p>
+</div>
+<style>
+  .sticky-note {
+    background-color: var(--note-color);
+    border-radius: var(--radius-2) var(--radius-2) var(--radius-24)
+      var(--radius-2);
+    box-shadow: 0 1rem 1.25rem -0.75rem rgb(0 0 0 / 45%);
+    color: var(--paint-black);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    height: 100%;
+    position: relative;
+
+    @media (--phone-screen) {
+      padding: var(--space-24) var(--space-12) var(--space-16);
+    }
+
+    @media (--tablet-screen) {
+      padding: var(--space-24) var(--space-20) var(--space-20);
+    }
+  }
+
+  .sticky-note-blue {
+    --note-color: color-mix(
+      in srgb,
+      var(--paint-light-blue) 75%,
+      var(--paper-white)
+    );
+  }
+
+  .sticky-note-green {
+    --note-color: color-mix(
+      in srgb,
+      var(--paint-light-green) 35%,
+      var(--paper-white)
+    );
+  }
+
+  .sticky-note-pink {
+    --note-color: color-mix(in srgb, var(--paint-pink) 60%, var(--paper-white));
+  }
+
+  .sticky-note-text {
+    font-size: var(--font-size-15);
+    line-height: var(--line-height-normal);
+  }
+
+  .sticky-note-title {
+    font-family: var(--font-festive);
+    font-size: var(--font-size-18);
+    font-weight: 600;
+    line-height: var(--line-height-snug);
+  }
+
+  .sticky-note-yellow {
+    --note-color: var(--paint-light-yellow);
+  }
+
+  .sticky-note::before {
+    background-color: color-mix(in srgb, var(--paper-white) 62%, transparent);
+    box-shadow: 0 0.1rem 0.2rem rgb(0 0 0 / 12%);
+    content: '';
+    height: 1.2rem;
+    left: 50%;
+    position: absolute;
+    rotate: -3deg;
+    top: -0.6rem;
+    translate: -50% 0;
+    width: 4rem;
+  }
+</style>

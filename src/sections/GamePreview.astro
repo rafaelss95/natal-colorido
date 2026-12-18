@@ -1,15 +1,15 @@
 ---
-import HoverIcon from '#components/HoverIcon.astro';
 import posterImage from '#assets/videos/game-preview-poster.jpg';
+import LoopVideo from '#components/LoopVideo.astro';
+import SectionEdge from '#components/SectionEdge.astro';
+import SectionHeading from '#components/SectionHeading.astro';
 import BrushIcon from '#components/icons/BrushIcon.astro';
 import PointerIcon from '#components/icons/PointerIcon.astro';
 import PrinterIcon from '#components/icons/PrinterIcon.astro';
 import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
-import LoopVideo from '#components/LoopVideo.astro';
-import SectionEdge from '#components/SectionEdge.astro';
-import SectionHeading from '#components/SectionHeading.astro';
+import StickyNote from '#sections/game-preview/StickyNote.astro';
 import { copy, gamePreviewText } from '#source/copy';
-import { IconSize } from '#source/icons';
+import { NoteColor } from '#source/note-color';
 import { ageRangesInYears } from '#source/age-ranges';
 import { StoryCharacter } from '#source/story-character';
 import type { EdgeSlope } from '#source/edge-slope';
@@ -17,12 +17,32 @@ import type { EdgeSlope } from '#source/edge-slope';
 type Props = { slope: EdgeSlope };
 
 const { slope } = Astro.props;
-const points = [
-  { icon: PointerIcon, label: copy.text.gamePreviewTap },
-  { icon: ZoomInIcon, label: copy.text.gamePreviewZoom },
-  { icon: BrushIcon, label: copy.text.gamePreviewFree },
-  { icon: PrinterIcon, label: copy.text.gamePreviewPaper },
-];
+const notes = [
+  {
+    color: NoteColor.YELLOW,
+    icon: PointerIcon,
+    text: copy.text.gamePreviewTapText,
+    title: copy.text.gamePreviewTapTitle,
+  },
+  {
+    color: NoteColor.BLUE,
+    icon: ZoomInIcon,
+    text: copy.text.gamePreviewZoomText,
+    title: copy.text.gamePreviewZoomTitle,
+  },
+  {
+    color: NoteColor.PINK,
+    icon: BrushIcon,
+    text: copy.text.gamePreviewFreeText,
+    title: copy.text.gamePreviewFreeTitle,
+  },
+  {
+    color: NoteColor.GREEN,
+    icon: PrinterIcon,
+    text: copy.text.gamePreviewPaperText,
+    title: copy.text.gamePreviewPaperTitle,
+  },
+] as const;
 ---
 <section class="section section-green" data-part="game-preview" id="bonus">
   <SectionEdge slope={slope} />
@@ -52,11 +72,15 @@ const points = [
         />
       </div>
     </div>
-    <ul class="game-preview-points reveal">
-      {points.map((point) => (
-        <li class="hover-group game-preview-point">
-          <HoverIcon icon={point.icon} size={IconSize.EXTRA_LARGE} />
-          {point.label}
+    <ul class="game-preview-notes reveal">
+      {notes.map((note) => (
+        <li class="game-preview-note">
+          <StickyNote
+            color={note.color}
+            icon={note.icon}
+            text={note.text}
+            title={note.title}
+          />
         </li>
       ))}
     </ul>
@@ -79,28 +103,31 @@ const points = [
     }
   }
 
-  .game-preview-point {
-    --hover-icon-color: var(--pine-ink);
-    align-items: center;
-    color: var(--text);
-    display: flex;
-    font-size: var(--font-size-15);
-    gap: var(--space-16);
-    min-height: 2.5rem;
+  .game-preview-note:nth-child(1) {
+    rotate: -2deg;
   }
 
-  .game-preview-points {
+  .game-preview-note:nth-child(2) {
+    rotate: 1.5deg;
+  }
+
+  .game-preview-note:nth-child(3) {
+    rotate: 1.25deg;
+  }
+
+  .game-preview-note:nth-child(4) {
+    rotate: -1.5deg;
+  }
+
+  .game-preview-notes {
     display: grid;
-    gap: var(--space-12);
+    gap: var(--space-24) var(--space-20);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: var(--space-12);
 
     @media (--laptop-screen) {
       align-self: start;
       grid-column: 2;
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    @media (--tablet-screen) and (--below-laptop-screen) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
@@ -114,7 +141,8 @@ const points = [
     );
     border-radius: var(--radius-24);
     display: grid;
-    justify-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
 
     @media (--below-laptop-screen) {
       padding: var(--space-32) var(--space-16);
