@@ -110,7 +110,7 @@ export async function openDrawing(id: string): Promise<boolean> {
   state.drawing = drawing;
   setPeeking(false);
   fillLeftovers(drawing);
-  state.selectedNumber = firstOpenNumber(drawing);
+  state.selectedNumber = numberToSelect(drawing);
   renderLabels(drawing);
   loading.hidden = true;
   sheet.style.visibility = 'visible';
@@ -244,7 +244,7 @@ function completeDrawing(): void {
       drawing.freeColors.set(position + 1, state.freeIndex);
     }
   }
-  state.selectedNumber = firstOpenNumber(drawing);
+  state.selectedNumber = numberToSelect(drawing);
   settleAnimations(drawing);
   drawAll();
   renderSwatches();
@@ -317,8 +317,9 @@ function fillLeftovers(drawing: ActiveDrawing): void {
   }
 }
 
-function firstOpenNumber(drawing: ActiveDrawing): number {
-  return drawing.data.palette.find((entry) => !isColorDone(drawing, entry.number))?.number ?? 1;
+function numberToSelect(drawing: ActiveDrawing): number {
+  const numbers = [...drawing.shownNumbers.keys()];
+  return numbers.find((number) => !isColorDone(drawing, number)) ?? numbers.at(-1) ?? 1;
 }
 
 function isColorDone(drawing: ActiveDrawing, number: number): boolean {
@@ -632,7 +633,7 @@ function finishTap(drawing: ActiveDrawing, region: number, number: number): void
     fillLeftovers(drawing);
     settleAnimations(drawing);
   } else {
-    state.selectedNumber = firstOpenNumber(drawing);
+    state.selectedNumber = numberToSelect(drawing);
     showToast(copy.text.gameToastColorDone);
   }
   drawAll();
@@ -754,7 +755,7 @@ requiredElement<HTMLButtonElement>('[data-part="game-restart-confirm"]').addEven
     } else {
       drawing.numberColors.clear();
     }
-    state.selectedNumber = firstOpenNumber(drawing);
+    state.selectedNumber = numberToSelect(drawing);
     drawAll();
     renderSwatches();
     refreshSheet();

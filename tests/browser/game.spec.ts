@@ -307,6 +307,17 @@ test('the finished picture shows the last painted part in its color', async ({ p
   expect(actual).toEqual(expected);
 });
 
+test('a finished drawing reopens with the last color selected', async ({ page }) => {
+  await page.goto(`${GAME_PATH}#crispim`);
+  await expect(page.getByRole('heading', { name: copy.text.drawingCrispim })).toBeVisible();
+  await paintWholeDrawing(page);
+  await expect(page.getByRole('dialog', { name: copy.text.gameDoneTitle })).toBeVisible();
+  await page.reload();
+  const swatches = page.locator('[data-part="game-number-swatches"] [data-part="game-swatch"]');
+  await expect(swatches.last()).toHaveAttribute('aria-pressed', 'true');
+  await expect(swatches.first()).toHaveAttribute('aria-pressed', 'false');
+});
+
 function readFinishedColors(page: Page, part: PaintedLabel): Promise<FinishedColors> {
   return page.evaluate((pagePart) => {
     const CENTER_DIVISOR = 2;
