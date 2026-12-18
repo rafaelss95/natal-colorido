@@ -1,11 +1,30 @@
 import { hasWorkToPush, screenshotChangesOf } from '#source/branch-update';
 import { SAME_LOOK_TEXT, screenshotReport } from '#source/screenshot-report';
-import { commandText, isCommandSuccessful, runCommand } from '#source/shell';
+import { commandLines, commandText, isCommandSuccessful, runCommand } from '#source/shell';
 
 const branch = process.env.BRANCH ?? '';
 const branchRef = `origin/${branch}`;
 const repository = process.env.GITHUB_REPOSITORY ?? '';
 const root = process.cwd();
+
+function pullRequestNumbers(): ReadonlyArray<string> {
+  try {
+    return commandLines({
+      parameters: [
+        'pr',
+        'list',
+        `--head=${branch}`,
+        '--jq=.[] | select(.isCrossRepository | not) | .number',
+        '--json=isCrossRepository,number',
+      ],
+      program: 'gh',
+      root,
+    });
+  } catch {
+    return [];
+  }
+}
+
 const isPushing = hasWorkToPush(root, branchRef);
 const afterRef = commandText({
   parameters: ['rev-parse', isPushing ? 'HEAD' : branchRef],
@@ -13,26 +32,17 @@ const afterRef = commandText({
   root,
 });
 const report = screenshotReport({ ...screenshotChangesOf(root, afterRef), afterRef, repository });
-const pullRequestNumber = commandText({
-  parameters: ['pr', 'list', '--head', branch, '--json', 'number', '--jq', '.[].number'],
-  program: 'gh',
-  root,
-});
-const commentParameters = ['pr', 'comment', pullRequestNumber, '--edit-last'];
-if (pullRequestNumber.length === 0) {
-  process.stdout.write('no pull request to comment on\n');
-} else if (report == null) {
-  isCommandSuccessful({
-    parameters: [commentParameters, ['--body', SAME_LOOK_TEXT]].flat(),
+const commentParameters =
+  report == null
+    ? ['--body', SAME_LOOK_TEXT, '--edit-last']
+    : ['--body', report, '--create-if-none', '--edit-last'];
+for (const pullRequestNumber of pullRequestNumbers()) {
+  const hasCommented = isCommandSuccessful({
+    parameters: ['pr', 'comment', pullRequestNumber, ...commentParameters],
     program: 'gh',
     root,
   });
-} else {
-  runCommand({
-    parameters: [commentParameters, ['--body', report, '--create-if-none']].flat(),
-    program: 'gh',
-    root,
-  });
+  process.stdout.write(`#${pullRequestNumber} ${hasCommented ? 'has' : 'has no'} comment\n`);
 }
 if (isPushing) {
   runCommand({ parameters: ['push', 'origin', `HEAD:${branch}`], program: 'git', root });
