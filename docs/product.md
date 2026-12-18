@@ -21,7 +21,7 @@ Parents and relatives of children from 2 to 8 who want a cheap activity for the 
 - R$ 14,97 until December 24, then R$ 29,90
 - The checkout platform sends an email that leads the buyer to the book
 - 7 day money back guarantee
-- Pix or credit card, as the checkout offers, and both deliver right away
+- Pix or credit card, as the checkout offers. The email comes after the payment is confirmed and can take a few moments, so the copy never promises the book on the spot
 
 ## Page
 
@@ -54,7 +54,7 @@ The product has one name for each job. Where the page sells it, in the buy butto
 ### Trust
 
 - Urgency comes only from the real December 24 deadline
-- The guarantee and the instant delivery are stated next to the buy button
+- The guarantee and the delivery by email are stated next to the buy button
 - No page names the payment platform, and the privacy page calls it a partner platform
 
 ### Exit offer
