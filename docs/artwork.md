@@ -119,9 +119,9 @@ CI runs `npm run check:generated` in its own job, which does the same and fails 
 
 The committed files are the ones CI makes. Chromium antialiases text a little differently on each machine, so some files come out different elsewhere: the site samples, the gift card, the share image, the video with its poster and painted drawing, and the book page with a picture of the game. The drawings, the game, and the Correio do Crispim PDF match everywhere.
 
-When the job fails, run the Update generated files workflow on the branch in GitHub Actions. `npm run generated` on another machine is for looking at a change before the workflow runs. The workflow does this in order.
+The Update generated files workflow runs on the pull request and commits the files, so nobody starts it by hand. `npm run generated` on another machine is for looking at a change before the workflow runs. The workflow does this in order.
 
-1. Runs `npm run generated` and commits the files
+1. Brings `main` in, runs `npm run generated`, and commits the files
 2. Updates the screenshots, which show the samples and the poster, and commits them
 3. Attaches the PDFs and the card as `delivered-files` when the digests in `book/delivered-files.json` change, to download from the page of the run and upload to the checkout platform
 

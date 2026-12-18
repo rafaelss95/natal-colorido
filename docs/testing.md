@@ -111,13 +111,16 @@ After the build, `npm run check:lighthouse` runs Lighthouse on the phone and des
 
 CI runs the same steps in parallel jobs.
 
+- `all-checks` waits for every other job and passes only when none failed. It is the only check that the rule of `main` asks for, so a new job counts without a change on GitHub. `source/checks/workflow-rules.ts` fails when a job is missing from its list
 - `browser` runs once for each project in `playwright.config.ts`, all at the same time. Only the desktop run checks the built images and runs Lighthouse. The iphone run installs WebKit and the others Chromium, and each download is cached between runs
 - `check` runs the static checks and the unit tests
 - `generated` makes again the video, the book, and the drawings when a file they read changed. It fails when one comes out different from the committed file, as `docs/artwork.md` describes
 - `pull-request-title` checks that the title is a Conventional Commit
 - `secrets` runs `npm run check:secrets`, which scans every commit of the Git history with gitleaks and prints each finding redacted
 
-The workflow pins the gitleaks version and checks the download against the checksums of its release. Locally, the script needs gitleaks installed, so `npm run check` leaves it out.
+`npm run install:gitleaks` pins the gitleaks version and checks the download against the checksums of its release. Locally, the scan needs gitleaks installed, so `npm run check` leaves it out.
+
+A workflow only names npm scripts. The logic lives in `scripts` and `source`, in TypeScript, where it has types, lint and tests.
 
 ### When it runs
 
@@ -125,7 +128,11 @@ CI skips a draft pull request. A workflow that listens to `pull_request` uses `o
 
 ### Updating the screenshots
 
-When a visual change is intended, run the Update generated files workflow on the branch in GitHub Actions. It makes again the generated files that changed, as `docs/artwork.md` describes, and commits them and the new screenshots.
+The Update generated files workflow runs on every pull request that changes more than Markdown. It brings `main` in, makes again the generated files that changed, as `docs/artwork.md` describes, and commits them and the new screenshots. CI fails on the old screenshots until that commit arrives and starts it again.
+
+When a section changes its look, the workflow comments on the pull request with each changed screenshot before and after. Read that comment before the merge. A section that should look the same as on `main` and shows up there is a mistake to fix, and the next push updates the comment.
+
+Two pull requests that change the same section conflict once the first one merges. The Update pull requests workflow runs on each push to `main` and starts the update on every pull request in conflict. The update solves a conflict between generated files by making them again, and fails when another file conflicts.
 
 Do not commit screenshots updated on another machine. They differ from the ones CI takes by about 1% of the pixels, even on Ubuntu 24.04 with the same packages, so CI would reject them.
 
@@ -198,7 +205,7 @@ The workflow pushes with the `GENERATED_FILES_TOKEN` secret, a fine-grained toke
 | `source/checks/test-file-rules.ts`        | A Vitest file is named after the module it tests                                                                                                                                                                                                                                                                                                                                                                               |
 | `source/checks/typescript-rules.ts`       | Types, uppercase enums, no comments, no inline style, and no literal copy                                                                                                                                                                                                                                                                                                                                                      |
 | `source/checks/value-rules.ts`            | Absent values are `null`, object types are named, and `const` declarations stay together                                                                                                                                                                                                                                                                                                                                       |
-| `source/checks/workflow-rules.ts`         | Pull request workflows skip drafts and cancel older runs                                                                                                                                                                                                                                                                                                                                                                       |
+| `source/checks/workflow-rules.ts`         | Workflows carry no code, pull request ones skip drafts and cancel older runs, and `all-checks` waits for every job                                                                                                                                                                                                                                                                                                             |
 | `source/stylelint/plugins.ts`             | The project CSS checks run as Stylelint rules: breakpoints, custom property order, depth, duration tokens, font size tokens, `:global` escapes, layer tokens, letter spacing tokens, line height tokens, margins, property order, radius tokens, rule order, rule spacing, spacing tokens, unique declarations, and values                                                                                                     |
 | `tests/browser/content-security.spec.ts`  | The page runs without breaking its content security policy                                                                                                                                                                                                                                                                                                                                                                     |
 
