@@ -13,7 +13,7 @@ export const copy = {
       'Crispim, Rubi, Algodão e a turma toda com nome, como o ursinho Mel e o pinguim Picolé.',
     benefitCastTitle: 'Uma turma com nome',
     benefitPauseText:
-      'Em vez de rolar a tela, seu filho escolhe, pinta e termina. Vale no papel e no jogo.',
+      'Em vez de rolar a tela, a criança escolhe, pinta e termina. Vale no papel e no jogo.',
     benefitPauseTitle: 'Uma pausa nos vídeos',
     benefitTableText:
       'Uma página por vez, com lápis na mão e a família por perto, nas férias ou na véspera.',
@@ -148,7 +148,7 @@ export const copy = {
     finalFlowLabel: 'Do pedido ao desenho',
     finalFlowPaint: 'Pinte',
     finalText:
-      'Mas o desenho que o seu filho pintar hoje pode ir para lá amanhã. Vai ter árvore azul, Papai Noel de cabelo verde e neve cor-de-rosa.',
+      'Mas o desenho pintado hoje pode ir para lá amanhã. Vai ter árvore azul, Papai Noel de cabelo verde e neve cor-de-rosa.',
     finalTitle: 'Ninguém cola print de vídeo na geladeira',
     footerCookiesLink: 'Cookies',
     footerExitOfferLink: 'Oferta de saída',
@@ -160,15 +160,13 @@ export const copy = {
     forWhomEyebrow: 'Para a família',
     forWhomTitle: 'Férias em casa, com lápis na mão',
     freeSampleButton: 'Baixar desenho grátis',
-    freeSampleDescription: 'Baixe o desenho do Crispim, imprima em A4 e separe os lápis de cor.',
+    freeSampleDescription: 'Baixe o meu desenho, imprima em A4 e separe os lápis de cor.',
     freeSampleLabel: 'Um presente para você',
     freeSampleTitle: 'Vamos pintar juntos?',
     gameBackLabel: 'Voltar para os desenhos',
     gameBackText: 'Desenhos',
     gameBadgeContinue: 'Continuar',
     gameBadgeDone: 'Pintado',
-    gameBookDownloadName: 'Natal Colorido - Pinte por numero.pdf',
-    gameBookLabel: 'Para imprimir',
     gameCoachDone: 'Desenho completo!',
     gameCoachFreeClick: 'Clique nas partes que quiser pintar',
     gameCoachFreeTouch: 'Toque nas partes que quiser pintar',
@@ -243,7 +241,7 @@ export const copy = {
     includedColorIdeasPurpose: 'Os desenhos já pintados, para quando faltar ideia.',
     includedGame: 'Pinte por número no papel, no celular ou no tablet',
     includedGamePurpose: 'Cada área traz o número da cor, para pintar sem errar.',
-    includedPagesPurpose: 'Simples para os pequenos, detalhados para quem já pinta.',
+    includedPagesPurpose: 'Simples para as crianças menores, detalhados para as maiores.',
     includedTitle: 'O que vem no livro',
     llmsHomeLink: 'Loja do livro',
     llmsPagesTitle: 'Páginas',
@@ -269,8 +267,8 @@ export const copy = {
     previewLineTab: 'Preto e branco',
     previewModeLabel: 'Modo de prévia',
     previewsText:
-      'Simples para os pequenos e detalhados para os maiores, em traço preto. O modo colorido mostra uma ideia de como pode ficar.',
-    previewsTitle: 'O que os pequenos vão pintar',
+      'Simples para as crianças menores e detalhados para as maiores, em traço preto. O modo colorido mostra uma ideia de como pode ficar.',
+    previewsTitle: 'O que as crianças vão pintar',
     priceLabel: 'Preço',
     priceNoteLastDay: 'só até hoje',
     privacyBackLabel: 'Voltar para o livro',
@@ -376,6 +374,8 @@ export const bookCopy = {
     bookCharacterRubiRole: 'a rena',
     bookCharacterTicoName: 'Tico',
     bookCharacterTicoRole: 'o duende',
+    bookClosingInviteLead: 'Gostou do livro?',
+    bookClosingInviteText: 'Mostre para quem também vai amar pintar:',
     bookClosingText:
       'Obrigado por levar o Natal Colorido para a sua casa. Quando terminar, imprima de novo e invente outras cores.',
     bookClosingTitle: 'Feliz Natal!',
@@ -491,7 +491,8 @@ export const bookCopy = {
     crispimMailUseLetter: 'Deixe a cartinha perto da árvore para o Crispim buscar.',
     crispimMailUseReply: 'Na véspera, troque a cartinha pela resposta e pelo certificado.',
     crispimMailUseTitle: 'Como usar',
-    freeSampleInvite: 'Quer pintar mais?',
+    freeSampleInviteLead: 'Gostou do Crispim?',
+    freeSampleInviteText: 'Venha pintar a turma toda:',
     numberedBookExample:
       'No fim, o desenho fica como este. As últimas páginas mostram todos os desenhos pintados, para conferir. Se a impressora for preto e branco, use o nome da cor que aparece embaixo de cada número.',
     numberedBookHelp: 'Imprima em folha A4, na vertical, com a opção "Ajustar à página".',
@@ -524,7 +525,7 @@ export function bookHelp(email: string): string {
 }
 
 export function bookHowToIntro(drawingCount: number): string {
-  return `${countForm(drawingCount, 'É', 'São')} ${countedText(drawingCount, 'desenho', 'desenhos')} para pintar do jeito que os pequenos quiserem. Escolha um, imprima e pinte. Pode imprimir de novo sempre que quiser.`;
+  return `${countForm(drawingCount, 'É', 'São')} ${countedText(drawingCount, 'desenho', 'desenhos')} para a criança pintar do jeito que quiser. Escolha um, imprima e pinte. Pode imprimir de novo sempre que quiser.`;
 }
 
 export function bookHowToLevelDetailed(minimumAge: number, maximumAge: number): string {
@@ -576,7 +577,7 @@ export function exitOfferTitle(drawingCount: number): string {
 }
 
 export function faqAgeAnswer(minimumAge: number, maximumAge: number): string {
-  return `De ${ageRange(minimumAge, maximumAge)}. Os desenhos simples, com uma estrela, têm formas grandes para os pequenos. Os detalhados, com duas estrelas, trazem cenas para os maiores.`;
+  return `De ${ageRange(minimumAge, maximumAge)}. Os desenhos simples, com uma estrela, têm formas grandes, para as crianças menores. Os detalhados, com duas estrelas, trazem cenas para as maiores.`;
 }
 
 export function faqContentsAnswer(drawingCount: number): string {

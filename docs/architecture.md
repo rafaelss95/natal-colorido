@@ -43,6 +43,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 - `SegmentedControl.astro` for a choice between modes, tabs, or filters
 - `Footer.astro` and `Header.astro` for the footer and the header of both pages, with `StoreNavigation.astro` for the store links, theme toggle, buy button and phone menu inside the header, and `MobileBar.astro` for the buy bar on phones
 - `SkipLink.astro` for the link that jumps to the main content of both pages
+- `SpeechBubble.astro` for what a character says, with the tail that comes out of the mouth. The parent places the tail in `--speech-mouth-top`, `--speech-tail-height`, and `--speech-tail-length`
 - `TextLink.astro` for an underlined link in a text, with an optional icon
 
 ## Hero parts
@@ -68,7 +69,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 `GameDrawings.astro` holds the level filter. The rest lives in `src/sections/game-drawings`:
 
 - `GameDrawingsGrid.astro` for the grid of drawings, with the badges, the progress bar, and the button that shows the other level
-- `GameDrawingsHeading.astro` for the title, the intro, and the link that downloads the numbered book
+- `GameDrawingsHeading.astro` for the title and the intro
 
 ## Game painting parts
 

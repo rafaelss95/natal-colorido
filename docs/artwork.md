@@ -36,11 +36,15 @@ An enriched page builds on a base page and can change it in two ways.
 
 It also cuts the whole penguin, skates included, who answers the store questions. The penguin scene sets a darker ink and leaves out the igloo behind it, so the ice and the igloo do not join its outline.
 
+The Crispim with a gift, who offers the free sheet, comes from the sprite of his kneeling pose on the character sheet. The page speaks for a character in two places only: the penguin answers the questions, and Crispim gives his own drawing. Both say something to the visitor, and a bubble in every section would take that meaning away.
+
 ### Free sheet
 
-`npm run book:free-sample` prints `public/crispim.pdf`, the A4 drawing that the store gives away. It is the page of the book with one line more at its foot: the address of the site and a QR code. Both open the store, the address with a click in the PDF and the code from the paper.
+`npm run book:free-sample` prints `public/crispim.pdf`, the A4 drawing that the store gives away. It is the page of the book with an invite at its foot: the address of the site and a QR code. Both open the store, the address with a click in the PDF and the code from the paper. The sheet has no AMOSTRA over it, since it is a gift to paint. That mark belongs to the previews of the pages that only the book has. `public/_headers` sends the file as a download, so the button that offers it is a plain link.
 
-The link carries `utm_source=folha-gratis`, so the visits and the sales that come from the sheet can be told apart. `source/free-sample.ts` holds the link, the drawing, and the path.
+The last page of the book and of the numbered book has the same invite, and the foot of each of their drawings has the address alone, so a painted page still says where it came from. `book/build/site-invite.ts` writes both.
+
+`source/printed-link.ts` holds the link. It carries `utm_source=folha-gratis` on the sheet and `utm_source=livro` in the books, so the visits and the sales that come from each can be told apart. `source/free-sample.ts` holds the drawing and the path of the sheet.
 
 ### Game video
 
@@ -91,7 +95,7 @@ The site ships smaller copies from `book/out`.
 
 - `src/assets/pages` holds every page at 400 pixels wide, without a mark, for small decorative cards such as the hero, the final call, and the coloring scene
 - `src/assets/samples` holds the sample pages at 640 by 800 pixels, with an AMOSTRA mark across the page, for the samples grid, its zoom, and the offer gallery
-- `public/jogo/<code>/pinte-por-numero.pdf` holds the numbered bonus book, which the game page offers for printing
+- `public/jogo/<code>/pinte-por-numero.pdf` holds the numbered bonus book. The book prints its address and a QR code, and no page of the site links to it, so an open game does not give the book away
 - `src/assets/game` holds a folder for each game drawing, named after it, with `data.ts` for its palette, regions, and labels, `ink.webp` for the line art at 1080 by 1350 pixels, `map.png` for the region map as an exact color PNG, and `thumb.webp` for a 240 by 300 thumbnail
 
 The region map paints each region with its own color so a tap can find the region under it. The game never shows it.
@@ -102,7 +106,7 @@ The enum reads its text from the color keys in `copy.text`, so the book legend, 
 
 To publish a change, run `npm run book`. The build step copies `book/out/game`, `book/out/site/pages`, `book/out/site/samples`, and `book/out/pinte-por-numero.pdf` into the folders above by itself. `source/ebook.ts` lists the sample pages and the page count of the book.
 
-The full book in `book/out/natal-colorido.pdf` goes to the checkout platform, and `book/out/correio-do-crispim.pdf` with `book/out/correio-do-crispim-cartao.png` goes there as the order bump.
+The full book in `book/out/natal-colorido.pdf` and the numbered one go to the checkout platform, and `book/out/correio-do-crispim.pdf` with `book/out/correio-do-crispim-cartao.png` goes there as the order bump.
 
 ## Keeping generated files current
 
