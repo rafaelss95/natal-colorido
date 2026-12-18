@@ -12,7 +12,7 @@ test('the drawing of an icon ends on the line of the text beside it', async ({ p
       const found: number[] = [];
       for (const element of elements) {
         const icon = element.querySelector('svg');
-        const drawing = icon?.querySelector('path')?.getBBox();
+        const drawing = icon?.getBBox();
         if (icon == null || drawing == null || !element.checkVisibility()) {
           continue;
         }
