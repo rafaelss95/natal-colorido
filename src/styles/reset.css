@@ -61,6 +61,7 @@ body {
   font-family: var(--font-sans);
   line-height: var(--line-height-normal);
   min-height: 100dvh;
+  overflow-wrap: break-word;
 }
 
 button {

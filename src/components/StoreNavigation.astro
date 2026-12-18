@@ -173,7 +173,7 @@ const checkoutLocation = CheckoutLocation.HEADER;
     color: var(--text);
     flex-direction: column;
     gap: var(--space-4);
-    inset: 4.0625rem 0 auto;
+    inset: var(--header-height, 4.0625rem) 0 auto;
     padding: var(--space-8) var(--space-16) var(--space-16);
     width: 100%;
   }
@@ -265,7 +265,7 @@ const checkoutLocation = CheckoutLocation.HEADER;
 
   .store-navigation-menu::backdrop {
     background-color: color-mix(in oklab, var(--pine-dark) 30%, transparent);
-    inset: 4.0625rem 0 0;
+    inset: var(--header-height, 4.0625rem) 0 0;
   }
 
   .store-navigation-menu:popover-open {

@@ -73,13 +73,14 @@ const widthClasses = {
   }
 
   .segmented-control-content .segmented-control-segment {
-    flex: none;
+    flex: 0 1 auto;
   }
 
   .segmented-control-equal {
     display: grid;
     grid-auto-columns: 1fr;
     grid-auto-flow: column;
+    max-width: 100%;
     width: max-content;
   }
 
@@ -95,13 +96,13 @@ const widthClasses = {
     }
 
     @media (--tablet-screen) {
-      flex: none;
+      flex: 0 1 auto;
     }
   }
 
   .segmented-control-large .segmented-control-segment {
     font-size: var(--font-size-14);
-    height: 2.75rem;
+    min-height: 2.75rem;
 
     @media (--phone-screen) {
       padding-inline: var(--space-8);
@@ -113,7 +114,7 @@ const widthClasses = {
   }
 
   .segmented-control-medium .segmented-control-segment {
-    height: 2rem;
+    min-height: 2rem;
 
     @media (--phone-screen) {
       font-size: var(--font-size-13);
@@ -153,11 +154,11 @@ const widthClasses = {
     align-items: center;
     border-radius: var(--radius-pill);
     display: flex;
+    flex-wrap: wrap;
     font-weight: 600;
-    gap: var(--space-6);
+    gap: 0 var(--space-6);
     justify-content: center;
     position: relative;
-    white-space: nowrap;
     z-index: var(--layer-raised);
   }
 

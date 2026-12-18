@@ -192,12 +192,11 @@ const sharedClasses = [
     font-size: var(--font-size-14);
     font-weight: 600;
     gap: var(--space-8);
-    padding-inline: var(--space-16);
-    white-space: nowrap;
   }
 
   .buy-button-compact:not(.buy-button-priced) {
-    height: 2.5rem;
+    min-height: 2.5rem;
+    padding-inline: var(--space-16);
   }
 
   .buy-button-full {
@@ -217,7 +216,7 @@ const sharedClasses = [
 
   .buy-button-priced {
     flex: 1;
-    padding-block: var(--space-8);
+    padding: var(--space-8) var(--space-4);
   }
 
   .buy-button-shine::before {
@@ -251,7 +250,10 @@ const sharedClasses = [
   .buy-button-title {
     font-size: clamp(0.875rem, 4.2vw, 1.0625rem);
     font-weight: 600;
-    white-space: nowrap;
+
+    @media (--tablet-screen) {
+      white-space: nowrap;
+    }
   }
 
   .buy-button-width-content {

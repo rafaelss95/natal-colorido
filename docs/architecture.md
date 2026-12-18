@@ -111,7 +111,7 @@ Each script in `src/scripts` handles one feature and is named after it, such as 
 
 `shortcuts.ts` runs an action when a word is typed on the page, such as `jogo` for the game and `oferta` for the exit offer.
 
-The mobile menu is a native popover, so the browser handles closing it with Escape or a tap outside.
+The mobile menu is a native popover, so the browser handles closing it with Escape or a tap outside. Its top and the backdrop follow the header height. A resize observer records that height when the script runs and whenever the header changes, so a menu that is already open moves with it.
 
 ### Game
 

@@ -16,7 +16,7 @@ type Props = { icon: IconComponent; size?: IconSize };
   .text-with-icon {
     align-items: baseline;
     display: inline-flex;
-    gap: var(--space-6);
+    gap: var(--text-with-icon-gap, var(--space-6));
   }
 
   .text-with-icon-symbol {

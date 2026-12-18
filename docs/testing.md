@@ -46,8 +46,10 @@ The last frame of each finished animation is written to its element and the anim
 - `accessibility.spec.ts` runs axe on both themes
 - `card-heights.spec.ts` checks at every width from phone to desktop that cards side by side line up. A card is any rounded surface of at least 140 by 100 pixels outside an `aria-hidden` element. A heading beside a card counts as the top of the column it opens
 - `contrast.spec.ts` checks on the phone, the tablet, and the desktop, in both themes, that the prices and the labels of the buy buttons stand out from the painted background, because axe does not judge text over a gradient. It scrolls until the fixed bar shows, so the old price and the deadline of the bar are measured too
+- `enlarged-text.spec.ts` checks that every text of the store, the privacy page, and the game stays in its box at 320, 360, and 390 wide, also with letters 30% larger. With letters twice as large the open menu and its backdrop follow the header as it grows, and the price still fits the screen
 - `family-fit.spec.ts` and `offer-fit.spec.ts` check that the family photo and the whole book offer fit each screen in `laptop-screens.ts`
 - `hero-pair.spec.ts` checks at 1024, 1280, and 1440 wide that the captions under the cover and the game stay on one line, inside the screen, and level with the hero buttons
+- `text-with-icon.spec.ts` checks that the drawing of each icon in `TextWithIcon` ends on the line of the text beside it
 - `night-stars.spec.ts` checks from phone to desktop that no star of the dark hero touches its text or buttons
 - `page-budget.spec.ts` keeps the first load within a request and byte budget on one origin
 - `section-lights.spec.ts` checks that the lights of each section hang inside the box that cuts them, because an iPhone cut that box from top to bottom too
