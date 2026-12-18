@@ -4,6 +4,7 @@ book/art/** -merge linguist-generated
 book/delivered-files.json -merge linguist-generated
 public/crispim.pdf -merge linguist-generated
 public/jogo/ks58zsgarhndfkrw/pinte-por-numero.pdf -merge linguist-generated
+public/share-image.jpg -merge linguist-generated
 public/videos/game-preview.mp4 -merge linguist-generated
 src/assets/characters/** -merge linguist-generated
 src/assets/game/** -merge linguist-generated

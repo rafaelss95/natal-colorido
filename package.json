@@ -63,6 +63,7 @@
     "book:portraits": "tsx book/build/build-portraits.ts",
     "book:sprites": "tsx book/drawing/build-sprites.ts",
     "build": "astro build",
+    "capture:share-image": "tsx scripts/capture-share-image.ts",
     "check": "npm run lint && npm run lint:styles && npm run format:check && npm run typecheck && npm run check:sorted && npm run check:line-endings && npm run check:source && npm run check:dead-code && npm run test",
     "check:built-assets": "tsx scripts/check-built-assets.ts",
     "check:commit-title": "tsx scripts/check-commit-message.ts",

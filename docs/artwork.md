@@ -19,6 +19,7 @@ The repository holds the whole book: the drawing sources, the routine that draws
 - `npm run book:portraits` cuts the story characters out of their colored scenes, as [Character portraits](#character-portraits) explains
 - `npm run book:compare <folder>` compares the art in `book/art` with another folder pixel by pixel
 - `npm run book:sprites` rebuilds the character sprites
+- `npm run capture:share-image` takes the image that a shared link shows, as [Deploy](deploy.md) explains
 - `npm run record:video` films the game for the site, as [Game video](#game-video) explains
 
 The drawing step needs `rsvg-convert`, and the build step needs Playwright's Chromium and the DejaVu Sans font for the sample mark.
@@ -110,13 +111,13 @@ The full book in `book/out/natal-colorido.pdf` and the numbered one go to the ch
 
 ## Keeping generated files current
 
-Generated files are never edited by hand. `source/generated-files.ts` lists the command and the files of each output: `npm run book:draw` makes `book/art`, `npm run book:build` makes the book, the numbered book, and the game and site images, `npm run book:free-sample` makes the free sheet, `npm run book:portraits` makes the character portraits, `npm run record:video` makes the video and its poster, and `npm run book:gift` makes the Correio do Crispim.
+Generated files are never edited by hand. `source/generated-files.ts` lists the command and the files of each output: `npm run book:draw` makes `book/art`, `npm run book:build` makes the book, the numbered book, and the game and site images, `npm run book:free-sample` makes the free sheet, `npm run book:portraits` makes the character portraits, `npm run record:video` makes the video and its poster, `npm run book:gift` makes the Correio do Crispim, and `npm run capture:share-image` makes the image that a shared link shows.
 
-`npm run generated` makes again every output that reads a file changed since `origin/main`, and nothing else. It compares a fingerprint of the inputs and the files of each output at `origin/main` with the working tree, runs the commands in the order drawings, portraits, free sheet, book, video, gift card, and runs one again when a later command changed its inputs, such as a new video poster for the book. It then lists the generated files that changed.
+`npm run generated` makes again every output that reads a file changed since `origin/main`, and nothing else. It compares a fingerprint of the inputs and the files of each output at `origin/main` with the working tree, runs the commands in the order drawings, portraits, free sheet, book, video, gift card, share image, and runs one again when a later command changed its inputs, such as a new video poster for the book. It then lists the generated files that changed.
 
 CI runs `npm run check:generated` in its own job, which does the same and fails when a generated file comes out different from the committed one. A change that leaves every output the same passes without anything to commit. On a pull request the job compares with `main`, and on a push with the commit before it.
 
-The committed files are the ones CI makes. Chromium antialiases text a little differently on each machine, so some files come out different elsewhere: the site samples, the gift card, the video with its poster and painted drawing, and the book page with a picture of the game. The drawings, the game, and the Correio do Crispim PDF match everywhere.
+The committed files are the ones CI makes. Chromium antialiases text a little differently on each machine, so some files come out different elsewhere: the site samples, the gift card, the share image, the video with its poster and painted drawing, and the book page with a picture of the game. The drawings, the game, and the Correio do Crispim PDF match everywhere.
 
 When the job fails, run the Update generated files workflow on the branch in GitHub Actions. `npm run generated` on another machine is for looking at a change before the workflow runs. The workflow does this in order.
 

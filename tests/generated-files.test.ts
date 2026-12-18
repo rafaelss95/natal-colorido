@@ -24,6 +24,7 @@ test('each output names the command that rebuilds it', () => {
     'npm run book:free-sample',
     'npm run book:gift',
     'npm run book:portraits',
+    'npm run capture:share-image',
     'npm run record:video',
   ]);
 });

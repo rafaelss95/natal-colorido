@@ -310,7 +310,7 @@ export const copy = {
     shareCopied: 'Link copiado!',
     shareCopyLabel: 'Copiar link',
     shareImageAlt:
-      'Capa do livro Natal Colorido ao lado de páginas do Crispim e da Rubi para pintar',
+      'Capa do livro Natal Colorido ao lado do jogo de pintar, com o ursinho todo pintado',
     shareLabel: 'Compartilhe com quem vai gostar',
     shareTitle: 'Natal Colorido, livro de colorir digital',
     shareWhatsAppLabel: 'Compartilhar no WhatsApp',

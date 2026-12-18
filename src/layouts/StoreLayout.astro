@@ -20,6 +20,11 @@ import {
 } from '#source/meta-pixel';
 import { pricePhaseOn } from '#source/offer-calendar';
 import { sessionReplay, sessionReplayOptions } from '#source/session-replay';
+import {
+  SHARE_IMAGE_HEIGHT_IN_PIXELS,
+  SHARE_IMAGE_PATH,
+  SHARE_IMAGE_WIDTH_IN_PIXELS,
+} from '#source/share-image';
 import { StorePage } from '#source/store-page';
 import { siteAddress } from '#source/site-address';
 import { isProductionBuild, productionUrl } from '#source/site-url';
@@ -27,8 +32,6 @@ import { productStructuredData } from '#source/structured-data';
 
 type Props = { description?: string; page: StorePage; title?: string };
 
-const SHARE_IMAGE_HEIGHT_IN_PIXELS = 630;
-const SHARE_IMAGE_WIDTH_IN_PIXELS = 1200;
 const {
   description = copy.text.metaDescription,
   page,
@@ -46,7 +49,7 @@ const replayOptions = sessionReplayOptions(sessionReplay, isProduction);
 const canonicalUrl = new URL(Astro.url.pathname, productionUrl(siteAddress))
   .href;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
-const shareImageUrl = new URL('/share-image.jpg', Astro.site).href;
+const shareImageUrl = new URL(SHARE_IMAGE_PATH, Astro.site).href;
 const inlineScriptHashes = await Promise.all(
   [Object.values(inlineScripts), pixelScript == null ? [] : [pixelScript]]
     .flat()
@@ -57,7 +60,7 @@ for (const hash of inlineScriptHashes) {
 }
 const productData = isHome
   ? productStructuredData({
-      imageUrl: new URL('/share-image.jpg', productionUrl(siteAddress)).href,
+      imageUrl: new URL(SHARE_IMAGE_PATH, productionUrl(siteAddress)).href,
       now: new Date(),
       pageUrl: canonicalUrl,
     })

@@ -19,6 +19,7 @@ Parents and relatives of children from 2 to 8 who want a cheap activity for the 
 - The child colors on paper from any printer, or on a tablet or phone in a drawing app
 - Three recurring characters: Santa (Crispim), the reindeer (Rubi), and the snowman
 - R$ 14,97 until December 24, then R$ 29,90
+- The Correio do Crispim, sold next to the book at the checkout as the order bump
 - The checkout platform sends an email that leads the buyer to the book
 - 7 day money back guarantee
 - Pix or credit card, as the checkout offers. The email comes after the payment is confirmed and can take a few moments, so the copy never promises the book on the spot
@@ -101,6 +102,5 @@ The game is for whoever has the book. So no page offers to share it, and the gam
 
 ## Open items
 
-- The order bump, the gift kit, set up in the checkout
 - Whether to collect leads with a free product on the checkout platform
 - When to merge to `main` and publish
