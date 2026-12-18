@@ -22,6 +22,28 @@ test('an animation or a transition that moves waits for no-preference', () => {
   ]);
 });
 
+test('a transition finds its property anywhere in the item', () => {
+  const style = [
+    '.card { transition: 1s transform; }',
+    '.card { transition: ease 1s transform 50ms; }',
+    '.card { transition: allow-discrete 1s transform; }',
+    '.card { transition: 1s cubic-bezier(0.2, 0, 0, 1) transform; }',
+    '.card { transition: 200ms; }',
+    '.card { transition: 1s color; }',
+    '.card { transition: ease 1s color; }',
+    '.card { transition: none 1s; }',
+    '@media (prefers-reduced-motion: no-preference) { .card { transition: 1s transform; } }',
+    '',
+  ].join('\n');
+  expect(motionProblems(SHEET_PATH, style)).toEqual([
+    `${SHEET_PATH}:1 moves with transition outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:2 moves with transition outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:3 moves with transition outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:4 moves with transition outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:5 moves with transition outside prefers-reduced-motion: no-preference`,
+  ]);
+});
+
 test('a layout property waits for no-preference', () => {
   const style = [
     '.card { transition: clip-path 1s; }',

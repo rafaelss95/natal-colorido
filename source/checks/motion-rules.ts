@@ -12,6 +12,19 @@ const movementPattern =
   /^(?:all|block-size|bottom|clip-path|column-gap|flex|gap|grid|height|inline-size|inset|left|margin|max|min|padding|right|rotate|row-gap|scale|top|transform|translate|width)\b/u;
 const movementProperties = new Set<string>(['rotate', 'scale', 'transform', 'translate']);
 const pointerStatePattern = /:(?:active|hover)\b/u;
+const timePattern = /^(?:\d+\.?\d*|\.\d+)m?s$/iu;
+const transitionKeywords = new Set<string>([
+  'allow-discrete',
+  'ease',
+  'ease-in',
+  'ease-in-out',
+  'ease-out',
+  'linear',
+  'none',
+  'normal',
+  'step-end',
+  'step-start',
+]);
 const transitionProperties = new Set<string>(['transition', 'transition-property']);
 
 export function motionProblems(filePath: string, style: string): ReadonlyArray<string> {
@@ -44,10 +57,27 @@ function declarationProblem(filePath: string, declaration: Declaration): string 
   const isMoving =
     isMovedByPointer ||
     (/^animation(?:-name)?$/u.test(property) && items.some((item) => !fadePattern.test(item))) ||
-    (transitionProperties.has(property) && items.some((item) => movementPattern.test(item)));
+    (transitionProperties.has(property) && items.some((item) => transitionItemMoves(item)));
   return isMoving && !ancestors.some((ancestor) => isMotionGuard(ancestor))
     ? `moves with ${property} outside ${MOTION_QUERY}`
     : null;
+}
+
+function isTransitionProperty(token: string): boolean {
+  const name = token.toLowerCase();
+  return !transitionKeywords.has(name) && !timePattern.test(name) && !name.includes('(');
+}
+
+function transitionItemMoves(item: string): boolean {
+  const tokens = list.space(item);
+  if (tokens.length === 0 || tokens.some((token) => token.toLowerCase() === 'none')) {
+    return false;
+  }
+  const properties = tokens.filter((token) => isTransitionProperty(token));
+  if (properties.length === 0) {
+    return true;
+  }
+  return properties.some((property) => movementPattern.test(property.toLowerCase()));
 }
 
 function isMotionAlternative(alternative: string): boolean {
