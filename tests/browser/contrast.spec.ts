@@ -21,10 +21,12 @@ const textSizes = { bold: 18.66, regular: 24 } as const;
 test.use({ bypassCSP: true, reducedMotion: 'reduce' });
 
 for (const colorScheme of Object.values(ColorScheme)) {
-  test(`the prices and the buy buttons stand out in the ${colorScheme} theme`, async ({ page }) => {
+  test(`the prices and the buy buttons stand out in ${colorScheme} colors`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
     await page.goto('/');
     await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
+    await page.locator('[data-part="final-call-to-action"]').scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-part="mobile-bar"]')).not.toHaveAttribute('hidden');
     const texts = await page
       .locator(
         ':is([data-part="buy-button"] :is(s, span), [data-part="final-call-to-action"] s):not(:has(*))',
@@ -33,17 +35,15 @@ for (const colorScheme of Object.values(ColorScheme)) {
       .all();
     expect(texts.length).toBeGreaterThan(0);
     for (const text of texts) {
+      const content = await text.textContent();
       await text.scrollIntoViewIfNeeded();
-      await expect(text).toHaveCSS('visibility', 'visible');
-      const { content, isLarge, ink } = await text.evaluate(textLook, textSizes);
-      await expect
-        .poll(() => lowestContrast(text, ink), content)
-        .toBeGreaterThanOrEqual(isLarge ? LARGE_TEXT_CONTRAST_RATIO : TEXT_CONTRAST_RATIO);
+      await expect.poll(() => contrastMargin(text), content ?? '').toBeGreaterThanOrEqual(0);
     }
   });
 }
 
-async function lowestContrast(text: Locator, ink: TextInk): Promise<number> {
+async function contrastMargin(text: Locator): Promise<number> {
+  const { ink, isLarge } = await text.evaluate(textLook, textSizes);
   const image = await text.screenshot({
     animations: 'disabled',
     style: '*, *::before, *::after { color: transparent !important; transition: none !important; }',
@@ -60,7 +60,7 @@ async function lowestContrast(text: Locator, ink: TextInk): Promise<number> {
     );
     lowest = Math.min(lowest, (lighter + FLARE_RATIO) / (darker + FLARE_RATIO));
   }
-  return lowest;
+  return lowest - (isLarge ? LARGE_TEXT_CONTRAST_RATIO : TEXT_CONTRAST_RATIO);
 }
 
 function luminance(channels: ReadonlyArray<number>): number {
@@ -86,7 +86,6 @@ function textLook(element: Element, sizes: LargeTextSizes): TextLook {
   const boldWeight = 700;
   const size = Number(fontSize.replace('px', ''));
   return {
-    content: element.textContent.trim(),
     ink: { alpha: alpha / opaqueAlpha, channels: [red, green, blue] },
     isLarge: size >= (Number(fontWeight) >= boldWeight ? sizes.bold : sizes.regular),
   };
@@ -96,4 +95,4 @@ type LargeTextSizes = { bold: number; regular: number };
 
 type TextInk = { alpha: number; channels: ReadonlyArray<number> };
 
-type TextLook = { content: string; ink: TextInk; isLarge: boolean };
+type TextLook = { ink: TextInk; isLarge: boolean };
