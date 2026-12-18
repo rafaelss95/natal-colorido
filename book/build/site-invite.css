@@ -1,0 +1,49 @@
+.free-sample-page .site-invite {
+  margin-top: 5mm;
+}
+
+.site-invite {
+  align-items: center;
+  color: inherit;
+  display: flex;
+  font-size: 11pt;
+  gap: 5mm;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.site-invite .qr-code {
+  height: 22mm;
+  width: 22mm;
+}
+
+.site-invite-address {
+  color: var(--pine);
+  font-size: 13pt;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.8mm;
+}
+
+.site-invite-lead {
+  font-family: Fraunces, serif;
+  font-size: 15pt;
+  font-weight: 600;
+}
+
+.site-invite-text {
+  display: grid;
+  gap: 1mm;
+  text-align: left;
+}
+
+.site-line {
+  font-size: 9pt;
+  margin-top: 3mm;
+  text-align: center;
+}
+
+.site-line a {
+  color: var(--cocoa);
+  text-decoration: none;
+}

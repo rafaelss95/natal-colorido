@@ -5,6 +5,7 @@ import { levelName, levelStarsHtml } from '#build/level-stars';
 import { logoHtml } from '#build/logo';
 import { qrCodeSvg } from '#build/qr-code';
 import { coverStarsSvg } from '#build/shared-sheets';
+import { siteLineHtml } from '#build/site-invite';
 import { ageRangesInYears } from '#source/age-ranges';
 import {
   ageNote,
@@ -21,6 +22,7 @@ import {
 import { coverPages, ebook, OFFER_DRAWING } from '#source/ebook';
 import { DrawingLevel, GAME_PATH, gameDrawings, NUMBERED_BOOK_PATH } from '#source/game-drawings';
 import { paperWeightsInGrams } from '#source/paper-weights';
+import { PrintedSource } from '#source/printed-link';
 import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
 
@@ -185,7 +187,7 @@ function coloringSheet(
   { id, level, title }: ColoringDrawing,
   number: number | null,
 ): string {
-  return `<section class="sheet page coloring-page"><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"></div>${pageFooterHtml({ level, number, title })}</section>`;
+  return `<section class="sheet page coloring-page"><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"></div>${pageFooterHtml({ level, number, title })}${number == null ? '' : siteLineHtml(PrintedSource.BOOK)}</section>`;
 }
 
 type ColoringDrawing = { id: string; level: DrawingLevel; title: string };

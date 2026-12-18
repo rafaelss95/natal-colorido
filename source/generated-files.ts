@@ -18,6 +18,7 @@ const bookInputPrefixes = [
   'book/build/book.css',
   'book/build/logo-mark.svg',
   'book/build/numbered-book.css',
+  'book/build/site-invite.css',
   'book/originals/',
   'src/assets/videos/game-preview-poster.jpg',
 ] as const;
@@ -34,7 +35,7 @@ const freeSampleEntryPaths = ['book/build/build-free-sample.ts'] as const;
 const freeSampleInputPrefixes = [
   `book/art/${FREE_SAMPLE_DRAWING}.svg`,
   'book/build/book.css',
-  'book/build/free-sample.css',
+  'book/build/site-invite.css',
 ] as const;
 const giftEntryPaths = ['book/build/build-crispim-mail.ts'] as const;
 const giftInputPrefixes = [
@@ -54,6 +55,7 @@ const portraitInputPrefixes = [
   'book/art/rubi-color.svg',
   'book/art/snowman-color.svg',
   'book/art/teddy-color.svg',
+  'book/originals/sheet/crispim/kneeling-with-gift.svg',
 ] as const;
 const videoEntryPaths = [
   'scripts/record-game-video.ts',
