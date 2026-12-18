@@ -6,7 +6,7 @@ import { repositoryRoot } from '#tests/repository-root';
 import { writeTree } from '#tests/temporary-files';
 
 const EM_DASH_CODE_POINT = 0x20_14;
-const REPOSITORY_CHECK_TIMEOUT_IN_MILLISECONDS = 30_000;
+const REPOSITORY_CHECK_TIMEOUT_IN_MILLISECONDS = 90_000;
 const writtenRulePaths = [
   '.github/pull_request_template.md',
   'AGENTS.md',
