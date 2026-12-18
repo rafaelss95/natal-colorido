@@ -18,7 +18,7 @@ const FIRST_COLOR_NUMBER = 1;
 const ANSWERS_PAGE_DRAWING_COUNT = 12;
 const LABEL_FONT_SCALE_RATIO = 0.78;
 const coverStars = [
-  { column: 20, radius: 3, row: 30 },
+  { column: 140, radius: 3, row: 44 },
   { column: 180, radius: 2.4, row: 22 },
   { column: 160, radius: 3.2, row: 90 },
   { column: 30, radius: 2.2, row: 120 },
