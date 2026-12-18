@@ -18,7 +18,7 @@ Do not use an em dash in prose. Do not use a semicolon in prose. Do not use bold
 
 A text that needs a value is a function exported by `source/copy.ts` that takes the value as a typed parameter, such as `coverLead(drawingCount)`. A function that takes a count writes it with `countedText` or `countForm` from `source/counted-text.ts`, so the noun and every word that agrees with it take the singular for one, as in `countedText(drawingCount, 'desenho', 'desenhos')`. A function whose count can be zero returns its own text for zero, such as `if (drawingCount === 0) { return 'Nenhum desenho pintado'; }`, so the empty case reads as a sentence and not as a number.
 
-An icon is an SVG component. It is medium when no size is given, so `IconSize.MEDIUM` is not passed.
+An icon is an SVG component.
 
 What the copy says, and the words it uses, follow [Product requirements](product.md).
 
