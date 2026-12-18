@@ -39,13 +39,18 @@ const widthClasses = {
   [ButtonWidth.FULL]: 'buy-button-width-full',
   [ButtonWidth.FULL_ON_PHONE]: 'buy-button-width-full-on-phone',
 } satisfies Record<ButtonWidth, string>;
+const sharedClasses = [
+  'buy-button hover-group',
+  widthClasses[width],
+  isFlush ? 'buy-button-flush' : 'hover-press',
+];
 ---
 {(() => {
   switch (variant) {
     case BuyButtonVariant.BAR:
       return (
         <a
-          class="buy-button buy-button-bar hover-press"
+          class="buy-button buy-button-bar hover-group hover-press"
           data-part="buy-button"
           href={href}
         >
@@ -55,7 +60,7 @@ const widthClasses = {
               <Price shouldShowDeadline variant={PriceVariant.COMPACT} />
             </span>
           </span>
-          <span class="buy-button-arrow">
+          <span class="buy-button-arrow hover-nudge">
             <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
           </span>
         </a>
@@ -64,19 +69,13 @@ const widthClasses = {
       if (isFace && hasPrice) {
         return (
           <span
-            class:list={[
-              'buy-button',
-              'buy-button-compact',
-              'buy-button-priced',
-              widthClasses[width],
-              { 'buy-button-flush': isFlush, 'hover-press': !isFlush },
-            ]}
+            class:list={[sharedClasses, 'buy-button-compact buy-button-priced']}
             data-buy-face=""
           >
             <span class="buy-button-stack">
               <span class="buy-button-label">
                 {label}
-                <span class="buy-button-arrow">
+                <span class="buy-button-arrow hover-nudge">
                   <ArrowRightIcon size={IconSize.LARGE} />
                 </span>
               </span>
@@ -89,33 +88,23 @@ const widthClasses = {
       }
       return isFace ? (
         <span
-          class:list={[
-            'buy-button',
-            'buy-button-compact',
-            widthClasses[width],
-            { 'buy-button-flush': isFlush, 'hover-press': !isFlush },
-          ]}
+          class:list={[sharedClasses, 'buy-button-compact']}
           data-buy-face=""
         >
           <span class="buy-button-label">{label}</span>
-          <span class="buy-button-arrow">
+          <span class="buy-button-arrow hover-nudge">
             <ArrowRightIcon size={IconSize.LARGE} />
           </span>
         </span>
       ) : (
         <a
-          class:list={[
-            'buy-button',
-            'buy-button-compact',
-            widthClasses[width],
-            { 'buy-button-flush': isFlush, 'hover-press': !isFlush },
-          ]}
+          class:list={[sharedClasses, 'buy-button-compact']}
           data-part="buy-button"
           data-press="own"
           href={href}
         >
           <span class="buy-button-label">{label}</span>
-          <span class="buy-button-arrow">
+          <span class="buy-button-arrow hover-nudge">
             <ArrowRightIcon size={IconSize.LARGE} />
           </span>
         </a>
@@ -124,10 +113,8 @@ const widthClasses = {
       return (
         <a
           class:list={[
-            'buy-button',
+            sharedClasses,
             'buy-button-full',
-            widthClasses[width],
-            { 'buy-button-flush': isFlush, 'hover-press': !isFlush },
             { 'buy-button-shine': hasShine },
           ]}
           data-part="buy-button"
@@ -137,7 +124,7 @@ const widthClasses = {
           <span class="buy-button-text">
             <span class="buy-button-title">{copy.text.buyFullTitle}</span>
           </span>
-          <span class="buy-button-arrow">
+          <span class="buy-button-arrow hover-nudge">
             <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
           </span>
         </a>
@@ -172,10 +159,6 @@ const widthClasses = {
     display: inline-flex;
     grid-column: 3;
     justify-self: end;
-
-    @media (prefers-reduced-motion: no-preference) {
-      transition: transform var(--duration-150) var(--ease-standard);
-    }
   }
 
   .buy-button-bar .buy-button-text {
@@ -321,12 +304,6 @@ const widthClasses = {
     pointer-events: none;
     position: absolute;
     translate: -100% 0;
-  }
-
-  .buy-button:hover .buy-button-arrow {
-    @media (hover: hover) {
-      transform: translateX(0.1875rem);
-    }
   }
 
   .buy-button:hover::after {

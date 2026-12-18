@@ -1,15 +1,47 @@
 import { expect, test } from 'vitest';
-import { reducedMotionProblems } from '#source/checks/motion-rules';
+import { motionProblems } from '#source/checks/motion-rules';
 
-test('styles that animate respect reduced motion', () => {
-  const animated = '.snow { animation: fall 2s; }\n';
-  expect(reducedMotionProblems([animated])).toEqual([
-    'styles animate without a prefers-reduced-motion: reduce rule',
+const COMPONENT_PATH = 'src/components/Card.astro';
+const SHEET_PATH = 'src/styles/animations.css';
+
+test('an animation or a transition that moves waits for no-preference', () => {
+  const style = [
+    '.card { animation: fall 2s; }',
+    '.card { transition: color 1s, transform 1s; }',
+    '@media (prefers-reduced-motion: no-preference) { .card { animation: fall 2s; } }',
+    '.card { @media (prefers-reduced-motion: no-preference) { transition: transform 1s; } }',
+    '',
+  ].join('\n');
+  expect(motionProblems(COMPONENT_PATH, style)).toEqual([
+    `${COMPONENT_PATH}:1 moves with animation outside prefers-reduced-motion: no-preference`,
+    `${COMPONENT_PATH}:2 moves with transition outside prefers-reduced-motion: no-preference`,
   ]);
-  const reduced = '@media (prefers-reduced-motion: reduce) { .snow { animation: none; } }\n';
-  expect(reducedMotionProblems([animated, reduced])).toEqual([]);
-  expect(reducedMotionProblems(['.snow { transition: none; animation-name: none; }\n'])).toEqual(
-    [],
-  );
-  expect(reducedMotionProblems([".card { content: 'transition: 1s'; }\n"])).toEqual([]);
+});
+
+test('a fade and a change of color never need the guard', () => {
+  const style = [
+    '.card { animation: fade-in 1s; transition: color 1s; }',
+    '.card { animation: none; transition: none; }',
+    '@keyframes fade-in { from { opacity: 0; } }',
+    '@keyframes fall { to { transform: none; } }',
+    '',
+  ].join('\n');
+  expect(motionProblems(SHEET_PATH, style)).toEqual([]);
+});
+
+test('a fade that moves is not a fade', () => {
+  expect(
+    motionProblems(SHEET_PATH, '@keyframes fade-up { from { translate: 0 1rem; } }\n'),
+  ).toEqual([`${SHEET_PATH}:1 changes translate in a fade- animation, which only changes opacity`]);
+});
+
+test('a component takes its hover movement from the shared classes', () => {
+  const style = '.card:hover { @media (hover: hover) { scale: 1.1; } }\n';
+  expect(motionProblems(COMPONENT_PATH, style)).toEqual([
+    `${COMPONENT_PATH}:1 writes its own hover movement with scale, use a class of animations.css`,
+  ]);
+  expect(motionProblems(SHEET_PATH, style)).toEqual([
+    `${SHEET_PATH}:1 moves with scale outside prefers-reduced-motion: no-preference`,
+  ]);
+  expect(motionProblems(COMPONENT_PATH, '.card[data-open] { rotate: 45deg; }\n')).toEqual([]);
 });
