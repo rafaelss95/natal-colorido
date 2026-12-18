@@ -98,6 +98,14 @@ test('only a real change is committed and pushed', () => {
   expect(lastAuthor(root, 'HEAD')).toBe(AUTHOR_NAME);
 });
 
+test('a commit of the update follows the types of the project', () => {
+  const root = repository({ 'notes.txt': 'main\n' }, { [HERO_PATH]: 'branch' });
+  writeFileSync(join(root, HERO_PATH), 'made again');
+  expect(() => commitChanges(root, '.', 'chore: update')).toThrow(
+    'chore: update is not a Conventional Commit',
+  );
+});
+
 test('the report lists only what the branch changed, and how', () => {
   const addedPath = 'tests/browser/screenshots/phone/light-new.png';
   const root = repository(
