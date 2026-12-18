@@ -49,7 +49,8 @@ function showBar(element: HTMLElement): void {
 
 if (bar != null && heroBuyButton != null) {
   new IntersectionObserver(
-    ([entry]) => {
+    (entries) => {
+      const entry = entries.at(-1);
       if (
         entry != null &&
         (entry.intersectionRatio >= FULLY_VISIBLE_RATIO || isCutOnlyByBar(entry, bar))
