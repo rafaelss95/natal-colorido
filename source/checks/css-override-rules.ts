@@ -13,8 +13,8 @@ const breakpointRanges = new Map<string, WidthRange>([
   ['--tablet-screen', { maximum: OPEN_RANGE_END, minimum: 40 }],
 ]);
 const heightRanges = new Map<string, WidthRange>([
-  ['--short-screen', { maximum: 47.5, minimum: 0 }],
-  ['--tall-screen', { maximum: OPEN_RANGE_END, minimum: 47.5 }],
+  ['--short-screen', { maximum: 60, minimum: 0 }],
+  ['--tall-screen', { maximum: OPEN_RANGE_END, minimum: 60 }],
 ]);
 const excludedAtRuleNames = new Set<string>(['font-face', 'keyframes']);
 const layoutContexts = new Map<string, LayoutContext>([

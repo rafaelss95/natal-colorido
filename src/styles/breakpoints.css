@@ -5,10 +5,11 @@
 @custom-media --laptop-screen (min-width: 48rem);
 @custom-media --phone-screen (width < 40rem);
 @custom-media --rail-layout (min-width: 48rem) and (orientation: landscape), (orientation: landscape) and (height < 30rem);
-@custom-media --short-screen (max-height: 47.5rem);
+@custom-media --short-screen (height <= 60rem);
 @custom-media --side-layout (orientation: landscape) and (height < 30rem);
 @custom-media --stacked-layout (width < 48rem) and (height >= 30rem), (orientation: portrait);
 @custom-media --tablet-screen (min-width: 40rem);
-@custom-media --tall-screen (height > 47.5rem);
+@custom-media --tall-screen (height > 60rem);
 @custom-media --top-toolbar-layout (orientation: portrait), (height >= 30rem);
 @custom-media --touch-screen (pointer: coarse);
+@custom-media --very-short-screen (height <= 51rem);

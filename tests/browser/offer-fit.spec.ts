@@ -1,17 +1,28 @@
 import { expect, test } from '@playwright/test';
-import { copy, guaranteeNote } from '#source/copy';
-import { ebook } from '#source/ebook';
+import { copy } from '#source/copy';
 
-test.skip(({ isMobile }) => isMobile, 'the test sets the laptop size itself');
+const screens = [
+  { height: 720, name: 'a small laptop', width: 1280 },
+  { height: 742, name: 'a laptop window with the bookmarks bar', width: 1252 },
+  { height: 760, name: 'a 13-inch laptop', width: 1440 },
+  { height: 822, name: 'a 13-inch laptop at 90% zoom', width: 1386 },
+  { height: 900, name: 'a 14-inch laptop', width: 1440 },
+  { height: 970, name: 'a desktop monitor', width: 1920 },
+] as const;
 
-test('on a 13-inch laptop the whole book offer fits one screen', async ({ page }) => {
-  await page.setViewportSize({ height: 760, width: 1440 });
-  await page.goto('/');
-  await page.getByRole('link', { exact: true, name: copy.text.navigationBook }).first().click();
-  await expect(page.getByText(copy.text.includedTitle, { exact: true })).toBeInViewport();
-  await expect(page.getByText(guaranteeNote(ebook.guaranteeInDays)).first()).toBeInViewport({
-    ratio: 1,
+test.skip(({ isMobile }) => isMobile, 'the test sets each screen itself');
+
+for (const { height, name, width } of screens) {
+  test(`the whole book offer fits ${name}`, async ({ page }) => {
+    await page.setViewportSize({ height, width });
+    await page.goto('/');
+    await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
+    await page.getByRole('link', { exact: true, name: copy.text.navigationBook }).first().click();
+    const offer = page.locator('[data-part="offer"]');
+    const title = offer.getByRole('heading', { name: copy.text.ebookTitle });
+    const buyButton = offer.locator('[data-part="price-card"] [data-part="buy-button"]').last();
+    await expect(title).toBeInViewport({ ratio: 1 });
+    await expect(buyButton).toBeInViewport({ ratio: 1 });
+    await expect(offer.locator('[data-part="offer-label"]')).toBeInViewport({ ratio: 1 });
   });
-  await expect(page.locator('[data-part="offer-label"]')).toHaveText(copy.text.slideCover);
-  await expect(page.locator('[data-part="offer-label"]')).toBeInViewport({ ratio: 1 });
-});
+}

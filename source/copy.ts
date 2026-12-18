@@ -116,7 +116,7 @@ export const copy = {
     drawingVillage: 'Vila de Natal',
     drawingWorkshop: 'A oficina do Crispim',
     drawingWreath: 'Guirlanda',
-    ebookText: 'Veja o livro por dentro e tudo o que vem junto.',
+    ebookText: '1 livro, 3 jeitos de pintar: livre, por número no papel e no jogo.',
     ebookTitle: 'Natal Colorido',
     exitOfferCloseLabel: 'Fechar',
     exitOfferEyebrow: 'Antes de você ir',

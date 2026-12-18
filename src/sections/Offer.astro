@@ -28,9 +28,8 @@ const checkoutLocation = CheckoutLocation.OFFER;
         shouldReveal
         eyebrow={copy.text.navigationBook}
         title={copy.text.ebookTitle}
-      >
-        {copy.text.ebookText}
-      </SectionHeading>
+      />
+      <p class="offer-lead reveal">{copy.text.ebookText}</p>
     </div>
     <div class="hover-lift offer-col offer-media reveal">
       <OfferGallery />
@@ -121,13 +120,27 @@ const checkoutLocation = CheckoutLocation.OFFER;
   }
 
   .offer-heading {
+    display: grid;
+
+    @media (--below-desktop-screen) {
+      row-gap: var(--space-12);
+    }
+
     @media (--desktop-screen) {
+      align-items: end;
+      column-gap: var(--split-gap);
       grid-column: 1 / -1;
+      grid-template-columns: subgrid;
     }
 
     @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
       grid-column: 1 / -1;
     }
+  }
+
+  .offer-lead {
+    color: var(--text-soft);
+    line-height: var(--line-height-loose);
   }
 
   .offer-media {
