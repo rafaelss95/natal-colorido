@@ -159,7 +159,7 @@ export const copy = {
     footerQuestionsLink: 'Dúvidas',
     footerText: 'Livro de colorir 100% digital. Baixe, imprima e pinte.',
     forWhomEyebrow: 'Para a família',
-    forWhomText: 'Imprima uma página, sente junto e a tarde passa voando.',
+    forWhomText: 'Imprima, sente junto e a tarde voa.',
     forWhomTitle: 'Férias em casa, com lápis na mão',
     freeSampleButton: 'Baixar desenho grátis',
     freeSampleDescription: 'Baixe o meu desenho, imprima em A4 e separe os lápis de cor.',
