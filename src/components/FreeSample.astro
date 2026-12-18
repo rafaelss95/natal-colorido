@@ -12,8 +12,14 @@ import { IconSize } from '#source/icons';
     <p>{copy.text.freeSampleDescription}</p>
   </div>
   <Button download href="/crispim.pdf" tone={ButtonTone.PRIMARY}>
-    <DownloadIcon size={IconSize.LARGE} />
-    {copy.text.freeSampleButton}
+    <span class="free-sample-action">
+      <span class="free-sample-icon" data-part="free-sample-icon">
+        <DownloadIcon size={IconSize.LARGE} />
+      </span>
+      <span data-part="free-sample-action-text">
+        {copy.text.freeSampleButton}
+      </span>
+    </span>
   </Button>
 </div>
 <style>
@@ -33,9 +39,21 @@ import { IconSize } from '#source/icons';
     }
   }
 
+  .free-sample-action {
+    align-items: baseline;
+    display: inline-flex;
+    gap: var(--space-6);
+  }
+
   .free-sample-copy {
     display: grid;
     gap: var(--space-8);
+  }
+
+  .free-sample-icon {
+    --icon-room-below-drawing: calc(100% / 12);
+    display: flex;
+    translate: 0 var(--icon-room-below-drawing);
   }
 
   .free-sample-label {
