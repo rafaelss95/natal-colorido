@@ -19,17 +19,20 @@ const colorClasses = {
   [NoteColor.YELLOW]: 'sticky-note-yellow',
 } satisfies Record<NoteColor, string>;
 ---
-<div class:list={['hover-group', 'sticky-note', colorClasses[color]]}>
+<div
+  class:list={['hover-group', 'hover-lift', 'sticky-note', colorClasses[color]]}
+>
   <HoverIcon icon={icon} size={IconSize.EXTRA_LARGE} />
   <p class="sticky-note-title">{title}</p>
   <p class="sticky-note-text">{text}</p>
 </div>
 <style>
   .sticky-note {
+    --card-shadow: 0 1rem 1.25rem -0.75rem rgb(0 0 0 / 45%);
+    align-items: flex-start;
     background-color: var(--note-color);
     border-radius: var(--radius-2) var(--radius-2) var(--radius-24)
       var(--radius-2);
-    box-shadow: 0 1rem 1.25rem -0.75rem rgb(0 0 0 / 45%);
     color: var(--paint-black);
     display: flex;
     flex-direction: column;
