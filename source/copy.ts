@@ -12,9 +12,9 @@ export const copy = {
     benefitCastText:
       'Crispim, Rubi, Algodão e a turma toda com nome, como o ursinho Mel e o pinguim Picolé.',
     benefitCastTitle: 'Uma turma com nome',
-    benefitHomeText:
-      'Os pequenos pintam pertinho de você, com tudo pronto ali mesmo, na mesa de casa.',
-    benefitHomeTitle: 'Tarde ocupada',
+    benefitPauseText:
+      'Em vez de rolar a tela, a criança escolhe um desenho, pinta e termina. Vale no papel e no jogo.',
+    benefitPauseTitle: 'Uma pausa nos vídeos',
     benefitTableText:
       'Uma página por vez, com lápis na mão e a família por perto, nas férias ou na véspera.',
     benefitTableTitle: 'Na mesa, com você',
@@ -23,7 +23,7 @@ export const copy = {
     benefitTabletTitle: 'No tablet',
     buyFullTitle: 'Quero meu livro digital',
     buyShortTitle: 'Quero o livro',
-    checkoutNote: 'Você paga com Pix ou cartão.',
+    checkoutNote: 'Pix ou cartão de crédito.',
     christmasOfferLabel: 'Oferta de Natal',
     colorBeige: 'Bege',
     colorBlack: 'Preto',
@@ -57,7 +57,7 @@ export const copy = {
     cookieAcceptLabel: 'Aceitar',
     cookieBannerPixelText: 'Nada disso começa antes de você aceitar.',
     cookieBannerText:
-      'Tudo bem medirmos como você usa o site e de qual anúncio veio? A compra funciona igual.',
+      'Tudo bem medirmos como você usa o site e de qual anúncio veio? O site funciona igual.',
     cookieBannerTitle: 'Cookies de publicidade',
     cookiePrivacyLead: 'Detalhes na',
     cookiePrivacyLink: 'política de privacidade',
@@ -129,9 +129,9 @@ export const copy = {
     faqBonusQuestion: 'Como acesso o pinte por número?',
     faqContentsQuestion: 'O que vem no livro?',
     faqFormatAnswer:
-      'Por e-mail, em PDF, depois que o pagamento é confirmado. Pode levar alguns instantes, e vale olhar também o spam. Guarde a mensagem para baixar de novo quando quiser.',
+      'Por e-mail, em PDF, depois que o pedido é confirmado. Pode levar alguns instantes, e vale olhar também o spam. Guarde a mensagem para baixar de novo quando quiser.',
     faqFormatQuestion: 'Como recebo o livro?',
-    faqGiftAnswer: 'Sim. Depois da compra, é só enviar o PDF para quem vai ganhar o presente.',
+    faqGiftAnswer: 'Sim. É só enviar o PDF para quem vai ganhar o presente.',
     faqGiftQuestion: 'Posso dar de presente?',
     faqGuaranteeQuestion: 'Como funcionam a garantia e o suporte?',
     faqPaymentTiming: ', e o livro chega por e-mail em alguns instantes.',
@@ -264,7 +264,7 @@ export const copy = {
     pageSleigh: 'Crispim e Rubi no trenó',
     pageTitle: 'Natal Colorido: livro de colorir de Natal em PDF',
     paymentMethods: 'Pix ou cartão de crédito',
-    paymentNote: 'O livro chega por e-mail alguns instantes após o pagamento.',
+    paymentNote: 'O livro chega no seu e-mail em alguns instantes.',
     previewColorTab: 'Colorido (inspiração)',
     previewLineTab: 'Preto e branco',
     previewModeLabel: 'Modo de prévia',
@@ -491,6 +491,7 @@ export const bookCopy = {
     crispimMailUseLetter: 'Deixe a cartinha perto da árvore para o Crispim buscar.',
     crispimMailUseReply: 'Na véspera, troque a cartinha pela resposta e pelo certificado.',
     crispimMailUseTitle: 'Como usar',
+    freeSampleInvite: 'Quer pintar mais?',
     numberedBookExample:
       'No fim, o desenho fica como este. As últimas páginas mostram todos os desenhos pintados, para conferir. Se a impressora for preto e branco, use o nome da cor que aparece embaixo de cada número.',
     numberedBookHelp: 'Imprima em folha A4, na vertical, com a opção "Ajustar à página".',
@@ -587,7 +588,7 @@ export function faqGuaranteeAnswer(dayCount: number): string {
 }
 
 export function faqPayment(paymentMethods: string): string {
-  return `. Você paga com ${paymentMethods}`;
+  return `. Aceitamos ${paymentMethods}`;
 }
 
 export function faqPriceUntil(lastDayNumber: number): string {

@@ -28,7 +28,7 @@ Parents and relatives of children from 2 to 8 who want a cheap activity for the 
 The sections run in this order.
 
 1. Hero with the title, the price, and the buy button
-2. Drawings, a grid of three marked samples with zoom, a switch between line art and colored pages that the zoom repeats, and a card with the remaining drawing count and a buy button. Visitors can download one free A4 drawing of Crispim without signing up.
+2. Drawings, a grid of three marked samples with zoom, a switch between line art and colored pages that the zoom repeats, and a card with the remaining drawing count and a buy button. Visitors can download one free A4 drawing of Crispim without signing up. The sheet carries the address of the site and a QR code, so whoever sees it can find the store
 3. Advent grid, one drawing a day for the 24 days of December
 4. Who it is for
 5. Offer with the details, the price, the buy button, and the guarantee and delivery notes
@@ -41,6 +41,10 @@ The sections run in this order.
 The site counts the book in drawings, not in pages, since the PDF also holds the Advent calendar and the certificate. What the child does uses the verb pintar, as in pinte and pintado. The verb colorir appears only in the product category, livro de colorir, which is the term people search for. The word colorido is the brand name and also names the colored version of the samples.
 
 The product has one name for each job. Where the page sells it, in the buy buttons, the offer, and the price, it is the livro digital, which says what it is and that nothing comes by mail. Where the copy talks about the file, as in getting it by e-mail, downloading, printing, or opening it in an app, it is the PDF. Livro alone names it once the context already says it is digital, and in the category livro de colorir. The copy does not call it produto digital or e-book.
+
+The words comprar, compra, pagar, and pagamento stay out of the sales copy, which speaks of the book and of what the child does. They stay where the visitor asks about them or the law needs them: the price question and the privacy page. The price itself always shows.
+
+The case against the screen is against the endless video, never against the phone or the tablet, since the bonus game runs on both. A drawing has a start and an end, on paper and on the screen.
 
 ## Requirements
 
