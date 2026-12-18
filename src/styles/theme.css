@@ -57,7 +57,7 @@
   --line: #495987;
   --moon-icon-display: none;
   --navigation-hover-line: color-mix(in oklab, var(--cranberry-ink) 60%, transparent);
-  --page-photo-filter: brightness(0.8);
+  --page-photo-filter: brightness(0.92);
   --pine: #1b554e;
   --pine-dark: #131f44;
   --pine-ink: #fff0c8;
