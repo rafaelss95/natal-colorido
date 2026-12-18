@@ -103,4 +103,3 @@ The game is for whoever has the book. So no page offers to share it, and the gam
 ## Open items
 
 - Whether to collect leads with a free product on the checkout platform
-- When to merge to `main` and publish

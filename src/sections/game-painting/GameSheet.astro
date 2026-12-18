@@ -104,7 +104,9 @@
   }
 
   .game-sheet[data-gliding] {
-    transition: transform var(--duration-250) var(--ease-out);
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform var(--duration-250) var(--ease-out);
+    }
   }
 
   .game-sheet[data-peeking] .game-sheet-labels {

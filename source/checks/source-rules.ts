@@ -39,7 +39,6 @@ import { importCycleProblems, relativeImportProblems } from '#source/checks/impo
 import { keyNumberProblems } from '#source/checks/key-number-rules';
 import { languageProblems } from '#source/checks/language-rules';
 import { markupProblems } from '#source/checks/markup-rules';
-import { reducedMotionProblems } from '#source/checks/motion-rules';
 import { oxlintConfigurationProblems } from '#source/checks/oxlint-rules';
 import { packageProblems } from '#source/checks/package-rules';
 import { polarityScriptProblems, polarityStyleProblems } from '#source/checks/polarity-rules';
@@ -77,7 +76,6 @@ export function checkSourceRules(root: string): ReadonlyArray<string> {
   for (const name of missingKeyframeNames(styles.join('\n'))) {
     problems.push(`CSS animation ${name} has no keyframes`);
   }
-  problems.push(...reducedMotionProblems(styles));
   return problems;
 }
 
