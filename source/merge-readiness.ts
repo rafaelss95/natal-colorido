@@ -5,16 +5,18 @@ export enum CheckState {
 }
 
 const ALL_CHECKS_NAME = 'all-checks';
+const LATEST_START_TEXT = '9999';
 const MERGEABLE_STATE_NAME = 'MERGEABLE';
 const MERGE_JOB_NAME = 'merge';
 const REVERT_TITLE_PREFIX = 'revert';
+const COMPLETED_STATUS_NAME = 'COMPLETED';
 const passingConclusions = new Set<string>(['NEUTRAL', 'SKIPPED', 'SUCCESS']);
 
 export function checkState(contexts: ReadonlyArray<CheckContext>): CheckState {
   let isRunning = false;
   for (const { conclusion, state, status } of latestContexts(contexts)) {
     const result = conclusion ?? state;
-    if ((status != null && status !== 'COMPLETED') || result === 'PENDING') {
+    if ((status != null && status !== COMPLETED_STATUS_NAME) || result === 'PENDING') {
       isRunning = true;
       continue;
     }
@@ -26,8 +28,9 @@ export function checkState(contexts: ReadonlyArray<CheckContext>): CheckState {
 }
 
 export function waitingReasons(pullRequest: PullRequest): ReadonlyArray<string> {
-  const { contexts, isCrossRepository, isDraft, mergeable, openThreadCount, title } = pullRequest;
-  const hasPassedAllChecks = contexts.some(
+  const { contexts, hasUnreadPage, isCrossRepository, isDraft, mergeable, openThreadCount, title } =
+    pullRequest;
+  const hasPassedAllChecks = latestContexts(contexts).some(
     ({ conclusion, name }) => name === ALL_CHECKS_NAME && conclusion === 'SUCCESS',
   );
   const reasons = [
@@ -37,6 +40,7 @@ export function waitingReasons(pullRequest: PullRequest): ReadonlyArray<string> 
     { isWaiting: mergeable !== MERGEABLE_STATE_NAME, text: 'it conflicts with main' },
     { isWaiting: checkState(contexts) !== CheckState.PASSED, text: 'a check failed or still runs' },
     { isWaiting: !hasPassedAllChecks, text: `${ALL_CHECKS_NAME} did not pass` },
+    { isWaiting: hasUnreadPage, text: 'it has more checks or comments than one page' },
     { isWaiting: openThreadCount > 0, text: 'a review comment is open' },
   ];
   return reasons.flatMap(({ isWaiting, text }) => (isWaiting ? [text] : []));
@@ -46,8 +50,8 @@ function latestContexts(contexts: ReadonlyArray<CheckContext>): ReadonlyArray<Ch
   const latest = new Map<string, CheckContext>();
   for (const context of contexts) {
     const name = context.name ?? context.context ?? '';
-    const { startedAt = '' } = latest.get(name) ?? {};
-    if (name === MERGE_JOB_NAME || (context.startedAt ?? '') < startedAt) {
+    const previous = latest.get(name);
+    if (name === MERGE_JOB_NAME || (previous != null && startOf(context) < startOf(previous))) {
       continue;
     }
     latest.set(name, context);
@@ -55,17 +59,25 @@ function latestContexts(contexts: ReadonlyArray<CheckContext>): ReadonlyArray<Ch
   return [...latest.values()];
 }
 
+function startOf({ startedAt, status }: CheckContext): string {
+  if (startedAt != null) {
+    return startedAt;
+  }
+  return status == null || status === COMPLETED_STATUS_NAME ? '' : LATEST_START_TEXT;
+}
+
 export type CheckContext = {
   conclusion?: string | null;
   context?: string;
   name?: string;
-  startedAt?: string;
+  startedAt?: string | null;
   state?: string;
   status?: string;
 };
 
 export type PullRequest = {
   contexts: ReadonlyArray<CheckContext>;
+  hasUnreadPage: boolean;
   isCrossRepository: boolean;
   isDraft: boolean;
   mergeable: string;

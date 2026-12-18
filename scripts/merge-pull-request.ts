@@ -5,23 +5,25 @@ import { CheckState, checkState, waitingReasons } from '#source/merge-readiness'
 
 const OPEN_PULL_REQUESTS_QUERY = `query($name: String!, $owner: String!) {
   repository(name: $name, owner: $owner) {
-    pullRequests(baseRefName: "main", first: 50, orderBy: { direction: ASC, field: CREATED_AT }, states: OPEN) { nodes {
+    pullRequests(baseRefName: "main", first: 100, orderBy: { direction: ASC, field: CREATED_AT }, states: OPEN) { nodes {
       body headRefOid isCrossRepository isDraft mergeable number title
-      commits(last: 1) { nodes { commit { statusCheckRollup { contexts(first: 100) { nodes {
+      commits(last: 1) { nodes { commit { statusCheckRollup { contexts(first: 100) { totalCount nodes {
         ... on CheckRun { conclusion name startedAt status }
         ... on StatusContext { context state }
       } } } } } }
-      reviewThreads(first: 100) { nodes { isResolved } }
+      reviewThreads(first: 100) { nodes { isResolved } totalCount }
     } }
   }
 }`;
 const PULL_REQUESTS_FILTER = `[.data.repository.pullRequests.nodes[] | . + {
+  hasUnreadPage: ([.commits.nodes[0].commit.statusCheckRollup.contexts, .reviewThreads] | any(.totalCount > (.nodes | length))),
   contexts: (.commits.nodes[0].commit.statusCheckRollup.contexts.nodes // []),
   openThreadCount: ([.reviewThreads.nodes[] | select(.isResolved | not)] | length)
 }]`;
 const RUNS_FILTER = `[.[] | {
   conclusion: (.conclusion | ascii_upcase), name: .workflowName, status: (.status | ascii_upcase)
 }]`;
+const mainCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const mainWorkflowNames = ['CI', 'Check the live site'] as const;
 const repository = process.env.GITHUB_REPOSITORY ?? '';
 const [owner = '', name = ''] = repository.split('/');
@@ -33,17 +35,21 @@ function gh(parameters: ReadonlyArray<string>, token = process.env.GH_TOKEN): st
   });
 }
 
-function latestMainRuns(workflowName: string): ReadonlyArray<CheckContext> {
+function mainContexts(workflowName: string): ReadonlyArray<CheckContext> {
   const text = gh([
     'run',
     'list',
     '--branch=main',
+    `--commit=${mainCommit}`,
     '--json=conclusion,status,workflowName',
     '--limit=1',
     `--jq=${RUNS_FILTER}`,
     `--workflow=${workflowName}`,
   ]);
-  return JSON.parse(text) as ReadonlyArray<CheckContext>;
+  const [run = { name: workflowName, status: 'QUEUED' }] = JSON.parse(
+    text,
+  ) as ReadonlyArray<CheckContext>;
+  return [run];
 }
 
 function merge({ body, headRefOid, number, title }: OpenPullRequest): void {
@@ -78,7 +84,7 @@ for (const { pullRequest, reasons } of candidates) {
   process.stdout.write(`#${String(pullRequest.number)} ${state}\n`);
 }
 const nextCandidate = candidates.find(({ reasons }) => reasons.length === 0);
-const mainState = checkState(mainWorkflowNames.flatMap((workflow) => latestMainRuns(workflow)));
+const mainState = checkState(mainWorkflowNames.flatMap((workflow) => mainContexts(workflow)));
 if (mainState !== CheckState.PASSED) {
   process.stdout.write(`main ${mainState}, so nothing merges now\n`);
 } else if (nextCandidate != null) {

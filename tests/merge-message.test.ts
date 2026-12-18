@@ -36,6 +36,8 @@ test('the commit keeps what the author wrote and drops what the tools added', ()
 });
 
 test('a text without anything from the tools stays the same', () => {
+  const withComment = '```html\n<!-- a comment of the author -->\n```';
+  expect(mergeMessage(withComment)).toBe(withComment);
   expect(mergeMessage('## What changed\n\nOne sentence.\n')).toBe(
     '## What changed\n\nOne sentence.',
   );

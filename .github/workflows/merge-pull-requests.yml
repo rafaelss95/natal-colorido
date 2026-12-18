@@ -29,6 +29,8 @@ jobs:
       statuses: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           cache: npm

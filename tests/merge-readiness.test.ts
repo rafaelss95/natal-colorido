@@ -8,6 +8,7 @@ const ready: PullRequest = {
     { conclusion: 'NEUTRAL', name: 'Cursor Bugbot', status: 'COMPLETED' },
     { context: 'Workers Builds', state: 'SUCCESS' },
   ],
+  hasUnreadPage: false,
   isCrossRepository: false,
   isDraft: false,
   mergeable: 'MERGEABLE',
@@ -30,6 +31,9 @@ test('a pull request waits for each thing that is still open', () => {
   expect(waitingReasons({ ...ready, mergeable: 'CONFLICTING' })).toEqual([
     'it conflicts with main',
   ]);
+  expect(waitingReasons({ ...ready, hasUnreadPage: true })).toEqual([
+    'it has more checks or comments than one page',
+  ]);
   expect(waitingReasons({ ...ready, openThreadCount: 1 })).toEqual(['a review comment is open']);
   expect(waitingReasons({ ...ready, contexts: [] })).toEqual(['all-checks did not pass']);
 });
@@ -48,4 +52,7 @@ test('only the last run of a check counts, and the merge job never waits for its
   const second = { conclusion: 'SUCCESS', name: 'check', startedAt: '2026-12-18T11:00:00Z' };
   const merging = { conclusion: null, name: 'merge', status: 'IN_PROGRESS' };
   expect(checkState([second, first, merging])).toBe(CheckState.PASSED);
+  const queued = { conclusion: null, name: 'check', startedAt: null, status: 'QUEUED' };
+  expect(checkState([queued, second])).toBe(CheckState.RUNNING);
+  expect(checkState([second, queued])).toBe(CheckState.RUNNING);
 });
