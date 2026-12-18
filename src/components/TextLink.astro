@@ -35,7 +35,10 @@ const { href, icon, ...attributes } = Astro.props;
     align-items: center;
     display: inline-flex;
     gap: var(--space-4);
-    min-height: 2.75rem;
+
+    @media (--touch-screen) {
+      min-height: 2.75rem;
+    }
   }
 
   .text-link:hover {

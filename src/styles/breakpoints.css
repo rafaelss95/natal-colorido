@@ -13,5 +13,5 @@
 @custom-media --tall-screen (height > 55rem);
 @custom-media --top-toolbar-layout (orientation: portrait), (height >= 30rem);
 @custom-media --touch-screen (pointer: coarse);
-@custom-media --very-short-screen (height <= 44rem);
+@custom-media --very-short-screen (height <= 45rem);
 @custom-media --wide-screen (min-width: 80rem);
