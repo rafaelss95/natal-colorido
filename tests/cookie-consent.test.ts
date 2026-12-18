@@ -42,6 +42,7 @@ test('the banner checks for both saved choices on every page', () => {
 const visibleConsentKeys = [
   'cookieAcceptLabel',
   'cookieBannerPixelText',
+  'cookieBannerReassurance',
   'cookieBannerText',
   'cookieBannerTitle',
   'cookieRefuseLabel',

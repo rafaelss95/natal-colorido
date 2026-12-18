@@ -1,7 +1,13 @@
 import { expect, test } from '@playwright/test';
 import { pixelPreviewAddress } from '#tests/browser/pixel-preview';
 
+const HIGHEST_NOTICE_IN_PIXELS = 64;
 const TABLET_WIDTH_IN_PIXELS = 640;
+const phoneScreens = [
+  { height: 640, width: 360 },
+  { height: 664, width: 390 },
+  { height: 740, width: 430 },
+] as const;
 const storeBuilds = [
   { address: '/', label: 'without the ad pixel' },
   { address: `${pixelPreviewAddress}/`, label: 'with the ad pixel' },
@@ -56,3 +62,14 @@ test('the phone cookie notice casts no shadow over the page', async ({ page }) =
   await page.goto('/');
   await expect(page.locator('[data-part="cookie-banner"]')).toHaveCSS('filter', 'none');
 });
+
+for (const { height, width } of phoneScreens) {
+  test(`the phone cookie notice stays low at ${String(width)} pixels, so it covers less of the book`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ height, width });
+    await page.goto(`${pixelPreviewAddress}/`);
+    const box = await page.locator('[data-part="cookie-banner"]').boundingBox();
+    expect(box?.height).toBeLessThanOrEqual(HIGHEST_NOTICE_IN_PIXELS);
+  });
+}
