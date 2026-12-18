@@ -81,9 +81,10 @@ The store pixel is tested on a production build. Playwright builds the site into
 
 `pixel-production.spec.ts` keeps the order of the scripts in the built page. It answers the request for the Meta library with a mock that records each call and blocks every other outside request, so no event reaches Meta, PostHog, or Cloudflare. It covers these cases.
 
-- A first visit that accepts or refuses the cookies
+- A first visit that reports the store while the notice is still open
+- A refusal that stops later events and blocks the next load
+- A returning visitor who accepted
 - A reload
-- A returning visitor with saved consent
 - Every buy button with the visit tags
 - The price after the offer
 - The sample zoom

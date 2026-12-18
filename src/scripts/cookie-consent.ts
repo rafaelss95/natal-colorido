@@ -5,10 +5,9 @@ import { startSessionReplay } from '#scripts/session-replay';
 import { onShortcut } from '#scripts/shortcuts';
 import {
   CookieChoice,
-  COOKIE_ACCEPTED_EVENT_NAME,
   cookieChoiceFrom,
   COOKIE_CHOICE_STORAGE_KEY,
-  isCookieChoiceAccepted,
+  COOKIE_REFUSED_EVENT_NAME,
 } from '#source/cookie-consent';
 import { Shortcut } from '#source/typed-shortcut';
 
@@ -18,12 +17,14 @@ const refuseButton = requiredElement<HTMLButtonElement>('[data-part="cookie-refu
 
 function applyChoice(choice: CookieChoice): void {
   banner.hidden = true;
-  if (!isCookieChoiceAccepted(choice)) {
-    return;
+  switch (choice) {
+    case CookieChoice.ACCEPTED:
+      startSessionReplay();
+      trackClick();
+      return;
+    case CookieChoice.REFUSED:
+      document.dispatchEvent(new Event(COOKIE_REFUSED_EVENT_NAME));
   }
-  startSessionReplay();
-  trackClick();
-  document.dispatchEvent(new Event(COOKIE_ACCEPTED_EVENT_NAME));
 }
 
 function readChoice(): CookieChoice | null {
@@ -43,7 +44,7 @@ function syncChoice(): void {
   const choice = readChoice();
   if (choice == null) {
     banner.hidden = false;
-  } else if (!banner.hidden) {
+  } else if (!banner.hidden || choice === CookieChoice.REFUSED) {
     applyChoice(choice);
   }
 }
@@ -59,9 +60,8 @@ globalThis.addEventListener('pageshow', (event) => {
   }
 });
 const savedChoice = readChoice();
-if (isCookieChoiceAccepted(savedChoice)) {
-  startSessionReplay();
-  trackClick();
+if (savedChoice != null) {
+  applyChoice(savedChoice);
 }
 if (document.querySelector('[data-part="cookie-preview"]') != null) {
   onShortcut(Shortcut.COOKIES, previewBanner);

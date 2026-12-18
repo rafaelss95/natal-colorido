@@ -11,7 +11,8 @@ export function contentSecurityDirectivesFor(isMetaPixelOn: boolean) {
     connectSource(isMetaPixelOn),
     "default-src 'self'",
     "font-src 'self'",
-    "form-action 'self'",
+    formAction(isMetaPixelOn),
+    frameSource(isMetaPixelOn),
     imageSource(isMetaPixelOn),
     "media-src 'self'",
     "object-src 'none'",
@@ -29,6 +30,20 @@ export function scriptSourcesFor(isMetaPixelOn: boolean): ReadonlyArray<string> 
 
 export const contentSecurityDirectives = contentSecurityDirectivesFor(false);
 export const scriptSources = scriptSourcesFor(false);
+
+function formAction(isMetaPixelOn: boolean): `form-action${string}` {
+  if (!isMetaPixelOn) {
+    return "form-action 'self'";
+  }
+  return `form-action 'self' ${META_PIXEL_EVENT_HOST}`;
+}
+
+function frameSource(isMetaPixelOn: boolean): `frame-src${string}` {
+  if (!isMetaPixelOn) {
+    return "frame-src 'self'";
+  }
+  return `frame-src 'self' ${META_PIXEL_EVENT_HOST}`;
+}
 
 function connectSource(isMetaPixelOn: boolean): `connect-src${string}` {
   const hosts = [CLOUDFLARE_REPORT_HOST, POSTHOG_ASSETS_HOST, POSTHOG_API_HOST];

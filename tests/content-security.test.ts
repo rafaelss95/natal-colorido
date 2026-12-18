@@ -22,7 +22,16 @@ test('meta hosts join the policy only while the pixel switch is on', () => {
   expect(scriptSourcesFor(false)).toEqual(scriptSources);
   const openPolicy = contentSecurityDirectivesFor(true).join('\n');
   expect(scriptSourcesFor(true)).toContain('https://connect.facebook.net');
-  expect(openPolicy).toContain('https://connect.facebook.net');
-  expect(openPolicy).toContain('https://www.facebook.com');
-  expect(contentSecurityDirectivesFor(false).join('\n')).not.toContain('facebook');
+  expect(openPolicy).toContain(
+    "connect-src 'self' https://cloudflareinsights.com https://us-assets.i.posthog.com https://us.i.posthog.com https://connect.facebook.net https://www.facebook.com",
+  );
+  expect(openPolicy).toContain("form-action 'self' https://www.facebook.com");
+  expect(openPolicy).toContain("frame-src 'self' https://www.facebook.com");
+  expect(openPolicy).toContain("img-src 'self' data: https://www.facebook.com");
+  expect(openPolicy).not.toContain('instagram.com');
+  expect(openPolicy).not.toContain('conversionsapigateway.com');
+  const closedPolicy = contentSecurityDirectivesFor(false).join('\n');
+  expect(closedPolicy).toContain("form-action 'self'");
+  expect(closedPolicy).toContain("frame-src 'self'");
+  expect(closedPolicy).not.toContain('facebook');
 });

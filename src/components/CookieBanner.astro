@@ -24,6 +24,12 @@ const environment = metaPixelEnvironmentFrom(process.env);
 const hasAdPixel =
   isMetaPixelEnabled(environment.flag) &&
   metaPixelIdentifier(environment.identifier) != null;
+const reassurance = hasAdPixel
+  ? copy.text.cookieBannerPixelReassurance
+  : copy.text.cookieBannerReassurance;
+const text = hasAdPixel
+  ? copy.text.cookieBannerPixelText
+  : copy.text.cookieBannerText;
 const bannerScript = servedInlineScript(cookieBannerScript());
 Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 ---
@@ -42,11 +48,7 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
         {copy.text.cookieBannerTitle}
       </h2>
       <p class="cookie-banner-text">
-        {copy.text.cookieBannerText}{' '}
-        <span class="visually-hidden-on-phone">
-          {copy.text.cookieBannerReassurance}{' '}
-          {hasAdPixel && <>{copy.text.cookieBannerPixelText} </>}
-        </span>
+        {text} <span class="visually-hidden-on-phone">{reassurance} </span>
         <span class="cookie-banner-link">
           <TextLink href="/privacidade/">
             {copy.text.cookiePrivacyLink}
