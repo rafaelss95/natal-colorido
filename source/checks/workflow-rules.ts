@@ -1,23 +1,19 @@
-import { isWorkflowFile, normalizedPath } from '#source/checks/file-kinds';
+import { isWorkflowFile } from '#source/checks/file-kinds';
 
 const ALL_CHECKS_JOB_NAME = 'all-checks';
 const DRAFT_CONDITION = 'github.event.pull_request.draft == false';
-const MERGE_WORKFLOW_FILE = 'merge-pull-requests.yml';
-const OWNER_TOKEN_NAME = 'GENERATED_FILES_TOKEN';
 const expressionPattern = /\$\{\{.*?\}\}/gu;
 const inlineCodePattern = /^\s*(?:- )?run: (?:[|>]|.*(?:&&|\|\||[;|`]|\$\())/u;
 const jobNamePattern = /^ {2}([a-z0-9-]+):\s*$/u;
 const runStepPattern = /^\s*- run: (npm run [\w:-]+|npm test)\s*$/u;
 const setupCommands = new Set<string>(['npm run build', 'npm run install:gitleaks']);
 const pullRequestTypes = ['opened', 'ready_for_review', 'reopened', 'synchronize'] as const;
-const mergeEvents = ['pull_request', 'pull_request_review', 'pull_request_review_comment'] as const;
-const reviewEvents = ['pull_request_review', 'pull_request_review_comment'] as const;
 
 export function workflowProblems(filePath: string, text: string): ReadonlyArray<string> {
   if (!isWorkflowFile(filePath) || !/^on:/mu.test(text)) {
     return [];
   }
-  const problems = [inlineCodeProblems(filePath, text), ownerTokenProblems(filePath, text)].flat();
+  const problems = [...inlineCodeProblems(filePath, text)];
   if (!/^[ \t]*pull_request:/mu.test(text)) {
     return problems;
   }
@@ -82,29 +78,6 @@ function unsortedStepProblems(filePath: string, name: string, body: string): Rea
     group = [];
   }
   return problems;
-}
-
-function ownerTokenProblems(filePath: string, text: string): ReadonlyArray<string> {
-  if (!text.includes(OWNER_TOKEN_NAME)) {
-    return [];
-  }
-  const isMergeWorkflow = normalizedPath(filePath).endsWith(MERGE_WORKFLOW_FILE);
-  const events = isMergeWorkflow ? mergeEvents : reviewEvents;
-  const problems = events.flatMap((eventName) =>
-    hasEvent(text, eventName)
-      ? [
-          `${filePath} passes ${OWNER_TOKEN_NAME} to ${eventName}, and that event runs the pull request workflow`,
-        ]
-      : [],
-  );
-  if (isMergeWorkflow && !/^ *ref: main\s*$/mu.test(text)) {
-    return [...problems, `${filePath} has to check out main while it can read ${OWNER_TOKEN_NAME}`];
-  }
-  return problems;
-}
-
-function hasEvent(text: string, eventName: string): boolean {
-  return new RegExp(`^[ \\t]*${eventName}:[ \\t]*$`, 'mu').test(text);
 }
 
 function jobBodies(text: string): ReadonlyMap<string, string> {

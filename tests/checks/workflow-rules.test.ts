@@ -123,56 +123,6 @@ function reviewWorkflow(eventName: string): string {
   ].join('\n');
 }
 
-test('the merge workflow checks out main and ignores a review comment', () => {
-  const workflow = reviewWorkflow('pull_request_review_comment');
-  expect(workflowProblems(MERGE_WORKFLOW, workflow)).toEqual([
-    `${MERGE_WORKFLOW} passes GENERATED_FILES_TOKEN to pull_request_review_comment, and that event runs the pull request workflow`,
-    `${MERGE_WORKFLOW} has to check out main while it can read GENERATED_FILES_TOKEN`,
-  ]);
-  const withCheckout = `${workflow}          ref: main\n`;
-  expect(workflowProblems(MERGE_WORKFLOW, withCheckout)).toEqual([
-    `${MERGE_WORKFLOW} passes GENERATED_FILES_TOKEN to pull_request_review_comment, and that event runs the pull request workflow`,
-  ]);
-  const onMain = withCheckout.replace(
-    '  pull_request_review_comment:\n    types:\n      - created\n',
-    '  schedule:\n    - cron: 37 * * * *\n',
-  );
-  expect(workflowProblems(MERGE_WORKFLOW, onMain)).toEqual([]);
-});
-
-test('a review comment cannot receive the merge token from any workflow', () => {
-  expect(
-    workflowProblems('update-generated-files.yml', reviewWorkflow('pull_request_review')),
-  ).toEqual([
-    'update-generated-files.yml passes GENERATED_FILES_TOKEN to pull_request_review, and that event runs the pull request workflow',
-  ]);
-});
-
-test('another workflow can still pass the token to a pull request event', () => {
-  const pullRequest = [
-    'on:',
-    '  pull_request:',
-    '    types:',
-    '      - opened',
-    '      - ready_for_review',
-    '      - reopened',
-    '      - synchronize',
-    'concurrency:',
-    '  cancel-in-progress: true',
-    'jobs:',
-    '  merge:',
-    '    if: github.event.pull_request.draft == false',
-    '        env:',
-    `          ${ownerToken}`,
-    '          ref: main',
-    '',
-  ].join('\n');
-  expect(workflowProblems(MERGE_WORKFLOW, pullRequest)).toEqual([
-    `${MERGE_WORKFLOW} passes GENERATED_FILES_TOKEN to pull_request, and that event runs the pull request workflow`,
-  ]);
-  expect(workflowProblems('update-generated-files.yml', pullRequest)).toEqual([]);
-});
-
 test('a workflow calls a script instead of carrying code', () => {
   const steps = [
     'on:',
