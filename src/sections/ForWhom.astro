@@ -136,8 +136,10 @@ const photoWidthsInPixels = [
     }
 
     @media (--desktop-screen) {
-      align-items: center;
-      grid-template-columns: minmax(0, 24rem) 4rem minmax(0, 1fr);
+      --for-whom-list-drop: var(--space-80);
+      align-items: start;
+      grid-template-columns: minmax(0, 24.75rem) 1.25rem minmax(0, 1fr);
+      grid-template-rows: var(--for-whom-list-drop) auto;
     }
   }
 
@@ -157,7 +159,6 @@ const photoWidthsInPixels = [
   }
 
   .for-whom-scene {
-    --card-shadow: 0 0 0 0.0625rem var(--line);
     background-color: var(--paper-white);
     border-radius: var(--radius-8);
     display: grid;
@@ -169,13 +170,18 @@ const photoWidthsInPixels = [
     width: 100%;
 
     @media (--below-desktop-screen) {
+      --card-shadow: 0 0 0 0.0625rem var(--line);
       grid-column: 1;
       grid-row: 1 / 3;
     }
 
     @media (--desktop-screen) {
+      --card-shadow:
+        0 0 0 0.0625rem var(--line),
+        0.625rem 0.5rem 1.5rem -0.25rem rgb(0 0 0 / 50%);
       grid-column: 1 / 3;
-      grid-row: 1;
+      grid-row: 1 / 3;
+      z-index: var(--layer-raised);
     }
   }
 
@@ -194,12 +200,23 @@ const photoWidthsInPixels = [
     );
     --for-whom-tape-snow: var(--snow);
     filter: drop-shadow(0 0.2rem 0.28rem rgb(0 0 0 / 26%));
-    left: 50%;
     position: absolute;
-    rotate: -3.5deg;
-    top: 0;
-    translate: -50% -50%;
-    width: 5.9rem;
     z-index: var(--layer-raised);
+
+    @media (--below-desktop-screen) {
+      left: 50%;
+      rotate: -3.5deg;
+      top: 0;
+      translate: -50% -50%;
+      width: 5.9rem;
+    }
+
+    @media (--desktop-screen) {
+      left: 100%;
+      rotate: -8deg;
+      top: calc(var(--for-whom-list-drop) + 0.9rem);
+      translate: -38% -50%;
+      width: 6.5rem;
+    }
   }
 </style>

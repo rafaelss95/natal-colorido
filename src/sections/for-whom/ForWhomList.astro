@@ -56,18 +56,18 @@ const benefits = [
       var(--paper-margin-room);
     position: relative;
     rotate: 0.75deg;
-    z-index: var(--layer-raised);
 
     @media (--below-desktop-screen) {
       grid-column: 1;
       grid-row: 2 / 4;
       justify-self: center;
       width: calc(100% - 1rem);
+      z-index: var(--layer-raised);
     }
 
     @media (--desktop-screen) {
       grid-column: 2 / 4;
-      grid-row: 1;
+      grid-row: 2;
     }
   }
 
