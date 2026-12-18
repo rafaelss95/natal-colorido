@@ -33,3 +33,9 @@ Builds outside production, such as the branch Previews and local builds, add a J
 For this shortcut every page carries the game address in base64, so the address never shows as plain text on the published site. Base64 only hides the address from a quick look, it does not protect it, which is enough here because every buyer gets the same address in the book.
 
 The Cloudflare Web Analytics beacon is added only when Workers Builds builds `main`. [Conversion](conversion.md) explains what it measures.
+
+## Watching the live site
+
+The Check the live site workflow runs after every deploy, at 8:07 in the morning, and at 0:07, right after the day the offer ends. It opens the pages and files in `source/live-site.ts` and compares the price on the checkout page with the one the site shows on that day. `npm run check:live-site` does the same on any machine.
+
+A problem that lasts three attempts opens an issue assigned to the repository owner, and the issue closes itself once everything is right. When a page of the site breaks right after a merge, the workflow also opens a pull request that undoes that merge. It never undoes a merge because of the checkout, since the price there is changed by hand.

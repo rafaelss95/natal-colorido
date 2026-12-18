@@ -1,0 +1,89 @@
+name: Check the live site
+
+on:
+  push:
+    branches:
+      - main
+      - ci/live-site-check
+  schedule:
+    - cron: 7 3,11 * * *
+  workflow_dispatch:
+
+concurrency:
+  group: live-site
+  cancel-in-progress: true
+
+jobs:
+  live-site:
+    runs-on: ubuntu-24.04
+    permissions:
+      checks: read
+      contents: write
+      issues: write
+      pull-requests: write
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_TITLE: The live site needs attention
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          token: ${{ secrets.GENERATED_FILES_TOKEN || github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version-file: .node-version
+      - run: npm ci
+      - name: Wait for the deploy of this commit
+        if: github.event_name == 'push'
+        run: |
+          for _ in $(seq 60); do
+            status="$(gh api "repos/${GH_REPO}/commits/${GITHUB_SHA}/check-runs" --jq '.check_runs[] | select(.name | startswith("Workers Builds")) | .status')"
+            if [ "${status}" = "completed" ]; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The deploy did not finish in 10 minutes"
+          exit 1
+      - name: Check the site and the price of the checkout
+        id: check
+        run: |
+          for _ in $(seq 3); do
+            if npm run --silent check:live-site > "${RUNNER_TEMP}/problems.md"; then
+              exit 0
+            fi
+            sleep 20
+          done
+          cat "${RUNNER_TEMP}/problems.md"
+          exit 1
+      - name: Open an issue with the problems
+        if: failure() && steps.check.outcome == 'failure'
+        run: |
+          number="$(gh issue list --search "in:title \"${ISSUE_TITLE}\"" --state open --json number --jq '.[0].number')"
+          if [ -n "${number}" ]; then
+            gh issue edit "${number}" --body-file "${RUNNER_TEMP}/problems.md"
+          else
+            gh issue create --assignee "${GITHUB_REPOSITORY_OWNER}" --body-file "${RUNNER_TEMP}/problems.md" --title "${ISSUE_TITLE}"
+          fi
+      - name: Open a pull request that undoes the last merge
+        if: failure() && github.event_name == 'push' && steps.check.outputs.is-site-broken == 'true'
+        run: |
+          branch="revert/$(git rev-parse --short HEAD)"
+          title="revert: $(git log -1 --format=%s)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git switch --create "${branch}"
+          git revert --no-commit HEAD
+          git commit --message "${title}"
+          git push origin "${branch}"
+          gh pr create --base main --body-file "${RUNNER_TEMP}/problems.md" --head "${branch}" --title "${title}" ||
+            gh issue create --assignee "${GITHUB_REPOSITORY_OWNER}" --body "${GITHUB_SERVER_URL}/${GH_REPO}/compare/main...${branch}?expand=1" --title "Open the pull request that undoes the last merge"
+      - name: Close the issue when everything is well
+        if: success()
+        run: |
+          gh issue list --search "in:title \"${ISSUE_TITLE}\"" --state open --json number --jq '.[].number' |
+            while read -r number; do
+              gh issue close "${number}" --comment "The site and the price of the checkout are right again."
+            done
