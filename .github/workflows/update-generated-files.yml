@@ -44,6 +44,7 @@ jobs:
           cache: npm
           node-version-file: .node-version
       - run: npm ci
+      - run: sudo apt-get update
       - run: sudo apt-get install --yes ffmpeg librsvg2-bin
         timeout-minutes: 3
       - id: update
