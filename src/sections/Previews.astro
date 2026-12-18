@@ -9,7 +9,7 @@ import PreviewModeSwitch from '#components/PreviewModeSwitch.astro';
 import SectionEdge from '#components/SectionEdge.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import { samplePhotoSizing } from '#source/art-image';
-import { ButtonVariant } from '#source/button-variant';
+import { BuyButtonVariant } from '#source/buy-button-variant';
 import { ButtonWidth } from '#source/button-width';
 import { checkoutLink } from '#source/checkout-link';
 import { CheckoutLocation } from '#source/checkout-location';
@@ -19,7 +19,7 @@ import { DrawingLevel, gameDrawings } from '#source/game-drawings';
 import { PageShape } from '#source/page-shape';
 import { StoryCharacter } from '#source/story-character';
 import { BuyButtonElement } from '#source/buy-button-element';
-import { BuyButtonPlacement } from '#source/buy-button-placement';
+import { BuyButtonShape } from '#source/buy-button-shape';
 import type { EdgeSlope } from '#source/edge-slope';
 
 type Props = { slope: EdgeSlope };
@@ -102,8 +102,8 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
             <BuyButton
               element={BuyButtonElement.FACE}
               hasPrice
-              placement={BuyButtonPlacement.CARD_EDGE}
-              variant={ButtonVariant.COMPACT}
+              shape={BuyButtonShape.FLUSH}
+              variant={BuyButtonVariant.COMPACT}
               width={ButtonWidth.FULL}
             />
           </a>

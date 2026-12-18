@@ -1,6 +1,6 @@
 ---
 import BuyButton from '#components/BuyButton.astro';
-import { ButtonVariant } from '#source/button-variant';
+import { BuyButtonVariant } from '#source/buy-button-variant';
 import { CheckoutLocation } from '#source/checkout-location';
 import { copy } from '#source/copy';
 
@@ -16,7 +16,7 @@ const checkoutLocation = CheckoutLocation.MOBILE_BAR;
   data-part="mobile-bar"
   hidden={shouldWaitForHero ? true : undefined}
 >
-  <BuyButton variant={ButtonVariant.BAR} />
+  <BuyButton variant={BuyButtonVariant.BAR} />
 </aside>
 <script>
   import '#scripts/mobile-bar';

@@ -6,7 +6,7 @@ import ThemeToggle from '#components/ThemeToggle.astro';
 import BaseLayout from '#layouts/BaseLayout.astro';
 import GameDrawings from '#sections/GameDrawings.astro';
 import GamePainting from '#sections/GamePainting.astro';
-import { CookieBannerPlacement } from '#source/cookie-banner-placement';
+import { CookieBannerLayout } from '#source/cookie-banner-layout';
 import { copy } from '#source/copy';
 import { GAME_PATH, gameDrawings } from '#source/game-drawings';
 
@@ -34,7 +34,7 @@ type Props = { openDrawingId?: string };
       <GamePainting openTitle={openDrawing?.title ?? null} />
     </main>
   </div>
-  <CookieBanner placement={CookieBannerPlacement.GAME} />
+  <CookieBanner layout={CookieBannerLayout.BY_ORIENTATION} />
 </BaseLayout>
 <script>
   import '#scripts/game';

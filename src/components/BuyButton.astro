@@ -3,21 +3,21 @@ import ArrowRightIcon from '#components/icons/ArrowRightIcon.astro';
 import Price from '#components/Price.astro';
 import { BuyButtonEffect } from '#source/buy-button-effect';
 import { BuyButtonElement } from '#source/buy-button-element';
-import { BuyButtonPlacement } from '#source/buy-button-placement';
-import { ButtonVariant } from '#source/button-variant';
+import { BuyButtonShape } from '#source/buy-button-shape';
+import { BuyButtonVariant } from '#source/buy-button-variant';
 import { ButtonWidth } from '#source/button-width';
 import { checkoutLink } from '#source/checkout-link';
 import { copy } from '#source/copy';
 import { IconSize } from '#source/icons';
-import { PricePlacement } from '#source/price-placement';
+import { PriceVariant } from '#source/price-variant';
 
 type Props = {
   effect?: BuyButtonEffect;
   element?: BuyButtonElement;
   hasPrice?: boolean;
   label?: string;
-  placement?: BuyButtonPlacement;
-  variant?: ButtonVariant;
+  shape?: BuyButtonShape;
+  variant?: BuyButtonVariant;
   width?: ButtonWidth;
 };
 
@@ -26,11 +26,11 @@ const {
   element = BuyButtonElement.LINK,
   hasPrice = false,
   label = copy.text.buyShortTitle,
-  placement = BuyButtonPlacement.STANDALONE,
-  variant = ButtonVariant.FULL,
+  shape = BuyButtonShape.ROUNDED,
+  variant = BuyButtonVariant.FULL,
   width = ButtonWidth.CONTENT,
 } = Astro.props;
-const isFlush = placement === BuyButtonPlacement.CARD_EDGE;
+const isFlush = shape === BuyButtonShape.FLUSH;
 const hasShine = effect === BuyButtonEffect.SHINE;
 const isFace = element === BuyButtonElement.FACE;
 const href = checkoutLink();
@@ -42,13 +42,13 @@ const widthClasses = {
 ---
 {(() => {
   switch (variant) {
-    case ButtonVariant.BAR:
+    case BuyButtonVariant.BAR:
       return (
         <a class="buy-button buy-button-bar" data-part="buy-button" href={href}>
           <span class="buy-button-text">
             <span class="buy-button-title">{copy.text.buyFullTitle}</span>
             <span class="buy-button-subtitle">
-              <Price placement={PricePlacement.BAR} shouldShowDeadline />
+              <Price shouldShowDeadline variant={PriceVariant.COMPACT} />
             </span>
           </span>
           <span class="buy-button-arrow">
@@ -56,7 +56,7 @@ const widthClasses = {
           </span>
         </a>
       );
-    case ButtonVariant.COMPACT:
+    case BuyButtonVariant.COMPACT:
       if (isFace && hasPrice) {
         return (
           <span
@@ -77,7 +77,7 @@ const widthClasses = {
                 </span>
               </span>
               <span class="buy-button-subtitle">
-                <Price placement={PricePlacement.BAR} />
+                <Price variant={PriceVariant.COMPACT} />
               </span>
             </span>
           </span>
@@ -116,7 +116,7 @@ const widthClasses = {
           </span>
         </a>
       );
-    case ButtonVariant.FULL:
+    case BuyButtonVariant.FULL:
       return (
         <a
           class:list={[

@@ -5,21 +5,20 @@ import PhaseText from '#components/PhaseText.astro';
 import { priceDeadline } from '#source/copy';
 import { OFFER_LAST_DAY_NUMBER, offerPhases } from '#source/offer-calendar';
 import { phaseTexts } from '#source/price-texts';
-import { PricePlacement } from '#source/price-placement';
+import { PriceVariant } from '#source/price-variant';
 
-type Props = { placement: PricePlacement; shouldShowDeadline?: boolean };
+type Props = { shouldShowDeadline?: boolean; variant: PriceVariant };
 
-const { placement, shouldShowDeadline = false } = Astro.props;
-const placementClasses = {
-  [PricePlacement.BAR]: 'price-deal-bar',
-  [PricePlacement.FINAL]: 'price-deal-final',
-  [PricePlacement.HERO]: 'price-deal-hero',
-  [PricePlacement.OFFER]: 'price-deal-offer',
-} satisfies Record<PricePlacement, string>;
+const { shouldShowDeadline = false, variant } = Astro.props;
+const variantClasses = {
+  [PriceVariant.COMPACT]: 'price-deal-compact',
+  [PriceVariant.LARGE]: 'price-deal-large',
+  [PriceVariant.LARGE_ON_DARK]: 'price-deal-large-on-dark',
+} satisfies Record<PriceVariant, string>;
 ---
-<span class:list={['price-deal', placementClasses[placement]]}>
+<span class:list={['price-deal', variantClasses[variant]]}>
   <PhaseContent phases={offerPhases}>
-    <CompareAtPrice placement={placement} />
+    <CompareAtPrice variant={variant} />
   </PhaseContent>
   <span class="price-deal-now">
     <PhaseText texts={phaseTexts.price} />
@@ -38,11 +37,11 @@ const placementClasses = {
     display: inline-flex;
   }
 
-  .price-deal-bar {
+  .price-deal-compact {
     gap: var(--space-6);
   }
 
-  .price-deal-bar .price-deal-now {
+  .price-deal-compact .price-deal-now {
     color: color-mix(in oklab, var(--gold) 60%, var(--paper-white));
     font-size: var(--font-size-20);
     font-weight: 700;
@@ -53,13 +52,12 @@ const placementClasses = {
     white-space: nowrap;
   }
 
-  .price-deal-final .price-deal-now {
-    color: var(--gold);
-    font-size: var(--font-size-44);
+  .price-deal-large .price-deal-now {
+    color: var(--price-ink);
   }
 
-  .price-deal-hero .price-deal-now {
-    font-size: var(--font-size-44);
+  .price-deal-large-on-dark .price-deal-now {
+    color: var(--gold);
   }
 
   .price-deal-now {
@@ -69,23 +67,13 @@ const placementClasses = {
     white-space: nowrap;
   }
 
-  .price-deal-offer {
+  .price-deal:not(.price-deal-compact) {
     flex-wrap: wrap;
-  }
-
-  .price-deal-offer .price-deal-now {
-    font-size: var(--font-size-44);
-  }
-
-  .price-deal:not(.price-deal-bar) {
     gap: var(--space-10);
   }
 
-  .price-deal:not(.price-deal-bar) .price-deal-now {
+  .price-deal:not(.price-deal-compact) .price-deal-now {
+    font-size: var(--font-size-44);
     font-weight: 600;
-  }
-
-  .price-deal:not(.price-deal-bar, .price-deal-final) .price-deal-now {
-    color: var(--price-ink);
   }
 </style>

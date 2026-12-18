@@ -6,7 +6,7 @@ import CloseButton from '#components/CloseButton.astro';
 import Dialog from '#components/Dialog.astro';
 import OfferCountdown from '#components/OfferCountdown.astro';
 import { ART_IMAGE_QUALITY_PERCENT, artCardSizing } from '#source/art-image';
-import { ButtonVariant } from '#source/button-variant';
+import { BuyButtonVariant } from '#source/buy-button-variant';
 import { CheckoutLocation } from '#source/checkout-location';
 import { copy, exitOfferTitle } from '#source/copy';
 import { DialogSize } from '#source/dialog-size';
@@ -56,7 +56,7 @@ const checkoutLocation = CheckoutLocation.EXIT_OFFER;
         </div>
         <OfferCountdown />
       </div>
-      <BuyButton variant={ButtonVariant.BAR} />
+      <BuyButton variant={BuyButtonVariant.BAR} />
     </div>
     <div class="exit-offer-close">
       <CloseButton

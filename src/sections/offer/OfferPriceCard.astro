@@ -6,12 +6,12 @@ import OfferCountdown from '#components/OfferCountdown.astro';
 import Price from '#components/Price.astro';
 import TrustNotes from '#components/TrustNotes.astro';
 import OfferIncluded from '#sections/offer/OfferIncluded.astro';
-import { ButtonVariant } from '#source/button-variant';
+import { BuyButtonVariant } from '#source/buy-button-variant';
 import { ButtonWidth } from '#source/button-width';
 import { BuyButtonEffect } from '#source/buy-button-effect';
-import { BuyButtonPlacement } from '#source/buy-button-placement';
+import { BuyButtonShape } from '#source/buy-button-shape';
 import { copy } from '#source/copy';
-import { PricePlacement } from '#source/price-placement';
+import { PriceVariant } from '#source/price-variant';
 ---
 <div class="hover-lift offer-price-card reveal" data-part="price-card">
   <div class="offer-price-card-body">
@@ -19,7 +19,7 @@ import { PricePlacement } from '#source/price-placement';
     <div class="offer-price-card-main">
       <div>
         <div class="offer-price-card-line">
-          <Price placement={PricePlacement.OFFER} />
+          <Price variant={PriceVariant.LARGE} />
         </div>
         <DiscountSeal />
       </div>
@@ -34,8 +34,8 @@ import { PricePlacement } from '#source/price-placement';
     </div>
     <BuyButton
       effect={BuyButtonEffect.SHINE}
-      placement={BuyButtonPlacement.CARD_EDGE}
-      variant={ButtonVariant.FULL}
+      shape={BuyButtonShape.FLUSH}
+      variant={BuyButtonVariant.FULL}
       width={ButtonWidth.FULL}
     />
   </div>

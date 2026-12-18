@@ -10,14 +10,14 @@ import SectionHeading from '#components/SectionHeading.astro';
 import FinalFlow from '#sections/final-call-to-action/FinalFlow.astro';
 import FinalStars from '#sections/final-call-to-action/FinalStars.astro';
 import FinalShare from '#sections/final-call-to-action/FinalShare.astro';
-import { ButtonVariant } from '#source/button-variant';
+import { BuyButtonVariant } from '#source/buy-button-variant';
 import { ButtonWidth } from '#source/button-width';
 import { CheckoutLocation } from '#source/checkout-location';
 import { copy } from '#source/copy';
 import { HeadingSize } from '#source/heading-size';
 import { offerPhases } from '#source/offer-calendar';
 import { phaseTexts } from '#source/price-texts';
-import { PricePlacement } from '#source/price-placement';
+import { PriceVariant } from '#source/price-variant';
 import { BuyButtonEffect } from '#source/buy-button-effect';
 import { SectionHeadingTextWidth } from '#source/section-heading-text-width';
 import { SectionHeadingTone } from '#source/section-heading-tone';
@@ -69,12 +69,12 @@ const checkoutLocation = CheckoutLocation.FINAL;
                   <PhaseText texts={phaseTexts.priceNote} />
                 </PhaseContent>
               </p>
-              <Price placement={PricePlacement.FINAL} />
+              <Price variant={PriceVariant.LARGE_ON_DARK} />
             </div>
             <div class="final-call-to-action-buy">
               <BuyButton
                 effect={BuyButtonEffect.SHINE}
-                variant={ButtonVariant.FULL}
+                variant={BuyButtonVariant.FULL}
                 width={ButtonWidth.FULL}
               />
             </div>
