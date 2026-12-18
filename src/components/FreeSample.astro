@@ -1,22 +1,32 @@
 ---
+import { Image } from 'astro:assets';
+import crispimWithGift from '#assets/characters/crispim-with-gift.webp';
 import Button from '#components/Button.astro';
 import DownloadIcon from '#components/icons/DownloadIcon.astro';
+import SpeechBubble from '#components/SpeechBubble.astro';
 import { ButtonTone } from '#source/button-tone';
 import { copy } from '#source/copy';
 import { FREE_SAMPLE_PATH } from '#source/free-sample';
 ---
 <div class="free-sample hover-lift">
-  <div class="free-sample-copy">
-    <p class="free-sample-label">{copy.text.freeSampleLabel}</p>
-    <h3 class="free-sample-title">{copy.text.freeSampleTitle}</h3>
-    <p>{copy.text.freeSampleDescription}</p>
+  <div class="free-sample-invite">
+    <Image
+      alt=""
+      class="free-sample-crispim"
+      loading="lazy"
+      sizes="(min-width: 40rem) 7.5rem, 5rem"
+      src={crispimWithGift}
+      widths={[120, 240, crispimWithGift.width]}
+    />
+    <SpeechBubble>
+      <div class="free-sample-copy">
+        <p class="free-sample-label">{copy.text.freeSampleLabel}</p>
+        <h3 class="free-sample-title">{copy.text.freeSampleTitle}</h3>
+        <p>{copy.text.freeSampleDescription}</p>
+      </div>
+    </SpeechBubble>
   </div>
-  <Button
-    downloadName="crispim.pdf"
-    href={FREE_SAMPLE_PATH}
-    icon={DownloadIcon}
-    tone={ButtonTone.PRIMARY}
-  >
+  <Button href={FREE_SAMPLE_PATH} icon={DownloadIcon} tone={ButtonTone.PRIMARY}>
     {copy.text.freeSampleButton}
   </Button>
 </div>
@@ -30,16 +40,45 @@ import { FREE_SAMPLE_PATH } from '#source/free-sample';
     flex-wrap: wrap;
     gap: var(--space-20);
     justify-content: space-evenly;
-    padding: var(--space-24);
 
-    @media (--below-desktop-screen) {
-      text-align: center;
+    @media (--phone-screen) {
+      padding: var(--space-20) var(--space-12);
+    }
+
+    @media (--tablet-screen) {
+      padding: var(--space-24);
     }
   }
 
   .free-sample-copy {
     display: grid;
     gap: var(--space-8);
+  }
+
+  .free-sample-crispim {
+    height: auto;
+    width: var(--crispim-width);
+  }
+
+  .free-sample-invite {
+    --speech-mouth-top: calc(var(--crispim-width) * 0.5);
+    --speech-tail-length: calc(var(--crispim-gap) + var(--crispim-width) * 0.2);
+    align-items: start;
+    display: grid;
+    gap: var(--crispim-gap);
+    grid-template-columns: auto minmax(0, 1fr);
+
+    @media (--phone-screen) {
+      --crispim-gap: var(--space-8);
+      --crispim-width: 5rem;
+      --speech-tail-height: 1.125rem;
+    }
+
+    @media (--tablet-screen) {
+      --crispim-gap: var(--space-16);
+      --crispim-width: 7.5rem;
+      --speech-tail-height: 1.5rem;
+    }
   }
 
   .free-sample-label {

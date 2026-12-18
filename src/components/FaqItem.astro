@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import picoleStanding from '#assets/characters/picole-standing.webp';
 import ChevronDownIcon from '#components/icons/ChevronDownIcon.astro';
+import SpeechBubble from '#components/SpeechBubble.astro';
 import { IconSize } from '#source/icons';
 import { slug } from '#source/slug';
 
@@ -45,7 +46,9 @@ const answerId = `faq-${slug(question)}-answer`;
           widths={[96, 192]}
         />
         <div class="faq-item-bubble">
-          <slot />
+          <SpeechBubble>
+            <slot />
+          </SpeechBubble>
         </div>
       </div>
     </div>
@@ -53,8 +56,8 @@ const answerId = `faq-${slug(question)}-answer`;
 </div>
 <style>
   .faq-item-answer {
-    --faq-beak-top: calc(var(--faq-host-width) * 0.533);
-    --faq-tail-length: calc(
+    --speech-mouth-top: calc(var(--faq-host-width) * 0.533);
+    --speech-tail-length: calc(
       var(--faq-answer-gap) + var(--faq-host-width) * 0.42
     );
     align-items: start;
@@ -70,24 +73,22 @@ const answerId = `faq-${slug(question)}-answer`;
       --faq-answer-gap: var(--space-12);
       --faq-answer-pad-right: var(--space-12);
       --faq-host-width: 4.25rem;
-      --faq-tail-height: 1.375rem;
+      --speech-tail-height: 1.375rem;
     }
 
     @media (--tablet-screen) {
       --faq-answer-gap: var(--space-16);
       --faq-answer-pad-right: var(--space-20);
       --faq-host-width: 6rem;
-      --faq-tail-height: 1.75rem;
+      --speech-tail-height: 1.75rem;
     }
   }
 
   .faq-item-bubble {
-    background-color: var(--pine-soft);
-    border-radius: var(--radius-20);
     min-height: var(--faq-host-width);
-    padding: var(--space-12) var(--space-16);
     position: relative;
-    transform-origin: calc(var(--faq-tail-length) * -1) var(--faq-beak-top);
+    transform-origin: calc(var(--speech-tail-length) * -1)
+      var(--speech-mouth-top);
   }
 
   .faq-item-bubble::after {
@@ -110,19 +111,6 @@ const answerId = `faq-${slug(question)}-answer`;
     top: calc(100% - 0.125rem);
     transform-origin: center top;
     width: 1rem;
-  }
-
-  .faq-item-bubble::before {
-    background-color: inherit;
-    content: '';
-    height: var(--faq-tail-height);
-    left: calc(var(--faq-tail-length) * -1 + 0.0625rem);
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 100 100'%3E%3Cpath d='M100 0C55 8 22 42 0 72C32 60 62 86 100 100Z'/%3E%3C/svg%3E");
-    mask-repeat: no-repeat;
-    mask-size: 100% 100%;
-    position: absolute;
-    top: calc(var(--faq-beak-top) - var(--faq-tail-height) * 0.72);
-    width: var(--faq-tail-length);
   }
 
   .faq-item-chevron {

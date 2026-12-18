@@ -4,11 +4,14 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 import type { RasterImage } from '#build/raster-image';
 import type { Mask } from '#drawing/sprites/mask';
+import { colorPoseSvg } from '#build/crispim-mail-assets';
 import { rasterSharp } from '#build/image-files';
 import { createRasterImage } from '#build/raster-image';
 import { renderSvgAtWidth } from '#build/svg-raster';
 import { Connectivity, labelComponents } from '#drawing/sprites/components';
 import { interior } from '#drawing/sprites/mask';
+import { SpriteName } from '#drawing/sprites/sprite';
+import { ensureSprites, loadSprite } from '#drawing/sprites/sprite-store';
 import { StoryCharacter } from '#source/story-character';
 
 const ALPHA_CHANNEL_INDEX = 3;
@@ -20,6 +23,7 @@ const RGBA_CHANNEL_COUNT = 4;
 const STANDING_HEIGHT_IN_PIXELS = 320;
 const CELL_GAP_IN_PIXELS = 8;
 const PORTRAIT_HEIGHT_IN_PIXELS = 300;
+const POSE_RENDER_DENSITY = 144;
 const TRANSPARENT_BACKGROUND = 'transparent';
 const characterPortraits = {
   [StoryCharacter.ALGODAO]: {
@@ -115,6 +119,7 @@ export async function writeCharacterPortraits(
     .resize({ height: STANDING_HEIGHT_IN_PIXELS })
     .webp({ alphaQuality: 100, quality: PORTRAIT_WEBP_QUALITY })
     .toFile(join(portraitFolder, 'picole-standing.webp'));
+  await writeCrispimWithGift(portraitFolder);
 }
 
 function castJson({ height, places, width }: CastLayout): string {
@@ -178,6 +183,15 @@ function largestComponent(mask: Mask): Mask {
     pixels[index] = largestLabel !== 0 && labels[index] === largestLabel ? 1 : 0;
   }
   return { height, pixels, width: mask.width };
+}
+
+async function writeCrispimWithGift(portraitFolder: string): Promise<void> {
+  await ensureSprites([SpriteName.CRISPIM_KNEELING_WITH_GIFT]);
+  const pose = colorPoseSvg(loadSprite(SpriteName.CRISPIM_KNEELING_WITH_GIFT));
+  await sharp(Buffer.from(pose), { density: POSE_RENDER_DENSITY })
+    .resize({ height: STANDING_HEIGHT_IN_PIXELS })
+    .webp({ alphaQuality: 100, quality: PORTRAIT_WEBP_QUALITY })
+    .toFile(join(portraitFolder, 'crispim-with-gift.webp'));
 }
 
 type CastLayout = {
