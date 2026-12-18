@@ -10,12 +10,10 @@ import { BuyButtonVariant } from '#source/buy-button-variant';
 import { ButtonWidth } from '#source/button-width';
 import { BuyButtonEffect } from '#source/buy-button-effect';
 import { BuyButtonShape } from '#source/buy-button-shape';
-import { copy } from '#source/copy';
 import { PriceVariant } from '#source/price-variant';
 ---
 <div class="hover-lift offer-price-card reveal" data-part="price-card">
   <div class="offer-price-card-body">
-    <h3 class="offer-price-card-title">{copy.text.offerSubtitle}</h3>
     <div class="offer-price-card-main">
       <div>
         <div class="offer-price-card-line">
@@ -44,7 +42,6 @@ import { PriceVariant } from '#source/price-variant';
   .offer-price-card {
     --buy-flush-radius: var(--radius-24);
     --card-shadow: 0 0 0 0.0625rem var(--line);
-    --discount-seal-inset: var(--offer-pad);
     background-color: var(--card-background);
     border-radius: var(--buy-flush-radius);
     display: flex;
@@ -67,11 +64,20 @@ import { PriceVariant } from '#source/price-variant';
     @media (--desktop-screen) and (--tall-screen) {
       gap: var(--space-16);
     }
+
+    @media (--phone-screen) {
+      --discount-seal-inset: calc(var(--space-8) * -1);
+    }
+
+    @media (--tablet-screen) {
+      --discount-seal-inset: var(--offer-pad);
+    }
   }
 
   .offer-price-card-body {
     display: flex;
     flex-direction: column;
+    flex-grow: 1;
     padding: var(--offer-pad) var(--offer-pad) 0;
 
     @media (--below-desktop-screen) {
@@ -79,30 +85,19 @@ import { PriceVariant } from '#source/price-variant';
     }
 
     @media (--desktop-screen) and (--short-screen) {
-      gap: var(--space-12);
+      gap: var(--space-16);
     }
 
     @media (--desktop-screen) and (--tall-screen) {
-      gap: var(--space-16);
+      gap: var(--space-24);
     }
   }
 
   .offer-price-card-buy-block {
     display: flex;
     flex-direction: column;
+    gap: var(--space-12);
     padding-inline: var(--offer-pad);
-
-    @media (--below-desktop-screen) {
-      gap: var(--space-12);
-    }
-
-    @media (--desktop-screen) and (--short-screen) {
-      gap: var(--space-8);
-    }
-
-    @media (--desktop-screen) and (--tall-screen) {
-      gap: var(--space-12);
-    }
   }
 
   .offer-price-card-buy-zone {
@@ -127,31 +122,19 @@ import { PriceVariant } from '#source/price-variant';
     column-gap: var(--space-8);
     display: flex;
     flex-wrap: wrap;
-    padding-right: var(--space-48);
+
+    @media (--phone-screen) {
+      padding-right: var(--space-24);
+    }
+
+    @media (--tablet-screen) {
+      padding-right: var(--space-48);
+    }
   }
 
   .offer-price-card-main {
     display: flex;
     flex-direction: column;
     gap: var(--space-20);
-  }
-
-  .offer-price-card-title {
-    color: var(--pine-ink);
-    font-family: var(--font-festive);
-    font-size: var(--font-size-18);
-    font-weight: 600;
-    letter-spacing: var(--letter-spacing-tight);
-    line-height: var(--line-height-snug);
-
-    @media (--phone-screen) {
-      --discount-seal-room: 5.5rem;
-      padding-right: var(--discount-seal-room);
-    }
-
-    @media (--tablet-screen) {
-      --discount-seal-room: 6rem;
-      padding-right: var(--discount-seal-room);
-    }
   }
 </style>

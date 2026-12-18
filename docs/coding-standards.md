@@ -106,7 +106,7 @@ Give `:hover` a `(hover: none)` fallback, because a tap leaves touch screens in 
 
 A component that follows the state of an element outside it reads an inherited custom property that the state sets, as the pages of the preview gallery read `--color-page-opacity` from its mode and the shine of the buy button reads `--reveal-play-state` from `[data-visible]`. A parent that needs another look of a component gives it a prop.
 
-Cards placed side by side line up at the top and at the bottom. When one side holds a single card and the other a stack, the stack as a whole matches it. Let the shorter card stretch and center its content instead of leaving a gap. A decorative card that floats out of line on purpose sits inside an `aria-hidden` element.
+Cards placed side by side line up at the top and at the bottom. When one side holds a single card and the other a stack, the stack as a whole matches it. A heading that opens only one of the sides is part of its stack. Let the shorter card stretch and center its content instead of leaving a gap. A decorative card that floats out of line on purpose sits inside an `aria-hidden` element.
 
 ## Files
 

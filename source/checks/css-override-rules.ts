@@ -7,14 +7,16 @@ const OPEN_RANGE_END = Number.POSITIVE_INFINITY;
 const breakpointRanges = new Map<string, WidthRange>([
   ['--below-desktop-screen', { maximum: 64, minimum: 0 }],
   ['--below-laptop-screen', { maximum: 48, minimum: 0 }],
+  ['--below-wide-screen', { maximum: 80, minimum: 0 }],
   ['--desktop-screen', { maximum: OPEN_RANGE_END, minimum: 64 }],
   ['--laptop-screen', { maximum: OPEN_RANGE_END, minimum: 48 }],
   ['--phone-screen', { maximum: 40, minimum: 0 }],
   ['--tablet-screen', { maximum: OPEN_RANGE_END, minimum: 40 }],
+  ['--wide-screen', { maximum: OPEN_RANGE_END, minimum: 80 }],
 ]);
 const heightRanges = new Map<string, WidthRange>([
-  ['--short-screen', { maximum: 60, minimum: 0 }],
-  ['--tall-screen', { maximum: OPEN_RANGE_END, minimum: 60 }],
+  ['--short-screen', { maximum: 55, minimum: 0 }],
+  ['--tall-screen', { maximum: OPEN_RANGE_END, minimum: 55 }],
 ]);
 const excludedAtRuleNames = new Set<string>(['font-face', 'keyframes']);
 const layoutContexts = new Map<string, LayoutContext>([

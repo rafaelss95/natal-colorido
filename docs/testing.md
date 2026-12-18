@@ -44,10 +44,12 @@ The last frame of each finished animation is written to its element and the anim
 ### What the page must keep
 
 - `accessibility.spec.ts` runs axe on both themes
-- `card-heights.spec.ts` checks at every width from phone to desktop that cards side by side line up. A card is any rounded surface of at least 140 by 100 pixels outside an `aria-hidden` element
+- `card-heights.spec.ts` checks at every width from phone to desktop that cards side by side line up. A card is any rounded surface of at least 140 by 100 pixels outside an `aria-hidden` element. A heading beside a card counts as the top of the column it opens
+- `family-fit.spec.ts` and `offer-fit.spec.ts` check that the family photo and the whole book offer fit each screen in `laptop-screens.ts`
 - `hero-pair.spec.ts` checks at 1024, 1280, and 1440 wide that the captions under the cover and the game stay on one line, inside the screen, and level with the hero buttons
 - `night-stars.spec.ts` checks from phone to desktop that no star of the dark hero touches its text or buttons
 - `page-budget.spec.ts` keeps the first load within a request and byte budget on one origin
+- `section-lights.spec.ts` checks that the lights of each section hang inside the box that cuts them, because an iPhone cut that box from top to bottom too
 
 Other tests check that the price and the buy button show before scrolling and lead to the checkout.
 

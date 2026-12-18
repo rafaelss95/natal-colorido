@@ -61,6 +61,7 @@ const toneClasses = {
     toneClasses[tone],
     { reveal: shouldReveal },
   ]}
+  data-part="section-heading"
 >
   <div class="section-heading-top">
     {hasEyebrowSlot ? (
@@ -214,6 +215,7 @@ const toneClasses = {
   .section-heading-text {
     font-size: var(--font-size-16);
     line-height: var(--line-height-loose);
+    text-wrap: balance;
   }
 
   .section-heading-title {
