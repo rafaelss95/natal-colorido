@@ -1,9 +1,9 @@
 ---
+import EmailLink from '#components/EmailLink.astro';
 import FaqItem from '#components/FaqItem.astro';
 import PhaseContent from '#components/PhaseContent.astro';
 import SectionEdge from '#components/SectionEdge.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import TextLink from '#components/TextLink.astro';
 import { StoryCharacter } from '#source/story-character';
 import {
   copy,
@@ -75,9 +75,7 @@ const contentsAnswer = faqContentsAnswer(gameDrawings.length);
       </FaqItem>
       <FaqItem question={copy.text.faqGuaranteeQuestion}>
         {faqGuaranteeAnswer(ebook.guaranteeInDays)}{' '}
-        <TextLink href={`mailto:${ebook.supportEmail}`}>
-          {ebook.supportEmail}
-        </TextLink>
+        <EmailLink address={ebook.supportEmail} />
       </FaqItem>
     </div>
   </div>
