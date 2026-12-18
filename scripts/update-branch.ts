@@ -25,7 +25,7 @@ function updateBranch(): void {
     root,
   });
   runScript('generated');
-  const generatedPaths = commitChanges(root, '.', 'chore: make the generated files again');
+  const generatedPaths = commitChanges(root, '.', 'build: make the generated files again');
   setStepOutput('has-new-delivered-files', String(generatedPaths.includes(DELIVERED_FILE_NAME)));
   runScript('build');
   runScript('test:browser:update');
