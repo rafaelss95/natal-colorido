@@ -40,6 +40,9 @@ test('a pull request waits for each thing that is still open', () => {
   expect(waitingReasons({ ...ready, isCrossRepository: true })).toEqual([
     'it comes from another repository',
   ]);
+  expect(waitingReasons({ ...ready, title: 'Lower the notice' })).toEqual([
+    'its title is not a Conventional Commit',
+  ]);
   expect(waitingReasons({ ...ready, title: 'revert: fix: lower the notice' })).toEqual([
     'a person decides on a revert',
   ]);

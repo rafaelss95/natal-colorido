@@ -1,3 +1,5 @@
+import { isConventionalCommitSubject } from '#source/checks/commit-type';
+
 export enum CheckState {
   FAILED = 'failed',
   PASSED = 'passed',
@@ -46,6 +48,10 @@ export function waitingReasons(pullRequest: PullRequest): ReadonlyArray<string> 
   const reasons = [
     { isWaiting: isDraft, text: 'it is a draft' },
     { isWaiting: isCrossRepository, text: 'it comes from another repository' },
+    {
+      isWaiting: !isConventionalCommitSubject(title),
+      text: 'its title is not a Conventional Commit',
+    },
     { isWaiting: title.startsWith(REVERT_TITLE_PREFIX), text: 'a person decides on a revert' },
     { isWaiting: mergeable !== MERGEABLE_STATE_NAME, text: 'it conflicts with main' },
     { isWaiting: checkState(contexts) !== CheckState.PASSED, text: 'a check failed or still runs' },

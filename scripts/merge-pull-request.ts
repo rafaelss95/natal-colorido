@@ -59,11 +59,11 @@ function mainContexts(workflowName: string): ReadonlyArray<CheckContext> {
   return [requiredRun(runs, workflowName)];
 }
 
-function merge({ body, headRefOid, number, title }: OpenPullRequest): void {
+function hasMerged({ body, headRefOid, number, title }: OpenPullRequest): boolean {
   const token = process.env.MERGE_TOKEN ?? '';
   if (token.length === 0) {
     process.stdout.write(`#${String(number)} stays open, since MERGE_TOKEN is empty\n`);
-    return;
+    return false;
   }
   const fields = [
     'merge_method=squash',
@@ -72,7 +72,13 @@ function merge({ body, headRefOid, number, title }: OpenPullRequest): void {
     `sha=${headRefOid}`,
   ].flatMap((field) => ['--raw-field', field]);
   const address = `repos/${repository}/pulls/${String(number)}/merge`;
-  gh(['api', '--method', 'PUT', address, fields].flat(), token);
+  try {
+    gh(['api', '--method', 'PUT', address, fields].flat(), token);
+    return true;
+  } catch {
+    process.stdout.write(`#${String(number)} was refused by GitHub and waits for a person\n`);
+    return false;
+  }
 }
 
 const pullRequestsText = gh([
@@ -93,12 +99,13 @@ for (const { pullRequest, reasons } of candidates) {
   const state = reasons.length === 0 ? 'is ready' : `waits: ${reasons.join(', ')}`;
   process.stdout.write(`#${String(pullRequest.number)} ${state}\n`);
 }
-const nextCandidate = candidates.find(({ reasons }) => reasons.length === 0);
 const mainState = checkState(mainWorkflowNames.flatMap((workflow) => mainContexts(workflow)));
 if (mainState !== CheckState.PASSED) {
   process.stdout.write(`main ${mainState}, so nothing merges now\n`);
-} else if (nextCandidate != null) {
-  merge(nextCandidate.pullRequest);
+} else if (gh(['api', `repos/${repository}/commits/main`, '--jq=.sha']).trim() === mainCommit) {
+  candidates.some(({ pullRequest, reasons }) => reasons.length === 0 && hasMerged(pullRequest));
+} else {
+  process.stdout.write('main moved on, so the next run decides\n');
 }
 
 function openPullRequest({
