@@ -34,6 +34,7 @@ const excludedInputPrefixes = [
   'source/checkout-link.ts',
   'source/checks/',
   'source/copy-usage.ts',
+  'source/file-identities.ts',
   'source/generated-files.ts',
   'source/import-graph.ts',
   'source/stylelint/',
