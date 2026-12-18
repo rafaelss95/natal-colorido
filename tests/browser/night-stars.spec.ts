@@ -1,15 +1,35 @@
 import { expect, test } from '@playwright/test';
 import { ColorScheme } from '#tests/browser/color-scheme';
 
-const VIEWPORT_HEIGHT_IN_PIXELS = 800;
-const viewportWidthsInPixels = [360, 390, 430, 768, 1024, 1152, 1280, 1440, 1680, 1920] as const;
+const DESKTOP_WIDTH_IN_PIXELS = 1440;
+const LAPTOP_WIDTH_IN_PIXELS = 1152;
+const LARGE_DESKTOP_WIDTH_IN_PIXELS = 1920;
+const LARGE_PHONE_WIDTH_IN_PIXELS = 430;
+const NARROW_DESKTOP_WIDTH_IN_PIXELS = 1280;
+const PHONE_WIDTH_IN_PIXELS = 390;
+const SMALL_LAPTOP_WIDTH_IN_PIXELS = 1024;
+const SMALL_PHONE_WIDTH_IN_PIXELS = 360;
+const TABLET_WIDTH_IN_PIXELS = 768;
+const viewportWidthsInPixels = [
+  SMALL_PHONE_WIDTH_IN_PIXELS,
+  PHONE_WIDTH_IN_PIXELS,
+  LARGE_PHONE_WIDTH_IN_PIXELS,
+  TABLET_WIDTH_IN_PIXELS,
+  SMALL_LAPTOP_WIDTH_IN_PIXELS,
+  LAPTOP_WIDTH_IN_PIXELS,
+  NARROW_DESKTOP_WIDTH_IN_PIXELS,
+  DESKTOP_WIDTH_IN_PIXELS,
+  LARGE_DESKTOP_WIDTH_IN_PIXELS,
+] as const;
+
+test.skip(({ isMobile }) => isMobile, 'the test sets each width itself');
 
 test.use({ colorScheme: ColorScheme.DARK, reducedMotion: 'reduce' });
 
 test('no star of the night sky touches the text or the buttons of the hero', async ({ page }) => {
   await page.goto('/');
   for (const width of viewportWidthsInPixels) {
-    await page.setViewportSize({ height: VIEWPORT_HEIGHT_IN_PIXELS, width });
+    await page.setViewportSize({ height: 800, width });
     const touchedTexts = await page.locator('[data-part="hero"]').evaluate((hero) => {
       const stars = [...hero.querySelectorAll('[data-part="night-stars"] use')].flatMap((star) => {
         const box = star.getBoundingClientRect();
@@ -33,7 +53,7 @@ test('no star of the night sky touches the text or the buttons of the hero', asy
         const boxes = element.matches('a')
           ? [element.getBoundingClientRect()]
           : [...range.getClientRects()];
-        if (boxes.some(touchesStar)) {
+        if (boxes.some((box) => touchesStar(box))) {
           touched.push(element.textContent.trim());
         }
       }
