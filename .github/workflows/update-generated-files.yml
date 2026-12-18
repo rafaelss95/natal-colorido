@@ -1,23 +1,74 @@
 name: Update generated files
 
 on:
+  pull_request:
+    paths:
+      - book/**
+      - package-lock.json
+      - playwright.config.ts
+      - public/**
+      - scripts/**
+      - source/**
+      - src/**
+      - tests/browser/**
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
   workflow_dispatch:
 
-concurrency:
-  group: generated-files-${{ github.ref }}
-  cancel-in-progress: true
+env:
+  BRANCH: ${{ github.head_ref || github.ref_name }}
 
 jobs:
+  author:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    outputs:
+      name: ${{ steps.commit.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BRANCH }}
+      - id: commit
+        run: echo "name=$(git log -1 --format=%an)" >> "${GITHUB_OUTPUT}"
+
   update:
-    if: github.ref != 'refs/heads/main'
+    if: github.ref != 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.pull_request.draft == false && needs.author.outputs.name != 'github-actions[bot]'))
+    concurrency:
+      group: generated-files-${{ github.head_ref || github.ref_name }}
+      cancel-in-progress: true
+    needs: author
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ env.BRANCH }}
           token: ${{ secrets.GENERATED_FILES_TOKEN || github.token }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+      - name: Bring main in
+        id: main
+        run: |
+          echo "has-conflict=false" >> "${GITHUB_OUTPUT}"
+          if git merge --message "chore: merge main" origin/main; then
+            exit 0
+          fi
+          git diff --name-only --diff-filter=U > "${RUNNER_TEMP}/conflicts.txt"
+          if git check-attr --stdin linguist-generated < "${RUNNER_TEMP}/conflicts.txt" | grep --invert-match ": set$"; then
+            echo "::error::These files conflict with main and need a person or an agent"
+            exit 1
+          fi
+          xargs git checkout --theirs -- < "${RUNNER_TEMP}/conflicts.txt"
+          git add --all
+          git commit --message "chore: merge main"
+          echo "has-conflict=true" >> "${GITHUB_OUTPUT}"
       - uses: actions/setup-node@v4
         with:
           cache: npm
@@ -26,9 +77,6 @@ jobs:
       - run: npx playwright install --with-deps chromium webkit
       - run: sudo apt-get install --yes ffmpeg librsvg2-bin
         timeout-minutes: 3
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
       - run: npm run generated
       - name: Commit the generated files
         id: generated
@@ -59,4 +107,20 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit --message "test: update the browser screenshots"
           fi
-      - run: git push
+      - name: Push what changed
+        env:
+          HAS_CONFLICT: ${{ steps.main.outputs.has-conflict }}
+        run: |
+          new_commit_count="$(git rev-list --count --no-merges "origin/${BRANCH}..HEAD" ^origin/main)"
+          if [ "${HAS_CONFLICT}" = "true" ] || [ "${new_commit_count}" -gt 0 ]; then
+            git push origin "HEAD:${BRANCH}"
+          fi
+      - name: Show the changed screenshots on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npm run --silent report:screenshots > "${RUNNER_TEMP}/report.md"
+          number="$(gh pr list --head "${BRANCH}" --json number --jq '.[0].number')"
+          if [ -n "${number}" ] && [ -s "${RUNNER_TEMP}/report.md" ]; then
+            gh pr comment "${number}" --body-file "${RUNNER_TEMP}/report.md" --create-if-none --edit-last
+          fi

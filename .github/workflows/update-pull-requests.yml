@@ -1,0 +1,34 @@
+name: Update pull requests
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: update-pull-requests
+  cancel-in-progress: true
+
+jobs:
+  conflicts:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      pull-requests: read
+    steps:
+      - name: Update the pull requests that conflict with main
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for _ in $(seq 12); do
+            gh pr list --json headRefName,isCrossRepository,isDraft,mergeable > pull-requests.json
+            if ! jq --exit-status 'any(.[]; .mergeable == "UNKNOWN")' pull-requests.json > /dev/null; then
+              break
+            fi
+            sleep 10
+          done
+          jq --raw-output '.[] | select(.mergeable == "CONFLICTING" and (.isCrossRepository or .isDraft | not)) | .headRefName' pull-requests.json |
+            while read -r branch; do
+              gh workflow run update-generated-files.yml --ref "${branch}"
+            done

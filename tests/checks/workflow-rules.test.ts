@@ -76,3 +76,30 @@ test('the npm steps between two setup steps run in alphabetical order', () => {
     ),
   ).toEqual([]);
 });
+
+test('the job that sums up the checks waits for every other job', () => {
+  const steps = [
+    'on:',
+    '  pull_request:',
+    '    types:',
+    '      - opened',
+    '      - synchronize',
+    '      - reopened',
+    '      - ready_for_review',
+    'concurrency:',
+    '  cancel-in-progress: true',
+    'jobs:',
+    '  all-checks:',
+    '    if: always() && github.event.pull_request.draft == false',
+    '    needs:',
+    '      - check',
+    '  browser:',
+    '    if: github.event.pull_request.draft == false',
+    '  check:',
+    '    if: github.event.pull_request.draft == false',
+    '',
+  ].join('\n');
+  expect(workflowProblems('ci.yml', steps)).toEqual([
+    'ci.yml job all-checks does not wait for browser',
+  ]);
+});

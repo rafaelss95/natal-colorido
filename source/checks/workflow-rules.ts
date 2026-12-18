@@ -1,5 +1,6 @@
 import { isWorkflowFile } from '#source/checks/file-kinds';
 
+const ALL_CHECKS_JOB_NAME = 'all-checks';
 const DRAFT_CONDITION = 'github.event.pull_request.draft == false';
 const jobNamePattern = /^ {2}([a-z0-9-]+):\s*$/u;
 const runStepPattern = /^\s*- run: (npm run [\w:-]+|npm test)\s*$/u;
@@ -26,6 +27,22 @@ export function workflowProblems(filePath: string, text: string): ReadonlyArray<
       continue;
     }
     problems.push(`${filePath} job ${name} runs on a draft pull request`);
+  }
+  return [problems, uncountedJobProblems(filePath, text)].flat();
+}
+
+function uncountedJobProblems(filePath: string, text: string): ReadonlyArray<string> {
+  const bodies = jobBodies(text);
+  const allChecksBody = bodies.get(ALL_CHECKS_JOB_NAME);
+  if (allChecksBody == null) {
+    return [];
+  }
+  const problems: string[] = [];
+  for (const name of bodies.keys()) {
+    if (name === ALL_CHECKS_JOB_NAME || allChecksBody.includes(`      - ${name}\n`)) {
+      continue;
+    }
+    problems.push(`${filePath} job ${ALL_CHECKS_JOB_NAME} does not wait for ${name}`);
   }
   return problems;
 }

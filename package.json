@@ -83,6 +83,7 @@
     "lint:styles": "tsx scripts/check-styles.ts",
     "preview": "astro preview",
     "record:video": "tsx scripts/record-game-video.ts",
+    "report:screenshots": "tsx scripts/report-screenshots.ts",
     "test": "vitest run --coverage",
     "test:browser": "playwright test",
     "test:browser:repeat": "playwright test --only-changed=origin/main --pass-with-no-tests --repeat-each=3",
