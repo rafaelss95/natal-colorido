@@ -1,0 +1,162 @@
+import type { RgbColor } from '#scripts/game-canvas';
+import type { ActiveDrawing } from '#scripts/game-painting-state';
+import type { SheetPoint } from '#scripts/game-regions';
+import { requiredElement } from '#scripts/elements';
+import {
+  SHEET_HEIGHT_IN_PIXELS,
+  SHEET_WIDTH_IN_PIXELS,
+  paintRegion,
+  regionColors,
+  shadeRegion,
+  stripeRegion,
+  whiteColor,
+} from '#scripts/game-canvas';
+import { colorText, freeColor, paletteColor } from '#scripts/game-colors';
+import { isMotionReduced } from '#scripts/game-effects';
+import { paintingState } from '#scripts/game-painting-state';
+import { ERASER_INDEX, PaintMode } from '#source/paint-progress';
+
+const CENTER_DIVISOR = 2;
+const CUBIC_POWER_NUMBER = 3;
+const FILL_DURATION_IN_MILLISECONDS = 260;
+const THUMBNAIL_HEIGHT_IN_PIXELS = 300;
+const THUMBNAIL_QUALITY_RATIO = 0.8;
+const THUMBNAIL_WIDTH_IN_PIXELS = 240;
+const paintCanvas = requiredElement<HTMLCanvasElement>('[data-part="game-paint"]');
+const peekCanvas = requiredElement<HTMLCanvasElement>('[data-part="game-peek"]');
+const inkCanvas = requiredElement<HTMLCanvasElement>('[data-part="game-ink"]');
+export const paintContext = paintCanvas.getContext('2d');
+const peekContext = peekCanvas.getContext('2d');
+
+export function animateFill(drawing: ActiveDrawing, region: number): void {
+  const target = regionColor(drawing, region);
+  if (isMotionReduced() || paintContext == null) {
+    paintRegion(drawing.image, drawing.regions, region, target);
+    paintContext?.putImageData(drawing.image, 0, 0);
+    return;
+  }
+  const base = regionColors(drawing.image, drawing.regions, region);
+  const start = performance.now();
+  drawing.animating.add(region);
+  const step = (now: number): void => {
+    if (paintingState.drawing !== drawing || !drawing.animating.has(region)) {
+      return;
+    }
+    const progress = Math.min(1, (now - start) / FILL_DURATION_IN_MILLISECONDS);
+    const share = 1 - (1 - progress) ** CUBIC_POWER_NUMBER;
+    shadeRegion(drawing.image, drawing.regions, { base, color: target, index: region, share });
+    paintContext.putImageData(drawing.image, 0, 0);
+    if (progress < 1) {
+      globalThis.requestAnimationFrame(step);
+      return;
+    }
+    drawing.animating.delete(region);
+  };
+  globalThis.requestAnimationFrame(step);
+}
+
+export async function drawInk(url: string): Promise<void> {
+  const image = new Image();
+  image.src = url;
+  await image.decode();
+  const context = inkCanvas.getContext('2d');
+  context?.clearRect(0, 0, inkCanvas.width, inkCanvas.height);
+  context?.drawImage(image, 0, 0, inkCanvas.width, inkCanvas.height);
+}
+
+export function drawSnapshot(canvas: HTMLCanvasElement): boolean {
+  const context = canvas.getContext('2d');
+  if (context == null) {
+    return false;
+  }
+  const scale = Math.min(canvas.width / paintCanvas.width, canvas.height / paintCanvas.height);
+  const width = paintCanvas.width * scale;
+  const height = paintCanvas.height * scale;
+  const left = (canvas.width - width) / CENTER_DIVISOR;
+  const top = (canvas.height - height) / CENTER_DIVISOR;
+  context.fillStyle = colorText(whiteColor);
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(paintCanvas, left, top, width, height);
+  context.drawImage(inkCanvas, left, top, width, height);
+  return true;
+}
+
+export function drawSolution(drawing: ActiveDrawing): void {
+  if (drawing.hasSolution || peekContext == null) {
+    return;
+  }
+  const image = peekContext.createImageData(SHEET_WIDTH_IN_PIXELS, SHEET_HEIGHT_IN_PIXELS);
+  for (let region = 1; region < drawing.regions.starts.length - 1; region += 1) {
+    const { number = 0 } = drawing.data.regions[region - 1] ?? {};
+    paintRegion(
+      image,
+      drawing.regions,
+      region,
+      number > 0 ? paletteColor(drawing, number) : whiteColor,
+    );
+  }
+  peekContext.putImageData(image, 0, 0);
+  drawing.hasSolution = true;
+}
+
+export function paintShownRegions(drawing: ActiveDrawing): void {
+  for (let region = 1; region < drawing.regions.starts.length - 1; region += 1) {
+    if (drawing.animating.has(region)) {
+      continue;
+    }
+    paintShownRegion(drawing, region);
+  }
+  paintContext?.putImageData(drawing.image, 0, 0);
+}
+
+function paintShownRegion(drawing: ActiveDrawing, region: number): void {
+  const { number = 0 } = drawing.data.regions[region - 1] ?? {};
+  const isHinted =
+    paintingState.mode === PaintMode.BY_NUMBER &&
+    !paintingState.isPeeking &&
+    number > 0 &&
+    number === paintingState.selectedNumber &&
+    !drawing.numberColors.has(region);
+  if (isHinted) {
+    stripeRegion(drawing.image, drawing.regions, region, paletteColor(drawing, number));
+    return;
+  }
+  paintRegion(drawing.image, drawing.regions, region, regionColor(drawing, region));
+}
+
+function regionColor(drawing: ActiveDrawing, region: number): RgbColor {
+  if (paintingState.mode === PaintMode.FREE) {
+    const index = drawing.freeColors.get(region);
+    return index == null || index === ERASER_INDEX ? whiteColor : freeColor(index);
+  }
+  const number = drawing.numberColors.get(region);
+  return number == null ? whiteColor : paletteColor(drawing, number);
+}
+
+export function settleAnimations(drawing: ActiveDrawing): void {
+  if (drawing.animating.size === 0) {
+    return;
+  }
+  for (const region of drawing.animating) {
+    paintRegion(drawing.image, drawing.regions, region, regionColor(drawing, region));
+  }
+  drawing.animating.clear();
+  paintContext?.putImageData(drawing.image, 0, 0);
+}
+
+export function sheetPoint(clientX: number, clientY: number): SheetPoint | null {
+  const bounds = paintCanvas.getBoundingClientRect();
+  const column = Math.floor(((clientX - bounds.left) / bounds.width) * SHEET_WIDTH_IN_PIXELS);
+  const row = Math.floor(((clientY - bounds.top) / bounds.height) * SHEET_HEIGHT_IN_PIXELS);
+  if (column < 0 || row < 0 || column >= SHEET_WIDTH_IN_PIXELS || row >= SHEET_HEIGHT_IN_PIXELS) {
+    return null;
+  }
+  return { column, reach: bounds.width / SHEET_WIDTH_IN_PIXELS, row };
+}
+
+export function thumbnailUrl(): string | null {
+  const canvas = document.createElement('canvas');
+  canvas.width = THUMBNAIL_WIDTH_IN_PIXELS;
+  canvas.height = THUMBNAIL_HEIGHT_IN_PIXELS;
+  return drawSnapshot(canvas) ? canvas.toDataURL('image/jpeg', THUMBNAIL_QUALITY_RATIO) : null;
+}

@@ -15,7 +15,6 @@ const flakes = Array.from({ length: 22 }, (_value, index) => index);
   }
 
   .snowfall-flake {
-    animation: snow-fall var(--duration) linear var(--delay) infinite;
     background-color: color-mix(in oklab, var(--snow) 80%, transparent);
     border-radius: var(--radius-pill);
     height: var(--size);
@@ -23,6 +22,10 @@ const flakes = Array.from({ length: 22 }, (_value, index) => index);
     position: absolute;
     top: 0;
     width: var(--size);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: snow-fall var(--duration) linear var(--delay) infinite;
+    }
 
     @media (prefers-reduced-motion: reduce) {
       display: none;

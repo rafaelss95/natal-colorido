@@ -20,7 +20,7 @@ type Props = {
 
 const { color = null, line, name, shape, title } = Astro.props;
 const shapeClasses = {
-  [PageShape.PAGE]: 'page-zoom-body-page',
+  [PageShape.PAGE]: 'page-zoom-body-whole',
   [PageShape.SAMPLE]: 'page-zoom-body-sample',
 } satisfies Record<PageShape, string>;
 const dialogId = `page-zoom-${name}`;
@@ -61,7 +61,7 @@ const titleId = `${dialogId}-title`;
         <p class="page-zoom-loading">{copy.text.gameLoading}</p>
         <Image
           alt={title}
-          class="page-zoom-image"
+          class="fill-parent page-zoom-image"
           loading="lazy"
           quality={ART_IMAGE_QUALITY_PERCENT}
           src={line}
@@ -75,7 +75,7 @@ const titleId = `${dialogId}-title`;
           >
             <Image
               alt=""
-              class="page-zoom-image"
+              class="fill-parent page-zoom-image"
               loading="lazy"
               quality={ART_IMAGE_QUALITY_PERCENT}
               src={color}
@@ -111,15 +111,6 @@ const titleId = `${dialogId}-title`;
     max-height: calc(100dvh - 2rem);
   }
 
-  .page-zoom-body-page {
-    width: min(36rem, calc(100vw - 2rem), calc((100dvh - 11rem) * 3 / 4));
-  }
-
-  .page-zoom-body-page .page-zoom-art,
-  .page-zoom-body-page .page-zoom-sheet {
-    aspect-ratio: 3 / 4;
-  }
-
   .page-zoom-body-sample {
     width: clamp(
       min(20rem, calc(100vw - 2rem)),
@@ -131,6 +122,15 @@ const titleId = `${dialogId}-title`;
   .page-zoom-body-sample .page-zoom-art,
   .page-zoom-body-sample .page-zoom-sheet {
     aspect-ratio: 4 / 5;
+  }
+
+  .page-zoom-body-whole {
+    width: min(36rem, calc(100vw - 2rem), calc((100dvh - 11rem) * 3 / 4));
+  }
+
+  .page-zoom-body-whole .page-zoom-art,
+  .page-zoom-body-whole .page-zoom-sheet {
+    aspect-ratio: 3 / 4;
   }
 
   .page-zoom-color {
@@ -174,11 +174,7 @@ const titleId = `${dialogId}-title`;
   }
 
   .page-zoom-image {
-    height: 100%;
-    inset: 0;
     object-fit: contain;
-    position: absolute;
-    width: 100%;
   }
 
   .page-zoom-loading {

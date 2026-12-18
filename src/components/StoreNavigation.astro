@@ -193,10 +193,13 @@ const checkoutLocation = CheckoutLocation.HEADER;
     left: 0;
     position: absolute;
     top: calc(50% - 0.0625rem);
-    transition:
-      box-shadow var(--duration-250) var(--ease-spring),
-      transform var(--duration-250) var(--ease-spring);
     width: 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        box-shadow var(--duration-250) var(--ease-spring),
+        transform var(--duration-250) var(--ease-spring);
+    }
   }
 
   .store-navigation-menu-bars:not([data-open])::after {

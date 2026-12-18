@@ -60,7 +60,7 @@ A boolean prop only turns a state on or off, such as `isOpen`. A parent that nee
 
 A primary button comes after the secondary one: on the right when they sit side by side, and below when they stack on a phone. The markup keeps that order and the style sheet never reverses it, so the order a screen reader and the Tab key follow is the order the eye sees.
 
-Repeated UI has one component, and a page or section uses it instead of styling its own copy. A button or a link that shows only an icon is an `IconButton`, so it always has a tooltip and the same hover and press as the others.
+Repeated UI has one component, and a page or section uses it instead of styling its own copy. An icon beside a text is a `TextWithIcon`, so the icon always ends on the line of the text. The drawing of such an icon ends 2 units above the bottom of its 24 unit box. An image or a drawing that covers its parent carries `fill-parent`. A button or a link that shows only an icon is an `IconButton`, so it always has a tooltip and the same hover and press as the others.
 
 A component keeps its own rules in its `<style>` block and imports its own behavior from `src/scripts` in a `<script>` block. Each script handles one feature. An element made at runtime is cloned from a `<template>` in the component, so the scoped styles reach it.
 
@@ -94,13 +94,13 @@ The line height tokens are unitless, from `--line-height-solid`, which is 1, to 
 
 Define breakpoints with `@custom-media` in `breakpoints.css`. Pair a breakpoint that starts at a width with one that ends there, so two queries split the widths into bands that never overlap.
 
-Choose animation behavior by interaction. When the styles animate or transition, the motion sits inside `prefers-reduced-motion: no-preference`, and any gentler version sits inside `prefers-reduced-motion: reduce`.
+Choose animation behavior by interaction. When the styles animate or transition, the motion sits inside `prefers-reduced-motion: no-preference`, and any gentler version sits inside `prefers-reduced-motion: reduce`. A change of color and a fade need no guard. An animation that only changes the opacity has a name that starts with `fade-`.
 
 Hover motion comes from the shared classes in `animations.css`, and a component does not write its own. A card, any surface that groups content, carries `hover-lift`, so on hover it rises 0.375rem and gains a soft shadow over 0.25s. The card sets its resting shadow in `--card-shadow` and leaves `box-shadow` to `hover-lift`. A note that hangs from a clothespin carries `hover-swing` instead: it sways from the top, so the clothespin stays on the cord.
 
 A photo, drawing, cover, or video inside a card carries `hover-zoom` and scales to 1.04 inside a frame that clips it while the card is hovered. A slide that thumbnails switch, such as the book viewer of the offer, stays still, so a pointer on a thumbnail moves only that thumbnail. An icon that marks a card or a row carries `hover-tilt` and tilts while the `hover-group` around it is hovered. A surface inside a card moves with its card and does not lift on its own.
 
-Buttons, links, tabs, and thumbnails are controls, not cards. They keep their own hover color and the press spring, and one that rises on hover and sinks when pressed carries `hover-press`. It sets `--hover-rise` when it needs another height, as the bar fixed to the bottom of the phone does to stay in place. The motion runs only where `hover: hover` matches. With reduced motion nothing moves, and a hovered card only gains its shadow.
+Buttons, links, tabs, and thumbnails are controls, not cards. They keep their own hover color and the press spring, and one that rises on hover and sinks when pressed carries `hover-press`. It sets `--hover-rise` when it needs another height, as the bar fixed to the bottom of the phone does to stay in place. A thumbnail or a color that shows which one is selected carries `hover-raise`, which rises without sinking and leaves the selected one alone. An arrow inside a button carries `hover-nudge` and moves forward while its `hover-group` is hovered. The motion runs only where `hover: hover` matches. With reduced motion nothing moves, and a hovered card only gains its shadow.
 
 Give `:hover` a `(hover: none)` fallback, because a tap leaves touch screens in the hover state.
 
