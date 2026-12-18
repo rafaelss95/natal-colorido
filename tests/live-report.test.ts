@@ -2,7 +2,14 @@ import { execFileSync } from 'node:child_process';
 import { chmodSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeEach, expect, test, vi } from 'vitest';
-import { closeLiveIssue, hasDeployEnded, openLiveIssue, undoLastMerge } from '#source/live-report';
+import {
+  closeLiveIssue,
+  closeUndo,
+  hasDeployEnded,
+  openLiveIssue,
+  undoLastMerge,
+} from '#source/live-report';
+import { undoBranchName } from '#source/undo-branch';
 import { writeTree } from '#tests/temporary-files';
 
 const EXECUTABLE_MODE_NUMBER = 0o755;
@@ -34,7 +41,7 @@ function publish(root: string): string {
 }
 
 function repository(answers: GitHubAnswers): string {
-  const { checkStatus = '', issueNumber = '', pullRequestExitCode = 0 } = answers;
+  const { checkStatus = '', issueNumber = '', pullRequestExitCode = 0, undoNumber = '' } = answers;
   const root = writeTree({
     '.gitignore': `programs\n${LOG_NAME}\n`,
     'page.txt': 'works\n',
@@ -43,6 +50,7 @@ function repository(answers: GitHubAnswers): string {
       `printf '%s\\n' "$*" >> ${LOG_NAME}`,
       'case "$1 $2" in',
       `  "issue list") echo "${issueNumber}" ;;`,
+      `  "pr list") echo "${undoNumber}" ;;`,
       `  "pr create") exit ${String(pullRequestExitCode)} ;;`,
       `  api*) echo "${checkStatus}" ;;`,
       'esac',
@@ -98,6 +106,17 @@ test('a merge is not undone once another one is on main', () => {
   expect(callsOf(root)).not.toContain('pr create');
 });
 
+test('the undo closes once the site works again', () => {
+  const root = repository({ undoNumber: '12' });
+  closeUndo(root);
+  const commit = git(root, ['rev-parse', 'HEAD']).trim();
+  expect(callsOf(root)).toContain(`pr list --head=${undoBranchName(commit)}`);
+  expect(callsOf(root)).toContain('pr close 12');
+  const quietRoot = repository({});
+  closeUndo(quietRoot);
+  expect(callsOf(quietRoot)).not.toContain('pr close');
+});
+
 test('an issue asks for the undo when the pull request cannot be opened', () => {
   const root = repository({ pullRequestExitCode: 1 });
   publish(root);
@@ -111,4 +130,9 @@ test('the watch starts after the deploy of the commit', () => {
   expect(callsOf(root)).toContain(git(root, ['rev-parse', 'HEAD']).trim());
 });
 
-type GitHubAnswers = { checkStatus?: string; issueNumber?: string; pullRequestExitCode?: number };
+type GitHubAnswers = {
+  checkStatus?: string;
+  issueNumber?: string;
+  pullRequestExitCode?: number;
+  undoNumber?: string;
+};

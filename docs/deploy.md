@@ -75,6 +75,6 @@ On GitHub every run first waits for the deploy of the last commit to end, so a r
 
 A problem that lasts three attempts opens an issue assigned to the repository owner, and the issue closes itself once everything is right.
 
-After a merge the workflow first opens the pages while the old version is still up, and again once the deploy ends. When they worked before and break after, and no other merge came since, it also opens a pull request that undoes that merge.
+After a merge the workflow first opens the pages while the old version is still up, and again once the deploy ends. When they worked before and break after, and no other merge came since, it also opens a pull request that undoes that merge. That one merges by itself once its checks pass, and closes by itself when the pages work again before that. [Testing](testing.md) lists what it has to meet.
 
 It never undoes a merge because of the checkout, since the price there is changed by hand. When it cannot push the branch, such as for a change to a workflow, an issue asks for the undo.

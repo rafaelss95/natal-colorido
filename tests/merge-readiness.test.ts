@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import type { PullRequest } from '#source/merge-readiness';
+import type { MainBranch, PullRequest } from '#source/merge-readiness';
 import {
   CheckState,
   checkState,
@@ -7,7 +7,14 @@ import {
   requiredRun,
   waitingReasons,
 } from '#source/merge-readiness';
+import { undoBranchName } from '#source/undo-branch';
 
+const working: MainBranch = {
+  ciState: CheckState.PASSED,
+  commit: '4ddc354',
+  isSiteBroken: false,
+  liveSiteState: CheckState.PASSED,
+};
 const ready: PullRequest = {
   contexts: [
     { conclusion: 'SUCCESS', name: 'all-checks', status: 'COMPLETED' },
@@ -15,11 +22,17 @@ const ready: PullRequest = {
     { context: 'Workers Builds', state: 'SUCCESS' },
   ],
   hasUnreadPage: false,
+  headRefName: 'fix/lower-notice',
   isCrossRepository: false,
   isDraft: false,
   mergeable: 'MERGEABLE',
   openThreadCount: 0,
   title: 'fix: lower the notice',
+};
+const undo: PullRequest = {
+  ...ready,
+  headRefName: undoBranchName(working.commit),
+  title: 'revert: fix: lower the notice',
 };
 
 test('a missing run counts as still running', () => {
@@ -32,31 +45,60 @@ test('a missing run counts as still running', () => {
 });
 
 test('a pull request with everything passed and answered is ready', () => {
-  expect(waitingReasons(ready)).toEqual([]);
+  expect(waitingReasons(ready, working)).toEqual([]);
 });
 
 test('a pull request waits for each thing that is still open', () => {
-  expect(waitingReasons({ ...ready, isDraft: true })).toEqual(['it is a draft']);
-  expect(waitingReasons({ ...ready, isCrossRepository: true })).toEqual([
+  expect(waitingReasons({ ...ready, isDraft: true }, working)).toEqual(['it is a draft']);
+  expect(waitingReasons({ ...ready, isCrossRepository: true }, working)).toEqual([
     'it comes from another repository',
   ]);
-  expect(waitingReasons({ ...ready, title: 'Lower the notice' })).toEqual([
+  expect(waitingReasons({ ...ready, title: 'Lower the notice' }, working)).toEqual([
     'its title is not a Conventional Commit',
   ]);
-  expect(waitingReasons({ ...ready, title: 'revert: fix: lower the notice' })).toEqual([
+  expect(waitingReasons({ ...ready, title: 'revert: fix: lower the notice' }, working)).toEqual([
     'a person decides on a revert',
   ]);
-  expect(waitingReasons({ ...ready, mergeable: 'CONFLICTING' })).toEqual([
+  expect(waitingReasons({ ...ready, mergeable: 'CONFLICTING' }, working)).toEqual([
     'it conflicts with main',
   ]);
   const shownCount = 100;
   expect(
-    waitingReasons({ ...ready, hasUnreadPage: hasHiddenPage(shownCount + 1, shownCount) }),
+    waitingReasons({ ...ready, hasUnreadPage: hasHiddenPage(shownCount + 1, shownCount) }, working),
   ).toEqual(['it has more checks or comments than one page']);
   expect(hasHiddenPage(shownCount, shownCount)).toBe(false);
   expect(hasHiddenPage(null, 0)).toBe(false);
-  expect(waitingReasons({ ...ready, openThreadCount: 1 })).toEqual(['a review comment is open']);
-  expect(waitingReasons({ ...ready, contexts: [] })).toEqual(['all-checks did not pass']);
+  expect(waitingReasons({ ...ready, openThreadCount: 1 }, working)).toEqual([
+    'a review comment is open',
+  ]);
+  expect(waitingReasons({ ...ready, contexts: [] }, working)).toEqual(['all-checks did not pass']);
+});
+
+test('a pull request waits while main is broken or still runs', () => {
+  expect(waitingReasons(ready, { ...working, ciState: CheckState.RUNNING })).toEqual([
+    'the CI of main still runs',
+  ]);
+  expect(waitingReasons(ready, { ...working, liveSiteState: CheckState.FAILED })).toEqual([
+    'the check of the live site failed',
+  ]);
+});
+
+test('the undo of the last merge is ready only while the live site is broken', () => {
+  const broken = {
+    ...working,
+    ciState: CheckState.FAILED,
+    isSiteBroken: true,
+    liveSiteState: CheckState.FAILED,
+  };
+  expect(waitingReasons(undo, broken)).toEqual([]);
+  expect(waitingReasons({ ...undo, openThreadCount: 1 }, broken)).toEqual([]);
+  expect(waitingReasons({ ...undo, contexts: [] }, broken)).toEqual(['all-checks did not pass']);
+  expect(waitingReasons(undo, { ...broken, isSiteBroken: false })).toEqual([
+    'the live site works, so there is nothing to undo',
+  ]);
+  expect(waitingReasons(undo, { ...broken, commit: '786cce9' })).toContain(
+    'a person decides on a revert',
+  );
 });
 
 test('one failed check fails them all and one running check keeps them running', () => {
@@ -87,12 +129,12 @@ test('all-checks has to pass in its latest run, including one that has not start
   };
   const queued = { conclusion: null, name: 'all-checks', startedAt: null, status: 'QUEUED' };
   const waiting = ['a check failed or still runs', 'all-checks did not pass'];
-  expect(waitingReasons({ ...ready, contexts: [passed, queued] })).toEqual(waiting);
-  expect(waitingReasons({ ...ready, contexts: [queued, passed] })).toEqual(waiting);
+  expect(waitingReasons({ ...ready, contexts: [passed, queued] }, working)).toEqual(waiting);
+  expect(waitingReasons({ ...ready, contexts: [queued, passed] }, working)).toEqual(waiting);
   const failed = { ...passed, conclusion: 'FAILURE', startedAt: '2026-12-18T11:00:00Z' };
-  expect(waitingReasons({ ...ready, contexts: [passed, failed] })).toEqual(waiting);
-  expect(waitingReasons({ ...ready, contexts: [failed, passed] })).toEqual(waiting);
+  expect(waitingReasons({ ...ready, contexts: [passed, failed] }, working)).toEqual(waiting);
+  expect(waitingReasons({ ...ready, contexts: [failed, passed] }, working)).toEqual(waiting);
   const earlier = { ...failed, startedAt: '2026-12-18T09:00:00Z' };
-  expect(waitingReasons({ ...ready, contexts: [earlier, passed] })).toEqual([]);
-  expect(waitingReasons({ ...ready, contexts: [passed, earlier] })).toEqual([]);
+  expect(waitingReasons({ ...ready, contexts: [earlier, passed] }, working)).toEqual([]);
+  expect(waitingReasons({ ...ready, contexts: [passed, earlier] }, working)).toEqual([]);
 });

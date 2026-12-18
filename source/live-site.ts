@@ -51,6 +51,10 @@ export function checkoutProblems(answer: LiveAnswer, now: Date): ReadonlyArray<L
   ];
 }
 
+export function hasSiteProblem(problems: ReadonlyArray<LiveProblem>): boolean {
+  return problems.some(({ kind }) => kind === LiveProblemKind.SITE);
+}
+
 export function pageProblems(page: LivePage, answer: LiveAnswer): ReadonlyArray<LiveProblem> {
   const kind = LiveProblemKind.SITE;
   if (answer.status !== SUCCESS_STATUS_NUMBER) {

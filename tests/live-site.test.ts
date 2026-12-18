@@ -4,6 +4,7 @@ import {
   LiveProblemKind,
   checkoutPriceInCents,
   checkoutProblems,
+  hasSiteProblem,
   livePages,
   liveProblems,
   pageProblems,
@@ -76,4 +77,12 @@ test('the watch opens every page and the checkout, and lists what is wrong', asy
   expect(addresses).toContain(CHECKOUT_URL);
   expect(problems).toHaveLength(livePages.length + 1);
   expect(problemList(problems)).toContain('- / answers 404\n- The checkout page answers 404');
+});
+
+test('a wrong checkout is not a broken site', () => {
+  const checkoutProblem = { kind: LiveProblemKind.CHECKOUT, text: 'The checkout page answers 404' };
+  expect(hasSiteProblem([checkoutProblem])).toBe(false);
+  expect(
+    hasSiteProblem([checkoutProblem, { kind: LiveProblemKind.SITE, text: '/ answers 404' }]),
+  ).toBe(true);
 });
