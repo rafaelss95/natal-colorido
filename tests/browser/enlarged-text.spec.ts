@@ -47,6 +47,11 @@ test('the menu and the price stay on the screen with letters twice as large', as
   await expect(header.getByRole('button', { name: copy.text.menuButtonLabel })).toBeInViewport({
     ratio: 1,
   });
+  await header.getByRole('button', { name: copy.text.menuButtonLabel }).click();
+  const menuBox = await page.locator('[data-part="mobile-menu"]').boundingBox();
+  const headerBox = await header.boundingBox();
+  expect(menuBox?.y).toBe(headerBox?.height);
+  await page.keyboard.press('Escape');
   await expect(bar).toBeInViewport({ ratio: 1 });
   const hasRoom = await bar.evaluate(({ clientWidth, scrollWidth }) => scrollWidth <= clientWidth);
   expect(hasRoom, 'the price fits the bar').toBe(true);
