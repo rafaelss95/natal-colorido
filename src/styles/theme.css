@@ -48,7 +48,6 @@
   --cranberry-dark: #8f2331;
   --cranberry-ink: #ff98a5;
   --device-frame: #5f6b66;
-  --game-point-ink: var(--gold);
   --gold: #ffd477;
   --gold-ink: #e8b54d;
   --hero-glow: #4967ab66;
@@ -89,7 +88,6 @@
   --cranberry-dark: #922431;
   --cranberry-ink: #b3313e;
   --device-frame: #2d3540;
-  --game-point-ink: var(--gold-ink);
   --gold: #e8b54d;
   --gold-ink: #8a6417;
   --hero-glow: transparent;
