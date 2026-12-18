@@ -71,6 +71,8 @@ The Cloudflare Web Analytics beacon is added only when Workers Builds builds `ma
 
 The Check the live site workflow runs after every deploy and 7 minutes past every hour, so the run of 0:07 comes right after the day the offer ends. It opens the pages and files in `source/live-site.ts` and compares the price on the checkout page with the one the site shows on that day. `npm run check:live-site` does the same on any machine.
 
+On GitHub every run first waits for the deploy of the last commit to end, so a run that starts in the middle of a deploy does not judge the old version.
+
 A problem that lasts three attempts opens an issue assigned to the repository owner, and the issue closes itself once everything is right.
 
 After a merge the workflow first opens the pages while the old version is still up, and again once the deploy ends. When they worked before and break after, and no other merge came since, it also opens a pull request that undoes that merge.
