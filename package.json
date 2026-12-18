@@ -74,6 +74,7 @@
     "check:generated": "tsx scripts/check-generated.ts --check",
     "check:lighthouse": "tsx scripts/check-lighthouse.ts",
     "check:line-endings": "tsx scripts/check-line-endings.ts",
+    "check:live-site": "tsx scripts/check-live-site.ts",
     "check:secrets": "gitleaks git --no-banner --redact --verbose",
     "check:sorted": "tsx scripts/check-sorted.ts",
     "check:source": "tsx scripts/check-source-rules.ts",
@@ -91,7 +92,8 @@
     "test:browser:repeat": "playwright test --only-changed=origin/main --pass-with-no-tests --repeat-each=3",
     "test:browser:update": "playwright test --update-snapshots",
     "typecheck": "astro check --minimumFailingSeverity hint && tsc --noEmit",
-    "update:pull-requests": "tsx scripts/update-pull-requests.ts"
+    "update:pull-requests": "tsx scripts/update-pull-requests.ts",
+    "watch:live-site": "tsx scripts/check-live-site.ts --report"
   },
   "type": "module",
   "version": "0.1.0"
