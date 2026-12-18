@@ -1,7 +1,15 @@
 import { execFileSync } from 'node:child_process';
-import type { CheckContext, CheckState, PullRequest } from '#source/merge-readiness';
+import type { CheckContext, PullRequest } from '#source/merge-readiness';
+import { problemsNow } from '#source/live-request';
+import { hasSiteProblem } from '#source/live-site';
 import { mergeMessage } from '#source/merge-message';
-import { checkState, hasHiddenPage, requiredRun, waitingReasons } from '#source/merge-readiness';
+import {
+  CheckState,
+  checkState,
+  hasHiddenPage,
+  requiredRun,
+  waitingReasons,
+} from '#source/merge-readiness';
 
 const OPEN_PULL_REQUESTS_QUERY = `query($name: String!, $owner: String!) {
   repository(name: $name, owner: $owner) {
@@ -82,10 +90,12 @@ const pullRequestsText = gh([
   `--raw-field=owner=${owner}`,
   `--raw-field=query=${OPEN_PULL_REQUESTS_QUERY}`,
 ]);
+const liveSiteState = mainState('Check the live site');
 const mainBranch = {
   ciState: mainState('CI'),
   commit: mainCommit,
-  liveSiteState: mainState('Check the live site'),
+  isSiteBroken: liveSiteState === CheckState.FAILED && hasSiteProblem(await problemsNow()),
+  liveSiteState,
 };
 const candidates = (JSON.parse(pullRequestsText) as ReadonlyArray<ListedPullRequest>).map(
   (listed) => {

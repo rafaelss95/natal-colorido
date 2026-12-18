@@ -12,6 +12,7 @@ import { undoBranchName } from '#source/undo-branch';
 const working: MainBranch = {
   ciState: CheckState.PASSED,
   commit: '4ddc354',
+  isSiteBroken: false,
   liveSiteState: CheckState.PASSED,
 };
 const ready: PullRequest = {
@@ -82,16 +83,19 @@ test('a pull request waits while main is broken or still runs', () => {
   ]);
 });
 
-test('the undo of the last merge is ready only while the live site fails', () => {
-  const broken = { ...working, ciState: CheckState.FAILED, liveSiteState: CheckState.FAILED };
+test('the undo of the last merge is ready only while the live site is broken', () => {
+  const broken = {
+    ...working,
+    ciState: CheckState.FAILED,
+    isSiteBroken: true,
+    liveSiteState: CheckState.FAILED,
+  };
   expect(waitingReasons(undo, broken)).toEqual([]);
   expect(waitingReasons({ ...undo, openThreadCount: 1 }, broken)).toEqual([]);
   expect(waitingReasons({ ...undo, contexts: [] }, broken)).toEqual(['all-checks did not pass']);
-  for (const liveSiteState of [CheckState.PASSED, CheckState.RUNNING]) {
-    expect(waitingReasons(undo, { ...broken, liveSiteState })).toEqual([
-      'the live site did not fail, so there is nothing to undo',
-    ]);
-  }
+  expect(waitingReasons(undo, { ...broken, isSiteBroken: false })).toEqual([
+    'the live site works, so there is nothing to undo',
+  ]);
   expect(waitingReasons(undo, { ...broken, commit: '786cce9' })).toContain(
     'a person decides on a revert',
   );

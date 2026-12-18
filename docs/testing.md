@@ -158,7 +158,7 @@ The Merge pull requests workflow merges the oldest pull request that is ready, s
 
 It merges one at a time and only while CI and Check the live site passed for the current commit of `main`. A missing run counts as still running, so a broken `main` stops the line. Convert a pull request to a draft to hold it.
 
-The pull request that Check the live site opens to undo the last merge is the exception, since it exists to fix a broken `main`. It merges only while the last check of the live site failed for the current commit of `main`. It needs every check to pass like the others, and it does not wait for review comments, since it only brings back a version that was already live.
+The pull request that Check the live site opens to undo the last merge is the exception, since it exists to fix a broken `main`. It merges only when the last check of the live site failed for the current commit of `main` and the pages are still broken when the workflow opens them again, right before the merge. It needs every check to pass like the others, and it does not wait for review comments, since it only brings back a version that was already live.
 
 The workflow always runs the script of `main`, so a branch cannot change the code that holds the token.
 

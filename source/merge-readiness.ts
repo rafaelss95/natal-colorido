@@ -42,7 +42,7 @@ export function requiredRun(runs: ReadonlyArray<CheckContext>, workflowName: str
 
 export function waitingReasons(
   pullRequest: PullRequest,
-  { ciState, commit, liveSiteState }: MainBranch,
+  { ciState, commit, isSiteBroken, liveSiteState }: MainBranch,
 ): ReadonlyArray<string> {
   const {
     contexts,
@@ -70,8 +70,8 @@ export function waitingReasons(
       text: 'a person decides on a revert',
     },
     {
-      isWaiting: isUndo && liveSiteState !== CheckState.FAILED,
-      text: 'the live site did not fail, so there is nothing to undo',
+      isWaiting: isUndo && !isSiteBroken,
+      text: 'the live site works, so there is nothing to undo',
     },
     {
       isWaiting: !isUndo && ciState !== CheckState.PASSED,
@@ -123,7 +123,12 @@ export type CheckContext = {
   status?: string;
 };
 
-export type MainBranch = { ciState: CheckState; commit: string; liveSiteState: CheckState };
+export type MainBranch = {
+  ciState: CheckState;
+  commit: string;
+  isSiteBroken: boolean;
+  liveSiteState: CheckState;
+};
 
 export type PullRequest = {
   contexts: ReadonlyArray<CheckContext>;
