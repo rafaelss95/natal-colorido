@@ -16,7 +16,11 @@ Do not use an em dash in prose. Do not use a semicolon in prose. Do not use bold
 
 `source/copy.ts` exports `copy`, and visible text lives in `copy.text` under English keys. A script reads `copy.text` instead of writing literal text.
 
-A text that needs a value is a function exported by `source/copy.ts` that takes the value as a typed parameter, such as `coverLead(drawingCount)`. A function that takes a count writes it with `countedText` or `countForm` from `source/counted-text.ts`, so the noun and every word that agrees with it take the singular for one, as in `countedText(drawingCount, 'desenho', 'desenhos')`. A function whose count can be zero returns its own text for zero, such as `if (drawingCount === 0) { return 'Nenhum desenho pintado'; }`, so the empty case reads as a sentence and not as a number.
+A text that needs a value is a function exported by `source/copy.ts` that takes the value as a typed parameter, such as `coverLead(drawingCount)`.
+
+A function that takes a count writes it with `countedText` or `countForm` from `source/counted-text.ts`, so the noun and every word that agrees with it take the singular for one, as in `countedText(drawingCount, 'desenho', 'desenhos')`.
+
+A function whose count can be zero returns its own text for zero, such as `if (drawingCount === 0) { return 'Nenhum desenho pintado'; }`, so the empty case reads as a sentence and not as a number.
 
 An icon is an SVG component.
 
@@ -52,7 +56,11 @@ A disabled control uses `cursor: not-allowed`. A disabled `input`, `select`, or 
 
 ## Components
 
-A component takes props that name the choice, such as `width={ButtonWidth.FULL}`, and sets its own classes from them. It maps each enum member to its class by name, as in `const widthClasses = { [ButtonWidth.FULL]: 'buy-width-full' } satisfies Record<ButtonWidth, string>`, so a search for the class finds where it is set and a new member fails the type check until it has a class. A member that keeps the base look maps to `null`, so the page carries no class without a style.
+A component takes props that name the choice, such as `width={ButtonWidth.FULL}`, and sets its own classes from them.
+
+It maps each enum member to its class by name, as in `const widthClasses = { [ButtonWidth.FULL]: 'buy-width-full' } satisfies Record<ButtonWidth, string>`, so a search for the class finds where it is set and a new member fails the type check until it has a class.
+
+A member that keeps the base look maps to `null`, so the page carries no class without a style.
 
 A prop that picks a look is an enum, so two choices can never contradict each other. `variant` picks the whole look, and a prop that picks one part of it takes the name of that part: `shape`, `size`, `tone`, or `width`. A member says how the component looks, such as `LARGE` or `ON_DARK`, and never where it appears.
 
@@ -60,7 +68,11 @@ A boolean prop only turns a state on or off, such as `isOpen`. A parent that nee
 
 A primary button comes after the secondary one: on the right when they sit side by side, and below when they stack on a phone. The markup keeps that order and the style sheet never reverses it, so the order a screen reader and the Tab key follow is the order the eye sees.
 
-Repeated UI has one component, and a page or section uses it instead of styling its own copy. An icon beside a text is a `TextWithIcon`, so the icon always ends on the line of the text. The drawing of such an icon ends 2 units above the bottom of its 24 unit box. An image or a drawing that covers its parent carries `fill-parent`. A button or a link that shows only an icon is an `IconButton`, so it always has a tooltip and the same hover and press as the others.
+Repeated UI has one component, and a page or section uses it instead of styling its own copy.
+
+- A button or a link that shows only an icon is an `IconButton`, so it always has a tooltip and the same hover and press as the others
+- An icon beside a text is a `TextWithIcon`, so the icon always ends on the line of the text. The drawing of such an icon ends 2 units above the bottom of its 24 unit box
+- An image or a drawing that covers its parent carries `fill-parent`
 
 A component keeps its own rules in its `<style>` block and imports its own behavior from `src/scripts` in a `<script>` block. Each script handles one feature. An element made at runtime is cloned from a `<template>` in the component, so the scoped styles reach it.
 
@@ -96,17 +108,33 @@ Define breakpoints with `@custom-media` in `breakpoints.css`. Pair a breakpoint 
 
 Choose animation behavior by interaction. When the styles animate or transition, the motion sits inside `prefers-reduced-motion: no-preference`, and any gentler version sits inside `prefers-reduced-motion: reduce`. A change of color and a fade need no guard. An animation that only changes the opacity has a name that starts with `fade-`.
 
-Hover motion comes from the shared classes in `animations.css`, and a component does not write its own. A card, any surface that groups content, carries `hover-lift`, so on hover it rises 0.375rem and gains a soft shadow over 0.25s. The card sets its resting shadow in `--card-shadow` and leaves `box-shadow` to `hover-lift`. A note that hangs from a clothespin carries `hover-swing` instead: it sways from the top, so the clothespin stays on the cord.
+Hover motion comes from the shared classes in `animations.css`, and a component does not write its own.
 
-A photo, drawing, cover, or video inside a card carries `hover-zoom` and scales to 1.04 inside a frame that clips it while the card is hovered. A slide that thumbnails switch, such as the book viewer of the offer, stays still, so a pointer on a thumbnail moves only that thumbnail. An icon that marks a card or a row carries `hover-tilt` and tilts while the `hover-group` around it is hovered. A surface inside a card moves with its card and does not lift on its own.
+A card, any surface that groups content, carries `hover-lift`, so on hover it rises 0.375rem and gains a soft shadow over 0.25s. The card sets its resting shadow in `--card-shadow` and leaves `box-shadow` to `hover-lift`.
 
-Buttons, links, tabs, and thumbnails are controls, not cards. They keep their own hover color and the press spring, and one that rises on hover and sinks when pressed carries `hover-press`. It sets `--hover-rise` when it needs another height, as the bar fixed to the bottom of the phone does to stay in place. A thumbnail or a color that shows which one is selected carries `hover-raise`, which rises without sinking and leaves the selected one alone. An arrow inside a button carries `hover-nudge` and moves forward while its `hover-group` is hovered. The motion runs only where `hover: hover` matches. With reduced motion nothing moves, and a hovered card only gains its shadow.
+A note that hangs from a clothespin carries `hover-swing` instead: it sways from the top, so the clothespin stays on the cord.
+
+A photo, drawing, cover, or video inside a card carries `hover-zoom` and scales to 1.04 inside a frame that clips it while the card is hovered.
+
+A slide that thumbnails switch, such as the book viewer of the offer, stays still, so a pointer on a thumbnail moves only that thumbnail.
+
+An icon that marks a card or a row carries `hover-tilt` and tilts while the `hover-group` around it is hovered. A surface inside a card moves with its card and does not lift on its own.
+
+Buttons, links, tabs, and thumbnails are controls, not cards. They keep their own hover color and the press spring.
+
+- A control that rises on hover and sinks when pressed carries `hover-press`. It sets `--hover-rise` when it needs another height, as the bar fixed to the bottom of the phone does to stay in place
+- A thumbnail or a color that shows which one is selected carries `hover-raise`, which rises without sinking and leaves the selected one alone
+- An arrow inside a button carries `hover-nudge` and moves forward while its `hover-group` is hovered
+
+The motion runs only where `hover: hover` matches. With reduced motion nothing moves, and a hovered card only gains its shadow.
 
 Give `:hover` a `(hover: none)` fallback, because a tap leaves touch screens in the hover state.
 
 A component that follows the state of an element outside it reads an inherited custom property that the state sets, as the pages of the preview gallery read `--color-page-opacity` from its mode and the shine of the buy button reads `--reveal-play-state` from `[data-visible]`. A parent that needs another look of a component gives it a prop.
 
-Cards placed side by side line up at the top and at the bottom. When one side holds a single card and the other a stack, the stack as a whole matches it. A heading that opens only one of the sides is part of its stack. Let the shorter card stretch and center its content instead of leaving a gap. A decorative card that floats out of line on purpose sits inside an `aria-hidden` element.
+Cards placed side by side line up at the top and at the bottom. When one side holds a single card and the other a stack, the stack as a whole matches it. A heading that opens only one of the sides is part of its stack.
+
+Let the shorter card stretch and center its content instead of leaving a gap. A decorative card that floats out of line on purpose sits inside an `aria-hidden` element.
 
 ## Files
 

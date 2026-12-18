@@ -40,9 +40,15 @@ The header links to the sections a visitor looks for: the drawings, the bonus, t
 
 ## Words
 
-The site counts the book in drawings, not in pages, since the PDF also holds the Advent calendar and the certificate. What the child does uses the verb pintar, as in pinte and pintado. The verb colorir appears only in the product category, livro de colorir, which is the term people search for. The word colorido is the brand name and also names the colored version of the samples.
+The site counts the book in drawings, not in pages, since the PDF also holds the Advent calendar and the certificate. What the child does uses the verb pintar, as in pinte and pintado.
 
-The product has one name for each job. Where the page sells it, in the buy buttons, the offer, and the price, it is the livro digital, which says what it is and that nothing comes by mail. Where the copy talks about the file, as in getting it by e-mail, downloading, printing, or opening it in an app, it is the PDF. Livro alone names it once the context already says it is digital, and in the category livro de colorir. The copy does not call it produto digital or e-book.
+The verb colorir appears only in the product category, livro de colorir, which is the term people search for. The word colorido is the brand name and also names the colored version of the samples.
+
+The product has one name for each job, and the copy does not call it produto digital or e-book.
+
+- Livro alone names it once the context already says it is digital, and in the category livro de colorir
+- Livro digital names it where the page sells it, in the buy buttons, the offer, and the price. It says what it is and that nothing comes by mail
+- PDF names it where the copy talks about the file, as in getting it by e-mail, downloading, printing, or opening it in an app
 
 The words comprar, compra, pagar, and pagamento stay out of the sales copy, which speaks of the book and of what the child does. They stay where the visitor asks about them or the law needs them: the price question and the privacy page. The price itself always shows.
 
@@ -84,7 +90,9 @@ The case against the screen is against the endless video, never against the phon
 
 ## Game
 
-The game page lives at the address in `GAME_PATH` in `source/game-drawings.ts`. In production nothing on the site links to it, and only the numbered PDF prints it. Builds outside production, such as the previews, add a Jogo link to the store footer so the game is easy to reach while testing. The code in the address is random and stays fixed, since buyers keep the PDF.
+The game page lives at the address in `GAME_PATH` in `source/game-drawings.ts`. In production nothing on the site links to it, and only the numbered PDF prints it. Builds outside production, such as the previews, add a Jogo link to the store footer so the game is easy to reach while testing.
+
+The code in the address is random and stays fixed, since buyers keep the PDF.
 
 The game is for whoever has the book. So no page offers to share it, and the game page does not offer the numbered PDF, which comes with the book.
 
