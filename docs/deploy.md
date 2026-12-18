@@ -40,4 +40,4 @@ The Check the live site workflow runs after every deploy, at 8:07 in the morning
 
 A problem that lasts three attempts opens an issue assigned to the repository owner, and the issue closes itself once everything is right.
 
-When a page of the site breaks right after a merge, and the watch had passed before it, the workflow also opens a pull request that undoes that merge. It never undoes a merge because of the checkout, since the price there is changed by hand. When it cannot push the branch, such as for a change to a workflow, an issue asks for the undo.
+After a merge the workflow first opens the pages while the old version is still up, and again once the deploy ends. When they worked before and break after, and no other merge came since, it also opens a pull request that undoes that merge. It never undoes a merge because of the checkout, since the price there is changed by hand. When it cannot push the branch, such as for a change to a workflow, an issue asks for the undo.

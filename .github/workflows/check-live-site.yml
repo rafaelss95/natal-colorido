@@ -15,7 +15,6 @@ jobs:
   live-site:
     runs-on: ubuntu-24.04
     permissions:
-      actions: read
       checks: read
       contents: write
       issues: write

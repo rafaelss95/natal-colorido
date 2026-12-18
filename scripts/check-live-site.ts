@@ -1,5 +1,11 @@
 import type { LiveAnswer, LiveProblem } from '#source/live-site';
-import { closeLiveIssue, openLiveIssue, undoLastMerge, waitForDeploy } from '#source/live-report';
+import {
+  closeLiveIssue,
+  isDeployed,
+  openLiveIssue,
+  undoLastMerge,
+  waitForDeploy,
+} from '#source/live-report';
 import { LiveProblemKind, liveProblems, problemList } from '#source/live-site';
 import { runCommand } from '#source/shell';
 import { siteAddress } from '#source/site-address';
@@ -24,8 +30,16 @@ async function answerOf(address: string): Promise<LiveAnswer> {
   }
 }
 
+function hasSiteProblem(problems: ReadonlyArray<LiveProblem>): boolean {
+  return problems.some(({ kind }) => kind === LiveProblemKind.SITE);
+}
+
+function problemsNow(): Promise<ReadonlyArray<LiveProblem>> {
+  return liveProblems(answerOf, productionUrl(siteAddress), new Date());
+}
+
 async function lastingProblems(attemptNumber = 1): Promise<ReadonlyArray<LiveProblem>> {
-  const problems = await liveProblems(answerOf, productionUrl(siteAddress), new Date());
+  const problems = await problemsNow();
   if (problems.length === 0 || attemptNumber === MAXIMUM_ATTEMPT_COUNT) {
     return problems;
   }
@@ -33,11 +47,12 @@ async function lastingProblems(attemptNumber = 1): Promise<ReadonlyArray<LivePro
   return lastingProblems(attemptNumber + 1);
 }
 
+const isWorkingBeforeDeploy =
+  isAfterMerge && !isDeployed(root) && !hasSiteProblem(await problemsNow());
 if (isAfterMerge) {
   waitForDeploy(root);
 }
 const problems = await lastingProblems();
-const isSiteBroken = problems.some(({ kind }) => kind === LiveProblemKind.SITE);
 for (const { text } of problems) {
   process.stdout.write(`${text}\n`);
 }
@@ -46,7 +61,7 @@ if (isReporting && problems.length === 0) {
 } else if (isReporting) {
   openLiveIssue(root, problemList(problems));
 }
-if (isAfterMerge && isSiteBroken) {
+if (isWorkingBeforeDeploy && hasSiteProblem(problems)) {
   undoLastMerge(root, problemList(problems));
 }
 process.exitCode = problems.length === 0 ? 0 : 1;

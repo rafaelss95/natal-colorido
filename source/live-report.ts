@@ -4,7 +4,6 @@ const DEPLOY_CHECK_PREFIX = 'Workers Builds';
 const ISSUE_TITLE = 'The live site needs attention';
 const MAXIMUM_ATTEMPT_COUNT = 60;
 const PAUSE_IN_SECONDS = 10;
-const WORKFLOW_FILE_NAME = 'check-live-site.yml';
 
 export function closeLiveIssue(root: string): void {
   for (const number of liveIssueNumbers(root)) {
@@ -21,20 +20,33 @@ export function openLiveIssue(root: string, body: string): void {
   gh(root, ['issue', 'edit', number, '--body', body]);
 }
 
+export function isDeployed(root: string): boolean {
+  const filter = `.check_runs[] | select(.name | startswith("${DEPLOY_CHECK_PREFIX}")) | .status`;
+  const address = `repos/{owner}/{repo}/commits/${lastCommit(root)}/check-runs`;
+  const parameters = ['api', address, '--jq', filter];
+  return commandText({ parameters, program: 'gh', root }) === 'completed';
+}
+
 export function undoLastMerge(root: string, body: string): void {
-  if (!wasLastCheckSuccessful(root)) {
-    process.stdout.write('the site was already broken before this merge\n');
-    return;
-  }
   const commit = lastCommit(root);
   const branch = `revert/${commit}`;
+  const isOpen = isGitSuccessful(root, ['ls-remote', '--exit-code', 'origin', branch]);
+  const [mainReference = ''] = commandLines({
+    parameters: ['ls-remote', 'origin', 'refs/heads/main'],
+    program: 'git',
+    root,
+  });
+  if (isOpen || !mainReference.startsWith(commit)) {
+    process.stdout.write('the undo is already open, or main moved on\n');
+    return;
+  }
   const subject = commandText({ parameters: ['log', '-1', '--format=%s'], program: 'git', root });
   const title = `revert: ${subject}`;
   runCommand({ parameters: ['switch', '--create', branch], program: 'git', root });
   runCommand({ parameters: ['revert', '--no-commit', 'HEAD'], program: 'git', root });
   runCommand({ parameters: ['commit', '--message', title], program: 'git', root });
   const hasOpened =
-    isCommandSuccessful({ parameters: ['push', 'origin', branch], program: 'git', root }) &&
+    isGitSuccessful(root, ['push', 'origin', branch]) &&
     isCommandSuccessful({
       parameters: ['pr', 'create', '--base=main', `--body=${body}`, `--title=${title}`],
       program: 'gh',
@@ -42,22 +54,13 @@ export function undoLastMerge(root: string, body: string): void {
     });
   if (!hasOpened) {
     openIssue(root, 'Undo the last merge by hand', `${commit} broke the site.\n\n${body}`);
+    return;
   }
+  startChecks(root, branch);
 }
 
 export function waitForDeploy(root: string, attemptNumber = 1): void {
-  const filter = `.check_runs[] | select(.name | startswith("${DEPLOY_CHECK_PREFIX}")) | .status`;
-  const status = commandText({
-    parameters: [
-      'api',
-      `repos/{owner}/{repo}/commits/${lastCommit(root)}/check-runs`,
-      '--jq',
-      filter,
-    ],
-    program: 'gh',
-    root,
-  });
-  if (status === 'completed') {
+  if (isDeployed(root)) {
     return;
   } else if (attemptNumber === MAXIMUM_ATTEMPT_COUNT) {
     throw new Error('The deploy did not finish in 10 minutes');
@@ -68,6 +71,10 @@ export function waitForDeploy(root: string, attemptNumber = 1): void {
 
 function gh(root: string, parameters: ReadonlyArray<string>): void {
   runCommand({ parameters, program: 'gh', root });
+}
+
+function isGitSuccessful(root: string, parameters: ReadonlyArray<string>): boolean {
+  return isCommandSuccessful({ parameters, program: 'git', root });
 }
 
 function lastCommit(root: string): string {
@@ -88,20 +95,12 @@ function openIssue(root: string, title: string, body: string): void {
   gh(root, ['issue', 'create', `--assignee=${owner}`, `--body=${body}`, `--title=${title}`]);
 }
 
-function wasLastCheckSuccessful(root: string): boolean {
-  const conclusion = commandText({
-    parameters: [
-      'run',
-      'list',
-      '--branch=main',
-      '--jq=.[0].conclusion',
-      '--json=conclusion',
-      '--limit=1',
-      '--status=completed',
-      `--workflow=${WORKFLOW_FILE_NAME}`,
-    ],
-    program: 'gh',
+function startChecks(root: string, branch: string): void {
+  const message = 'ci: start the checks of the undo';
+  runCommand({
+    parameters: ['commit', '--allow-empty', '--message', message],
+    program: 'git',
     root,
   });
-  return conclusion === 'success';
+  runCommand({ parameters: ['push', 'origin', branch], program: 'git', root });
 }
