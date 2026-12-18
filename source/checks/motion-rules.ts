@@ -13,7 +13,7 @@ const movementPattern =
 const movementProperties = new Set<string>(['rotate', 'scale', 'transform', 'translate']);
 const pointerStatePattern = /:(?:active|hover)\b/u;
 const timingPattern =
-  /^(?:[-+]?[\d.]|allow-discrete$|cubic-bezier\(|ease|linear|normal$|step|var\(--(?:delay|duration|ease|reveal-delay))/iu;
+  /\(|^(?:[-+]?[\d.]|(?:allow-discrete|ease|ease-in|ease-in-out|ease-out|linear|normal|step-end|step-start)$)/iu;
 const transitionPropertyPattern = /^transition(?:-property)?$/u;
 
 export function motionProblems(filePath: string, style: string): ReadonlyArray<string> {

@@ -106,6 +106,13 @@ test('a query that can match without no-preference is not a guard', () => {
   }
 });
 
+test('a time written as a function does not hide the property after it', () => {
+  for (const time of ['calc(2 * 1s)', 'var(--entry-delay)']) {
+    const style = `.card { transition: ${time} transform; }\n`;
+    expect(motionProblems(SHEET_PATH, style)).toHaveLength(1);
+  }
+});
+
 test('an animation with a fill mode of none still moves', () => {
   expect(motionProblems(SHEET_PATH, '.card { animation: 1s none fall; }\n')).toHaveLength(1);
 });
