@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy';
 import {
   SETTLED_VISIT_IN_MILLISECONDS,
+  exitOfferTitle,
   leaveThroughTop,
   openPage,
 } from '#tests/browser/exit-offer-steps';
@@ -12,5 +12,5 @@ test('a phone visitor never sees the exit offer', async ({ page }) => {
   await openPage(page);
   await page.clock.fastForward(SETTLED_VISIT_IN_MILLISECONDS);
   await leaveThroughTop(page);
-  await expect(page.getByRole('dialog', { name: copy.text.exitOfferTitle })).toBeHidden();
+  await expect(page.getByRole('dialog', { name: exitOfferTitle })).toBeHidden();
 });

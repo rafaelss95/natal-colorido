@@ -5,14 +5,14 @@ import BuyButton from '#components/BuyButton.astro';
 import CloseButton from '#components/CloseButton.astro';
 import Dialog from '#components/Dialog.astro';
 import OfferCountdown from '#components/OfferCountdown.astro';
+import PhaseText from '#components/PhaseText.astro';
 import { ART_IMAGE_QUALITY_PERCENT, exitPhotoSizing } from '#source/art-image';
 import { BuyButtonVariant } from '#source/buy-button-variant';
 import { CheckoutLocation } from '#source/checkout-location';
-import { copy, exitOfferText } from '#source/copy';
+import { copy } from '#source/copy';
 import { DialogSize } from '#source/dialog-size';
-import { gameDrawings } from '#source/game-drawings';
+import { phaseTexts } from '#source/price-texts';
 
-const text = exitOfferText(gameDrawings.length);
 const checkoutLocation = CheckoutLocation.EXIT_OFFER;
 ---
 <Dialog
@@ -37,9 +37,11 @@ const checkoutLocation = CheckoutLocation.EXIT_OFFER;
         <div class="exit-offer-text">
           <p class="exit-offer-eyebrow">{copy.text.exitOfferEyebrow}</p>
           <h2 class="exit-offer-title" id="exit-offer-title">
-            {copy.text.exitOfferTitle}
+            <PhaseText texts={phaseTexts.exitOfferTitle} />
           </h2>
-          <p class="exit-offer-description">{text}</p>
+          <p class="exit-offer-description">
+            <PhaseText texts={phaseTexts.exitOfferText} />
+          </p>
         </div>
         <OfferCountdown />
       </div>

@@ -71,6 +71,7 @@ The case against the screen is against the endless video, never against the phon
 - Only after five seconds on the page, when the mouse leaves through the top
 - Once per visitor, and never after a click on buy
 - It shows a photo of a family painting a page of the book on its whole side, the countdown, one buy bar with the price attached to the foot of its text side, and a close button in the top corner. Escape or a click outside also closes it
+- During the offer its text says what waiting costs: the price doubles on December 25. After the offer it speaks of the delivery by email and the number of drawings
 - Typing `oferta` anywhere on the store page opens it at once, even in production, without marking it as seen, so the owner can check it. Outside production the footer also has a button that opens it
 
 ### Quality

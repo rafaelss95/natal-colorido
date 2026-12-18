@@ -577,6 +577,14 @@ export function discountPercent(percent: number): string {
   return `${String(percent)}%`;
 }
 
+export function exitOfferPriceText(drawingCount: number, priceRise: string): string {
+  return `${countForm(drawingCount, 'É o mesmo', 'São os mesmos')} ${countedText(drawingCount, 'desenho', 'desenhos')}, só que ${priceRise} mais ${countForm(drawingCount, 'caro', 'caros')}. Compre agora e receba no seu e-mail em alguns instantes.`;
+}
+
+export function exitOfferPriceTitle(regularPriceDayNumber: number): string {
+  return `No dia ${groupedNumber(regularPriceDayNumber)}, você paga o dobro`;
+}
+
 export function exitOfferText(drawingCount: number): string {
   return `O livro chega no seu e-mail em alguns instantes. Imprima hoje, junte todo mundo na mesa e ${countForm(drawingCount, 'pinte o', 'escolha o primeiro dos')} ${countedText(drawingCount, 'desenho', 'desenhos')}.`;
 }
