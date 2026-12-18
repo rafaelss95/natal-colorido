@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import type { CheckContext, PullRequest } from '#source/merge-readiness';
-import { problemsNow } from '#source/live-request';
+import { lastingProblems } from '#source/live-request';
 import { hasSiteProblem } from '#source/live-site';
 import { mergeMessage } from '#source/merge-message';
 import {
@@ -94,7 +94,8 @@ const liveSiteState = mainState('Check the live site');
 const mainBranch = {
   ciState: mainState('CI'),
   commit: mainCommit,
-  isSiteBroken: liveSiteState === CheckState.FAILED && hasSiteProblem(await problemsNow()),
+  isSiteBroken:
+    liveSiteState === CheckState.FAILED && hasSiteProblem(await lastingProblems(process.cwd())),
   liveSiteState,
 };
 const candidates = (JSON.parse(pullRequestsText) as ReadonlyArray<ListedPullRequest>).map(
