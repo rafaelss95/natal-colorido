@@ -42,8 +42,19 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
         {copy.text.cookieBannerTitle}
       </h2>
       <p class="cookie-banner-text">
-        {copy.text.cookieBannerText}{' '}
-        {hasAdPixel && <>{copy.text.cookieBannerPixelText} </>}
+        <span
+          class={
+            hasAdPixel ? 'visually-hidden-on-phone' : 'cookie-banner-message'
+          }
+        >
+          {copy.text.cookieBannerText}
+        </span>
+        {hasAdPixel && (
+          <span class="cookie-banner-pixel">
+            {' '}
+            {copy.text.cookieBannerPixelText}
+          </span>
+        )}{' '}
         {copy.text.cookiePrivacyLead}{' '}
         <TextLink href="/privacidade/">{copy.text.cookiePrivacyLink}</TextLink>
       </p>
@@ -86,9 +97,9 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 
   .cookie-banner-compact {
     @media (--phone-screen) {
-      border-radius: var(--radius-16) var(--radius-16) 0 0;
+      border-radius: var(--radius-12) var(--radius-12) 0 0;
       flex-shrink: 0;
-      padding: var(--space-6) var(--space-12);
+      padding: var(--space-4) var(--space-8);
       position: relative;
     }
 
@@ -103,6 +114,33 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     }
   }
 
+  .cookie-banner-compact .cookie-banner-actions {
+    @media (--phone-screen) {
+      flex-shrink: 0;
+      width: 11.5rem;
+    }
+  }
+
+  .cookie-banner-compact .cookie-banner-inner {
+    @media (--phone-screen) {
+      align-items: center;
+      flex-direction: row;
+    }
+
+    @media (--tablet-screen) {
+      flex-direction: column;
+    }
+  }
+
+  .cookie-banner-compact .cookie-banner-message,
+  .cookie-banner-compact .cookie-banner-pixel {
+    @media (--phone-screen) {
+      display: block;
+      max-height: calc(var(--font-size-12) * var(--line-height-snug));
+      overflow: hidden;
+    }
+  }
+
   .cookie-banner-copy {
     display: flex;
     flex-direction: column;
@@ -111,7 +149,6 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 
   .cookie-banner-inner {
     display: flex;
-    flex-direction: column;
 
     @media (--phone-screen) {
       gap: var(--space-6);
@@ -141,6 +178,10 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
         calc(var(--space-16) + env(safe-area-inset-bottom));
       position: relative;
     }
+  }
+
+  .cookie-banner-regular .cookie-banner-inner {
+    flex-direction: column;
   }
 
   .cookie-banner-text {

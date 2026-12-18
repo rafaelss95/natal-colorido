@@ -154,6 +154,11 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
       display: block;
     }
 
+    @media (--phone-screen) and (--lowest-screen) {
+      max-height: 0;
+      overflow: hidden;
+    }
+
     @media (--tablet-screen) {
       display: none;
     }
