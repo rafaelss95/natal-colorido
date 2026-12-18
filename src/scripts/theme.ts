@@ -1,3 +1,4 @@
+import { saveText } from '#scripts/browser-storage';
 import { requiredElement } from '#scripts/elements';
 
 enum Theme {
@@ -28,9 +29,7 @@ themeToggle.addEventListener('click', () => {
   const next = currentTheme() === Theme.DARK ? Theme.LIGHT : Theme.DARK;
   themeIcons.dataset.switching = '';
   applyTheme(next);
-  try {
-    localStorage.setItem(THEME_STORAGE_KEY, next);
-  } catch {
+  if (!saveText(THEME_STORAGE_KEY, next)) {
     themeToggle.dataset.themeUnsaved = '';
   }
 });
