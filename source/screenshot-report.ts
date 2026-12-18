@@ -1,24 +1,33 @@
-const SCREENSHOT_FOLDER = 'tests/browser/screenshots/';
-const PICTURE_WIDTH_IN_PIXELS = 360;
+export enum ScreenshotStatus {
+  ADDED = 'added',
+  CHANGED = 'changed',
+  REMOVED = 'removed',
+}
 
-export function screenshotReport(changes: ScreenshotChanges): string | null {
-  const { afterRef, beforeRef, paths, repository } = changes;
-  if (paths.length === 0) {
+export const SAME_LOOK_TEXT = 'No section changes its look.';
+const PICTURE_WIDTH_IN_PIXELS = 360;
+const SCREENSHOT_FOLDER = 'tests/browser/screenshots/';
+
+export function screenshotReport(report: ScreenshotReport): string | null {
+  const { afterRef, beforeRef, changes, repository } = report;
+  if (changes.length === 0) {
     return null;
   }
-  const rows = paths.map((path) => {
-    const name = screenshotName(path);
-    const cells = [
-      name,
-      picture(`${name}, before`, repository, beforeRef, path),
-      picture(`${name}, after`, repository, afterRef, path),
-    ];
-    return `| ${cells.join(' | ')} |`;
+  const rows = changes.map(({ path, status }) => {
+    const name = path
+      .replace(SCREENSHOT_FOLDER, '')
+      .replace(/\.png$/u, '')
+      .replace('/', ', ');
+    const before = picture(`${name}, before`, `${repository}/${beforeRef}/${path}`);
+    const after = picture(`${name}, after`, `${repository}/${afterRef}/${path}`);
+    const beforeCell = status === ScreenshotStatus.ADDED ? 'New' : before;
+    const afterCell = status === ScreenshotStatus.REMOVED ? 'Removed' : after;
+    return `| ${name} | ${beforeCell} | ${afterCell} |`;
   });
   return [
     '### Sections that change their look',
     '',
-    'The screenshots are already updated on this branch. A section that should look the same as on `main` does not belong here.',
+    'The screenshots are already updated on this branch. A section that should look the same as on `main` is a mistake to fix.',
     '',
     '| Section | Before | After |',
     '| ------- | ------ | ----- |',
@@ -27,21 +36,15 @@ export function screenshotReport(changes: ScreenshotChanges): string | null {
   ].join('\n');
 }
 
-function picture(label: string, repository: string, ref: string, path: string): string {
-  const address = `https://raw.githubusercontent.com/${repository}/${ref}/${path}`;
-  return `<img alt="${label}" src="${address}" width="${String(PICTURE_WIDTH_IN_PIXELS)}">`;
+function picture(label: string, address: string): string {
+  return `<img alt="${label}" src="https://raw.githubusercontent.com/${address}" width="${String(PICTURE_WIDTH_IN_PIXELS)}">`;
 }
 
-function screenshotName(path: string): string {
-  return path
-    .replace(SCREENSHOT_FOLDER, '')
-    .replace(/\.png$/u, '')
-    .replace('/', ', ');
-}
+export type ScreenshotChange = { path: string; status: ScreenshotStatus };
 
-export type ScreenshotChanges = {
+export type ScreenshotReport = {
   afterRef: string;
   beforeRef: string;
-  paths: ReadonlyArray<string>;
+  changes: ReadonlyArray<ScreenshotChange>;
   repository: string;
 };

@@ -118,7 +118,9 @@ CI runs the same steps in parallel jobs.
 - `pull-request-title` checks that the title is a Conventional Commit
 - `secrets` runs `npm run check:secrets`, which scans every commit of the Git history with gitleaks and prints each finding redacted
 
-The workflow pins the gitleaks version and checks the download against the checksums of its release. Locally, the script needs gitleaks installed, so `npm run check` leaves it out.
+`npm run install:gitleaks` pins the gitleaks version and checks the download against the checksums of its release. Locally, the scan needs gitleaks installed, so `npm run check` leaves it out.
+
+A workflow only names npm scripts. The logic lives in `scripts` and `source`, in TypeScript, where it has types, lint and tests.
 
 ### When it runs
 
@@ -126,7 +128,7 @@ CI skips a draft pull request. A workflow that listens to `pull_request` uses `o
 
 ### Updating the screenshots
 
-The Update generated files workflow runs on every pull request that touches the site, the book, or the browser tests. It brings `main` in, makes again the generated files that changed, as `docs/artwork.md` describes, and commits them and the new screenshots. The run that failed on the old screenshots is then replaced by one on the new commit.
+The Update generated files workflow runs on every pull request that changes more than Markdown. It brings `main` in, makes again the generated files that changed, as `docs/artwork.md` describes, and commits them and the new screenshots. CI fails on the old screenshots until that commit arrives and starts it again.
 
 When a section changes its look, the workflow comments on the pull request with each changed screenshot before and after. Read that comment before the merge. A section that should look the same as on `main` and shows up there is a mistake to fix, and the next push updates the comment.
 
@@ -203,7 +205,7 @@ The workflow pushes with the `GENERATED_FILES_TOKEN` secret, a fine-grained toke
 | `source/checks/test-file-rules.ts`        | A Vitest file is named after the module it tests                                                                                                                                                                                                                                                                                                                                                                               |
 | `source/checks/typescript-rules.ts`       | Types, uppercase enums, no comments, no inline style, and no literal copy                                                                                                                                                                                                                                                                                                                                                      |
 | `source/checks/value-rules.ts`            | Absent values are `null`, object types are named, and `const` declarations stay together                                                                                                                                                                                                                                                                                                                                       |
-| `source/checks/workflow-rules.ts`         | Pull request workflows skip drafts and cancel older runs, and `all-checks` waits for every job                                                                                                                                                                                                                                                                                                                                 |
+| `source/checks/workflow-rules.ts`         | Workflows carry no code, pull request ones skip drafts and cancel older runs, and `all-checks` waits for every job                                                                                                                                                                                                                                                                                                             |
 | `source/stylelint/plugins.ts`             | The project CSS checks run as Stylelint rules: breakpoints, custom property order, depth, duration tokens, font size tokens, `:global` escapes, layer tokens, letter spacing tokens, line height tokens, margins, property order, radius tokens, rule order, rule spacing, spacing tokens, unique declarations, and values                                                                                                     |
 | `tests/browser/content-security.spec.ts`  | The page runs without breaking its content security policy                                                                                                                                                                                                                                                                                                                                                                     |
 

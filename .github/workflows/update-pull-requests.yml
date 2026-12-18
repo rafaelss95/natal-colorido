@@ -14,21 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       actions: write
+      contents: read
       pull-requests: read
     steps:
-      - name: Update the pull requests that conflict with main
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version-file: .node-version
+      - run: npm ci
+      - run: npm run update:pull-requests
         env:
-          GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
-        run: |
-          for _ in $(seq 12); do
-            gh pr list --json headRefName,isCrossRepository,isDraft,mergeable > pull-requests.json
-            if ! jq --exit-status 'any(.[]; .mergeable == "UNKNOWN")' pull-requests.json > /dev/null; then
-              break
-            fi
-            sleep 10
-          done
-          jq --raw-output '.[] | select(.mergeable == "CONFLICTING" and (.isCrossRepository or .isDraft | not)) | .headRefName' pull-requests.json |
-            while read -r branch; do
-              gh workflow run update-generated-files.yml --ref "${branch}"
-            done

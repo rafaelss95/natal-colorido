@@ -103,3 +103,26 @@ test('the job that sums up the checks waits for every other job', () => {
     'ci.yml job all-checks does not wait for browser',
   ]);
 });
+
+test('a workflow calls a script instead of carrying code', () => {
+  const steps = [
+    'on:',
+    '  push:',
+    'jobs:',
+    '  check:',
+    '    steps:',
+    '      - run: npm ci',
+    `      - run: npx playwright install ${'$'}{{ matrix.isPhone && 'webkit' || 'chromium' }}`,
+    '      - run: |',
+    '          echo hello',
+    '      - name: Push',
+    '        run: git add . && git push',
+    '      - run: echo "$(date)"',
+    '',
+  ].join('\n');
+  expect(workflowProblems('watch.yml', steps)).toEqual([
+    'watch.yml:8 has code in the workflow, move it to scripts',
+    'watch.yml:11 has code in the workflow, move it to scripts',
+    'watch.yml:12 has code in the workflow, move it to scripts',
+  ]);
+});

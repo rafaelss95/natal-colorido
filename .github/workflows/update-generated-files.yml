@@ -2,44 +2,34 @@ name: Update generated files
 
 on:
   pull_request:
-    paths:
-      - book/**
-      - package-lock.json
-      - playwright.config.ts
-      - public/**
-      - scripts/**
-      - source/**
-      - src/**
-      - tests/browser/**
+    paths-ignore:
+      - '**/*.md'
     types:
       - opened
       - synchronize
       - reopened
       - ready_for_review
   workflow_dispatch:
+    inputs:
+      branch:
+        description: The branch to update
+        required: true
+
+concurrency:
+  group: generated-files-${{ inputs.branch || github.head_ref }}
+  cancel-in-progress: true
 
 env:
-  BRANCH: ${{ github.head_ref || github.ref_name }}
+  BRANCH: ${{ inputs.branch || github.head_ref }}
+  GH_TOKEN: ${{ github.token }}
+  GIT_AUTHOR_EMAIL: 41898283+github-actions[bot]@users.noreply.github.com
+  GIT_AUTHOR_NAME: github-actions[bot]
+  GIT_COMMITTER_EMAIL: 41898283+github-actions[bot]@users.noreply.github.com
+  GIT_COMMITTER_NAME: github-actions[bot]
 
 jobs:
-  author:
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ubuntu-latest
-    outputs:
-      name: ${{ steps.commit.outputs.name }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.BRANCH }}
-      - id: commit
-        run: echo "name=$(git log -1 --format=%an)" >> "${GITHUB_OUTPUT}"
-
   update:
-    if: github.ref != 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.pull_request.draft == false && needs.author.outputs.name != 'github-actions[bot]'))
-    concurrency:
-      group: generated-files-${{ github.head_ref || github.ref_name }}
-      cancel-in-progress: true
-    needs: author
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -48,79 +38,22 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          ref: ${{ env.BRANCH }}
           token: ${{ secrets.GENERATED_FILES_TOKEN || github.token }}
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-      - name: Bring main in
-        id: main
-        run: |
-          echo "has-conflict=false" >> "${GITHUB_OUTPUT}"
-          if git merge --message "chore: merge main" origin/main; then
-            exit 0
-          fi
-          git diff --name-only --diff-filter=U > "${RUNNER_TEMP}/conflicts.txt"
-          if git check-attr --stdin linguist-generated < "${RUNNER_TEMP}/conflicts.txt" | grep --invert-match ": set$"; then
-            echo "::error::These files conflict with main and need a person or an agent"
-            exit 1
-          fi
-          xargs git checkout --theirs -- < "${RUNNER_TEMP}/conflicts.txt"
-          git add --all
-          git commit --message "chore: merge main"
-          echo "has-conflict=true" >> "${GITHUB_OUTPUT}"
       - uses: actions/setup-node@v4
         with:
           cache: npm
           node-version-file: .node-version
       - run: npm ci
-      - run: npx playwright install --with-deps chromium webkit
       - run: sudo apt-get install --yes ffmpeg librsvg2-bin
         timeout-minutes: 3
-      - run: npm run generated
-      - name: Commit the generated files
-        id: generated
-        run: |
-          git add --all
-          git status --short
-          if git diff --cached --quiet -- book/delivered-files.json; then
-            echo "has-new-delivered-files=false" >> "${GITHUB_OUTPUT}"
-          else
-            echo "has-new-delivered-files=true" >> "${GITHUB_OUTPUT}"
-          fi
-          if ! git diff --cached --quiet; then
-            git commit --message "chore: make the generated files again"
-          fi
+      - id: update
+        run: npm run branch:update
       - name: Attach the files to deliver
-        if: steps.generated.outputs.has-new-delivered-files == 'true'
+        if: steps.update.outputs.has-new-delivered-files == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: delivered-files
           path: |
             book/out/*.pdf
             book/out/*.png
-      - run: npm run build
-      - run: npm run test:browser:update
-      - name: Commit the new screenshots
-        run: |
-          git add tests/browser/screenshots
-          if ! git diff --cached --quiet; then
-            git commit --message "test: update the browser screenshots"
-          fi
-      - name: Push what changed
-        env:
-          HAS_CONFLICT: ${{ steps.main.outputs.has-conflict }}
-        run: |
-          new_commit_count="$(git rev-list --count --no-merges "origin/${BRANCH}..HEAD" ^origin/main)"
-          if [ "${HAS_CONFLICT}" = "true" ] || [ "${new_commit_count}" -gt 0 ]; then
-            git push origin "HEAD:${BRANCH}"
-          fi
-      - name: Show the changed screenshots on the pull request
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          npm run --silent report:screenshots > "${RUNNER_TEMP}/report.md"
-          number="$(gh pr list --head "${BRANCH}" --json number --jq '.[0].number // empty')"
-          if [ -n "${number}" ] && [ -s "${RUNNER_TEMP}/report.md" ]; then
-            gh pr comment "${number}" --body-file "${RUNNER_TEMP}/report.md" --create-if-none --edit-last
-          fi
+      - run: npm run branch:push
