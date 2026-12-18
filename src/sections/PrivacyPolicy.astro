@@ -1,6 +1,6 @@
 ---
-import TextLink from '#components/TextLink.astro';
 import BackLink from '#components/BackLink.astro';
+import EmailLink from '#components/EmailLink.astro';
 import { copy, privacyUpdated } from '#source/copy';
 import { ebook } from '#source/ebook';
 
@@ -33,10 +33,7 @@ const topics = [
     <div class="privacy-policy-topic">
       <h2 class="privacy-policy-topic-title">{copy.text.privacyRightsTitle}</h2>
       <p class="privacy-policy-text">
-        {copy.text.privacyRightsLead}{' '}
-        <TextLink href={`mailto:${ebook.supportEmail}`}>
-          {ebook.supportEmail}
-        </TextLink>
+        {copy.text.privacyRightsLead} <EmailLink address={ebook.supportEmail} />
       </p>
     </div>
     <p class="privacy-policy-updated">{privacyUpdated(POLICY_UPDATE_DATE)}</p>

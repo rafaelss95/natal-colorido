@@ -24,3 +24,25 @@ test('the price answer states each price once', async ({ page }) => {
   const expectedAnswer = `${offerPriceText} ${faqPriceUntil(OFFER_LAST_DAY_NUMBER)} ${regularPriceText}${faqPayment(ebook.paymentMethods)}${copy.text.faqPaymentTiming}`;
   await expect(answer).toHaveText(expectedAnswer);
 });
+
+test('the e-mail address breaks only after the at sign on a narrow phone', async ({ page }) => {
+  await page.setViewportSize({ height: 640, width: 320 });
+  await page.goto('/');
+  await page.getByRole('button', { name: copy.text.faqGuaranteeQuestion }).click();
+  const answer = page.getByRole('region', { name: copy.text.faqGuaranteeQuestion });
+  const address = answer.getByRole('link', { name: ebook.supportEmail });
+  await expect(address).toBeVisible();
+  const heightsInPixels = await address.evaluate((link) =>
+    [...link.childNodes].flatMap((node) => {
+      if (node.nodeType !== Node.TEXT_NODE) {
+        return [];
+      }
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return [range.getBoundingClientRect().height];
+    }),
+  );
+  const [mailboxHeight, domainHeight] = heightsInPixels;
+  expect(domainHeight).toBeDefined();
+  expect(domainHeight).toBe(mailboxHeight);
+});

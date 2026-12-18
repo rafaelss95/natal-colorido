@@ -4,6 +4,7 @@ import { copy } from '#source/copy';
 import { pixelPreviewAddress } from '#tests/browser/pixel-preview';
 
 const DEFAULT_TEXT_IN_PERCENT = 100;
+const EDGE_DISTANCE_IN_PIXELS = 3;
 const EDGE_TEXT_IN_PERCENT = 130;
 const HIGHEST_NOTICE_IN_PIXELS = 64;
 const LARGEST_TEXT_IN_PERCENT = 200;
@@ -96,6 +97,30 @@ for (const { address, label } of storeBuilds) {
       .toBe(true);
   });
 }
+
+test('a tap on the top of the buy bar never opens the link of the cookie notice', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ height: 640, width: 360 });
+  await page.goto(`${pixelPreviewAddress}/`);
+  const link = page.locator('[data-part="cookie-banner"] a');
+  const bar = page.locator('[data-part="mobile-bar"]');
+  await expect(bar).toBeVisible();
+  await page.waitForFunction(() => document.fonts.status === 'loaded');
+  const [linkBox, barBox] = await Promise.all([link.boundingBox(), bar.boundingBox()]);
+  if (linkBox == null || barBox == null) {
+    throw new Error('Missing the link of the notice or the buy bar');
+  }
+  const isOnBuyBar = await page.evaluate(
+    ([left = 0, top = 0]) => {
+      const buyBar = document.querySelector('[data-part="mobile-bar"]');
+      return buyBar?.contains(document.elementFromPoint(left, top)) ?? false;
+    },
+    [linkBox.x + EDGE_DISTANCE_IN_PIXELS, barBox.y + EDGE_DISTANCE_IN_PIXELS],
+  );
+  expect(isOnBuyBar).toBe(true);
+});
 
 test('the phone cookie notice casts no shadow over the page', async ({ page }) => {
   await page.goto('/');

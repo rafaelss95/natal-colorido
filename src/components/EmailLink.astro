@@ -1,0 +1,12 @@
+---
+import TextLink from '#components/TextLink.astro';
+
+type Props = { address: string };
+
+const { address } = Astro.props;
+const [mailbox = '', domain = ''] = address.split('@');
+---
+<TextLink href={`mailto:${address}`}>
+  {mailbox}@<wbr />
+  {domain}
+</TextLink>
