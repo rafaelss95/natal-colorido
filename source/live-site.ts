@@ -61,6 +61,24 @@ export function pageProblems(page: LivePage, answer: LiveAnswer): ReadonlyArray<
   return problems;
 }
 
+export async function liveProblems(
+  answerOf: (address: string) => Promise<LiveAnswer>,
+  siteAddress: string,
+  now: Date,
+): Promise<ReadonlyArray<LiveProblem>> {
+  const problems = await Promise.all([
+    ...livePages.map(async (page) =>
+      pageProblems(page, await answerOf(new URL(page.path, siteAddress).href)),
+    ),
+    answerOf(CHECKOUT_URL).then((answer) => checkoutProblems(answer, now)),
+  ]);
+  return problems.flat();
+}
+
+export function problemList(problems: ReadonlyArray<LiveProblem>): string {
+  return problems.map(({ text }) => `- ${text}`).join('\n');
+}
+
 function sitePriceInCents(now: Date): number {
   return pricePhaseOn(now) === PricePhase.REGULAR ? prices.regularInCents : prices.offerInCents;
 }

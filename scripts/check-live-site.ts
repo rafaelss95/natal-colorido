@@ -1,12 +1,16 @@
-import { appendFileSync } from 'node:fs';
 import type { LiveAnswer, LiveProblem } from '#source/live-site';
-import { CHECKOUT_URL } from '#source/checkout-link';
-import { LiveProblemKind, checkoutProblems, livePages, pageProblems } from '#source/live-site';
+import { closeLiveIssue, openLiveIssue, undoLastMerge, waitForDeploy } from '#source/live-report';
+import { LiveProblemKind, liveProblems, problemList } from '#source/live-site';
+import { runCommand } from '#source/shell';
 import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
 
+const MAXIMUM_ATTEMPT_COUNT = 3;
+const PAUSE_IN_SECONDS = 20;
 const TIMEOUT_IN_MILLISECONDS = 30_000;
-const siteUrl = productionUrl(siteAddress);
+const isReporting = process.argv.includes('--report');
+const isAfterMerge = isReporting && process.env.GITHUB_EVENT_NAME === 'push';
+const root = process.cwd();
 
 async function answerOf(address: string): Promise<LiveAnswer> {
   try {
@@ -20,22 +24,29 @@ async function answerOf(address: string): Promise<LiveAnswer> {
   }
 }
 
-async function currentProblems(): Promise<ReadonlyArray<LiveProblem>> {
-  const problems = await Promise.all([
-    ...livePages.map(async (page) =>
-      pageProblems(page, await answerOf(new URL(page.path, siteUrl).href)),
-    ),
-    answerOf(CHECKOUT_URL).then((answer) => checkoutProblems(answer, new Date())),
-  ]);
-  return problems.flat();
+async function lastingProblems(attemptNumber = 1): Promise<ReadonlyArray<LiveProblem>> {
+  const problems = await liveProblems(answerOf, productionUrl(siteAddress), new Date());
+  if (problems.length === 0 || attemptNumber === MAXIMUM_ATTEMPT_COUNT) {
+    return problems;
+  }
+  runCommand({ parameters: [String(PAUSE_IN_SECONDS)], program: 'sleep', root });
+  return lastingProblems(attemptNumber + 1);
 }
 
-const problems = await currentProblems();
-const isSiteBroken = problems.some((problem) => problem.kind === LiveProblemKind.SITE);
-if (process.env.GITHUB_OUTPUT != null) {
-  appendFileSync(process.env.GITHUB_OUTPUT, `is-site-broken=${String(isSiteBroken)}\n`);
+if (isAfterMerge) {
+  waitForDeploy(root);
 }
+const problems = await lastingProblems();
+const isSiteBroken = problems.some(({ kind }) => kind === LiveProblemKind.SITE);
 for (const { text } of problems) {
-  process.stdout.write(`- ${text}\n`);
+  process.stdout.write(`${text}\n`);
+}
+if (isReporting && problems.length === 0) {
+  closeLiveIssue(root);
+} else if (isReporting) {
+  openLiveIssue(root, problemList(problems));
+}
+if (isAfterMerge && isSiteBroken) {
+  undoLastMerge(root, problemList(problems));
 }
 process.exitCode = problems.length === 0 ? 0 : 1;

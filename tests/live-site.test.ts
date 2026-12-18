@@ -5,7 +5,9 @@ import {
   checkoutPriceInCents,
   checkoutProblems,
   livePages,
+  liveProblems,
   pageProblems,
+  problemList,
 } from '#source/live-site';
 import { prices } from '#source/prices';
 
@@ -58,4 +60,20 @@ test('a page of the site has to answer with what it needs', () => {
     { kind: LiveProblemKind.SITE, text: '/ answers 404' },
   ]);
   expect(livePages.map(({ path }) => path)).toContain('/');
+});
+
+test('the watch opens every page and the checkout, and lists what is wrong', async () => {
+  const addresses: string[] = [];
+  const problems = await liveProblems(
+    (address) => {
+      addresses.push(address);
+      return Promise.resolve({ status: MISSING_STATUS_NUMBER, text: '' });
+    },
+    'https://store.example',
+    OFFER_DAY,
+  );
+  expect(addresses).toContain('https://store.example/privacidade/');
+  expect(addresses).toContain(CHECKOUT_URL);
+  expect(problems).toHaveLength(livePages.length + 1);
+  expect(problemList(problems)).toContain('- / answers 404\n- The checkout page answers 404');
 });
