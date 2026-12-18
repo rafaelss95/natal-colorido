@@ -22,6 +22,28 @@ test('an animation or a transition that moves waits for no-preference', () => {
   ]);
 });
 
+test('only a no-preference media query guards movement', () => {
+  const style = [
+    '@media (prefers-reduced-motion: no-preference) { .card { animation: fall 2s; } }',
+    '@media (hover: hover) and (prefers-reduced-motion: no-preference) { .card { animation: fall 2s; } }',
+    '@media (prefers-reduced-motion: reduce) { .card { animation: fall 2s; } }',
+    '@media (prefers-reduced-motion) { .card { animation: fall 2s; } }',
+    '.prefers-reduced-motion { animation: fall 2s; }',
+    '@media not (prefers-reduced-motion: no-preference) { .card { animation: fall 2s; } }',
+    '@media (not (prefers-reduced-motion: no-preference)) { .card { animation: fall 2s; } }',
+    '@media (prefers-reduced-motion: no-preference), (min-width: 1px) { .card { animation: fall 2s; } }',
+    '',
+  ].join('\n');
+  expect(motionProblems(SHEET_PATH, style)).toEqual([
+    `${SHEET_PATH}:3 moves with animation outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:4 moves with animation outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:5 moves with animation outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:6 moves with animation outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:7 moves with animation outside prefers-reduced-motion: no-preference`,
+    `${SHEET_PATH}:8 moves with animation outside prefers-reduced-motion: no-preference`,
+  ]);
+});
+
 test('a fade and a change of color never need the guard', () => {
   const style = [
     '.card { animation: fade-in 1s; transition: color 1s; }',

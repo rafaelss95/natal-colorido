@@ -3,9 +3,11 @@ import { AtRule, list, parse, Rule } from 'postcss';
 import { isAstroFile } from '#source/checks/file-kinds';
 
 const FADE_PREFIX = 'fade-';
+const MEDIA_PREFIX = '@media ';
 const MOTION_QUERY = 'prefers-reduced-motion: no-preference';
+const directQueryPattern = /^(?!not\b)(?!\(\s*not\b)/iu;
 const fadePattern = /(?:^|\s)(?:none|fade-[\w-]+)(?=$|\s)/u;
-const motionQueryPattern = /^@media\b.*\bprefers-reduced-motion\s*:\s*no-preference\b/su;
+const motionFeaturePattern = /\bprefers-reduced-motion\s*:\s*no-preference\b/iu;
 const movementPattern =
   /^(?:all|bottom|clip-path|flex|gap|grid|height|inset|left|margin|max|min|padding|right|rotate|scale|top|transform|translate|width)\b/u;
 const movementProperties = new Set<string>(['rotate', 'scale', 'transform', 'translate']);
@@ -43,9 +45,23 @@ function declarationProblem(filePath: string, declaration: Declaration): string 
     isMovedByPointer ||
     (/^animation(?:-name)?$/u.test(property) && items.some((item) => !fadePattern.test(item))) ||
     (transitionProperties.has(property) && items.some((item) => movementPattern.test(item)));
-  return isMoving && !ancestors.some((ancestor) => motionQueryPattern.test(ancestor))
+  return isMoving && !ancestors.some((ancestor) => isMotionGuard(ancestor))
     ? `moves with ${property} outside ${MOTION_QUERY}`
     : null;
+}
+
+function isMotionAlternative(alternative: string): boolean {
+  const query = alternative.trim();
+  return directQueryPattern.test(query) && motionFeaturePattern.test(query);
+}
+
+function isMotionGuard(ancestor: string): boolean {
+  if (!ancestor.startsWith(MEDIA_PREFIX)) {
+    return false;
+  }
+  return list
+    .comma(ancestor.slice(MEDIA_PREFIX.length))
+    .every((alternative) => isMotionAlternative(alternative));
 }
 
 function ancestorsOf(declaration: Declaration): ReadonlyArray<string> {
