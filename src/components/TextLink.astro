@@ -1,0 +1,54 @@
+---
+import HoverIcon from '#components/HoverIcon.astro';
+import type { IconComponent } from '#source/icons';
+import { IconSize } from '#source/icons';
+
+type Props = {
+  [attribute: `data-${string}`]: string;
+  href: string;
+  icon?: IconComponent;
+};
+
+const { href, icon, ...attributes } = Astro.props;
+---
+<a
+  class:list={[
+    'text-link',
+    { 'hover-group text-link-with-icon': icon != null },
+  ]}
+  href={href}
+  {...attributes}
+>
+  {icon != null && <HoverIcon icon={icon} size={IconSize.MEDIUM} />}
+  <slot />
+</a>
+<style>
+  .text-link {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
+    transition: color var(--duration-150) var(--ease-standard);
+  }
+
+  .text-link-with-icon {
+    align-items: center;
+    display: inline-flex;
+    gap: var(--space-8);
+    min-height: 2.75rem;
+  }
+
+  .text-link:hover {
+    @media (hover: hover) {
+      color: var(--text);
+    }
+
+    @media (hover: none) {
+      color: var(--pine-ink);
+    }
+  }
+
+  .text-link:not(:hover) {
+    color: var(--pine-ink);
+  }
+</style>

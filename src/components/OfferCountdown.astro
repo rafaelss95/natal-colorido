@@ -1,4 +1,5 @@
 ---
+import HoverIcon from '#components/HoverIcon.astro';
 import TimerIcon from '#components/icons/TimerIcon.astro';
 import PhaseContent from '#components/PhaseContent.astro';
 import { copy } from '#source/copy';
@@ -15,9 +16,7 @@ const units = [
 <PhaseContent phases={offerPhases}>
   <span class="offer-countdown hover-group" data-part="countdown" hidden>
     <span class="offer-countdown-label">
-      <span class="offer-countdown-icon hover-tilt">
-        <TimerIcon size={IconSize.MEDIUM} />
-      </span>
+      <HoverIcon icon={TimerIcon} size={IconSize.MEDIUM} />
       {copy.text.countdownLabel}
     </span>
     <span class="offer-countdown-units">
@@ -70,10 +69,6 @@ const units = [
     font-variant-numeric: tabular-nums;
     font-weight: 700;
     line-height: var(--line-height-solid);
-  }
-
-  .offer-countdown-icon {
-    display: flex;
   }
 
   .offer-countdown-label {

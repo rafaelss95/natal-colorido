@@ -1,4 +1,5 @@
 ---
+import HoverIcon from '#components/HoverIcon.astro';
 import DownloadIcon from '#components/icons/DownloadIcon.astro';
 import PencilLineIcon from '#components/icons/PencilLineIcon.astro';
 import ShoppingBagIcon from '#components/icons/ShoppingBagIcon.astro';
@@ -14,9 +15,7 @@ const flowSteps = [
 <ol aria-label={copy.text.finalFlowLabel} class="final-flow">
   {flowSteps.map((step) => (
     <li class="final-flow-step hover-group">
-      <span class="final-flow-icon hover-tilt">
-        <step.icon size={IconSize.MEDIUM} />
-      </span>
+      <HoverIcon icon={step.icon} size={IconSize.MEDIUM} />
       {step.label}
     </li>
   ))}
@@ -40,12 +39,8 @@ const flowSteps = [
     }
   }
 
-  .final-flow-icon {
-    color: color-mix(in oklab, var(--gold) 42%, var(--snow));
-    display: flex;
-  }
-
   .final-flow-step {
+    --hover-icon-color: color-mix(in oklab, var(--gold) 42%, var(--snow));
     align-items: center;
     color: var(--snow);
     display: flex;

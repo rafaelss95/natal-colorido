@@ -5,7 +5,7 @@ import type { IconComponent } from '#source/icons';
 import { IconSize } from '#source/icons';
 
 type Props = {
-  download?: boolean;
+  downloadName?: string;
   href?: string;
   icon?: IconComponent;
   part?: string;
@@ -14,7 +14,7 @@ type Props = {
 };
 
 const {
-  download,
+  downloadName,
   href,
   icon: Icon,
   part,
@@ -23,7 +23,9 @@ const {
 } = Astro.props;
 const Element = href == null ? 'button' : 'a';
 const elementAttributes =
-  href == null ? ({ type: 'button' } as const) : { download, href };
+  href == null
+    ? ({ type: 'button' } as const)
+    : { download: downloadName, href };
 const iconSizes = {
   [ButtonSize.COMPACT]: IconSize.MEDIUM,
   [ButtonSize.REGULAR]: IconSize.LARGE,

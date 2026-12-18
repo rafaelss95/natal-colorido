@@ -1,5 +1,6 @@
 ---
 import Button from '#components/Button.astro';
+import TextLink from '#components/TextLink.astro';
 import { ButtonSize } from '#source/button-size';
 import { ButtonTone } from '#source/button-tone';
 import { CookieBannerLayout } from '#source/cookie-banner-layout';
@@ -34,16 +35,17 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 >
   <div class="cookie-banner-inner">
     <div class="cookie-banner-copy">
-      <h2 class="cookie-banner-title" id="cookie-banner-title">
+      <h2
+        class="cookie-banner-title visually-hidden-on-phone"
+        id="cookie-banner-title"
+      >
         {copy.text.cookieBannerTitle}
       </h2>
       <p class="cookie-banner-text">
         {copy.text.cookieBannerText}{' '}
         {hasAdPixel && <>{copy.text.cookieBannerPixelText} </>}
         {copy.text.cookiePrivacyLead}{' '}
-        <a class="cookie-banner-link" href="/privacidade/">
-          {copy.text.cookiePrivacyLink}
-        </a>
+        <TextLink href="/privacidade/">{copy.text.cookiePrivacyLink}</TextLink>
       </p>
     </div>
     <div class="cookie-banner-actions">
@@ -141,13 +143,6 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     }
   }
 
-  .cookie-banner-link {
-    color: var(--pine-ink);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.1875rem;
-  }
-
   .cookie-banner-text {
     color: var(--text-soft);
 
@@ -166,15 +161,6 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     color: var(--text);
     font-size: var(--font-size-16);
     font-weight: 600;
-
-    @media (--phone-screen) {
-      clip-path: inset(50%);
-      height: 0.0625rem;
-      overflow: hidden;
-      position: absolute;
-      white-space: nowrap;
-      width: 0.0625rem;
-    }
   }
 
   @keyframes cookie-in {

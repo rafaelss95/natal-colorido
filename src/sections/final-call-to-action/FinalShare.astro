@@ -37,7 +37,7 @@ familyShareUrl.searchParams.set('text', shareMessage(Astro.site?.href ?? ''));
   </div>
   <span
     aria-live="polite"
-    class="final-share-announcement"
+    class="visually-hidden"
     data-part="share-announcement"
   />
 </div>
@@ -54,15 +54,6 @@ familyShareUrl.searchParams.set('text', shareMessage(Astro.site?.href ?? ''));
     @media (--desktop-screen) {
       grid-area: share;
     }
-  }
-
-  .final-share-announcement {
-    clip-path: inset(50%);
-    height: 0.0625rem;
-    overflow: hidden;
-    position: absolute;
-    white-space: nowrap;
-    width: 0.0625rem;
   }
 
   .final-share-buttons {

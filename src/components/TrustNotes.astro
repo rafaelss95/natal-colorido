@@ -1,4 +1,5 @@
 ---
+import HoverIcon from '#components/HoverIcon.astro';
 import MailCheckIcon from '#components/icons/MailCheckIcon.astro';
 import ShieldCheckIcon from '#components/icons/ShieldCheckIcon.astro';
 import ShoppingBagIcon from '#components/icons/ShoppingBagIcon.astro';
@@ -15,8 +16,8 @@ const notes = [
 <ul class="trust-notes">
   {notes.map((note) => (
     <li class="hover-group trust-notes-item">
-      <span class="hover-tilt trust-notes-icon">
-        <note.icon size={IconSize.MEDIUM} />
+      <span class="trust-notes-icon">
+        <HoverIcon icon={note.icon} size={IconSize.MEDIUM} />
       </span>
       {note.text}
     </li>
@@ -30,8 +31,7 @@ const notes = [
   }
 
   .trust-notes-icon {
-    color: var(--pine-ink);
-    display: flex;
+    --hover-icon-color: var(--pine-ink);
     padding-top: var(--space-2);
   }
 

@@ -26,21 +26,24 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 ## Shared components
 
-- `Button.astro` for a raised button. It takes the icon component in its `icon` prop, picks the icon size, and ends the icon on the line where the text sits
+- `Button.astro` for every button, and for a link that looks like one, in three tones. It takes the icon component in its `icon` prop, picks the icon size, and ends the icon on the line where the text sits
 - `BuyButton.astro` for the checkout button
 - `CloseButton.astro` for the close button of a dialog, an `IconButton` with the close look
 - `Dialog.astro` for the dialog shell
 - `DrawingCard.astro` for a drawing with its caption, on the store and in the game
 - `EbookCover.astro` for the cover drawn on the hero. The offer gallery shows the real cover, captured from the book with its other pages
 - `FooterLink.astro` for a link or a button in the footer, dashed for the links that only a build outside production shows
-- `IconButton.astro` for a button or a link that shows only an icon, with a tooltip that names it. Its variant picks the look, and the three tones of the game toolbar take their size from `--toolbar-button-height` and `--toolbar-button-width`. An icon in its `toggled` slot replaces the first one while the button carries `data-toggled`, as the pause of the video does
+- `HoverIcon.astro` for the icon beside a text in a list or a link, which tilts while its row is hovered. The parent sets its color in `--hover-icon-color`
+- `IconButton.astro` for a button or a link that shows only an icon, with a tooltip that names it. Its variant picks the look, and the three plain ones, which the game toolbar uses, take their size from `--toolbar-button-height` and `--toolbar-button-width`. An icon in its `toggled` slot replaces the first one while the button carries `data-toggled`, as the pause of the video does
 - `LoopVideo.astro` for a silent video that loops while it is on screen, with its pause button and captions
 - `PageScrollIndicator.astro` for the scroll indicator of touch screens
 - `PaperCard.astro` for the paper surface under a drawing and under the book viewer, full bleed in both, so the drawing and the book reach the top and the sides of the card
 - `PreviewModeSwitch.astro` for the switch between line art and colored pages, above the drawings and in the zoom of each one. Every copy of it changes the same mode
+- `PrintedPhoto.astro` for a photo printed on white paper, with a slot for what is written under it
 - `SegmentedControl.astro` for a choice between modes, tabs, or filters
 - `Footer.astro` and `Header.astro` for the footer and the header of both pages, with `StoreNavigation.astro` for the store links, theme toggle, buy button and phone menu inside the header, and `MobileBar.astro` for the buy bar on phones
 - `SkipLink.astro` for the link that jumps to the main content of both pages
+- `TextLink.astro` for an underlined link in a text, with an optional icon
 
 ## Hero parts
 
@@ -135,6 +138,7 @@ The colors take as many columns as the drawing's own colors need, and the free c
 - `reset.css` sets element defaults
 - `theme.css` holds the light and dark colors and the theme icon each theme shows
 - `tokens.css` holds the design tokens
+- `visually-hidden.css` hides a text from the eye and keeps it for screen readers: always, on phones, or on a phone on its side
 
 `main.css` only imports these files, in alphabetical order. That order is safe because the files do not compete. Each one styles its own selectors, and the reset uses only element selectors, which any class outweighs.
 

@@ -3,6 +3,7 @@ import FaqItem from '#components/FaqItem.astro';
 import PhaseContent from '#components/PhaseContent.astro';
 import SectionEdge from '#components/SectionEdge.astro';
 import SectionHeading from '#components/SectionHeading.astro';
+import TextLink from '#components/TextLink.astro';
 import { StoryCharacter } from '#source/story-character';
 import {
   copy,
@@ -74,9 +75,9 @@ const contentsAnswer = faqContentsAnswer(gameDrawings.length);
       </FaqItem>
       <FaqItem question={copy.text.faqGuaranteeQuestion}>
         {faqGuaranteeAnswer(ebook.guaranteeInDays)}{' '}
-        <a class="faq-link" href={`mailto:${ebook.supportEmail}`}>
+        <TextLink href={`mailto:${ebook.supportEmail}`}>
           {ebook.supportEmail}
-        </a>
+        </TextLink>
       </FaqItem>
     </div>
   </div>
@@ -96,28 +97,6 @@ const contentsAnswer = faqContentsAnswer(gameDrawings.length);
       gap: var(--space-56);
       grid-template-columns: 0.8fr 1.2fr;
     }
-  }
-
-  .faq-link {
-    font-weight: 600;
-    overflow-wrap: anywhere;
-    text-decoration: underline;
-    text-underline-offset: 0.1875rem;
-    transition: color var(--duration-150) var(--ease-standard);
-  }
-
-  .faq-link:hover {
-    @media (hover: hover) {
-      color: var(--text);
-    }
-
-    @media (hover: none) {
-      color: var(--pine-ink);
-    }
-  }
-
-  .faq-link:not(:hover) {
-    color: var(--pine-ink);
   }
 
   .faq-list {
