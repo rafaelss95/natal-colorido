@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { chmodSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeEach, expect, test, vi } from 'vitest';
-import { closeLiveIssue, openLiveIssue, undoLastMerge, waitForDeploy } from '#source/live-report';
+import { closeLiveIssue, hasDeployEnded, openLiveIssue, undoLastMerge } from '#source/live-report';
 import { writeTree } from '#tests/temporary-files';
 
 const EXECUTABLE_MODE_NUMBER = 0o755;
@@ -107,7 +107,7 @@ test('an issue asks for the undo when the pull request cannot be opened', () => 
 
 test('the watch starts after the deploy of the commit', () => {
   const root = repository({ checkStatus: 'completed' });
-  waitForDeploy(root);
+  expect(hasDeployEnded(root)).toBe(true);
   expect(callsOf(root)).toContain(git(root, ['rev-parse', 'HEAD']).trim());
 });
 

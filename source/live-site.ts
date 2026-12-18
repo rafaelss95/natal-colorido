@@ -6,9 +6,14 @@ import { prices } from '#source/prices';
 
 export enum LiveProblemKind {
   CHECKOUT = 'checkout',
+  DEPLOY = 'deploy',
   SITE = 'site',
 }
 
+export const slowDeployProblem: LiveProblem = {
+  kind: LiveProblemKind.DEPLOY,
+  text: 'The deploy of the last merge did not end in 10 minutes',
+};
 const SUCCESS_STATUS_NUMBER = 200;
 export const livePages = [
   { neededTexts: [], path: '/crispim.pdf' },
