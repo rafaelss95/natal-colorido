@@ -5,29 +5,16 @@ import { isAstroFile } from '#source/checks/file-kinds';
 const FADE_PREFIX = 'fade-';
 const MEDIA_PREFIX = '@media ';
 const MOTION_QUERY = 'prefers-reduced-motion: no-preference';
-const directQueryPattern = /^(?!not\b)(?!\(\s*not\b)/iu;
-const fadePattern = /(?:^|\s)(?:none|fade-[\w-]+)(?=$|\s)/u;
+const alternativeQueryPattern = /\b(?:not|or)\b/iu;
+const animationPropertyPattern = /^animation(?:-name)?$/u;
 const motionFeaturePattern = /\bprefers-reduced-motion\s*:\s*no-preference\b/iu;
 const movementPattern =
-  /^(?:all|block-size|bottom|clip-path|flex|grid|height|inline-size|inset|left|margin|max|min|padding|right|rotate|scale|top|transform|translate|width|(?:column-|row-)?gap)(?:-|$)/u;
-const timingPattern =
-  /^(?:[-+]?[\d.]|allow-discrete|cubic-bezier|ease|linear|normal|steps?\b|var\(--(?:duration|ease|delay|reveal-delay))/u;
+  /^(?:all|block-size|bottom|clip-path|flex|grid|height|inline-size|inset|left|margin|max|min|padding|right|rotate|scale|top|transform|translate|width|(?:column-|row-)?gap)(?:-|$)/iu;
 const movementProperties = new Set<string>(['rotate', 'scale', 'transform', 'translate']);
 const pointerStatePattern = /:(?:active|hover)\b/u;
-const timePattern = /^(?:\d+\.?\d*|\.\d+)m?s$/iu;
-const transitionKeywords = new Set<string>([
-  'allow-discrete',
-  'ease',
-  'ease-in',
-  'ease-in-out',
-  'ease-out',
-  'linear',
-  'none',
-  'normal',
-  'step-end',
-  'step-start',
-]);
-const transitionProperties = new Set<string>(['transition', 'transition-property']);
+const timingPattern =
+  /^(?:[-+]?[\d.]|allow-discrete$|cubic-bezier\(|ease|linear|normal$|step|var\(--(?:delay|duration|ease|reveal-delay))/iu;
+const transitionPropertyPattern = /^transition(?:-property)?$/u;
 
 export function motionProblems(filePath: string, style: string): ReadonlyArray<string> {
   const problems: string[] = [];
@@ -58,42 +45,11 @@ function declarationProblem(filePath: string, declaration: Declaration): string 
   const items = list.comma(value);
   const isMoving =
     isMovedByPointer ||
-    (/^animation(?:-name)?$/u.test(property) && items.some((item) => !fadePattern.test(item))) ||
-  /^(?:all|block-size|bottom|clip-path|flex|grid|height|inline-size|inset|left|margin|max|min|padding|right|rotate|scale|top|transform|translate|width|(?:column-|row-)?gap)(?:-|$)/u;
-const timingPattern =
-  /^(?:[-+]?[\d.]|allow-discrete|cubic-bezier|ease|linear|normal|steps?\b|var\(--(?:duration|ease|delay|reveal-delay))/u;
+    (animationPropertyPattern.test(property) && items.some((item) => !isStillAnimation(item))) ||
+    (transitionPropertyPattern.test(property) && items.some((item) => isMovingTransition(item)));
   return isMoving && !ancestors.some((ancestor) => isMotionGuard(ancestor))
     ? `moves with ${property} outside ${MOTION_QUERY}`
     : null;
-}
-
-function isTransitionProperty(token: string): boolean {
-  const name = token.toLowerCase();
-  return !transitionKeywords.has(name) && !timePattern.test(name) && !name.includes('(');
-}
-
-function transitionItemMoves(item: string): boolean {
-  const tokens = list.space(item);
-  if (tokens.length === 0 || tokens.some((token) => token.toLowerCase() === 'none')) {
-    return false;
-  }
-  const properties = tokens.filter((token) => isTransitionProperty(token));
-  if (properties.length === 0) {
-    return true;
-  }
-  return properties.some((property) => movementPattern.test(property.toLowerCase()));
-}
-
-function isMotionAlternative(alternative: string): boolean {
-  const query = alternative.trim();
-  return (
-    directQueryPattern.test(query) && !/\bor\b/iu.test(query) && motionFeaturePattern.test(query)
-  );
-}
-
-function isMovingTransition(item: string): boolean {
-  const property = list.space(item).find((part) => !timingPattern.test(part)) ?? 'all';
-  return movementPattern.test(property);
 }
 
 function isMotionGuard(ancestor: string): boolean {
@@ -102,7 +58,16 @@ function isMotionGuard(ancestor: string): boolean {
   }
   return list
     .comma(ancestor.slice(MEDIA_PREFIX.length))
-    .every((alternative) => isMotionAlternative(alternative));
+    .every((query) => motionFeaturePattern.test(query) && !alternativeQueryPattern.test(query));
+}
+
+function isMovingTransition(item: string): boolean {
+  const property = list.space(item).find((part) => !timingPattern.test(part)) ?? 'all';
+  return movementPattern.test(property);
+}
+
+function isStillAnimation(item: string): boolean {
+  return item === 'none' || list.space(item).some((part) => part.startsWith(FADE_PREFIX));
 }
 
 function ancestorsOf(declaration: Declaration): ReadonlyArray<string> {

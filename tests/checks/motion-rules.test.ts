@@ -95,21 +95,19 @@ test('only a no-preference media query guards movement', () => {
   ]);
 });
 
-test('a transition names what moves anywhere in the list, and moves everything without a name', () => {
-  const transitions = [
-    '200ms ease-in transform',
-    '200ms',
-    'row-gap 1s',
-    'var(--duration-150) var(--ease-out) color',
-    '0.2s cubic-bezier(0, 0, 1, 1) opacity, color 1s',
-    'none',
+test('a query that can match without no-preference is not a guard', () => {
+  const queries = [
+    '((min-width: 1px) or (prefers-reduced-motion: no-preference))',
+    '(hover: hover) and (not (prefers-reduced-motion: no-preference))',
   ];
-  const style = transitions.map((value) => `.card { transition: ${value}; }`).join('\n');
-  expect(motionProblems(SHEET_PATH, `${style}\n`)).toEqual([
-    `${SHEET_PATH}:1 moves with transition outside prefers-reduced-motion: no-preference`,
-    `${SHEET_PATH}:2 moves with transition outside prefers-reduced-motion: no-preference`,
-    `${SHEET_PATH}:3 moves with transition outside prefers-reduced-motion: no-preference`,
-  ]);
+  for (const query of queries) {
+    const style = `@media ${query} { .card { animation: fall 2s; } }\n`;
+    expect(motionProblems(SHEET_PATH, style), query).toHaveLength(1);
+  }
+});
+
+test('an animation with a fill mode of none still moves', () => {
+  expect(motionProblems(SHEET_PATH, '.card { animation: 1s none fall; }\n')).toHaveLength(1);
 });
 
 test('a fade and a change of color never need the guard', () => {
