@@ -120,7 +120,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           npm run --silent report:screenshots > "${RUNNER_TEMP}/report.md"
-          number="$(gh pr list --head "${BRANCH}" --json number --jq '.[0].number')"
+          number="$(gh pr list --head "${BRANCH}" --json number --jq '.[0].number // empty')"
           if [ -n "${number}" ] && [ -s "${RUNNER_TEMP}/report.md" ]; then
             gh pr comment "${number}" --body-file "${RUNNER_TEMP}/report.md" --create-if-none --edit-last
           fi
