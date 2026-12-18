@@ -5,7 +5,6 @@ import { LiveProblemKind, checkoutProblems, livePages, pageProblems } from '#sou
 import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
 
-const NO_ANSWER_STATUS_NUMBER = 0;
 const TIMEOUT_IN_MILLISECONDS = 30_000;
 const siteUrl = productionUrl(siteAddress);
 
@@ -17,7 +16,7 @@ async function answerOf(address: string): Promise<LiveAnswer> {
     });
     return { status: response.status, text: await response.text() };
   } catch {
-    return { status: NO_ANSWER_STATUS_NUMBER, text: '' };
+    return { status: 0, text: '' };
   }
 }
 

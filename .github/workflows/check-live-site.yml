@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - ci/live-site-check
   schedule:
     - cron: 7 3,11 * * *
   workflow_dispatch:
@@ -61,7 +60,7 @@ jobs:
       - name: Open an issue with the problems
         if: failure() && steps.check.outcome == 'failure'
         run: |
-          number="$(gh issue list --search "in:title \"${ISSUE_TITLE}\"" --state open --json number --jq '.[0].number')"
+          number="$(gh issue list --search "in:title \"${ISSUE_TITLE}\"" --state open --json number --jq '.[0].number // empty')"
           if [ -n "${number}" ]; then
             gh issue edit "${number}" --body-file "${RUNNER_TEMP}/problems.md"
           else
