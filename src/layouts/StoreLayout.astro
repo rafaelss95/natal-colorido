@@ -8,6 +8,7 @@ import PageScrollIndicator from '#components/PageScrollIndicator.astro';
 import SkipLink from '#components/SkipLink.astro';
 import StoreNavigation from '#components/StoreNavigation.astro';
 import BaseLayout from '#layouts/BaseLayout.astro';
+import PhoneCoverPreload from '#sections/hero/PhoneCoverPreload.astro';
 import { CHECKOUT_URL } from '#source/checkout-link';
 import { CookieBannerVariant } from '#source/cookie-banner-variant';
 import { copy } from '#source/copy';
@@ -88,6 +89,7 @@ const productData = isHome
     <meta content={copy.text.shareImageAlt} property="og:image:alt" />
     <meta content="summary_large_image" name="twitter:card" />
     <link href={canonicalUrl} rel="canonical" />
+    {isHome && <PhoneCoverPreload />}
     {productData != null && (
       <script is:inline set:html={productData} type="application/ld+json" />
     )}

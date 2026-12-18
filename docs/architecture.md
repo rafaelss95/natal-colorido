@@ -53,6 +53,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 - `DeviceFrame.astro` for the tablet frame around the game still, in the `--device-frame` color of each theme
 - `HeroBuy.astro` for the price, the two buttons, and the payment line
 - `HeroPrice.astro` for the price, the price per page, and the note under them
+- `PhoneCoverPreload.astro` for the link in the head that asks for the cover of the phone copy early, since it is the largest picture of the first screen there. Wider screens draw the cover and skip it
 - `ProductPair.astro` for the book and the game side by side with a plus between them. The compact variant sits in the phone copy, and the showcase variant fills the hero art from the tablet up, with the captions that line up with the buttons
 - `Snowfall.astro` for the snow falling behind the hero
 
@@ -141,6 +142,8 @@ The colors take as many columns as the drawing's own colors need, and the free c
 - `theme.css` holds the light and dark colors and the theme icon each theme shows
 - `tokens.css` holds the design tokens
 - `visually-hidden.css` hides a text from the eye and keeps it for screen readers: always, on phones, or on a phone on its side
+
+The build writes the styles into each page, so the first paint waits for one file and not for five. Astro adds the hash of each style block to the content security policy.
 
 `main.css` only imports these files, in alphabetical order. That order is safe because the files do not compete. Each one styles its own selectors, and the reset uses only element selectors, which any class outweighs.
 
