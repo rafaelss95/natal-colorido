@@ -43,34 +43,44 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
       </h2>
       <p class="cookie-banner-text">
         {copy.text.cookieBannerText}{' '}
-        {hasAdPixel && <>{copy.text.cookieBannerPixelText} </>}
-        {copy.text.cookiePrivacyLead}{' '}
-        <TextLink href="/privacidade/">{copy.text.cookiePrivacyLink}</TextLink>
+        <span class="visually-hidden-on-phone">
+          {copy.text.cookieBannerReassurance}{' '}
+          {hasAdPixel && <>{copy.text.cookieBannerPixelText} </>}
+        </span>
+        <span class="cookie-banner-link">
+          <TextLink href="/privacidade/">
+            {copy.text.cookiePrivacyLink}
+          </TextLink>
+        </span>
       </p>
     </div>
     <div class="cookie-banner-actions">
-      <Button
-        part="cookie-refuse"
-        size={ButtonSize.COMPACT}
-        tone={ButtonTone.SECONDARY}
-      >
-        {copy.text.cookieRefuseLabel}
-      </Button>
-      <Button
-        part="cookie-accept"
-        size={ButtonSize.COMPACT}
-        tone={ButtonTone.PRIMARY}
-      >
-        {copy.text.cookieAcceptLabel}
-      </Button>
+      <div class="cookie-banner-action">
+        <Button
+          part="cookie-refuse"
+          size={ButtonSize.COMPACT}
+          tone={ButtonTone.SECONDARY}
+        >
+          {copy.text.cookieRefuseLabel}
+        </Button>
+      </div>
+      <div class="cookie-banner-action">
+        <Button
+          part="cookie-accept"
+          size={ButtonSize.COMPACT}
+          tone={ButtonTone.PRIMARY}
+        >
+          {copy.text.cookieAcceptLabel}
+        </Button>
+      </div>
     </div>
   </div>
 </div>
 <script is:inline set:html={bannerScript} />
 <style>
   .cookie-banner {
-    background-color: var(--card-background);
-    border: 0.0625rem solid var(--line);
+    background-color: var(--notice-background);
+    border: 0.0625rem solid var(--notice-line);
     z-index: var(--layer-cookie-banner);
 
     @media (prefers-reduced-motion: no-preference) {
@@ -78,10 +88,16 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     }
   }
 
-  .cookie-banner-actions {
+  .cookie-banner-action {
     display: grid;
+    flex: 1 1 0;
+    min-width: max-content;
+  }
+
+  .cookie-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--space-8);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cookie-banner-compact {
@@ -103,6 +119,27 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     }
   }
 
+  .cookie-banner-compact .cookie-banner-actions {
+    @media (--phone-screen) {
+      --button-padding: var(--space-10);
+      flex: 1 1 10.5rem;
+    }
+  }
+
+  .cookie-banner-compact .cookie-banner-copy {
+    @media (--phone-screen) {
+      flex: 99 1 8.5rem;
+    }
+  }
+
+  .cookie-banner-compact .cookie-banner-inner {
+    @media (--phone-screen) {
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-8);
+    }
+  }
+
   .cookie-banner-copy {
     display: flex;
     flex-direction: column;
@@ -111,15 +148,15 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 
   .cookie-banner-inner {
     display: flex;
-    flex-direction: column;
-
-    @media (--phone-screen) {
-      gap: var(--space-6);
-    }
 
     @media (--tablet-screen) {
+      flex-direction: column;
       gap: var(--space-12);
     }
+  }
+
+  .cookie-banner-link {
+    white-space: nowrap;
   }
 
   .cookie-banner-regular {
@@ -140,6 +177,13 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
       padding: var(--space-16) var(--space-20)
         calc(var(--space-16) + env(safe-area-inset-bottom));
       position: relative;
+    }
+  }
+
+  .cookie-banner-regular .cookie-banner-inner {
+    @media (--phone-screen) {
+      flex-direction: column;
+      gap: var(--space-6);
     }
   }
 
