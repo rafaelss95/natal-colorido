@@ -85,6 +85,7 @@
     "install:gitleaks": "tsx scripts/install-gitleaks.ts",
     "lint": "oxlint",
     "lint:styles": "tsx scripts/check-styles.ts",
+    "merge:pull-request": "tsx scripts/merge-pull-request.ts",
     "preview": "astro preview",
     "record:video": "tsx scripts/record-game-video.ts",
     "test": "vitest run --coverage",

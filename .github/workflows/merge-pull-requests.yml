@@ -1,0 +1,41 @@
+name: Merge pull requests
+
+on:
+  schedule:
+    - cron: 37 * * * *
+  workflow_dispatch:
+  workflow_run:
+    types:
+      - completed
+    workflows:
+      - CI
+      - Check the live site
+      - Update generated files
+
+concurrency:
+  group: merge-pull-requests
+
+jobs:
+  merge:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      pull-requests: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version-file: .node-version
+      - run: npm ci
+      - name: Merge the oldest pull request that is ready
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MERGE_TOKEN: ${{ secrets.GENERATED_FILES_TOKEN }}
+        run: npm run merge:pull-request
