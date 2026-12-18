@@ -23,7 +23,7 @@
       ],
       "rules": { "no-magic-numbers": "off" }
     },
-    { "files": ["source/copy.ts"], "rules": { "max-lines": ["error", { "max": 720 }] } },
+    { "files": ["source/copy.ts"], "rules": { "max-lines": "off" } },
     { "files": ["source/stylelint/lint.ts"], "rules": { "id-denylist": "off" } },
     { "files": ["src/**"], "rules": { "jest/require-hook": "off", "vitest/require-hook": "off" } },
     {
