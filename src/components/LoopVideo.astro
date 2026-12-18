@@ -1,10 +1,10 @@
 ---
 import type { ImageMetadata } from 'astro';
-import { getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import IconButton from '#components/IconButton.astro';
 import PauseIcon from '#components/icons/PauseIcon.astro';
 import PlayIcon from '#components/icons/PlayIcon.astro';
-import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
+import { ART_IMAGE_QUALITY_PERCENT, loopVideoSizing } from '#source/art-image';
 import { copy } from '#source/copy';
 import { IconButtonVariant } from '#source/icon-button-variant';
 import { IconSize } from '#source/icons';
@@ -16,7 +16,6 @@ type Props = {
   label: string;
   playbackRatio?: number;
   poster: ImageMetadata;
-  posterWidth: number;
   sourcePath: string;
   width: number;
 };
@@ -27,19 +26,21 @@ const {
   label,
   playbackRatio = 1,
   poster,
-  posterWidth,
   sourcePath,
   width,
 } = Astro.props;
-const posterImage = await getImage({
-  format: 'webp',
-  quality: ART_IMAGE_QUALITY_PERCENT,
-  src: poster,
-  width: posterWidth,
-});
 ---
 <div class="loop-video" data-part="loop-video">
   <div class="loop-video-screen">
+    <Image
+      alt=""
+      class="hover-zoom loop-video-poster"
+      loading="lazy"
+      quality={ART_IMAGE_QUALITY_PERCENT}
+      sizes={loopVideoSizing.sizes}
+      src={poster}
+      widths={[...loopVideoSizing.widths]}
+    />
     <video
       aria-label={label}
       class="hover-zoom loop-video-media"
@@ -49,7 +50,6 @@ const posterImage = await getImage({
       loop
       muted
       playsinline
-      poster={posterImage.src}
       preload="none"
       width={width}
     >
@@ -89,6 +89,16 @@ const posterImage = await getImage({
     display: block;
     height: 100%;
     object-fit: cover;
+    position: relative;
+    width: 100%;
+  }
+
+  .loop-video-poster {
+    display: block;
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    position: absolute;
     width: 100%;
   }
 
@@ -97,6 +107,7 @@ const posterImage = await getImage({
     filter: var(--page-photo-filter);
     height: 100%;
     overflow: hidden;
+    position: relative;
   }
 
   .loop-video-toggle {

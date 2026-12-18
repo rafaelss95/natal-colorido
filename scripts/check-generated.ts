@@ -27,8 +27,18 @@ function runGenerator(output: GeneratedOutput): void {
     case GeneratedOutput.DRAWING:
       runScript('book:draw', {});
       break;
+    case GeneratedOutput.FREE_SAMPLE:
+      runScript('book:free-sample', {});
+      break;
     case GeneratedOutput.GIFT:
       runScript('book:gift', {});
+      break;
+    case GeneratedOutput.PORTRAITS:
+      runScript('book:portraits', {});
+      break;
+    case GeneratedOutput.SHARE_IMAGE:
+      runScript('build', {});
+      runScript('capture:share-image', {});
       break;
     case GeneratedOutput.VIDEO:
       runScript('build', { WORKERS_CI_BRANCH: 'main' });

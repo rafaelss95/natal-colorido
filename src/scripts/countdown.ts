@@ -10,13 +10,13 @@ const countdownDigits = [
 
 function renderCountdown(): void {
   const clock = christmasClock(new Date());
-  for (const countdown of countdowns) {
-    countdown.hidden = !clock.isInSeason || clock.isChristmas;
-  }
   const values: Readonly<Record<string, number>> = clock.remaining;
   for (const digit of countdownDigits) {
     const value = values[digit.dataset.unit ?? ''] ?? 0;
     setText(digit, String(value).padStart(TWO_DIGIT_LENGTH, '0'));
+  }
+  for (const countdown of countdowns) {
+    countdown.hidden = !clock.isInSeason || clock.isChristmas;
   }
 }
 

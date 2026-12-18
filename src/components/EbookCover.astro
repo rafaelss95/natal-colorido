@@ -4,14 +4,14 @@ import { pageImages } from '#assets/page-images';
 import LogoMark from '#components/LogoMark.astro';
 import { ART_IMAGE_QUALITY_PERCENT, artCardSizing } from '#source/art-image';
 import { copy, coverLead } from '#source/copy';
-import { CoverCorners } from '#source/cover-corners';
+import { CoverShape } from '#source/cover-shape';
 import { coverPages } from '#source/ebook';
 import { starPath } from '#source/star-path';
 import { gameDrawings } from '#source/game-drawings';
 
-type Props = { corners?: CoverCorners };
+type Props = { shape?: CoverShape };
 
-const { corners = CoverCorners.ROUNDED } = Astro.props;
+const { shape = CoverShape.ROUNDED } = Astro.props;
 const LARGE_STAR_INNER_RADIUS_IN_PIXELS = 2.4;
 const LARGE_STAR_OUTER_RADIUS_IN_PIXELS = 6;
 const SMALL_STAR_INNER_RADIUS_IN_PIXELS = 1.6;
@@ -21,12 +21,12 @@ const stars = [
   { centerX: 24, centerY: 196, isSmall: false },
   { centerX: 86, centerY: 200, isSmall: false },
 ];
-const cornerClasses = {
-  [CoverCorners.ROUNDED]: 'ebook-cover-rounded',
-  [CoverCorners.SQUARE]: null,
-} satisfies Record<CoverCorners, string | null>;
+const shapeClasses = {
+  [CoverShape.ROUNDED]: 'ebook-cover-rounded',
+  [CoverShape.SQUARE]: null,
+} satisfies Record<CoverShape, string | null>;
 ---
-<div class:list={['ebook-cover', cornerClasses[corners]]}>
+<div class:list={['ebook-cover', shapeClasses[shape]]}>
   <svg aria-hidden="true" class="ebook-cover-art" viewBox="0 0 300 400">
     {stars.map((star) => (
       <path
@@ -90,7 +90,6 @@ const cornerClasses = {
       />
     </div>
   </div>
-  <span class="ebook-cover-sticker">{copy.text.coverBadge}</span>
 </div>
 <style>
   .ebook-cover {
@@ -183,33 +182,6 @@ const cornerClasses = {
   .ebook-cover-star {
     fill: var(--cover-star-gold);
     opacity: 0.9;
-  }
-
-  .ebook-cover-sticker {
-    align-items: center;
-    aspect-ratio: 1;
-    background-color: var(--gold);
-    border-radius: 50%;
-    box-shadow:
-      inset 0 0 0 0.6cqw color-mix(in oklab, var(--pine) 40%, transparent),
-      0 1.5cqw 3cqw -1cqw rgb(0 0 0 / 35%);
-    color: var(--pine-dark);
-    display: flex;
-    font-size: max(0.3125rem, 3.8cqw);
-    font-weight: 800;
-    justify-content: center;
-    line-height: var(--line-height-tight);
-    padding: 2cqw;
-    position: absolute;
-    right: 3%;
-    rotate: 10deg;
-    text-align: center;
-    top: 43%;
-    width: 22cqw;
-
-    @container (width < 6rem) {
-      visibility: hidden;
-    }
   }
 
   .ebook-cover-title {

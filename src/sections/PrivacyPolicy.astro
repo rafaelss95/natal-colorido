@@ -1,8 +1,8 @@
 ---
+import TextLink from '#components/TextLink.astro';
 import ArrowLeftIcon from '#components/icons/ArrowLeftIcon.astro';
 import { copy, privacyUpdated } from '#source/copy';
 import { ebook } from '#source/ebook';
-import { IconSize } from '#source/icons';
 
 const POLICY_UPDATE_DATE = new Date('2026-12-18T12:00:00-03:00');
 const topics = [
@@ -20,7 +20,7 @@ const topics = [
 <section class="section">
   <div class="container privacy-policy">
     <a class="privacy-policy-back" href="/">
-      <ArrowLeftIcon size={IconSize.MEDIUM} />
+      <ArrowLeftIcon />
       {copy.text.privacyBackLabel}
     </a>
     <div class="privacy-policy-heading">
@@ -37,14 +37,14 @@ const topics = [
       <h2 class="privacy-policy-topic-title">{copy.text.privacyRightsTitle}</h2>
       <p class="privacy-policy-text">
         {copy.text.privacyRightsLead}{' '}
-        <a class="privacy-policy-link" href={`mailto:${ebook.supportEmail}`}>
+        <TextLink href={`mailto:${ebook.supportEmail}`}>
           {ebook.supportEmail}
-        </a>
+        </TextLink>
       </p>
     </div>
     <p class="privacy-policy-updated">{privacyUpdated(POLICY_UPDATE_DATE)}</p>
     <a class="privacy-policy-back" href="/">
-      <ArrowLeftIcon size={IconSize.MEDIUM} />
+      <ArrowLeftIcon />
       {copy.text.privacyBackLabel}
     </a>
   </div>
@@ -84,28 +84,6 @@ const topics = [
     display: flex;
     flex-direction: column;
     gap: var(--space-16);
-  }
-
-  .privacy-policy-link {
-    font-weight: 600;
-    overflow-wrap: anywhere;
-    text-decoration: underline;
-    text-underline-offset: 0.1875rem;
-    transition: color var(--duration-150) var(--ease-standard);
-  }
-
-  .privacy-policy-link:hover {
-    @media (hover: hover) {
-      color: var(--text);
-    }
-
-    @media (hover: none) {
-      color: var(--pine-ink);
-    }
-  }
-
-  .privacy-policy-link:not(:hover) {
-    color: var(--pine-ink);
   }
 
   .privacy-policy-text {

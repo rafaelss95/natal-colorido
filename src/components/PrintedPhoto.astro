@@ -1,0 +1,47 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
+
+type Props = {
+  alt: string;
+  image: ImageMetadata;
+  sizes: string;
+  widths: ReadonlyArray<number>;
+};
+
+const { alt, image, sizes, widths } = Astro.props;
+---
+<div class="printed-photo">
+  <div class="printed-photo-frame">
+    <Image
+      alt={alt}
+      class="printed-photo-image hover-zoom"
+      loading="lazy"
+      quality={ART_IMAGE_QUALITY_PERCENT}
+      sizes={sizes}
+      src={image}
+      widths={[...widths]}
+    />
+  </div>
+  <slot />
+</div>
+<style>
+  .printed-photo {
+    background-color: var(--paper-white);
+    border-radius: var(--radius-2);
+    padding: var(--space-12) var(--space-12) var(--space-16);
+  }
+
+  .printed-photo-frame {
+    border-radius: var(--radius-2);
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .printed-photo-image {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+</style>

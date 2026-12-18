@@ -119,7 +119,7 @@ test('a constant of a client script is read without the template', () => {
   ]);
 });
 
-test('only scripts and components in the project folders are read, without the files that wait for the colorful sections', () => {
+test('only scripts and components in the project folders are read', () => {
   const script = ['const WIDTH_IN_PIXELS = 720;', 'resize({ width: WIDTH_IN_PIXELS });'];
   const component = [
     '---',
@@ -130,8 +130,9 @@ test('only scripts and components in the project folders are read, without the f
   expect(problems('book/build/cover.ts', script)).toEqual([]);
   expect(problems('playwright.config.ts', script)).toEqual([]);
   expect(problems('src/styles/theme.css', script)).toEqual([]);
-  expect(problems('tests/browser/loop-video.spec.ts', script)).toEqual([]);
-  expect(problems('src/sections/Hero.astro', component)).toEqual([]);
+  expect(problems('src/sections/Hero.astro', component)).toEqual([
+    'src/sections/Hero.astro names WIDTH_IN_PIXELS only for the width key, write 720 on the key instead',
+  ]);
   expect(
     problems('src/components/Open.astro', ['---', 'const WIDTH_IN_PIXELS = 720;', '<rect />']),
   ).toEqual([]);

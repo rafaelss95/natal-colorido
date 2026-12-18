@@ -44,7 +44,11 @@ const widthClasses = {
     <button
       aria-pressed={isTablist ? null : mode === selectedMode}
       aria-selected={isTablist ? mode === selectedMode : null}
-      class:list={['segmented-control-segment', { tooltip: hint != null }]}
+      class:list={[
+        'hover-press',
+        'segmented-control-segment',
+        { tooltip: hint != null },
+      ]}
       data-mode={mode}
       data-part={segmentPart}
       data-tooltip={hint ?? null}
@@ -97,7 +101,7 @@ const widthClasses = {
 
   .segmented-control-large .segmented-control-segment {
     font-size: var(--font-size-14);
-    height: 2.5rem;
+    height: 2.75rem;
 
     @media (--phone-screen) {
       padding-inline: var(--space-8);
@@ -153,15 +157,8 @@ const widthClasses = {
     gap: var(--space-6);
     justify-content: center;
     position: relative;
-    transition:
-      color var(--duration-150) var(--ease-standard),
-      transform var(--duration-150) var(--ease-standard);
     white-space: nowrap;
     z-index: var(--layer-raised);
-  }
-
-  .segmented-control-segment:active {
-    transform: translateY(0.1875rem);
   }
 
   .segmented-control-segment:hover:is(
@@ -170,7 +167,6 @@ const widthClasses = {
     ):not(:active) {
     @media (hover: hover) {
       color: var(--pine-ink);
-      transform: translateY(-0.125rem);
     }
 
     @media (hover: none) {

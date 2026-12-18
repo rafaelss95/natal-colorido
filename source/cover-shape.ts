@@ -1,4 +1,4 @@
-export enum CoverCorners {
+export enum CoverShape {
   ROUNDED = 'rounded',
   SQUARE = 'square',
 }

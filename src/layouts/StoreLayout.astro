@@ -9,7 +9,7 @@ import SkipLink from '#components/SkipLink.astro';
 import StoreNavigation from '#components/StoreNavigation.astro';
 import BaseLayout from '#layouts/BaseLayout.astro';
 import { CHECKOUT_URL } from '#source/checkout-link';
-import { CookieBannerPlacement } from '#source/cookie-banner-placement';
+import { CookieBannerVariant } from '#source/cookie-banner-variant';
 import { copy } from '#source/copy';
 import {
   inlineScripts,
@@ -24,6 +24,7 @@ import {
 } from '#source/meta-pixel';
 import { pricePhaseOn } from '#source/offer-calendar';
 import { sessionReplay, sessionReplayOptions } from '#source/session-replay';
+import { shareImage } from '#source/share-image';
 import { StorePage } from '#source/store-page';
 import { siteAddress } from '#source/site-address';
 import { isProductionBuild, productionUrl } from '#source/site-url';
@@ -31,8 +32,6 @@ import { productStructuredData } from '#source/structured-data';
 
 type Props = { description?: string; page: StorePage; title?: string };
 
-const SHARE_IMAGE_HEIGHT_IN_PIXELS = 630;
-const SHARE_IMAGE_WIDTH_IN_PIXELS = 1200;
 const {
   description = copy.text.metaDescription,
   page,
@@ -52,7 +51,7 @@ const replayOptions = sessionReplayOptions(sessionReplay, isProduction);
 const canonicalUrl = new URL(Astro.url.pathname, productionUrl(siteAddress))
   .href;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
-const shareImageUrl = new URL('/share-image.jpg', Astro.site).href;
+const shareImageUrl = new URL(shareImage.path, Astro.site).href;
 const inlineScriptHashes = await Promise.all(
   [Object.values(inlineScripts), pixelScript == null ? [] : [pixelScript]]
     .flat()
@@ -63,7 +62,7 @@ for (const hash of inlineScriptHashes) {
 }
 const productData = isHome
   ? productStructuredData({
-      imageUrl: new URL('/share-image.jpg', productionUrl(siteAddress)).href,
+      imageUrl: new URL(shareImage.path, productionUrl(siteAddress)).href,
       now: new Date(),
       pageUrl: canonicalUrl,
     })
@@ -84,11 +83,11 @@ const productData = isHome
     <meta content={shareImageUrl} property="og:image" />
     <meta content="image/jpeg" property="og:image:type" />
     <meta
-      content={String(SHARE_IMAGE_WIDTH_IN_PIXELS)}
+      content={String(shareImage.widthInPixels)}
       property="og:image:width"
     />
     <meta
-      content={String(SHARE_IMAGE_HEIGHT_IN_PIXELS)}
+      content={String(shareImage.heightInPixels)}
       property="og:image:height"
     />
     <meta content={copy.text.shareImageAlt} property="og:image:alt" />
@@ -117,7 +116,7 @@ const productData = isHome
     </main>
     <Footer hasExitOffer />
   </div>
-  <CookieBanner placement={CookieBannerPlacement.STORE} />
+  <CookieBanner variant={CookieBannerVariant.COMPACT} />
   <MobileBar shouldWaitForHero={isHome} />
   <ExitOffer />
   <script is:inline set:html={inlineScripts.phaseTexts} />

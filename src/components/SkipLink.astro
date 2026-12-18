@@ -1,7 +1,7 @@
 ---
 import { copy } from '#source/copy';
 ---
-<a class="skip-link" href="#content">
+<a class="skip-link visually-hidden" href="#content">
   {copy.text.skipLink}
 </a>
 <style>
@@ -13,16 +13,11 @@ import { copy } from '#source/copy';
     font-weight: 600;
     left: 1rem;
     padding: var(--space-12) var(--space-16);
-    position: absolute;
     top: 0.75rem;
     z-index: var(--layer-skip-link);
   }
 
-  .skip-link:not(:focus) {
-    clip-path: inset(50%);
-    height: 0.0625rem;
-    overflow: hidden;
-    white-space: nowrap;
-    width: 0.0625rem;
+  .skip-link:focus {
+    position: absolute;
   }
 </style>

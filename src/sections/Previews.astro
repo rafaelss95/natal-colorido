@@ -3,11 +3,13 @@ import { sampleImages } from '#assets/page-images';
 import BuyButton from '#components/BuyButton.astro';
 import DrawingCard from '#components/DrawingCard.astro';
 import DrawingMeta from '#components/DrawingMeta.astro';
+import FreeSample from '#components/FreeSample.astro';
 import PageZoom from '#components/PageZoom.astro';
+import PreviewModeSwitch from '#components/PreviewModeSwitch.astro';
+import SectionEdge from '#components/SectionEdge.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import SegmentedControl from '#components/SegmentedControl.astro';
 import { samplePhotoSizing } from '#source/art-image';
-import { ButtonVariant } from '#source/button-variant';
+import { BuyButtonVariant } from '#source/buy-button-variant';
 import { ButtonWidth } from '#source/button-width';
 import { checkoutLink } from '#source/checkout-link';
 import { CheckoutLocation } from '#source/checkout-location';
@@ -15,14 +17,14 @@ import { copy, sampleNote, samplesMoreCount } from '#source/copy';
 import { samplePages } from '#source/ebook';
 import { DrawingLevel, gameDrawings } from '#source/game-drawings';
 import { PageShape } from '#source/page-shape';
-import {
-  SegmentedControlRole,
-  SegmentedControlSize,
-  SegmentedControlWidth,
-} from '#source/segmented-control';
+import { StoryCharacter } from '#source/story-character';
 import { BuyButtonElement } from '#source/buy-button-element';
-import { BuyButtonPlacement } from '#source/buy-button-placement';
+import { BuyButtonShape } from '#source/buy-button-shape';
+import type { EdgeSlope } from '#source/edge-slope';
 
+type Props = { slope: EdgeSlope };
+
+const { slope } = Astro.props;
 const levelLabels = {
   [DrawingLevel.DETAILED]: copy.text.drawingLevelDetailed,
   [DrawingLevel.SIMPLE]: copy.text.drawingLevelSimple,
@@ -33,20 +35,19 @@ const samples = samplePages.map(({ image, title }) => ({
     gameDrawings.find(({ id }) => id === image)?.level ?? DrawingLevel.SIMPLE,
   title,
 }));
-const previewModes = [
-  { label: copy.text.previewLineTab, mode: 'line' },
-  { label: copy.text.previewColorTab, mode: 'color' },
-] as const;
 const checkoutLocation = CheckoutLocation.PREVIEWS;
 ---
 <section
-  class="section section-tint"
+  class="section section-blue"
   data-checkout-location={checkoutLocation}
   data-part="previews"
   id="desenhos"
 >
+  <SectionEdge slope={slope} />
   <div class="container section-stack">
     <SectionHeading
+      slope={slope}
+      character={StoryCharacter.RUBI}
       shouldReveal
       eyebrow={copy.text.navigationDrawings}
       title={copy.text.previewsTitle}
@@ -55,15 +56,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
     </SectionHeading>
     <div class="previews-gallery" data-mode="line" data-part="preview-gallery">
       <div class="previews-toolbar">
-        <SegmentedControl
-          label={copy.text.previewModeLabel}
-          modes={previewModes}
-          role={SegmentedControlRole.TABLIST}
-          segmentPart="preview-tab"
-          selectedMode="line"
-          size={SegmentedControlSize.LARGE}
-          width={SegmentedControlWidth.FULL_ON_PHONE}
-        />
+        <PreviewModeSwitch />
       </div>
       <ul class="previews-sample-grid">
         {samples.map((page) => (
@@ -109,8 +102,8 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
             <BuyButton
               element={BuyButtonElement.FACE}
               hasPrice
-              placement={BuyButtonPlacement.CARD_EDGE}
-              variant={ButtonVariant.COMPACT}
+              shape={BuyButtonShape.FLUSH}
+              variant={BuyButtonVariant.COMPACT}
               width={ButtonWidth.FULL}
             />
           </a>
@@ -119,29 +112,30 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
       <p class="previews-sample-note">
         {sampleNote(samplePages.length, gameDrawings.length)}
       </p>
+      <FreeSample />
     </div>
   </div>
 </section>
 <script>
-  import '#scripts/preview-mode';
+  import '#scripts/preview-paint';
 </script>
 <style>
   .previews-gallery {
+    --painted-clip: polygon(0 0, 130% 0, 100% 100%, 0 100%);
+    --unpainted-clip: polygon(0 0, 0 0, -30% 100%, 0 100%);
     display: flex;
     flex-direction: column;
     gap: var(--space-16);
   }
 
   .previews-gallery[data-mode='color'] {
-    --color-page-display: block;
-    --color-page-opacity: 1;
-    --line-page-display: none;
+    --opposite-mode-clip: var(--unpainted-clip);
+    --selected-mode-clip: var(--painted-clip);
   }
 
   .previews-gallery[data-mode='line'] {
-    --color-page-display: none;
-    --color-page-opacity: 0;
-    --line-page-display: block;
+    --opposite-mode-clip: var(--painted-clip);
+    --selected-mode-clip: var(--unpainted-clip);
   }
 
   .previews-sample-grid {
@@ -160,6 +154,18 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
 
   .previews-sample-item {
     display: grid;
+  }
+
+  .previews-sample-item:not([data-painted], [data-peeking]) {
+    --color-page-clip: var(--selected-mode-clip);
+  }
+
+  .previews-sample-item[data-painted] {
+    --color-page-clip: var(--painted-clip);
+  }
+
+  .previews-sample-item[data-peeking]:not([data-painted]) {
+    --color-page-clip: var(--opposite-mode-clip);
   }
 
   .previews-sample-more {
@@ -197,7 +203,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
 
   .previews-sample-more-detail {
     color: color-mix(in oklab, var(--snow) 75%, transparent);
-    font-size: var(--font-size-13);
+    font-size: var(--font-size-15);
     line-height: var(--line-height-normal);
 
     @media (--below-laptop-screen) {
@@ -217,7 +223,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
 
   .previews-sample-note {
     color: var(--text-soft);
-    font-size: var(--font-size-14);
+    font-size: var(--font-size-15);
     line-height: var(--line-height-relaxed);
     text-align: center;
   }

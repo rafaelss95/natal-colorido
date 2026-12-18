@@ -7,7 +7,6 @@ import { ButtonTone } from '#source/button-tone';
 import { copy } from '#source/copy';
 import { DialogSize } from '#source/dialog-size';
 import { DrawingLevel } from '#source/game-drawings';
-import { IconSize } from '#source/icons';
 ---
 <Dialog
   aria-labelledby="game-done-title"
@@ -35,10 +34,10 @@ import { IconSize } from '#source/icons';
         data-part="game-done-level"
       >
         <span class="game-done-level-simple">
-          <LevelStars level={DrawingLevel.SIMPLE} size={IconSize.MEDIUM} />
+          <LevelStars level={DrawingLevel.SIMPLE} />
         </span>
         <span class="game-done-level-detailed">
-          <LevelStars level={DrawingLevel.DETAILED} size={IconSize.MEDIUM} />
+          <LevelStars level={DrawingLevel.DETAILED} />
         </span>
       </span>
     </p>

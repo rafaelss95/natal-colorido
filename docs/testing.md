@@ -24,31 +24,113 @@ The project checks read TypeScript with `createSourceFile` from the TypeScript 5
 
 ## Browser tests
 
-`npm run build` and then `npm run test:browser` open the built site in Chromium at 1440 by 900, at 820 by 1180, and at 390 by 844. The tests click through the theme, the questions, the book, the color mode, the offer, and the exit offer, check the console, and compare every section with the screenshots in `tests/browser/screenshots`. Each section screenshot starts at the top of its section, after the animations end, so a section that changes height moves no other screenshot. The last frame of each finished animation is then written to its element and the animation is removed, because Chromium can keep drawing an element with a finished animation on a layer of its own, where text comes out a little different from one run to the next.
+`npm run build` and then `npm run test:browser` open the built site in Chromium. The first run needs `npx playwright install chromium webkit`.
 
-Each section screenshot is named after the `data-part` of its section, such as `light-offer.png`, so adding or moving a section changes only that section's screenshot.
+The tests run in four projects.
 
-They also run axe on both themes, keep the first load within a request and byte budget on one origin, and check that the price and the buy button show before scrolling and lead to the checkout. `card-heights.spec.ts` treats as a card any rounded surface of at least 140 by 100 pixels outside an `aria-hidden` element, and checks at every width from phone to desktop that cards side by side line up. `hero-pair.spec.ts` checks at 1024, 1280, and 1440 wide that the captions under the cover and the game stay on one line, inside the screen, and level with the hero buttons. `checkout-click-iphone.spec.ts` and `checkout-click-instagram.spec.ts` run alone in the `iphone` project, on WebKit with the iPhone 15 screen, in Safari and in the Instagram browser. They check that a tap on the buy link before PostHog starts sends one beacon, names the iPhone and the Instagram app, carries a session, and still opens the checkout. A tap on WebKit stops the page from loading, the PostHog library included, so PostHog never starts on that page. So the WebKit check that the click and the pageview PostHog sends next share one session, one visitor, and one device uses a click that opens the checkout in a new tab and leaves the store loading. The Chromium projects check the same after a click on the same tab, holding the PostHog library until after the click. WebKit does not let a test read a beacon body, so `checkout-click-steps.ts` copies the text of each beacon body to the test through a page binding as the page sends it. The first run needs `npx playwright install chromium webkit`.
+- `desktop` at 1440 by 900
+- `iphone` with the iPhone 15 screen, on WebKit, only for the checkout clicks
+- `phone` at 390 by 844
+- `tablet` at 820 by 1180
 
-Every context sends the outside requests that no test answers to a closed port on the machine, through the `proxy` option in `playwright.config.ts`, so a request that slips past `route` can never reach a real host. Chromium and WebKit both let a `sendBeacon` sent on `pagehide`, such as the `$pageleave` of PostHog, slip past `route`, and that is how test events once reached production PostHog.
+The tests click through the theme, the questions, the book, the color mode, the offer, and the exit offer. They also check the console.
 
-The store pixel is tested on a production build. Playwright builds the site into `dist-pixel` with the Workers Builds branch set to `main`, the pixel switched on, and a test pixel id, and serves it beside the test build. `pixel-production.spec.ts` keeps the order of the scripts in the built page, answers the request for the Meta library with a mock that records each call, and blocks every other outside request, so no event reaches Meta, PostHog, or Cloudflare. It covers a first visit that reports the store while the cookie notice is still open, a refusal that stops later events and blocks the next load, a returning visitor who accepted, a reload, the sections seen, the sample zoom, the price after the offer, and every buy button with the visit tags.
+### Screenshots
+
+The tests compare every section with the screenshots in `tests/browser/screenshots`. Each screenshot starts at the top of its section, after the animations end, so a section that changes height moves no other screenshot. It is named after the `data-part` of its section, such as `light-offer.png`, so adding or moving a section changes only that section's screenshot.
+
+The last frame of each finished animation is written to its element and the animation is removed. Chromium can keep drawing an element with a finished animation on a layer of its own, where text comes out a little different from one run to the next.
+
+### What the page must keep
+
+- `accessibility.spec.ts` runs axe on both themes
+- `card-heights.spec.ts` checks at every width from phone to desktop that cards side by side line up. A card is any rounded surface of at least 140 by 100 pixels outside an `aria-hidden` element. A heading beside a card counts as the top of the column it opens
+- `family-fit.spec.ts` and `offer-fit.spec.ts` check that the family photo and the whole book offer fit each screen in `laptop-screens.ts`
+- `hero-pair.spec.ts` checks at 1024, 1280, and 1440 wide that the captions under the cover and the game stay on one line, inside the screen, and level with the hero buttons
+- `night-stars.spec.ts` checks from phone to desktop that no star of the dark hero touches its text or buttons
+- `page-budget.spec.ts` keeps the first load within a request and byte budget on one origin
+- `section-lights.spec.ts` checks that the lights of each section hang inside the box that cuts them, because an iPhone cut that box from top to bottom too
+
+Other tests check that the price and the buy button show before scrolling and lead to the checkout.
+
+### Checkout clicks
+
+`checkout-click-iphone.spec.ts` covers Safari and `checkout-click-instagram.spec.ts` covers the Instagram browser. Both run alone in the `iphone` project. They check that a tap on the buy link before PostHog starts does four things.
+
+- Carries a session
+- Names the iPhone and the Instagram app
+- Sends one beacon
+- Still opens the checkout
+
+A tap on WebKit stops the page from loading, the PostHog library included, so PostHog never starts on that page. To check that the click and the pageview PostHog sends next share one session, one visitor, and one device, the WebKit test uses a click that opens the checkout in a new tab and leaves the store loading. The Chromium projects check the same after a click on the same tab, holding the PostHog library until after the click.
+
+WebKit does not let a test read a beacon body. So `checkout-click-steps.ts` copies the text of each beacon body to the test through a page binding as the page sends it.
+
+### Outside requests
+
+Every context sends the outside requests that no test answers to a closed port on the machine, through the `proxy` option in `playwright.config.ts`. A request that slips past `route` can then never reach a real host.
+
+Chromium and WebKit both let a `sendBeacon` sent on `pagehide`, such as the `$pageleave` of PostHog, slip past `route`. That is how test events once reached production PostHog.
+
+### Store pixel
+
+The store pixel is tested on a production build. Playwright builds the site into `dist-pixel` with the Workers Builds branch set to `main`, the pixel switched on, and a test pixel id, and serves it beside the test build.
+
+`pixel-production.spec.ts` keeps the order of the scripts in the built page. It answers the request for the Meta library with a mock that records each call and blocks every other outside request, so no event reaches Meta, PostHog, or Cloudflare. It covers these cases.
+
+- A first visit that reports the store while the notice is still open
+- A refusal that stops later events and blocks the next load
+- A returning visitor who accepted
+- A reload
+- Every buy button with the visit tags
+- The price after the offer
+- The sample zoom
+- The sections seen
 
 ## Flaky tests
 
-A test proves a condition, never a delay. `source/checks/flaky-test-rules.ts` fails any file under `tests` and any test beside its module that waits a fixed time with `waitForTimeout` or `setTimeout`, waits for `networkidle`, leans on `Math.random`, focuses a test with `.only`, stops at `page.pause`, or sets `retries`. Wait for what the visitor would see instead, with `expect`, `expect.poll`, or a helper such as `gotoAndSettle` in `tests/browser/network-steps.ts`.
+A test proves a condition, never a delay. Wait for what the visitor would see, with `expect`, `expect.poll`, or a helper such as `gotoAndSettle` in `tests/browser/network-steps.ts`.
+
+`source/checks/flaky-test-rules.ts` reads every file under `tests` and every test beside its module. It fails a test that does any of these.
+
+- Focuses a test with `.only`
+- Leans on `Math.random`
+- Sets `retries`
+- Stops at `page.pause`
+- Waits a fixed time with `waitForTimeout` or `setTimeout`
+- Waits for `networkidle`
 
 Playwright forbids a focused test everywhere and retries a failed test only in CI. `failOnFlakyTests` makes a test that passes only on a retry fail the run as flaky instead of hiding it.
 
 `npm run test:browser:repeat` runs the browser tests touched by the changes since `origin/main` three times each. CI runs it on a pull request before the full suite, so a new test that passes only sometimes fails there first.
 
-After the build, `npm run check:lighthouse` runs Lighthouse on the phone and desktop presets and fails under 100 for accessibility, best practices, and SEO or under 90 for performance. The performance score moves a few points between runs, so the byte budget is the steady guard.
+## Lighthouse
 
-CI runs the same steps in parallel jobs. The check job runs the static checks and the unit tests. The generated job makes again the video, the book, and the drawings when a file they read changed, and fails when one comes out different from the committed file, as `docs/artwork.md` describes. The browser job runs once for each project in `playwright.config.ts`, desktop, iphone, phone, and tablet, at the same time, and only the desktop run checks the built images and runs Lighthouse. The iphone run installs WebKit and the others Chromium, and each download is cached between runs. The secrets job runs `npm run check:secrets`, which scans every commit of the Git history with gitleaks and prints each finding redacted. The workflow pins the gitleaks version and checks the download against the checksums of its release. Locally, the script needs gitleaks installed, so `npm run check` leaves it out.
+After the build, `npm run check:lighthouse` runs Lighthouse on the phone and desktop presets. It fails under 100 for accessibility, best practices, and SEO or under 90 for performance. The performance score moves a few points between runs, so the byte budget is the steady guard.
 
-CI skips a draft pull request. A workflow that listens to `pull_request` uses `opened`, `synchronize`, `reopened`, and `ready_for_review`, and each job checks `github.event.pull_request.draft == false`, so the run starts when the pull request leaves draft. A push to `main` still runs. Concurrency cancels the older run for that pull request. CI also checks that the pull request title is a Conventional Commit.
+## Continuous integration
 
-When a visual change is intended, run the Update generated files workflow on the branch in GitHub Actions. Screenshots updated on another machine differ from the ones CI takes by about 1% of the pixels, even on Ubuntu 24.04 with the same packages, so CI would reject them. The workflow makes again the generated files that changed, as `docs/artwork.md` describes, and commits them and the new screenshots. The workflow pushes with the `GENERATED_FILES_TOKEN` secret, a fine-grained token of the repository owner that can write the contents of this repository, so its commit starts CI like any push of the owner. Without the secret it pushes with the token of the workflow, and GitHub holds CI on that commit until someone approves it.
+CI runs the same steps in parallel jobs.
+
+- `browser` runs once for each project in `playwright.config.ts`, all at the same time. Only the desktop run checks the built images and runs Lighthouse. The iphone run installs WebKit and the others Chromium, and each download is cached between runs
+- `check` runs the static checks and the unit tests
+- `generated` makes again the video, the book, and the drawings when a file they read changed. It fails when one comes out different from the committed file, as `docs/artwork.md` describes
+- `pull-request-title` checks that the title is a Conventional Commit
+- `secrets` runs `npm run check:secrets`, which scans every commit of the Git history with gitleaks and prints each finding redacted
+
+The workflow pins the gitleaks version and checks the download against the checksums of its release. Locally, the script needs gitleaks installed, so `npm run check` leaves it out.
+
+### When it runs
+
+CI skips a draft pull request. A workflow that listens to `pull_request` uses `opened`, `synchronize`, `reopened`, and `ready_for_review`, and each job checks `github.event.pull_request.draft == false`, so the run starts when the pull request leaves draft. A push to `main` still runs. Concurrency cancels the older run for that pull request.
+
+### Updating the screenshots
+
+When a visual change is intended, run the Update generated files workflow on the branch in GitHub Actions. It makes again the generated files that changed, as `docs/artwork.md` describes, and commits them and the new screenshots.
+
+Do not commit screenshots updated on another machine. They differ from the ones CI takes by about 1% of the pixels, even on Ubuntu 24.04 with the same packages, so CI would reject them.
+
+The workflow pushes with the `GENERATED_FILES_TOKEN` secret, a fine-grained token of the repository owner that can write the contents of this repository, so its commit starts CI like any push of the owner. Without the secret it pushes with the token of the workflow, and GitHub holds CI on that commit until someone approves it.
 
 ## What each check enforces
 

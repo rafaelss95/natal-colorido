@@ -1,21 +1,31 @@
 ---
+import DrawnUnderline from '#components/DrawnUnderline.astro';
+import CrayonDoodle from '#sections/hero/CrayonDoodle.astro';
+import CrayonGrain from '#sections/hero/CrayonGrain.astro';
 import HeroBuy from '#sections/hero/HeroBuy.astro';
+import NightStars from '#sections/hero/NightStars.astro';
 import ProductPair from '#sections/hero/ProductPair.astro';
 import Snowfall from '#sections/hero/Snowfall.astro';
 import { ageRangesInYears } from '#source/age-ranges';
 import { CheckoutLocation } from '#source/checkout-location';
 import { ageNote, copy, heroTitle } from '#source/copy';
 import { gameDrawings } from '#source/game-drawings';
+import { HeroDoodle } from '#source/hero-doodle';
+import { splitLastWord } from '#source/last-word';
 import { ProductPairVariant } from '#source/product-pair-variant';
 
 const checkoutLocation = CheckoutLocation.HERO;
+const { lastWord: accentLastWord, leadingText: accentLeadingText } =
+  splitLastWord(copy.text.heroTitleAccent);
 ---
 <section
   class="hero"
   data-checkout-location={checkoutLocation}
   data-part="hero"
 >
+  <NightStars />
   <Snowfall />
+  <CrayonGrain />
   <div class="container hero-grid">
     <div class="hero-copy">
       <div class="hero-text">
@@ -24,16 +34,24 @@ const checkoutLocation = CheckoutLocation.HERO;
             ageRangesInYears.book.minimum,
             ageRangesInYears.book.maximum,
           )}
+          <CrayonDoodle doodle={HeroDoodle.STAR} />
         </p>
         <h1 class="hero-title">
           {heroTitle(gameDrawings.length)}{' '}
-          <span class="hero-accent">{copy.text.heroTitleAccent}</span>
+          <span class="hero-accent">
+            {accentLeadingText}
+            <DrawnUnderline>
+              {accentLastWord}
+              <CrayonDoodle doodle={HeroDoodle.SPARKLES} />
+            </DrawnUnderline>
+          </span>
         </h1>
         <div class="hero-products" data-part="hero-products">
           <ProductPair variant={ProductPairVariant.COMPACT} />
         </div>
         <p class="hero-digital-note">{copy.text.heroDigitalNote}</p>
         <p class="hero-lead">{copy.text.heroLead}</p>
+        <CrayonDoodle doodle={HeroDoodle.ARROW} />
       </div>
       <HeroBuy />
     </div>
@@ -46,6 +64,24 @@ const checkoutLocation = CheckoutLocation.HERO;
 </section>
 <style>
   .hero {
+    background-color: var(--section-yellow);
+    background-image:
+      radial-gradient(ellipse at 55% 45%, var(--hero-glow), transparent 65%),
+      radial-gradient(
+        circle at 100% 0%,
+        var(--blob-pink) 0 11rem,
+        transparent 11.5rem
+      ),
+      radial-gradient(
+        circle at 0% 55%,
+        var(--blob-blue) 0 9rem,
+        transparent 9.5rem
+      ),
+      radial-gradient(
+        circle at 100% 100%,
+        var(--blob-green) 0 10rem,
+        transparent 10.5rem
+      );
     min-height: 100cqh;
     overflow: hidden;
     position: relative;
@@ -57,17 +93,19 @@ const checkoutLocation = CheckoutLocation.HERO;
   }
 
   .hero-accent {
+    --section-accent: var(--paint-red);
     color: var(--cranberry-ink);
   }
 
   .hero-age {
-    background-color: var(--pine-soft);
+    background-color: var(--paint-light-yellow);
     border-radius: var(--radius-pill);
-    color: var(--pine-ink);
+    color: var(--cocoa);
     font-size: var(--font-size-13);
     font-weight: 600;
     line-height: var(--line-height-normal);
     padding: var(--space-4) var(--space-12);
+    position: relative;
 
     @media (--desktop-screen) {
       align-self: flex-start;
@@ -127,18 +165,18 @@ const checkoutLocation = CheckoutLocation.HERO;
 
     @media (--below-desktop-screen) {
       gap: var(--space-40);
-      padding-bottom: var(--space-56);
+      padding-bottom: calc(var(--space-56) + var(--section-edge-rise));
     }
 
     @media (--desktop-screen) {
       align-items: end;
       gap: var(--space-64);
       grid-template-columns: 1.1fr 0.9fr;
-      padding-bottom: var(--space-80);
+      padding-bottom: calc(var(--space-80) + var(--section-edge-rise));
     }
 
     @media (--phone-screen) {
-      padding-top: var(--space-16);
+      padding-top: var(--space-24);
     }
 
     @media (--tablet-screen) {
@@ -190,6 +228,7 @@ const checkoutLocation = CheckoutLocation.HERO;
   .hero-text {
     display: flex;
     flex-direction: column;
+    position: relative;
 
     @media (--phone-screen) {
       gap: var(--space-10);
@@ -206,9 +245,10 @@ const checkoutLocation = CheckoutLocation.HERO;
     font-weight: 600;
     letter-spacing: var(--letter-spacing-tight);
     line-height: var(--line-height-tight);
+    text-wrap: balance;
 
     @media (--phone-screen) {
-      font-size: var(--font-size-36);
+      font-size: clamp(var(--font-size-28), 8.75vw, var(--font-size-36));
     }
 
     @media (--tablet-screen) {
@@ -223,6 +263,10 @@ const checkoutLocation = CheckoutLocation.HERO;
 
     @media (--desktop-screen) {
       padding-bottom: calc(var(--space-20) + 0.8125rem * 1.4);
+    }
+
+    @media (--phone-screen) {
+      display: none;
     }
 
     @media (--tablet-screen) and (--below-desktop-screen) {

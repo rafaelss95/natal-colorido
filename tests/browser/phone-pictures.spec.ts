@@ -1,0 +1,27 @@
+import { expect, test } from '@playwright/test';
+import { gotoAndSettle } from '#tests/browser/network-steps';
+
+const PHONE_PICTURE_COUNT = 2;
+
+test('the book and the game of the phone copy load only where they show', async ({ page }) => {
+  const imagePaths: string[] = [];
+  page.on('request', (request) => {
+    if (request.resourceType() === 'image') {
+      imagePaths.push(request.url());
+    }
+  });
+  await gotoAndSettle(page, '/');
+  const products = page.locator('[data-part="hero-products"]');
+  const isShown = await products.isVisible();
+  const pictures = products.locator('picture img');
+  await expect(pictures).toHaveCount(PHONE_PICTURE_COUNT);
+  for (const picture of await pictures.all()) {
+    const sources = (await picture.getAttribute('srcset')) ?? '';
+    await expect(picture).toHaveAttribute('fetchpriority', 'high');
+    await expect(picture).toHaveAttribute('loading', 'eager');
+    const requested = imagePaths.filter(
+      (url) => url.startsWith('http') && sources.includes(new URL(url).pathname),
+    );
+    expect(requested).toHaveLength(isShown ? 1 : 0);
+  }
+});

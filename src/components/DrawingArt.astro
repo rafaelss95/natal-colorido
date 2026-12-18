@@ -53,10 +53,13 @@ const responsiveImage =
   }
 
   .drawing-art-color {
+    clip-path: var(--color-page-clip);
     inset: 0;
-    opacity: var(--color-page-opacity);
     position: absolute;
-    transition: opacity var(--duration-600) var(--ease-out);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: clip-path var(--duration-1200) var(--ease-standard);
+    }
   }
 
   .drawing-art-image {

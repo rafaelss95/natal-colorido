@@ -1,8 +1,9 @@
 ---
 import Button from '#components/Button.astro';
+import TextLink from '#components/TextLink.astro';
 import { ButtonSize } from '#source/button-size';
 import { ButtonTone } from '#source/button-tone';
-import { CookieBannerPlacement } from '#source/cookie-banner-placement';
+import { CookieBannerVariant } from '#source/cookie-banner-variant';
 import { cookieBannerScript } from '#source/cookie-consent';
 import { copy } from '#source/copy';
 import { scriptHash, servedInlineScript } from '#source/inline-scripts';
@@ -12,13 +13,13 @@ import {
   metaPixelIdentifier,
 } from '#source/meta-pixel';
 
-type Props = { placement: CookieBannerPlacement };
+type Props = { variant: CookieBannerVariant };
 
-const { placement } = Astro.props;
-const placementClasses = {
-  [CookieBannerPlacement.GAME]: 'cookie-banner-game',
-  [CookieBannerPlacement.STORE]: 'cookie-banner-store',
-} satisfies Record<CookieBannerPlacement, string>;
+const { variant } = Astro.props;
+const variantClasses = {
+  [CookieBannerVariant.COMPACT]: 'cookie-banner-compact',
+  [CookieBannerVariant.REGULAR]: 'cookie-banner-regular',
+} satisfies Record<CookieBannerVariant, string>;
 const environment = metaPixelEnvironmentFrom(process.env);
 const hasAdPixel =
   isMetaPixelEnabled(environment.flag) &&
@@ -28,22 +29,23 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 ---
 <div
   aria-labelledby="cookie-banner-title"
-  class:list={['cookie-banner', placementClasses[placement]]}
+  class:list={['cookie-banner', variantClasses[variant]]}
   data-part="cookie-banner"
   role="region"
 >
   <div class="cookie-banner-inner">
     <div class="cookie-banner-copy">
-      <h2 class="cookie-banner-title" id="cookie-banner-title">
+      <h2
+        class="cookie-banner-title visually-hidden-on-phone"
+        id="cookie-banner-title"
+      >
         {copy.text.cookieBannerTitle}
       </h2>
       <p class="cookie-banner-text">
         {copy.text.cookieBannerText}{' '}
         {hasAdPixel && <>{copy.text.cookieBannerPixelText} </>}
         {copy.text.cookiePrivacyLead}{' '}
-        <a class="cookie-banner-link" href="/privacidade/">
-          {copy.text.cookiePrivacyLink}
-        </a>
+        <TextLink href="/privacidade/">{copy.text.cookiePrivacyLink}</TextLink>
       </p>
     </div>
     <div class="cookie-banner-actions">
@@ -82,13 +84,45 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .cookie-banner-compact {
+    @media (--phone-screen) {
+      border-radius: var(--radius-16) var(--radius-16) 0 0;
+      flex-shrink: 0;
+      padding: var(--space-6) var(--space-12);
+      position: relative;
+    }
+
+    @media (--tablet-screen) {
+      border-radius: var(--radius-20);
+      bottom: 1.5rem;
+      filter: drop-shadow(0 1rem 1.25rem rgb(0 0 0 / 18%));
+      padding: var(--space-16) var(--space-20);
+      position: fixed;
+      right: 1.5rem;
+      width: 22rem;
+    }
+  }
+
   .cookie-banner-copy {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
   }
 
-  .cookie-banner-game {
+  .cookie-banner-inner {
+    display: flex;
+    flex-direction: column;
+
+    @media (--phone-screen) {
+      gap: var(--space-6);
+    }
+
+    @media (--tablet-screen) {
+      gap: var(--space-12);
+    }
+  }
+
+  .cookie-banner-regular {
     filter: drop-shadow(0 1rem 1.25rem rgb(0 0 0 / 18%));
 
     @media (--rail-layout) {
@@ -109,51 +143,12 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     }
   }
 
-  .cookie-banner-inner {
-    display: flex;
-    flex-direction: column;
-
-    @media (--phone-screen) {
-      gap: var(--space-8);
-    }
-
-    @media (--tablet-screen) {
-      gap: var(--space-12);
-    }
-  }
-
-  .cookie-banner-link {
-    color: var(--pine-ink);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.1875rem;
-  }
-
-  .cookie-banner-store {
-    @media (--phone-screen) {
-      border-radius: var(--radius-16) var(--radius-16) 0 0;
-      flex-shrink: 0;
-      padding: var(--space-8) var(--space-16);
-      position: relative;
-    }
-
-    @media (--tablet-screen) {
-      border-radius: var(--radius-20);
-      bottom: 1.5rem;
-      filter: drop-shadow(0 1rem 1.25rem rgb(0 0 0 / 18%));
-      padding: var(--space-16) var(--space-20);
-      position: fixed;
-      right: 1.5rem;
-      width: 22rem;
-    }
-  }
-
   .cookie-banner-text {
     color: var(--text-soft);
 
     @media (--phone-screen) {
       font-size: var(--font-size-12);
-      line-height: var(--line-height-normal);
+      line-height: var(--line-height-snug);
     }
 
     @media (--tablet-screen) {
@@ -166,15 +161,6 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     color: var(--text);
     font-size: var(--font-size-16);
     font-weight: 600;
-
-    @media (--phone-screen) {
-      clip-path: inset(50%);
-      height: 0.0625rem;
-      overflow: hidden;
-      position: absolute;
-      white-space: nowrap;
-      width: 0.0625rem;
-    }
   }
 
   @keyframes cookie-in {

@@ -5,7 +5,11 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-part="p
   if (dialog == null) {
     continue;
   }
+  const colorLayer = dialog.querySelector<HTMLElement>('[data-part="drawing-color"]');
   button.addEventListener('click', () => {
+    if (colorLayer != null) {
+      colorLayer.hidden = false;
+    }
     dialog.showModal();
     dialog.focus();
   });

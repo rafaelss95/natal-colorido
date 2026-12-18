@@ -1,4 +1,5 @@
 ---
+import HoverIcon from '#components/HoverIcon.astro';
 import AwardIcon from '#components/icons/AwardIcon.astro';
 import BookOpenIcon from '#components/icons/BookOpenIcon.astro';
 import CalendarIcon from '#components/icons/CalendarIcon.astro';
@@ -44,24 +45,22 @@ const includedItems = [
 ] as const satisfies ReadonlyArray<IncludedItem>;
 const tagLabels = {
   [IncludedTag.BONUS]: copy.text.includedBonusTag,
-  [IncludedTag.INCLUDED]: copy.text.includedTag,
-} as const satisfies Readonly<Record<IncludedTag, string>>;
+  [IncludedTag.INCLUDED]: null,
+} as const satisfies Readonly<Record<IncludedTag, string | null>>;
 ---
 <div class="offer-included">
   <h3 class="offer-included-title">{copy.text.includedTitle}</h3>
   <ul class="offer-included-list">
     {includedItems.map((item) => (
       <li class="hover-group offer-included-item">
-        <span class="hover-tilt offer-included-icon">
-          <item.icon size={IconSize.LARGE} />
-        </span>
+        <HoverIcon icon={item.icon} size={IconSize.LARGE} />
         <span class="offer-included-text">
           <span class="offer-included-label">{item.label}</span>
           <span class="offer-included-purpose">{item.purpose}</span>
         </span>
-        <span class="offer-included-tag" data-tag={item.tag}>
-          {tagLabels[item.tag]}
-        </span>
+        {tagLabels[item.tag] != null && (
+          <span class="offer-included-tag">{tagLabels[item.tag]}</span>
+        )}
       </li>
     ))}
   </ul>
@@ -70,6 +69,7 @@ const tagLabels = {
   .offer-included {
     display: flex;
     flex-direction: column;
+    flex-grow: 1;
 
     @media (--below-desktop-screen) {
       gap: var(--space-12);
@@ -84,16 +84,12 @@ const tagLabels = {
     }
   }
 
-  .offer-included-icon {
-    color: var(--cranberry);
-    display: flex;
-    flex-shrink: 0;
-  }
-
   .offer-included-item {
+    --hover-icon-color: var(--pine-ink);
     align-items: center;
     color: var(--text);
     display: flex;
+    flex-grow: 1;
     font-size: var(--font-size-15);
     gap: var(--space-12);
     line-height: var(--line-height-snug);
@@ -102,12 +98,8 @@ const tagLabels = {
       padding-block: var(--space-6);
     }
 
-    @media (--desktop-screen) and (--short-screen) {
+    @media (--desktop-screen) {
       padding-block: var(--space-2);
-    }
-
-    @media (--desktop-screen) and (--tall-screen) {
-      padding-block: var(--space-6);
     }
   }
 
@@ -122,35 +114,28 @@ const tagLabels = {
   .offer-included-list {
     display: flex;
     flex-direction: column;
+    flex-grow: 1;
   }
 
   .offer-included-purpose {
     color: var(--text-soft);
-    font-size: var(--font-size-13);
+    font-size: var(--font-size-15);
 
-    @media (--desktop-screen) and (--short-screen) {
+    @media (--desktop-screen) and (--very-short-screen) {
       display: none;
     }
   }
 
   .offer-included-tag {
+    background-color: var(--gold);
     border-radius: var(--radius-pill);
+    color: color-mix(in oklab, var(--pine) 70%, var(--black));
     flex-shrink: 0;
-    font-size: var(--font-size-11);
+    font-size: var(--font-size-12);
     font-weight: 700;
     letter-spacing: var(--letter-spacing-wide);
     padding: var(--space-4) var(--space-10);
     text-transform: uppercase;
-  }
-
-  .offer-included-tag[data-tag='bonus'] {
-    background-color: var(--gold);
-    color: color-mix(in oklab, var(--pine) 70%, var(--black));
-  }
-
-  .offer-included-tag[data-tag='included'] {
-    background-color: var(--pine-soft);
-    color: var(--pine-ink);
   }
 
   .offer-included-text {

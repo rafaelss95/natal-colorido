@@ -52,7 +52,11 @@ A disabled control uses `cursor: not-allowed`. A disabled `input`, `select`, or 
 
 ## Components
 
-A component takes props that name the choice, such as `width={ButtonWidth.FULL}`, and sets its own classes from them. It maps each enum member to its class by name, as in `const widthClasses = { [ButtonWidth.FULL]: 'buy-width-full' } satisfies Record<ButtonWidth, string>`, so a search for the class finds where it is set and a new member fails the type check until it has a class. A member that keeps the base look maps to `null`, so the page carries no class without a style. A prop that picks a look is an enum, so two choices can never contradict each other. A boolean prop only turns a state on or off, such as `isOpen`. A parent that needs to place a component wraps it in its own element. The Astro `Image` component is the exception, because it renders a single `img`.
+A component takes props that name the choice, such as `width={ButtonWidth.FULL}`, and sets its own classes from them. It maps each enum member to its class by name, as in `const widthClasses = { [ButtonWidth.FULL]: 'buy-width-full' } satisfies Record<ButtonWidth, string>`, so a search for the class finds where it is set and a new member fails the type check until it has a class. A member that keeps the base look maps to `null`, so the page carries no class without a style.
+
+A prop that picks a look is an enum, so two choices can never contradict each other. `variant` picks the whole look, and a prop that picks one part of it takes the name of that part: `shape`, `size`, `tone`, or `width`. A member says how the component looks, such as `LARGE` or `ON_DARK`, and never where it appears.
+
+A boolean prop only turns a state on or off, such as `isOpen`. A parent that needs to place a component wraps it in its own element. The Astro `Image` component is the exception, because it renders a single `img`.
 
 A primary button comes after the secondary one: on the right when they sit side by side, and below when they stack on a phone. The markup keeps that order and the style sheet never reverses it, so the order a screen reader and the Tab key follow is the order the eye sees.
 
@@ -92,17 +96,17 @@ Define breakpoints with `@custom-media` in `breakpoints.css`. Pair a breakpoint 
 
 Choose animation behavior by interaction. When the styles animate or transition, the motion sits inside `prefers-reduced-motion: no-preference`, and any gentler version sits inside `prefers-reduced-motion: reduce`.
 
-Hover motion comes from the shared classes in `animations.css`, and a component does not write its own. A card, any surface that groups content, carries `hover-lift`, so on hover it rises 0.375rem and gains a soft shadow over 0.25s. The card sets its resting shadow in `--card-shadow` and leaves `box-shadow` to `hover-lift`.
+Hover motion comes from the shared classes in `animations.css`, and a component does not write its own. A card, any surface that groups content, carries `hover-lift`, so on hover it rises 0.375rem and gains a soft shadow over 0.25s. The card sets its resting shadow in `--card-shadow` and leaves `box-shadow` to `hover-lift`. A note that hangs from a clothespin carries `hover-swing` instead: it sways from the top, so the clothespin stays on the cord.
 
 A photo, drawing, cover, or video inside a card carries `hover-zoom` and scales to 1.04 inside a frame that clips it while the card is hovered. A slide that thumbnails switch, such as the book viewer of the offer, stays still, so a pointer on a thumbnail moves only that thumbnail. An icon that marks a card or a row carries `hover-tilt` and tilts while the `hover-group` around it is hovered. A surface inside a card moves with its card and does not lift on its own.
 
-Buttons, links, tabs, and thumbnails are controls, not cards. They keep their own hover color and the press spring. The motion runs only where `hover: hover` matches. With reduced motion nothing moves, and a hovered card only gains its shadow.
+Buttons, links, tabs, and thumbnails are controls, not cards. They keep their own hover color and the press spring, and one that rises on hover and sinks when pressed carries `hover-press`. It sets `--hover-rise` when it needs another height, as the bar fixed to the bottom of the phone does to stay in place. The motion runs only where `hover: hover` matches. With reduced motion nothing moves, and a hovered card only gains its shadow.
 
 Give `:hover` a `(hover: none)` fallback, because a tap leaves touch screens in the hover state.
 
 A component that follows the state of an element outside it reads an inherited custom property that the state sets, as the pages of the preview gallery read `--color-page-opacity` from its mode and the shine of the buy button reads `--reveal-play-state` from `[data-visible]`. A parent that needs another look of a component gives it a prop.
 
-Cards placed side by side line up at the top and at the bottom. When one side holds a single card and the other a stack, the stack as a whole matches it. Let the shorter card stretch and center its content instead of leaving a gap. A decorative card that floats out of line on purpose sits inside an `aria-hidden` element.
+Cards placed side by side line up at the top and at the bottom. When one side holds a single card and the other a stack, the stack as a whole matches it. A heading that opens only one of the sides is part of its stack. Let the shorter card stretch and center its content instead of leaving a gap. A decorative card that floats out of line on purpose sits inside an `aria-hidden` element.
 
 ## Files
 
@@ -115,7 +119,7 @@ Pick the image format by what the image is:
 - SVG for icons, the logo and the favicon, since they are drawn shapes that stay sharp at any size. Icons are Astro components, not files.
 - WebP for page art and thumbnails, made by the Astro `Image` component or `getImage` at the size the page shows them.
 - JPEG for photos kept as sources in `src/assets`, which Astro serves as WebP, and for `public/share-image.jpg`, since some apps that build link previews do not read WebP.
-- PNG only where every pixel color must stay exact, such as the region maps of the game, which a lossy format would blur into wrong regions.
+- PNG only where every pixel color must stay exact, such as the region maps of the game, which a lossy format would blur into wrong regions, and for `public/apple-touch-icon.png`, since an iPhone takes no SVG for the icon of a saved page.
 
 ## Tests
 

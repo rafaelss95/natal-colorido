@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import type { PaintedLabel } from '#tests/browser/game-steps';
 import { copy, gameDoneSummary, gameProgressText } from '#source/copy';
 import { DrawingLevel, GAME_PATH, gameDrawings } from '#source/game-drawings';
 import { slug } from '#source/slug';
@@ -291,3 +292,67 @@ test('a reloaded drawing shows only steady controls until the card is measured',
   await expect(page.getByText(copy.text.gameLoading)).toBeHidden();
   expect(await back.boundingBox()).toEqual(backBox);
 });
+
+test('the finished picture shows the last painted part in its color', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(`${GAME_PATH}#crispim`);
+  await expect(page.getByRole('heading', { name: copy.text.drawingCrispim })).toBeVisible();
+  const last = await paintWholeDrawing(page);
+  const doneDialog = page.getByRole('dialog', { name: copy.text.gameDoneTitle });
+  await expect(doneDialog).toBeVisible();
+  if (last == null) {
+    throw new Error('Expected a painted part');
+  }
+  const { actual, expected } = await readFinishedColors(page, last);
+  expect(actual).toEqual(expected);
+});
+
+test('a finished drawing reopens with the last color selected', async ({ page }) => {
+  await page.goto(`${GAME_PATH}#crispim`);
+  await expect(page.getByRole('heading', { name: copy.text.drawingCrispim })).toBeVisible();
+  await paintWholeDrawing(page);
+  await expect(page.getByRole('dialog', { name: copy.text.gameDoneTitle })).toBeVisible();
+  await page.reload();
+  const swatches = page.locator('[data-part="game-number-swatches"] [data-part="game-swatch"]');
+  await expect(swatches.last()).toHaveAttribute('aria-pressed', 'true');
+  await expect(swatches.first()).toHaveAttribute('aria-pressed', 'false');
+});
+
+function readFinishedColors(page: Page, part: PaintedLabel): Promise<FinishedColors> {
+  return page.evaluate((pagePart) => {
+    const CENTER_DIVISOR = 2;
+    const done = document.querySelector<HTMLCanvasElement>('[data-part="game-done-image"]');
+    const paint = document.querySelector<HTMLCanvasElement>('[data-part="game-paint"]');
+    const swatches = [
+      ...document.querySelectorAll<HTMLElement>(
+        '[data-part="game-number-swatches"] [data-part="game-swatch"]',
+      ),
+    ];
+    const swatch = swatches.find(
+      (candidate) =>
+        candidate.querySelector('.game-palette-swatch-number')?.textContent ===
+        pagePart.shownNumber,
+    );
+    const dot = swatch?.querySelector<HTMLElement>('.game-palette-swatch-dot');
+    const context = done?.getContext('2d');
+    if (done == null || paint == null || dot == null || context == null) {
+      throw new Error('Missing finished picture data');
+    }
+    const scale = Math.min(done.width / paint.width, done.height / paint.height);
+    const left = (done.width - paint.width * scale) / CENTER_DIVISOR;
+    const top = (done.height - paint.height * scale) / CENTER_DIVISOR;
+    const pixelX = Math.round(left + pagePart.column * scale);
+    const pixelY = Math.round(top + pagePart.row * scale);
+    const [red = 0, green = 0, blue = 0] = context.getImageData(pixelX, pixelY, 1, 1).data;
+    const [expectedRed = 0, expectedGreen = 0, expectedBlue = 0] =
+      getComputedStyle(dot).backgroundColor.match(/\d+/gu)?.map(Number) ?? [];
+    return {
+      actual: { blue, green, red },
+      expected: { blue: expectedBlue, green: expectedGreen, red: expectedRed },
+    };
+  }, part);
+}
+
+type ColorChannels = { blue: number; green: number; red: number };
+
+type FinishedColors = { actual: ColorChannels; expected: ColorChannels };

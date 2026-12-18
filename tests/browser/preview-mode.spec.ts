@@ -3,7 +3,7 @@ import { copy } from '#source/copy';
 
 test.use({ reducedMotion: 'reduce' });
 
-test('color pages load only when the color mode is chosen', async ({ page }) => {
+test('with less motion, color pages load only when the color mode is chosen', async ({ page }) => {
   await page.goto('/');
   const firstPage = page.locator('[data-part="sample-card"] img').first();
   await firstPage.scrollIntoViewIfNeeded();

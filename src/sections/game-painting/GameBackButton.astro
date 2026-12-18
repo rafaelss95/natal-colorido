@@ -5,13 +5,13 @@ import { IconSize } from '#source/icons';
 ---
 <button
   aria-label={copy.text.gameBackLabel}
-  class="game-back-button tooltip"
+  class="game-back-button hover-press tooltip"
   data-part="game-back"
   data-tooltip={copy.text.gameBackLabel}
   type="button"
 >
   <ArrowLeftIcon size={IconSize.EXTRA_LARGE} />
-  <span class="game-back-button-text">{copy.text.gameBackText}</span>
+  <span class="visually-hidden-on-side-layout">{copy.text.gameBackText}</span>
 </button>
 <style>
   .game-back-button {
@@ -26,9 +26,6 @@ import { IconSize } from '#source/icons';
     height: 2.5rem;
     pointer-events: auto;
     position: relative;
-    transition:
-      background-color var(--duration-150) var(--ease-standard),
-      transform var(--duration-150) var(--ease-standard);
 
     @media (--phone-screen) {
       padding-inline: var(--space-10);
@@ -36,17 +33,6 @@ import { IconSize } from '#source/icons';
 
     @media (--tablet-screen) {
       padding-inline: var(--space-12);
-    }
-  }
-
-  .game-back-button-text {
-    @media (--side-layout) {
-      clip-path: inset(50%);
-      height: 0.0625rem;
-      overflow: hidden;
-      position: absolute;
-      white-space: nowrap;
-      width: 0.0625rem;
     }
   }
 
@@ -60,14 +46,9 @@ import { IconSize } from '#source/icons';
     }
   }
 
-  .game-back-button:active {
-    transform: translateY(0.1875rem);
-  }
-
   .game-back-button:hover:not(:active) {
     @media (hover: hover) {
       background-color: var(--hover-background);
-      transform: translateY(-0.125rem);
     }
   }
 </style>

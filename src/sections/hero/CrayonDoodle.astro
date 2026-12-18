@@ -1,0 +1,107 @@
+---
+import { HeroDoodle } from '#source/hero-doodle';
+
+type Props = { doodle: HeroDoodle };
+
+const { doodle } = Astro.props;
+const drawings = {
+  [HeroDoodle.ARROW]: {
+    paths: [
+      'M3 14 C 16 4, 34 4, 38 16 C 41 26, 30 31, 26 23 C 21 13, 44 9, 58 20 C 66 26, 74 30, 84 30',
+      'M74 22.5 L84.5 30 L73.5 35.5',
+    ],
+    viewBox: '0 0 88 40',
+  },
+  [HeroDoodle.SPARKLES]: {
+    paths: [
+      'M5.8 22.4 L15.5 19.9',
+      'M4.2 19.8 L11.3 12.7',
+      'M1.6 18.2 L4.1 8.5',
+    ],
+    viewBox: '0 0 24 24',
+  },
+  [HeroDoodle.STAR]: {
+    paths: [
+      'M20 3.5 L24.6 14.8 L36.6 15.6 L27.3 23.4 L30.4 35.4 L19.8 28.6 L9.5 35.8 L12.6 23.6 L3.4 15.9 L15.6 14.6 L20.8 4.6',
+      'M33 5 L35.5 2.5',
+      'M36.5 10 L39 9.2',
+    ],
+    viewBox: '0 0 40 40',
+  },
+} as const;
+const doodleClasses = {
+  [HeroDoodle.ARROW]: 'crayon-doodle-arrow',
+  [HeroDoodle.SPARKLES]: 'crayon-doodle-sparkles',
+  [HeroDoodle.STAR]: 'crayon-doodle-star',
+} satisfies Record<HeroDoodle, string>;
+const { paths, viewBox } = drawings[doodle];
+---
+<svg
+  aria-hidden="true"
+  class:list={['crayon-doodle', doodleClasses[doodle]]}
+  focusable="false"
+  viewBox={viewBox}
+>
+  <g filter="url(#crayon-grain)">
+    {paths.map((path) => (
+      <path class="crayon-doodle-stroke" d={path} pathLength="1" />
+    ))}
+  </g>
+</svg>
+<style>
+  .crayon-doodle {
+    overflow: visible;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .crayon-doodle-arrow {
+    color: var(--paint-blue);
+    height: 2.75rem;
+    left: calc(100% - 2rem);
+    top: 6.5rem;
+    width: 6rem;
+
+    @media (--below-desktop-screen) {
+      display: none;
+    }
+  }
+
+  .crayon-doodle-sparkles {
+    color: var(--paint-orange);
+    height: 1.5rem;
+    right: -1.625rem;
+    top: -0.25rem;
+    width: 1.5rem;
+  }
+
+  .crayon-doodle-star {
+    color: var(--paint-red);
+    height: 1.75rem;
+    left: calc(100% + 0.5rem);
+    rotate: 12deg;
+    top: calc(50% - 0.875rem);
+    width: 1.75rem;
+  }
+
+  .crayon-doodle-stroke {
+    fill: none;
+    stroke: currentcolor;
+    stroke-dasharray: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 0.25rem;
+    vector-effect: non-scaling-stroke;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: crayon-draw var(--duration-1200) var(--ease-out)
+        var(--duration-800) both;
+    }
+  }
+
+  @keyframes crayon-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+</style>

@@ -1,0 +1,30 @@
+.visually-hidden-on-phone {
+  @media (--phone-screen) {
+    clip-path: inset(50%);
+    height: 0.0625rem;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 0.0625rem;
+  }
+}
+
+.visually-hidden-on-side-layout {
+  @media (--side-layout) {
+    clip-path: inset(50%);
+    height: 0.0625rem;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 0.0625rem;
+  }
+}
+
+.visually-hidden:not(:focus) {
+  clip-path: inset(50%);
+  height: 0.0625rem;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 0.0625rem;
+}

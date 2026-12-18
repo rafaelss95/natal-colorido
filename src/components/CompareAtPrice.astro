@@ -1,18 +1,17 @@
 ---
 import { regularPriceText } from '#source/price-texts';
-import { PricePlacement } from '#source/price-placement';
+import { PriceVariant } from '#source/price-variant';
 
-type Props = { placement: PricePlacement };
+type Props = { variant: PriceVariant };
 
-const { placement } = Astro.props;
-const placementClasses = {
-  [PricePlacement.BAR]: 'compare-at-price-bar',
-  [PricePlacement.FINAL]: 'compare-at-price-final',
-  [PricePlacement.HERO]: 'compare-at-price-hero',
-  [PricePlacement.OFFER]: 'compare-at-price-offer',
-} satisfies Record<PricePlacement, string>;
+const { variant } = Astro.props;
+const variantClasses = {
+  [PriceVariant.COMPACT]: 'compare-at-price-compact',
+  [PriceVariant.LARGE]: 'compare-at-price-large',
+  [PriceVariant.LARGE_ON_DARK]: 'compare-at-price-large-on-dark',
+} satisfies Record<PriceVariant, string>;
 ---
-<s class:list={['compare-at-price', placementClasses[placement]]}>
+<s class:list={['compare-at-price', variantClasses[variant]]}>
   {regularPriceText}
 </s>
 <style>
@@ -26,22 +25,18 @@ const placementClasses = {
     white-space: nowrap;
   }
 
-  .compare-at-price-bar {
+  .compare-at-price-compact {
     color: color-mix(in oklab, var(--paper-white) 72%, transparent);
     font-size: var(--font-size-13);
   }
 
-  .compare-at-price-final {
+  .compare-at-price-large {
+    font-size: var(--font-size-18);
+  }
+
+  .compare-at-price-large-on-dark {
     color: color-mix(in oklab, var(--snow) 65%, transparent);
     font-size: var(--font-size-16);
-  }
-
-  .compare-at-price-hero {
-    font-size: var(--font-size-18);
-  }
-
-  .compare-at-price-offer {
-    font-size: var(--font-size-18);
   }
 
   .compare-at-price::after {

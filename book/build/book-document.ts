@@ -36,7 +36,7 @@ export function bookDocument(assets: BookAssets): string {
       ideasSheets(assets),
       closingSheet(assets),
     ].join(''),
-    styles: [styleSheet('book.css'), castStyles()],
+    styles: [styleSheet('book.css'), styleSheet('site-invite.css'), castStyles()],
     title: bookCopy.text.bookName,
   });
 }
@@ -61,6 +61,7 @@ export function numberedBookDocument(
     styles: [
       styleSheet('book.css'),
       styleSheet('numbered-book.css'),
+      styleSheet('site-invite.css'),
       castStyles(),
       legendStyles(analyses),
     ],
@@ -71,7 +72,7 @@ export function numberedBookDocument(
 export function bookPageDocument(sheet: string): string {
   return htmlDocument({
     body: sheet,
-    styles: [styleSheet('book.css'), castStyles()],
+    styles: [styleSheet('book.css'), styleSheet('site-invite.css'), castStyles()],
     title: bookCopy.text.bookName,
   });
 }
@@ -85,6 +86,7 @@ export function numberedPageDocument(
     styles: [
       styleSheet('book.css'),
       styleSheet('numbered-book.css'),
+      styleSheet('site-invite.css'),
       castStyles(),
       legendStyles(analyses),
     ],

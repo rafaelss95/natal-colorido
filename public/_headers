@@ -11,3 +11,6 @@
 
 /jogo/*
   X-Robots-Tag: noindex, nofollow
+
+/crispim.pdf
+  Content-Disposition: attachment; filename="natal-colorido-crispim.pdf"

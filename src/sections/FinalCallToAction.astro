@@ -1,35 +1,39 @@
 ---
-import { pageImages } from '#assets/page-images';
+import crispimInFridgePhoto from '#assets/photos/crispim-in-fridge.webp';
 import BuyButton from '#components/BuyButton.astro';
 import FloatCard from '#components/FloatCard.astro';
 import PhaseContent from '#components/PhaseContent.astro';
 import PhaseText from '#components/PhaseText.astro';
 import Price from '#components/Price.astro';
+import SectionEdge from '#components/SectionEdge.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import FinalFlow from '#sections/final-call-to-action/FinalFlow.astro';
 import FinalStars from '#sections/final-call-to-action/FinalStars.astro';
 import FinalShare from '#sections/final-call-to-action/FinalShare.astro';
-import { ButtonVariant } from '#source/button-variant';
+import { BuyButtonVariant } from '#source/buy-button-variant';
 import { ButtonWidth } from '#source/button-width';
 import { CheckoutLocation } from '#source/checkout-location';
 import { copy } from '#source/copy';
-import { PageImage } from '#source/ebook';
 import { HeadingSize } from '#source/heading-size';
 import { offerPhases } from '#source/offer-calendar';
 import { phaseTexts } from '#source/price-texts';
-import { PricePlacement } from '#source/price-placement';
+import { PriceVariant } from '#source/price-variant';
 import { BuyButtonEffect } from '#source/buy-button-effect';
 import { SectionHeadingTextWidth } from '#source/section-heading-text-width';
-import { SectionHeadingTitleAlign } from '#source/section-heading-title-align';
 import { SectionHeadingTone } from '#source/section-heading-tone';
+import type { EdgeSlope } from '#source/edge-slope';
 
+type Props = { slope: EdgeSlope };
+
+const { slope } = Astro.props;
 const checkoutLocation = CheckoutLocation.FINAL;
 ---
 <section
-  class="section"
+  class="section section-yellow"
   data-checkout-location={checkoutLocation}
   data-part="final-call-to-action"
 >
+  <SectionEdge slope={slope} />
   <div class="container">
     <div class="final-call-to-action-card hover-lift reveal">
       <FinalStars />
@@ -37,10 +41,10 @@ const checkoutLocation = CheckoutLocation.FINAL;
         <div class="final-call-to-action-copy">
           <div class="final-call-to-action-intro">
             <SectionHeading
+              slope={slope}
               size={HeadingSize.EXTRA_LARGE}
               textWidth={SectionHeadingTextWidth.WIDE}
               title={copy.text.finalTitle}
-              titleAlign={SectionHeadingTitleAlign.JUSTIFIED}
               tone={SectionHeadingTone.ON_DARK}
             >
               <p class="final-call-to-action-eyebrow" slot="eyebrow">
@@ -65,27 +69,19 @@ const checkoutLocation = CheckoutLocation.FINAL;
                   <PhaseText texts={phaseTexts.priceNote} />
                 </PhaseContent>
               </p>
-              <Price placement={PricePlacement.FINAL} />
+              <Price variant={PriceVariant.LARGE_ON_DARK} />
             </div>
             <div class="final-call-to-action-buy">
               <BuyButton
                 effect={BuyButtonEffect.SHINE}
-                variant={ButtonVariant.FULL}
+                variant={BuyButtonVariant.FULL}
                 width={ButtonWidth.FULL}
               />
             </div>
           </div>
         </div>
         <div aria-hidden="true" class="final-call-to-action-visual">
-          <div class="final-call-to-action-float final-call-to-action-float-left">
-            <FloatCard image={pageImages[PageImage.OWL_MOON_LINE]} />
-          </div>
-          <div class="final-call-to-action-float final-call-to-action-float-right">
-            <FloatCard image={pageImages[PageImage.SANTA_LETTERS_COLOR]} />
-          </div>
-          <div class="final-call-to-action-float final-call-to-action-float-center">
-            <FloatCard image={pageImages[PageImage.LIVING_ROOM_COLOR]} />
-          </div>
+          <FloatCard image={crispimInFridgePhoto} />
         </div>
         <FinalShare />
       </div>
@@ -145,33 +141,6 @@ const checkoutLocation = CheckoutLocation.FINAL;
     font-weight: 600;
     gap: var(--space-8);
     padding: var(--space-6) var(--space-12);
-  }
-
-  .final-call-to-action-float {
-    position: absolute;
-  }
-
-  .final-call-to-action-float-center {
-    --float-rotate: 0deg;
-    left: 50%;
-    top: 0;
-    translate: -50% 0;
-    width: 48%;
-    z-index: var(--layer-floating-card);
-  }
-
-  .final-call-to-action-float-left {
-    --float-rotate: -12deg;
-    left: 2%;
-    top: 14%;
-    width: 42%;
-  }
-
-  .final-call-to-action-float-right {
-    --float-rotate: 12deg;
-    right: 2%;
-    top: 14%;
-    width: 42%;
   }
 
   .final-call-to-action-inner {
@@ -245,20 +214,12 @@ const checkoutLocation = CheckoutLocation.FINAL;
 
   .final-call-to-action-visual {
     margin-inline: auto;
-    max-width: 26.25rem;
+    max-width: 21rem;
     position: relative;
     width: 100%;
 
     @media (--desktop-screen) {
       grid-area: visual;
-    }
-
-    @media (--phone-screen) {
-      height: 15.625rem;
-    }
-
-    @media (--tablet-screen) {
-      height: 20rem;
     }
   }
 </style>
