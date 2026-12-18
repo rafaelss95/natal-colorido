@@ -83,7 +83,9 @@ for (const card of previewGallery.querySelectorAll<HTMLElement>('[data-part="sam
       card.toggleAttribute('data-peeking', card.matches(':hover'));
     });
   });
-  card.addEventListener('pointerleave', () => {
+  const stopPeeking = (): void => {
     card.toggleAttribute('data-peeking', false);
-  });
+  };
+  card.addEventListener('pointerleave', stopPeeking);
+  card.querySelector('[data-part="page-zoom"]')?.addEventListener('click', stopPeeking);
 }

@@ -22,6 +22,19 @@ test('the pointer over a drawing shows the look that is not selected', async ({ 
   await expect.poll(() => readColorClip(card)).toBe(lineClip);
 });
 
+test('a drawing behind its zoom goes back to the selected look', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
+  const card = page.locator('[data-part="sample-card"]').first();
+  await card.scrollIntoViewIfNeeded();
+  const lineClip = await readColorClip(card);
+  await card.hover();
+  await expect.poll(() => readColorClip(card)).not.toBe(lineClip);
+  await card.locator('[data-part="page-zoom"]').click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect.poll(() => readColorClip(card)).toBe(lineClip);
+});
+
 function readColorClip(card: Locator): Promise<string> {
   return card
     .locator('[data-part="drawing-color"]')
