@@ -87,7 +87,7 @@ for (const { height, width } of phoneScreens) {
 test('the phone cookie notice keeps both buttons on the screen with enlarged text', async ({
   page,
 }) => {
-  await page.setViewportSize({ height: 664, width: 390 });
+  await page.setViewportSize({ height: 640, width: 360 });
   await page.addInitScript(() => {
     document.addEventListener('DOMContentLoaded', () => {
       document.documentElement.style.fontSize = '200%';
@@ -97,5 +97,7 @@ test('the phone cookie notice keeps both buttons on the screen with enlarged tex
   for (const name of [copy.text.cookieAcceptLabel, copy.text.cookieRefuseLabel]) {
     const button = page.getByRole('button', { name });
     await expect(button).toBeInViewport({ ratio: 1 });
+    const hasRoom = await button.evaluate((element) => element.scrollWidth <= element.clientWidth);
+    expect(hasRoom, name).toBe(true);
   }
 });

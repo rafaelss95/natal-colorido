@@ -87,7 +87,7 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
   .cookie-banner-actions {
     display: grid;
     gap: var(--space-8);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(4.75rem, 1fr));
   }
 
   .cookie-banner-compact {
@@ -112,7 +112,7 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
   .cookie-banner-compact .cookie-banner-actions {
     @media (--phone-screen) {
       --button-padding: var(--space-10);
-      flex-grow: 1;
+      flex: 1 1 10.5rem;
     }
   }
 
