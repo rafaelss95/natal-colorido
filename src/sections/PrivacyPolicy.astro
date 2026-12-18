@@ -3,7 +3,6 @@ import TextLink from '#components/TextLink.astro';
 import ArrowLeftIcon from '#components/icons/ArrowLeftIcon.astro';
 import { copy, privacyUpdated } from '#source/copy';
 import { ebook } from '#source/ebook';
-import { IconSize } from '#source/icons';
 
 const POLICY_UPDATE_DATE = new Date('2026-12-15T12:00:00-03:00');
 const topics = [
@@ -21,7 +20,7 @@ const topics = [
 <section class="section">
   <div class="container privacy-policy">
     <a class="privacy-policy-back" href="/">
-      <ArrowLeftIcon size={IconSize.MEDIUM} />
+      <ArrowLeftIcon />
       {copy.text.privacyBackLabel}
     </a>
     <div class="privacy-policy-heading">
@@ -45,7 +44,7 @@ const topics = [
     </div>
     <p class="privacy-policy-updated">{privacyUpdated(POLICY_UPDATE_DATE)}</p>
     <a class="privacy-policy-back" href="/">
-      <ArrowLeftIcon size={IconSize.MEDIUM} />
+      <ArrowLeftIcon />
       {copy.text.privacyBackLabel}
     </a>
   </div>

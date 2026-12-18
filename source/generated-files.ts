@@ -3,10 +3,10 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { usedCopyText } from '#source/copy-usage';
-import { FREE_SAMPLE_DRAWING, FREE_SAMPLE_PATH } from '#source/free-sample';
+import { freeSample } from '#source/free-sample';
 import { NUMBERED_BOOK_PATH } from '#source/game-drawings';
 import { importedFiles } from '#source/import-graph';
-import { SHARE_IMAGE_PATH } from '#source/share-image';
+import { shareImage } from '#source/share-image';
 
 const DELIVERED_FILE_NAME = 'book/delivered-files.json';
 const GENERATED_ATTRIBUTES = '-merge linguist-generated';
@@ -34,7 +34,7 @@ const excludedInputPrefixes = [
 ] as const;
 const freeSampleEntryPaths = ['book/build/build-free-sample.ts'] as const;
 const freeSampleInputPrefixes = [
-  `book/art/${FREE_SAMPLE_DRAWING}.svg`,
+  `book/art/${freeSample.drawing}.svg`,
   'book/build/book.css',
   'book/build/site-invite.css',
 ] as const;
@@ -264,13 +264,13 @@ export function generatedFiles(output: GeneratedOutput): ReadonlyArray<string> {
     case GeneratedOutput.DRAWING:
       return ['book/art/'];
     case GeneratedOutput.FREE_SAMPLE:
-      return [`public${FREE_SAMPLE_PATH}`];
+      return [`public${freeSample.path}`];
     case GeneratedOutput.GIFT:
       return ['book/out/correio-do-crispim-cartao.png', 'book/out/correio-do-crispim.pdf'];
     case GeneratedOutput.PORTRAITS:
       return ['src/assets/characters/'];
     case GeneratedOutput.SHARE_IMAGE:
-      return [`public${SHARE_IMAGE_PATH}`];
+      return [`public${shareImage.path}`];
     case GeneratedOutput.VIDEO:
       return [
         'public/videos/game-preview.mp4',

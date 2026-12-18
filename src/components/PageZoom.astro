@@ -8,7 +8,6 @@ import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
 import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
 import { copy, zoomPageLabel } from '#source/copy';
 import { DialogSize } from '#source/dialog-size';
-import { IconSize } from '#source/icons';
 import { PageShape } from '#source/page-shape';
 
 type Props = {
@@ -35,7 +34,7 @@ const titleId = `${dialogId}-title`;
   type="button"
 >
   <span aria-hidden="true" class="page-zoom-hint">
-    <ZoomInIcon size={IconSize.MEDIUM} />
+    <ZoomInIcon />
     {copy.text.zoomHint}
   </span>
 </button>

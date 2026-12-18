@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { freeSampleDocument } from '#build/free-sample-sheet';
 import { printDocuments } from '#build/pdf-printer';
-import { FREE_SAMPLE_PATH } from '#source/free-sample';
+import { freeSample } from '#source/free-sample';
 
 const bookFolder = join(import.meta.dirname, '..');
 
@@ -15,7 +15,7 @@ async function buildFreeSample(): Promise<void> {
         {
           html: freeSampleDocument(join(bookFolder, 'art')),
           name: 'free-sample',
-          pdfPath: join(bookFolder, '..', 'public', FREE_SAMPLE_PATH),
+          pdfPath: join(bookFolder, '..', 'public', freeSample.path),
         },
       ],
       workFolder,

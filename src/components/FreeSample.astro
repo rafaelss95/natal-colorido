@@ -6,7 +6,7 @@ import DownloadIcon from '#components/icons/DownloadIcon.astro';
 import SpeechBubble from '#components/SpeechBubble.astro';
 import { ButtonTone } from '#source/button-tone';
 import { copy } from '#source/copy';
-import { FREE_SAMPLE_PATH } from '#source/free-sample';
+import { freeSample } from '#source/free-sample';
 ---
 <div class="free-sample hover-lift">
   <div class="free-sample-invite">
@@ -28,7 +28,7 @@ import { FREE_SAMPLE_PATH } from '#source/free-sample';
   </div>
   <div class="free-sample-action">
     <Button
-      href={FREE_SAMPLE_PATH}
+      href={freeSample.path}
       icon={DownloadIcon}
       tone={ButtonTone.PRIMARY}
     >

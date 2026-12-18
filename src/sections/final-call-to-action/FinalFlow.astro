@@ -4,7 +4,6 @@ import DownloadIcon from '#components/icons/DownloadIcon.astro';
 import PencilLineIcon from '#components/icons/PencilLineIcon.astro';
 import ShoppingBagIcon from '#components/icons/ShoppingBagIcon.astro';
 import { copy } from '#source/copy';
-import { IconSize } from '#source/icons';
 
 const flowSteps = [
   { icon: ShoppingBagIcon, label: copy.text.finalFlowGet },
@@ -15,7 +14,7 @@ const flowSteps = [
 <ol aria-label={copy.text.finalFlowLabel} class="final-flow">
   {flowSteps.map((step) => (
     <li class="final-flow-step hover-group">
-      <HoverIcon icon={step.icon} size={IconSize.MEDIUM} />
+      <HoverIcon icon={step.icon} />
       {step.label}
     </li>
   ))}

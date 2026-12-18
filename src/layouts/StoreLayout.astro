@@ -20,11 +20,7 @@ import {
 } from '#source/meta-pixel';
 import { pricePhaseOn } from '#source/offer-calendar';
 import { sessionReplay, sessionReplayOptions } from '#source/session-replay';
-import {
-  SHARE_IMAGE_HEIGHT_IN_PIXELS,
-  SHARE_IMAGE_PATH,
-  SHARE_IMAGE_WIDTH_IN_PIXELS,
-} from '#source/share-image';
+import { shareImage } from '#source/share-image';
 import { StorePage } from '#source/store-page';
 import { siteAddress } from '#source/site-address';
 import { isProductionBuild, productionUrl } from '#source/site-url';
@@ -49,7 +45,7 @@ const replayOptions = sessionReplayOptions(sessionReplay, isProduction);
 const canonicalUrl = new URL(Astro.url.pathname, productionUrl(siteAddress))
   .href;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
-const shareImageUrl = new URL(SHARE_IMAGE_PATH, Astro.site).href;
+const shareImageUrl = new URL(shareImage.path, Astro.site).href;
 const inlineScriptHashes = await Promise.all(
   [Object.values(inlineScripts), pixelScript == null ? [] : [pixelScript]]
     .flat()
@@ -60,7 +56,7 @@ for (const hash of inlineScriptHashes) {
 }
 const productData = isHome
   ? productStructuredData({
-      imageUrl: new URL(SHARE_IMAGE_PATH, productionUrl(siteAddress)).href,
+      imageUrl: new URL(shareImage.path, productionUrl(siteAddress)).href,
       now: new Date(),
       pageUrl: canonicalUrl,
     })
@@ -81,11 +77,11 @@ const productData = isHome
     <meta content={shareImageUrl} property="og:image" />
     <meta content="image/jpeg" property="og:image:type" />
     <meta
-      content={String(SHARE_IMAGE_WIDTH_IN_PIXELS)}
+      content={String(shareImage.widthInPixels)}
       property="og:image:width"
     />
     <meta
-      content={String(SHARE_IMAGE_HEIGHT_IN_PIXELS)}
+      content={String(shareImage.heightInPixels)}
       property="og:image:height"
     />
     <meta content={copy.text.shareImageAlt} property="og:image:alt" />

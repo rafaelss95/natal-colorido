@@ -9,14 +9,13 @@ import { ButtonWidth } from '#source/button-width';
 import { BuyButtonEffect } from '#source/buy-button-effect';
 import { copy, paymentSummary } from '#source/copy';
 import { ebook } from '#source/ebook';
-import { IconSize } from '#source/icons';
 ---
 <div class="hero-buy">
   <HeroPrice />
   <div class="hero-buy-actions" data-visible>
     <Button href="/#desenhos" tone={ButtonTone.SECONDARY}>
       {copy.text.heroSeeDrawings}
-      <ArrowDownIcon size={IconSize.MEDIUM} />
+      <ArrowDownIcon />
     </Button>
     <BuyButton
       effect={BuyButtonEffect.SHINE}

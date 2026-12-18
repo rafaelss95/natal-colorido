@@ -1,7 +1,6 @@
 ---
 import HoverIcon from '#components/HoverIcon.astro';
 import type { IconComponent } from '#source/icons';
-import { IconSize } from '#source/icons';
 
 type Props = {
   [attribute: `data-${string}`]: string;
@@ -19,7 +18,7 @@ const { href, icon, ...attributes } = Astro.props;
   href={href}
   {...attributes}
 >
-  {icon != null && <HoverIcon icon={icon} size={IconSize.MEDIUM} />}
+  {icon != null && <HoverIcon icon={icon} />}
   <slot />
 </a>
 <style>

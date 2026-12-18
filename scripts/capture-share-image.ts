@@ -1,7 +1,7 @@
 import { chromium } from '@playwright/test';
 import { reportProblems } from '#source/checks/report';
 import { startPreviewServer } from '#source/preview-server';
-import { SHARE_IMAGE_PATH, SHARE_IMAGE_WIDTH_IN_PIXELS } from '#source/share-image';
+import { shareImage } from '#source/share-image';
 
 const PREVIEW_PORT_NUMBER = 4332;
 const VIEWPORT_WIDTH_IN_PIXELS = 1040;
@@ -25,7 +25,7 @@ async function capture(address: string): Promise<void> {
     const context = await browser.newContext({
       bypassCSP: true,
       colorScheme: 'light',
-      deviceScaleFactor: SHARE_IMAGE_WIDTH_IN_PIXELS / VIEWPORT_WIDTH_IN_PIXELS,
+      deviceScaleFactor: shareImage.widthInPixels / VIEWPORT_WIDTH_IN_PIXELS,
       reducedMotion: 'reduce',
       viewport: { height: 546, width: VIEWPORT_WIDTH_IN_PIXELS },
     });
@@ -35,7 +35,7 @@ async function capture(address: string): Promise<void> {
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({
       animations: 'disabled',
-      path: `public${SHARE_IMAGE_PATH}`,
+      path: `public${shareImage.path}`,
       quality: 88,
       type: 'jpeg',
     });

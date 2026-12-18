@@ -1,12 +1,12 @@
 ---
 import type { IconComponent, IconSize } from '#source/icons';
 
-type Props = { icon: IconComponent; size: IconSize };
+type Props = { icon: IconComponent; size?: IconSize };
 
-const { icon: Icon, size } = Astro.props;
+const { icon: Icon, ...iconProps } = Astro.props;
 ---
 <span class="hover-icon hover-tilt">
-  <Icon size={size} />
+  <Icon {...iconProps} />
 </span>
 <style>
   .hover-icon {
