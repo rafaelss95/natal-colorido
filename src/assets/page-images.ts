@@ -1,10 +1,6 @@
 import type { ImageMetadata } from 'astro';
-import cookiesColor from '#assets/pages/cookies-color.webp';
-import gingerbreadFamilyColor from '#assets/pages/gingerbread-family-color.webp';
-import polarBearLine from '#assets/pages/polar-bear.webp';
 import reindeerForestLine from '#assets/pages/reindeer-forest.webp';
 import snowmanFamilyColor from '#assets/pages/snowman-family-color.webp';
-import trainLine from '#assets/pages/train.webp';
 import workshopColor from '#assets/pages/workshop-color.webp';
 import adventSample from '#assets/samples/advent.webp';
 import certificateSample from '#assets/samples/certificate.webp';
@@ -29,12 +25,8 @@ export const bookPageImages: Readonly<Record<BookPage, ImageMetadata>> = {
   [BookPage.NUMBERED]: numberedSample,
 };
 export const pageImages: Readonly<Record<PageImage, ImageMetadata>> = {
-  [PageImage.COOKIES_COLOR]: cookiesColor,
-  [PageImage.GINGERBREAD_FAMILY_COLOR]: gingerbreadFamilyColor,
-  [PageImage.POLAR_BEAR_LINE]: polarBearLine,
   [PageImage.REINDEER_FOREST_LINE]: reindeerForestLine,
   [PageImage.SNOWMAN_FAMILY_COLOR]: snowmanFamilyColor,
-  [PageImage.TRAIN_LINE]: trainLine,
   [PageImage.WORKSHOP_COLOR]: workshopColor,
 };
 export const sampleImages: Readonly<Record<SamplePage, PageImageSet>> = {

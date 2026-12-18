@@ -120,8 +120,9 @@ export const copy = {
     ebookTitle: 'Natal Colorido',
     exitOfferCloseLabel: 'Fechar',
     exitOfferEyebrow: 'Antes de você ir',
-    exitOfferText:
-      'De bônus, o livro traz o pinte por número no celular ou no tablet. É só escolher uma cor e tocar nas partes com o mesmo número.',
+    exitOfferPhotoLabel:
+      'Uma menina pinta um desenho do livro com giz de cera entre um homem e uma mulher, e os três sorriem.',
+    exitOfferTitle: 'Ainda dá tempo de pintar em família',
     familyPhotoLabel:
       'Um menino e uma menina riem juntos à mesa com desenhos de Natal e lápis de cor.',
     faqAgeQuestion: 'Qual é a faixa etária indicada?',
@@ -576,8 +577,8 @@ export function discountPercent(percent: number): string {
   return `${String(percent)}%`;
 }
 
-export function exitOfferTitle(drawingCount: number): string {
-  return `${countedText(drawingCount, 'desenho', 'desenhos')} para pintar também na tela`;
+export function exitOfferText(drawingCount: number): string {
+  return `O livro chega no seu e-mail em alguns instantes. Imprima hoje, junte todo mundo na mesa e ${countForm(drawingCount, 'pinte o', 'escolha o primeiro dos')} ${countedText(drawingCount, 'desenho', 'desenhos')}.`;
 }
 
 export function faqAgeAnswer(minimumAge: number, maximumAge: number): string {
