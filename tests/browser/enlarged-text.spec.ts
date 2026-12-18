@@ -36,7 +36,9 @@ for (const { address, name } of pages) {
   }
 }
 
-test('the menu and the price stay on the screen with letters twice as large', async ({ page }) => {
+test('the menu, its backdrop, and the price stay on the screen with letters twice as large', async ({
+  page,
+}) => {
   await enlargeLetters(page, HUGE_LETTERS_RATIO);
   await page.setViewportSize({ height: SCREEN_HEIGHT_IN_PIXELS, width: 360 });
   await page.goto('/');
@@ -48,14 +50,21 @@ test('the menu and the price stay on the screen with letters twice as large', as
     ratio: 1,
   });
   await header.getByRole('button', { name: copy.text.menuButtonLabel }).click();
-  const menuBox = await page.locator('[data-part="mobile-menu"]').boundingBox();
+  const menu = page.locator('[data-part="mobile-menu"]');
+  const menuBox = await menu.boundingBox();
   const headerBox = await header.boundingBox();
+  const backdropTop = await menu.evaluate(menuBackdropTop);
   expect(menuBox?.y).toBe(headerBox?.height);
+  expect(backdropTop).toBe(`${String(headerBox?.height)}px`);
   await page.keyboard.press('Escape');
   await expect(bar).toBeInViewport({ ratio: 1 });
   const hasRoom = await bar.evaluate(({ clientWidth, scrollWidth }) => scrollWidth <= clientWidth);
   expect(hasRoom, 'the price fits the bar').toBe(true);
 });
+
+function menuBackdropTop(menu: HTMLElement): string {
+  return getComputedStyle(menu, '::backdrop').top;
+}
 
 async function enlargeLetters(page: Page, ratio: number): Promise<void> {
   await page.addInitScript((lettersRatio) => {
