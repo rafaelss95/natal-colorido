@@ -29,7 +29,7 @@ const titleId = `${dialogId}-title`;
 <button
   aria-controls={dialogId}
   aria-label={zoomPageLabel(title)}
-  class="page-zoom"
+  class="hover-press page-zoom"
   data-part="page-zoom"
   type="button"
 >
@@ -95,7 +95,6 @@ const titleId = `${dialogId}-title`;
     cursor: zoom-in;
     inset: 0;
     position: absolute;
-    transition: transform var(--duration-150) var(--ease-standard);
   }
 
   .page-zoom-art {
@@ -225,18 +224,8 @@ const titleId = `${dialogId}-title`;
     white-space: nowrap;
   }
 
-  .page-zoom:active {
-    transform: translateY(0.1875rem);
-  }
-
   .page-zoom:focus-visible .page-zoom-hint {
     opacity: 1;
-  }
-
-  .page-zoom:hover:not(:active) {
-    @media (hover: hover) {
-      transform: translateY(-0.125rem);
-    }
   }
 
   .page-zoom:hover:not(:focus-visible) .page-zoom-hint {

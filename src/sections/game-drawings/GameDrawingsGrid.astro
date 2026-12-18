@@ -71,7 +71,7 @@ import { PaperCardSize } from '#source/paper-card-size';
     hidden
   >
     <button
-      class="game-drawings-grid-more-button"
+      class="game-drawings-grid-more-button hover-press"
       data-part="game-more-button"
       type="button"
     >
@@ -198,19 +198,11 @@ import { PaperCardSize } from '#source/paper-card-size';
     justify-content: center;
     padding: var(--space-16);
     text-align: center;
-    transition:
-      background-color var(--duration-150) var(--ease-standard),
-      transform var(--duration-150) var(--ease-standard);
-  }
-
-  .game-drawings-grid-more-button:active {
-    transform: translateY(0.1875rem);
   }
 
   .game-drawings-grid-more-button:hover:not(:active) {
     @media (hover: hover) {
       background-color: var(--hover-background);
-      transform: translateY(-0.125rem);
     }
   }
 
