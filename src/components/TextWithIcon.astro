@@ -1,0 +1,27 @@
+---
+import HoverIcon from '#components/HoverIcon.astro';
+import type { IconComponent, IconSize } from '#source/icons';
+
+type Props = { icon: IconComponent; size?: IconSize };
+---
+<span class="text-with-icon" data-part="text-with-icon">
+  <span class="text-with-icon-symbol">
+    <HoverIcon {...Astro.props} />
+  </span>
+  <span>
+    <slot />
+  </span>
+</span>
+<style>
+  .text-with-icon {
+    align-items: baseline;
+    display: inline-flex;
+    gap: var(--space-6);
+  }
+
+  .text-with-icon-symbol {
+    --room-below-drawing: calc(100% / 12);
+    display: flex;
+    translate: 0 var(--room-below-drawing);
+  }
+</style>

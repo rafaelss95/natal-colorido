@@ -156,7 +156,7 @@ export const copy = {
     footerHomeLink: 'Início',
     footerNavigationLabel: 'Links do rodapé',
     footerQuestionsLink: 'Dúvidas',
-    footerText: 'Livro de colorir 100% digital. Baixe, imprima e pinte.',
+    footerText: 'Livro de colorir 100% digital. Receba por e-mail, imprima e pinte.',
     forWhomEyebrow: 'Para a família',
     forWhomTitle: 'Férias em casa, com lápis na mão',
     freeSampleButton: 'Baixar desenho grátis',
