@@ -5,7 +5,7 @@ import { ButtonTone } from '#source/button-tone';
 import { CookieBannerPlacement } from '#source/cookie-banner-placement';
 import { cookieBannerScript } from '#source/cookie-consent';
 import { copy } from '#source/copy';
-import { scriptHash } from '#source/inline-scripts';
+import { scriptHash, servedInlineScript } from '#source/inline-scripts';
 import {
   isMetaPixelEnabled,
   metaPixelEnvironmentFrom,
@@ -23,7 +23,7 @@ const environment = metaPixelEnvironmentFrom(process.env);
 const hasAdPixel =
   isMetaPixelEnabled(environment.flag) &&
   metaPixelIdentifier(environment.identifier) != null;
-const bannerScript = cookieBannerScript();
+const bannerScript = servedInlineScript(cookieBannerScript());
 Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 ---
 <div

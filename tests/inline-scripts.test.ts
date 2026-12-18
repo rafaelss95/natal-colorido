@@ -1,5 +1,12 @@
 import { expect, test } from 'vitest';
-import { inlineScripts, scriptHash } from '#source/inline-scripts';
+import { compactInlineScript, inlineScripts, scriptHash } from '#source/inline-scripts';
+
+test('a compact script fits on one line', () => {
+  const readable = "const message = 'hello';\nconsole.log(message);";
+  const compacted = compactInlineScript(readable);
+  expect(compacted).not.toContain('\n');
+  expect(compacted.length).toBeLessThan(readable.length);
+});
 
 test('a script hash is the base64 SHA-256 that a content security policy expects', async () => {
   await expect(scriptHash('abc')).resolves.toBe(
