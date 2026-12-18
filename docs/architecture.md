@@ -11,6 +11,7 @@ The site is an Astro app that builds static pages, served by Cloudflare Workers 
 - `src/assets` holds the photos, with the address of the site in a corner of each photo of children, the pages, the samples, the video poster, and the game drawings
 - `src/components` holds the pieces that more than one page or section uses
 - `src/layouts` holds the page shells
+- `src/middleware.ts` gives the scripts of each page a low priority at build time, so on a slow phone the pictures and the fonts of the first screen come before them
 - `src/pages` holds the routes, named in Portuguese
 - `src/scripts` holds the browser scripts
 - `src/sections` holds the sections of the store page. A part that only one section uses lives in a folder named after that section, such as `src/sections/hero`
