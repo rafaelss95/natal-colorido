@@ -4,14 +4,14 @@ import { pageImages } from '#assets/page-images';
 import LogoMark from '#components/LogoMark.astro';
 import { ART_IMAGE_QUALITY_PERCENT, artCardSizing } from '#source/art-image';
 import { copy, coverLead } from '#source/copy';
-import { CoverCorners } from '#source/cover-corners';
+import { CoverShape } from '#source/cover-shape';
 import { coverPages } from '#source/ebook';
 import { starPath } from '#source/star-path';
 import { gameDrawings } from '#source/game-drawings';
 
-type Props = { corners?: CoverCorners };
+type Props = { shape?: CoverShape };
 
-const { corners = CoverCorners.ROUNDED } = Astro.props;
+const { shape = CoverShape.ROUNDED } = Astro.props;
 const LARGE_STAR_INNER_RADIUS_IN_PIXELS = 2.4;
 const LARGE_STAR_OUTER_RADIUS_IN_PIXELS = 6;
 const SMALL_STAR_INNER_RADIUS_IN_PIXELS = 1.6;
@@ -21,12 +21,12 @@ const stars = [
   { centerX: 24, centerY: 196, isSmall: false },
   { centerX: 86, centerY: 200, isSmall: false },
 ];
-const cornerClasses = {
-  [CoverCorners.ROUNDED]: 'ebook-cover-rounded',
-  [CoverCorners.SQUARE]: null,
-} satisfies Record<CoverCorners, string | null>;
+const shapeClasses = {
+  [CoverShape.ROUNDED]: 'ebook-cover-rounded',
+  [CoverShape.SQUARE]: null,
+} satisfies Record<CoverShape, string | null>;
 ---
-<div class:list={['ebook-cover', cornerClasses[corners]]}>
+<div class:list={['ebook-cover', shapeClasses[shape]]}>
   <svg aria-hidden="true" class="ebook-cover-art" viewBox="0 0 300 400">
     {stars.map((star) => (
       <path

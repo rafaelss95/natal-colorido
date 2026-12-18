@@ -52,7 +52,11 @@ A disabled control uses `cursor: not-allowed`. A disabled `input`, `select`, or 
 
 ## Components
 
-A component takes props that name the choice, such as `width={ButtonWidth.FULL}`, and sets its own classes from them. It maps each enum member to its class by name, as in `const widthClasses = { [ButtonWidth.FULL]: 'buy-width-full' } satisfies Record<ButtonWidth, string>`, so a search for the class finds where it is set and a new member fails the type check until it has a class. A member that keeps the base look maps to `null`, so the page carries no class without a style. A prop that picks a look is an enum, so two choices can never contradict each other. A boolean prop only turns a state on or off, such as `isOpen`. A parent that needs to place a component wraps it in its own element. The Astro `Image` component is the exception, because it renders a single `img`.
+A component takes props that name the choice, such as `width={ButtonWidth.FULL}`, and sets its own classes from them. It maps each enum member to its class by name, as in `const widthClasses = { [ButtonWidth.FULL]: 'buy-width-full' } satisfies Record<ButtonWidth, string>`, so a search for the class finds where it is set and a new member fails the type check until it has a class. A member that keeps the base look maps to `null`, so the page carries no class without a style.
+
+A prop that picks a look is an enum, so two choices can never contradict each other. `variant` picks the whole look, and a prop that picks one part of it takes the name of that part: `shape`, `size`, `tone`, or `width`. A member says how the component looks, such as `LARGE` or `ON_DARK`, and never where it appears.
+
+A boolean prop only turns a state on or off, such as `isOpen`. A parent that needs to place a component wraps it in its own element. The Astro `Image` component is the exception, because it renders a single `img`.
 
 A primary button comes after the secondary one: on the right when they sit side by side, and below when they stack on a phone. The markup keeps that order and the style sheet never reverses it, so the order a screen reader and the Tab key follow is the order the eye sees.
 

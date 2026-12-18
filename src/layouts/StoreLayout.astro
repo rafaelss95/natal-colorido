@@ -9,7 +9,7 @@ import SkipLink from '#components/SkipLink.astro';
 import StoreNavigation from '#components/StoreNavigation.astro';
 import BaseLayout from '#layouts/BaseLayout.astro';
 import { CHECKOUT_URL } from '#source/checkout-link';
-import { CookieBannerLayout } from '#source/cookie-banner-layout';
+import { CookieBannerVariant } from '#source/cookie-banner-variant';
 import { copy } from '#source/copy';
 import { inlineScripts, scriptHash } from '#source/inline-scripts';
 import {
@@ -111,7 +111,7 @@ const productData = isHome
     </main>
     <Footer hasExitOffer />
   </div>
-  <CookieBanner layout={CookieBannerLayout.BY_WIDTH} />
+  <CookieBanner variant={CookieBannerVariant.COMPACT} />
   <MobileBar shouldWaitForHero={isHome} />
   <ExitOffer />
   <script is:inline set:html={inlineScripts.phaseTexts} />

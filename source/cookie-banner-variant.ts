@@ -1,4 +1,4 @@
-export enum CookieBannerLayout {
-  BY_ORIENTATION = 'by-orientation',
-  BY_WIDTH = 'by-width',
+export enum CookieBannerVariant {
+  COMPACT = 'compact',
+  REGULAR = 'regular',
 }
