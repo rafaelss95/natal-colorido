@@ -64,7 +64,7 @@ The case against the screen is against the endless video, never against the phon
 - Every buy button leads to the same checkout over https
 - Phones keep a buy bar with the price at the bottom of the screen. Where the hero buy button does not fit on the first screen, the bar stays from the start
 - Where that button fits, the bar comes once the button leaves the screen and goes only when the page is back at the top, so it does not come and go while the visitor scrolls
-- The bar slides over the page and never changes the height of the page, so nothing jumps
+- The bar slides over the page, and an open cookie notice rises with it. The height of the page never changes, so nothing jumps
 - Every checkout link carries the campaign of the visit, and `src=site` when the visit has no `src` of its own
 
 ### Trust
