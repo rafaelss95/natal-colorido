@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { copy, priceDeadline } from '#source/copy';
 import { OFFER_LAST_DAY_NUMBER } from '#source/offer-calendar';
 
+const SCROLL_STEP_IN_PIXELS = 2000;
 const TABLET_WIDTH_IN_PIXELS = 640;
 
 test.skip(
@@ -9,17 +10,58 @@ test.skip(
   'the buy bar only shows on phones',
 );
 
-test('the phone buy bar waits until the hero buy button leaves the screen', async ({ page }) => {
+test('on a tall phone the buy bar comes after the hero buy button and leaves only at the top', async ({
+  page,
+}) => {
   await page.goto('/');
   await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
   const bar = page.locator('[data-part="mobile-bar"]');
   const heroButton = page.locator('[data-part="hero"] [data-part="buy-button"]');
+  const scroller = page.locator('[data-part="scroll-root"]');
   await expect(heroButton).toBeInViewport({ ratio: 1 });
   await expect(bar).toBeHidden();
+  const firstScrollerBox = await scroller.boundingBox();
   await page.locator('[data-part="previews"]').scrollIntoViewIfNeeded();
-  await expect(bar).toBeVisible();
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  expect(await scroller.boundingBox(), 'the bar slides over the page').toEqual(firstScrollerBox);
   await heroButton.scrollIntoViewIfNeeded();
+  await expect(heroButton).toBeInViewport({ ratio: 1 });
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  await page.locator('[data-part="logo"]').first().click();
   await expect(bar).toBeHidden();
+  await expect(heroButton).toBeInViewport({ ratio: 1 });
+  expect(await scroller.boundingBox(), 'the bar leaves without a jump').toEqual(firstScrollerBox);
+});
+
+test('on a short phone the buy bar stays from the first screen on', async ({ page }) => {
+  await page.setViewportSize({ height: 664, width: 390 });
+  await page.goto('/');
+  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
+  const bar = page.locator('[data-part="mobile-bar"]');
+  const heroButton = page.locator('[data-part="hero"] [data-part="buy-button"]');
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  await heroButton.scrollIntoViewIfNeeded();
+  await expect(heroButton).toBeInViewport({ ratio: 1 });
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  await page.locator('[data-part="previews"]').scrollIntoViewIfNeeded();
+  await expect(bar).toBeInViewport({ ratio: 1 });
+});
+
+test('the buy bar leaves the last line of the page free', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
+  const bar = page.locator('[data-part="mobile-bar"]');
+  await page.locator('[data-part="previews"]').scrollIntoViewIfNeeded();
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  const footer = page.getByRole('contentinfo');
+  await footer.hover();
+  await expect
+    .poll(async () => {
+      await page.mouse.wheel(0, SCROLL_STEP_IN_PIXELS);
+      const [footerBox, barBox] = await Promise.all([footer.boundingBox(), bar.boundingBox()]);
+      return footerBox != null && barBox != null && footerBox.y + footerBox.height <= barBox.y + 1;
+    })
+    .toBe(true);
 });
 
 test('a whole buy button shows on the first phone screen while the cookie notice is open', async ({

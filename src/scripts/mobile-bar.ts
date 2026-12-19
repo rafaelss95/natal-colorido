@@ -1,65 +1,89 @@
+import { requiredElement } from '#scripts/elements';
+
+const FLOATING_POSITION = 'floating';
 const FULLY_VISIBLE_RATIO = 1;
-const THRESHOLD_STEP_COUNT = 100;
 const LEAVING_STATE = 'leaving';
-const barMotionQuery = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
-const bar = document.querySelector<HTMLElement>('[data-part="mobile-bar"]');
+const THRESHOLD_STEP_COUNT = 100;
+const bar = requiredElement<HTMLElement>('[data-part="mobile-bar"]');
 const heroBuyButton = document.querySelector('[data-part="hero"] [data-part="buy-button"]');
+const motionQuery = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
+const notice = requiredElement<HTMLElement>('[data-part="cookie-banner"]');
+const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
 const visibilityThresholds = Array.from(
   { length: THRESHOLD_STEP_COUNT + 1 },
   (_value, index) => index / THRESHOLD_STEP_COUNT,
 );
 
-function hideBar(element: HTMLElement): void {
-  if (element.hidden || element.dataset.state === LEAVING_STATE) {
+function floatBar(): void {
+  bar.dataset.position = FLOATING_POSITION;
+  revealBar();
+  scroller.style.setProperty('--floating-bar-height', `${String(bar.offsetHeight)}px`);
+}
+
+function hideBar(): void {
+  if (motionQuery.matches) {
+    bar.hidden = true;
     return;
   }
-  if (barMotionQuery.matches) {
-    element.hidden = true;
-    return;
-  }
-  element.dataset.state = LEAVING_STATE;
-  element.addEventListener(
+  bar.dataset.state = LEAVING_STATE;
+  bar.addEventListener(
     'animationend',
     () => {
-      if (element.dataset.state !== LEAVING_STATE) {
+      if (bar.dataset.state !== LEAVING_STATE) {
         return;
       }
-      delete element.dataset.state;
-      element.hidden = true;
+      delete bar.dataset.state;
+      bar.hidden = true;
     },
     { once: true },
   );
 }
 
-function isCutOnlyByBar(entry: IntersectionObserverEntry, element: HTMLElement): boolean {
-  const { boundingClientRect, intersectionRect, isIntersecting } = entry;
-  if (element.hidden || !isIntersecting) {
-    return false;
+function hideBarAtTop(button: Element): void {
+  const isAtTop = scroller.scrollTop < 1;
+  if (isAtTop && notice.hidden && isShown() && isWholeWithoutBar(button)) {
+    hideBar();
   }
-  return (
-    boundingClientRect.top >= intersectionRect.top &&
-    boundingClientRect.bottom <= intersectionRect.bottom + element.getBoundingClientRect().height
-  );
 }
 
-function showBar(element: HTMLElement): void {
-  delete element.dataset.state;
-  element.hidden = false;
+function isShown(): boolean {
+  return !bar.hidden && bar.dataset.state !== LEAVING_STATE;
 }
 
-if (bar != null && heroBuyButton != null) {
+function isWholeWithoutBar(button: Element): boolean {
+  const { bottom, top } = button.getBoundingClientRect();
+  const viewBox = scroller.getBoundingClientRect();
+  const coveredHeight = bar.dataset.position === FLOATING_POSITION ? 0 : bar.offsetHeight;
+  return top >= viewBox.top && bottom <= viewBox.bottom + coveredHeight;
+}
+
+function revealBar(): void {
+  delete bar.dataset.state;
+  bar.hidden = false;
+}
+
+if (heroBuyButton != null) {
   new IntersectionObserver(
     (entries) => {
-      const entry = entries.at(-1);
-      if (
-        entry != null &&
-        (entry.intersectionRatio >= FULLY_VISIBLE_RATIO || isCutOnlyByBar(entry, bar))
-      ) {
-        hideBar(bar);
+      const isHeroButtonWhole = (entries.at(-1)?.intersectionRatio ?? 0) >= FULLY_VISIBLE_RATIO;
+      if (isShown() || (isHeroButtonWhole && notice.hidden)) {
+        return;
+      } else if (scroller.scrollTop > 0 && notice.hidden) {
+        floatBar();
         return;
       }
-      showBar(bar);
+      revealBar();
     },
     { threshold: visibilityThresholds },
   ).observe(heroBuyButton);
+  new MutationObserver(() => {
+    hideBarAtTop(heroBuyButton);
+  }).observe(notice, { attributeFilter: ['hidden'] });
+  scroller.addEventListener(
+    'scroll',
+    () => {
+      hideBarAtTop(heroBuyButton);
+    },
+    { passive: true },
+  );
 }
