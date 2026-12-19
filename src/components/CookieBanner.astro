@@ -109,6 +109,11 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
       overflow: clip;
       padding: var(--space-6) var(--space-12);
       position: relative;
+      translate: 0 calc(-1 * var(--mobile-bar-height, 0rem));
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: translate var(--duration-250) var(--ease-out);
+      }
     }
 
     @media (--tablet-screen) {

@@ -23,9 +23,11 @@ const checkoutLocation = CheckoutLocation.MOBILE_BAR;
 </script>
 <style>
   .mobile-bar {
+    bottom: 0;
     box-shadow: 0 -0.5rem 1.5rem -0.75rem rgb(46 34 28 / 25%);
-    flex-shrink: 0;
-    position: relative;
+    left: 0;
+    position: fixed;
+    right: 0;
     z-index: var(--layer-mobile-bar);
 
     @media (--tablet-screen) {
