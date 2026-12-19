@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { CookieChoice, COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-consent';
 import { copy, priceDeadline } from '#source/copy';
 import { OFFER_LAST_DAY_NUMBER } from '#source/offer-calendar';
 
@@ -31,6 +32,25 @@ test('on a tall phone the buy bar comes after the hero buy button and leaves onl
   await expect(bar).toBeHidden();
   await expect(heroButton).toBeInViewport({ ratio: 1 });
   expect(await scroller.boundingBox(), 'the bar leaves without a jump').toEqual(firstScrollerBox);
+});
+
+test('on a tall phone the buy bar leaves after the hero entrance when the cookie choice is already saved', async ({
+  page,
+}) => {
+  await page.setViewportSize({ height: 790, width: 390 });
+  await page.addInitScript(
+    ([key, value]) => {
+      if (value != null) {
+        localStorage.setItem(key, value);
+      }
+    },
+    [COOKIE_CHOICE_STORAGE_KEY, CookieChoice.REFUSED] as const,
+  );
+  await page.goto('/');
+  const bar = page.locator('[data-part="mobile-bar"]');
+  const heroButton = page.locator('[data-part="hero"] [data-part="buy-button"]');
+  await expect(heroButton).toBeInViewport({ ratio: 1 });
+  await expect(bar).toBeHidden();
 });
 
 test('on a short phone the buy bar stays from the first screen on', async ({ page }) => {

@@ -103,5 +103,8 @@ if (heroBuyButton != null) {
     },
     { passive: true },
   );
+  requiredElement('[data-part="hero"]').addEventListener('animationend', () => {
+    hideBarAtTop(heroBuyButton);
+  });
 }
 new ResizeObserver(keepRoomForBar).observe(bar);
