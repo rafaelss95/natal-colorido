@@ -6,6 +6,7 @@ import { pixelPreviewAddress } from '#tests/browser/pixel-preview';
 const DEFAULT_TEXT_IN_PERCENT = 100;
 const EDGE_DISTANCE_IN_PIXELS = 3;
 const EDGE_TEXT_IN_PERCENT = 130;
+const FOCUS_RING_IN_PIXELS = 4;
 const HIGHEST_NOTICE_IN_PIXELS = 64;
 const LARGEST_TEXT_IN_PERCENT = 200;
 const NARROW_PHONE_WIDTH_IN_PIXELS = 320;
@@ -120,6 +121,24 @@ test('a tap on the top of the buy bar never opens the link of the cookie notice'
     [linkBox.x + EDGE_DISTANCE_IN_PIXELS, barBox.y + EDGE_DISTANCE_IN_PIXELS],
   );
   expect(isOnBuyBar).toBe(true);
+});
+
+test('the focus ring of the link stays inside the cookie notice', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${pixelPreviewAddress}/`);
+  const notice = page.locator('[data-part="cookie-banner"]');
+  await expect(page.locator('[data-part="mobile-bar"]')).toBeVisible();
+  await page.waitForFunction(() => document.fonts.status === 'loaded');
+  const [linkBox, noticeBox] = await Promise.all([
+    notice.locator('a').boundingBox(),
+    notice.boundingBox(),
+  ]);
+  if (linkBox == null || noticeBox == null) {
+    throw new Error('Missing the cookie notice or its link');
+  }
+  const linkBottom = linkBox.y + linkBox.height + FOCUS_RING_IN_PIXELS;
+  expect(linkBottom).toBeLessThanOrEqual(noticeBox.y + noticeBox.height);
+  await expect(notice).toHaveCSS('overflow', 'visible');
 });
 
 test('the phone cookie notice casts no shadow over the page', async ({ page }) => {

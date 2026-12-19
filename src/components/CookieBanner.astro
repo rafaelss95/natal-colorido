@@ -50,7 +50,7 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
       <p class="cookie-banner-text">
         {text} <span class="visually-hidden-on-phone">{reassurance} </span>
         <span class="cookie-banner-link">
-          <TextLink href="/privacidade/">
+          <TextLink href="/privacidade/" isStretched>
             {copy.text.cookiePrivacyLink}
           </TextLink>
         </span>
@@ -106,7 +106,6 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     @media (--phone-screen) {
       border-radius: var(--radius-16) var(--radius-16) 0 0;
       flex-shrink: 0;
-      overflow: clip;
       padding: var(--space-6) var(--space-12);
       position: relative;
       translate: 0 calc(-1 * var(--mobile-bar-height, 0rem));
@@ -148,6 +147,17 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
     }
   }
 
+  .cookie-banner-compact .cookie-banner-link {
+    @media (--phone-screen) {
+      padding-bottom: var(--space-6);
+      padding-top: var(--space-20);
+    }
+
+    @media (--tablet-screen) {
+      padding-block: var(--space-12);
+    }
+  }
+
   .cookie-banner-copy {
     display: flex;
     flex-direction: column;
@@ -164,6 +174,7 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
   }
 
   .cookie-banner-link {
+    position: relative;
     white-space: nowrap;
   }
 
@@ -193,6 +204,10 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
       flex-direction: column;
       gap: var(--space-6);
     }
+  }
+
+  .cookie-banner-regular .cookie-banner-link {
+    padding-block: var(--space-12);
   }
 
   .cookie-banner-text {
