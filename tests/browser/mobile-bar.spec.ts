@@ -47,11 +47,18 @@ test('on a short phone the buy bar stays from the first screen on', async ({ pag
   await expect(bar).toBeInViewport({ ratio: 1 });
 });
 
-test('the buy bar leaves the last line of the page free', async ({ page }) => {
+test('the buy bar leaves the last line of the page free after the phone turns and turns back', async ({
+  page,
+}) => {
   await page.goto('/');
   await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
   const bar = page.locator('[data-part="mobile-bar"]');
   await page.locator('[data-part="previews"]').scrollIntoViewIfNeeded();
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  const phoneSize = page.viewportSize() ?? { height: 844, width: 390 };
+  await page.setViewportSize({ height: phoneSize.width, width: phoneSize.height });
+  await expect(bar).toBeHidden();
+  await page.setViewportSize(phoneSize);
   await expect(bar).toBeInViewport({ ratio: 1 });
   const footer = page.getByRole('contentinfo');
   await footer.hover();
