@@ -34,9 +34,11 @@ function showThumb(
   footer: HTMLElement,
   timers: IndicatorTimers,
 ): void {
+  const footerTop =
+    footer.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
   const thumb = scrollThumb({
     contentHeight: scroller.scrollHeight,
-    footerHeight: footer.offsetHeight,
+    footerHeight: scroller.scrollHeight - footerTop,
     scrollTop: scroller.scrollTop,
     viewportHeight: scroller.clientHeight,
   });
