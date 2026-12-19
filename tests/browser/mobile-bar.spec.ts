@@ -53,6 +53,31 @@ test('on a tall phone the buy bar leaves after the hero entrance when the cookie
   await expect(bar).toBeHidden();
 });
 
+test('dismissing the cookie notice after scrolling keeps the buy bar over the page', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const bar = page.locator('[data-part="mobile-bar"]');
+  const notice = page.getByRole('region', { name: copy.text.cookieBannerTitle });
+  const scroller = page.locator('[data-part="scroll-root"]');
+  await expect(notice).toBeVisible();
+  await page.locator('[data-part="previews"]').scrollIntoViewIfNeeded();
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  await expect
+    .poll(async () => {
+      const [noticeBox, barBox] = await Promise.all([notice.boundingBox(), bar.boundingBox()]);
+      return noticeBox != null && barBox != null && noticeBox.y + noticeBox.height <= barBox.y + 1;
+    })
+    .toBe(true);
+  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
+  await expect(notice).toBeHidden();
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  const settledScrollerBox = await scroller.boundingBox();
+  await page.locator('[data-part="logo"]').first().click();
+  await expect(bar).toBeHidden();
+  expect(await scroller.boundingBox(), 'the bar leaves without a jump').toEqual(settledScrollerBox);
+});
+
 test('on a short phone the buy bar stays from the first screen on', async ({ page }) => {
   await page.setViewportSize({ height: 664, width: 390 });
   await page.goto('/');
