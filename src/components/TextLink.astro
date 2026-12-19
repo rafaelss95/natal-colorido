@@ -6,14 +6,18 @@ type Props = {
   [attribute: `data-${string}`]: string;
   href: string;
   icon?: IconComponent;
+  isStretched?: boolean;
 };
 
-const { href, icon, ...attributes } = Astro.props;
+const { href, icon, isStretched = false, ...attributes } = Astro.props;
 ---
 <a
   class:list={[
     'text-link',
-    { 'hover-group text-link-with-icon': icon != null },
+    {
+      'hover-group text-link-with-icon': icon != null,
+      'text-link-stretched': isStretched,
+    },
   ]}
   href={href}
   {...attributes}
@@ -28,6 +32,12 @@ const { href, icon, ...attributes } = Astro.props;
     text-decoration: underline;
     text-underline-offset: 0.1875rem;
     transition: color var(--duration-150) var(--ease-standard);
+  }
+
+  .text-link-stretched::after {
+    content: '';
+    inset: 0;
+    position: absolute;
   }
 
   .text-link-with-icon {
@@ -50,7 +60,7 @@ const { href, icon, ...attributes } = Astro.props;
     }
   }
 
-  .text-link:not(.text-link-with-icon) {
+  .text-link:not(.text-link-stretched, .text-link-with-icon) {
     @media (--touch-screen) {
       padding-block: var(--space-12);
     }
