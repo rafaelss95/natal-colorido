@@ -1,0 +1,83 @@
+---
+import LevelStars from '#components/LevelStars.astro';
+import PageScrollIndicator from '#components/PageScrollIndicator.astro';
+import SegmentedControl from '#components/SegmentedControl.astro';
+import Footer from '#components/Footer.astro';
+import GameDrawingsHeading from '#sections/game-drawings/GameDrawingsHeading.astro';
+import GameDrawingsGrid from '#sections/game-drawings/GameDrawingsGrid.astro';
+import { copy } from '#source/copy';
+import { ALL_LEVELS_FILTER, DrawingLevel } from '#source/game-drawings';
+import { IconSize } from '#source/icons';
+import {
+  SegmentedControlRole,
+  SegmentedControlSize,
+  SegmentedControlWidth,
+} from '#source/segmented-control';
+
+const { isHidden = false } = Astro.props;
+const filterModes = [
+  { label: copy.text.gameFilterAll, mode: ALL_LEVELS_FILTER },
+  { label: copy.text.gameFilterSimple, mode: DrawingLevel.SIMPLE },
+  { label: copy.text.gameFilterDetailed, mode: DrawingLevel.DETAILED },
+] as const;
+
+type Props = { isHidden?: boolean };
+---
+<div
+  class="game-drawings page-scroller"
+  data-part="game-drawings"
+  hidden={isHidden}
+>
+  <PageScrollIndicator />
+  <section aria-labelledby="game-title" class="container game-drawings-inner">
+    <GameDrawingsHeading />
+    <div class="game-drawings-filters">
+      <SegmentedControl
+        label={copy.text.gameFiltersLabel}
+        modes={filterModes}
+        role={SegmentedControlRole.GROUP}
+        segmentPart="game-filter"
+        selectedMode={ALL_LEVELS_FILTER}
+        size={SegmentedControlSize.LARGE}
+        width={SegmentedControlWidth.CONTENT}
+      >
+        <LevelStars
+          level={DrawingLevel.SIMPLE}
+          size={IconSize.SMALL}
+          slot={DrawingLevel.SIMPLE}
+        />
+        <LevelStars
+          level={DrawingLevel.DETAILED}
+          size={IconSize.SMALL}
+          slot={DrawingLevel.DETAILED}
+        />
+      </SegmentedControl>
+    </div>
+    <GameDrawingsGrid />
+  </section>
+  <Footer />
+</div>
+<style>
+  .game-drawings {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: screen-in var(--duration-400) var(--ease-out);
+    }
+  }
+
+  .game-drawings-filters {
+    display: flex;
+  }
+
+  .game-drawings-inner {
+    display: grid;
+    gap: var(--space-20);
+    padding-block: var(--space-12) var(--space-48);
+  }
+
+  @keyframes screen-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.625rem);
+    }
+  }
+</style>

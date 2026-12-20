@@ -1,0 +1,87 @@
+---
+import { DialogSize } from '#source/dialog-size';
+
+type Props = {
+  'aria-labelledby': string;
+  id?: string;
+  part: string;
+  size: DialogSize;
+};
+
+const { 'aria-labelledby': titleId, id, part, size } = Astro.props;
+const sizeClasses = {
+  [DialogSize.FIT]: 'dialog-fit',
+  [DialogSize.LARGE]: 'dialog-large',
+  [DialogSize.MEDIUM]: 'dialog-medium',
+  [DialogSize.SMALL]: 'dialog-small',
+} satisfies Record<DialogSize, string>;
+---
+<dialog
+  aria-labelledby={titleId}
+  class:list={['dialog', sizeClasses[size]]}
+  data-part={part}
+  id={id}
+  tabindex="-1"
+>
+  <slot />
+</dialog>
+<style>
+  .dialog {
+    --dialog-radius: var(--radius-24);
+    background-color: var(--card-background);
+    border-radius: var(--dialog-radius);
+    box-shadow: 0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 35%);
+    color: var(--text);
+    inset: 50% auto auto 50%;
+    max-width: calc(100% - 2rem);
+    overflow: hidden;
+    position: fixed;
+    translate: -50% -50%;
+  }
+
+  .dialog-fit {
+    width: fit-content;
+  }
+
+  .dialog-large {
+    width: 48rem;
+  }
+
+  .dialog-medium {
+    width: 36rem;
+  }
+
+  .dialog-small {
+    width: 26.5rem;
+  }
+
+  .dialog::backdrop {
+    background-color: var(--backdrop);
+  }
+
+  .dialog:focus-visible {
+    outline: none;
+  }
+
+  .dialog[open] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: dialog-in var(--duration-400) var(--ease-spring);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: fade-in var(--duration-250) var(--ease-out);
+    }
+  }
+
+  .dialog[open]::backdrop {
+    animation: fade-in var(--duration-250) var(--ease-out);
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      scale: 0.92;
+      transform: translateY(1.5rem);
+    }
+  }
+</style>

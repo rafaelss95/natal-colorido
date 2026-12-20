@@ -1,0 +1,25 @@
+---
+import TextLink from '#components/TextLink.astro';
+import GiftIcon from '#components/icons/GiftIcon.astro';
+import { checkoutLink } from '#source/checkout-link';
+import { CheckoutLocation } from '#source/checkout-location';
+import { copy } from '#source/copy';
+
+const checkoutLocation = CheckoutLocation.GIFT;
+---
+<div class="gift-link">
+  <TextLink
+    data-checkout-location={checkoutLocation}
+    data-part="buy-button"
+    href={checkoutLink()}
+    icon={GiftIcon}
+  >
+    {copy.text.giftLinkLabel}
+  </TextLink>
+</div>
+<style>
+  .gift-link {
+    align-self: center;
+    font-size: var(--font-size-15);
+  }
+</style>

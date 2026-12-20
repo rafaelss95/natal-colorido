@@ -1,0 +1,37 @@
+---
+import MailCheckIcon from '#components/icons/MailCheckIcon.astro';
+import ShieldCheckIcon from '#components/icons/ShieldCheckIcon.astro';
+import ShoppingBagIcon from '#components/icons/ShoppingBagIcon.astro';
+import TextWithIcon from '#components/TextWithIcon.astro';
+import { copy, guaranteeNote } from '#source/copy';
+import { ebook } from '#source/ebook';
+
+const notes = [
+  { icon: ShieldCheckIcon, text: guaranteeNote(ebook.guaranteeInDays) },
+  { icon: MailCheckIcon, text: copy.text.paymentNote },
+  { icon: ShoppingBagIcon, text: copy.text.checkoutNote },
+];
+---
+<ul class="trust-notes">
+  {notes.map((note) => (
+    <li class="hover-group trust-notes-item">
+      <TextWithIcon icon={note.icon}>{note.text}</TextWithIcon>
+    </li>
+  ))}
+</ul>
+<style>
+  .trust-notes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .trust-notes-item {
+    --hover-icon-color: var(--pine-ink);
+    --text-with-icon-gap: var(--space-8);
+    color: var(--text-soft);
+    display: flex;
+    font-size: var(--font-size-15);
+    line-height: var(--line-height-relaxed);
+  }
+</style>

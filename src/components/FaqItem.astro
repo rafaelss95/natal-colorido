@@ -1,0 +1,253 @@
+---
+import { Image } from 'astro:assets';
+import picoleStanding from '#assets/characters/picole-standing.webp';
+import ChevronDownIcon from '#components/icons/ChevronDownIcon.astro';
+import SpeechBubble from '#components/SpeechBubble.astro';
+import { IconSize } from '#source/icons';
+import { slug } from '#source/slug';
+
+type Props = { isOpen?: boolean; question: string };
+
+const { isOpen = false, question } = Astro.props;
+const questionId = `faq-${slug(question)}-question`;
+const answerId = `faq-${slug(question)}-answer`;
+---
+<div class="faq-item" data-open={isOpen ? '' : undefined} data-part="faq-item">
+  <h3>
+    <button
+      aria-controls={answerId}
+      aria-expanded={isOpen ? 'true' : 'false'}
+      class="faq-item-question hover-press"
+      data-part="faq-button"
+      id={questionId}
+      type="button"
+    >
+      <span>{question}</span>
+      <span class="faq-item-chevron">
+        <ChevronDownIcon size={IconSize.EXTRA_LARGE} />
+      </span>
+    </button>
+  </h3>
+  <div
+    aria-labelledby={questionId}
+    class="faq-item-panel"
+    data-part="faq-panel"
+    id={answerId}
+    inert={!isOpen}
+    role="region"
+  >
+    <div class="faq-item-clip">
+      <div class="faq-item-answer">
+        <Image
+          alt=""
+          class="faq-item-host"
+          sizes="(min-width: 40rem) 6rem, 4.25rem"
+          src={picoleStanding}
+          widths={[96, 192]}
+        />
+        <div class="faq-item-bubble">
+          <SpeechBubble>
+            <slot />
+          </SpeechBubble>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .faq-item-answer {
+    --speech-mouth-top: calc(var(--faq-host-width) * 0.533);
+    --speech-tail-length: calc(
+      var(--faq-answer-gap) + var(--faq-host-width) * 0.42
+    );
+    align-items: start;
+    color: var(--text-soft);
+    display: grid;
+    font-size: var(--font-size-15);
+    gap: var(--faq-answer-gap);
+    grid-template-columns: auto minmax(0, 1fr);
+    line-height: var(--line-height-loose);
+    padding: 0 var(--faq-answer-pad-right) var(--space-40) var(--space-12);
+
+    @media (--phone-screen) {
+      --faq-answer-gap: var(--space-12);
+      --faq-answer-pad-right: var(--space-12);
+      --faq-host-width: 4.25rem;
+      --speech-tail-height: 1.375rem;
+    }
+
+    @media (--tablet-screen) {
+      --faq-answer-gap: var(--space-16);
+      --faq-answer-pad-right: var(--space-20);
+      --faq-host-width: 6rem;
+      --speech-tail-height: 1.75rem;
+    }
+  }
+
+  .faq-item-bubble {
+    min-height: var(--faq-host-width);
+    position: relative;
+    transform-origin: calc(var(--speech-tail-length) * -1)
+      var(--speech-mouth-top);
+  }
+
+  .faq-item-bubble::after {
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--paint-beige) 80%, var(--paint-brown)),
+      var(--paint-beige) 40%,
+      color-mix(in oklab, var(--paint-beige) 60%, var(--paper-white)) 55%,
+      color-mix(in oklab, var(--paint-beige) 80%, var(--paint-brown))
+    );
+    border-color: var(--paint-black);
+    border-radius: 0 0 var(--radius-8) var(--radius-8);
+    border-style: none solid solid;
+    border-width: 0.09375rem;
+    content: '';
+    height: 1.75rem;
+    position: absolute;
+    right: 3rem;
+    rotate: -10deg;
+    top: calc(100% - 0.125rem);
+    transform-origin: center top;
+    width: 1rem;
+  }
+
+  .faq-item-chevron {
+    color: var(--pine-ink);
+    flex-shrink: 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform var(--duration-400) var(--ease-standard);
+    }
+  }
+
+  .faq-item-clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .faq-item-host {
+    height: auto;
+    rotate: 4deg;
+    transform-origin: center bottom;
+    width: var(--faq-host-width);
+  }
+
+  .faq-item-panel {
+    display: grid;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: grid-template-rows var(--duration-400) var(--ease-standard);
+    }
+  }
+
+  .faq-item-question {
+    align-items: center;
+    display: flex;
+    font-size: var(--font-size-16);
+    font-weight: 600;
+    gap: var(--space-16);
+    justify-content: space-between;
+    padding: var(--space-16) var(--space-20);
+    text-align: left;
+    width: 100%;
+  }
+
+  .faq-item:not(:last-child) {
+    border-bottom: 0.0625rem solid var(--line);
+  }
+
+  .faq-item:not([data-open]) .faq-item-clip {
+    opacity: 0;
+    transition: opacity var(--duration-250) var(--ease-standard);
+  }
+
+  .faq-item:not([data-open]) .faq-item-panel {
+    grid-template-rows: 0fr;
+  }
+
+  .faq-item:not([data-open]) .faq-item-question {
+    color: var(--text);
+  }
+
+  .faq-item:not([data-open]) .faq-item-question:hover {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+    }
+  }
+
+  .faq-item[data-open] .faq-item-bubble {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: faq-item-bubble-inflate var(--duration-400)
+        var(--ease-standard) var(--duration-600) both;
+    }
+  }
+
+  .faq-item[data-open] .faq-item-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-item[data-open] .faq-item-clip {
+    opacity: 1;
+    transition: opacity var(--duration-400) var(--ease-standard)
+      var(--duration-150);
+  }
+
+  .faq-item[data-open] .faq-item-host {
+    @media (prefers-reduced-motion: no-preference) {
+      animation:
+        faq-item-host-skate var(--duration-600) var(--ease-standard)
+          var(--duration-150) both,
+        faq-item-host-talk var(--duration-400) var(--ease-standard)
+          var(--duration-800) 3;
+    }
+  }
+
+  .faq-item[data-open] .faq-item-panel {
+    grid-template-rows: 1fr;
+  }
+
+  .faq-item[data-open] .faq-item-question {
+    color: var(--pine-ink);
+  }
+
+  @keyframes faq-item-bubble-inflate {
+    0% {
+      opacity: 0;
+      scale: 0.1;
+    }
+
+    25% {
+      opacity: 1;
+    }
+
+    70% {
+      scale: 1.04;
+    }
+  }
+
+  @keyframes faq-item-host-skate {
+    0% {
+      opacity: 0;
+      rotate: -12deg;
+      translate: -2rem 0;
+    }
+
+    65% {
+      opacity: 1;
+      rotate: 6deg;
+      translate: 0.25rem 0;
+    }
+  }
+
+  @keyframes faq-item-host-talk {
+    30% {
+      rotate: 6deg;
+    }
+
+    70% {
+      rotate: -3deg;
+    }
+  }
+</style>

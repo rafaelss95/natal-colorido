@@ -1,0 +1,60 @@
+---
+import { FooterLinkVariant } from '#source/footer-link-variant';
+
+type Props = { href?: string; part?: string; variant: FooterLinkVariant };
+
+const { href, part, variant } = Astro.props;
+const Element = href == null ? 'button' : 'a';
+const elementAttributes =
+  href == null ? ({ type: 'button' } as const) : { href };
+const variantClasses = {
+  [FooterLinkVariant.REGULAR]: 'footer-link-regular',
+  [FooterLinkVariant.TESTING]: 'footer-link-testing',
+} satisfies Record<FooterLinkVariant, string>;
+---
+<Element
+  class:list={['footer-link', 'hover-press', variantClasses[variant]]}
+  data-part={part}
+  {...elementAttributes}
+>
+  <slot />
+</Element>
+<style>
+  .footer-link {
+    align-items: center;
+    display: inline-flex;
+    font-size: var(--footer-link-size, var(--font-size-14));
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
+
+    @media (--phone-screen) {
+      min-height: 2.75rem;
+    }
+
+    @media (--tablet-screen) {
+      min-height: 1.5rem;
+    }
+  }
+
+  .footer-link-regular:not(:hover) {
+    color: var(--text-soft);
+  }
+
+  .footer-link-testing {
+    text-decoration-style: dashed;
+  }
+
+  .footer-link-testing:not(:hover) {
+    color: var(--pine-ink);
+  }
+
+  .footer-link:hover:not(:active) {
+    @media (hover: hover) {
+      color: var(--text);
+    }
+
+    @media (hover: none) {
+      color: var(--text-soft);
+    }
+  }
+</style>

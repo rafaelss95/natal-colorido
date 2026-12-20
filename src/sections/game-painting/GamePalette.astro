@@ -1,0 +1,269 @@
+---
+import EraserIcon from '#components/icons/EraserIcon.astro';
+import GameSwatchTooltip from '#sections/game-painting/GameSwatchTooltip.astro';
+import { ColorName, colorNameText } from '#source/color-name';
+import { copy } from '#source/copy';
+import { IconSize } from '#source/icons';
+
+const freePaints = [
+  { color: ColorName.RED, savedNumber: 0 },
+  { color: ColorName.ORANGE, savedNumber: 1 },
+  { color: ColorName.LIGHT_YELLOW, savedNumber: 3 },
+  { color: ColorName.YELLOW, savedNumber: 2 },
+  { color: ColorName.LIGHT_GREEN, savedNumber: 4 },
+  { color: ColorName.GREEN, savedNumber: 5 },
+  { color: ColorName.DARK_GREEN, savedNumber: 6 },
+  { color: ColorName.LIGHT_BLUE, savedNumber: 7 },
+  { color: ColorName.BLUE, savedNumber: 8 },
+  { color: ColorName.NAVY, savedNumber: 9 },
+  { color: ColorName.PURPLE, savedNumber: 10 },
+  { color: ColorName.PINK, savedNumber: 11 },
+  { color: ColorName.PEACH, savedNumber: 14 },
+  { color: ColorName.BEIGE, savedNumber: 13 },
+  { color: ColorName.BROWN, savedNumber: 12 },
+  { color: ColorName.GRAY, savedNumber: 15 },
+  { color: ColorName.BLACK, savedNumber: 16 },
+] as const;
+---
+<div class="game-palette" data-part="game-palette">
+  <GameSwatchTooltip />
+  <div class="game-palette-swatches" data-part="game-number-swatches"></div>
+  <div class="game-palette-swatches" data-part="game-free-swatches" hidden>
+    <button
+      aria-label={copy.text.gameEraserLabel}
+      aria-pressed="false"
+      class="game-palette-swatch game-palette-swatch-eraser hover-raise"
+      data-free="-1"
+      data-part="game-free-swatch"
+      type="button"
+    >
+      <span class="game-palette-swatch-dot">
+        <EraserIcon size={IconSize.EXTRA_LARGE} />
+      </span>
+    </button>
+    {freePaints.map(({ color, savedNumber }) => (
+      <button
+        aria-label={colorNameText(color)}
+        aria-pressed={savedNumber === 0}
+        class="game-palette-swatch hover-raise"
+        data-free={String(savedNumber)}
+        data-paint={color}
+        data-part="game-free-swatch"
+        type="button"
+      >
+        <span class="game-palette-swatch-dot"></span>
+      </button>
+    ))}
+  </div>
+</div>
+<template data-part="game-swatch-template">
+  <button
+    aria-pressed="false"
+    class="game-palette-swatch hover-raise"
+    data-part="game-swatch"
+    type="button"
+  >
+    <span class="game-palette-swatch-dot">
+      <span class="game-palette-swatch-number"></span>
+    </span>
+  </button>
+</template>
+<style>
+  .game-palette {
+    background-color: var(--card-background);
+    display: flex;
+    position: relative;
+
+    @media (--card-layout) {
+      border-bottom-left-radius: var(--radius-20);
+    }
+
+    @media (--phone-screen) {
+      align-items: center;
+      gap: var(--space-6);
+      padding-bottom: max(var(--space-12), env(safe-area-inset-bottom));
+      padding-inline: var(--space-16);
+      padding-top: var(--space-6);
+    }
+
+    @media (--rail-layout) {
+      border-right: 0.0625rem solid var(--line);
+      height: 100%;
+    }
+
+    @media (--side-layout) {
+      border-top-left-radius: var(--radius-20);
+    }
+
+    @media (--tablet-screen) and (--stacked-layout) {
+      align-items: center;
+      gap: var(--space-12);
+      padding-bottom: max(var(--space-12), env(safe-area-inset-bottom));
+      padding-inline: max(var(--space-24), calc((100% - 69rem) / 2));
+      padding-top: var(--space-6);
+    }
+  }
+
+  .game-palette-swatch {
+    align-items: center;
+    border-radius: var(--radius-pill);
+    display: flex;
+    flex: none;
+    position: relative;
+    scroll-snap-align: center;
+
+    @media (--rail-layout) {
+      padding: var(--space-4);
+    }
+  }
+
+  .game-palette-swatch-dot {
+    align-items: center;
+    background-color: var(--swatch-color);
+    border: 0.1875rem solid;
+    border-radius: 50%;
+    display: flex;
+    flex: none;
+    font-size: var(--swatch-font-size);
+    font-weight: 700;
+    justify-content: center;
+    transition: border-color var(--duration-150) var(--ease-standard);
+
+    @media (--rail-layout) {
+      --swatch-font-size: calc(var(--swatch-dot-size, 2.625rem) * 0.36);
+      height: var(--swatch-dot-size, 2.625rem);
+      width: var(--swatch-dot-size, 2.625rem);
+    }
+
+    @media (--stacked-layout) {
+      --swatch-font-size: var(--font-size-18);
+      height: 3.375rem;
+      width: 3.375rem;
+    }
+  }
+
+  .game-palette-swatch-eraser {
+    --swatch-color: var(--paper-white);
+  }
+
+  .game-palette-swatch-eraser .game-palette-swatch-dot {
+    box-shadow: 0 0 0 0.0625rem var(--swatch-ring);
+    color: var(--base-text);
+  }
+
+  .game-palette-swatch-number {
+    aspect-ratio: 1;
+    background-color: color-mix(in oklab, var(--paper-white) 88%, transparent);
+    border-radius: var(--radius-pill);
+    color: var(--base-text);
+    display: grid;
+    line-height: var(--line-height-solid);
+    min-width: 1.625rem;
+    padding-inline: var(--space-4);
+    place-items: center;
+  }
+
+  .game-palette-swatch:not(.game-palette-swatch-eraser)
+    .game-palette-swatch-dot {
+    box-shadow:
+      0 0 0 0.0625rem var(--swatch-ring),
+      inset 0 0 0 0.09375rem rgb(0 0 0 / 18%);
+  }
+
+  .game-palette-swatch[aria-pressed='false'] .game-palette-swatch-dot {
+    border-color: transparent;
+  }
+
+  .game-palette-swatch[aria-pressed='false']:hover {
+    @media (--rail-layout) and (hover: hover) {
+      background-color: var(--hover-background);
+    }
+  }
+
+  .game-palette-swatch[aria-pressed='true'] {
+    @media (--rail-layout) {
+      background-color: color-mix(
+        in oklab,
+        var(--swatch-color) 18%,
+        transparent
+      );
+    }
+
+    @media (--stacked-layout) {
+      transform: translateY(-0.25rem) scale(1.06);
+    }
+  }
+
+  .game-palette-swatch[aria-pressed='true'] .game-palette-swatch-dot {
+    --selected-ring: color-mix(in oklab, var(--swatch-color) 55%, var(--text));
+    border-color: var(--selected-ring);
+  }
+
+  .game-palette-swatch[data-done] {
+    opacity: 0.45;
+  }
+
+  .game-palette-swatch[data-done] .game-palette-swatch-number {
+    font-size: 0;
+  }
+
+  .game-palette-swatch[data-done] .game-palette-swatch-number::after {
+    content: '\2713';
+    font-size: var(--swatch-font-size);
+  }
+
+  .game-palette-swatch[data-just-done] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: swatch-done var(--duration-600) var(--ease-out);
+    }
+  }
+
+  .game-palette-swatches {
+    --tooltip-shown: 1;
+
+    @media (--rail-layout) {
+      display: grid;
+      gap: var(--space-2) var(--space-4);
+      grid-auto-flow: column;
+      grid-template-rows: repeat(var(--swatch-row-count, 1), auto);
+      height: 100%;
+      overflow-y: auto;
+      padding: var(--space-10) var(--space-8);
+      place-content: start center;
+      scrollbar-width: none;
+    }
+
+    @media (--stacked-layout) {
+      display: flex;
+      flex: 1;
+      gap: var(--space-10);
+      min-width: 0;
+      overflow-x: auto;
+      padding: var(--space-8) var(--space-4) var(--space-4);
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+  }
+
+  .game-palette-swatches[data-entering]
+    .game-palette-swatch:not([data-just-done]) {
+    @media (prefers-reduced-motion: no-preference) {
+      --entry-delay: calc(var(--entry-index, 0) * 35ms);
+      animation: rise var(--duration-400) var(--ease-out) var(--entry-delay)
+        backwards;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  @keyframes swatch-done {
+    40% {
+      scale: 1.2;
+    }
+  }
+</style>

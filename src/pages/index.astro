@@ -1,0 +1,23 @@
+---
+import LightString from '#components/LightString.astro';
+import StoreLayout from '#layouts/StoreLayout.astro';
+import Faq from '#sections/Faq.astro';
+import FinalCallToAction from '#sections/FinalCallToAction.astro';
+import ForWhom from '#sections/ForWhom.astro';
+import Hero from '#sections/Hero.astro';
+import Offer from '#sections/Offer.astro';
+import GamePreview from '#sections/GamePreview.astro';
+import Previews from '#sections/Previews.astro';
+import { EdgeSlope } from '#source/edge-slope';
+import { StorePage } from '#source/store-page';
+---
+<StoreLayout page={StorePage.HOME}>
+  <LightString isFirst />
+  <Hero />
+  <Previews slope={EdgeSlope.DOWNHILL} />
+  <ForWhom slope={EdgeSlope.UPHILL} />
+  <GamePreview slope={EdgeSlope.DOWNHILL} />
+  <Offer slope={EdgeSlope.UPHILL} />
+  <Faq slope={EdgeSlope.DOWNHILL} />
+  <FinalCallToAction slope={EdgeSlope.UPHILL} />
+</StoreLayout>

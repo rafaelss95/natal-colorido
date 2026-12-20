@@ -1,0 +1,9 @@
+---
+import GameLayout from '#layouts/GameLayout.astro';
+import { GAME_KEY } from '#source/game-key';
+
+export function getStaticPaths() {
+  return [{ params: { key: GAME_KEY } }];
+}
+---
+<GameLayout />

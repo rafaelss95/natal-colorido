@@ -1,0 +1,284 @@
+---
+import CharacterPortrait from '#components/CharacterPortrait.astro';
+import DrawnUnderline from '#components/DrawnUnderline.astro';
+import { EdgeSlope } from '#source/edge-slope';
+import { HeadingSize } from '#source/heading-size';
+import { splitLastWord } from '#source/last-word';
+import { SectionHeadingTextWidth } from '#source/section-heading-text-width';
+import { SectionHeadingTone } from '#source/section-heading-tone';
+import { StoryCharacter } from '#source/story-character';
+
+type Props = {
+  character?: StoryCharacter;
+  eyebrow?: string;
+  shouldReveal?: boolean;
+  size?: HeadingSize;
+  slope?: EdgeSlope;
+  textWidth?: SectionHeadingTextWidth;
+  title: string;
+  titlePart?: string;
+  tone?: SectionHeadingTone;
+};
+
+const {
+  character,
+  eyebrow,
+  shouldReveal = false,
+  size = HeadingSize.MEDIUM,
+  slope,
+  textWidth = SectionHeadingTextWidth.NARROW,
+  title,
+  titlePart,
+  tone = SectionHeadingTone.DEFAULT,
+} = Astro.props;
+const { lastWord, leadingText } = splitLastWord(title);
+const labelSlopeClasses = {
+  [EdgeSlope.DOWNHILL]: 'section-heading-label-downhill',
+  [EdgeSlope.UPHILL]: 'section-heading-label-uphill',
+} satisfies Record<EdgeSlope, string>;
+const labelSlopeClass = slope == null ? null : labelSlopeClasses[slope];
+const hasEyebrowSlot = Astro.slots.has('eyebrow');
+const hasText = Astro.slots.has('default');
+const sizeClasses = {
+  [HeadingSize.EXTRA_LARGE]: 'section-heading-extra-large',
+  [HeadingSize.LARGE]: 'section-heading-large',
+  [HeadingSize.MEDIUM]: 'section-heading-medium',
+} satisfies Record<HeadingSize, string>;
+const textWidthClasses = {
+  [SectionHeadingTextWidth.NARROW]: null,
+  [SectionHeadingTextWidth.WIDE]: 'section-heading-wide',
+} satisfies Record<SectionHeadingTextWidth, string | null>;
+const toneClasses = {
+  [SectionHeadingTone.DEFAULT]: null,
+  [SectionHeadingTone.ON_DARK]: 'section-heading-on-dark',
+} satisfies Record<SectionHeadingTone, string | null>;
+---
+<div
+  class:list={[
+    'section-heading',
+    sizeClasses[size],
+    textWidthClasses[textWidth],
+    toneClasses[tone],
+    { reveal: shouldReveal },
+  ]}
+  data-part="section-heading"
+>
+  <div class="section-heading-top">
+    {hasEyebrowSlot ? (
+      <slot name="eyebrow" />
+    ) : (
+      <div
+        class:list={[
+          'section-heading-label',
+          { 'section-heading-label-with-character': character != null },
+          labelSlopeClass,
+        ]}
+      >
+        {character != null && (
+          <span class="section-heading-character">
+            <CharacterPortrait character={character} />
+          </span>
+        )}
+        <p
+          class:list={[
+            'section-heading-eyebrow',
+            { 'speech-tail': character != null },
+          ]}
+        >
+          <slot name="eyebrow-text">{eyebrow}</slot>
+        </p>
+      </div>
+    )}
+    <h2 class="section-heading-title" data-part={titlePart}>
+      {leadingText}
+      <DrawnUnderline>{lastWord}</DrawnUnderline>
+    </h2>
+  </div>
+  {hasText && (
+    <div class="section-heading-text">
+      <slot />
+    </div>
+  )}
+</div>
+<style>
+  .section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  .section-heading-character {
+    flex: none;
+    height: var(--section-heading-character-height);
+    transform-origin: center bottom;
+  }
+
+  .section-heading-extra-large .section-heading-title {
+    line-height: var(--line-height-tight);
+
+    @media (--phone-screen) {
+      font-size: clamp(var(--font-size-28), 8.75vw, var(--font-size-36));
+    }
+
+    @media (--tablet-screen) {
+      font-size: var(--font-size-48);
+    }
+  }
+
+  .section-heading-extra-large .section-heading-top {
+    gap: var(--space-16);
+  }
+
+  .section-heading-eyebrow {
+    font-size: var(--font-size-13);
+    font-weight: 600;
+    letter-spacing: var(--letter-spacing-widest);
+    text-transform: uppercase;
+  }
+
+  .section-heading-label {
+    align-items: flex-end;
+    display: flex;
+    position: relative;
+
+    @media (--phone-screen) {
+      --section-heading-character-height: 2.25rem;
+    }
+
+    @media (--tablet-screen) {
+      --section-heading-character-height: 2.625rem;
+    }
+  }
+
+  .section-heading-label-downhill {
+    rotate: -3deg;
+    transform-origin: left bottom;
+  }
+
+  .section-heading-label-uphill {
+    rotate: 3deg;
+    transform-origin: left bottom;
+  }
+
+  .section-heading-label-with-character {
+    --speech-tail-height: 0.875rem;
+    --speech-tail-length: 1.25rem;
+    gap: var(--space-10);
+  }
+
+  .section-heading-label-with-character .section-heading-eyebrow::before {
+    left: -0.625rem;
+    top: calc(50% - var(--speech-tail-height) * 0.6);
+  }
+
+  .section-heading-large .section-heading-title {
+    line-height: var(--line-height-tight);
+
+    @media (--phone-screen) {
+      font-size: clamp(var(--font-size-24), 7.5vw, var(--font-size-32));
+    }
+
+    @media (--tablet-screen) {
+      font-size: var(--font-size-44);
+    }
+  }
+
+  .section-heading-medium {
+    max-width: 42rem;
+  }
+
+  .section-heading-medium .section-heading-title {
+    line-height: var(--line-height-tight);
+
+    @media (--phone-screen) {
+      font-size: clamp(var(--font-size-20), 6.6vw, var(--font-size-28));
+    }
+
+    @media (--tablet-screen) {
+      font-size: var(--font-size-40);
+    }
+  }
+
+  .section-heading-on-dark .section-heading-eyebrow {
+    color: color-mix(in oklab, var(--gold) 42%, var(--snow));
+  }
+
+  .section-heading-on-dark .section-heading-text {
+    color: color-mix(in oklab, var(--snow) 80%, transparent);
+    max-width: 28rem;
+  }
+
+  .section-heading-on-dark .section-heading-title {
+    color: var(--snow);
+  }
+
+  .section-heading-text {
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-loose);
+    text-wrap: balance;
+  }
+
+  .section-heading-title {
+    font-family: var(--font-festive);
+    font-weight: 600;
+    letter-spacing: var(--letter-spacing-tight);
+    text-wrap: balance;
+  }
+
+  .section-heading-top {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .section-heading-wide .section-heading-text {
+    @media (--desktop-screen) {
+      max-width: none;
+    }
+  }
+
+  .section-heading:not(.section-heading-extra-large) .section-heading-top {
+    gap: var(--space-8);
+  }
+
+  .section-heading:not(.section-heading-on-dark) .section-heading-eyebrow {
+    background-color: var(--section-label-background);
+    border-radius: var(--radius-pill);
+    color: var(--cocoa);
+    padding: var(--space-4) var(--space-12);
+    position: relative;
+    width: fit-content;
+    z-index: var(--layer-raised);
+  }
+
+  .section-heading:not(.section-heading-on-dark) .section-heading-text {
+    color: var(--text-soft);
+  }
+
+  .section-heading:not(.section-heading-on-dark) .section-heading-title {
+    color: var(--pine-ink);
+  }
+
+  .section-heading[data-visible] .section-heading-character {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: section-heading-hop var(--duration-800) var(--ease-standard)
+        var(--duration-600) both;
+    }
+  }
+
+  @keyframes section-heading-hop {
+    30% {
+      scale: 0.92 1.08;
+      translate: 0 -0.375rem;
+    }
+
+    55% {
+      scale: 1.08 0.92;
+      translate: 0 0;
+    }
+
+    75% {
+      scale: 1;
+      translate: 0 -0.125rem;
+    }
+  }
+</style>

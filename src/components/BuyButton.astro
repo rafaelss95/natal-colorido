@@ -1,0 +1,341 @@
+---
+import ArrowRightIcon from '#components/icons/ArrowRightIcon.astro';
+import Price from '#components/Price.astro';
+import { BuyButtonEffect } from '#source/buy-button-effect';
+import { BuyButtonElement } from '#source/buy-button-element';
+import { BuyButtonShape } from '#source/buy-button-shape';
+import { BuyButtonVariant } from '#source/buy-button-variant';
+import { ButtonWidth } from '#source/button-width';
+import { checkoutLink } from '#source/checkout-link';
+import { copy } from '#source/copy';
+import { IconSize } from '#source/icons';
+import { PriceVariant } from '#source/price-variant';
+
+type Props = {
+  effect?: BuyButtonEffect;
+  element?: BuyButtonElement;
+  hasPrice?: boolean;
+  label?: string;
+  shape?: BuyButtonShape;
+  variant?: BuyButtonVariant;
+  width?: ButtonWidth;
+};
+
+const {
+  effect = BuyButtonEffect.NONE,
+  element = BuyButtonElement.LINK,
+  hasPrice = false,
+  label = copy.text.buyShortTitle,
+  shape = BuyButtonShape.ROUNDED,
+  variant = BuyButtonVariant.FULL,
+  width = ButtonWidth.CONTENT,
+} = Astro.props;
+const isFlush = shape === BuyButtonShape.FLUSH;
+const hasShine = effect === BuyButtonEffect.SHINE;
+const isFace = element === BuyButtonElement.FACE;
+const href = checkoutLink();
+const widthClasses = {
+  [ButtonWidth.CONTENT]: 'buy-button-width-content',
+  [ButtonWidth.FULL]: 'buy-button-width-full',
+  [ButtonWidth.FULL_ON_PHONE]: 'buy-button-width-full-on-phone',
+} satisfies Record<ButtonWidth, string>;
+const sharedClasses = [
+  'buy-button hover-group',
+  widthClasses[width],
+  isFlush ? 'buy-button-flush' : 'hover-press',
+];
+---
+{(() => {
+  switch (variant) {
+    case BuyButtonVariant.BAR:
+      return (
+        <a
+          class="buy-button buy-button-bar hover-group hover-press"
+          data-part="buy-button"
+          href={href}
+        >
+          <span class="buy-button-text">
+            <span class="buy-button-title">{copy.text.buyFullTitle}</span>
+            <span class="buy-button-subtitle">
+              <Price shouldShowDeadline variant={PriceVariant.COMPACT} />
+            </span>
+          </span>
+          <span class="buy-button-arrow hover-nudge">
+            <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
+          </span>
+        </a>
+      );
+    case BuyButtonVariant.COMPACT:
+      if (isFace && hasPrice) {
+        return (
+          <span
+            class:list={[sharedClasses, 'buy-button-compact buy-button-priced']}
+            data-buy-face=""
+          >
+            <span class="buy-button-stack">
+              <span class="buy-button-label">
+                {label}
+                <span class="buy-button-arrow hover-nudge">
+                  <ArrowRightIcon size={IconSize.LARGE} />
+                </span>
+              </span>
+              <span class="buy-button-subtitle">
+                <Price variant={PriceVariant.COMPACT} />
+              </span>
+            </span>
+          </span>
+        );
+      }
+      return isFace ? (
+        <span
+          class:list={[sharedClasses, 'buy-button-compact']}
+          data-buy-face=""
+        >
+          <span class="buy-button-label">{label}</span>
+          <span class="buy-button-arrow hover-nudge">
+            <ArrowRightIcon size={IconSize.LARGE} />
+          </span>
+        </span>
+      ) : (
+        <a
+          class:list={[sharedClasses, 'buy-button-compact']}
+          data-part="buy-button"
+          data-press="own"
+          href={href}
+        >
+          <span class="buy-button-label">{label}</span>
+          <span class="buy-button-arrow hover-nudge">
+            <ArrowRightIcon size={IconSize.LARGE} />
+          </span>
+        </a>
+      );
+    case BuyButtonVariant.FULL:
+      return (
+        <a
+          class:list={[
+            sharedClasses,
+            'buy-button-full',
+            { 'buy-button-shine': hasShine },
+          ]}
+          data-part="buy-button"
+          data-press="own"
+          href={href}
+        >
+          <span class="buy-button-text">
+            <span class="buy-button-title">{copy.text.buyFullTitle}</span>
+          </span>
+          <span class="buy-button-arrow hover-nudge">
+            <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
+          </span>
+        </a>
+      );
+  }
+})()}
+<script>
+  import '#scripts/checkout-links';
+</script>
+<style>
+  .buy-button {
+    --buy-gradient: linear-gradient(
+      90deg,
+      var(--cranberry) 0%,
+      var(--cranberry) 50%,
+      color-mix(in srgb, var(--cranberry) 90%, var(--paper-white)) 100%
+    );
+    --buy-hover-gradient: linear-gradient(
+      90deg,
+      var(--cranberry-dark) 0%,
+      var(--cranberry-dark) 50%,
+      var(--cranberry) 100%
+    );
+    align-items: center;
+    color: var(--paper-white);
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .buy-button-arrow {
+    display: inline-flex;
+    grid-column: 3;
+    justify-self: end;
+  }
+
+  .buy-button-bar .buy-button-text {
+    align-items: center;
+    text-align: center;
+  }
+
+  .buy-button-bar:hover,
+  .buy-button-compact:hover,
+  .buy-button-full:hover {
+    @media (hover: hover) {
+      background-color: var(--cranberry-dark);
+      background-image: var(--buy-hover-gradient);
+    }
+
+    @media (hover: none) {
+      background-color: var(--cranberry);
+      background-image: var(--buy-gradient);
+    }
+  }
+
+  .buy-button-bar:not(:hover),
+  .buy-button-compact:not(:hover),
+  .buy-button-full:not(:hover) {
+    background-color: var(--cranberry);
+    background-image: var(--buy-gradient);
+  }
+
+  .buy-button-compact {
+    border-radius: var(--radius-12);
+    font-size: var(--font-size-14);
+    font-weight: 600;
+    gap: var(--space-8);
+  }
+
+  .buy-button-compact:not(.buy-button-priced) {
+    min-height: 2.5rem;
+    padding-inline: var(--space-16);
+  }
+
+  .buy-button-full {
+    border-radius: var(--radius-16);
+    gap: var(--space-12);
+    max-width: 100%;
+    min-height: 3.25rem;
+    padding: var(--space-10) var(--space-20);
+  }
+
+  .buy-button-label {
+    align-items: center;
+    display: inline-flex;
+    gap: var(--space-8);
+    grid-column: 2;
+  }
+
+  .buy-button-priced {
+    flex: 1;
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .buy-button-shine::before {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: buy-shine var(--duration-1200) var(--ease-standard)
+        var(--duration-600) 2 var(--reveal-play-state);
+    }
+  }
+
+  .buy-button-stack {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    grid-column: 2;
+  }
+
+  .buy-button-subtitle {
+    color: var(--paper-white);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+  }
+
+  .buy-button-text {
+    display: flex;
+    flex-direction: column;
+    grid-column: 2;
+    line-height: var(--line-height-snug);
+  }
+
+  .buy-button-title {
+    font-size: clamp(0.875rem, 4.2vw, 1.0625rem);
+    font-weight: 600;
+
+    @media (--tablet-screen) {
+      white-space: nowrap;
+    }
+  }
+
+  .buy-button-width-content {
+    display: inline-flex;
+    width: max-content;
+  }
+
+  .buy-button-width-full {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    width: 100%;
+  }
+
+  .buy-button-width-full-on-phone {
+    grid-template-columns: 1fr auto 1fr;
+
+    @media (--phone-screen) {
+      display: grid;
+      width: 100%;
+    }
+
+    @media (--tablet-screen) {
+      display: inline-flex;
+      width: max-content;
+    }
+  }
+
+  .buy-button.buy-button-bar {
+    --hover-rise: 0rem;
+    border-radius: 0;
+    display: grid;
+    gap: var(--space-12);
+    grid-template-columns: 1fr auto 1fr;
+    min-height: 4rem;
+    padding: var(--space-10) var(--space-20)
+      calc(var(--space-10) + env(safe-area-inset-bottom));
+    width: 100%;
+  }
+
+  .buy-button::after,
+  .buy-button-shine::before {
+    background-image: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgb(255 255 255 / 32%) 50%,
+      transparent 70%
+    );
+    content: '';
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    translate: -100% 0;
+  }
+
+  .buy-button:hover::after {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      animation: buy-shine var(--duration-800) var(--ease-standard);
+    }
+  }
+
+  .buy-button:not(.buy-button-bar) .buy-button-text {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  [data-buy-face].buy-button.buy-button-flush {
+    border-radius: 0 0 var(--buy-flush-radius, var(--radius-20))
+      var(--buy-flush-radius, var(--radius-20));
+  }
+
+  [data-buy-face].buy-button.buy-button-flush:not(.buy-button-priced) {
+    height: calc(0.0625rem + 2rem + 0.875rem * 1.4);
+  }
+
+  [data-part='buy-button'].buy-button.buy-button-flush {
+    border-radius: 0 0 var(--buy-flush-radius, var(--radius-20))
+      var(--buy-flush-radius, var(--radius-20));
+  }
+
+  @keyframes buy-shine {
+    to {
+      translate: 100% 0;
+    }
+  }
+</style>

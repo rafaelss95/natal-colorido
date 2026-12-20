@@ -1,0 +1,140 @@
+---
+import BuyButton from '#components/BuyButton.astro';
+import DiscountSeal from '#components/DiscountSeal.astro';
+import GiftLink from '#components/GiftLink.astro';
+import OfferCountdown from '#components/OfferCountdown.astro';
+import Price from '#components/Price.astro';
+import TrustNotes from '#components/TrustNotes.astro';
+import OfferIncluded from '#sections/offer/OfferIncluded.astro';
+import { BuyButtonVariant } from '#source/buy-button-variant';
+import { ButtonWidth } from '#source/button-width';
+import { BuyButtonEffect } from '#source/buy-button-effect';
+import { BuyButtonShape } from '#source/buy-button-shape';
+import { PriceVariant } from '#source/price-variant';
+---
+<div class="hover-lift offer-price-card reveal" data-part="price-card">
+  <div class="offer-price-card-body">
+    <div class="offer-price-card-main">
+      <div>
+        <div class="offer-price-card-line">
+          <Price variant={PriceVariant.LARGE} />
+        </div>
+        <DiscountSeal />
+      </div>
+    </div>
+    <OfferIncluded />
+  </div>
+  <div class="offer-price-card-buy-zone">
+    <div class="offer-price-card-buy-block">
+      <OfferCountdown />
+      <TrustNotes />
+      <GiftLink />
+    </div>
+    <BuyButton
+      effect={BuyButtonEffect.SHINE}
+      shape={BuyButtonShape.FLUSH}
+      variant={BuyButtonVariant.FULL}
+      width={ButtonWidth.FULL}
+    />
+  </div>
+</div>
+<style>
+  .offer-price-card {
+    --buy-flush-radius: var(--radius-24);
+    --card-shadow: 0 0 0 0.0625rem var(--line);
+    background-color: var(--card-background);
+    border-radius: var(--buy-flush-radius);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+
+    @media (--below-desktop-screen) {
+      gap: var(--space-16);
+    }
+
+    @media (--desktop-screen) {
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: var(--space-12);
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: var(--space-16);
+    }
+
+    @media (--phone-screen) {
+      --discount-seal-inset: calc(var(--space-8) * -1);
+    }
+
+    @media (--tablet-screen) {
+      --discount-seal-inset: var(--offer-pad);
+    }
+  }
+
+  .offer-price-card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: var(--offer-pad) var(--offer-pad) 0;
+
+    @media (--below-desktop-screen) {
+      gap: var(--space-16);
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: var(--space-16);
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: var(--space-24);
+    }
+  }
+
+  .offer-price-card-buy-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding-inline: var(--offer-pad);
+  }
+
+  .offer-price-card-buy-zone {
+    display: flex;
+    flex-direction: column;
+
+    @media (--below-desktop-screen) {
+      gap: var(--space-16);
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: var(--space-12);
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: var(--space-16);
+    }
+  }
+
+  .offer-price-card-line {
+    align-items: baseline;
+    column-gap: var(--space-8);
+    display: flex;
+    flex-wrap: wrap;
+
+    @media (--phone-screen) {
+      padding-right: var(--space-24);
+    }
+
+    @media (--tablet-screen) {
+      padding-right: var(--space-48);
+    }
+  }
+
+  .offer-price-card-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+  }
+</style>

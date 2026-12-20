@@ -1,0 +1,72 @@
+---
+import HoverIcon from '#components/HoverIcon.astro';
+import type { IconComponent } from '#source/icons';
+
+type Props = {
+  [attribute: `data-${string}`]: string;
+  href: string;
+  icon?: IconComponent;
+  isStretched?: boolean;
+};
+
+const { href, icon, isStretched = false, ...attributes } = Astro.props;
+---
+<a
+  class:list={[
+    'text-link',
+    {
+      'hover-group text-link-with-icon': icon != null,
+      'text-link-stretched': isStretched,
+    },
+  ]}
+  href={href}
+  {...attributes}
+>
+  {icon != null && <HoverIcon icon={icon} />}
+  <slot />
+</a>
+<style>
+  .text-link {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
+    transition: color var(--duration-150) var(--ease-standard);
+  }
+
+  .text-link-stretched::after {
+    content: '';
+    inset: 0;
+    position: absolute;
+  }
+
+  .text-link-with-icon {
+    align-items: center;
+    display: inline-flex;
+    gap: var(--space-4);
+
+    @media (--touch-screen) {
+      min-height: 2.75rem;
+    }
+  }
+
+  .text-link:hover {
+    @media (hover: hover) {
+      color: var(--text);
+    }
+
+    @media (hover: none) {
+      color: var(--pine-ink);
+    }
+  }
+
+  .text-link:not(.text-link-stretched, .text-link-with-icon) {
+    @media (--touch-screen) {
+      padding-block: var(--space-12);
+    }
+  }
+
+  .text-link:not(:hover) {
+    color: var(--pine-ink);
+  }
+</style>

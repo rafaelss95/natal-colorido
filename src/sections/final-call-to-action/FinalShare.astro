@@ -1,0 +1,69 @@
+---
+import IconButton from '#components/IconButton.astro';
+import LinkIcon from '#components/icons/LinkIcon.astro';
+import WhatsAppIcon from '#components/WhatsAppIcon.astro';
+import { copy, shareMessage } from '#source/copy';
+import { IconButtonVariant } from '#source/icon-button-variant';
+import { IconSize } from '#source/icons';
+
+const familyShareUrl = new URL('https://wa.me/');
+familyShareUrl.searchParams.set('text', shareMessage(Astro.site?.href ?? ''));
+---
+<div
+  class="final-share"
+  data-part="share"
+  data-share-url={Astro.site?.href ?? ''}
+>
+  <p class="final-share-label">{copy.text.shareLabel}</p>
+  <div class="final-share-buttons">
+    <IconButton
+      href={familyShareUrl.href}
+      label={copy.text.shareWhatsAppLabel}
+      rel="noopener"
+      target="_blank"
+      tooltip={copy.text.shareWhatsAppTooltip}
+      variant={IconButtonVariant.ON_DARK}
+    >
+      <WhatsAppIcon />
+    </IconButton>
+    <IconButton
+      data-tooltip-feedback={copy.text.shareCopied}
+      label={copy.text.shareCopyLabel}
+      part="share-copy"
+      variant={IconButtonVariant.ON_DARK}
+    >
+      <LinkIcon size={IconSize.LARGE} />
+    </IconButton>
+  </div>
+  <span
+    aria-live="polite"
+    class="visually-hidden"
+    data-part="share-announcement"
+  />
+</div>
+<script>
+  import '#scripts/share';
+</script>
+<style>
+  .final-share {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+
+    @media (--desktop-screen) {
+      grid-area: share;
+    }
+  }
+
+  .final-share-buttons {
+    display: flex;
+    gap: var(--space-8);
+  }
+
+  .final-share-label {
+    color: color-mix(in oklab, var(--snow) 80%, transparent);
+    font-size: var(--font-size-14);
+    font-weight: 600;
+  }
+</style>

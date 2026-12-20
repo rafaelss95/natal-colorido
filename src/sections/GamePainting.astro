@@ -1,0 +1,280 @@
+---
+import SegmentedControl from '#components/SegmentedControl.astro';
+import GameBackButton from '#sections/game-painting/GameBackButton.astro';
+import GameCoach from '#sections/game-painting/GameCoach.astro';
+import GameDone from '#sections/game-painting/GameDone.astro';
+import GamePalette from '#sections/game-painting/GamePalette.astro';
+import GameRestart from '#sections/game-painting/GameRestart.astro';
+import GameSheet from '#sections/game-painting/GameSheet.astro';
+import GameToolbar from '#sections/game-painting/GameToolbar.astro';
+import { copy } from '#source/copy';
+import { PaintMode } from '#source/paint-progress';
+import {
+  SegmentedControlRole,
+  SegmentedControlSize,
+  SegmentedControlWidth,
+} from '#source/segmented-control';
+
+const { openTitle = null } = Astro.props;
+
+type Props = { openTitle?: string | null };
+---
+<section
+  aria-label={copy.text.gameStageLabel}
+  class="game-painting"
+  data-part="game-painting"
+  hidden={openTitle == null}
+>
+  <div class="game-painting-stage" data-part="game-stage">
+    <div aria-hidden="true" class="game-painting-card"></div>
+    <div class="game-painting-sheet-frame">
+      <GameSheet />
+    </div>
+    <p class="game-painting-stage-loading" data-part="game-loading">
+      {copy.text.gameLoading}
+    </p>
+    <div class="game-painting-stage-bar">
+      <GameBackButton />
+      <div class="game-painting-modes">
+        <SegmentedControl
+          label={copy.text.gameModesLabel}
+          modes={[
+            {
+              hint: copy.text.gameModeNumberHint,
+              label: copy.text.gameModeNumber,
+              mode: PaintMode.BY_NUMBER,
+            },
+            {
+              hint: copy.text.gameModeFreeHint,
+              label: copy.text.gameModeFree,
+              mode: PaintMode.FREE,
+            },
+          ]}
+          role={SegmentedControlRole.GROUP}
+          segmentPart="game-mode"
+          selectedMode={PaintMode.BY_NUMBER}
+          size={SegmentedControlSize.MEDIUM}
+          width={SegmentedControlWidth.EQUAL}
+        />
+      </div>
+    </div>
+    <h2 class="game-painting-stage-title" data-part="game-title">
+      {openTitle}
+    </h2>
+    <GameToolbar />
+  </div>
+  <div class="game-painting-panel" data-part="game-panel">
+    <GameCoach />
+    <GamePalette />
+  </div>
+  <GameDone />
+  <GameRestart />
+</section>
+<style>
+  .game-painting-card {
+    background-color: var(--card-background);
+    background-image: linear-gradient(var(--line), var(--line));
+    background-position: 0 calc(var(--toolbar-height) - 0.0625rem);
+    background-repeat: no-repeat;
+    background-size: 100% 0.0625rem;
+    border-radius: var(--radius-20);
+    box-shadow:
+      0 0 0 0.0625rem var(--line),
+      0 1rem 2rem -1.25rem rgb(0 0 0 / 40%);
+    height: calc(
+      var(--toolbar-height) + var(--fit-height) + var(--caption-height)
+    );
+    left: calc(var(--fit-left) - var(--rail-width));
+    position: absolute;
+    top: calc(var(--fit-top) - var(--toolbar-height));
+    width: calc(
+      var(--rail-width) + var(--fit-width) + var(--side-toolbar-width)
+    );
+  }
+
+  .game-painting-modes {
+    flex: none;
+    pointer-events: auto;
+  }
+
+  .game-painting-panel {
+    flex: none;
+
+    @media (--rail-layout) {
+      height: var(--fit-height);
+      position: absolute;
+      right: calc(100% - var(--fit-left));
+      top: var(--fit-top);
+    }
+  }
+
+  .game-painting-sheet-frame {
+    height: var(--fit-height);
+    left: var(--fit-left);
+    overflow: hidden;
+    position: absolute;
+    top: var(--fit-top);
+    width: var(--fit-width);
+
+    @media (--card-layout) {
+      border-bottom-right-radius: var(--radius-20);
+    }
+  }
+
+  .game-painting-stage {
+    -webkit-user-select: none;
+    flex: 1;
+    overflow: hidden;
+    overscroll-behavior: none;
+    position: relative;
+    touch-action: none;
+    user-select: none;
+
+    @media (--rail-layout) {
+      --card-layout-ratio: 1;
+    }
+
+    @media (--side-layout) {
+      --caption-ratio: 1;
+      --card-toolbar-ratio: 0;
+      --side-toolbar-ratio: 1;
+    }
+
+    @media (--stacked-layout) {
+      --caption-ratio: 1;
+    }
+
+    @media (--top-toolbar-layout) {
+      --card-toolbar-ratio: 1;
+      --side-toolbar-ratio: 0;
+    }
+  }
+
+  .game-painting-stage-bar {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    left: 0;
+    margin-inline: auto;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0.75rem;
+    width: min(100% - 2 * var(--page-gutter), 69rem);
+    z-index: var(--layer-game-stage-bar);
+
+    @media (--desktop-screen) and (--card-layout) {
+      --stage-bar-inset-end: 3.375rem;
+      --stage-bar-inset-start: 9.25rem;
+      padding-inline: var(--stage-bar-inset-start) var(--stage-bar-inset-end);
+    }
+  }
+
+  .game-painting-stage-loading {
+    color: var(--text-soft);
+    left: 50%;
+    position: absolute;
+    top: 45%;
+    translate: -50% 0;
+  }
+
+  .game-painting-stage-title {
+    color: var(--book-ink);
+    font-family: var(--font-festive);
+    font-size: var(--font-size-16);
+    font-weight: 600;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    @media (--card-layout) {
+      height: var(--toolbar-height);
+      left: calc(var(--fit-left) - var(--rail-width) + 13.375rem);
+      line-height: var(--toolbar-height);
+      top: calc(var(--fit-top) - var(--toolbar-height));
+      width: calc(var(--rail-width) + var(--fit-width) - 20rem);
+    }
+
+    @media (--side-layout) {
+      border-top: 0.0625rem solid var(--line);
+      height: var(--caption-height);
+      left: calc(var(--fit-left) - var(--rail-width));
+      line-height: var(--caption-height);
+      padding-inline: var(--space-12);
+      top: calc(var(--fit-top) + var(--fit-height));
+      width: calc(
+        var(--rail-width) + var(--fit-width) + var(--side-toolbar-width)
+      );
+    }
+
+    @media (--stacked-layout) {
+      border-top: 0.0625rem solid var(--line);
+      height: var(--caption-height);
+      left: calc(var(--fit-left) - var(--rail-width));
+      line-height: var(--caption-height);
+      padding-inline: var(--space-12);
+      top: calc(var(--fit-top) + var(--fit-height));
+      width: calc(
+        var(--rail-width) + var(--fit-width) + var(--side-toolbar-width)
+      );
+    }
+  }
+
+  .game-painting:fullscreen {
+    background-color: var(--background);
+
+    @media (--rail-layout) {
+      --game-coach-visibility: hidden;
+    }
+  }
+
+  .game-painting:fullscreen .game-painting-stage {
+    --bar-room-ratio: 0;
+  }
+
+  .game-painting:fullscreen .game-painting-stage-bar {
+    visibility: hidden;
+  }
+
+  .game-painting:fullscreen .game-painting-stage-title {
+    @media (--stacked-layout) {
+      visibility: hidden;
+    }
+  }
+
+  .game-painting:not([data-ready]) {
+    --game-unready-visibility: hidden;
+  }
+
+  .game-painting:not([data-ready])
+    :is(
+      .game-painting-card,
+      .game-painting-modes,
+      .game-painting-panel,
+      .game-painting-sheet-frame,
+      .game-painting-stage-title
+    ) {
+    visibility: hidden;
+  }
+
+  .game-painting:not([hidden]) {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+
+    @media (--rail-layout) {
+      position: relative;
+    }
+
+    @media (--stacked-layout) {
+      flex-direction: column;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fade-in var(--duration-250) var(--ease-standard);
+    }
+  }
+</style>

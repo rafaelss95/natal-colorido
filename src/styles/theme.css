@@ -1,0 +1,128 @@
+.store {
+  --cocoa: #2e221c;
+  --cover-art-green: #1f4a39;
+  --cover-art-hill: #295c46;
+  --cover-ground: color-mix(in srgb, var(--snow) 12%, var(--pine));
+  --hover-background: color-mix(in oklab, var(--pine-soft) 50%, var(--card-background));
+  --paint-beige: #e8c497;
+  --paint-black: #2d3540;
+  --paint-blue: #3d8fd6;
+  --paint-brown: #8a5428;
+  --paint-dark-green: #1f5c3d;
+  --paint-gray: #aab4c0;
+  --paint-green: #36a13c;
+  --paint-light-blue: #a9d3ee;
+  --paint-light-green: #5cc05a;
+  --paint-light-yellow: #fde27a;
+  --paint-navy: #2c3e6b;
+  --paint-orange: #f6891f;
+  --paint-peach: #f6cfaa;
+  --paint-pink: #f59aaa;
+  --paint-purple: #8e5cc9;
+  --paint-red: #e3262d;
+  --paint-yellow: #f7c42a;
+  --sample-paper-background: #fff;
+  --scrollbar-thumb: color-mix(in oklab, var(--text) 30%, transparent);
+  --scrollbar-thumb-hover: color-mix(in oklab, var(--text) 55%, transparent);
+  --section-accent: var(--paint-purple);
+  --section-label-background: color-mix(in srgb, var(--paint-purple) 30%, var(--paper-white));
+  --selected-background: var(--pine-soft);
+  --snow: #fcf6ec;
+  --star: #ffb92a;
+  --tooltip-background: var(--text);
+  --tooltip-on-light-background: var(--cocoa);
+  --tooltip-on-light-text: var(--snow);
+  --tooltip-text: var(--background);
+}
+
+.store[data-theme="dark"] {
+  --background: #101b40;
+  --blob-blue: #255087;
+  --blob-green: #185063;
+  --blob-pink: #513869;
+  --book-ink: #f3eadf;
+  --book-paper-background: #202f58;
+  --book-paper-shadow: 0 0 0 0.0625rem rgb(243 234 223 / 10%);
+  --book-under-shade: rgb(0 0 0 / 60%);
+  --bulb-glow: brightness(1.2) drop-shadow(0 0 0.3125rem #ffdc79);
+  --card-background: #202f58;
+  --cranberry: #c73a4a;
+  --cranberry-dark: #8f2331;
+  --cranberry-ink: #ff98a5;
+  --device-frame: #5f6b66;
+  --gold: #ffd477;
+  --gold-ink: #e8b54d;
+  --hero-glow: #4967ab66;
+  --hero-stars: block;
+  --line: #495987;
+  --moon-icon-display: none;
+  --navigation-hover-line: color-mix(in oklab, var(--cranberry-ink) 60%, transparent);
+  --notice-background: #3a4c86;
+  --notice-line: #7385bd;
+  --page-photo-filter: brightness(0.92);
+  --pine: #1b554e;
+  --pine-dark: #131f44;
+  --pine-ink: #fff0c8;
+  --pine-soft: #254570;
+  --price-ink: #ffda83;
+  --section-blue: #153c60;
+  --section-green: #114549;
+  --section-pink: #492645;
+  --section-yellow: #1c2c5c;
+  --stage-background: #101b40;
+  --sun-icon-display: block;
+  --swatch-ring: #5f7a6c;
+  --text: #fff9ed;
+  --text-soft: #dee6ff;
+  color-scheme: dark;
+}
+
+.store[data-theme="light"] {
+  --background: #fcf6ec;
+  --blob-blue: color-mix(in srgb, var(--paint-light-blue) 40%, transparent);
+  --blob-green: color-mix(in srgb, var(--paint-light-green) 30%, transparent);
+  --blob-pink: color-mix(in srgb, var(--paint-pink) 30%, transparent);
+  --book-ink: #2e221c;
+  --book-paper-background: #fff;
+  --book-paper-shadow: 0 0 0 0.0625rem rgb(46 34 28 / 8%);
+  --book-under-shade: rgb(46 34 28 / 30%);
+  --bulb-glow: none;
+  --card-background: #fff;
+  --cranberry: #b3313e;
+  --cranberry-dark: #922431;
+  --cranberry-ink: #b3313e;
+  --device-frame: #2d3540;
+  --gold: #e8b54d;
+  --gold-ink: #8a6417;
+  --hero-glow: transparent;
+  --hero-stars: none;
+  --line: #f1e4cf;
+  --moon-icon-display: block;
+  --navigation-hover-line: color-mix(in oklab, var(--cranberry) 40%, transparent);
+  --notice-background: #fff;
+  --notice-line: var(--line);
+  --page-photo-filter: none;
+  --pine: #1f4a39;
+  --pine-dark: #15362a;
+  --pine-ink: #1f4a39;
+  --pine-soft: #e3eee7;
+  --price-ink: var(--cranberry-ink);
+  --section-blue: #dcecf8;
+  --section-green: color-mix(in srgb, var(--paint-light-green) 16%, var(--background));
+  --section-pink: color-mix(in srgb, var(--paint-pink) 18%, var(--background));
+  --section-yellow: color-mix(in srgb, var(--paint-light-yellow) 26%, var(--background));
+  --stage-background: var(--pine);
+  --sun-icon-display: none;
+  --swatch-ring: #d6c4a6;
+  --text: #2e221c;
+  --text-soft: #6b5a4f;
+  color-scheme: light;
+}
+
+html:has(> body > .store[data-theme="dark"]) {
+  --base-background: #101b40;
+}
+
+html:has(> body > .store[data-theme="light"]) {
+  --base-background: #fcf6ec;
+}

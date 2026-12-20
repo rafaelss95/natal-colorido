@@ -1,0 +1,158 @@
+---
+import FooterLink from '#components/FooterLink.astro';
+import TestingOnly from '#components/TestingOnly.astro';
+import { copy, footerSignature, paymentSummary } from '#source/copy';
+import { FooterLinkVariant } from '#source/footer-link-variant';
+import { GAME_PATH } from '#source/game-drawings';
+import { siteAddress } from '#source/site-address';
+import { isProductionBuild } from '#source/site-url';
+import { ebook } from '#source/ebook';
+
+type Props = { hasExitOffer?: boolean };
+
+const { hasExitOffer = false } = Astro.props;
+const isGame = Astro.url.pathname.startsWith(GAME_PATH);
+const isTestingBuild = !isProductionBuild(siteAddress);
+const footerSignatureText = footerSignature(new Date().getFullYear());
+---
+<footer class="footer" data-part="footer">
+  <div class="container footer-inner">
+    <div class="footer-row">
+      <p class="footer-text">{copy.text.footerText}</p>
+      <nav
+        aria-label={copy.text.footerNavigationLabel}
+        class="footer-links"
+        data-testing={isTestingBuild ? '' : undefined}
+      >
+        <TestingOnly>
+          {isGame && (
+            <FooterLink href="/" variant={FooterLinkVariant.TESTING}>
+              {copy.text.footerHomeLink}
+            </FooterLink>
+          )}
+          <FooterLink part="cookie-preview" variant={FooterLinkVariant.TESTING}>
+            {copy.text.footerCookiesLink}
+          </FooterLink>
+        </TestingOnly>
+        <FooterLink href="/#duvidas" variant={FooterLinkVariant.REGULAR}>
+          {copy.text.footerQuestionsLink}
+        </FooterLink>
+        <TestingOnly>
+          {!isGame && (
+            <FooterLink href={GAME_PATH} variant={FooterLinkVariant.TESTING}>
+              {copy.text.footerGameLink}
+            </FooterLink>
+          )}
+          {hasExitOffer && (
+            <FooterLink
+              part="exit-offer-preview"
+              variant={FooterLinkVariant.TESTING}
+            >
+              {copy.text.footerExitOfferLink}
+            </FooterLink>
+          )}
+        </TestingOnly>
+        <FooterLink href="/privacidade/" variant={FooterLinkVariant.REGULAR}>
+          {copy.text.privacyLink}
+        </FooterLink>
+      </nav>
+    </div>
+    <div class="footer-row">
+      <p class="footer-fine footer-payment">
+        {paymentSummary(ebook.guaranteeInDays)}
+      </p>
+      <p class="footer-fine footer-signature">{footerSignatureText}</p>
+    </div>
+  </div>
+</footer>
+<style>
+  .footer {
+    border-top: 0.0625rem solid var(--line);
+    height: var(--footer-height);
+  }
+
+  .footer-fine {
+    color: var(--text-soft);
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-relaxed);
+
+    @media (--phone-screen) {
+      align-items: center;
+      display: flex;
+      min-height: 2rem;
+    }
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+
+    @media (--tablet-screen) {
+      gap: var(--space-8);
+    }
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--footer-link-gap, var(--space-16));
+
+    @media (--phone-screen) {
+      align-content: center;
+      height: 2rem;
+      order: 3;
+      position: relative;
+    }
+
+    @media (--tablet-screen) {
+      justify-content: flex-end;
+    }
+  }
+
+  .footer-links[data-testing] {
+    @media (--phone-screen) {
+      --footer-link-gap: var(--space-12);
+      --footer-link-size: min(0.875rem, 2.7vw);
+    }
+  }
+
+  .footer-payment {
+    @media (--phone-screen) {
+      order: 2;
+    }
+  }
+
+  .footer-row {
+    @media (--phone-screen) {
+      display: contents;
+    }
+
+    @media (--tablet-screen) {
+      align-items: center;
+      display: flex;
+      gap: var(--space-16);
+      justify-content: space-between;
+    }
+  }
+
+  .footer-signature {
+    @media (--phone-screen) {
+      order: 4;
+    }
+  }
+
+  .footer-text {
+    color: var(--text-soft);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-loose);
+
+    @media (--phone-screen) {
+      align-items: center;
+      display: flex;
+      min-height: 2rem;
+      order: 1;
+    }
+  }
+</style>

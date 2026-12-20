@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import crispimWithGift from '#assets/characters/crispim-with-gift.webp';
+import Button from '#components/Button.astro';
+import DownloadIcon from '#components/icons/DownloadIcon.astro';
+import SpeechBubble from '#components/SpeechBubble.astro';
+import { ButtonTone } from '#source/button-tone';
+import { copy } from '#source/copy';
+import { freeSample } from '#source/free-sample';
+---
+<div class="free-sample hover-lift">
+  <div class="free-sample-invite">
+    <Image
+      alt=""
+      class="free-sample-crispim"
+      loading="lazy"
+      sizes="(min-width: 40rem) 7.5rem, 4.5rem"
+      src={crispimWithGift}
+      widths={[120, 240, crispimWithGift.width]}
+    />
+    <SpeechBubble>
+      <div class="free-sample-copy">
+        <p class="free-sample-label">{copy.text.freeSampleLabel}</p>
+        <h3 class="free-sample-title">{copy.text.freeSampleTitle}</h3>
+        <p>{copy.text.freeSampleDescription}</p>
+      </div>
+    </SpeechBubble>
+  </div>
+  <div class="free-sample-action">
+    <Button
+      href={freeSample.path}
+      icon={DownloadIcon}
+      tone={ButtonTone.PRIMARY}
+    >
+      {copy.text.freeSampleButton}
+    </Button>
+  </div>
+</div>
+<style>
+  .free-sample {
+    background-color: var(--card-background);
+    border-radius: var(--radius-20);
+    color: var(--text-soft);
+    display: flex;
+    gap: var(--space-20);
+
+    @media (--below-laptop-screen) {
+      flex-direction: column;
+    }
+
+    @media (--laptop-screen) {
+      align-items: center;
+      justify-content: space-evenly;
+    }
+
+    @media (--phone-screen) {
+      --crispim-gap: var(--space-8);
+      --crispim-width: 4.5rem;
+      --speech-tail-height: 1.125rem;
+      padding: var(--space-20) var(--space-12);
+    }
+
+    @media (--tablet-screen) {
+      --crispim-gap: var(--space-16);
+      --crispim-width: 7.5rem;
+      --speech-tail-height: 1.5rem;
+      padding: var(--space-24);
+    }
+  }
+
+  .free-sample-action {
+    display: grid;
+    flex-shrink: 0;
+
+    @media (--below-laptop-screen) {
+      padding-left: calc(var(--crispim-width) + var(--crispim-gap));
+    }
+  }
+
+  .free-sample-copy {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .free-sample-crispim {
+    height: auto;
+    width: var(--crispim-width);
+  }
+
+  .free-sample-invite {
+    --speech-mouth-top: calc(var(--crispim-width) * 0.5);
+    --speech-tail-length: calc(var(--crispim-gap) + var(--crispim-width) * 0.2);
+    align-items: start;
+    display: grid;
+    gap: var(--crispim-gap);
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .free-sample-label {
+    color: var(--cranberry-ink);
+    font-size: var(--font-size-12);
+    font-weight: 700;
+    letter-spacing: var(--letter-spacing-widest);
+    text-transform: uppercase;
+  }
+
+  .free-sample-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    font-size: var(--font-size-24);
+    line-height: var(--line-height-tight);
+  }
+</style>

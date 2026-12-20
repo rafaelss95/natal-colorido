@@ -1,0 +1,16 @@
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=()
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/jogo/*
+  X-Robots-Tag: noindex, nofollow
+
+/crispim.pdf
+  Content-Disposition: attachment; filename="natal-colorido-crispim.pdf"

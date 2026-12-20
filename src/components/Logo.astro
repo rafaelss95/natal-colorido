@@ -1,0 +1,32 @@
+---
+import LogoMark from '#components/LogoMark.astro';
+import { copy } from '#source/copy';
+
+type Props = { href?: string };
+
+const { href = '/' } = Astro.props;
+---
+<a class="logo" data-part="logo" href={href}>
+  <span class="logo-text">
+    <LogoMark />
+    {copy.text.ebookTitle}
+  </span>
+</a>
+<style>
+  .logo {
+    align-items: center;
+    color: var(--pine-ink);
+    display: flex;
+    min-height: 2.75rem;
+  }
+
+  .logo-text {
+    --logo-font-size: var(--font-size-20);
+    display: inline-block;
+    font-family: var(--font-festive);
+    font-size: var(--logo-font-size);
+    font-weight: 600;
+    letter-spacing: var(--letter-spacing-tight);
+    position: relative;
+  }
+</style>

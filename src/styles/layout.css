@@ -1,0 +1,99 @@
+.container {
+  margin-inline: auto;
+  width: min(100% - 2 * var(--page-gutter), 69rem);
+}
+
+.fill-parent {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.page-scroller {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: none;
+
+  @media (--touch-screen) {
+    scrollbar-width: none;
+  }
+}
+
+.page-scroller::-webkit-scrollbar {
+  @media (--touch-screen) {
+    display: none;
+  }
+}
+
+.page-scroller::-webkit-scrollbar-track {
+  margin-bottom: var(--footer-height);
+}
+
+.section {
+  position: relative;
+
+  @media (--phone-screen) {
+    padding-block: var(--space-32)
+      calc(var(--space-32) + var(--section-edge-rise));
+  }
+
+  @media (--tablet-screen) {
+    padding-block: var(--space-40)
+      calc(var(--space-40) + var(--section-edge-rise));
+  }
+}
+
+.section-blue {
+  --section-accent: var(--paint-blue);
+  --section-background: var(--section-blue);
+  --section-label-background: var(--paint-light-blue);
+  background-color: var(--section-background);
+}
+
+.section-green {
+  --section-accent: var(--paint-green);
+  --section-background: var(--section-green);
+  --section-label-background: var(--paint-light-green);
+  background-color: var(--section-background);
+}
+
+.section-pink {
+  --section-accent: var(--paint-red);
+  --section-background: var(--section-pink);
+  --section-label-background: var(--paint-pink);
+  background-color: var(--section-background);
+}
+
+.section-plain {
+  --section-background: var(--base-background);
+  background-color: var(--section-background);
+}
+
+.section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.section-yellow {
+  --section-accent: var(--paint-orange);
+  --section-background: var(--section-yellow);
+  --section-label-background: var(--paint-yellow);
+  background-color: var(--section-background);
+}
+
+:root {
+  --section-edge-rise: clamp(var(--space-24), 4.4vw, var(--space-64));
+
+  @media (--phone-screen) {
+    --footer-height: 9.5rem;
+    --page-gutter: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+
+  @media (--tablet-screen) {
+    --footer-height: 6rem;
+    --page-gutter: max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+}

@@ -1,0 +1,26 @@
+---
+import Button from '#components/Button.astro';
+import Dialog from '#components/Dialog.astro';
+import GameMessage from '#sections/game-painting/GameMessage.astro';
+import { ButtonTone } from '#source/button-tone';
+import { copy } from '#source/copy';
+import { DialogSize } from '#source/dialog-size';
+---
+<Dialog
+  aria-labelledby="game-restart-title"
+  part="game-restart"
+  size={DialogSize.MEDIUM}
+>
+  <GameMessage
+    text={copy.text.gameRestartText}
+    title={copy.text.gameRestartTitle}
+    titleIdentifier="game-restart-title"
+  >
+    <Button part="game-restart-cancel" tone={ButtonTone.SECONDARY}>
+      {copy.text.gameRestartCancel}
+    </Button>
+    <Button part="game-restart-confirm" tone={ButtonTone.DANGER}>
+      {copy.text.gameRestartConfirm}
+    </Button>
+  </GameMessage>
+</Dialog>

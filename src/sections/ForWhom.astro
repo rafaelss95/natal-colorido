@@ -1,0 +1,95 @@
+---
+import PrintedPhoto from '#components/PrintedPhoto.astro';
+import SectionEdge from '#components/SectionEdge.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import ForWhomList from '#sections/for-whom/ForWhomList.astro';
+import ForWhomTape from '#sections/for-whom/ForWhomTape.astro';
+import { StoryCharacter } from '#source/story-character';
+import tablePhoto from '#assets/photos/table-coloring.webp';
+import { copy } from '#source/copy';
+import type { EdgeSlope } from '#source/edge-slope';
+
+type Props = { slope: EdgeSlope };
+
+const { slope } = Astro.props;
+const PHOTO_LARGE_WIDTH_IN_PIXELS = 1200;
+const PHOTO_MEDIUM_WIDTH_IN_PIXELS = 800;
+const PHOTO_SMALL_WIDTH_IN_PIXELS = 400;
+const PHOTO_MIDDLE_WIDTH_IN_PIXELS = 640;
+const photoWidthsInPixels = [
+  PHOTO_SMALL_WIDTH_IN_PIXELS,
+  PHOTO_MIDDLE_WIDTH_IN_PIXELS,
+  PHOTO_MEDIUM_WIDTH_IN_PIXELS,
+  PHOTO_LARGE_WIDTH_IN_PIXELS,
+] as const;
+---
+<section class="section section-yellow" data-part="for-whom">
+  <SectionEdge slope={slope} />
+  <div class="container section-stack">
+    <SectionHeading
+      slope={slope}
+      character={StoryCharacter.ALGODAO}
+      shouldReveal
+      eyebrow={copy.text.forWhomEyebrow}
+      title={copy.text.forWhomTitle}
+    />
+    <div class="for-whom-body">
+      <div class="for-whom-scene hover-lift">
+        <PrintedPhoto
+          alt={copy.text.familyPhotoLabel}
+          image={tablePhoto}
+          sizes="min(24.5rem, calc(100vw - 3.5rem))"
+          widths={photoWidthsInPixels}
+        />
+      </div>
+      <ForWhomList />
+      <ForWhomTape />
+    </div>
+  </div>
+</section>
+<style>
+  .for-whom-body {
+    display: grid;
+
+    @media (--below-desktop-screen) {
+      grid-template-rows: auto 2.5rem auto;
+    }
+
+    @media (--desktop-screen) {
+      --photo-height-room: calc(100cqh - 14rem);
+      --photo-width: min(
+        26rem,
+        calc(var(--photo-height-room) * 0.6975 + 1.5rem)
+      );
+      align-items: start;
+      grid-template-columns:
+        calc(var(--photo-width) - 1.25rem) 1.25rem
+        minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+  }
+
+  .for-whom-scene {
+    border-radius: var(--radius-2);
+    margin-inline: auto;
+    max-width: 26rem;
+    position: relative;
+    rotate: -2deg;
+    width: 100%;
+
+    @media (--below-desktop-screen) {
+      --card-shadow: 0 0 0 0.0625rem var(--line);
+      grid-column: 1;
+      grid-row: 1 / 3;
+    }
+
+    @media (--desktop-screen) {
+      --card-shadow:
+        0 0 0 0.0625rem var(--line),
+        0.625rem 0.5rem 1.5rem -0.25rem rgb(0 0 0 / 50%);
+      grid-column: 1 / 3;
+      grid-row: 1 / 4;
+      z-index: var(--layer-raised);
+    }
+  }
+</style>

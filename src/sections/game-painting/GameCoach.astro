@@ -1,0 +1,81 @@
+---
+---
+<p class="game-coach" data-part="game-coach" role="status"></p>
+<template data-part="game-coach-swatch-template">
+  <span class="game-coach-swatch">
+    <span class="game-coach-swatch-number"></span>
+  </span>
+</template>
+<style>
+  .game-coach {
+    font-size: clamp(0.8125rem, 3.9vw, 0.9375rem);
+    font-weight: 600;
+    gap: var(--space-8);
+    line-height: var(--line-height-snug);
+    min-height: 2.75rem;
+    visibility: var(--game-coach-visibility);
+
+    @media (--rail-layout) {
+      align-items: center;
+      display: flex;
+      justify-content: center;
+      left: 0;
+      position: absolute;
+      text-align: center;
+      top: calc(0.625rem - var(--fit-top));
+      white-space: nowrap;
+      width: calc(var(--rail-width) + var(--fit-width));
+    }
+
+    @media (--stacked-layout) {
+      align-items: center;
+      background-color: var(--card-background);
+      border-top: 0.0625rem solid var(--line);
+      display: flex;
+      justify-content: center;
+      padding-top: var(--space-12);
+      text-align: center;
+      white-space: nowrap;
+    }
+  }
+
+  .game-coach-swatch {
+    align-items: center;
+    background-color: var(--swatch-color);
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    flex: none;
+    height: 1.625rem;
+    justify-content: center;
+    vertical-align: middle;
+    width: 1.625rem;
+  }
+
+  .game-coach-swatch-number {
+    align-items: center;
+    background-color: var(--paper-white);
+    border-radius: var(--radius-pill);
+    color: var(--base-text);
+    display: flex;
+    font-size: var(--font-size-12);
+    font-weight: 700;
+    height: 1.0625rem;
+    justify-content: center;
+    width: 1.0625rem;
+  }
+
+  .game-coach[data-flash] {
+    color: var(--pine-ink);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: coach-pop var(--duration-250) var(--ease-out);
+    }
+  }
+
+  @keyframes coach-pop {
+    from {
+      opacity: 0.3;
+      transform: scale(0.94);
+    }
+  }
+</style>

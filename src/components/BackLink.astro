@@ -1,0 +1,44 @@
+---
+import ArrowLeftIcon from '#components/icons/ArrowLeftIcon.astro';
+
+type Props = { href: string; label: string };
+
+const { href, label } = Astro.props;
+---
+<a class="back-link" href={href}>
+  <ArrowLeftIcon />
+  {label}
+</a>
+<style>
+  .back-link {
+    align-items: center;
+    align-self: flex-start;
+    display: inline-flex;
+    font-weight: 600;
+    gap: var(--space-6);
+    position: relative;
+    transition: color var(--duration-150) var(--ease-standard);
+  }
+
+  .back-link::after {
+    @media (--touch-screen) {
+      content: '';
+      inset: calc(-1 * var(--space-12)) 0;
+      position: absolute;
+    }
+  }
+
+  .back-link:hover {
+    @media (hover: hover) {
+      color: var(--text);
+    }
+
+    @media (hover: none) {
+      color: var(--pine-ink);
+    }
+  }
+
+  .back-link:not(:hover) {
+    color: var(--pine-ink);
+  }
+</style>

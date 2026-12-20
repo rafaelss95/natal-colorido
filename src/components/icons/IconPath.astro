@@ -1,0 +1,71 @@
+---
+import { IconFill, IconSize } from '#source/icons';
+
+type Props = {
+  fill?: IconFill;
+  path: string;
+  size?: IconSize;
+  strokeWidth?: number;
+};
+
+const DEFAULT_STROKE_WIDTH_IN_PIXELS = 2;
+const {
+  fill = IconFill.OUTLINE,
+  path,
+  size = IconSize.MEDIUM,
+  strokeWidth = DEFAULT_STROKE_WIDTH_IN_PIXELS,
+} = Astro.props;
+const sizeClasses = {
+  [IconSize.EXTRA_LARGE]: 'icon-path-20',
+  [IconSize.EXTRA_SMALL]: 'icon-path-12',
+  [IconSize.LARGE]: 'icon-path-18',
+  [IconSize.MEDIUM]: 'icon-path-16',
+  [IconSize.SMALL]: 'icon-path-14',
+} satisfies Record<IconSize, string>;
+const fillValues = {
+  [IconFill.OUTLINE]: 'none',
+  [IconFill.SOLID]: 'currentColor',
+} satisfies Record<IconFill, string>;
+---
+<svg
+  aria-hidden="true"
+  class:list={['icon-path', sizeClasses[size]]}
+  fill={fillValues[fill]}
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width={strokeWidth}
+  viewBox="0 0 24 24"
+>
+  <path d={path} />
+</svg>
+<style>
+  .icon-path {
+    flex-shrink: 0;
+  }
+
+  .icon-path-12 {
+    height: 0.75rem;
+    width: 0.75rem;
+  }
+
+  .icon-path-14 {
+    height: 0.875rem;
+    width: 0.875rem;
+  }
+
+  .icon-path-16 {
+    height: 1rem;
+    width: 1rem;
+  }
+
+  .icon-path-18 {
+    height: 1.125rem;
+    width: 1.125rem;
+  }
+
+  .icon-path-20 {
+    height: 1.25rem;
+    width: 1.25rem;
+  }
+</style>
