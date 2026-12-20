@@ -106,6 +106,21 @@ test('a commit of the update follows the types of the project', () => {
   );
 });
 
+test('the report leaves out the encrypted screenshots of the game', () => {
+  const gamePath = 'tests/browser/screenshots/phone/game-light-drawing.png';
+  const root = repository(
+    { 'notes.txt': 'main\n' },
+    {
+      '.gitattributes': 'tests/browser/screenshots/*/game-*.png filter=git-crypt\n',
+      [HERO_PATH]: 'branch',
+      [gamePath]: 'drawing',
+    },
+  );
+  expect(screenshotChangesOf(root, BRANCH_REF).changes).toEqual([
+    { path: HERO_PATH, status: ScreenshotStatus.CHANGED },
+  ]);
+});
+
 test('the report lists only what the branch changed, and how', () => {
   const addedPath = 'tests/browser/screenshots/phone/light-new.png';
   const root = repository(

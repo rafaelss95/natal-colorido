@@ -150,7 +150,7 @@ The Update generated files workflow runs on the pull request and commits the fil
 
 1. Brings `main` in, runs `npm run generated`, and commits the files
 2. Updates the screenshots, which show the samples and the poster, and commits them
-3. Attaches the PDFs and the card as `delivered-files` when the digests in `book/delivered-files.json` change, to download from the page of the run and upload to the checkout platform
+3. Sends the PDFs and the card to the `delivered` folder of the private repository `natal-colorido-store` when the digests in `book/delivered-files.json` change, to download there and upload to the checkout platform
 
 [Testing](testing.md#updating-the-screenshots) explains the token it pushes with.
 

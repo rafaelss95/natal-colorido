@@ -1,0 +1,41 @@
+name: Check the live site
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: 7 * * * *
+  workflow_dispatch:
+
+concurrency:
+  group: live-site-${{ github.event_name }}
+
+jobs:
+  live-site:
+    runs-on: ubuntu-24.04
+    permissions:
+      checks: read
+      contents: write
+      issues: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GIT_AUTHOR_EMAIL: 41898283+github-actions[bot]@users.noreply.github.com
+      GIT_AUTHOR_NAME: github-actions[bot]
+      GIT_COMMITTER_EMAIL: 41898283+github-actions[bot]@users.noreply.github.com
+      GIT_COMMITTER_NAME: github-actions[bot]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          token: ${{ secrets.TOOLKIT_TOKEN || github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version-file: .node-version
+      - run: npm ci
+      - run: npm run secrets:unlock
+        env:
+          GIT_CRYPT_KEY: ${{ secrets.GIT_CRYPT_KEY }}
+      - run: npm run watch:live-site

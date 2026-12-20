@@ -70,6 +70,16 @@ For this shortcut every page carries the game address in base64, so the address 
 
 The Cloudflare Web Analytics beacon is added only when Workers Builds builds `main`. [Conversion](conversion.md) explains what it measures.
 
+## Secret files
+
+The repository is public, so git-crypt encrypts the files that make the book: the art in `book/art` and `book/originals`, the game drawings in `src/assets/game`, the numbered bonus book in `book/delivered`, the screenshots of the game, and `source/game-key.ts`. That module holds the part of the game address that only the book prints. `.gitattributes` lists these files, and `npm run check:encrypted` fails when one of them is committed without encryption.
+
+The key lives in the secret `GIT_CRYPT_KEY`, in base64, both in GitHub and in the build variables of the Worker in Cloudflare. In CI, `npm run secrets:unlock` installs git-crypt, unlocks the checkout, and masks the game address in the logs. Workers Builds has no git-crypt, so `npm run build` first runs `scripts/open-secrets.ts`, which opens the files with the same key. Without the key, the build stops and says so.
+
+On another machine, `git-crypt unlock` with the key file opens the files.
+
+No job attaches a file it makes, since anyone can download what a run of a public repository attaches. The history from before the encryption stays in the private repository `natal-colorido-store`, which also receives the files to deliver.
+
 ## Watching the live site
 
 The Check the live site workflow runs after every deploy and 7 minutes past every hour, so the run of 0:07 comes right after the day the offer ends. It opens the pages and files in `source/live-site.ts` and compares the price on the checkout page with the one the site shows on that day. `npm run check:live-site` does the same on any machine.

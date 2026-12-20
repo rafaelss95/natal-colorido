@@ -144,7 +144,7 @@ Two pull requests that change the same section conflict once the first one merge
 
 Do not commit screenshots updated on another machine. They differ from the ones CI takes by about 1% of the pixels, even on Ubuntu 24.04 with the same packages, so CI would reject them.
 
-The workflow pushes with the `GENERATED_FILES_TOKEN` secret, a fine-grained token of the repository owner that can write the contents of this repository, so its commit starts CI like any push of the owner. Without the secret it pushes with the token of the workflow, and GitHub holds CI on that commit until someone approves it.
+The workflow pushes with the `TOOLKIT_TOKEN` secret, a fine-grained token of the repository owner that can write the contents of this repository and of `natal-colorido-store`, so its commit starts CI like any push of the owner. Without the secret it pushes with the token of the workflow, and GitHub holds CI on that commit until someone approves it.
 
 ### Merging
 
@@ -164,7 +164,7 @@ The workflow always runs the script of `main`, so a branch cannot change the cod
 
 The commit keeps the title and the description of the pull request. `source/merge-message.ts` drops what the tools add to the description, such as the summary of a review bot or the signature of an agent.
 
-The workflow merges with `GENERATED_FILES_TOKEN`, so the push to `main` starts the other workflows. Without the secret it only lists what is ready.
+The workflow merges with `TOOLKIT_TOKEN`, so the push to `main` starts the other workflows. Without the secret it only lists what is ready.
 
 ## What each check enforces
 

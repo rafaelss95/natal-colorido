@@ -9,6 +9,6 @@
     "scripts/*.ts",
     "source/worker.ts"
   ],
-  "ignoreBinaries": ["ffmpeg", "gitleaks", "rsvg-convert"],
+  "ignoreBinaries": ["ffmpeg", "git-crypt", "gitleaks", "rsvg-convert"],
   "ignoreDependencies": ["wrangler"]
 }
