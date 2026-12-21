@@ -43,7 +43,7 @@ const {
     />
     <video
       aria-label={label}
-      class="hover-zoom loop-video-media"
+      class="loop-video-media"
       data-part="loop-video-media"
       data-playback-ratio={playbackRatio}
       height={height}
@@ -90,7 +90,12 @@ const {
     height: 100%;
     object-fit: cover;
     position: relative;
+    transition: opacity var(--duration-150) var(--ease-standard);
     width: 100%;
+  }
+
+  .loop-video-media:active {
+    opacity: 0.92;
   }
 
   .loop-video-poster {

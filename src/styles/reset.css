@@ -42,7 +42,7 @@
   cursor: not-allowed;
 }
 
-:where(:not(:disabled)):where(a[href], button, [role="tab"], label[for]) {
+:where(:not(:disabled)):where(a[href], button, [role='tab'], label[for]) {
   cursor: pointer;
 }
 
