@@ -132,6 +132,26 @@ export async function openInNewTabBeforePostHog(page: Page): Promise<EventProper
   return properties;
 }
 
+export async function clickThroughToCheckout(
+  page: Page,
+  visit: StoreVisit,
+): Promise<EventProperties | undefined> {
+  await heroBuyLink(page).click();
+  await page.waitForURL((url) => url.hostname === checkoutHost);
+  await expect.poll(() => checkoutClickCount(visit)).toBe(1);
+  const [properties] = await checkoutClicks(visit);
+  return properties;
+}
+
+export async function tapThroughToCheckout(page: Page): Promise<Request | undefined> {
+  const visit = await openStoreBeforePostHog(page);
+  await heroBuyLink(page).tap();
+  await page.waitForURL((url) => url.hostname === checkoutHost);
+  await expect.poll(() => visit.postHogRequests.length).toBe(1);
+  const [request] = visit.postHogRequests;
+  return request;
+}
+
 export async function tapBeforePostHog(page: Page): Promise<EventProperties> {
   const visit = await openStoreBeforePostHog(page, CheckoutAnswer.ON_RELEASE);
   const tap = heroBuyLink(page).tap();

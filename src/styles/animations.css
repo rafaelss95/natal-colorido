@@ -11,6 +11,46 @@
   }
 }
 
+.hover-lift:hover {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    translate: 0 -0.375rem;
+  }
+}
+
+.hover-lift:hover .hover-zoom {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    scale: 1.04;
+  }
+}
+
+.hover-lift:hover,
+.hover-swing:hover {
+  @media (hover: hover) {
+    box-shadow: var(--card-shadow, 0 0 transparent), var(--lifted-shadow);
+  }
+
+  @media (hover: none) {
+    box-shadow: var(--card-shadow, 0 0 transparent);
+  }
+}
+
+.hover-lift:not(:hover) {
+  box-shadow: var(--card-shadow, 0 0 transparent);
+}
+
+.hover-lift:not([data-reveal]) {
+  transition-duration: var(--duration-250);
+  transition-timing-function: var(--ease-standard);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: box-shadow, translate;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-property: box-shadow;
+  }
+}
+
 .hover-lift[data-reveal] {
   @media (prefers-reduced-motion: no-preference) {
     transition:
@@ -27,44 +67,6 @@
   }
 }
 
-.hover-lift:hover {
-  @media (hover: hover) {
-    box-shadow:
-      var(--card-shadow, 0 0 transparent),
-      0 1.125rem 1.875rem -1.125rem rgb(0 0 0 / 50%);
-  }
-
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    translate: 0 -0.375rem;
-  }
-
-  @media (hover: none) {
-    box-shadow: var(--card-shadow, 0 0 transparent);
-  }
-}
-
-.hover-lift:hover .hover-zoom {
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    scale: 1.04;
-  }
-}
-
-.hover-lift:not([data-reveal]) {
-  @media (prefers-reduced-motion: no-preference) {
-    transition:
-      box-shadow var(--duration-250) var(--ease-standard),
-      translate var(--duration-250) var(--ease-standard);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: box-shadow var(--duration-250) var(--ease-standard);
-  }
-}
-
-.hover-lift:not(:hover) {
-  box-shadow: var(--card-shadow, 0 0 transparent);
-}
-
 .hover-nudge {
   pointer-events: none;
 
@@ -74,17 +76,15 @@
 }
 
 .hover-press {
+  transition-duration: var(--duration-150);
+  transition-timing-function: var(--ease-standard);
+
   @media (prefers-reduced-motion: no-preference) {
-    transition:
-      background-color var(--duration-150) var(--ease-standard),
-      color var(--duration-150) var(--ease-standard),
-      transform var(--duration-150) var(--ease-standard);
+    transition-property: background-color, color, transform;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    transition:
-      background-color var(--duration-150) var(--ease-standard),
-      color var(--duration-150) var(--ease-standard);
+    transition-property: background-color, color;
   }
 }
 
@@ -101,17 +101,15 @@
 }
 
 .hover-raise {
+  transition-duration: var(--duration-150), var(--duration-250), var(--duration-150);
+  transition-timing-function: var(--ease-standard);
+
   @media (prefers-reduced-motion: no-preference) {
-    transition:
-      background-color var(--duration-150) var(--ease-standard),
-      opacity var(--duration-250) var(--ease-standard),
-      transform var(--duration-150) var(--ease-standard);
+    transition-property: background-color, opacity, transform;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    transition:
-      background-color var(--duration-150) var(--ease-standard),
-      opacity var(--duration-250) var(--ease-standard);
+    transition-property: background-color, opacity;
   }
 }
 
@@ -136,18 +134,8 @@
 }
 
 .hover-swing:hover {
-  @media (hover: hover) {
-    box-shadow:
-      var(--card-shadow, 0 0 transparent),
-      0 1.125rem 1.875rem -1.125rem rgb(0 0 0 / 50%);
-  }
-
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     rotate: var(--swing-angle);
-  }
-
-  @media (hover: none) {
-    box-shadow: var(--card-shadow, 0 0 transparent);
   }
 }
 
@@ -173,6 +161,14 @@
   }
 }
 
+[data-enhanced] [data-reveal]:not([data-visible]) {
+  opacity: 0;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(1.5rem);
+  }
+}
+
 [data-reveal]:not(.hover-lift) {
   @media (prefers-reduced-motion: no-preference) {
     transition:
@@ -182,14 +178,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     transition: opacity var(--duration-600) var(--ease-out) var(--reveal-delay, 0s);
-  }
-}
-
-[data-enhanced] [data-reveal]:not([data-visible]) {
-  opacity: 0;
-
-  @media (prefers-reduced-motion: no-preference) {
-    transform: translateY(1.5rem);
   }
 }
 

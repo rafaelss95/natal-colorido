@@ -144,6 +144,14 @@ const hasNumber = variant === SwatchVariant.NUMBER;
     font-size: var(--swatch-font-size);
   }
 
+  .swatch-button[data-entering]:not([data-just-done]) {
+    @media (prefers-reduced-motion: no-preference) {
+      --entry-delay: calc(var(--entry-index, 0) * 35ms);
+      animation: swatch-rise var(--duration-400) var(--ease-out)
+        var(--entry-delay) backwards;
+    }
+  }
+
   .swatch-button[data-just-done] {
     @media (prefers-reduced-motion: no-preference) {
       animation: swatch-done var(--duration-600) var(--ease-out);
@@ -153,13 +161,6 @@ const hasNumber = variant === SwatchVariant.NUMBER;
   @keyframes swatch-done {
     40% {
       scale: 1.2;
-    }
-  }
-
-  .swatch-button:not([data-just-done]) {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: var(--swatch-entry-animation, none) var(--duration-400)
-        var(--ease-out) calc(var(--entry-index, 0) * 35ms) backwards;
     }
   }
 

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { copy, footerSignature, paymentSummary } from '#source/copy';
 import { ebook } from '#source/ebook';
 import { GAME_PATH } from '#source/game-drawings';
-import { requiredBox } from '#tests/browser/required-box';
+import { requiredBox } from '#tests/browser/boxes';
 
 const PHONE_WIDTH_LIMIT_IN_PIXELS = 640;
 

@@ -2,15 +2,15 @@ import type { SpriteSource } from '#drawing/sprites/sprite';
 import { Color } from '#drawing/kit/color';
 import { Drawing } from '#drawing/kit/drawing';
 import { cycleItem, itemAt } from '#drawing/kit/list';
-import { circle } from '#drawing/kit/path';
 import { svgPath } from '#drawing/kit/path-text';
 import { character } from '#drawing/parts/character';
 import { stringLights } from '#drawing/parts/decorations';
 import { GiftPattern, wrappedGift } from '#drawing/parts/gifts';
 import { palette } from '#drawing/parts/palette';
 import { teddy } from '#drawing/parts/pets';
-import { disc, rectangle, rightShade } from '#drawing/parts/shapes';
+import { rectangle, rightShade } from '#drawing/parts/shapes';
 import { moon } from '#drawing/parts/sky';
+import { toyTruck } from '#drawing/parts/toy-truck';
 import { ball, blocks, drum, windowNight } from '#drawing/parts/toys';
 import { SpriteName } from '#drawing/sprites/sprite';
 
@@ -22,7 +22,6 @@ enum WorkshopColor {
 const giftPatterns = [GiftPattern.DOTS, GiftPattern.STARS, GiftPattern.HEARTS] as const;
 const upperShelf = { height: 22, left: 420, top: 250, width: 280 } as const;
 const lowerShelf = { height: 22, left: 420, top: 420, width: 280 } as const;
-const truckBody = { height: 80, left: -60, top: -110, width: 120 } as const;
 const paintPots = [
   { centerX: 620, centerY: 586, fill: Color.RED },
   { centerX: 650, centerY: 590, fill: Color.BLUE },
@@ -127,31 +126,10 @@ function drawBench(drawing: Drawing): void {
 }
 
 function drawToyTruck(drawing: Drawing): void {
-  drawing.group({ left: 470, scale: 0.55, top: 600 }, () => {
-    drawing.shape(rectangle(truckBody, 0.08), {
-      fill: Color.RED,
-      shades: [{ fill: Color.RED_SHADE, path: rightShade(truckBody) }],
-    });
-    drawing.shape(rectangle({ height: 44, left: -40, top: -150, width: 50 }, 0.08), {
-      colorWidth: 6,
-      fill: Color.BLUE,
-      lineWidth: 5,
-    });
-    drawing.shape(rectangle({ height: 34, left: 20, top: -140, width: 26 }, 0.15), {
-      colorWidth: 6,
-      fill: Color.DARK,
-      lineWidth: 5,
-    });
-    for (const wheelX of [-34, 34] as const) {
-      disc(drawing, {
-        centerX: wheelX,
-        centerY: -26,
-        fill: Color.DARK,
-        radius: 26,
-        shade: Color.DARK_SHADE,
-      });
-      drawing.shape(circle(wheelX, -26, 9), { colorWidth: 4, fill: Color.GOLD, lineWidth: 3.5 });
-    }
+  toyTruck(drawing, {
+    cabinFill: Color.BLUE,
+    isDetailed: true,
+    placement: { left: 470, scale: 0.55, top: 600 },
   });
 }
 

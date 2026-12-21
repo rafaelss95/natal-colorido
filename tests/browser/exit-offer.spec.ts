@@ -5,6 +5,7 @@ import { PricePhase } from '#source/offer-calendar';
 import { phaseTexts } from '#source/price-texts';
 import { Shortcut, shortcutWord } from '#source/typed-shortcut';
 import { accessibilityViolations } from '#tests/browser/accessibility-steps';
+import { requiredBox } from '#tests/browser/boxes';
 import {
   SETTLED_VISIT_IN_MILLISECONDS,
   exitOfferTitle,
@@ -12,7 +13,6 @@ import {
   openPage,
   settleVisit,
 } from '#tests/browser/exit-offer-steps';
-import { requiredBox } from '#tests/browser/required-box';
 
 const WIDTH_TOLERANCE_IN_PIXELS = 2;
 

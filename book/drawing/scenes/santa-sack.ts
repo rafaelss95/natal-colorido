@@ -8,8 +8,9 @@ import { GiftPattern, wrappedGift } from '#drawing/parts/gifts';
 import { palette } from '#drawing/parts/palette';
 import { teddy } from '#drawing/parts/pets';
 import { santaHat } from '#drawing/parts/santa-hat';
-import { disc, rectangle, rightShade } from '#drawing/parts/shapes';
+import { rectangle, rightShade } from '#drawing/parts/shapes';
 import { sparkleStar } from '#drawing/parts/sky';
+import { toyTruck } from '#drawing/parts/toy-truck';
 import { ball } from '#drawing/parts/toys';
 
 enum SackColor {
@@ -37,7 +38,6 @@ const presents = [
 ] as const;
 const robotBody = { height: 116, left: -60, top: -170, width: 120 } as const;
 const robotHead = { height: 84, left: -50, top: -260, width: 100 } as const;
-const truckBody = { height: 80, left: -60, top: -110, width: 120 } as const;
 const sackBand = { height: 36, left: 260, top: 370, width: 200 } as const;
 const lightPoints = [
   [-10, 30],
@@ -142,25 +142,10 @@ function drawToys(drawing: Drawing): void {
   teddy(drawing, { baseY: 420, centerX: 280, size: 0.5 });
   drawRobot(drawing);
   candyCane(drawing, { bottom: 420, left: 340, top: 230 });
-  drawing.group({ left: 520, rotation: 20, scale: 0.4, top: 380 }, () => {
-    drawing.shape(rectangle(truckBody, 0.08), {
-      fill: Color.RED,
-      shades: [{ fill: Color.RED_SHADE, path: rightShade(truckBody) }],
-    });
-    drawing.shape(rectangle({ height: 44, left: -40, top: -150, width: 50 }, 0.08), {
-      colorWidth: 6,
-      fill: Color.GREEN,
-      lineWidth: 5,
-    });
-    for (const wheelX of [-34, 34] as const) {
-      disc(drawing, {
-        centerX: wheelX,
-        centerY: -26,
-        fill: Color.DARK,
-        radius: 26,
-        shade: Color.DARK_SHADE,
-      });
-    }
+  toyTruck(drawing, {
+    cabinFill: Color.GREEN,
+    isDetailed: false,
+    placement: { left: 520, rotation: 20, scale: 0.4, top: 380 },
   });
   ball(drawing, {
     centerX: 210,

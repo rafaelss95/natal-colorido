@@ -16,9 +16,14 @@ const peekButton = requiredElement('[data-part="game-peek-button"]', HTMLButtonE
 const swatchTemplate = requiredElement('[data-part="game-swatch-template"]', HTMLTemplateElement);
 
 export function enterSwatches(): void {
-  numberSwatches.toggleAttribute('data-entering', true);
+  const swatches = [...numberSwatches.querySelectorAll('[data-part="game-swatch"]')];
+  for (const swatch of swatches) {
+    swatch.toggleAttribute('data-entering', true);
+  }
   globalThis.setTimeout(() => {
-    numberSwatches.toggleAttribute('data-entering', false);
+    for (const swatch of swatches) {
+      swatch.toggleAttribute('data-entering', false);
+    }
   }, SWATCH_ENTRANCE_IN_MILLISECONDS);
 }
 

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { copy, guaranteeNote } from '#source/copy';
 import { ebook } from '#source/ebook';
-import { requiredBox } from '#tests/browser/required-box';
+import { requiredBox } from '#tests/browser/boxes';
 
 const OFFER_PHASE_TIME = '2026-12-14T12:00:00-03:00';
 const PIXEL_TOLERANCE_IN_PIXELS = 1;

@@ -5,7 +5,7 @@ import { artUrl, colorVariant, solvedUrl, thumbnailUrl } from '#build/book-asset
 import { pagedGrid, pageFooterHtml } from '#build/book-sheets';
 import { escapeHtml } from '#build/html-text';
 import { logoHtml } from '#build/logo';
-import { coverStarsSvg, DRAWING_VIEW_BOX } from '#build/shared-sheets';
+import { bookCoverStars, coverStarsSvg, DRAWING_VIEW_BOX } from '#build/shared-sheets';
 import { siteLineHtml } from '#build/site-invite';
 import { ageRangesInYears } from '#source/age-ranges';
 import { colorNameText } from '#source/color-name';
@@ -19,16 +19,7 @@ import { PrintedSource } from '#source/printed-link';
 const FIRST_COLOR_NUMBER = 1;
 const ANSWERS_PAGE_DRAWING_COUNT = 12;
 const LABEL_FONT_SCALE_RATIO = 0.78;
-const coverStars = [
-  { column: 140, radius: 3, row: 44 },
-  { column: 180, radius: 2.4, row: 22 },
-  { column: 160, radius: 3.2, row: 90 },
-  { column: 30, radius: 2.2, row: 120 },
-  { column: 190, radius: 2.6, row: 150 },
-  { column: 14, radius: 3, row: 200 },
-  { column: 100, radius: 2, row: 12 },
-  { column: 120, radius: 1.8, row: 140 },
-] as const;
+const coverStars = [{ column: 140, radius: 3, row: 44 }, ...bookCoverStars] as const;
 const steps = [
   bookCopy.text.numberedBookStepNumbers,
   bookCopy.text.numberedBookStepLegend,

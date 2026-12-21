@@ -6,7 +6,6 @@ import {
   circle,
   degreesToRadians,
   ellipse,
-  ellipsePoints,
   polygon,
   rectanglePoints,
   scallopsAlong,
@@ -17,6 +16,7 @@ import { gumdrop, lollipop, peppermint } from '#drawing/parts/candy';
 import { pine } from '#drawing/parts/landscape';
 import { cornerBox } from '#drawing/parts/shapes';
 import { snowDots, sparkleStar } from '#drawing/parts/sky';
+import { smokePuff } from '#drawing/parts/smoke';
 import { wavingGingerbread } from '#drawing/parts/waving-gingerbread';
 
 enum HouseColor {
@@ -169,20 +169,8 @@ function drawChimney(drawing: Drawing): void {
       shades: [{ fill: Color.ICING_SHADE, path: 'M410 270L500 270L500 280L410 280Z' }],
     },
   );
-  for (const { centerX, centerY, radius } of smokePuffs) {
-    const puff = ellipsePoints({
-      centerX,
-      centerY,
-      count: 7,
-      radiusX: radius,
-      radiusY: radius * 0.8,
-    });
-    drawing.shape(scallopsAlong(puff, 6), {
-      colorWidth: 5,
-      fill: HouseColor.SMOKE,
-      lineWidth: 4.5,
-      shades: [{ fill: HouseColor.SMOKE_SHADE, path: circle(centerX + 6, centerY + 6, radius) }],
-    });
+  for (const puff of smokePuffs) {
+    smokePuff(drawing, puff, { bump: 6, fill: HouseColor.SMOKE, shade: HouseColor.SMOKE_SHADE });
   }
 }
 

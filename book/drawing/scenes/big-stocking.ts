@@ -7,8 +7,9 @@ import { gift } from '#drawing/parts/gifts';
 import { holly } from '#drawing/parts/holly';
 import { OrnamentPattern, ornament } from '#drawing/parts/ornament';
 import { teddy } from '#drawing/parts/pets';
-import { disc, rectangle, rightShade } from '#drawing/parts/shapes';
+import { rectangle, rightShade } from '#drawing/parts/shapes';
 import { snowflake } from '#drawing/parts/sky';
+import { toyTruck } from '#drawing/parts/toy-truck';
 
 enum StockingColor {
   WALL = '#e6f1e1',
@@ -16,7 +17,6 @@ enum StockingColor {
 }
 
 const shelf = { height: 40, left: 30, top: 80, width: 660 } as const;
-const truckBody = { height: 80, left: -60, top: -110, width: 120 } as const;
 const cuff = { height: 90, left: 180, top: 290, width: 360 } as const;
 
 export function drawBigStocking(): Drawing {
@@ -113,25 +113,10 @@ function drawSock(drawing: Drawing): void {
 function drawToys(drawing: Drawing): void {
   teddy(drawing, { baseY: 330, centerX: 250, scarf: Color.BLUE, size: 0.55 });
   candyCane(drawing, { bottom: 360, left: 470, top: 190 });
-  drawing.group({ left: 320, rotation: -20, scale: 0.4, top: 250 }, () => {
-    drawing.shape(rectangle(truckBody, 0.08), {
-      fill: Color.RED,
-      shades: [{ fill: Color.RED_SHADE, path: rightShade(truckBody) }],
-    });
-    drawing.shape(rectangle({ height: 44, left: -40, top: -150, width: 50 }, 0.08), {
-      colorWidth: 6,
-      fill: Color.BLUE,
-      lineWidth: 5,
-    });
-    for (const wheelX of [-34, 34] as const) {
-      disc(drawing, {
-        centerX: wheelX,
-        centerY: -26,
-        fill: Color.DARK,
-        radius: 26,
-        shade: Color.DARK_SHADE,
-      });
-    }
+  toyTruck(drawing, {
+    cabinFill: Color.BLUE,
+    isDetailed: false,
+    placement: { left: 320, rotation: -20, scale: 0.4, top: 250 },
   });
   ornament(drawing, {
     centerX: 540,

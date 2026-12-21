@@ -13,6 +13,7 @@ import {
   SESSION_IDENTIFIER_PATTERN,
   visitorUserAgent,
   clickWhilePostHogLoads,
+  clickThroughToCheckout,
 } from '#tests/browser/checkout-click-steps';
 import { pixelPreviewAddress } from '#tests/browser/pixel-preview';
 
@@ -47,10 +48,7 @@ test('with consent, a buy click sends checkout_clicked once with the campaign an
   page,
 }) => {
   const visit = await openStore(page, CookieChoice.ACCEPTED);
-  await heroBuyLink(page).click();
-  await page.waitForURL((url) => url.hostname === checkoutHost);
-  await expect.poll(() => checkoutClickCount(visit)).toBe(1);
-  const [properties] = await checkoutClicks(visit);
+  const properties = await clickThroughToCheckout(page, visit);
   expect(properties).toMatchObject({
     checkout_location: CheckoutLocation.HERO,
     utm_campaign: 'natal',
@@ -65,10 +63,7 @@ test('a click before PostHog starts still sends checkout_clicked once, with the 
   page,
 }) => {
   const visit = await openStoreBeforePostHog(page);
-  await heroBuyLink(page).click();
-  await page.waitForURL((url) => url.hostname === checkoutHost);
-  await expect.poll(() => checkoutClickCount(visit)).toBe(1);
-  const [properties] = await checkoutClicks(visit);
+  const properties = await clickThroughToCheckout(page, visit);
   expect(Object.keys(properties ?? {}).toSorted()).toEqual(earlyClickPropertyNames);
   expect(properties).toMatchObject({
     $browser: 'Chrome',
@@ -98,10 +93,7 @@ test('a click before PostHog starts shares its session, its visitor, and its dev
 
 test('with consent and no campaign, the click sends only where it happened', async ({ page }) => {
   const visit = await openStore(page, CookieChoice.ACCEPTED, '');
-  await heroBuyLink(page).click();
-  await page.waitForURL((url) => url.hostname === checkoutHost);
-  await expect.poll(() => checkoutClickCount(visit)).toBe(1);
-  const [properties] = await checkoutClicks(visit);
+  const properties = await clickThroughToCheckout(page, visit);
   expect(properties).toMatchObject({ checkout_location: CheckoutLocation.HERO });
   expect(properties).not.toHaveProperty('utm_campaign');
   expect(properties).not.toHaveProperty('utm_content');

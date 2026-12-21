@@ -1,10 +1,12 @@
 import type { BookAssets } from '#build/book-assets';
+import type { DrawingLevel } from '#source/game-drawings';
 import { artUrl, colorVariant, posterUrl, thumbnailUrl } from '#build/book-assets';
 import { copyHtml, escapeHtml, strongHtml } from '#build/html-text';
+import { levelNotes } from '#build/level-notes';
 import { levelName, levelStarsHtml } from '#build/level-stars';
 import { logoHtml } from '#build/logo';
 import { qrCodeSvg } from '#build/qr-code';
-import { coverStarsSvg } from '#build/shared-sheets';
+import { bookCoverStars, coverStarsSvg } from '#build/shared-sheets';
 import { siteLineHtml } from '#build/site-invite';
 import { ageRangesInYears } from '#source/age-ranges';
 import {
@@ -13,31 +15,20 @@ import {
   bookGameHelp,
   bookHelp,
   bookHowToIntro,
-  bookHowToLevelDetailed,
-  bookHowToLevelSimple,
   bookHowToPrintPaper,
   copy,
   coverLead,
 } from '#source/copy';
 import { coverPages, ebook, OFFER_DRAWING } from '#source/ebook';
 import { MissingDrawingError } from '#source/errors/missing-drawing-error';
-import { DrawingLevel, GAME_PATH, gameDrawings, NUMBERED_BOOK_PATH } from '#source/game-drawings';
+import { GAME_PATH, gameDrawings, NUMBERED_BOOK_PATH } from '#source/game-drawings';
 import { paperWeightsInGrams } from '#source/paper-weights';
 import { PrintedSource } from '#source/printed-link';
 import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
 
 const IDEAS_PAGE_DRAWING_COUNT = 12;
-const coverStars = [
-  { column: 96, radius: 3, row: 46 },
-  { column: 180, radius: 2.4, row: 22 },
-  { column: 160, radius: 3.2, row: 90 },
-  { column: 30, radius: 2.2, row: 120 },
-  { column: 190, radius: 2.6, row: 150 },
-  { column: 14, radius: 3, row: 200 },
-  { column: 100, radius: 2, row: 12 },
-  { column: 120, radius: 1.8, row: 140 },
-] as const;
+const coverStars = [{ column: 96, radius: 3, row: 46 }, ...bookCoverStars] as const;
 const howToCards = [
   {
     items: [
@@ -58,22 +49,6 @@ const bonusItems = [
   bookCopy.text.bookHowToBonusAdvent,
   bookCopy.text.bookHowToBonusCertificate,
   bookCopy.text.bookHowToBonusIdeas,
-] as const;
-const levelItems = [
-  {
-    level: DrawingLevel.SIMPLE,
-    text: bookHowToLevelSimple(
-      ageRangesInYears.book.minimum,
-      ageRangesInYears.simpleDrawings.maximum,
-    ),
-  },
-  {
-    level: DrawingLevel.DETAILED,
-    text: bookHowToLevelDetailed(
-      ageRangesInYears.detailedDrawings.minimum,
-      ageRangesInYears.book.maximum,
-    ),
-  },
 ] as const;
 const gameSteps = [
   bookCopy.text.bookGameStepChoose,
@@ -132,7 +107,7 @@ export function gameSheet(assets: BookAssets): string {
 
 export function howToSheet(): string {
   const cards = howToCards.map(({ items, title }) => howToCardHtml(title, bulletListHtml(items)));
-  const levels = levelItems
+  const levels = levelNotes
     .map(({ level, text }) => `<li>${levelStarsHtml(level, 'level')}${escapeHtml(text)}</li>`)
     .join('');
   const bookHowToTitleHtml = escapeHtml(bookCopy.text.bookHowToTitle);

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
 import { slug } from '#source/slug';
-import { requiredBox } from '#tests/browser/required-box';
+import { requiredBox } from '#tests/browser/boxes';
 
 const MINIMUM_SWATCH_SHARE_RATIO = 0.9;
 const workshopPath = GAME_PATH + slug(copy.text.drawingWorkshop);

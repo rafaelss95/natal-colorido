@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
-import { requiredBox } from '#tests/browser/required-box';
+import { requiredBox } from '#tests/browser/boxes';
 
 test.use({ reducedMotion: 'reduce' });
 
