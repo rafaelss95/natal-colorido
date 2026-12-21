@@ -18,9 +18,9 @@ import { writeSolvedImage, writeThumbnails } from '#build/print-images';
 import { adventSheet, certificateSheet } from '#build/shared-sheets';
 import { PageFit, writeBookPageImages, writeSiteImages } from '#build/site-images';
 import { creamBackground, grayscale, renderPage, whiteBackground } from '#build/svg-raster';
+import { DeliveredProduct, saveDeliveredDigests } from '#source/delivered-files';
 import { BookPage } from '#source/ebook';
 import { NUMBERED_BOOK_FILE, gameDrawings } from '#source/game-drawings';
-import { GeneratedOutput, saveDeliveredDigests } from '#source/generated-files';
 
 const MILLISECONDS_IN_SECOND = 1000;
 const bookFolder = join(import.meta.dirname, '..');
@@ -47,13 +47,7 @@ async function analyzeDrawings(assets: BookAssets): Promise<ReadonlyMap<string, 
     );
     const analysis = analyzeDrawing(line, color);
     analyses.set(id, analysis);
-    await writeGameFiles({
-      analysis,
-      artFolder,
-      drawingId: id,
-      gameFolder,
-      thumbnailPath: join(assets.thumbnailFolder, `${id}.jpg`),
-    });
+    await writeGameFiles({ analysis, artFolder, drawingId: id, gameFolder });
     await writeSolvedImage(analysis, line, join(assets.solvedFolder, `${id}.jpg`));
   }
   return analyses;
@@ -83,7 +77,7 @@ async function buildBook(): Promise<void> {
     await writeBookPageImages(bookPages(assets, [...analyses.values()]), samplesFolder, workFolder);
     logStep('site images', startedAt);
     installSiteFiles();
-    saveDeliveredDigests(repositoryFolder, GeneratedOutput.BOOK);
+    saveDeliveredDigests(repositoryFolder, DeliveredProduct.BOOK);
   } finally {
     rmSync(workFolder, { force: true, recursive: true });
   }

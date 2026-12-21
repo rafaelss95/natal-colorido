@@ -1,14 +1,14 @@
-import { requiredElement } from '#scripts/elements';
+import { isHidden, requiredElement } from '#scripts/elements';
 
 const EDGE_TOLERANCE_IN_PIXELS = 1;
 const LEAVING_STATE = 'leaving';
 const THRESHOLD_STEP_COUNT = 100;
-const bar = requiredElement<HTMLElement>('[data-part="mobile-bar"]');
+const bar = requiredElement('[data-part="mobile-bar"]', HTMLElement);
 const heroBuyButton = document.querySelector<HTMLElement>(
   '[data-part="hero"] [data-part="buy-button"]',
 );
 const motionQuery = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
-const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
+const scroller = requiredElement('[data-part="scroll-root"]', HTMLElement);
 const visibilityThresholds = Array.from(
   { length: THRESHOLD_STEP_COUNT + 1 },
   (_value, index) => index / THRESHOLD_STEP_COUNT,
@@ -43,7 +43,7 @@ function hideBarAtTop(button: HTMLElement): void {
 }
 
 function isShown(): boolean {
-  return !bar.hidden && bar.dataset.state !== LEAVING_STATE;
+  return !isHidden(bar) && bar.dataset.state !== LEAVING_STATE;
 }
 
 function isWhole(button: HTMLElement): boolean {

@@ -1,4 +1,5 @@
 import { gameDrawings } from '#source/game-drawings';
+import { PricePhase } from '#source/offer-calendar';
 
 const OFFER_PRICE_PERCENT = 50.07;
 const PERCENT_COUNT = 100;
@@ -14,3 +15,14 @@ export const prices = {
   regularInCents: REGULAR_PRICE_IN_CENTS,
   regularPerDrawingInCents: Math.round(REGULAR_PRICE_IN_CENTS / gameDrawings.length),
 } as const;
+
+export function priceInCentsDuring(phase: PricePhase): number {
+  switch (phase) {
+    case PricePhase.LAST_DAY:
+    case PricePhase.LAST_DAYS:
+    case PricePhase.OFFER:
+      return prices.offerInCents;
+    case PricePhase.REGULAR:
+      return prices.regularInCents;
+  }
+}

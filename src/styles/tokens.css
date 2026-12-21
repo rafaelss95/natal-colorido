@@ -4,7 +4,6 @@
   --base-text: #222;
   --base-text-inverse: #fff;
   --black: #000;
-  --book-shade: rgb(46 34 28 / 22%);
   --cover-star-gold: #e8b54d;
   --device-frame: #1f2421;
   --duration-150: 150ms;
@@ -17,9 +16,8 @@
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-swing: linear(0, 0.43, 1, 1.38, 1.43, 1.25, 1, 0.84, 0.81, 0.89, 1, 1.07, 1.08, 1.05, 1, 0.97, 0.97, 0.98, 1, 1.01, 1);
-  --font-festive: "Fraunces Variable", Georgia, "Times New Roman", serif;
-  --font-sans: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-size-11: 0.6875rem;
+  --font-festive: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-size-12: 0.75rem;
   --font-size-13: 0.8125rem;
   --font-size-14: 0.875rem;
@@ -52,8 +50,8 @@
   --letter-spacing-tight: -0.02em;
   --letter-spacing-tighter: -0.04em;
   --letter-spacing-wide: 0.05em;
-  --letter-spacing-wider: 0.1em;
   --letter-spacing-widest: 0.16em;
+  --lifted-shadow: 0 1.125rem 1.875rem -1.125rem rgb(0 0 0 / 50%);
   --line-height-loose: 1.625;
   --line-height-normal: 1.4;
   --line-height-relaxed: 1.5;
@@ -61,7 +59,6 @@
   --line-height-solid: 1;
   --line-height-tight: 1.1;
   --number-ink: #8a8f96;
-  --page-cream: #fff4e0;
   --paper-white: #fff;
   --radius-2: 0.125rem;
   --radius-8: 0.5rem;

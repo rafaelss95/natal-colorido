@@ -13,11 +13,11 @@ const SCREEN_DENSITY = 72;
 const RGB_CHANNEL_COUNT = 3;
 const PERCENT_SCALE = 100;
 const SHARE_DIGIT_COUNT = 3;
-const rootWidthPattern = /<svg[^>]*?\swidth="(?<width>[\d.]+)"/u;
+const ROOT_WIDTH_PATTERN = /<svg[^>]*?\swidth="(?<width>[\d.]+)"/u;
 const versionSuffixes = ['', '-color'] as const;
 const [referenceFolder, ...requestedNames] = scriptArguments();
 if (referenceFolder == null) {
-  throw new RangeError('Pass the folder with the reference SVG files');
+  throw new RangeError('Pass the folder with the reference SVG files.');
 }
 const names = requestedNames.length === 0 ? bookPages.map(({ name }) => name) : requestedNames;
 for (const name of names) {
@@ -48,7 +48,7 @@ function differingShare(ours: Uint8Array, theirs: Uint8Array): number {
 }
 
 function rasterize(svg: string): Promise<Uint8Array> {
-  const width = Number(rootWidthPattern.exec(svg)?.groups?.width ?? COMPARE_WIDTH_IN_PIXELS);
+  const width = Number(ROOT_WIDTH_PATTERN.exec(svg)?.groups?.width ?? COMPARE_WIDTH_IN_PIXELS);
   const density = (SCREEN_DENSITY * COMPARE_WIDTH_IN_PIXELS) / width;
   return sharp(Buffer.from(svg), { density, limitInputPixels: false })
     .resize(COMPARE_WIDTH_IN_PIXELS, COMPARE_HEIGHT_IN_PIXELS, { fit: 'fill' })

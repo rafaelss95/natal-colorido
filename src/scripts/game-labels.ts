@@ -3,8 +3,8 @@ import { requiredElement } from '#scripts/elements';
 import { paintingState } from '#scripts/game-painting-state';
 
 const LABEL_SCALE_NUMBER = 0.85;
-const labels = requiredElement<SVGSVGElement>('[data-part="game-labels"]');
-const labelTemplate = requiredElement<HTMLTemplateElement>('[data-part="game-label-template"]');
+const labels = requiredElement('[data-part="game-labels"]', SVGSVGElement);
+const labelTemplate = requiredElement('[data-part="game-label-template"]', HTMLTemplateElement);
 
 export function markLabelPainted(region: number): void {
   labels.querySelector(`[data-region="${String(region)}"]`)?.toggleAttribute('data-painted', true);

@@ -20,7 +20,7 @@ import { offerPriceText, regularPriceText } from '#source/price-texts';
 import { ageRangesInYears } from '#source/age-ranges';
 import { gameDrawings } from '#source/game-drawings';
 import { paperWeightsInGrams } from '#source/paper-weights';
-import type { EdgeSlope } from '#source/edge-slope';
+import type { EdgeSlope } from '#source/props/edge-slope';
 
 type Props = { slope: EdgeSlope };
 
@@ -31,15 +31,15 @@ const contentsAnswer = faqContentsAnswer(gameDrawings.length);
   <SectionEdge slope={slope} />
   <div class="container faq-layout">
     <SectionHeading
-      slope={slope}
       character={StoryCharacter.PICOLE}
-      shouldReveal
       eyebrow={copy.text.navigationQuestions}
+      shouldReveal
+      slope={slope}
       title={copy.text.faqTitle}
     >
       {copy.text.faqText}
     </SectionHeading>
-    <div class="faq-list hover-lift reveal">
+    <div class="faq-list hover-lift" data-reveal>
       <FaqItem isOpen question={copy.text.faqFormatQuestion}>
         {copy.text.faqFormatAnswer}
       </FaqItem>

@@ -1,15 +1,5 @@
 {
   "compilerOptions": {
-    "esModuleInterop": true,
-    "exactOptionalPropertyTypes": true,
-    "forceConsistentCasingInFileNames": true,
-    "lib": ["dom", "dom.iterable", "es2024"],
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "noEmit": true,
-    "noFallthroughCasesInSwitch": true,
-    "noImplicitOverride": true,
-    "noUncheckedIndexedAccess": true,
     "paths": {
       "#assets/*": ["./src/assets/*"],
       "#build/*": ["./book/build/*"],
@@ -21,14 +11,10 @@
       "#source/*": ["./source/*"],
       "#styles/*": ["./src/styles/*"],
       "#tests/*": ["./tests/*"]
-    },
-    "skipLibCheck": true,
-    "strict": true,
-    "target": "es2024",
-    "verbatimModuleSyntax": true
+    }
   },
   "exclude": ["dist", "dist-pixel", "node_modules"],
-  "extends": "astro/tsconfigs/strict",
+  "extends": ["astro/tsconfigs/strict", "@rafaelss95/toolkit/tsconfig.json"],
   "include": [
     ".astro/types.d.ts",
     "astro.config.ts",

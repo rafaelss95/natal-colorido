@@ -25,6 +25,15 @@ const COVER_STAR_INNER_RATIO = 0.42;
 const INDEX_PAGE_DRAWING_COUNT = 24;
 const BONUS_VIEW_BOX = '0 0 720 1018';
 export const DRAWING_VIEW_BOX = '0 0 720 900';
+export const bookCoverStars = [
+  { column: 180, radius: 2.4, row: 22 },
+  { column: 160, radius: 3.2, row: 90 },
+  { column: 30, radius: 2.2, row: 120 },
+  { column: 190, radius: 2.6, row: 150 },
+  { column: 14, radius: 3, row: 200 },
+  { column: 100, radius: 2, row: 12 },
+  { column: 120, radius: 1.8, row: 140 },
+] as const;
 const certificateTexts = [
   {
     className: 'overlay-certificate',

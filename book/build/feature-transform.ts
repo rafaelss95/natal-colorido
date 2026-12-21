@@ -1,12 +1,14 @@
 import type { GridSize } from '#build/connected-components';
 
+const HIDDEN_CHECK_POINT_COUNT = 2;
+
 export function nearestFeaturePixels(isFeature: Uint8Array, size: GridSize): Int32Array {
   const featureRows = nearestRowsInColumns(isFeature, size);
   const nearest = new Int32Array(size.width * size.height).fill(-1);
-  const envelope = new Int32Array(size.width);
   for (let row = 0; row < size.height; row += 1) {
     const line = { featureRows, row, width: size.width };
-    const last = buildEnvelope(line, envelope);
+    const envelope = envelopeOf(line);
+    const last = envelope.length - 1;
     if (last < 0) {
       continue;
     }
@@ -21,24 +23,26 @@ export function nearestFeaturePixels(isFeature: Uint8Array, size: GridSize): Int
   return nearest;
 }
 
-function buildEnvelope(line: FeatureLine, envelope: Int32Array): number {
-  let last = -1;
+function envelopeOf(line: FeatureLine): ReadonlyArray<number> {
+  const envelope: number[] = [];
   for (let column = 0; column < line.width; column += 1) {
     if ((line.featureRows[line.row * line.width + column] ?? -1) < 0) {
       continue;
     }
-    while (last >= 1 && isHidden(line, envelope[last - 1] ?? 0, envelope[last] ?? 0, column)) {
-      last -= 1;
+    while (
+      envelope.length >= HIDDEN_CHECK_POINT_COUNT &&
+      isHidden(line, envelope.at(-HIDDEN_CHECK_POINT_COUNT) ?? 0, envelope.at(-1) ?? 0, column)
+    ) {
+      envelope.pop();
     }
-    last += 1;
-    envelope[last] = column;
+    envelope.push(column);
   }
-  return last;
+  return envelope;
 }
 
 function closestEnvelopePosition(
   line: FeatureLine,
-  envelope: Int32Array,
+  envelope: ReadonlyArray<number>,
   { column, last, position }: EnvelopeQuery,
 ): number {
   const distanceTo = (candidate: number): number =>

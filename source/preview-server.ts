@@ -10,11 +10,7 @@ export async function isAddressAnswering(
   delayInMilliseconds = SERVER_ATTEMPT_DELAY_IN_MILLISECONDS,
 ): Promise<boolean> {
   for (let attempt = 0; attempt < attemptCount; attempt += 1) {
-    const isReady = await fetch(address).then(
-      (response) => response.ok,
-      () => false,
-    );
-    if (isReady) {
+    if (await isAnswering(address)) {
       return true;
     }
     await new Promise((resolve) => {
@@ -22,6 +18,15 @@ export async function isAddressAnswering(
     });
   }
   return false;
+}
+
+async function isAnswering(address: string): Promise<boolean> {
+  try {
+    const response = await fetch(address);
+    return response.ok;
+  } catch {
+    return false;
+  }
 }
 
 export async function startPreviewServer(portNumber: number): Promise<PreviewServer> {

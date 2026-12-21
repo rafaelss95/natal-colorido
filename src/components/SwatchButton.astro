@@ -1,0 +1,173 @@
+---
+import { SwatchVariant } from '#source/props/swatch-variant';
+
+type Props = {
+  [attribute: `data-${string}`]: string;
+  isPressed: boolean;
+  label?: string;
+  part: string;
+  variant: SwatchVariant;
+};
+
+const { isPressed, label, part, variant, ...attributes } = Astro.props;
+const dataAttributes = Object.fromEntries(
+  Object.entries(attributes).filter(([name]) => name.startsWith('data-')),
+);
+const variantClasses = {
+  [SwatchVariant.ERASER]: 'swatch-button-eraser',
+  [SwatchVariant.NUMBER]: null,
+  [SwatchVariant.PAINT]: null,
+} satisfies Record<SwatchVariant, string | null>;
+const hasNumber = variant === SwatchVariant.NUMBER;
+---
+<button
+  aria-label={label}
+  aria-pressed={isPressed}
+  class:list={['hover-raise swatch-button', variantClasses[variant]]}
+  data-part={part}
+  type="button"
+  {...dataAttributes}
+>
+  <span class="swatch-button-dot">
+    {hasNumber ? (
+      <span class="swatch-button-number" data-part="swatch-number" />
+    ) : (
+      <slot />
+    )}
+  </span>
+</button>
+<style>
+  .swatch-button {
+    align-items: center;
+    border-radius: var(--radius-pill);
+    display: flex;
+    flex: none;
+    position: relative;
+    scroll-snap-align: center;
+
+    @media (--rail-layout) {
+      padding: var(--space-4);
+    }
+  }
+
+  .swatch-button-dot {
+    align-items: center;
+    background-color: var(--swatch-color);
+    border: 0.1875rem solid;
+    border-radius: 50%;
+    display: flex;
+    flex: none;
+    font-size: var(--swatch-font-size);
+    font-weight: 700;
+    justify-content: center;
+    transition: border-color var(--duration-150) var(--ease-standard);
+
+    @media (--rail-layout) {
+      --swatch-font-size: calc(var(--swatch-dot-size, 2.625rem) * 0.36);
+      height: var(--swatch-dot-size, 2.625rem);
+      width: var(--swatch-dot-size, 2.625rem);
+    }
+
+    @media (--stacked-layout) {
+      --swatch-font-size: var(--font-size-18);
+      height: 3.375rem;
+      width: 3.375rem;
+    }
+  }
+
+  .swatch-button-eraser {
+    --swatch-color: var(--paper-white);
+  }
+
+  .swatch-button-eraser .swatch-button-dot {
+    box-shadow: 0 0 0 0.0625rem var(--swatch-ring);
+    color: var(--base-text);
+  }
+
+  .swatch-button-number {
+    aspect-ratio: 1;
+    background-color: color-mix(in oklab, var(--paper-white) 88%, transparent);
+    border-radius: var(--radius-pill);
+    color: var(--base-text);
+    display: grid;
+    line-height: var(--line-height-solid);
+    min-width: 1.625rem;
+    padding-inline: var(--space-4);
+    place-items: center;
+  }
+
+  .swatch-button:not(.swatch-button-eraser) .swatch-button-dot {
+    box-shadow:
+      0 0 0 0.0625rem var(--swatch-ring),
+      inset 0 0 0 0.09375rem rgb(0 0 0 / 18%);
+  }
+
+  .swatch-button[aria-pressed='false'] .swatch-button-dot {
+    border-color: transparent;
+  }
+
+  .swatch-button[aria-pressed='false']:hover {
+    @media (--rail-layout) and (hover: hover) {
+      background-color: var(--hover-background);
+    }
+  }
+
+  .swatch-button[aria-pressed='true'] {
+    @media (--rail-layout) {
+      background-color: color-mix(
+        in oklab,
+        var(--swatch-color) 18%,
+        transparent
+      );
+    }
+
+    @media (--stacked-layout) {
+      transform: translateY(-0.25rem) scale(1.06);
+    }
+  }
+
+  .swatch-button[aria-pressed='true'] .swatch-button-dot {
+    --selected-ring: color-mix(in oklab, var(--swatch-color) 55%, var(--text));
+    border-color: var(--selected-ring);
+  }
+
+  .swatch-button[data-done] {
+    opacity: 0.45;
+  }
+
+  .swatch-button[data-done] .swatch-button-number {
+    font-size: 0;
+  }
+
+  .swatch-button[data-done] .swatch-button-number::after {
+    content: '\2713';
+    font-size: var(--swatch-font-size);
+  }
+
+  .swatch-button[data-entering]:not([data-just-done]) {
+    @media (prefers-reduced-motion: no-preference) {
+      --entry-delay: calc(var(--entry-index, 0) * 35ms);
+      animation: swatch-rise var(--duration-400) var(--ease-out)
+        var(--entry-delay) backwards;
+    }
+  }
+
+  .swatch-button[data-just-done] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: swatch-done var(--duration-600) var(--ease-out);
+    }
+  }
+
+  @keyframes swatch-done {
+    40% {
+      scale: 1.2;
+    }
+  }
+
+  @keyframes swatch-rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+</style>

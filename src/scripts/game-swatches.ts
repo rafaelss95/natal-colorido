@@ -7,18 +7,23 @@ import { gameColorNameLabel } from '#source/copy';
 import { PaintMode } from '#source/paint-progress';
 
 const SWATCH_ENTRANCE_IN_MILLISECONDS = 900;
-const freeSwatches = requiredElement<HTMLElement>('[data-part="game-free-swatches"]');
+const freeSwatches = requiredElement('[data-part="game-free-swatches"]', HTMLElement);
 export const freeSwatchButtons = [
   ...freeSwatches.querySelectorAll<HTMLButtonElement>('[data-part="game-free-swatch"]'),
 ];
-export const numberSwatches = requiredElement<HTMLElement>('[data-part="game-number-swatches"]');
-const peekButton = requiredElement<HTMLButtonElement>('[data-part="game-peek-button"]');
-const swatchTemplate = requiredElement<HTMLTemplateElement>('[data-part="game-swatch-template"]');
+export const numberSwatches = requiredElement('[data-part="game-number-swatches"]', HTMLElement);
+const peekButton = requiredElement('[data-part="game-peek-button"]', HTMLButtonElement);
+const swatchTemplate = requiredElement('[data-part="game-swatch-template"]', HTMLTemplateElement);
 
 export function enterSwatches(): void {
-  numberSwatches.toggleAttribute('data-entering', true);
+  const swatches = [...numberSwatches.querySelectorAll('[data-part="game-swatch"]')];
+  for (const swatch of swatches) {
+    swatch.toggleAttribute('data-entering', true);
+  }
   globalThis.setTimeout(() => {
-    numberSwatches.toggleAttribute('data-entering', false);
+    for (const swatch of swatches) {
+      swatch.toggleAttribute('data-entering', false);
+    }
   }, SWATCH_ENTRANCE_IN_MILLISECONDS);
 }
 
@@ -50,7 +55,7 @@ export function renderSwatches(): void {
     swatch.dataset.colorName = colorNameText(entry.name);
     swatch.setAttribute('aria-pressed', String(entry.number === paintingState.selectedNumber));
     swatch.toggleAttribute('data-done', isColorDone(drawing, entry.number));
-    const number = swatch.querySelector('.game-palette-swatch-number');
+    const number = swatch.querySelector('[data-part="swatch-number"]');
     if (number != null) {
       number.textContent = String(shownNumber);
     }

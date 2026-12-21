@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { copy, pricePerPage } from '#source/copy';
 import { PricePhase, offerPhases } from '#source/offer-calendar';
@@ -9,7 +11,13 @@ import {
   regularPriceText,
 } from '#source/price-texts';
 import { prices } from '#source/prices';
+import { repositoryRoot } from '#tests/repository-root';
 
+const COMPARE_AT_PRICE_FILE = 'src/components/CompareAtPrice.astro';
+const CURRENT_PRICE_PATTERN = /phaseTexts\.price\b/u;
+const PRICE_FILE = 'src/components/Price.astro';
+const STRUCK_TEXT_PATTERN = /<(?:s|strike)[\s>]|line-through/u;
+const STYLED_FILE_PATTERN = /\.(?:astro|css)$/u;
 const OFFER_PRICE_IN_CENTS = 1497;
 const REGULAR_PRICE_IN_CENTS = 2990;
 const THIRTY_ONE_CENTS = 31;
@@ -60,4 +68,24 @@ test('phases that share a text render it once and a missing text renders nothing
     { phases: [PricePhase.LAST_DAY, PricePhase.LAST_DAYS], text: 'soon' },
     { phases: [PricePhase.OFFER], text: 'later' },
   ]);
+});
+
+function styledFiles(): ReadonlyArray<string> {
+  return execFileSync('git', ['ls-files', 'src'], { cwd: repositoryRoot(), encoding: 'utf8' })
+    .split('\n')
+    .filter((path) => STYLED_FILE_PATTERN.test(path));
+}
+
+test('only the Price component shows the current price', () => {
+  const owners = styledFiles().filter((path) =>
+    CURRENT_PRICE_PATTERN.test(readFileSync(`${repositoryRoot()}/${path}`, 'utf8')),
+  );
+  expect(owners.filter((path) => path !== PRICE_FILE)).toEqual([]);
+});
+
+test('only the CompareAtPrice component strikes a price', () => {
+  const owners = styledFiles().filter((path) =>
+    STRUCK_TEXT_PATTERN.test(readFileSync(`${repositoryRoot()}/${path}`, 'utf8')),
+  );
+  expect(owners.filter((path) => path !== COMPARE_AT_PRICE_FILE)).toEqual([]);
 });

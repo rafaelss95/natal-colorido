@@ -91,14 +91,10 @@ async function enlargeLetters(page: Page, ratio: number): Promise<void> {
 }
 
 function textsOutOfTheirBox(toleranceInPixels: number): ReadonlyArray<string> {
-  const texts: string[] = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const placedTexts: PlacedText[] = [];
   while (walker.nextNode() != null) {
     const { currentNode: node } = walker;
-    const text = node.textContent?.trim() ?? '';
-    const range = document.createRange();
-    range.selectNodeContents(node);
-    const letters = range.getBoundingClientRect();
     let box = node.parentElement;
     while (box != null && box !== document.body) {
       const { backgroundColor, backgroundImage, display, overflowX } = getComputedStyle(box);
@@ -111,17 +107,22 @@ function textsOutOfTheirBox(toleranceInPixels: number): ReadonlyArray<string> {
       }
       box = box.parentElement;
     }
-    const edges = box?.getBoundingClientRect();
-    const isHidden = box != null && getComputedStyle(box).clipPath !== 'none';
-    if (text.length === 0 || letters.width === 0 || edges == null || isHidden) {
-      continue;
-    }
-    if (
-      letters.left < edges.left - toleranceInPixels ||
-      letters.right > edges.right + toleranceInPixels
-    ) {
-      texts.push(text);
-    }
+    placedTexts.push({ box, node });
   }
-  return texts;
+  return placedTexts.flatMap(({ box, node }) => {
+    const text = (node.textContent ?? '').trim();
+    if (box == null || text.length === 0 || getComputedStyle(box).clipPath !== 'none') {
+      return [];
+    }
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const letters = range.getBoundingClientRect();
+    const edges = box.getBoundingClientRect();
+    const isOut =
+      letters.left < edges.left - toleranceInPixels ||
+      letters.right > edges.right + toleranceInPixels;
+    return letters.width > 0 && isOut ? [text] : [];
+  });
 }
+
+type PlacedText = { box: Element | null; node: Node };

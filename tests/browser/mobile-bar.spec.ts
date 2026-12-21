@@ -1,8 +1,10 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import { DECEMBER_MONTH_NUMBER } from '#source/christmas-clock';
 import { CookieChoice, COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-consent';
 import { copy, priceDeadline } from '#source/copy';
 import { OFFER_LAST_DAY_NUMBER } from '#source/offer-calendar';
+import { MissingPartError } from '#tests/browser/missing-part-error';
 
 const CLEAR_MISS_IN_PIXELS = 4;
 const EDGE_TOLERANCE_IN_PIXELS = 1;
@@ -18,9 +20,7 @@ test.skip(
 test('on a tall phone the buy bar comes after the hero buy button and leaves only at the top', async ({
   page,
 }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
-  const bar = page.locator('[data-part="mobile-bar"]');
+  const bar = await openWithoutCookies(page);
   const heroButton = page.locator('[data-part="hero"] [data-part="buy-button"]');
   const scroller = page.locator('[data-part="scroll-root"]');
   await expect(heroButton).toBeInViewport({ ratio: 1 });
@@ -67,15 +67,7 @@ test('dismissing the cookie notice after scrolling keeps the buy bar over the pa
   await expect(notice).toBeVisible();
   await page.locator('[data-part="previews"]').scrollIntoViewIfNeeded();
   await expect(bar).toBeInViewport({ ratio: 1 });
-  await expect
-    .poll(async () => {
-      const [noticeBox, barBox] = await Promise.all([notice.boundingBox(), bar.boundingBox()]);
-      return noticeBox != null && barBox != null && noticeBox.y + noticeBox.height <= barBox.y + 1;
-    })
-    .toBe(true);
-  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
-  await expect(notice).toBeHidden();
-  await expect(bar).toBeInViewport({ ratio: 1 });
+  await refuseOverBar(notice, bar);
   const settledScrollerBox = await scroller.boundingBox();
   await page.locator('[data-part="logo"]').first().click();
   await expect(bar).toBeHidden();
@@ -85,9 +77,7 @@ test('dismissing the cookie notice after scrolling keeps the buy bar over the pa
 test('reopening the cookie notice after scrolling keeps the buy bar over the page', async ({
   page,
 }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
-  const bar = page.locator('[data-part="mobile-bar"]');
+  const bar = await openWithoutCookies(page);
   const notice = page.getByRole('region', { name: copy.text.cookieBannerTitle });
   const scroller = page.locator('[data-part="scroll-root"]');
   await page.locator('[data-part="previews"]').scrollIntoViewIfNeeded();
@@ -96,23 +86,13 @@ test('reopening the cookie notice after scrolling keeps the buy bar over the pag
   await page.getByRole('button', { name: copy.text.footerCookiesLink }).click();
   await expect(notice).toBeVisible();
   await expect(bar).toBeInViewport({ ratio: 1 });
-  await expect
-    .poll(async () => {
-      const [noticeBox, barBox] = await Promise.all([notice.boundingBox(), bar.boundingBox()]);
-      return noticeBox != null && barBox != null && noticeBox.y + noticeBox.height <= barBox.y + 1;
-    })
-    .toBe(true);
-  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
-  await expect(notice).toBeHidden();
-  await expect(bar).toBeInViewport({ ratio: 1 });
+  await refuseOverBar(notice, bar);
   expect(await scroller.boundingBox(), 'the bar stays over the page').toEqual(settledScrollerBox);
 });
 
 test('on a short phone the buy bar stays from the first screen on', async ({ page }) => {
   await page.setViewportSize({ height: 664, width: 390 });
-  await page.goto('/');
-  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
-  const bar = page.locator('[data-part="mobile-bar"]');
+  const bar = await openWithoutCookies(page);
   const heroButton = page.locator('[data-part="hero"] [data-part="buy-button"]');
   await expect(bar).toBeInViewport({ ratio: 1 });
   await heroButton.scrollIntoViewIfNeeded();
@@ -125,9 +105,7 @@ test('on a short phone the buy bar stays from the first screen on', async ({ pag
 test('the buy bar leaves the last line of the page free after the phone turns and turns back', async ({
   page,
 }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
-  const bar = page.locator('[data-part="mobile-bar"]');
+  const bar = await openWithoutCookies(page);
   await page.locator('[data-part="previews"]').scrollIntoViewIfNeeded();
   await expect(bar).toBeInViewport({ ratio: 1 });
   const phoneSize = page.viewportSize() ?? { height: 844, width: 390 };
@@ -185,7 +163,7 @@ test('a hero buy button that misses the first screen by less than a pixel keeps 
     notice.boundingBox(),
   ]);
   if (buttonBox == null || noticeBox == null) {
-    throw new Error('Missing the hero buy button or the cookie notice');
+    throw new MissingPartError('buy button in the hero or cookie notice');
   }
   const spareInPixels = Math.ceil(noticeBox.y - buttonBox.y - buttonBox.height);
   const edgeHeight = TALL_PHONE_HEIGHT_IN_PIXELS - spareInPixels;
@@ -193,7 +171,7 @@ test('a hero buy button that misses the first screen by less than a pixel keeps 
   await page.addInitScript(() => {
     const watchBar = (): void => {
       const buyBar = document.querySelector('[data-part="mobile-bar"]');
-      if (buyBar instanceof HTMLElement && !buyBar.hidden) {
+      if (buyBar instanceof HTMLElement && buyBar.hidden === false) {
         document.documentElement.dataset.barShown = 'true';
       }
       requestAnimationFrame(watchBar);
@@ -217,7 +195,7 @@ test('the phone bar shows the deadline only during the offer', async ({ page }) 
   await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
   await page.locator('[data-part="previews"]').scrollIntoViewIfNeeded();
   const bar = page.locator('[data-part="mobile-bar"]');
-  const deadline = bar.getByText(priceDeadline(OFFER_LAST_DAY_NUMBER));
+  const deadline = bar.getByText(priceDeadline(OFFER_LAST_DAY_NUMBER, DECEMBER_MONTH_NUMBER));
   await expect(deadline).toBeVisible();
   await page.clock.fastForward('02:00');
   await page.reload();
@@ -235,4 +213,22 @@ async function waitForEntrance(page: Page): Promise<void> {
       .filter((animation) => animation.effect?.getComputedTiming().iterations === 1);
     await Promise.all(entrances.map((animation) => animation.finished));
   });
+}
+
+async function refuseOverBar(notice: Locator, bar: Locator): Promise<void> {
+  await expect
+    .poll(async () => {
+      const [noticeBox, barBox] = await Promise.all([notice.boundingBox(), bar.boundingBox()]);
+      return noticeBox != null && barBox != null && noticeBox.y + noticeBox.height <= barBox.y + 1;
+    })
+    .toBe(true);
+  await notice.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
+  await expect(notice).toBeHidden();
+  await expect(bar).toBeInViewport({ ratio: 1 });
+}
+
+async function openWithoutCookies(page: Page): Promise<Locator> {
+  await page.goto('/');
+  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
+  return page.locator('[data-part="mobile-bar"]');
 }

@@ -4,21 +4,18 @@ import { colorPoseUrl } from '#build/crispim-mail-assets';
 import { giftTagCount } from '#build/gift-tags';
 import { greetingCardCount } from '#build/greeting-cards';
 import { copyHtml, escapeHtml, strongHtml } from '#build/html-text';
+import { levelNotes } from '#build/level-notes';
 import { levelStarsHtml } from '#build/level-stars';
 import { logoHtml } from '#build/logo';
 import { SpriteName } from '#drawing/sprites/sprite';
-import { ageRangesInYears } from '#source/age-ranges';
 import {
   bookCopy,
   bookHelp,
-  bookHowToLevelDetailed,
-  bookHowToLevelSimple,
   crispimMailContentsColoringCards,
   crispimMailContentsTags,
   crispimMailPrintPaper,
 } from '#source/copy';
 import { ebook } from '#source/ebook';
-import { DrawingLevel } from '#source/game-drawings';
 import { paperWeightsInGrams } from '#source/paper-weights';
 
 const introCards = [
@@ -51,22 +48,6 @@ const introCards = [
     title: bookCopy.text.crispimMailCutTitle,
   },
 ] as const;
-const levelItems = [
-  {
-    level: DrawingLevel.SIMPLE,
-    text: bookHowToLevelSimple(
-      ageRangesInYears.book.minimum,
-      ageRangesInYears.simpleDrawings.maximum,
-    ),
-  },
-  {
-    level: DrawingLevel.DETAILED,
-    text: bookHowToLevelDetailed(
-      ageRangesInYears.detailedDrawings.minimum,
-      ageRangesInYears.book.maximum,
-    ),
-  },
-] as const;
 const useItems = [bookCopy.text.crispimMailUseLetter, bookCopy.text.crispimMailUseReply] as const;
 export const introPoses = [
   SpriteName.RUBI_ORNAMENT,
@@ -76,7 +57,7 @@ export const introPoses = [
 
 export function crispimMailIntroSheet(assets: CrispimMailAssets): string {
   const cards = introCards.map(({ items, title }) => howToCardHtml(title, bulletListHtml(items)));
-  const levels = levelItems
+  const levels = levelNotes
     .map(({ level, text }) => `<li>${levelStarsHtml(level, 'level')}${escapeHtml(text)}</li>`)
     .join('');
   const useCard = howToCardHtml(

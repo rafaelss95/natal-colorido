@@ -32,14 +32,14 @@ const LIGHTNESS_TABLE_SHIFT = -Math.trunc(
   (LIGHTNESS_BIAS * CHANNEL_MAXIMUM * (1 << COMBINED_SHIFT) + ROUNDING_BIAS) / ROUNDING_DIVISOR,
 );
 const cubeRootTableOverride = { index: 324, value: 17_745 } as const;
-const srgbToXyz = [
+const srgbToXyzRows = [
   { blue: 0.180423, green: 0.35758, red: 0.412453, white: 0.950456 },
   { blue: 0.072169, green: 0.71516, red: 0.212671, white: 1 },
   { blue: 0.950227, green: 0.119193, red: 0.019334, white: 1.088754 },
 ] as const;
 const gammaTable = buildGammaTable();
 const cubeRootTable = buildCubeRootTable();
-const xyzCoefficients = srgbToXyz.map(({ blue, green, red, white }) => ({
+const xyzCoefficients = srgbToXyzRows.map(({ blue, green, red, white }) => ({
   blue: Math.round(((1 << LAB_SHIFT) * blue) / white),
   green: Math.round(((1 << LAB_SHIFT) * green) / white),
   red: Math.round(((1 << LAB_SHIFT) * red) / white),

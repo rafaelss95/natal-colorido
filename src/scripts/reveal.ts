@@ -1,6 +1,6 @@
 import { requiredElement } from '#scripts/elements';
 
-const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
+const scroller = requiredElement('[data-part="scroll-root"]', HTMLElement);
 const revealObserver = new IntersectionObserver(
   (entries) => {
     for (const entry of entries) {
@@ -14,6 +14,6 @@ const revealObserver = new IntersectionObserver(
   { root: scroller, rootMargin: '-60px' },
 );
 
-for (const element of document.querySelectorAll('.reveal')) {
+for (const element of document.querySelectorAll('[data-reveal]')) {
   revealObserver.observe(element);
 }

@@ -1,7 +1,7 @@
 import { requiredElement } from '#scripts/elements';
 
 const LAZY_IMAGE_SELECTOR = 'img[loading="lazy"]';
-const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
+const scroller = requiredElement('[data-part="scroll-root"]', HTMLElement);
 const lazyImageSections = new Set<Element>();
 function loadSectionImages(section: Element): void {
   for (const image of section.querySelectorAll<HTMLImageElement>(LAZY_IMAGE_SELECTOR)) {

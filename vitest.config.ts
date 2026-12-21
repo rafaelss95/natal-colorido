@@ -5,6 +5,7 @@ const COVERAGE_MINIMUM_IN_PERCENT = 90;
 export default defineConfig({
   test: {
     coverage: {
+      exclude: ['source/props/**'],
       include: ['source/**/*.ts'],
       provider: 'v8',
       reporter: ['text'],

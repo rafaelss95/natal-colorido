@@ -9,10 +9,10 @@ import PrinterIcon from '#components/icons/PrinterIcon.astro';
 import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
 import StickyNote from '#sections/game-preview/StickyNote.astro';
 import { copy, gamePreviewText } from '#source/copy';
-import { NoteColor } from '#source/note-color';
+import { NoteColor } from '#source/props/note-color';
 import { ageRangesInYears } from '#source/age-ranges';
 import { StoryCharacter } from '#source/story-character';
-import type { EdgeSlope } from '#source/edge-slope';
+import type { EdgeSlope } from '#source/props/edge-slope';
 
 type Props = { slope: EdgeSlope };
 
@@ -49,16 +49,16 @@ const notes = [
   <div class="container game-preview-grid">
     <div class="game-preview-heading">
       <SectionHeading
-        slope={slope}
         character={StoryCharacter.MEL}
-        shouldReveal
         eyebrow={copy.text.navigationBonus}
+        shouldReveal
+        slope={slope}
         title={copy.text.gamePreviewTitle}
       >
         {gamePreviewText(ageRangesInYears.paintByNumber.minimum)}
       </SectionHeading>
     </div>
-    <div class="hover-lift game-preview-stage reveal">
+    <div class="game-preview-stage hover-lift" data-reveal>
       <div class="game-preview-tablet">
         <LoopVideo
           captionsPath="/videos/game-preview.vtt"
@@ -71,7 +71,7 @@ const notes = [
         />
       </div>
     </div>
-    <ul class="game-preview-notes reveal">
+    <ul class="game-preview-notes" data-reveal>
       {notes.map((note) => (
         <li class="game-preview-note">
           <StickyNote

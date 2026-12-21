@@ -1,10 +1,12 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import sharp from 'sharp';
+import { DECEMBER_MONTH_NUMBER } from '#source/christmas-clock';
 import { copy, priceDeadline } from '#source/copy';
 import { OFFER_LAST_DAY_NUMBER } from '#source/offer-calendar';
 import { regularPriceText } from '#source/price-texts';
 import { ColorScheme } from '#tests/browser/color-scheme';
+import { MissingPartError } from '#tests/browser/missing-part-error';
 
 const BLUE_WEIGHT_RATIO = 0.0722;
 const FLARE_RATIO = 0.05;
@@ -66,7 +68,7 @@ async function measureFixedBar(page: Page): Promise<void> {
     }),
   );
   expect(contents).toContain(regularPriceText);
-  expect(contents).toContain(priceDeadline(OFFER_LAST_DAY_NUMBER));
+  expect(contents).toContain(priceDeadline(OFFER_LAST_DAY_NUMBER, DECEMBER_MONTH_NUMBER));
   for (const text of texts) {
     await expectContrast(text);
   }
@@ -78,7 +80,11 @@ async function expectContrast(text: Locator): Promise<void> {
 }
 
 async function contrastMargin(text: Locator): Promise<number> {
-  const { ink, isLarge } = await text.evaluate(textLook, textSizes);
+  const look = await text.evaluate(textLook, textSizes);
+  if (look == null) {
+    throw new MissingPartError('canvas to read the color of the text');
+  }
+  const { ink, isLarge } = look;
   const image = await text.screenshot({
     animations: 'disabled',
     style: '*, *::before, *::after { color: transparent !important; transition: none !important; }',
@@ -108,11 +114,11 @@ function luminance(channels: ReadonlyArray<number>): number {
   return red * RED_WEIGHT_RATIO + green * GREEN_WEIGHT_RATIO + blue * BLUE_WEIGHT_RATIO;
 }
 
-function textLook(element: Element, sizes: LargeTextSizes): TextLook {
+function textLook(element: Element, sizes: LargeTextSizes): TextLook | null {
   const { color, fontSize, fontWeight } = getComputedStyle(element);
   const context = document.createElement('canvas').getContext('2d');
   if (context == null) {
-    throw new Error('Missing a canvas to read the color');
+    return null;
   }
   context.fillStyle = color;
   context.fillRect(0, 0, 1, 1);

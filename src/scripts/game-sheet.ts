@@ -5,10 +5,7 @@ import { requiredElement } from '#scripts/elements';
 import {
   SHEET_HEIGHT_IN_PIXELS,
   SHEET_WIDTH_IN_PIXELS,
-  paintRegion,
-  regionColors,
-  shadeRegion,
-  stripeRegion,
+  SheetPixels,
   whiteColor,
 } from '#scripts/game-canvas';
 import { colorText, freeColor, paletteColor } from '#scripts/game-colors';
@@ -22,20 +19,21 @@ const FILL_DURATION_IN_MILLISECONDS = 260;
 const THUMBNAIL_HEIGHT_IN_PIXELS = 300;
 const THUMBNAIL_QUALITY_RATIO = 0.8;
 const THUMBNAIL_WIDTH_IN_PIXELS = 240;
-const paintCanvas = requiredElement<HTMLCanvasElement>('[data-part="game-paint"]');
-const peekCanvas = requiredElement<HTMLCanvasElement>('[data-part="game-peek"]');
-const inkCanvas = requiredElement<HTMLCanvasElement>('[data-part="game-ink"]');
+const paintCanvas = requiredElement('[data-part="game-paint"]', HTMLCanvasElement);
+const peekCanvas = requiredElement('[data-part="game-peek"]', HTMLCanvasElement);
+const inkCanvas = requiredElement('[data-part="game-ink"]', HTMLCanvasElement);
 export const paintContext = paintCanvas.getContext('2d');
 const peekContext = peekCanvas.getContext('2d');
+const solvedDrawings = new WeakSet<ActiveDrawing>();
 
 export function animateFill(drawing: ActiveDrawing, region: number): void {
   const target = regionColor(drawing, region);
   if (isMotionReduced() || paintContext == null) {
-    paintRegion(drawing.image, drawing.regions, region, target);
+    pixelsOf(drawing).paint(region, target);
     paintContext?.putImageData(drawing.image, 0, 0);
     return;
   }
-  const base = regionColors(drawing.image, drawing.regions, region);
+  const base = pixelsOf(drawing).colorsOf(region);
   const start = performance.now();
   drawing.animating.add(region);
   const step = (now: number): void => {
@@ -44,7 +42,7 @@ export function animateFill(drawing: ActiveDrawing, region: number): void {
     }
     const progress = Math.min(1, (now - start) / FILL_DURATION_IN_MILLISECONDS);
     const share = 1 - (1 - progress) ** CUBIC_POWER_NUMBER;
-    shadeRegion(drawing.image, drawing.regions, { base, color: target, index: region, share });
+    pixelsOf(drawing).shade({ base, color: target, index: region, share });
     paintContext.putImageData(drawing.image, 0, 0);
     if (progress < 1) {
       globalThis.requestAnimationFrame(step);
@@ -82,21 +80,21 @@ export function drawSnapshot(canvas: HTMLCanvasElement): boolean {
 }
 
 export function drawSolution(drawing: ActiveDrawing): void {
-  if (drawing.hasSolution || peekContext == null) {
+  if (solvedDrawings.has(drawing) || peekContext == null) {
     return;
   }
   const image = peekContext.createImageData(SHEET_WIDTH_IN_PIXELS, SHEET_HEIGHT_IN_PIXELS);
+  const solution = new SheetPixels(image, drawing.regions);
   for (let region = 1; region < drawing.regions.starts.length - 1; region += 1) {
     const { number = 0 } = drawing.data.regions[region - 1] ?? {};
-    paintRegion(
-      image,
-      drawing.regions,
-      region,
-      number > 0 ? paletteColor(drawing, number) : whiteColor,
-    );
+    solution.paint(region, number > 0 ? paletteColor(drawing, number) : whiteColor);
   }
   peekContext.putImageData(image, 0, 0);
-  drawing.hasSolution = true;
+  solvedDrawings.add(drawing);
+}
+
+function pixelsOf(drawing: ActiveDrawing): SheetPixels {
+  return new SheetPixels(drawing.image, drawing.regions);
 }
 
 export function paintShownRegions(drawing: ActiveDrawing): void {
@@ -111,24 +109,42 @@ export function paintShownRegions(drawing: ActiveDrawing): void {
 
 function paintShownRegion(drawing: ActiveDrawing, region: number): void {
   const { number = 0 } = drawing.data.regions[region - 1] ?? {};
-  const isHinted =
-    paintingState.mode === PaintMode.BY_NUMBER &&
-    !paintingState.isPeeking &&
-    number > 0 &&
-    number === paintingState.selectedNumber &&
-    !drawing.numberColors.has(region);
-  if (isHinted) {
-    stripeRegion(drawing.image, drawing.regions, region, paletteColor(drawing, number));
+  if (isHintedRegion(drawing, region, number)) {
+    pixelsOf(drawing).stripe(region, paletteColor(drawing, number));
     return;
   }
-  paintRegion(drawing.image, drawing.regions, region, regionColor(drawing, region));
+  pixelsOf(drawing).paint(region, regionColor(drawing, region));
+}
+
+function isHintedRegion(drawing: ActiveDrawing, region: number, number: number): boolean {
+  switch (paintingState.mode) {
+    case PaintMode.BY_NUMBER:
+      return (
+        !paintingState.isPeeking &&
+        number > 0 &&
+        number === paintingState.selectedNumber &&
+        !drawing.numberColors.has(region)
+      );
+    case PaintMode.FREE:
+      return false;
+  }
 }
 
 function regionColor(drawing: ActiveDrawing, region: number): RgbColor {
-  if (paintingState.mode === PaintMode.FREE) {
-    const index = drawing.freeColors.get(region);
-    return index == null || index === ERASER_INDEX ? whiteColor : freeColor(index);
+  switch (paintingState.mode) {
+    case PaintMode.BY_NUMBER:
+      return numberRegionColor(drawing, region);
+    case PaintMode.FREE:
+      return freeRegionColor(drawing, region);
   }
+}
+
+function freeRegionColor(drawing: ActiveDrawing, region: number): RgbColor {
+  const index = drawing.freeColors.get(region);
+  return index == null || index === ERASER_INDEX ? whiteColor : freeColor(index);
+}
+
+function numberRegionColor(drawing: ActiveDrawing, region: number): RgbColor {
   const number = drawing.numberColors.get(region);
   return number == null ? whiteColor : paletteColor(drawing, number);
 }
@@ -138,7 +154,7 @@ export function settleAnimations(drawing: ActiveDrawing): void {
     return;
   }
   for (const region of drawing.animating) {
-    paintRegion(drawing.image, drawing.regions, region, regionColor(drawing, region));
+    pixelsOf(drawing).paint(region, regionColor(drawing, region));
   }
   drawing.animating.clear();
   paintContext?.putImageData(drawing.image, 0, 0);

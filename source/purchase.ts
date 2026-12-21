@@ -1,13 +1,18 @@
 import { CHECKOUT_URL } from '#source/checkout-link';
+import { isRecord, jsonValue, numberAt, textAt, valueAt } from '#source/json-values';
 import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
 
 const origin = productionUrl(siteAddress);
 const PRODUCT_ID = '88c4d930-f673-11f1-9e79-3786c508b002';
 const ADDRESS = 'https://bzr.openai.com/v1/events?pid=UwhvHNs7quitZA5JM36CUr';
-const RETENTION_IN_SECONDS = 2_592_000;
+const SECONDS_PER_DAY_COUNT = 86_400;
+export const CLICK_RETENTION_IN_DAYS = 30;
+const RETENTION_IN_SECONDS = CLICK_RETENTION_IN_DAYS * SECONDS_PER_DAY_COUNT;
 const MAXIMUM_REFERENCE_LENGTH = 2048;
 const HEXADECIMAL_BASE_NUMBER = 16;
+const REFERENCE_PATTERN = /^[0-9a-f]{32}$/u;
+const ZONED_DATE_PATTERN = /(?:Z|[+-]\d\d:\d\d)$/u;
 const encoder = new TextEncoder();
 
 enum Status {
@@ -24,24 +29,17 @@ function reply(status: Status): Response {
   return new Response(null, { status });
 }
 
-async function saveClick(request: Request, environment: PurchaseEnvironment): Promise<Response> {
-  if (
-    request.headers.get('Origin') !== origin ||
-    !request.headers.get('Content-Type')?.startsWith('application/json')
-  ) {
+async function saveClick(request: Request, environment: ReadyEnvironment): Promise<Response> {
+  const isJson = request.headers.get('Content-Type')?.startsWith('application/json') ?? false;
+  if (request.headers.get('Origin') !== origin || !isJson) {
     return reply(Status.DENIED);
   }
-  const click: Click | null = await request.json().catch(() => null);
-  if (
-    click?.consent !== true ||
-    typeof click.oppref !== 'string' ||
-    click.oppref.length === 0 ||
-    click.oppref.length > MAXIMUM_REFERENCE_LENGTH
-  ) {
+  const oppref = consentedReference(await request.text());
+  if (oppref == null) {
     return reply(Status.INVALID);
   }
   const sck = crypto.randomUUID().replaceAll('-', '');
-  await environment.CLICKS.put(sck, click.oppref, { expirationTtl: RETENTION_IN_SECONDS });
+  await environment.CLICKS.put(sck, oppref, { expirationTtl: RETENTION_IN_SECONDS });
   return Response.json({ sck }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
@@ -62,37 +60,34 @@ async function verify(body: ArrayBuffer, signature: string, token: string): Prom
   return crypto.subtle.verify('HMAC', key, bytes, body);
 }
 
-async function forward(order: Order, environment: PurchaseEnvironment): Promise<Response> {
-  const reference = order.TrackingParameters?.sck;
-  const amount = order.Commissions?.charge_amount;
-  if (typeof reference !== 'string' || !/^[0-9a-f]{32}$/u.test(reference)) {
+function approvalTime(approvedDate: string | null): number {
+  return approvedDate != null && ZONED_DATE_PATTERN.test(approvedDate)
+    ? Date.parse(approvedDate)
+    : Date.now();
+}
+
+async function forward(order: Order, environment: ReadyEnvironment): Promise<Response> {
+  const { amount, approvedDate, orderId, reference } = order;
+  if (reference == null || !REFERENCE_PATTERN.test(reference)) {
     return reply(Status.OK);
-  } else if (
-    !order.order_id ||
-    !Number.isSafeInteger(amount) ||
-    amount <= 0 ||
-    order.Commissions.currency !== 'BRL'
-  ) {
+  } else if (orderId == null || amount == null || !isChargedInReais(order)) {
     return reply(Status.INVALID);
   }
-  const id = `kiwify_${order.order_id}`;
-  if (await environment.CLICKS.get(id)) {
+  const id = `kiwify_${orderId}`;
+  if ((await environment.CLICKS.get(id)) != null) {
     return reply(Status.OK);
   }
   const oppref = await environment.CLICKS.get(reference);
-  if (!oppref) {
+  if (oppref == null || oppref.length === 0) {
     return reply(Status.OK);
   }
-  const timestamp = /((Z)|[+-]\d\d:\d\d)$/u.test(order.approved_date)
-    ? Date.parse(order.approved_date)
-    : Date.now();
   const event = {
     action_source: 'web',
     data: { amount, currency: 'BRL', type: 'contents' },
     id,
     oppref,
     source_url: CHECKOUT_URL,
-    timestamp_ms: timestamp,
+    timestamp_ms: approvalTime(approvedDate),
     type: 'order_created',
   };
   const result = await fetch(ADDRESS, {
@@ -113,49 +108,93 @@ export async function purchase(
   environment: PurchaseEnvironment,
 ): Promise<Response> {
   const url = new URL(request.url);
+  const ready = readyEnvironment(environment);
   if (request.method !== 'POST') {
     return reply(Status.METHOD);
-  } else if (!environment.CLICKS || !environment.KIWIFY_TOKEN || !environment.ADS_KEY) {
+  } else if (ready == null) {
     return reply(Status.BUSY);
   } else if (url.pathname === '/ads/click') {
-    return saveClick(request, environment);
+    return saveClick(request, ready);
   }
   const body = await request.arrayBuffer();
-  if (!(await verify(body, url.searchParams.get('signature') ?? '', environment.KIWIFY_TOKEN))) {
+  if (!(await verify(body, url.searchParams.get('signature') ?? '', ready.KIWIFY_TOKEN))) {
     return reply(Status.UNAUTHORIZED);
   }
-  let order: Order | null = null;
-  try {
-    order = JSON.parse(new TextDecoder().decode(body));
-  } catch {
+  const order = orderOf(new TextDecoder().decode(body));
+  if (order == null) {
     return reply(Status.INVALID);
-  }
-  if (
-    order?.webhook_event_type !== 'order_approved' ||
-    order.order_status !== 'paid' ||
-    order.Product?.product_id !== PRODUCT_ID
-  ) {
+  } else if (!order.isPaidBook) {
     return reply(Status.OK);
   }
-  return forward(order, environment);
+  return forward(order, ready);
 }
 
-type Click = { consent: boolean; oppref: string };
-type Commission = { charge_amount: number; currency: string };
+function consentedReference(text: string): string | null {
+  const click = jsonValue(text);
+  const oppref = textAt(click, ['oppref']);
+  if (valueAt(click, ['consent']) !== true || oppref == null) {
+    return null;
+  }
+  return oppref.length === 0 || oppref.length > MAXIMUM_REFERENCE_LENGTH ? null : oppref;
+}
+
+function hasText(text?: string): text is string {
+  return text != null && text.length > 0;
+}
+
+function isChargedInReais({ amount, currency }: Order): boolean {
+  return amount != null && Number.isSafeInteger(amount) && amount > 0 && currency === 'BRL';
+}
+
+function orderOf(text: string): Order | null {
+  const order = jsonValue(text);
+  if (!isRecord(order)) {
+    return null;
+  }
+  const isPaid =
+    textAt(order, ['webhook_event_type']) === 'order_approved' &&
+    textAt(order, ['order_status']) === 'paid';
+  return {
+    amount: numberAt(order, ['Commissions', 'charge_amount']),
+    approvedDate: textAt(order, ['approved_date']),
+    currency: textAt(order, ['Commissions', 'currency']),
+    isPaidBook: isPaid && textAt(order, ['Product', 'product_id']) === PRODUCT_ID,
+    orderId: textAt(order, ['order_id']),
+    reference: textAt(order, ['TrackingParameters', 'sck']),
+  };
+}
+
+function readyEnvironment({
+  ADS_KEY,
+  CLICKS,
+  KIWIFY_TOKEN,
+}: PurchaseEnvironment): ReadyEnvironment | null {
+  if (CLICKS == null || !hasText(ADS_KEY) || !hasText(KIWIFY_TOKEN)) {
+    return null;
+  }
+  return { ADS_KEY, CLICKS, KIWIFY_TOKEN };
+}
+
 type Order = {
-  Commissions: Commission;
-  Product: Product;
-  TrackingParameters: Tracking;
-  approved_date: string;
-  order_id: string;
-  order_status: string;
-  webhook_event_type: string;
+  amount: number | null;
+  approvedDate: string | null;
+  currency: string | null;
+  isPaidBook: boolean;
+  orderId: string | null;
+  reference: string | null;
 };
-type Product = { product_id: string };
-export type PurchaseEnvironment = { ADS_KEY: string; CLICKS: StorageBinding; KIWIFY_TOKEN: string };
+
+export type PurchaseEnvironment = {
+  ADS_KEY?: string;
+  CLICKS?: StorageBinding;
+  KIWIFY_TOKEN?: string;
+};
+
+type ReadyEnvironment = { ADS_KEY: string; CLICKS: StorageBinding; KIWIFY_TOKEN: string };
+
 type StorageBinding = {
   get: (key: string) => Promise<string | null>;
   put: (key: string, value: string, options: StorageOptions) => Promise<void>;
 };
+
 type StorageOptions = { expirationTtl: number };
-type Tracking = { sck: string };

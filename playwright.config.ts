@@ -10,7 +10,7 @@ const DISCARD_PROXY_ADDRESS = 'http://127.0.0.1:9';
 const LOCAL_HOSTS = 'localhost,127.0.0.1';
 const PIXEL_PREVIEW_TIMEOUT_IN_MILLISECONDS = 180_000;
 const PREVIEW_PORT_NUMBER = 4321;
-const iphoneTestPattern = /checkout-click-(?:instagram|iphone)\.spec\.ts/u;
+const IPHONE_TEST_PATTERN = /checkout-click-(?:instagram|iphone)\.spec\.ts/u;
 const isContinuousIntegration = process.env.CI != null;
 
 export default defineConfig({
@@ -28,14 +28,14 @@ export default defineConfig({
   projects: [
     {
       name: 'desktop',
-      testIgnore: iphoneTestPattern,
+      testIgnore: IPHONE_TEST_PATTERN,
       use: { deviceScaleFactor: 1, viewport: { height: 900, width: 1440 } },
     },
-    { name: 'iphone', testMatch: iphoneTestPattern, use: { ...devices['iPhone 15'] } },
+    { name: 'iphone', testMatch: IPHONE_TEST_PATTERN, use: { ...devices['iPhone 15'] } },
     {
       grepInvert: /dark theme/u,
       name: 'phone',
-      testIgnore: iphoneTestPattern,
+      testIgnore: IPHONE_TEST_PATTERN,
       use: {
         deviceScaleFactor: 1,
         hasTouch: true,
@@ -46,7 +46,7 @@ export default defineConfig({
     {
       grepInvert: /dark theme|on its side/u,
       name: 'tablet',
-      testIgnore: iphoneTestPattern,
+      testIgnore: IPHONE_TEST_PATTERN,
       use: {
         deviceScaleFactor: 1,
         hasTouch: true,
@@ -67,12 +67,12 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: `npm run preview -- --ignore-lock --port ${String(PREVIEW_PORT_NUMBER)}`,
+      command: `pnpm run preview --ignore-lock --port ${String(PREVIEW_PORT_NUMBER)}`,
       port: PREVIEW_PORT_NUMBER,
       reuseExistingServer: !isContinuousIntegration,
     },
     {
-      command: `npm run build -- --outDir ${PIXEL_PREVIEW_FOLDER} && npm run preview -- --ignore-lock --outDir ${PIXEL_PREVIEW_FOLDER} --port ${String(PIXEL_PREVIEW_PORT_NUMBER)}`,
+      command: `pnpm run build --outDir ${PIXEL_PREVIEW_FOLDER} && pnpm run preview --ignore-lock --outDir ${PIXEL_PREVIEW_FOLDER} --port ${String(PIXEL_PREVIEW_PORT_NUMBER)}`,
       env: {
         META_PIXEL_ENABLED: 'on',
         META_PIXEL_ID: PIXEL_TEST_IDENTIFIER,

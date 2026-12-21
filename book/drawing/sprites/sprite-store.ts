@@ -1,11 +1,13 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Sprite, SpriteName } from '#drawing/sprites/sprite';
+import type { Sprite, SpriteBounds, SpriteName } from '#drawing/sprites/sprite';
 import { bookPaths } from '#drawing/book-paths';
 import { pageSpriteSources } from '#drawing/sprites/page-sprite-sources';
 import { buildPageSprite } from '#drawing/sprites/page-sprites';
 import { sheetPoses } from '#drawing/sprites/sheet-poses';
 import { buildSheetSprite } from '#drawing/sprites/sheet-sprites';
+import { BrokenSpriteError } from '#source/errors/broken-sprite-error';
+import { jsonValue, numberAt, textAt } from '#source/json-values';
 
 const SHEET_FOLDER = 'sheet';
 export const spriteNames = [
@@ -33,7 +35,25 @@ export async function ensureSprites(
 }
 
 export function loadSprite(name: SpriteName, folder = bookPaths.sprites): Sprite {
-  return JSON.parse(readFileSync(spriteFile(folder, name), 'utf8')) as Sprite;
+  const saved = jsonValue(readFileSync(spriteFile(folder, name), 'utf8'));
+  const bounds = {
+    height: numberAt(saved, ['bounds', 'height']),
+    left: numberAt(saved, ['bounds', 'left']),
+    top: numberAt(saved, ['bounds', 'top']),
+    width: numberAt(saved, ['bounds', 'width']),
+  };
+  const color = textAt(saved, ['color']);
+  const line = textAt(saved, ['line']);
+  if (color == null || line == null || !hasEveryNumber(bounds)) {
+    throw new BrokenSpriteError(name);
+  }
+  return { bounds, color, line };
+}
+
+function hasEveryNumber(
+  bounds: Readonly<Record<keyof SpriteBounds, number | null>>,
+): bounds is SpriteBounds {
+  return Object.values(bounds).every((value) => value != null);
 }
 
 function createSprite(name: SpriteName): Promise<Sprite> {
@@ -43,7 +63,7 @@ function createSprite(name: SpriteName): Promise<Sprite> {
   }
   const pose = sheetPoses.find((candidate) => candidate.name === name);
   if (pose == null) {
-    throw new RangeError(`No source for the sprite ${name}`);
+    throw new RangeError(`The sprite ${name} has no source.`);
   }
   return buildSheetSprite(join(bookPaths.originals, SHEET_FOLDER), pose);
 }

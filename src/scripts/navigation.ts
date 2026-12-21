@@ -3,9 +3,9 @@ import { requiredElement } from '#scripts/elements';
 const ACTIVE_SECTION_OFFSET_IN_PIXELS = 96;
 const BOTTOM_TOLERANCE_IN_PIXELS = 4;
 const HASH_SCROLL_DELAY_IN_MILLISECONDS = 50;
-const logoLink = requiredElement<HTMLAnchorElement>('[data-part="logo"]');
-const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
-const navigationBar = requiredElement<HTMLElement>('[data-part="navigation-bar"]');
+const logoLink = requiredElement('[data-part="logo"]', HTMLAnchorElement);
+const scroller = requiredElement('[data-part="scroll-root"]', HTMLElement);
+const navigationBar = requiredElement('[data-part="navigation-bar"]', HTMLElement);
 const mobileLinks = [
   ...document.querySelectorAll<HTMLAnchorElement>('[data-part="mobile-menu-link"]'),
 ];
@@ -16,7 +16,11 @@ const sectionIds = navigationLinks.map((link) => link.dataset.section ?? '');
 const timers: NavigationTimers = {};
 
 function isPlainClick(event: MouseEvent): boolean {
-  return event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+  return event.button === 0 && !hasModifierKey(event);
+}
+
+function hasModifierKey(event: MouseEvent): boolean {
+  return event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
 }
 
 function returnToTop(event: MouseEvent): void {
@@ -44,23 +48,27 @@ function scrollToHash(): void {
   }, HASH_SCROLL_DELAY_IN_MILLISECONDS);
 }
 
-function updateActiveSection(): void {
-  const line = scroller.getBoundingClientRect().top + ACTIVE_SECTION_OFFSET_IN_PIXELS;
+function currentSectionId(): string | null {
   const isAtBottom =
     scroller.scrollTop + scroller.clientHeight >=
     scroller.scrollHeight - BOTTOM_TOLERANCE_IN_PIXELS;
-  let current: string | null = null;
   if (isAtBottom) {
-    current = sectionIds.at(-1) ?? null;
-  } else {
-    for (const id of sectionIds) {
-      const section = document.querySelector(`#${CSS.escape(id)}`);
-      if (section == null || section.getBoundingClientRect().top > line) {
-        continue;
-      }
-      current = id;
-    }
+    return sectionIds.at(-1) ?? null;
   }
+  const line = scroller.getBoundingClientRect().top + ACTIVE_SECTION_OFFSET_IN_PIXELS;
+  let current: string | null = null;
+  for (const id of sectionIds) {
+    const section = document.querySelector(`#${CSS.escape(id)}`);
+    if (section == null || section.getBoundingClientRect().top > line) {
+      continue;
+    }
+    current = id;
+  }
+  return current;
+}
+
+function updateActiveSection(): void {
+  const current = currentSectionId();
   let activeLink: HTMLAnchorElement | null = null;
   for (const link of navigationLinks) {
     if (link.dataset.section === current) {

@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest';
+import { assert, expect, test } from 'vitest';
 import { labelComponents } from '#build/connected-components';
 import { placeLabel } from '#build/label-placement';
 
@@ -15,9 +15,7 @@ function placedLabel(rows: ReadonlyArray<string>): ReturnType<typeof placeLabel>
   const foreground = Uint8Array.from(rows.join(''), (character) => (character === '#' ? 1 : 0));
   const { components, labels } = labelComponents(foreground, width, rows.length);
   const [component] = components;
-  if (component == null) {
-    throw new Error('The test grid has no region');
-  }
+  assert.isDefined(component);
   return placeLabel(labels, size, component);
 }
 

@@ -3,64 +3,7 @@ export function labelComponents(
   width: number,
   height: number,
 ): ComponentLabeling {
-  const labels = new Int32Array(width * height);
-  const components: ComponentStatistics[] = [];
-  const stack = new Int32Array(width * height);
-  for (let start = 0; start < labels.length; start += 1) {
-    if (foreground[start] === 0 || labels[start] !== 0) {
-      continue;
-    }
-    components.push(
-      fillComponent(
-        { foreground, labels, size: { height, width }, stack },
-        start,
-        components.length + 1,
-      ),
-    );
-  }
-  return { components, labels };
-}
-
-function fillComponent(
-  { foreground, labels, size, stack }: FloodFill,
-  start: number,
-  label: number,
-): ComponentStatistics {
-  const statistics = {
-    area: 0,
-    bottomRow: 0,
-    label,
-    leftColumn: size.width,
-    rightColumn: 0,
-    topRow: size.height,
-  };
-  labels[start] = label;
-  stack[0] = start;
-  let stackLength = 1;
-  while (stackLength > 0) {
-    stackLength -= 1;
-    const pixel = stack[stackLength] ?? 0;
-    const row = Math.trunc(pixel / size.width);
-    const column = pixel - row * size.width;
-    includePixel(statistics, column, row);
-    for (const neighbor of neighborPixels(pixel, column, row, size)) {
-      if (foreground[neighbor] === 0 || labels[neighbor] !== 0) {
-        continue;
-      }
-      labels[neighbor] = label;
-      stack[stackLength] = neighbor;
-      stackLength += 1;
-    }
-  }
-  return statistics;
-}
-
-function includePixel(statistics: ComponentStatistics, column: number, row: number): void {
-  statistics.area += 1;
-  statistics.bottomRow = Math.max(statistics.bottomRow, row);
-  statistics.leftColumn = Math.min(statistics.leftColumn, column);
-  statistics.rightColumn = Math.max(statistics.rightColumn, column);
-  statistics.topRow = Math.min(statistics.topRow, row);
+  return new ComponentLabeler(foreground, { height, width }).labeling();
 }
 
 function neighborPixels(
@@ -85,6 +28,64 @@ function neighborPixels(
   return neighbors;
 }
 
+class ComponentLabeler {
+  readonly #foreground: Uint8Array;
+  readonly #labels: Int32Array;
+  readonly #size: GridSize;
+  readonly #stack: Int32Array;
+
+  constructor(foreground: Uint8Array, size: GridSize) {
+    this.#foreground = foreground;
+    this.#labels = new Int32Array(size.width * size.height);
+    this.#size = size;
+    this.#stack = new Int32Array(size.width * size.height);
+  }
+
+  labeling(): ComponentLabeling {
+    const components: ComponentStatistics[] = [];
+    for (let start = 0; start < this.#labels.length; start += 1) {
+      if (!this.#isOpen(start)) {
+        continue;
+      }
+      components.push(this.#fill(start, components.length + 1));
+    }
+    return { components, labels: this.#labels };
+  }
+
+  #fill(start: number, label: number): ComponentStatistics {
+    const { height, width } = this.#size;
+    const box = { bottomRow: 0, leftColumn: width, rightColumn: 0, topRow: height };
+    let area = 0;
+    this.#labels[start] = label;
+    this.#stack[0] = start;
+    let stackLength = 1;
+    while (stackLength > 0) {
+      stackLength -= 1;
+      const pixel = this.#stack[stackLength] ?? 0;
+      const row = Math.trunc(pixel / width);
+      const column = pixel - row * width;
+      area += 1;
+      box.bottomRow = Math.max(box.bottomRow, row);
+      box.leftColumn = Math.min(box.leftColumn, column);
+      box.rightColumn = Math.max(box.rightColumn, column);
+      box.topRow = Math.min(box.topRow, row);
+      for (const neighbor of neighborPixels(pixel, column, row, this.#size)) {
+        if (!this.#isOpen(neighbor)) {
+          continue;
+        }
+        this.#labels[neighbor] = label;
+        this.#stack[stackLength] = neighbor;
+        stackLength += 1;
+      }
+    }
+    return { area, label, ...box };
+  }
+
+  #isOpen(pixel: number): boolean {
+    return this.#foreground[pixel] !== 0 && this.#labels[pixel] === 0;
+  }
+}
+
 type ComponentLabeling = { components: ReadonlyArray<ComponentStatistics>; labels: Int32Array };
 
 export type ComponentStatistics = {
@@ -95,7 +96,5 @@ export type ComponentStatistics = {
   rightColumn: number;
   topRow: number;
 };
-
-type FloodFill = { foreground: Uint8Array; labels: Int32Array; size: GridSize; stack: Int32Array };
 
 export type GridSize = { height: number; width: number };

@@ -3,6 +3,7 @@ import type { RegionLabel } from '#build/label-placement';
 import type { CodeValue } from '#build/typescript-text';
 import { CodeReference, formatTypeScriptValue } from '#build/typescript-text';
 import { ColorName } from '#source/color-name';
+import { MissingColorNameError } from '#source/errors/missing-color-name-error';
 
 const LABEL_FRACTION_DIGIT_COUNT = 1;
 const colorNameMembers = new Map(
@@ -33,7 +34,7 @@ export function gameDataModule({ palette, regions, size }: DrawingAnalysis): str
 function colorNameMember(name: ColorName): string {
   const member = colorNameMembers.get(name);
   if (member == null) {
-    throw new Error(`Missing color name member for ${name}`);
+    throw new MissingColorNameError(name);
   }
   return member;
 }

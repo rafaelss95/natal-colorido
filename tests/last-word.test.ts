@@ -2,9 +2,9 @@ import { expect, test } from 'vitest';
 import { splitLastWord } from '#source/last-word';
 
 test('the last word is split from the text before it, which keeps its trailing space', () => {
-  expect(splitLastWord('O que as crianças vão pintar')).toEqual({
-    lastWord: 'pintar',
-    leadingText: 'O que as crianças vão ',
+  expect(splitLastWord('What the kids will paint')).toEqual({
+    lastWord: 'paint',
+    leadingText: 'What the kids will ',
   });
 });
 

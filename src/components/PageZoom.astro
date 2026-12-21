@@ -7,8 +7,8 @@ import PreviewModeSwitch from '#components/PreviewModeSwitch.astro';
 import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
 import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
 import { copy, zoomPageLabel } from '#source/copy';
-import { DialogSize } from '#source/dialog-size';
-import { PageShape } from '#source/page-shape';
+import { DialogSize } from '#source/props/dialog-size';
+import { PageShape } from '#source/props/page-shape';
 
 type Props = {
   color?: ImageMetadata | null;
@@ -92,6 +92,7 @@ const titleId = `${dialogId}-title`;
 </script>
 <style>
   .page-zoom {
+    --focus-ring-offset: -0.25rem;
     cursor: zoom-in;
     inset: 0;
     position: absolute;

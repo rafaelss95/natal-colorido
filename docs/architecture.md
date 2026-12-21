@@ -6,8 +6,8 @@ The site is an Astro app that builds static pages, served by Cloudflare Workers 
 
 - `book` holds the book sources and the routines that draw the scenes and build the PDFs
 - `public` holds the files served as they are, such as the game preview video, the numbered PDF, and the security headers
-- `scripts` holds the commands behind `npm run`, such as the checks and the video recording
-- `source` holds the TypeScript that the site, the book, and the checks share, such as the visitor copy, the book facts, and the worker. The project checks live in `source/checks`
+- `scripts` holds the commands behind `pnpm run` that the toolkit does not cover, such as the check of the checkout price and the video recording
+- `source` holds the TypeScript that the site, the book, and the tests share, such as the visitor copy, the book facts, and the worker. `source/errors` holds one error class for each failure, and `source/props` holds the enums that name the choices of the components
 - `src/assets` holds the photos, with the address of the site in a corner of each photo of children, the pages, the samples, the video poster, and the game drawings
 - `src/components` holds the pieces that more than one page or section uses
 - `src/layouts` holds the page shells
@@ -16,7 +16,7 @@ The site is an Astro app that builds static pages, served by Cloudflare Workers 
 - `src/scripts` holds the browser scripts
 - `src/sections` holds the sections of the store page. A part that only one section uses lives in a folder named after that section, such as `src/sections/hero`
 - `src/styles` holds the global styles
-- `tests` holds the Vitest tests, and `tests/browser` holds the Playwright tests
+- `tests` holds the Vitest tests, `tests/browser` holds the Playwright tests, and `tests/screenshots` holds the pictures that `toolkit screenshots` compares
 
 ## Layouts
 
@@ -27,15 +27,16 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 ## Shared components
 
-- `Button.astro` for every button, and for a link that looks like one, in three tones. It takes the icon component in its `icon` prop, picks the icon size, and ends the icon on the line where the text sits
+- `Button.astro` for every button, and for a link that looks like one, in a tone for each role. It takes the icon component in its `icon` prop, picks the icon size, and ends the icon on the line where the text sits
 - `BuyButton.astro` for the checkout button
 - `CloseButton.astro` for the close button of a dialog, an `IconButton` with the close look
+- `DashedCardButton.astro` for the dashed card at the end of the drawing list that offers the drawings of the other level
 - `Dialog.astro` for the dialog shell
 - `DrawingCard.astro` for a drawing with its caption, on the store and in the game
 - `EbookCover.astro` for the cover drawn on the hero. The offer gallery shows the real cover, captured from the book with its other pages
 - `FooterLink.astro` for a link or a button in the footer, dashed for the links that only a build outside production shows
 - `HoverIcon.astro` for the icon beside a text in a list or a link, which tilts while its row is hovered. The parent sets its color in `--hover-icon-color`
-- `IconButton.astro` for a button or a link that shows only an icon, with a tooltip that names it. Its variant picks the look, and the three plain ones, which the game toolbar uses, take their size from `--toolbar-button-height` and `--toolbar-button-width`. An icon in its `toggled` slot replaces the first one while the button carries `data-toggled`, as the pause of the video does
+- `IconButton.astro` for a button or a link that shows only an icon, with a tooltip that names it. Its variant picks the look, and the plain ones, which the game toolbar uses, take their size from `--toolbar-button-height` and `--toolbar-button-width`. An icon in its `toggled` slot replaces the first one while the button carries `data-toggled`, as the pause of the video does
 - `LoopVideo.astro` for a silent video that loops while it is on screen, with its pause button and captions
 - `PageScrollIndicator.astro` for the scroll indicator of touch screens
 - `PaperCard.astro` for the paper surface under a drawing and under the book viewer, full bleed in both, so the drawing and the book reach the top and the sides of the card
@@ -44,15 +45,17 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 - `SegmentedControl.astro` for a choice between modes, tabs, or filters
 - `Footer.astro` and `Header.astro` for the footer and the header of both pages, with `StoreNavigation.astro` for the store links, theme toggle, buy button and phone menu inside the header, and `MobileBar.astro` for the buy bar on phones
 - `SkipLink.astro` for the link that jumps to the main content of both pages
+- `SwatchButton.astro` for a color of the game, painted from `--swatch-color`. Its variant picks the eraser, a color to paint freely, or a numbered color, which carries its number
 - `SpeechBubble.astro` for what a character says, with the tail that comes out of the mouth. The parent places the tail in `--speech-mouth-top`, `--speech-tail-height`, and `--speech-tail-length`
 - `TextLink.astro` for an underlined link in a text, with an optional icon
+- `ThumbButton.astro` for a page of the book viewer that the offer shows, pressed while its page is the one on show
 
 ## Hero parts
 
 `Hero.astro` holds the title and the copy. The rest lives in `src/sections/hero`:
 
 - `DeviceFrame.astro` for the tablet frame around the game still, in the `--device-frame` color of each theme
-- `HeroBuy.astro` for the price, the two buttons, and the payment line
+- `HeroBuy.astro` for the price, the buttons, and the payment line
 - `HeroPrice.astro` for the price, the price per page, and the note under them
 - `PhonePicture.astro` for the book and the game in the phone copy. They load first on a phone, and a wider screen, which shows the showcase variant, does not download them
 - `ProductPair.astro` for the book and the game side by side with a plus between them. The compact variant sits in the phone copy, and the showcase variant fills the hero art from the tablet up, with the captions that line up with the buttons
@@ -66,7 +69,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 `FinalCallToAction.astro` holds the dark card, the copy, the price, the buy button, and the printed photo on the fridge. The rest lives in `src/sections/final-call-to-action`:
 
-- `FinalFlow.astro` for the three steps from buying to painting
+- `FinalFlow.astro` for the steps from buying to painting
 - `FinalShare.astro` for the WhatsApp and copy link buttons, with the share script
 - `FinalStars.astro` for the stars and the glow behind the card
 
@@ -93,7 +96,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 ## Offer parts
 
-`Offer.astro` holds the heading and the two columns. The rest lives in `src/sections/offer`:
+`Offer.astro` holds the heading and the columns. The rest lives in `src/sections/offer`:
 
 - `OfferGallery.astro` for the book pages with their thumbnails, and the gallery script
 - `OfferIncluded.astro` for what the book includes, with a tag on each item
@@ -153,7 +156,7 @@ The colors take as many columns as the drawing's own colors need, and the free c
 `src/styles` holds one concern per file.
 
 - `animations.css` holds the shared reveal, fade, and hover animations
-- `breakpoints.css` names the breakpoints, `--touch-screen` for a screen driven by touch, and the two layouts of the drawing screen: `--card-layout` for wide screens in landscape and `--stacked-layout` for every other screen. The override check knows these two never overlap
+- `breakpoints.css` names the breakpoints, `--touch-screen` for a screen driven by touch, and the layouts of the drawing screen: `--card-layout` for wide screens in landscape and `--stacked-layout` for every other screen. The override check knows these layouts never overlap
 - `layout.css` holds the container, the section spacing, and `.page-scroller`, the scrolling area of both pages, whose scrollbar stops above the footer
 - `media.css` sizes page art
 - `reset.css` sets element defaults

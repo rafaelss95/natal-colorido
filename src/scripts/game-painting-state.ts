@@ -1,4 +1,5 @@
 import type { RegionIndex } from '#scripts/game-canvas';
+import type { PaintingClock } from '#scripts/painting-clock';
 import type { DrawingData } from '#source/drawing-data';
 import { PaintMode } from '#source/paint-progress';
 
@@ -12,16 +13,14 @@ export const paintingState: PaintingState = {
 
 export type ActiveDrawing = {
   animating: Set<number>;
+  clock: PaintingClock;
   data: DrawingData;
   freeColors: Map<number, number>;
-  hasSolution: boolean;
   id: string;
   image: ImageData;
   numberColors: Map<number, number>;
   regions: RegionIndex;
   shownNumbers: ReadonlyMap<number, number>;
-  since: number;
-  spentInMilliseconds: number;
 };
 
 type PaintingState = {

@@ -2,10 +2,11 @@
 import CompareAtPrice from '#components/CompareAtPrice.astro';
 import PhaseContent from '#components/PhaseContent.astro';
 import PhaseText from '#components/PhaseText.astro';
+import { DECEMBER_MONTH_NUMBER } from '#source/christmas-clock';
 import { priceDeadline } from '#source/copy';
 import { OFFER_LAST_DAY_NUMBER, offerPhases } from '#source/offer-calendar';
 import { phaseTexts } from '#source/price-texts';
-import { PriceVariant } from '#source/price-variant';
+import { PriceVariant } from '#source/props/price-variant';
 
 type Props = { shouldShowDeadline?: boolean; variant: PriceVariant };
 
@@ -26,7 +27,7 @@ const variantClasses = {
   {shouldShowDeadline && (
     <PhaseContent phases={offerPhases}>
       <span class="price-deal-deadline">
-        {priceDeadline(OFFER_LAST_DAY_NUMBER)}
+        {priceDeadline(OFFER_LAST_DAY_NUMBER, DECEMBER_MONTH_NUMBER)}
       </span>
     </PhaseContent>
   )}

@@ -5,13 +5,13 @@ export const CHECKOUT_CLICKED_EVENT_NAME = 'checkout_clicked';
 const CAPTURE_PATH = '/e/?compression=base64';
 const attributionParameterNames = ['utm_campaign', 'utm_content'] as const;
 const keptPropertyNames = new Set<string>([
-  'cta_location',
+  'checkout_location',
   'distinct_id',
   'token',
   'utm_campaign',
   'utm_content',
 ]);
-const privatePropertyPattern =
+const PRIVATE_PROPERTY_PATTERN =
   /braid|cid|clid|clkid|epik|fat_id|fbc|fbp|igshid|_kx|referr|set|url|utm/iu;
 
 export function checkoutClickProperties(
@@ -19,7 +19,7 @@ export function checkoutClickProperties(
   location: string,
 ): CheckoutClickProperties {
   const parameters = new URL(checkoutAddress).searchParams;
-  const properties: Record<string, string> = { cta_location: location };
+  const properties: Record<string, string> = { checkout_location: location };
   for (const name of attributionParameterNames) {
     const value = parameters.get(name)?.trim() ?? '';
     if (value.length === 0) {
@@ -51,13 +51,9 @@ export function withoutPrivateCheckoutDetails(event: CaptureResult): CaptureResu
   if (event.event !== CHECKOUT_CLICKED_EVENT_NAME) {
     return event;
   }
-  const properties: Properties = {};
-  for (const [name, value] of Object.entries(event.properties)) {
-    if (!isKeptProperty(name)) {
-      continue;
-    }
-    properties[name] = value;
-  }
+  const properties: Properties = Object.fromEntries(
+    Object.entries(event.properties).filter(([name]) => isKeptProperty(name)),
+  );
   const safeEvent: CaptureResult = { event: event.event, properties, uuid: event.uuid };
   if (event.timestamp != null) {
     safeEvent.timestamp = event.timestamp;
@@ -77,7 +73,7 @@ function isKeptProperty(name: string): boolean {
   if (keptPropertyNames.has(name)) {
     return true;
   }
-  return name.startsWith('$') && !privatePropertyPattern.test(name);
+  return name.startsWith('$') && !PRIVATE_PROPERTY_PATTERN.test(name);
 }
 
 export type CheckoutClickBeacon = { address: string; body: string };

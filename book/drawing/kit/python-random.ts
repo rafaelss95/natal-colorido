@@ -32,7 +32,7 @@ export class PythonRandom {
 
   choice<T>(items: ReadonlyArray<T>): T {
     if (items.length === 0) {
-      throw new RangeError('A choice needs at least one item');
+      throw new RangeError('A choice needs at least one item.');
     }
     return itemAt(items, this.#below(items.length));
   }

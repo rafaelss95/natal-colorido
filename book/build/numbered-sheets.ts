@@ -5,35 +5,28 @@ import { artUrl, colorVariant, solvedUrl, thumbnailUrl } from '#build/book-asset
 import { pagedGrid, pageFooterHtml } from '#build/book-sheets';
 import { escapeHtml } from '#build/html-text';
 import { logoHtml } from '#build/logo';
-import { coverStarsSvg, DRAWING_VIEW_BOX } from '#build/shared-sheets';
+import { bookCoverStars, coverStarsSvg, DRAWING_VIEW_BOX } from '#build/shared-sheets';
 import { siteLineHtml } from '#build/site-invite';
 import { ageRangesInYears } from '#source/age-ranges';
 import { colorNameText } from '#source/color-name';
 import { bookCopy, minimumAgeNote, numberedBookLead, numberedBookStepOrder } from '#source/copy';
 import { shownColorNumbers } from '#source/drawing-data';
+import { MissingAnalysisError } from '#source/errors/missing-analysis-error';
+import { MissingDrawingError } from '#source/errors/missing-drawing-error';
 import { gameDrawings } from '#source/game-drawings';
 import { PrintedSource } from '#source/printed-link';
 
 const FIRST_COLOR_NUMBER = 1;
 const ANSWERS_PAGE_DRAWING_COUNT = 12;
 const LABEL_FONT_SCALE_RATIO = 0.78;
-const coverStars = [
-  { column: 140, radius: 3, row: 44 },
-  { column: 180, radius: 2.4, row: 22 },
-  { column: 160, radius: 3.2, row: 90 },
-  { column: 30, radius: 2.2, row: 120 },
-  { column: 190, radius: 2.6, row: 150 },
-  { column: 14, radius: 3, row: 200 },
-  { column: 100, radius: 2, row: 12 },
-  { column: 120, radius: 1.8, row: 140 },
-] as const;
+const coverStars = [{ column: 140, radius: 3, row: 44 }, ...bookCoverStars] as const;
 const steps = [
   bookCopy.text.numberedBookStepNumbers,
   bookCopy.text.numberedBookStepLegend,
   numberedBookStepOrder(FIRST_COLOR_NUMBER),
   bookCopy.text.numberedBookStepFree,
 ] as const;
-const hexPrefixPattern = /^#/u;
+const HEX_PREFIX_PATTERN = /^#/u;
 
 export function answersSheets(assets: BookAssets): string {
   return pagedGrid(ANSWERS_PAGE_DRAWING_COUNT, (start) => {
@@ -59,7 +52,7 @@ export function legendStyles(analyses: ReadonlyArray<DrawingAnalysis>): string {
   return Array.from(
     colors,
     (color) =>
-      `.legend-dot[data-color="${color.replace(hexPrefixPattern, '')}"] { background: ${color}; }`,
+      `.legend-dot[data-color="${color.replace(HEX_PREFIX_PATTERN, '')}"] { background: ${color}; }`,
   ).join('\n');
 }
 
@@ -96,7 +89,7 @@ export function numberedSampleSheet(
   const [drawing] = gameDrawings;
   const [analysis] = analyses;
   if (drawing == null) {
-    throw new Error('Missing the first drawing');
+    throw new MissingDrawingError('number 1');
   }
   return numberedSheet(assets, drawing, analysis, null);
 }
@@ -108,7 +101,7 @@ function numberedSheet(
   number: number | null,
 ): string {
   if (analysis == null) {
-    throw new Error(`Missing analysis for ${id}`);
+    throw new MissingAnalysisError(id);
   }
   return `<section class="sheet page numbered-page"><div class="legend">${legendHtml(analysis)}</div><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"><svg class="numbers-overlay" viewBox="${DRAWING_VIEW_BOX}" xmlns="http://www.w3.org/2000/svg">${labelsSvg(analysis)}</svg></div>${pageFooterHtml({ level, number, title })}${number == null ? '' : siteLineHtml(PrintedSource.BOOK)}</section>`;
 }
@@ -138,7 +131,7 @@ function legendHtml({ palette, regions }: DrawingAnalysis): string {
       continue;
     }
     items.push(
-      `<div class="legend-item"><div class="legend-dot" data-color="${color.replace(hexPrefixPattern, '')}"><span>${String(shownNumber)}</span></div><p class="legend-name">${escapeHtml(colorNameText(name))}</p></div>`,
+      `<div class="legend-item"><div class="legend-dot" data-color="${color.replace(HEX_PREFIX_PATTERN, '')}"><span>${String(shownNumber)}</span></div><p class="legend-name">${escapeHtml(colorNameText(name))}</p></div>`,
     );
   }
   return items.join('');

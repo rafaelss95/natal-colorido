@@ -1,15 +1,17 @@
 ---
 import { gameFiles } from '#assets/game-files';
+import DashedCardButton from '#components/DashedCardButton.astro';
 import DrawingCard from '#components/DrawingCard.astro';
 import DrawingMeta from '#components/DrawingMeta.astro';
 import LevelStars from '#components/LevelStars.astro';
 import ArrowRightIcon from '#components/icons/ArrowRightIcon.astro';
 import CheckIcon from '#components/icons/CheckIcon.astro';
+import { gameThumbSizing } from '#source/art-image';
 import { copy, gameColorCount } from '#source/copy';
 import { DrawingLevel, gameDrawings } from '#source/game-drawings';
-import { IconSize } from '#source/icons';
+import { IconSize } from '#source/props/icons';
 import { PaperCardElement } from '#source/paper-card-element';
-import { PaperCardSize } from '#source/paper-card-size';
+import { PaperCardSize } from '#source/props/paper-card-size';
 ---
 <ul class="game-drawings-grid" data-part="game-grid" data-sorting>
   <li class="game-drawings-grid-loading" data-part="game-list-loading">
@@ -33,6 +35,7 @@ import { PaperCardSize } from '#source/paper-card-size';
           element={PaperCardElement.BUTTON}
           image={files.thumb}
           imagePart="game-thumb"
+          imageSizing={gameThumbSizing}
           part="game-drawing"
           size={PaperCardSize.COMPACT}
         >
@@ -70,11 +73,7 @@ import { PaperCardSize } from '#source/paper-card-size';
     data-target={DrawingLevel.DETAILED}
     hidden
   >
-    <button
-      class="game-drawings-grid-more-button hover-press"
-      data-part="game-more-button"
-      type="button"
-    >
+    <DashedCardButton part="game-more-button">
       <span class="game-drawings-grid-more-choice game-drawings-grid-more-choice-simple">
         <LevelStars level={DrawingLevel.SIMPLE} size={IconSize.LARGE} />
         {copy.text.gameMoreSimple}
@@ -84,7 +83,7 @@ import { PaperCardSize } from '#source/paper-card-size';
         {copy.text.gameMoreDetailed}
       </span>
       <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
-    </button>
+    </DashedCardButton>
   </li>
 </ul>
 <style>
@@ -183,26 +182,6 @@ import { PaperCardSize } from '#source/paper-card-size';
     @media (prefers-reduced-motion: no-preference) {
       animation: list-loading-pulse var(--duration-1200) var(--ease-standard)
         infinite alternate;
-    }
-  }
-
-  .game-drawings-grid-more-button {
-    align-items: center;
-    border: 0.125rem dashed var(--line);
-    border-radius: var(--radius-20);
-    color: var(--pine-ink);
-    display: flex;
-    flex-direction: column;
-    font-weight: 600;
-    gap: var(--space-6);
-    justify-content: center;
-    padding: var(--space-16);
-    text-align: center;
-  }
-
-  .game-drawings-grid-more-button:hover:not(:active) {
-    @media (hover: hover) {
-      background-color: var(--hover-background);
     }
   }
 

@@ -11,12 +11,11 @@ export function fillPolygon(
   height: number,
   vertices: ReadonlyArray<PixelPoint>,
 ): Mask {
-  const pixels = new Uint8Array(width * height);
-  const mask = { height, pixels, width };
+  const canvas = new MaskCanvas(width, height);
   const edges: PolygonEdge[] = [];
   let previous = itemAt(vertices, vertices.length - 1);
   for (const current of vertices) {
-    drawLine(mask, previous, current);
+    drawLine(canvas, previous, current);
     if (previous.row !== current.row) {
       const isDownward = previous.row < current.row;
       const upper = isDownward ? previous : current;
@@ -32,8 +31,8 @@ export function fillPolygon(
     }
     previous = current;
   }
-  fillEdges(mask, edges);
-  return mask;
+  fillEdges(canvas, edges);
+  return canvas.mask();
 }
 
 function compareEdges(one: PolygonEdge, other: PolygonEdge): number {
@@ -46,7 +45,7 @@ function compareEdges(one: PolygonEdge, other: PolygonEdge): number {
   return one.slope - other.slope;
 }
 
-function drawLine(mask: Mask, from: PixelPoint, to: PixelPoint): void {
+function drawLine(canvas: MaskCanvas, from: PixelPoint, to: PixelPoint): void {
   const isReversed = to.column < from.column;
   const start = isReversed ? to : from;
   const end = isReversed ? from : to;
@@ -61,7 +60,7 @@ function drawLine(mask: Mask, from: PixelPoint, to: PixelPoint): void {
   let column = start.column;
   let row = start.row;
   for (let step = 0; step <= deltaColumn; step += 1) {
-    setPixel(mask, column, row);
+    canvas.set(column, row);
     const isDiagonal = error < 0;
     error += -(deltaRow + deltaRow) + (isDiagonal ? deltaColumn + deltaColumn : 0);
     if (isSteep) {
@@ -74,12 +73,12 @@ function drawLine(mask: Mask, from: PixelPoint, to: PixelPoint): void {
   }
 }
 
-function fillEdges(mask: Mask, edges: PolygonEdge[]): void {
+function fillEdges(canvas: MaskCanvas, edges: ReadonlyArray<PolygonEdge>): void {
   if (edges.length < MINIMUM_EDGE_COUNT) {
     return;
   }
   const sorted = edges.toSorted(compareEdges);
-  const bottom = Math.min(Math.max(...sorted.map((edge) => edge.bottom)), mask.height);
+  const bottom = Math.min(Math.max(...sorted.map((edge) => edge.bottom)), canvas.height);
   let active: PolygonEdge[] = [];
   let nextIndex = 0;
   for (let row = itemAt(sorted, 0).top; row < bottom; row += 1) {
@@ -96,10 +95,10 @@ function fillEdges(mask: Mask, edges: PolygonEdge[]): void {
       const start = Math.max(Math.ceil(Math.min(left.fixedX, right.fixedX) / FIXED_POINT_SCALE), 0);
       const end = Math.min(
         Math.floor(Math.max(left.fixedX, right.fixedX) / FIXED_POINT_SCALE),
-        mask.width - 1,
+        canvas.width - 1,
       );
       for (let column = start; column <= end; column += 1) {
-        setPixel(mask, column, row);
+        canvas.set(column, row);
       }
       left.fixedX += left.slope;
       right.fixedX += right.slope;
@@ -108,11 +107,35 @@ function fillEdges(mask: Mask, edges: PolygonEdge[]): void {
   }
 }
 
-function setPixel(mask: Mask, column: number, row: number): void {
-  if (column < 0 || row < 0 || column >= mask.width || row >= mask.height) {
-    return;
+class MaskCanvas {
+  readonly #height: number;
+  readonly #pixels: Uint8Array;
+  readonly #width: number;
+
+  constructor(width: number, height: number) {
+    this.#height = height;
+    this.#pixels = new Uint8Array(width * height);
+    this.#width = width;
   }
-  mask.pixels[row * mask.width + column] = 1;
+
+  get height(): number {
+    return this.#height;
+  }
+
+  get width(): number {
+    return this.#width;
+  }
+
+  mask(): Mask {
+    return { height: this.#height, pixels: this.#pixels, width: this.#width };
+  }
+
+  set(column: number, row: number): void {
+    if (column < 0 || row < 0 || column >= this.#width || row >= this.#height) {
+      return;
+    }
+    this.#pixels[row * this.#width + column] = 1;
+  }
 }
 
 type PolygonEdge = { bottom: number; fixedX: number; slope: number; top: number };

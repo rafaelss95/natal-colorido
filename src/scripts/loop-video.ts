@@ -1,7 +1,87 @@
 import { requiredElement } from '#scripts/elements';
 
 const reducedMotionQuery = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
-const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
+const scroller = requiredElement('[data-part="scroll-root"]', HTMLElement);
+
+class LoopPlayer {
+  #shouldPlay = !reducedMotionQuery.matches;
+  readonly #toggle: HTMLButtonElement;
+  readonly #video: HTMLVideoElement;
+
+  constructor(video: HTMLVideoElement, toggle: HTMLButtonElement) {
+    this.#toggle = toggle;
+    this.#video = video;
+    const playbackRatio = Number(video.dataset.playbackRatio ?? 1);
+    this.#video.defaultPlaybackRate = playbackRatio;
+    this.#video.playbackRate = playbackRatio;
+  }
+
+  follow(): void {
+    this.#video.addEventListener('click', () => {
+      this.#togglePlayback();
+    });
+    this.#video.addEventListener('pause', () => {
+      this.#showPlaybackState();
+    });
+    this.#video.addEventListener('play', () => {
+      this.#showPlaybackState();
+    });
+    this.#toggle.addEventListener('click', () => {
+      this.#togglePlayback();
+    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        this.#followVisibility(entries);
+      },
+      { root: scroller, threshold: 0.4 },
+    );
+    observer.observe(this.#video);
+  }
+
+  #followVisibility(entries: ReadonlyArray<IntersectionObserverEntry>): void {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) {
+        this.#video.pause();
+        continue;
+      }
+      if (this.#shouldPlay) {
+        void this.#play();
+      }
+    }
+  }
+
+  async #play(): Promise<void> {
+    try {
+      await this.#video.play();
+    } catch (error) {
+      if (isInterruptedByPause(error)) {
+        return;
+      }
+      this.#shouldPlay = false;
+      this.#showPlaybackState();
+    }
+  }
+
+  #showPlaybackState(): void {
+    const isPlaying = !this.#video.paused;
+    const label = isPlaying ? this.#toggle.dataset.pauseLabel : this.#toggle.dataset.playLabel;
+    this.#toggle.toggleAttribute('data-toggled', isPlaying);
+    if (label == null) {
+      return;
+    }
+    this.#toggle.setAttribute('aria-label', label);
+    this.#toggle.dataset.tooltip = label;
+  }
+
+  #togglePlayback(): void {
+    this.#shouldPlay = this.#video.paused;
+    if (this.#shouldPlay) {
+      void this.#play();
+      return;
+    }
+    this.#video.pause();
+  }
+}
 
 for (const loopVideo of document.querySelectorAll<HTMLElement>('[data-part="loop-video"]')) {
   const video = loopVideo.querySelector<HTMLVideoElement>('[data-part="loop-video-media"]');
@@ -9,75 +89,9 @@ for (const loopVideo of document.querySelectorAll<HTMLElement>('[data-part="loop
   if (video == null || toggle == null) {
     continue;
   }
-  followVideo(video, toggle);
-}
-
-function followVideo(video: HTMLVideoElement, toggle: HTMLButtonElement): void {
-  const playback: VideoPlayback = { shouldPlay: !reducedMotionQuery.matches, toggle, video };
-  const playbackRatio = Number(video.dataset.playbackRatio ?? 1);
-  video.defaultPlaybackRate = playbackRatio;
-  video.playbackRate = playbackRatio;
-  video.addEventListener('click', () => {
-    togglePlayback(playback);
-  });
-  video.addEventListener('pause', () => {
-    showPlaybackState(playback);
-  });
-  video.addEventListener('play', () => {
-    showPlaybackState(playback);
-  });
-  toggle.addEventListener('click', () => {
-    togglePlayback(playback);
-  });
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) {
-          video.pause();
-          continue;
-        }
-        if (playback.shouldPlay) {
-          playVideo(playback);
-        }
-      }
-    },
-    { root: scroller, threshold: 0.4 },
-  );
-  observer.observe(video);
+  new LoopPlayer(video, toggle).follow();
 }
 
 function isInterruptedByPause(error: unknown): boolean {
   return error instanceof DOMException && error.name === 'AbortError';
 }
-
-function playVideo(playback: VideoPlayback): void {
-  playback.video.play().catch((error: unknown) => {
-    if (isInterruptedByPause(error)) {
-      return;
-    }
-    playback.shouldPlay = false;
-    showPlaybackState(playback);
-  });
-}
-
-function showPlaybackState({ toggle, video }: VideoPlayback): void {
-  const isPlaying = !video.paused;
-  const label = isPlaying ? toggle.dataset.pauseLabel : toggle.dataset.playLabel;
-  toggle.toggleAttribute('data-toggled', isPlaying);
-  if (label == null) {
-    return;
-  }
-  toggle.setAttribute('aria-label', label);
-  toggle.dataset.tooltip = label;
-}
-
-function togglePlayback(playback: VideoPlayback): void {
-  playback.shouldPlay = playback.video.paused;
-  if (playback.shouldPlay) {
-    playVideo(playback);
-    return;
-  }
-  playback.video.pause();
-}
-
-type VideoPlayback = { shouldPlay: boolean; toggle: HTMLButtonElement; video: HTMLVideoElement };

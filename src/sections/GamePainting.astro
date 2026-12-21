@@ -13,7 +13,7 @@ import {
   SegmentedControlRole,
   SegmentedControlSize,
   SegmentedControlWidth,
-} from '#source/segmented-control';
+} from '#source/props/segmented-control';
 
 const { openTitle = null } = Astro.props;
 
@@ -33,7 +33,7 @@ type Props = { openTitle?: string | null };
     <p class="game-painting-stage-loading" data-part="game-loading">
       {copy.text.gameLoading}
     </p>
-    <div class="game-painting-stage-bar">
+    <div class="game-painting-stage-bar" data-part="game-stage-bar">
       <GameBackButton />
       <div class="game-painting-modes">
         <SegmentedControl

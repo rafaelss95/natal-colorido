@@ -1,4 +1,5 @@
 import { formatFixed } from '#drawing/kit/number-format';
+import { EmptyScallopsError } from '#source/errors/empty-scallops-error';
 
 const HALVING_DIVISOR = 2;
 const HALF_TURN_IN_DEGREES = 180;
@@ -106,7 +107,7 @@ export function roundedPolygon(vertices: ReadonlyArray<Point>, amount: number): 
 export function scallopsAlong(points: ReadonlyArray<Point>, bump: number, isClosed = true): string {
   const [first] = points;
   if (first == null) {
-    return '';
+    throw new EmptyScallopsError();
   }
   const sequence = isClosed ? [...points, first] : points;
   let path = `M${pair(first)}`;

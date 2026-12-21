@@ -15,6 +15,7 @@ import {
   scallopsAlong,
   star,
 } from '#drawing/kit/path';
+import { EmptyScallopsError } from '#source/errors/empty-scallops-error';
 
 const HALF_TURN_IN_DEGREES = 180;
 const CORNER_SHARE = 0.2;
@@ -73,7 +74,7 @@ test('scallopsAlong bulges between points and can stay open', () => {
   const openPath = 'M0.0 0.0A5.1 5.1 0 0 1 10.0 0.0A5.1 5.1 0 0 1 10.0 10.0';
   expect(scallopsAlong(points, SCALLOP_BUMP_IN_PIXELS)).toBe(`${openPath}A7.2 7.2 0 0 1 0.0 0.0Z`);
   expect(scallopsAlong(points, SCALLOP_BUMP_IN_PIXELS, false)).toBe(openPath);
-  expect(scallopsAlong([], SCALLOP_BUMP_IN_PIXELS)).toBe('');
+  expect(() => scallopsAlong([], SCALLOP_BUMP_IN_PIXELS)).toThrow(EmptyScallopsError);
 });
 
 test('lens draws a pointed leaf along its angle', () => {

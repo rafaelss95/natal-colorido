@@ -41,4 +41,8 @@ document.addEventListener('keydown', (event) => {
   }
   press(pressTarget(document.activeElement));
 });
-document.addEventListener('touchstart', () => null, { passive: true });
+document.addEventListener('touchstart', keepPressStates, { passive: true });
+
+function keepPressStates(): void {
+  // Safari on iOS shows :active only on a page that listens to touches.
+}

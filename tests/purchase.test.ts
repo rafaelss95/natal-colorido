@@ -44,7 +44,7 @@ test('only a signed approved purchase for a consenting click sends a conversion 
       message('click', JSON.stringify({ consent: true, oppref: 'original' })),
       environment,
     );
-    const tracking = await click.json();
+    const tracking: unknown = await click.json();
     const order = {
       Commissions: { charge_amount: 1497, currency: 'BRL' },
       Product: { product_id: PRODUCT_ID },
@@ -68,10 +68,10 @@ test('only a signed approved purchase for a consenting click sends a conversion 
     expect(send).not.toHaveBeenCalled();
     await purchase(signed(body), environment);
     await purchase(signed(body), environment);
-    expect(send).toHaveBeenCalledExactlyOnceWith(
-      expect.stringContaining('bzr.openai.com'),
-      expect.objectContaining({ body: expect.stringContaining('"oppref":"original"') }),
-    );
+    expect(send).toHaveBeenCalledOnce();
+    const [[address, request] = []] = send.mock.calls;
+    expect(address).toMatch(/bzr\.openai\.com/u);
+    expect(request?.body).toContain('"oppref":"original"');
   } finally {
     vi.unstubAllGlobals();
   }

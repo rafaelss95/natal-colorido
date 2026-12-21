@@ -4,13 +4,12 @@ test('the lights of each section hang inside the box that cuts them', async ({ p
   await page.goto('/');
   const edges = await page.locator('[data-part="section-edge"]').evaluateAll((elements) =>
     elements.map((element) => {
-      const lights = element.querySelector('svg');
-      if (lights == null) {
-        throw new Error('Missing the lights of the edge');
-      }
       const edgeBox = element.getBoundingClientRect();
-      const lightsBox = lights.getBoundingClientRect();
-      return { above: lightsBox.top - edgeBox.top, below: edgeBox.bottom - lightsBox.bottom };
+      const lightsBox = element.querySelector('svg')?.getBoundingClientRect();
+      return {
+        above: lightsBox == null ? null : lightsBox.top - edgeBox.top,
+        below: lightsBox == null ? null : edgeBox.bottom - lightsBox.bottom,
+      };
     }),
   );
   expect(edges).not.toHaveLength(0);

@@ -1,9 +1,10 @@
 import { requiredElement } from '#scripts/elements';
+import { nextFrames } from '#scripts/promise-outcome';
 
 const PAINTED_TIME_IN_MILLISECONDS = 2600;
 const PAINT_STAGGER_IN_MILLISECONDS = 180;
-const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
-const previewGallery = requiredElement<HTMLElement>('[data-part="preview-gallery"]');
+const scroller = requiredElement('[data-part="scroll-root"]', HTMLElement);
+const previewGallery = requiredElement('[data-part="preview-gallery"]', HTMLElement);
 const mousePointerQuery = globalThis.matchMedia('(hover: hover) and (pointer: fine)');
 const touchQuery = globalThis.matchMedia(
   '(hover: none) and (prefers-reduced-motion: no-preference)',
@@ -32,24 +33,21 @@ function colorImage(card: HTMLElement): HTMLImageElement | null {
   return image;
 }
 
-function afterNextFrame(callback: () => void): void {
-  globalThis.requestAnimationFrame(() => {
-    globalThis.requestAnimationFrame(callback);
-  });
-}
-
 function paintCard(card: HTMLElement, order: number): void {
   globalThis.setTimeout(() => {
-    afterNextFrame(() => {
-      if (previewGallery.dataset.mode !== 'line') {
-        return;
-      }
-      card.toggleAttribute('data-painted', true);
-      globalThis.setTimeout(() => {
-        card.toggleAttribute('data-painted', false);
-      }, PAINTED_TIME_IN_MILLISECONDS);
-    });
+    void flashPaint(card);
   }, order * PAINT_STAGGER_IN_MILLISECONDS);
+}
+
+async function flashPaint(card: HTMLElement): Promise<void> {
+  await nextFrames();
+  if (previewGallery.dataset.mode !== 'line') {
+    return;
+  }
+  card.toggleAttribute('data-painted', true);
+  globalThis.setTimeout(() => {
+    card.toggleAttribute('data-painted', false);
+  }, PAINTED_TIME_IN_MILLISECONDS);
 }
 
 function paintOnce(card: HTMLElement, order: number): void {
@@ -79,13 +77,16 @@ for (const card of previewGallery.querySelectorAll<HTMLElement>('[data-part="sam
       return;
     }
     colorImage(card);
-    afterNextFrame(() => {
-      card.toggleAttribute('data-peeking', card.matches(':hover'));
-    });
+    void peekAfterFrames(card);
   });
   const stopPeeking = (): void => {
     card.toggleAttribute('data-peeking', false);
   };
   card.addEventListener('pointerleave', stopPeeking);
   card.querySelector('[data-part="page-zoom"]')?.addEventListener('click', stopPeeking);
+}
+
+async function peekAfterFrames(card: HTMLElement): Promise<void> {
+  await nextFrames();
+  card.toggleAttribute('data-peeking', card.matches(':hover'));
 }

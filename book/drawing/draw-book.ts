@@ -10,7 +10,7 @@ const unknownNames = [...requestedNames].filter(
   (name) => !bookPages.some((page) => page.name === name),
 );
 if (unknownNames.length > 0) {
-  throw new RangeError(`Unknown pages: ${unknownNames.join(', ')}`);
+  throw new RangeError(`These pages are unknown: ${unknownNames.join(', ')}.`);
 }
 await ensureSprites(pages.flatMap(({ sprites }) => sprites));
 for (const page of pages) {

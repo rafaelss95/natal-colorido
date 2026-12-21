@@ -1,4 +1,5 @@
 import { hasSeenExitOffer, saveExitOfferSeen } from '#scripts/exit-offer-storage';
+import { finishes } from '#scripts/promise-outcome';
 import { onShortcut } from '#scripts/shortcuts';
 import { Shortcut } from '#source/typed-shortcut';
 
@@ -13,12 +14,11 @@ async function loadExitOffer(): Promise<() => void> {
   return showExitOffer;
 }
 
-function previewExitOffer(): void {
-  loadExitOffer()
-    .then((showExitOffer) => {
-      showExitOffer();
-    })
-    .catch(() => null);
+async function previewExitOffer(): Promise<void> {
+  const [loading] = await Promise.allSettled([loadExitOffer()]);
+  if (loading?.status === 'fulfilled') {
+    loading.value();
+  }
 }
 
 document.addEventListener('click', (event) => {
@@ -29,12 +29,14 @@ document.addEventListener('click', (event) => {
     saveExitOfferSeen();
   }
   if (event.target.closest('[data-part="exit-offer-preview"]') != null) {
-    previewExitOffer();
+    void previewExitOffer();
   }
 });
 if (mousePointerQuery.matches && !hasSeenExitOffer()) {
   globalThis.setTimeout(() => {
-    loadExitOffer().catch(() => null);
+    void finishes(loadExitOffer());
   }, EXIT_OFFER_LOAD_DELAY_IN_MILLISECONDS);
 }
-onShortcut(Shortcut.EXIT_OFFER, previewExitOffer);
+onShortcut(Shortcut.EXIT_OFFER, () => {
+  void previewExitOffer();
+});

@@ -8,7 +8,7 @@ const OPAQUE_ALPHA = 255;
 const RGB_CHANNEL_COUNT = 3;
 const RGBA_CHANNEL_COUNT = 4;
 const ALPHA_CHANNEL_INDEX = 3;
-const scene = ['ccccccc', 'ciiiccc', 'ciwicci', 'ciiiccc', 'ciwiccc'] as const;
+const sceneRows = ['ccccccc', 'ciiiccc', 'ciwicci', 'ciiiccc', 'ciwiccc'] as const;
 const sceneColors = new Map([
   ['c', creamBackground],
   ['i', { blue: 28, green: 34, red: 46 }],
@@ -53,10 +53,10 @@ function opaqueRows(image: RasterImage): ReadonlyArray<string> {
 }
 
 function sceneImage(): RasterImage {
-  const [firstRow] = scene;
-  const image = createRasterImage(firstRow.length, scene.length, RGB_CHANNEL_COUNT);
-  for (const [row, text] of scene.entries()) {
-    for (const [column, letter] of [...text].entries()) {
+  const [firstRow] = sceneRows;
+  const image = createRasterImage(firstRow.length, sceneRows.length, RGB_CHANNEL_COUNT);
+  for (const [row, text] of sceneRows.entries()) {
+    for (const [column, letter] of text.split('').entries()) {
       const { blue, green, red } = sceneColors.get(letter) ?? whiteBackground;
       image.pixels.set([red, green, blue], (row * image.width + column) * RGB_CHANNEL_COUNT);
     }

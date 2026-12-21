@@ -17,5 +17,6 @@ src/assets/pages/** -merge linguist-generated
 src/assets/samples/** -merge linguist-generated
 src/assets/videos/game-preview-painted.jpg -merge linguist-generated
 src/assets/videos/game-preview-poster.jpg -merge linguist-generated
-tests/browser/screenshots/** -merge linguist-generated
-tests/browser/screenshots/*/game-*.png filter=git-crypt diff=git-crypt
+tests/screenshots/** -merge linguist-generated
+tests/screenshots/*/*-jogo-*.png filter=git-crypt diff=git-crypt
+toolkit.secret.json filter=git-crypt diff=git-crypt

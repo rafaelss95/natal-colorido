@@ -80,37 +80,7 @@ export function ellipseKernel(size: number): Kernel {
 export function interior(blocked: Mask): Mask {
   const { height, width } = blocked;
   const paddedWidth = width + KERNEL_HALVES;
-  const paddedHeight = height + KERNEL_HALVES;
-  const isOpen = new Uint8Array(paddedWidth * paddedHeight).fill(1);
-  for (let row = 0; row < height; row += 1) {
-    for (let column = 0; column < width; column += 1) {
-      isOpen[(row + 1) * paddedWidth + column + 1] =
-        blocked.pixels[row * width + column] === 0 ? 1 : 0;
-    }
-  }
-  const isOutside = new Uint8Array(isOpen.length);
-  const stack = new Int32Array(isOpen.length);
-  let stackSize = 1;
-  isOutside[0] = 1;
-  while (stackSize > 0) {
-    stackSize -= 1;
-    const position = stack[stackSize] ?? 0;
-    const column = position % paddedWidth;
-    const neighbors = [
-      column > 0 ? position - 1 : -1,
-      column < paddedWidth - 1 ? position + 1 : -1,
-      position - paddedWidth,
-      position + paddedWidth,
-    ];
-    for (const next of neighbors) {
-      if (next < 0 || next >= isOpen.length || isOutside[next] === 1 || isOpen[next] === 0) {
-        continue;
-      }
-      isOutside[next] = 1;
-      stack[stackSize] = next;
-      stackSize += 1;
-    }
-  }
+  const isOutside = outsideCells(paddedOpenCells(blocked), paddedWidth);
   const pixels = new Uint8Array(width * height);
   for (let row = 0; row < height; row += 1) {
     for (let column = 0; column < width; column += 1) {
@@ -122,6 +92,47 @@ export function interior(blocked: Mask): Mask {
 
 export function inverse(mask: Mask): Mask {
   return { height: mask.height, pixels: mask.pixels.map((value) => 1 - value), width: mask.width };
+}
+
+function gridNeighbors(position: number, width: number, length: number): ReadonlyArray<number> {
+  const column = position % width;
+  return [
+    column > 0 ? position - 1 : -1,
+    column < width - 1 ? position + 1 : -1,
+    position - width,
+    position + width,
+  ].filter((next) => next >= 0 && next < length);
+}
+
+function outsideCells(isOpen: Uint8Array, paddedWidth: number): Uint8Array {
+  const isOutside = new Uint8Array(isOpen.length);
+  const stack = new Int32Array(isOpen.length);
+  let stackSize = 1;
+  isOutside[0] = 1;
+  while (stackSize > 0) {
+    stackSize -= 1;
+    const position = stack[stackSize] ?? 0;
+    for (const next of gridNeighbors(position, paddedWidth, isOpen.length)) {
+      if (isOutside[next] === 1 || isOpen[next] === 0) {
+        continue;
+      }
+      isOutside[next] = 1;
+      stack[stackSize] = next;
+      stackSize += 1;
+    }
+  }
+  return isOutside;
+}
+
+function paddedOpenCells({ height, pixels, width }: Mask): Uint8Array {
+  const paddedWidth = width + KERNEL_HALVES;
+  const isOpen = new Uint8Array(paddedWidth * (height + KERNEL_HALVES)).fill(1);
+  for (let row = 0; row < height; row += 1) {
+    for (let column = 0; column < width; column += 1) {
+      isOpen[(row + 1) * paddedWidth + column + 1] = pixels[row * width + column] === 0 ? 1 : 0;
+    }
+  }
+  return isOpen;
 }
 
 function horizontalSpread(mask: Mask, reach: number): Uint8Array {

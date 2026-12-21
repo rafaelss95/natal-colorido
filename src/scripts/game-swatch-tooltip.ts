@@ -3,8 +3,8 @@ import { isOverLightBackdrop } from '#scripts/tooltip-backdrop';
 
 const HALF_RATIO = 0.5;
 const TOOLTIP_GAP_IN_PIXELS = 8;
-const palette = requiredElement<HTMLElement>('[data-part="game-palette"]');
-const tooltip = requiredElement<HTMLElement>('[data-part="game-swatch-tooltip"]');
+const palette = requiredElement('[data-part="game-palette"]', HTMLElement);
+const tooltip = requiredElement('[data-part="game-swatch-tooltip"]', HTMLElement);
 const TARGET_SELECTOR = '[data-part="game-free-swatch"], [data-part="game-swatch"]';
 
 function hideTooltip(): void {

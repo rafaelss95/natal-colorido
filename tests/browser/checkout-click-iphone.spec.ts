@@ -5,18 +5,14 @@ import {
   iphoneContext,
   openInNewTabBeforePostHog,
   openStore,
-  openStoreBeforePostHog,
   tapBeforePostHog,
+  tapThroughToCheckout,
 } from '#tests/browser/checkout-click-steps';
 
 test('on an iPhone, a tap before PostHog starts sends one beacon to PostHog and opens the checkout', async ({
   page,
 }) => {
-  const visit = await openStoreBeforePostHog(page);
-  await heroBuyLink(page).tap();
-  await page.waitForURL((url) => url.hostname === checkoutHost);
-  await expect.poll(() => visit.postHogRequests.length).toBe(1);
-  const [request] = visit.postHogRequests;
+  const request = await tapThroughToCheckout(page);
   expect(request?.resourceType()).toBe('beacon');
   expect(new URL(request?.url() ?? '').pathname).toBe('/e/');
   expect(new URL(page.url()).searchParams.get('utm_content')).toBe('video-ceia');

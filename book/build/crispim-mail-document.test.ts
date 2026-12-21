@@ -13,7 +13,7 @@ import { bookCopy } from '#source/copy';
 const COVER_CARD_COUNT = 3;
 const FIRST_NUMBERED_PAGE_NUMBER = 3;
 const KIT_PAGE_COUNT = 12;
-const coverEndPattern = /(?<=<\/section>)(?=<section class="sheet text-sheet">)/u;
+const COVER_END_PATTERN = /(?<=<\/section>)(?=<section class="sheet text-sheet">)/u;
 const assets = {
   artFolder: '/book/art',
   colorPoseFolder: '/work/poses',
@@ -34,7 +34,7 @@ const pageTitles = [
 const WORKSHOP_POSE = 'kneeling-with-gift';
 
 test('prints the cover, the intro and then the numbered pieces, with the gift card last', () => {
-  const [cover = '', html = ''] = crispimMailDocument(assets).split(coverEndPattern);
+  const [cover = '', html = ''] = crispimMailDocument(assets).split(COVER_END_PATTERN);
   const crispimMailNameHtml = escapeHtml(bookCopy.text.crispimMailName);
   expect(cover).toContain(`<title>${crispimMailNameHtml}</title>`);
   expect(cover).toContain('<section class="sheet cover">');

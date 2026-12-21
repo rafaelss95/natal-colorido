@@ -1,13 +1,14 @@
 import { copy } from '#source/copy';
 import { offerLastDayText, PricePhase, pricePhaseOn } from '#source/offer-calendar';
-import { prices } from '#source/prices';
+import { priceInCentsDuring } from '#source/prices';
 
 const CENTS_PER_REAL_COUNT = 100;
 const PRICE_DECIMAL_PLACES_COUNT = 2;
 
 export function productStructuredData({ imageUrl, now, pageUrl }: ProductPage): string {
-  const isOffer = pricePhaseOn(now) !== PricePhase.REGULAR;
-  const priceInCents = isOffer ? prices.offerInCents : prices.regularInCents;
+  const phase = pricePhaseOn(now);
+  const isOffer = phase !== PricePhase.REGULAR;
+  const priceInCents = priceInCentsDuring(phase);
   const product = {
     '@context': 'https://schema.org',
     '@type': 'Product',

@@ -1,5 +1,12 @@
 import { expect, test } from 'vitest';
-import { drawingRoutes, gameDrawings } from '#source/game-drawings';
+import {
+  ALL_LEVELS_FILTER,
+  DrawingLevel,
+  drawingLevelOf,
+  drawingRoutes,
+  gameDrawings,
+  otherDrawingLevel,
+} from '#source/game-drawings';
 
 test('each drawing has a distinct nonempty path segment', () => {
   const slugs = drawingRoutes.map((route) => route.slug);
@@ -7,4 +14,15 @@ test('each drawing has a distinct nonempty path segment', () => {
   for (const slug of slugs) {
     expect(slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/u);
   }
+});
+
+test('drawingLevelOf reads a level and leaves the other filters out', () => {
+  expect(drawingLevelOf(DrawingLevel.SIMPLE)).toBe(DrawingLevel.SIMPLE);
+  expect(drawingLevelOf(ALL_LEVELS_FILTER)).toBeNull();
+  expect(drawingLevelOf()).toBeNull();
+});
+
+test('otherDrawingLevel swaps the level', () => {
+  expect(otherDrawingLevel(DrawingLevel.DETAILED)).toBe(DrawingLevel.SIMPLE);
+  expect(otherDrawingLevel(DrawingLevel.SIMPLE)).toBe(DrawingLevel.DETAILED);
 });

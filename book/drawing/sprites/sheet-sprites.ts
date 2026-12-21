@@ -29,7 +29,7 @@ const GROWTH_KERNEL_SIZE_IN_PIXELS = 5;
 const SILHOUETTE_EPSILON_IN_PIXELS = 1;
 const FILL_EPSILON_IN_PIXELS = 0.8;
 const INK_EPSILON_IN_PIXELS = 0.6;
-const whiteFillPattern = /fill="(?:#ffffff|#fff|white)"/u;
+const WHITE_FILL_PATTERN = /fill="(?:#ffffff|#fff|white)"/u;
 
 export async function buildSheetSprite(sheetFolder: string, pose: SheetPose): Promise<Sprite> {
   const filePath = join(sheetFolder, pose.source);
@@ -70,7 +70,7 @@ export async function buildSheetSprite(sheetFolder: string, pose: SheetPose): Pr
 }
 
 async function inkLayerOf(filePath: string, source: SvgSource, pathOf: PathMaker): Promise<string> {
-  if (!whiteFillPattern.test(source.inner)) {
+  if (!WHITE_FILL_PATTERN.test(source.inner)) {
     return source.inner;
   }
   const inkScale = INK_RENDER_WIDTH_IN_PIXELS / source.viewBox.width;

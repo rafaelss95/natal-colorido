@@ -1,3 +1,4 @@
+import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy, paymentSummary } from '#source/copy';
 import { ebook } from '#source/ebook';
@@ -13,15 +14,7 @@ test('after the cookie choice, a large phone in Safari shows the book, the game,
   page,
 }) => {
   await page.setViewportSize({ height: 771, width: 440 });
-  await page.goto('/');
-  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
-  const hero = page.locator('[data-part="hero"]');
-  await expect(hero.getByRole('img', { name: copy.text.heroBookImageLabel })).toBeInViewport({
-    ratio: 1,
-  });
-  await expect(hero.getByRole('img', { name: copy.text.heroGameImageLabel })).toBeInViewport({
-    ratio: 1,
-  });
+  const hero = await showHeroImages(page);
   await expect(hero.locator('[data-part="hero-price"]')).toBeInViewport({ ratio: 1 });
   await expect(page.locator('[data-part="mobile-bar"]')).toBeInViewport({ ratio: 1 });
 });
@@ -30,15 +23,7 @@ test('after the cookie choice, a regular phone in Safari shows the book, the gam
   page,
 }) => {
   await page.setViewportSize({ height: 693, width: 393 });
-  await page.goto('/');
-  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
-  const hero = page.locator('[data-part="hero"]');
-  await expect(hero.getByRole('img', { name: copy.text.heroBookImageLabel })).toBeInViewport({
-    ratio: 1,
-  });
-  await expect(hero.getByRole('img', { name: copy.text.heroGameImageLabel })).toBeInViewport({
-    ratio: 1,
-  });
+  await showHeroImages(page);
   await expect(page.locator('[data-part="mobile-bar"]')).toBeInViewport({ ratio: 1 });
 });
 
@@ -55,3 +40,13 @@ test('after the cookie choice, a tall phone shows both hero buttons and the paym
   await expect(hero.locator('[data-part="buy-button"]')).toBeInViewport({ ratio: 1 });
   await expect(hero.getByText(paymentSummary(ebook.guaranteeInDays))).toBeInViewport({ ratio: 1 });
 });
+
+async function showHeroImages(page: Page): Promise<Locator> {
+  await page.goto('/');
+  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
+  const hero = page.locator('[data-part="hero"]');
+  for (const name of [copy.text.heroBookImageLabel, copy.text.heroGameImageLabel]) {
+    await expect(hero.getByRole('img', { name })).toBeInViewport({ ratio: 1 });
+  }
+  return hero;
+}

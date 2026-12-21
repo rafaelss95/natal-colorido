@@ -7,6 +7,7 @@ import { slug } from '#source/slug';
 import { screenAccessibilityViolations } from '#tests/browser/accessibility-steps';
 import { ColorScheme } from '#tests/browser/color-scheme';
 import { labelCenters, paintNextPart, paintWholeDrawing } from '#tests/browser/game-steps';
+import { MissingPartError } from '#tests/browser/missing-part-error';
 import { securityViolations } from '#tests/browser/security-steps';
 
 const housePath = GAME_PATH + slug(copy.text.drawingGingerbreadHouse);
@@ -301,7 +302,7 @@ test('the finished picture shows the last painted part in its color', async ({ p
   const doneDialog = page.getByRole('dialog', { name: copy.text.gameDoneTitle });
   await expect(doneDialog).toBeVisible();
   if (last == null) {
-    throw new Error('Expected a painted part');
+    throw new MissingPartError('painted part');
   }
   const { actual, expected } = await readFinishedColors(page, last);
   expect(actual).toEqual(expected);
@@ -318,39 +319,48 @@ test('a finished drawing reopens with the last color selected', async ({ page })
   await expect(swatches.first()).toHaveAttribute('aria-pressed', 'false');
 });
 
-function readFinishedColors(page: Page, part: PaintedLabel): Promise<FinishedColors> {
-  return page.evaluate((pagePart) => {
+async function readFinishedColors(page: Page, part: PaintedLabel): Promise<FinishedColors> {
+  const reading = await page.evaluate((pagePart) => {
     const CENTER_DIVISOR = 2;
     const done = document.querySelector<HTMLCanvasElement>('[data-part="game-done-image"]');
     const paint = document.querySelector<HTMLCanvasElement>('[data-part="game-paint"]');
-    const swatches = [
+    const dot = [
       ...document.querySelectorAll<HTMLElement>(
         '[data-part="game-number-swatches"] [data-part="game-swatch"]',
       ),
-    ];
-    const swatch = swatches.find(
-      (candidate) =>
-        candidate.querySelector('.game-palette-swatch-number')?.textContent ===
-        pagePart.shownNumber,
-    );
-    const dot = swatch?.querySelector<HTMLElement>('.game-palette-swatch-dot');
+    ]
+      .find(
+        (candidate) =>
+          candidate.querySelector('[data-part="swatch-number"]')?.textContent ===
+          pagePart.shownNumber,
+      )
+      ?.querySelector<HTMLElement>('.swatch-button-dot');
     const context = done?.getContext('2d');
-    if (done == null || paint == null || dot == null || context == null) {
-      throw new Error('Missing finished picture data');
+    if (paint == null || dot == null || context == null) {
+      return null;
     }
-    const scale = Math.min(done.width / paint.width, done.height / paint.height);
-    const left = (done.width - paint.width * scale) / CENTER_DIVISOR;
-    const top = (done.height - paint.height * scale) / CENTER_DIVISOR;
+    const { height, width } = context.canvas;
+    const scale = Math.min(width / paint.width, height / paint.height);
+    const left = (width - paint.width * scale) / CENTER_DIVISOR;
+    const top = (height - paint.height * scale) / CENTER_DIVISOR;
     const pixelX = Math.round(left + pagePart.column * scale);
     const pixelY = Math.round(top + pagePart.row * scale);
-    const [red = 0, green = 0, blue = 0] = context.getImageData(pixelX, pixelY, 1, 1).data;
-    const [expectedRed = 0, expectedGreen = 0, expectedBlue = 0] =
-      getComputedStyle(dot).backgroundColor.match(/\d+/gu)?.map(Number) ?? [];
     return {
-      actual: { blue, green, red },
-      expected: { blue: expectedBlue, green: expectedGreen, red: expectedRed },
+      dotColor: getComputedStyle(dot).backgroundColor,
+      pixel: [...context.getImageData(pixelX, pixelY, 1, 1).data],
     };
   }, part);
+  if (reading == null) {
+    throw new MissingPartError('finished picture with its palette');
+  }
+  return {
+    actual: colorChannels(reading.pixel),
+    expected: colorChannels(reading.dotColor.match(/\d+/gu)?.map(Number) ?? []),
+  };
+}
+
+function colorChannels([red = 0, green = 0, blue = 0]: ReadonlyArray<number>): ColorChannels {
+  return { blue, green, red };
 }
 
 type ColorChannels = { blue: number; green: number; red: number };

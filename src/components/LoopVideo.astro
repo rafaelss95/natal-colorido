@@ -6,9 +6,9 @@ import PauseIcon from '#components/icons/PauseIcon.astro';
 import PlayIcon from '#components/icons/PlayIcon.astro';
 import { ART_IMAGE_QUALITY_PERCENT, loopVideoSizing } from '#source/art-image';
 import { copy } from '#source/copy';
-import { IconButtonVariant } from '#source/icon-button-variant';
-import { IconSize } from '#source/icons';
-import { TooltipAlign } from '#source/tooltip-align';
+import { IconButtonVariant } from '#source/props/icon-button-variant';
+import { IconSize } from '#source/props/icons';
+import { TooltipAlign } from '#source/props/tooltip-align';
 
 type Props = {
   captionsPath: string;
@@ -43,7 +43,7 @@ const {
     />
     <video
       aria-label={label}
-      class="hover-zoom loop-video-media"
+      class="loop-video-media"
       data-part="loop-video-media"
       data-playback-ratio={playbackRatio}
       height={height}
@@ -90,7 +90,12 @@ const {
     height: 100%;
     object-fit: cover;
     position: relative;
+    transition: opacity var(--duration-150) var(--ease-standard);
     width: 100%;
+  }
+
+  .loop-video-media:active {
+    opacity: 0.92;
   }
 
   .loop-video-poster {

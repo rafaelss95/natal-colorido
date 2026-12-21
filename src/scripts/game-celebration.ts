@@ -6,17 +6,17 @@ import { gameDoneSummary } from '#source/copy';
 import { DrawingLevel, gameDrawings } from '#source/game-drawings';
 
 const MILLISECONDS_PER_MINUTE_COUNT = 60_000;
-const doneDialog = requiredElement<HTMLDialogElement>('[data-part="game-done"]');
-const doneImage = requiredElement<HTMLCanvasElement>('[data-part="game-done-image"]');
-const doneLevel = requiredElement<HTMLElement>('[data-part="game-done-level"]');
-const doneName = requiredElement<HTMLElement>('[data-part="game-done-name"]');
-const doneSummary = requiredElement<HTMLElement>('[data-part="game-done-summary"]');
-const title = requiredElement<HTMLElement>('[data-part="game-title"]');
+const doneDialog = requiredElement('[data-part="game-done"]', HTMLDialogElement);
+const doneImage = requiredElement('[data-part="game-done-image"]', HTMLCanvasElement);
+const doneLevel = requiredElement('[data-part="game-done-level"]', HTMLElement);
+const doneName = requiredElement('[data-part="game-done-name"]', HTMLElement);
+const doneSummary = requiredElement('[data-part="game-done-summary"]', HTMLElement);
+const title = requiredElement('[data-part="game-title"]', HTMLElement);
 
 export function celebrate(drawing: ActiveDrawing): void {
   const minuteCount = Math.max(
     1,
-    Math.round(drawing.spentInMilliseconds / MILLISECONDS_PER_MINUTE_COUNT),
+    Math.round(drawing.clock.spentInMilliseconds / MILLISECONDS_PER_MINUTE_COUNT),
   );
   doneSummary.textContent = gameDoneSummary(minuteCount);
   doneName.textContent = title.textContent;
@@ -32,7 +32,7 @@ export function closeCelebration(): void {
   doneDialog.close();
 }
 
-requiredElement<HTMLButtonElement>('[data-part="game-done-view"]').addEventListener(
+requiredElement('[data-part="game-done-view"]', HTMLButtonElement).addEventListener(
   'click',
   closeCelebration,
 );

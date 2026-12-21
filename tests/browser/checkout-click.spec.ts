@@ -9,10 +9,11 @@ import {
   heroBuyLink,
   openStore,
   openStoreBeforePostHog,
-  privatePropertyPattern,
-  sessionIdentifierPattern,
+  PRIVATE_PROPERTY_PATTERN,
+  SESSION_IDENTIFIER_PATTERN,
   visitorUserAgent,
   clickWhilePostHogLoads,
+  clickThroughToCheckout,
 } from '#tests/browser/checkout-click-steps';
 import { pixelPreviewAddress } from '#tests/browser/pixel-preview';
 
@@ -34,7 +35,7 @@ const earlyClickPropertyNames = [
   '$timezone',
   '$viewport_height',
   '$viewport_width',
-  'cta_location',
+  'checkout_location',
   'distinct_id',
   'token',
   'utm_campaign',
@@ -47,28 +48,22 @@ test('with consent, a buy click sends checkout_clicked once with the campaign an
   page,
 }) => {
   const visit = await openStore(page, CookieChoice.ACCEPTED);
-  await heroBuyLink(page).click();
-  await page.waitForURL((url) => url.hostname === checkoutHost);
-  await expect.poll(() => checkoutClickCount(visit)).toBe(1);
-  const [properties] = await checkoutClicks(visit);
+  const properties = await clickThroughToCheckout(page, visit);
   expect(properties).toMatchObject({
-    cta_location: CheckoutLocation.HERO,
+    checkout_location: CheckoutLocation.HERO,
     utm_campaign: 'natal',
     utm_content: 'video-ceia',
   });
-  expect(Object.keys(properties ?? {}).filter((name) => privatePropertyPattern.test(name))).toEqual(
-    [],
-  );
+  expect(
+    Object.keys(properties ?? {}).filter((name) => PRIVATE_PROPERTY_PATTERN.test(name)),
+  ).toEqual([]);
 });
 
 test('a click before PostHog starts still sends checkout_clicked once, with the click, the device, and the session', async ({
   page,
 }) => {
   const visit = await openStoreBeforePostHog(page);
-  await heroBuyLink(page).click();
-  await page.waitForURL((url) => url.hostname === checkoutHost);
-  await expect.poll(() => checkoutClickCount(visit)).toBe(1);
-  const [properties] = await checkoutClicks(visit);
+  const properties = await clickThroughToCheckout(page, visit);
   expect(Object.keys(properties ?? {}).toSorted()).toEqual(earlyClickPropertyNames);
   expect(properties).toMatchObject({
     $browser: 'Chrome',
@@ -78,9 +73,9 @@ test('a click before PostHog starts still sends checkout_clicked once, with the 
     $pathname: '/',
     $process_person_profile: false,
     $raw_user_agent: visitorUserAgent,
-    $session_id: expect.stringMatching(sessionIdentifierPattern),
+    $session_id: expect.stringMatching(SESSION_IDENTIFIER_PATTERN),
     $timezone: 'America/Sao_Paulo',
-    cta_location: CheckoutLocation.HERO,
+    checkout_location: CheckoutLocation.HERO,
     distinct_id: expect.any(String),
     token: sessionReplay.projectKey,
     utm_campaign: 'natal',
@@ -93,16 +88,13 @@ test('a click before PostHog starts shares its session, its visitor, and its dev
   page,
 }) => {
   const click = await clickWhilePostHogLoads(page);
-  expect(click).toMatchObject({ $browser: 'Chrome', cta_location: CheckoutLocation.HERO });
+  expect(click).toMatchObject({ $browser: 'Chrome', checkout_location: CheckoutLocation.HERO });
 });
 
 test('with consent and no campaign, the click sends only where it happened', async ({ page }) => {
   const visit = await openStore(page, CookieChoice.ACCEPTED, '');
-  await heroBuyLink(page).click();
-  await page.waitForURL((url) => url.hostname === checkoutHost);
-  await expect.poll(() => checkoutClickCount(visit)).toBe(1);
-  const [properties] = await checkoutClicks(visit);
-  expect(properties).toMatchObject({ cta_location: CheckoutLocation.HERO });
+  const properties = await clickThroughToCheckout(page, visit);
+  expect(properties).toMatchObject({ checkout_location: CheckoutLocation.HERO });
   expect(properties).not.toHaveProperty('utm_campaign');
   expect(properties).not.toHaveProperty('utm_content');
 });

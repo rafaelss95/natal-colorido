@@ -2,11 +2,12 @@ import { requiredElement } from '#scripts/elements';
 import { hideDrawings, scrollDrawingsToTop, showDrawings } from '#scripts/game-drawings';
 import { closePainting, openDrawing, showLoadError } from '#scripts/game-painting';
 import '#scripts/game-swatch-tooltip';
+import { finishes } from '#scripts/promise-outcome';
 import { GAME_PATH, drawingRoutes } from '#source/game-drawings';
 
-const logoLink = requiredElement<HTMLAnchorElement>('[data-part="logo"]');
-const grid = requiredElement<HTMLElement>('[data-part="game-grid"]');
-const shell = requiredElement<HTMLElement>('[data-part="game-shell"]');
+const logoLink = requiredElement('[data-part="logo"]', HTMLAnchorElement);
+const grid = requiredElement('[data-part="game-grid"]', HTMLElement);
+const shell = requiredElement('[data-part="game-shell"]', HTMLElement);
 const { history, location } = globalThis;
 
 function returnToList(): void {
@@ -48,7 +49,7 @@ async function route(): Promise<void> {
 }
 
 function updateRoute(): void {
-  route().catch(() => null);
+  void finishes(route());
 }
 
 grid.addEventListener('click', (event) => {
@@ -70,7 +71,10 @@ logoLink.addEventListener('click', (event) => {
   }
   scrollDrawingsToTop();
 });
-requiredElement('[data-part="game-back"]').addEventListener('click', returnToList);
-requiredElement('[data-part="game-done-next"]').addEventListener('click', returnToList);
+requiredElement('[data-part="game-back"]', HTMLElement).addEventListener('click', returnToList);
+requiredElement('[data-part="game-done-next"]', HTMLElement).addEventListener(
+  'click',
+  returnToList,
+);
 globalThis.addEventListener('popstate', updateRoute);
 await route();

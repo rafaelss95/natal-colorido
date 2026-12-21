@@ -36,11 +36,17 @@ A parameter is `ReadonlyArray<T>` unless the function changes it.
 
 Fuse a chain of array methods into one pass when the intermediate array is thrown away. Use a `for` loop with `push` when the fused callback would be hard to read.
 
-Name things in full. A collection is plural. A number ends in `Count` or `Number`. A name is positive. Invert the condition instead of using a negative name. A boolean starts with `is`, `has`, `can`, or `should`. A comparator takes `(one, other)`, including one declared as its own function.
+Name things in full. A collection is plural. A number ends in `Count` or `Number`. A name is positive. Invert the condition instead of using a negative name. A boolean starts with `can`, `has`, `is`, or `should`. A comparator takes `(one, other)`, including one declared as its own function.
 
-A numeric constant is named for what it measures. A duration names its time unit, such as `IN_MILLISECONDS` or `IN_SECONDS`. A size names its unit, such as `IN_REM`, `IN_PIXELS`, or `IN_PERCENT`. Two concepts that share a value still get two constants.
+A numeric constant is named for what it measures. A duration names its time unit, such as `IN_MILLISECONDS` or `IN_SECONDS`. A size names its unit, such as `IN_PERCENT`, `IN_PIXELS`, or `IN_REM`. Two concepts that share a value still get two constants.
 
 A function returns `null` for an absent value.
+
+A failure has an error class of its own in `source/errors`, one class to a file, named for what went wrong, so a test expects that failure and no other. A script that runs inside the page cannot reach those classes, so it returns `null` and the Node side throws.
+
+A routine that keeps changing its state, such as a flood fill, a video player, or the pixels of the drawing, is a class that owns that state. A function does not change what it receives.
+
+Read JSON through `source/json-values.ts`, which checks each value before the code trusts its type.
 
 ## Markup
 
@@ -73,6 +79,7 @@ Repeated UI has one component, and a page or section uses it instead of styling 
 - A button or a link that shows only an icon is an `IconButton`, so it always has a tooltip and the same hover and press as the others
 - An icon beside a text is a `TextWithIcon`, so the icon always ends on the line of the text. The drawing of such an icon ends 2 units above the bottom of its 24 unit box
 - An image or a drawing that covers its parent carries `fill-parent`
+- A button with a look of its own is a component of `src/components` too, such as `SwatchButton` for a color of the game, `ThumbButton` for a page of the book viewer, and `DashedCardButton` for the card that offers more drawings
 
 A component keeps its own rules in its `<style>` block and imports its own behavior from `src/scripts` in a `<script>` block. Each script handles one feature. An element made at runtime is cloned from a `<template>` in the component, so the scoped styles reach it.
 
@@ -86,7 +93,7 @@ A global class never sets a property that a component sets on the same element. 
 
 A color or another value that changes with the theme, such as the icon the theme toggle shows, is a token with its light value on `.store[data-theme="light"]` and its dark value on `.store[data-theme="dark"]` in `theme.css`. A token that is the same in both themes sits on `.store`. Components use the token and do not add a dark theme rule.
 
-Name a token by its role or by the color it holds, as in `--background`, `--text-soft`, or `--pine-ink`. Do not prefix tokens with the project name. Delete a token nothing reads.
+Name a token by its role or by the color it holds, as in `--background`, `--pine-ink`, or `--text-soft`. Do not prefix tokens with the project name. Delete a token nothing reads.
 
 Where the space changes between siblings, group them in a wrapper with its own `gap`. An optical nudge uses `translate` or padding, and an overlap uses relative positioning.
 
@@ -96,7 +103,7 @@ A radius token is named by its size in pixels, from `--radius-2` to `--radius-32
 
 A duration token is named by its time in milliseconds, from `--duration-150` to `--duration-1200`. Decorative motion that does not answer the visitor, such as the float of the cards and the fall of the confetti, keeps its time in a named custom property of its component, as the snowfall does with `--duration` and `--delay`.
 
-A font size token is named by its size in pixels, from `--font-size-11` to `--font-size-56`. Text that follows the size of its box, such as the discount seal, sits in a size container and uses `cqw`.
+A font size token is named by its size in pixels, from `--font-size-12` to `--font-size-56`. Text that follows the size of its box, such as the discount seal, sits in a size container and uses `cqw`.
 
 Layers take a token named after what they lift, such as `--layer-header` or `--layer-tooltip`, so a `z-index` says what sits above what. `--layer-raised` lifts an element over its siblings. Two layers that share a number still get two tokens.
 
@@ -153,17 +160,17 @@ Pick the image format by what the image is:
 
 Vitest files end in `.test.ts`, and each one tests one module. An enum that only lists its members needs no test of its own.
 
-Browser tests end in `.spec.ts`, one file per feature, named after the script in `src/scripts` it exercises where there is one, as in `tests/browser/faq.spec.ts`. They use `getByRole`, `getByLabel`, and `getByText`. Drive the page with clicks, keys, dragging, and hover.
+Browser tests end in `.spec.ts`, one file per feature, named after the script in `src/scripts` it exercises where there is one, as in `tests/browser/faq.spec.ts`. They use `getByLabel`, `getByRole`, and `getByText`. Drive the page with clicks, keys, dragging, and hover.
 
 ## Verification
 
-Run `npm run check` before handing off a change. When the page changes, also run `npm run build` and `npm run test:browser`, and update the screenshots only for an intended visual change. For a reported UI regression, add a browser test that reproduces the behavior.
+Run `pnpm run check` before handing off a change. When the page changes, also run `pnpm run build` and `pnpm run test:browser`. The pull request gets new screenshots from CI, so read the comment that shows each changed section and keep only intended changes. For a reported UI regression, add a browser test that reproduces the behavior.
 
 After changing visible layout or interaction, inspect the affected page in a browser at the relevant viewport and theme. Check both themes when the changed styles are shared. Review the browser console and the final diff. If a browser check cannot run, report the blocker and do not claim visual verification.
 
 ## Dependencies and commits
 
-Commit `package-lock.json`.
+Install with pnpm and commit `pnpm-lock.yaml`.
 
 A pull request that changes the interface shows it in its description with screenshots or a video, before and after, on the phone and on the desktop. A video or a GIF shows motion, a tap, or a flow across screens. The pull request template asks for them.
 
@@ -171,14 +178,14 @@ Pull requests are squash merged, and the squash commit takes the pull request ti
 
 ## Automatic rules
 
-Tools enforce every other rule. These files hold them.
+Tools enforce every other rule. The [toolkit](https://github.com/rafaelss95/toolkit) holds them, and these files bring them into the store.
 
 <!-- sort:automatic-rules -->
 
-- [`.oxfmtrc.json`](../.oxfmtrc.json) and [`.prettierrc.json`](../.prettierrc.json) format scripts and Astro files and sort imports
-- [`.oxlintrc.json`](../.oxlintrc.json) lints scripts, with magic numbers, nesting, file length, and sorted keys, and [lint-exceptions.md](lint-exceptions.md) says why a rule is off
-- [`.stylelintrc.json`](../.stylelintrc.json) lints style sheets and `<style>` blocks, and [`source/stylelint/plugins.ts`](../source/stylelint/plugins.ts) adds the project rules for tokens, order, margins, and overrides
-- [`docs/testing.md`](testing.md) lists every check and the rule it enforces
-- [`source/checks`](../source/checks) holds the project checks for names, copy, markup, styles, files, sorting, tests, and commits
+- [`.oxfmtrc.json`](../.oxfmtrc.json) formats scripts and sorts imports, and the toolkit formats Astro files
+- [`.oxlintrc.json`](../.oxlintrc.json) extends the lint of the toolkit, and [lint-exceptions.md](lint-exceptions.md) says why the store turns a rule off
+- [`.stylelintrc.json`](../.stylelintrc.json) extends the style rules of the toolkit for tokens, order, margins, and overrides
+- [`docs/testing.md`](testing.md) says how the checks and the tests run
+- [`toolkit.config.json`](../toolkit.config.json) tells the toolkit about the copy, the generated files, the delivery, the live site, and the pages
 
 <!-- /sort:automatic-rules -->

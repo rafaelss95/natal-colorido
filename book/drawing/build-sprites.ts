@@ -1,13 +1,18 @@
 import type { SpriteName } from '#drawing/sprites/sprite';
 import { scriptArguments } from '#drawing/kit/command-line';
 import { buildSprite, spriteNames } from '#drawing/sprites/sprite-store';
+import { UnknownSpriteError } from '#source/errors/unknown-sprite-error';
 
+const spritesByName: ReadonlyMap<string, SpriteName> = new Map(
+  spriteNames.map((sprite) => [sprite, sprite]),
+);
 const requestedNames = scriptArguments();
 const names: ReadonlyArray<string> = requestedNames.length === 0 ? spriteNames : requestedNames;
 for (const name of names) {
-  if (!spriteNames.some((known) => known === name)) {
-    throw new RangeError(`Unknown sprite: ${name}`);
+  const sprite = spritesByName.get(name);
+  if (sprite == null) {
+    throw new UnknownSpriteError(name);
   }
-  await buildSprite(name as SpriteName);
+  await buildSprite(sprite);
   process.stdout.write(`${name}\n`);
 }

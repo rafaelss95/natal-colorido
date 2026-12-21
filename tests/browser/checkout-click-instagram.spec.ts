@@ -1,10 +1,8 @@
 import { expect, test } from '@playwright/test';
 import {
-  checkoutHost,
-  heroBuyLink,
   iphoneContext,
-  openStoreBeforePostHog,
   tapBeforePostHog,
+  tapThroughToCheckout,
 } from '#tests/browser/checkout-click-steps';
 
 const INSTAGRAM_USER_AGENT =
@@ -15,11 +13,7 @@ test.use({ userAgent: INSTAGRAM_USER_AGENT });
 test('in the Instagram browser, a tap before PostHog starts sends one beacon to PostHog and opens the checkout', async ({
   page,
 }) => {
-  const visit = await openStoreBeforePostHog(page);
-  await heroBuyLink(page).tap();
-  await page.waitForURL((url) => url.hostname === checkoutHost);
-  await expect.poll(() => visit.postHogRequests.length).toBe(1);
-  const [request] = visit.postHogRequests;
+  const request = await tapThroughToCheckout(page);
   expect(request?.resourceType()).toBe('beacon');
 });
 

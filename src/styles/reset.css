@@ -35,14 +35,14 @@
 
 :focus-visible {
   outline: 0.125rem solid var(--text, var(--base-text));
-  outline-offset: 0.125rem;
+  outline-offset: var(--focus-ring-offset, 0.125rem);
 }
 
 :where(:disabled):where(button, input, select, textarea) {
   cursor: not-allowed;
 }
 
-:where(:not(:disabled)):where(a[href], button, [role="tab"], label[for]) {
+:where(:not(:disabled)):where(a[href], button, [role='tab'], label[for]) {
   cursor: pointer;
 }
 

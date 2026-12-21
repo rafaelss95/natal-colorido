@@ -27,15 +27,15 @@ const SWATCH_ROOM_IN_PIXELS = 12;
 const SIDE_SPACE_IN_PIXELS = 200;
 const WHEEL_ZOOM_FACTOR_NUMBER = 1.15;
 const reducedMotionPreference = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
-const painting = requiredElement<HTMLElement>('[data-part="game-painting"]');
-const rail = requiredElement<HTMLElement>('[data-part="game-panel"]');
-const numberSwatches = requiredElement<HTMLElement>('[data-part="game-number-swatches"]');
-const freeSwatches = requiredElement<HTMLElement>('[data-part="game-free-swatches"]');
-const stage = requiredElement<HTMLElement>('[data-part="game-stage"]');
-const sheet = requiredElement<HTMLElement>('[data-part="game-sheet"]');
-const toolbar = requiredElement<HTMLElement>('[data-part="game-toolbar"]');
-const fitButton = requiredElement<HTMLButtonElement>('[data-part="game-zoom-fit"]');
-const zoomOutButton = requiredElement<HTMLButtonElement>('[data-part="game-zoom-out"]');
+const painting = requiredElement('[data-part="game-painting"]', HTMLElement);
+const rail = requiredElement('[data-part="game-panel"]', HTMLElement);
+const numberSwatches = requiredElement('[data-part="game-number-swatches"]', HTMLElement);
+const freeSwatches = requiredElement('[data-part="game-free-swatches"]', HTMLElement);
+const stage = requiredElement('[data-part="game-stage"]', HTMLElement);
+const sheet = requiredElement('[data-part="game-sheet"]', HTMLElement);
+const toolbar = requiredElement('[data-part="game-toolbar"]', HTMLElement);
+const fitButton = requiredElement('[data-part="game-zoom-fit"]', HTMLButtonElement);
+const zoomOutButton = requiredElement('[data-part="game-zoom-out"]', HTMLButtonElement);
 const fitted: Box = { height: 0, left: 0, top: 0, width: 0 };
 const pointers = new Map<number, Point>();
 const tapListeners: TapListener[] = [];
@@ -163,13 +163,14 @@ function zoomAround(factor: number, center: Point): void {
 
 function applyView(): void {
   sheet.style.transform = `translate(${pixels(view.left - fitted.left)}, ${pixels(view.top - fitted.top)}) scale(${String(view.scale)})`;
-  showZoomedOutState(fitButton, copy.text.gameZoomFit);
-  showZoomedOutState(zoomOutButton, copy.text.gameZoomOut);
-}
-
-function showZoomedOutState(button: HTMLButtonElement, label: string): void {
-  button.disabled = view.scale <= 1;
-  button.dataset.tooltip = button.disabled ? copy.text.gameZoomFitHint : label;
+  const isZoomedOut = view.scale <= 1;
+  for (const [button, label] of [
+    [fitButton, copy.text.gameZoomFit],
+    [zoomOutButton, copy.text.gameZoomOut],
+  ] as const) {
+    button.disabled = isZoomedOut;
+    button.dataset.tooltip = isZoomedOut ? copy.text.gameZoomFitHint : label;
+  }
 }
 
 function sheetCenter(): Point {
@@ -182,7 +183,7 @@ function sheetCenter(): Point {
 function startGesture(event: PointerEvent): void {
   if (
     event.target instanceof Element &&
-    event.target.closest('.game-painting-stage-bar, .game-toolbar') != null
+    event.target.closest('[data-part="game-stage-bar"], [data-part="game-toolbar"]') != null
   ) {
     return;
   }
@@ -214,30 +215,60 @@ function moveGesture(event: PointerEvent): void {
     return;
   }
   pointers.set(event.pointerId, { left: event.clientX, top: event.clientY });
+  switch (gesture.kind) {
+    case GestureKind.PAN:
+      movePointer(event, gesture);
+      return;
+    case GestureKind.PINCH:
+      movePinch(gesture);
+      return;
+    case GestureKind.STILL:
+    case GestureKind.TAP:
+      movePointer(event, gesture);
+  }
+}
+
+function movePinch(pinch: PinchGesture): void {
   const [first, second] = [...pointers.values()];
-  if (gesture.kind === GestureKind.PINCH && first != null && second != null) {
-    const spread = Math.hypot(first.left - second.left, first.top - second.top) / gesture.distance;
-    const next = Math.min(MAXIMUM_SCALE_NUMBER, Math.max(1, gesture.view.scale * spread));
-    const ratio = next / gesture.view.scale;
-    view.scale = next;
-    view.left = gesture.center.left - (gesture.center.left - gesture.view.left) * ratio;
-    view.top = gesture.center.top - (gesture.center.top - gesture.view.top) * ratio;
-    applyView();
+  if (first == null || second == null) {
     return;
   }
-  if (gesture.kind === GestureKind.PINCH) {
+  const spread = Math.hypot(first.left - second.left, first.top - second.top) / pinch.distance;
+  const next = Math.min(MAXIMUM_SCALE_NUMBER, Math.max(1, pinch.view.scale * spread));
+  const ratio = next / pinch.view.scale;
+  view.scale = next;
+  view.left = pinch.center.left - (pinch.center.left - pinch.view.left) * ratio;
+  view.top = pinch.center.top - (pinch.center.top - pinch.view.top) * ratio;
+  applyView();
+}
+
+function movePointer(event: PointerEvent, pointer: PointerGesture): void {
+  const deltaX = event.clientX - pointer.start.left;
+  const deltaY = event.clientY - pointer.start.top;
+  switch (pointer.kind) {
+    case GestureKind.PAN:
+      view.left = pointer.view.left + deltaX;
+      view.top = pointer.view.top + deltaY;
+      applyView();
+      break;
+    case GestureKind.STILL:
+      break;
+    case GestureKind.TAP:
+      leaveTap(event, pointer, Math.hypot(deltaX, deltaY));
+      break;
+  }
+}
+
+function leaveTap(event: PointerEvent, tap: PointerGesture, distance: number): void {
+  if (distance <= PANNING_DISTANCE_IN_PIXELS) {
     return;
   }
-  const deltaX = event.clientX - gesture.start.left;
-  const deltaY = event.clientY - gesture.start.top;
-  if (gesture.kind === GestureKind.TAP && Math.hypot(deltaX, deltaY) > PANNING_DISTANCE_IN_PIXELS) {
-    gesture = { ...gesture, kind: view.scale > 1 ? GestureKind.PAN : GestureKind.STILL };
-  }
-  if (gesture.kind === GestureKind.PAN) {
-    view.left = gesture.view.left + deltaX;
-    view.top = gesture.view.top + deltaY;
-    applyView();
-  }
+  const next: PointerGesture = {
+    ...tap,
+    kind: view.scale > 1 ? GestureKind.PAN : GestureKind.STILL,
+  };
+  gesture = next;
+  movePointer(event, next);
 }
 
 function endGesture(event: PointerEvent): void {
@@ -286,7 +317,7 @@ stage.addEventListener(
   },
   { passive: false },
 );
-requiredElement<HTMLButtonElement>('[data-part="game-zoom-in"]').addEventListener('click', () => {
+requiredElement('[data-part="game-zoom-in"]', HTMLButtonElement).addEventListener('click', () => {
   glideSheet();
   zoomAround(BUTTON_ZOOM_FACTOR_NUMBER, sheetCenter());
 });

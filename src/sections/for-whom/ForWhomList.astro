@@ -1,7 +1,7 @@
 ---
 import CheckIcon from '#components/icons/CheckIcon.astro';
 import { copy } from '#source/copy';
-import { IconSize } from '#source/icons';
+import { IconSize } from '#source/props/icons';
 
 const benefits = [
   { text: copy.text.benefitTableText, title: copy.text.benefitTableTitle },
@@ -10,7 +10,7 @@ const benefits = [
   { text: copy.text.benefitCastText, title: copy.text.benefitCastTitle },
 ] as const;
 ---
-<ul class="for-whom-list reveal">
+<ul class="for-whom-list" data-reveal>
   {benefits.map((benefit) => (
     <li class="for-whom-list-item">
       <span class="for-whom-list-check">

@@ -11,7 +11,7 @@ import { watermarkSvg } from '#build/watermark';
 import { PageImage, samplePages } from '#source/ebook';
 
 const CENTER_DIVISOR = 2;
-const GALLERY_MARGIN_IN_PIXELS = 40;
+const GALLERY_MARGIN_IN_PIXELS = 51;
 const RGB_CHANNEL_COUNT = 3;
 const SAMPLE_FRAME_MARGIN_IN_PIXELS = 24;
 const SAMPLE_FRAME_RADIUS_IN_PIXELS = 16;
@@ -20,7 +20,7 @@ const SITE_WEBP_QUALITY = 70;
 const TRIM_THRESHOLD = 12;
 const a4Viewport = { height: 1123, width: 794 } as const;
 const FRAME_INK = '#1b1b1b';
-const galleryFrame = { height: 800, width: 600 } as const;
+const galleryFrame = { height: 1024, width: 768 } as const;
 const pageFrame = { height: 500, width: 400 } as const;
 const sampleFrame = { height: 800, width: 640 } as const;
 const WHITE_BACKGROUND = 'white';
@@ -76,19 +76,19 @@ export async function writeBookPageImages(
   );
   const watermark = Buffer.from(watermarkSvg(galleryFrame));
   for (const { fit, page } of pages) {
-    const path = join(workFolder, `${page}.png`);
-    if (fit === PageFit.BLEED) {
-      await sharp(path)
-        .resize(galleryFrame.width, galleryFrame.height, { fit: 'cover' })
-        .webp({ quality: SITE_WEBP_QUALITY })
-        .toFile(join(samplesFolder, `${page}.webp`));
-      continue;
+    const sample = await samplePage(join(workFolder, `${page}.png`), fit, watermark);
+    await sample.webp({ quality: SITE_WEBP_QUALITY }).toFile(join(samplesFolder, `${page}.webp`));
+  }
+}
+
+async function samplePage(path: string, fit: PageFit, watermark: Buffer): Promise<Sharp> {
+  switch (fit) {
+    case PageFit.BLEED:
+      return sharp(path).resize(galleryFrame.width, galleryFrame.height, { fit: 'cover' });
+    case PageFit.FRAMED: {
+      const framed = await framedPage(path);
+      return framed.composite([{ input: watermark }]);
     }
-    const framed = await framedPage(path);
-    await framed
-      .composite([{ input: watermark }])
-      .webp({ quality: SITE_WEBP_QUALITY })
-      .toFile(join(samplesFolder, `${page}.webp`));
   }
 }
 
@@ -104,7 +104,7 @@ async function framedPage(input: Buffer | string): Promise<Sharp> {
       { fit: 'inside' },
     )
     .toBuffer();
-  const { height = 0, width = 0 } = await sharp(fitted).metadata();
+  const { height, width } = await sharp(fitted).metadata();
   const horizontal = galleryFrame.width - width;
   const vertical = galleryFrame.height - height;
   const left = Math.floor(horizontal / CENTER_DIVISOR);

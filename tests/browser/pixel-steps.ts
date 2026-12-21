@@ -10,7 +10,7 @@ const PIXEL_LIBRARY_MOCK = `(() => {
   };
   for (const details of queued) window.fbq.callMethod(...details);
 })();`;
-const pixelLibraryPattern = /^https:\/\/connect\.facebook\.net\/en_US\/fbevents\.js$/u;
+const PIXEL_LIBRARY_PATTERN = /^https:\/\/connect\.facebook\.net\/en_US\/fbevents\.js$/u;
 const siteHosts = new Set<string>(['127.0.0.1', 'localhost']);
 
 export function callsNamed(pixel: PixelRecording, eventName: string): ReadonlyArray<PixelCall> {
@@ -36,7 +36,7 @@ export async function recordPixel(
     (url) => !siteHosts.has(url.hostname),
     async (route) => {
       const address = route.request().url();
-      if (pixelLibraryPattern.test(address)) {
+      if (PIXEL_LIBRARY_PATTERN.test(address)) {
         pixel.libraryLoadCount += 1;
         await route.fulfill({ body: PIXEL_LIBRARY_MOCK, contentType: 'text/javascript' });
         return;

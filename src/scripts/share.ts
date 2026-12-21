@@ -1,10 +1,11 @@
-import { requiredElement, setText } from '#scripts/elements';
+import { requiredElement } from '#scripts/elements';
+import { finishes } from '#scripts/promise-outcome';
 
 const COPIED_DURATION_IN_MILLISECONDS = 2000;
 const TOOLTIP_FADE_IN_MILLISECONDS = 200;
-const share = requiredElement<HTMLElement>('[data-part="share"]');
-const copyButton = requiredElement<HTMLButtonElement>('[data-part="share-copy"]');
-const announcement = requiredElement<HTMLElement>('[data-part="share-announcement"]');
+const share = requiredElement('[data-part="share"]', HTMLElement);
+const copyButton = requiredElement('[data-part="share-copy"]', HTMLButtonElement);
+const announcement = requiredElement('[data-part="share-announcement"]', HTMLElement);
 const shareUrl = share.dataset.shareUrl ?? globalThis.location.origin;
 let copyCount = 0;
 function restoreTooltip(): void {
@@ -16,7 +17,7 @@ function hideCopied(): void {
   const hiddenCount = copyCount;
   copyButton.toggleAttribute('data-tooltip-dismissed', true);
   copyButton.toggleAttribute('data-tooltip-shown', false);
-  setText(announcement, '');
+  announcement.textContent = '';
   if (copyButton.matches(':hover, :focus-visible')) {
     return;
   }
@@ -31,7 +32,7 @@ function hideCopied(): void {
 function showCopied(text: string): void {
   copyButton.toggleAttribute('data-tooltip-dismissed', false);
   copyButton.toggleAttribute('data-tooltip-shown', true);
-  setText(announcement, text);
+  announcement.textContent = text;
   copyCount += 1;
   const shownCount = copyCount;
   globalThis.setTimeout(() => {
@@ -60,13 +61,10 @@ for (const element of document.querySelectorAll<HTMLElement>('[data-tooltip]')) 
 copyButton.addEventListener('blur', restoreTooltip);
 copyButton.addEventListener('pointerleave', restoreTooltip);
 copyButton.addEventListener('click', () => {
-  const copiedText = copyButton.dataset.tooltipFeedback ?? '';
-  navigator.clipboard.writeText(shareUrl).then(
-    () => {
-      showCopied(copiedText);
-    },
-    () => {
-      showCopied(shareUrl);
-    },
-  );
+  void copyShareUrl();
 });
+
+async function copyShareUrl(): Promise<void> {
+  const isCopied = await finishes(navigator.clipboard.writeText(shareUrl));
+  showCopied(isCopied ? (copyButton.dataset.tooltipFeedback ?? '') : shareUrl);
+}

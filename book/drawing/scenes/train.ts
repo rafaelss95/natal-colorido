@@ -1,20 +1,13 @@
 import { Color } from '#drawing/kit/color';
 import { Drawing } from '#drawing/kit/drawing';
-import {
-  circle,
-  degreesToRadians,
-  ellipse,
-  ellipsePoints,
-  fixed,
-  scallopsAlong,
-  star,
-} from '#drawing/kit/path';
+import { circle, degreesToRadians, ellipse, fixed, star } from '#drawing/kit/path';
 import { svgPath } from '#drawing/kit/path-text';
 import { cuteEye } from '#drawing/parts/face';
 import { gift } from '#drawing/parts/gifts';
 import { pine } from '#drawing/parts/landscape';
 import { cornerBox } from '#drawing/parts/shapes';
 import { snowDots, snowflake, sparkleStar } from '#drawing/parts/sky';
+import { smokePuff } from '#drawing/parts/smoke';
 
 enum TrainColor {
   MUZZLE = '#d8a46c',
@@ -89,19 +82,11 @@ export function drawTrain(): Drawing {
     pine(drawing, tree);
   }
   drawTracks(drawing);
-  for (const { centerX, centerY, radius } of smokePuffs) {
-    const puff = ellipsePoints({
-      centerX,
-      centerY,
-      count: 7,
-      radiusX: radius,
-      radiusY: radius * 0.8,
-    });
-    drawing.shape(scallopsAlong(puff, radius * 0.32), {
-      colorWidth: 5,
+  for (const puff of smokePuffs) {
+    smokePuff(drawing, puff, {
+      bump: puff.radius * 0.32,
       fill: TrainColor.SMOKE,
-      lineWidth: 4.5,
-      shades: [{ fill: TrainColor.SMOKE_SHADE, path: circle(centerX + 6, centerY + 6, radius) }],
+      shade: TrainColor.SMOKE_SHADE,
     });
   }
   drawLocomotive(drawing);

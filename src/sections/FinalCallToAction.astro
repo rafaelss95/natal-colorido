@@ -10,18 +10,18 @@ import SectionHeading from '#components/SectionHeading.astro';
 import FinalFlow from '#sections/final-call-to-action/FinalFlow.astro';
 import FinalStars from '#sections/final-call-to-action/FinalStars.astro';
 import FinalShare from '#sections/final-call-to-action/FinalShare.astro';
-import { BuyButtonVariant } from '#source/buy-button-variant';
-import { ButtonWidth } from '#source/button-width';
+import { BuyButtonVariant } from '#source/props/buy-button-variant';
+import { ButtonWidth } from '#source/props/button-width';
 import { CheckoutLocation } from '#source/checkout-location';
 import { copy } from '#source/copy';
-import { HeadingSize } from '#source/heading-size';
+import { HeadingSize } from '#source/props/heading-size';
 import { offerPhases } from '#source/offer-calendar';
 import { phaseTexts } from '#source/price-texts';
-import { PriceVariant } from '#source/price-variant';
-import { BuyButtonEffect } from '#source/buy-button-effect';
-import { SectionHeadingTextWidth } from '#source/section-heading-text-width';
-import { SectionHeadingTone } from '#source/section-heading-tone';
-import type { EdgeSlope } from '#source/edge-slope';
+import { PriceVariant } from '#source/props/price-variant';
+import { BuyButtonEffect } from '#source/props/buy-button-effect';
+import { SectionHeadingTextWidth } from '#source/props/section-heading-text-width';
+import { SectionHeadingTone } from '#source/props/section-heading-tone';
+import type { EdgeSlope } from '#source/props/edge-slope';
 
 type Props = { slope: EdgeSlope };
 
@@ -36,16 +36,17 @@ const checkoutLocation = CheckoutLocation.FINAL;
   <SectionEdge slope={slope} />
   <div class="container">
     <div
-      class="final-call-to-action-card hover-lift reveal"
+      class="final-call-to-action-card hover-lift"
       data-part="final-card"
+      data-reveal
     >
       <FinalStars />
       <div class="final-call-to-action-inner">
         <div class="final-call-to-action-copy">
           <div class="final-call-to-action-intro">
             <SectionHeading
-              slope={slope}
               size={HeadingSize.EXTRA_LARGE}
+              slope={slope}
               textWidth={SectionHeadingTextWidth.WIDE}
               title={copy.text.finalTitle}
               tone={SectionHeadingTone.ON_DARK}

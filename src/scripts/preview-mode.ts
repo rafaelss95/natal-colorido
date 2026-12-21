@@ -1,6 +1,6 @@
 import { requiredElement } from '#scripts/elements';
 
-const previewGallery = requiredElement<HTMLElement>('[data-part="preview-gallery"]');
+const previewGallery = requiredElement('[data-part="preview-gallery"]', HTMLElement);
 const previewTabs = [...document.querySelectorAll<HTMLButtonElement>('[data-part="preview-tab"]')];
 const colorLayers = [
   ...previewGallery.querySelectorAll<HTMLElement>('[data-part="drawing-color"]'),

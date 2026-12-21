@@ -2,7 +2,7 @@ const INDENT_SPACE_COUNT = 2;
 const MINIMUM_BREAKING_ELEMENT_COUNT = 2;
 const PRINT_COLUMN_COUNT = 100;
 const TRAILING_COMMA_COLUMN_COUNT = 1;
-const escapedCharacterPattern = /['\\]/gu;
+const ESCAPED_CHARACTER_PATTERN = /['\\]/gu;
 
 export class CodeReference {
   readonly code: string;
@@ -21,7 +21,7 @@ function collapsedText(value: CodeValue): string {
     return value.code;
   }
   if (typeof value === 'string') {
-    return `'${value.replaceAll(escapedCharacterPattern, String.raw`\$&`)}'`;
+    return `'${value.replaceAll(ESCAPED_CHARACTER_PATTERN, String.raw`\$&`)}'`;
   }
   if (isCodeArray(value)) {
     return `[${value.map((element) => collapsedText(element)).join(', ')}]`;

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { laptopScreens } from '#tests/browser/laptop-screens';
+import { MissingPartError } from '#tests/browser/missing-part-error';
 
 test.skip(({ isMobile }) => isMobile, 'the test sets each screen itself');
 
@@ -14,7 +15,7 @@ for (const { height, name, width } of laptopScreens) {
     const sectionBox = await section.boundingBox();
     const photoBox = await photo.boundingBox();
     if (screenBox == null || sectionBox == null || photoBox == null) {
-      throw new Error('Missing the family section');
+      throw new MissingPartError('family section');
     }
     expect(photoBox.y + photoBox.height - sectionBox.y).toBeLessThanOrEqual(screenBox.height);
   });

@@ -247,7 +247,7 @@ export const copy = {
     includedColorIdeas: 'Ideias de cores para cada desenho',
     includedColorIdeasPurpose: 'Os desenhos já pintados, para quando faltar ideia.',
     includedGame: 'Pinte por número no papel e no jogo',
-    includedGamePurpose: 'Com a pintura livre, são 3 jeitos de pintar.',
+    includedGamePurpose: 'E ainda tem a pintura livre, para pintar do seu jeito.',
     includedPagesPurpose: 'Simples para as crianças menores, detalhados para as maiores.',
     includedTitle: 'O que vem no livro',
     llmsHomeLink: 'Loja do livro',
@@ -286,8 +286,6 @@ export const copy = {
     privacyIntro:
       'Esta página explica quais dados o site do Natal Colorido usa e por quê. O site não tem cadastro nem formulário.',
     privacyLink: 'Política de privacidade',
-    privacyLinksText:
-      'Os botões de compra informam à plataforma de pagamento e entrega que a pessoa veio do site e de qual anúncio ou campanha, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam. Com seu aceite, guardamos a referência do clique no anúncio por até 30 dias. A plataforma de pagamento recebe um código aleatório. Se o pagamento for aprovado, enviamos ao serviço de anúncios a referência, o identificador do pedido, a data, o valor e a moeda.',
     privacyLinksTitle: 'Origem das vendas',
     privacyMetaText:
       'O pixel de anúncios carrega quando você abre a loja. Se você clicar em Recusar, ele é interrompido na hora e não carrega nas próximas visitas. Quando carrega, registra que a pessoa abriu a loja, se viu os desenhos e a oferta, se ampliou um desenho e em qual botão de compra clicou. A compra é avisada pela plataforma de pagamento quando o pagamento é aprovado. Serve para medir anúncios e achar pessoas parecidas com quem compra. A loja não envia e-mail nem telefone para o serviço de anúncios.',
@@ -674,8 +672,8 @@ export function paymentSummary(guaranteeDayCount: number): string {
   return `Pix ou cartão · Garantia de ${countedText(guaranteeDayCount, 'dia', 'dias')}`;
 }
 
-export function priceDeadline(lastDayNumber: number): string {
-  return `até ${groupedNumber(lastDayNumber)}/12`;
+export function priceDeadline(lastDayNumber: number, monthNumber: number): string {
+  return `até ${groupedNumber(lastDayNumber)}/${groupedNumber(monthNumber)}`;
 }
 
 export function priceNote(lastDayNumber: number): string {
@@ -688,6 +686,10 @@ export function priceNoteLastDays(lastDayNumber: number): string {
 
 export function pricePerPage(price: string): string {
   return `(${price} por desenho)`;
+}
+
+export function privacyLinksText(retentionDayCount: number): string {
+  return `Os botões de compra informam à plataforma de pagamento e entrega que a pessoa veio do site e de qual anúncio ou campanha, quando o link de divulgação tem essa informação. Isso serve só para sabermos quais divulgações funcionam. Com seu aceite, guardamos a referência do clique no anúncio por até ${countedText(retentionDayCount, 'dia', 'dias')}. A plataforma de pagamento recebe um código aleatório. Se o pagamento for aprovado, enviamos ao serviço de anúncios a referência, o identificador do pedido, a data, o valor e a moeda.`;
 }
 
 export function privacyUpdated(date: Date): string {

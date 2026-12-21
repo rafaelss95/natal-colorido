@@ -1,0 +1,143 @@
+{
+  "copyObjects": ["bookCopy", "copy"],
+  "delivery": {
+    "files": [
+      "book/out/correio-do-crispim-cartao.png",
+      "book/out/correio-do-crispim.pdf",
+      "book/out/natal-colorido.pdf",
+      "book/out/pinte-por-numero.pdf"
+    ],
+    "repository": "rafaelss95/natal-colorido-store"
+  },
+  "generatedFiles": [
+    {
+      "entries": [],
+      "files": ["book/art/"],
+      "inputs": ["book/drawing/", "book/originals/"],
+      "script": "book:draw"
+    },
+    {
+      "entries": ["book/build/build-portraits.ts"],
+      "files": ["src/assets/characters/"],
+      "inputs": [
+        "book/art/crispim-color.svg",
+        "book/art/penguin-color.svg",
+        "book/art/rubi-color.svg",
+        "book/art/snowman-color.svg",
+        "book/art/teddy-color.svg",
+        "book/originals/sheet/crispim/kneeling-with-gift.svg"
+      ],
+      "script": "book:portraits"
+    },
+    {
+      "entries": ["book/build/build-free-sample.ts"],
+      "files": ["public/crispim.pdf"],
+      "inputs": ["book/art/crispim.svg", "book/build/book.css", "book/build/site-invite.css"],
+      "script": "book:free-sample"
+    },
+    {
+      "entries": ["book/build/build-book.ts"],
+      "files": [
+        "book/delivered-files.json",
+        "book/delivered/pinte-por-numero.pdf",
+        "src/assets/game/",
+        "src/assets/pages/",
+        "src/assets/samples/"
+      ],
+      "ignoredInputs": ["source/checkout-link.ts", "source/worker.ts"],
+      "inputs": [
+        "book/art/",
+        "book/build/book.css",
+        "book/build/logo-mark.svg",
+        "book/build/numbered-book.css",
+        "book/build/site-invite.css",
+        "book/originals/",
+        "src/assets/videos/game-preview-poster.jpg"
+      ],
+      "script": "book:build"
+    },
+    {
+      "entries": [
+        "scripts/record-game-video.ts",
+        "src/layouts/BaseLayout.astro",
+        "src/scripts/game.ts",
+        "src/sections/GamePainting.astro"
+      ],
+      "files": [
+        "public/videos/game-preview.mp4",
+        "src/assets/videos/game-preview-painted.jpg",
+        "src/assets/videos/game-preview-poster.jpg"
+      ],
+      "ignoredInputs": ["source/checkout-link.ts", "source/worker.ts"],
+      "inputs": ["src/assets/game/teddy/", "src/styles/"],
+      "script": "make:video"
+    },
+    {
+      "entries": ["book/build/build-crispim-mail.ts"],
+      "files": ["book/delivered-files.json"],
+      "ignoredInputs": ["source/checkout-link.ts", "source/worker.ts"],
+      "inputs": [
+        "book/art/",
+        "book/build/book.css",
+        "book/build/crispim-mail.css",
+        "book/build/logo-mark.svg",
+        "book/drawing/sprites/",
+        "book/originals/",
+        "src/assets/videos/game-preview-poster.jpg"
+      ],
+      "script": "book:gift"
+    },
+    {
+      "entries": [
+        "scripts/capture-share-image.ts",
+        "src/components/SectionEdge.astro",
+        "src/sections/Hero.astro"
+      ],
+      "files": ["public/share-image.jpg"],
+      "ignoredInputs": ["source/checkout-link.ts", "source/worker.ts"],
+      "inputs": ["src/styles/"],
+      "script": "make:share-image"
+    }
+  ],
+  "hexColorIgnoredFolders": ["src/assets/game"],
+  "liveSite": {
+    "address": "https://natalcolorido.com.br",
+    "deployCheck": "Workers Builds",
+    "pages": [
+      { "path": "/", "texts": ["data-part=\"buy-button\"", "https://pay.kiwify.com.br/ibYDVS3"] },
+      { "path": "/crispim.pdf" },
+      { "path": "/privacidade/", "texts": ["mailto:"] },
+      { "path": "/share-image.jpg" }
+    ],
+    "script": "check:checkout-price"
+  },
+  "pages": [
+    {
+      "kilobyteBudgets": {
+        "document": 50,
+        "font": 110,
+        "image": 400,
+        "script": 20,
+        "stylesheet": 0,
+        "total": 550
+      },
+      "maximumRequestCount": 37,
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "kilobyteBudgets": {
+        "document": 25,
+        "font": 110,
+        "image": 0,
+        "script": 20,
+        "stylesheet": 0,
+        "total": 160
+      },
+      "maximumRequestCount": 15,
+      "name": "privacy",
+      "path": "/privacidade/"
+    }
+  ],
+  "screenshotTime": "2026-12-10T15:00:00Z"
+}

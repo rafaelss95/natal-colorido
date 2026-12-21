@@ -1,3 +1,5 @@
+import { jsonValue, textAt } from '#source/json-values';
+
 const HEXADECIMAL_RADIX = 16;
 const RANDOM_PART_START_INDEX = 15;
 const TIME_DIGIT_COUNT = 12;
@@ -26,6 +28,12 @@ export function sessionReplayOptions(replay: SessionReplay, isProduction: boolea
     return null;
   }
   return JSON.stringify(replay);
+}
+
+export function sessionReplayOf(text: string): SessionReplay | null {
+  const replay = jsonValue(text);
+  const apiHost = textAt(replay, ['apiHost']);
+  return apiHost == null ? null : { apiHost, projectKey: textAt(replay, ['projectKey']) };
 }
 
 export type SessionReplay = { apiHost: string; projectKey: string | null };
