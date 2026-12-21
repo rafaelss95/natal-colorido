@@ -3,13 +3,14 @@ import { gameFiles } from '#assets/game-files';
 import DrawingCard from '#components/DrawingCard.astro';
 import DrawingMeta from '#components/DrawingMeta.astro';
 import LevelStars from '#components/LevelStars.astro';
+import PlainButton from '#components/PlainButton.astro';
 import ArrowRightIcon from '#components/icons/ArrowRightIcon.astro';
 import CheckIcon from '#components/icons/CheckIcon.astro';
 import { copy, gameColorCount } from '#source/copy';
 import { DrawingLevel, gameDrawings } from '#source/game-drawings';
 import { IconSize } from '#source/props/icons';
 import { PaperCardElement } from '#source/paper-card-element';
-import { PaperCardSize } from '#source/paper-card-size';
+import { PaperCardSize } from '#source/props/paper-card-size';
 ---
 <ul class="game-drawings-grid" data-part="game-grid" data-sorting>
   <li class="game-drawings-grid-loading" data-part="game-list-loading">
@@ -70,10 +71,9 @@ import { PaperCardSize } from '#source/paper-card-size';
     data-target={DrawingLevel.DETAILED}
     hidden
   >
-    <button
+    <PlainButton
       class="game-drawings-grid-more-button hover-press"
       data-part="game-more-button"
-      type="button"
     >
       <span class="game-drawings-grid-more-choice game-drawings-grid-more-choice-simple">
         <LevelStars level={DrawingLevel.SIMPLE} size={IconSize.LARGE} />
@@ -84,7 +84,7 @@ import { PaperCardSize } from '#source/paper-card-size';
         {copy.text.gameMoreDetailed}
       </span>
       <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
-    </button>
+    </PlainButton>
   </li>
 </ul>
 <style>

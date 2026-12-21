@@ -1,4 +1,5 @@
 ---
+import PlainButton from '#components/PlainButton.astro';
 import EraserIcon from '#components/icons/EraserIcon.astro';
 import GameSwatchTooltip from '#sections/game-painting/GameSwatchTooltip.astro';
 import { ColorName, colorNameText } from '#source/color-name';
@@ -29,39 +30,36 @@ const freePaints = [
   <GameSwatchTooltip />
   <div class="game-palette-swatches" data-part="game-number-swatches"></div>
   <div class="game-palette-swatches" data-part="game-free-swatches" hidden>
-    <button
+    <PlainButton
       aria-label={copy.text.gameEraserLabel}
       aria-pressed="false"
       class="game-palette-swatch game-palette-swatch-eraser hover-raise"
       data-free="-1"
       data-part="game-free-swatch"
-      type="button"
     >
       <span class="game-palette-swatch-dot">
         <EraserIcon size={IconSize.EXTRA_LARGE} />
       </span>
-    </button>
+    </PlainButton>
     {freePaints.map(({ color, savedNumber }) => (
-      <button
+      <PlainButton
         aria-label={colorNameText(color)}
         aria-pressed={savedNumber === 0}
         class="game-palette-swatch hover-raise"
         data-free={String(savedNumber)}
         data-paint={color}
         data-part="game-free-swatch"
-        type="button"
       >
         <span class="game-palette-swatch-dot"></span>
-      </button>
+      </PlainButton>
     ))}
   </div>
 </div>
 <template data-part="game-swatch-template">
-  <button
+  <PlainButton
     aria-pressed="false"
     class="game-palette-swatch hover-raise"
     data-part="game-swatch"
-    type="button"
   >
     <span class="game-palette-swatch-dot">
       <span
@@ -69,7 +67,7 @@ const freePaints = [
         data-part="game-swatch-number"
       ></span>
     </span>
-  </button>
+  </PlainButton>
 </template>
 <style>
   .game-palette {

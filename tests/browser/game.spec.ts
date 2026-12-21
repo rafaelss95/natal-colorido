@@ -330,7 +330,7 @@ function readFinishedColors(page: Page, part: PaintedLabel): Promise<FinishedCol
     ];
     const swatch = swatches.find(
       (candidate) =>
-        candidate.querySelector('.game-palette-swatch-number')?.textContent ===
+        candidate.querySelector('[data-part="game-swatch-number"]')?.textContent ===
         pagePart.shownNumber,
     );
     const dot = swatch?.querySelector<HTMLElement>('.game-palette-swatch-dot');

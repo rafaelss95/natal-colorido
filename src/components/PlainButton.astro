@@ -1,0 +1,12 @@
+---
+type Props = {
+  [attribute: `aria-${string}`]: boolean | string | undefined;
+  [attribute: `data-${string}`]: string | undefined;
+  class: string;
+};
+
+const { class: className, ...attributes } = Astro.props;
+---
+<button class={className} type="button" {...attributes}>
+  <slot />
+</button>

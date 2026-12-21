@@ -71,7 +71,7 @@ function earlierNeighbors({
     case Connectivity.EDGES:
       return neighbors;
     case Connectivity.EDGES_AND_CORNERS:
-      return [...neighbors, ...cornersAbove(above, column, width)];
+      return [neighbors, cornersAbove(above, column, width)].flat();
   }
 }
 

@@ -2,6 +2,7 @@
 import { bookPageImages } from '#assets/page-images';
 import PageZoom from '#components/PageZoom.astro';
 import PaperCard from '#components/PaperCard.astro';
+import PlainButton from '#components/PlainButton.astro';
 import {
   ART_IMAGE_QUALITY_PERCENT,
   artThumbSizing,
@@ -11,7 +12,7 @@ import { copy, includedPages, viewSlide } from '#source/copy';
 import { BookPage } from '#source/ebook';
 import { gameDrawings } from '#source/game-drawings';
 import { PageShape } from '#source/props/page-shape';
-import { PaperCardSurface } from '#source/paper-card-surface';
+import { PaperCardSurface } from '#source/props/paper-card-surface';
 import { Image } from 'astro:assets';
 
 const slides = [
@@ -91,13 +92,12 @@ const slides = [
 </div>
 <div class="offer-gallery-thumbs">
   {slides.map((slide, index) => (
-    <button
+    <PlainButton
       aria-label={viewSlide(slide.label)}
       aria-pressed={index === 0 ? 'true' : 'false'}
       class="hover-raise offer-gallery-thumb"
       data-active={index === 0 ? '' : undefined}
       data-part="offer-thumb"
-      type="button"
     >
       <Image
         alt=""
@@ -108,7 +108,7 @@ const slides = [
         src={slide.image}
         widths={[...artThumbSizing.widths]}
       />
-    </button>
+    </PlainButton>
   ))}
 </div>
 <script>
