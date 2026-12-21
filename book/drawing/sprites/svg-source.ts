@@ -5,7 +5,7 @@ const inheritedAttributeNames = [
   'stroke-linecap',
   'stroke-linejoin',
 ] as const;
-const viewBoxPattern = /viewBox="(?<values>[^"]+)"/u;
+const VIEW_BOX_PATTERN = /viewBox="(?<values>[^"]+)"/u;
 const SVG_OPEN = '<svg';
 const SVG_CLOSE = '</svg>';
 
@@ -22,7 +22,7 @@ export function inheritedGroup(source: SvgSource, inner: string): string {
 }
 
 export function readSvgSource(text: string): SvgSource {
-  const values = viewBoxPattern.exec(text)?.groups?.values ?? '';
+  const values = VIEW_BOX_PATTERN.exec(text)?.groups?.values ?? '';
   const [left = 0, top = 0, width = 0, height = 0] = values.trim().split(/\s+/u).map(Number);
   const openStart = text.indexOf(SVG_OPEN);
   const openTag = text.slice(openStart, text.indexOf('>', openStart) + 1);

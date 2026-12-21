@@ -6,7 +6,7 @@ import OfferPriceCard from '#sections/offer/OfferPriceCard.astro';
 import { CheckoutLocation } from '#source/checkout-location';
 import { copy } from '#source/copy';
 import { StoryCharacter } from '#source/story-character';
-import type { EdgeSlope } from '#source/edge-slope';
+import type { EdgeSlope } from '#source/props/edge-slope';
 
 type Props = { slope: EdgeSlope };
 
@@ -23,19 +23,19 @@ const checkoutLocation = CheckoutLocation.OFFER;
   <div class="container offer-grid">
     <div class="offer-heading">
       <SectionHeading
-        slope={slope}
         character={StoryCharacter.CRISPIM}
-        shouldReveal
         eyebrow={copy.text.navigationBook}
+        shouldReveal
+        slope={slope}
         title={copy.text.ebookTitle}
       >
         {copy.text.ebookText}
       </SectionHeading>
     </div>
-    <div class="hover-lift offer-col offer-media reveal">
+    <div class="hover-lift offer-col offer-media" data-reveal>
       <OfferGallery />
     </div>
-    <div class="offer-col offer-content reveal">
+    <div class="offer-col offer-content" data-reveal>
       <OfferPriceCard />
     </div>
   </div>

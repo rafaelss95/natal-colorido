@@ -74,7 +74,7 @@ function drawLine(mask: Mask, from: PixelPoint, to: PixelPoint): void {
   }
 }
 
-function fillEdges(mask: Mask, edges: PolygonEdge[]): void {
+function fillEdges(mask: Mask, edges: ReadonlyArray<PolygonEdge>): void {
   if (edges.length < MINIMUM_EDGE_COUNT) {
     return;
   }

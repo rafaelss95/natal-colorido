@@ -7,7 +7,7 @@ import ForWhomTape from '#sections/for-whom/ForWhomTape.astro';
 import { StoryCharacter } from '#source/story-character';
 import tablePhoto from '#assets/photos/table-coloring.webp';
 import { copy } from '#source/copy';
-import type { EdgeSlope } from '#source/edge-slope';
+import type { EdgeSlope } from '#source/props/edge-slope';
 
 type Props = { slope: EdgeSlope };
 
@@ -27,10 +27,10 @@ const photoWidthsInPixels = [
   <SectionEdge slope={slope} />
   <div class="container section-stack">
     <SectionHeading
-      slope={slope}
       character={StoryCharacter.ALGODAO}
-      shouldReveal
       eyebrow={copy.text.forWhomEyebrow}
+      shouldReveal
+      slope={slope}
       title={copy.text.forWhomTitle}
     />
     <div class="for-whom-body">

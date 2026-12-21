@@ -3,7 +3,7 @@ import EraserIcon from '#components/icons/EraserIcon.astro';
 import GameSwatchTooltip from '#sections/game-painting/GameSwatchTooltip.astro';
 import { ColorName, colorNameText } from '#source/color-name';
 import { copy } from '#source/copy';
-import { IconSize } from '#source/icons';
+import { IconSize } from '#source/props/icons';
 
 const freePaints = [
   { color: ColorName.RED, savedNumber: 0 },
@@ -64,7 +64,10 @@ const freePaints = [
     type="button"
   >
     <span class="game-palette-swatch-dot">
-      <span class="game-palette-swatch-number"></span>
+      <span
+        class="game-palette-swatch-number"
+        data-part="game-swatch-number"
+      ></span>
     </span>
   </button>
 </template>

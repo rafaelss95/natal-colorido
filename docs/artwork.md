@@ -51,7 +51,7 @@ The last page of the book and of the numbered book has the same invite, and the 
 
 ### Game video
 
-`npm run record:video` serves `dist` and films Mel, o ursinho in fullscreen at 600 by 800 pixels. It paints every numbered part on a stepped clock and scales the frames to 720 by 960. It writes three files.
+`npm run record:video` serves `dist` and films Mel, o ursinho in fullscreen at 600 by 800 pixels. It paints every numbered part on a stepped clock and scales the frames to 720 by 960. It writes these files.
 
 - `public/videos/game-preview.mp4`, the video
 - `src/assets/videos/game-preview-painted.jpg`, the finished drawing that the hero shows beside the cover. It comes from a second page 480 pixels wide, where the drawing fills the screen and every color fits, on a white background
@@ -61,7 +61,7 @@ Run `npm run build` first, and `npm run book:build` after it, since the book tak
 
 ## Correio do Crispim
 
-The Correio do Crispim is the extra sold next to the book at the checkout, made for every family with kids at Christmas. Its A4 PDF has twelve pages, in this order.
+The Correio do Crispim is the extra sold next to the book at the checkout, made for every family with kids at Christmas. Its A4 PDF has these pages, in this order.
 
 1. The cover
 2. What comes in it and how to print, cut, and use the pieces
@@ -69,7 +69,7 @@ The Correio do Crispim is the extra sold next to the book at the checkout, made 
 4. The reply from Crispim that a parent completes
 5. The Lista dos Bonzinhos certificate
 6. Two pages of tags for the presents of the family
-7. Four pages of cards to paint
+7. Pages of cards to paint
 8. The card that tells the child about the book, for anyone who gives it as a present
 
 Every piece sits inside the print margins, and the pieces to cut have a light dashed line to cut along. The reply, the certificate, the tags, and the gift card are in color. The letter and the cards to paint are black line art on white with hollow letters, so they print well in black and white.
@@ -88,9 +88,9 @@ A simple card shows one character, as a line pose of the three main characters f
 
 Each crop goes through `book/build/page-crop.ts` with its own box, which holds whole objects and cuts none in half at its edges, and each detailed crop was checked at the printed card size so its smallest areas still have room to paint.
 
-No character is on more than three cards, and the two cards of a column on a page never share a character.
+A character is on a few cards at most, and the cards of a column on a page never share a character.
 
-The intro page explains the two levels with the same stars. The cover follows the covers of the two books, with the green background, the stars, and three cards under the title, and its cards are the letter, the certificate, and the reply themselves, scaled down, so the cover always shows the real pages.
+The intro page explains both levels with the same stars. The cover follows the covers of the books, with the green background, the stars, and cards under the title, and its cards are the letter, the certificate, and the reply themselves, scaled down, so the cover always shows the real pages.
 
 `book/build/crispim-mail-cover.ts` renames the identifiers inside those copies, so the seal of the certificate keeps a unique identifier. The kit shares the A4 page, the fonts, the logo, the colors, the footer, and the PDF printer with the books, and its own styles live in `book/build/crispim-mail.css`. Its texts are the `crispimMail` keys in `bookCopy.text`.
 
@@ -111,7 +111,7 @@ Each drawing module exports `drawingData`, checked against the `DrawingData` typ
 
 The enum reads its text from the color keys in `copy.text`, so the book legend, the swatch labels of the game, and the free paints share one name for each color. The game page loads a drawing module only when that drawing opens, and the library counts the colors of each drawing from its module when the site builds.
 
-To publish a change, run `npm run book`. The build step copies `book/out/game`, `book/out/site/pages`, `book/out/site/samples`, and `book/out/pinte-por-numero.pdf` into the folders above by itself. `source/ebook.ts` lists the sample pages and the page count of the book.
+To publish a change, run `npm run book`. The build step copies `book/out/game`, `book/out/pinte-por-numero.pdf`, `book/out/site/pages`, and `book/out/site/samples` into the folders above by itself. `source/ebook.ts` lists the sample pages and the page count of the book.
 
 The full book in `book/out/natal-colorido.pdf` and the numbered one go to the checkout platform, and `book/out/correio-do-crispim.pdf` with `book/out/correio-do-crispim-cartao.png` goes there as the order bump.
 

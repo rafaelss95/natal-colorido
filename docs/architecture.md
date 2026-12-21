@@ -27,7 +27,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 ## Shared components
 
-- `Button.astro` for every button, and for a link that looks like one, in three tones. It takes the icon component in its `icon` prop, picks the icon size, and ends the icon on the line where the text sits
+- `Button.astro` for every button, and for a link that looks like one, in a tone for each role. It takes the icon component in its `icon` prop, picks the icon size, and ends the icon on the line where the text sits
 - `BuyButton.astro` for the checkout button
 - `CloseButton.astro` for the close button of a dialog, an `IconButton` with the close look
 - `Dialog.astro` for the dialog shell
@@ -35,7 +35,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 - `EbookCover.astro` for the cover drawn on the hero. The offer gallery shows the real cover, captured from the book with its other pages
 - `FooterLink.astro` for a link or a button in the footer, dashed for the links that only a build outside production shows
 - `HoverIcon.astro` for the icon beside a text in a list or a link, which tilts while its row is hovered. The parent sets its color in `--hover-icon-color`
-- `IconButton.astro` for a button or a link that shows only an icon, with a tooltip that names it. Its variant picks the look, and the three plain ones, which the game toolbar uses, take their size from `--toolbar-button-height` and `--toolbar-button-width`. An icon in its `toggled` slot replaces the first one while the button carries `data-toggled`, as the pause of the video does
+- `IconButton.astro` for a button or a link that shows only an icon, with a tooltip that names it. Its variant picks the look, and the plain ones, which the game toolbar uses, take their size from `--toolbar-button-height` and `--toolbar-button-width`. An icon in its `toggled` slot replaces the first one while the button carries `data-toggled`, as the pause of the video does
 - `LoopVideo.astro` for a silent video that loops while it is on screen, with its pause button and captions
 - `PageScrollIndicator.astro` for the scroll indicator of touch screens
 - `PaperCard.astro` for the paper surface under a drawing and under the book viewer, full bleed in both, so the drawing and the book reach the top and the sides of the card
@@ -52,7 +52,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 `Hero.astro` holds the title and the copy. The rest lives in `src/sections/hero`:
 
 - `DeviceFrame.astro` for the tablet frame around the game still, in the `--device-frame` color of each theme
-- `HeroBuy.astro` for the price, the two buttons, and the payment line
+- `HeroBuy.astro` for the price, the buttons, and the payment line
 - `HeroPrice.astro` for the price, the price per page, and the note under them
 - `PhonePicture.astro` for the book and the game in the phone copy. They load first on a phone, and a wider screen, which shows the showcase variant, does not download them
 - `ProductPair.astro` for the book and the game side by side with a plus between them. The compact variant sits in the phone copy, and the showcase variant fills the hero art from the tablet up, with the captions that line up with the buttons
@@ -66,7 +66,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 `FinalCallToAction.astro` holds the dark card, the copy, the price, the buy button, and the printed photo on the fridge. The rest lives in `src/sections/final-call-to-action`:
 
-- `FinalFlow.astro` for the three steps from buying to painting
+- `FinalFlow.astro` for the steps from buying to painting
 - `FinalShare.astro` for the WhatsApp and copy link buttons, with the share script
 - `FinalStars.astro` for the stars and the glow behind the card
 
@@ -93,7 +93,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 ## Offer parts
 
-`Offer.astro` holds the heading and the two columns. The rest lives in `src/sections/offer`:
+`Offer.astro` holds the heading and the columns. The rest lives in `src/sections/offer`:
 
 - `OfferGallery.astro` for the book pages with their thumbnails, and the gallery script
 - `OfferIncluded.astro` for what the book includes, with a tag on each item
@@ -153,7 +153,7 @@ The colors take as many columns as the drawing's own colors need, and the free c
 `src/styles` holds one concern per file.
 
 - `animations.css` holds the shared reveal, fade, and hover animations
-- `breakpoints.css` names the breakpoints, `--touch-screen` for a screen driven by touch, and the two layouts of the drawing screen: `--card-layout` for wide screens in landscape and `--stacked-layout` for every other screen. The override check knows these two never overlap
+- `breakpoints.css` names the breakpoints, `--touch-screen` for a screen driven by touch, and the layouts of the drawing screen: `--card-layout` for wide screens in landscape and `--stacked-layout` for every other screen. The override check knows these layouts never overlap
 - `layout.css` holds the container, the section spacing, and `.page-scroller`, the scrolling area of both pages, whose scrollbar stops above the footer
 - `media.css` sizes page art
 - `reset.css` sets element defaults

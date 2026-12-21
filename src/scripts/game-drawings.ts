@@ -1,8 +1,9 @@
 import type { DrawingProgress } from '#scripts/game-storage';
+import type { DrawingLevel } from '#source/game-drawings';
 import { requiredElement } from '#scripts/elements';
 import { loadProgress } from '#scripts/game-storage';
 import { gameProgressText } from '#source/copy';
-import { ALL_LEVELS_FILTER, DrawingLevel } from '#source/game-drawings';
+import { ALL_LEVELS_FILTER, drawingLevelOf, otherDrawingLevel } from '#source/game-drawings';
 import { hasPaint, isFinished, shownRatio } from '#source/paint-progress';
 
 const PERCENT_COUNT = 100;
@@ -24,10 +25,10 @@ const stateOrder = {
   [DrawingState.DONE]: 2,
   [DrawingState.GOING]: 0,
   [DrawingState.NEW]: 1,
-} as const;
+} satisfies Record<DrawingState, number>;
 const reducedMotionQuery = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 const revealObserver = new IntersectionObserver(revealEntries, { root: drawings, threshold: 0.1 });
-let currentFilter: string = ALL_LEVELS_FILTER;
+let currentLevel: DrawingLevel | null = null;
 let hasShownDrawings = false;
 
 export function hideDrawings(): void {
@@ -48,7 +49,7 @@ export function showDrawings(): void {
     showThumbnail(item, progress?.thumbnailUrl ?? null);
     showRatio(item, shownRatio(progress));
     item.dataset.state = drawingState;
-    item.hidden = currentFilter !== ALL_LEVELS_FILTER && item.dataset.level !== currentFilter;
+    item.hidden = currentLevel != null && item.dataset.level !== currentLevel;
     if (item.hidden) {
       continue;
     }
@@ -56,8 +57,7 @@ export function showDrawings(): void {
   }
   shown.sort(
     (one, other) =>
-      stateOrder[one.drawingState] - stateOrder[other.drawingState] ||
-      (one.drawingState === DrawingState.GOING ? other.lastPaintedAt - one.lastPaintedAt : 0),
+      stateOrder[one.drawingState] - stateOrder[other.drawingState] || recentFirst(one, other),
   );
   for (const [index, { item }] of shown.entries()) {
     item.style.order = String(index);
@@ -71,8 +71,19 @@ export function showDrawings(): void {
   }
 }
 
+function recentFirst(one: ShownItem, other: ShownItem): number {
+  switch (one.drawingState) {
+    case DrawingState.DONE:
+      return 0;
+    case DrawingState.GOING:
+      return other.lastPaintedAt - one.lastPaintedAt;
+    case DrawingState.NEW:
+      return 0;
+  }
+}
+
 function fillLastRow(): void {
-  if (currentFilter === ALL_LEVELS_FILTER) {
+  if (currentLevel == null) {
     moreItem.hidden = true;
     return;
   }
@@ -81,8 +92,7 @@ function fillLastRow(): void {
   const leftCount = (columnCount - (shownCount % columnCount)) % columnCount;
   moreItem.hidden = leftCount === 0;
   moreItem.style.gridColumn = `span ${String(Math.max(1, leftCount))}`;
-  moreItem.dataset.target =
-    currentFilter === DrawingLevel.SIMPLE ? DrawingLevel.DETAILED : DrawingLevel.SIMPLE;
+  moreItem.dataset.target = otherDrawingLevel(currentLevel);
 }
 
 function revealEntries(entries: ReadonlyArray<IntersectionObserverEntry>): void {
@@ -117,10 +127,11 @@ function revealItems(): void {
   }
 }
 
-function setFilter(next: string): void {
-  currentFilter = next;
+function setFilter(mode: string | undefined): void {
+  currentLevel = drawingLevelOf(mode);
+  const shownMode = currentLevel ?? ALL_LEVELS_FILTER;
   for (const button of filterButtons) {
-    button.setAttribute('aria-pressed', String(button.dataset.mode === next));
+    button.setAttribute('aria-pressed', String(button.dataset.mode === shownMode));
   }
   showDrawings();
   revealItems();
@@ -157,13 +168,13 @@ function stateOfProgress(progress: DrawingProgress | undefined): DrawingState {
 
 for (const button of filterButtons) {
   button.addEventListener('click', () => {
-    setFilter(button.dataset.mode ?? ALL_LEVELS_FILTER);
+    setFilter(button.dataset.mode);
   });
 }
 grid.addEventListener('click', (event) => {
   const target = event.target instanceof Element ? event.target : null;
   if (target?.closest('[data-part="game-more-button"]') != null) {
-    setFilter(moreItem.dataset.target ?? ALL_LEVELS_FILTER);
+    setFilter(moreItem.dataset.target);
   }
 });
 new ResizeObserver(fillLastRow).observe(grid);

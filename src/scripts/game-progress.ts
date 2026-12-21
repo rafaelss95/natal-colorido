@@ -10,10 +10,7 @@ export function persist(drawing: ActiveDrawing): void {
   drawing.spentInMilliseconds += now - drawing.since;
   drawing.since = now;
   const paintedRatio = coveredRatio(drawing.data.regions, drawing.numberColors);
-  const isPainted =
-    paintingState.mode === PaintMode.FREE
-      ? [...drawing.freeColors.values()].some((color) => color !== ERASER_INDEX)
-      : paintedRatio > 0;
+  const isPainted = hasModePaint(drawing, paintedRatio);
   const progress: DrawingProgress = {
     freeColors: [...drawing.freeColors],
     freeRatio: coveredRatio(drawing.data.regions, drawing.freeColors),
@@ -25,4 +22,13 @@ export function persist(drawing: ActiveDrawing): void {
     thumbnailUrl: isPainted ? thumbnailUrl() : null,
   };
   saveDrawingProgress(drawing.id, progress);
+}
+
+function hasModePaint(drawing: ActiveDrawing, paintedRatio: number): boolean {
+  switch (paintingState.mode) {
+    case PaintMode.BY_NUMBER:
+      return paintedRatio > 0;
+    case PaintMode.FREE:
+      return [...drawing.freeColors.values()].some((color) => color !== ERASER_INDEX);
+  }
 }

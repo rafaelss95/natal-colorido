@@ -10,7 +10,7 @@ Node comes from `.node-version`. `npm ci` installs the pinned tools, and `pre-co
 - `npm run check` runs every static check and the unit tests
 - `npm run build` and then `npm run test:browser` test the built site
 - `npm run check:lighthouse` scores the built site
-- `npm run book` redraws the scenes and builds the two PDFs, the game files, and the site images, as [Artwork](docs/artwork.md) explains
+- `pnpm run book` redraws the scenes and builds the PDFs, the game files, and the site images, as [Artwork](docs/artwork.md) explains
 
 ## Docs
 

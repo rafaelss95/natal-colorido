@@ -3,7 +3,7 @@ const EXACT_FRACTION_DIGIT_COUNT = 60;
 const ROUNDING_TIE_FRACTION = 0.5;
 const TENTH = 0.1;
 const TENTHS_TIE_DIGIT = '5';
-const trailingZerosPattern = /^0*$/u;
+const TRAILING_ZEROS_PATTERN = /^0*$/u;
 
 export function roundHalfToEven(value: number): number {
   const whole = Math.floor(value);
@@ -19,7 +19,7 @@ export function roundToTenths(value: number): number {
   const [tenthDigit = ''] = fraction;
   const [, hundredthDigit = '', ...remainingDigits] = fraction;
   const isTie =
-    hundredthDigit === TENTHS_TIE_DIGIT && trailingZerosPattern.test(remainingDigits.join(''));
+    hundredthDigit === TENTHS_TIE_DIGIT && TRAILING_ZEROS_PATTERN.test(remainingDigits.join(''));
   if (!isTie) {
     return Number(value.toFixed(1));
   }

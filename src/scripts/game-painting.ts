@@ -1,4 +1,5 @@
 import type { ActiveDrawing } from '#scripts/game-painting-state';
+import type { SheetPoint } from '#scripts/game-regions';
 import { loadGameData } from '#assets/game-data';
 import { requiredElement } from '#scripts/elements';
 import { SHEET_HEIGHT_IN_PIXELS, SHEET_WIDTH_IN_PIXELS, regionIndex } from '#scripts/game-canvas';
@@ -33,7 +34,7 @@ import { fitSheet, onSheetTap } from '#scripts/game-view';
 import { onShortcut } from '#scripts/shortcuts';
 import { copy, gameToastWrongColor } from '#source/copy';
 import { shownColorNumbers } from '#source/drawing-data';
-import { PaintMode, coveredRatio, savedMode } from '#source/paint-progress';
+import { PaintMode, coveredRatio, paintModeOf, savedMode } from '#source/paint-progress';
 import { Shortcut } from '#source/typed-shortcut';
 
 const TAP_REACH_IN_PIXELS = 14;
@@ -97,13 +98,7 @@ function completeDrawing(): void {
     if (region.number === 0) {
       continue;
     }
-    if (paintingState.mode === PaintMode.BY_NUMBER) {
-      drawing.numberColors.set(position + 1, region.number);
-      continue;
-    }
-    if (!drawing.freeColors.has(position + 1)) {
-      drawing.freeColors.set(position + 1, paintingState.freeIndex);
-    }
+    completeRegion(drawing, position + 1, region.number);
   }
   paintingState.selectedNumber = numberToSelect(drawing);
   settleAnimations(drawing);
@@ -191,6 +186,28 @@ async function loadDrawing(
   return drawing;
 }
 
+function completeRegion(drawing: ActiveDrawing, region: number, number: number): void {
+  switch (paintingState.mode) {
+    case PaintMode.BY_NUMBER:
+      drawing.numberColors.set(region, number);
+      return;
+    case PaintMode.FREE:
+      if (!drawing.freeColors.has(region)) {
+        drawing.freeColors.set(region, paintingState.freeIndex);
+      }
+      return;
+  }
+}
+
+function modeColors(drawing: ActiveDrawing): Map<number, number> {
+  switch (paintingState.mode) {
+    case PaintMode.BY_NUMBER:
+      return drawing.numberColors;
+    case PaintMode.FREE:
+      return drawing.freeColors;
+  }
+}
+
 function setMode(next: PaintMode): void {
   if (paintingState.drawing != null && next !== paintingState.mode) {
     showToast(copy.text.gameToastModes);
@@ -234,25 +251,37 @@ function tapDrawing(clientX: number, clientY: number): void {
     setPeeking(false);
     return;
   }
-  if (paintingState.mode === PaintMode.FREE) {
-    const region = drawing.regions.owners[point.row * SHEET_WIDTH_IN_PIXELS + point.column] ?? 0;
-    if (region === 0) {
+  const tap = { clientX, clientY, point };
+  switch (paintingState.mode) {
+    case PaintMode.BY_NUMBER:
+      tapNumber(drawing, tap);
       return;
-    }
-    const wasCovered = coveredRatio(drawing.data.regions, drawing.freeColors) >= 1;
-    drawing.freeColors.set(region, paintingState.freeIndex);
-    showRipple(clientX, clientY, colorText(freeColor(paintingState.freeIndex)));
-    const isFinished = !wasCovered && coveredRatio(drawing.data.regions, drawing.freeColors) >= 1;
-    animateFill(drawing, region);
-    if (isFinished) {
-      settleAnimations(drawing);
-    }
-    persist(drawing);
-    if (isFinished) {
-      celebrate(drawing);
-    }
+    case PaintMode.FREE:
+      tapFree(drawing, tap);
+      return;
+  }
+}
+
+function tapFree(drawing: ActiveDrawing, { clientX, clientY, point }: SheetTap): void {
+  const region = drawing.regions.owners[point.row * SHEET_WIDTH_IN_PIXELS + point.column] ?? 0;
+  if (region === 0) {
     return;
   }
+  const wasCovered = coveredRatio(drawing.data.regions, drawing.freeColors) >= 1;
+  drawing.freeColors.set(region, paintingState.freeIndex);
+  showRipple(clientX, clientY, colorText(freeColor(paintingState.freeIndex)));
+  const isFinished = !wasCovered && coveredRatio(drawing.data.regions, drawing.freeColors) >= 1;
+  animateFill(drawing, region);
+  if (isFinished) {
+    settleAnimations(drawing);
+  }
+  persist(drawing);
+  if (isFinished) {
+    celebrate(drawing);
+  }
+}
+
+function tapNumber(drawing: ActiveDrawing, { clientX, clientY, point }: SheetTap): void {
   const reach = Math.max(
     TAP_REACH_MINIMUM_IN_PIXELS,
     Math.round(TAP_REACH_IN_PIXELS / point.reach),
@@ -278,13 +307,13 @@ onSheetTap((point) => {
 numberSwatches.addEventListener('click', (event) => {
   const swatch =
     event.target instanceof Element
-      ? event.target.closest<HTMLElement>('.game-palette-swatch')
+      ? event.target.closest<HTMLElement>('[data-part="game-swatch"]')
       : null;
   if (swatch == null) {
     return;
   }
   paintingState.selectedNumber = Number(swatch.dataset.number);
-  for (const other of numberSwatches.querySelectorAll('.game-palette-swatch')) {
+  for (const other of numberSwatches.querySelectorAll('[data-part="game-swatch"]')) {
     other.setAttribute('aria-pressed', String(other === swatch));
   }
   setPeeking(false);
@@ -292,7 +321,7 @@ numberSwatches.addEventListener('click', (event) => {
 });
 for (const button of modeButtons) {
   button.addEventListener('click', () => {
-    setMode(button.dataset.mode === PaintMode.FREE ? PaintMode.FREE : PaintMode.BY_NUMBER);
+    setMode(paintModeOf(button.dataset.mode));
   });
 }
 peekButton.addEventListener('click', () => {
@@ -320,11 +349,7 @@ requiredElement<HTMLButtonElement>('[data-part="game-restart-confirm"]').addEven
     if (drawing == null) {
       return;
     }
-    if (paintingState.mode === PaintMode.FREE) {
-      drawing.freeColors.clear();
-    } else {
-      drawing.numberColors.clear();
-    }
+    modeColors(drawing).clear();
     paintingState.selectedNumber = numberToSelect(drawing);
     drawAll();
     renderSwatches();
@@ -339,3 +364,5 @@ if (completeButton != null) {
 }
 
 type DrawingUrls = { ink: string; map: string };
+
+type SheetTap = { clientX: number; clientY: number; point: SheetPoint };

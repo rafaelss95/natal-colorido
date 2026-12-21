@@ -12,24 +12,43 @@ const themeToggle = requiredElement<HTMLButtonElement>('[data-part="theme-toggle
 const themeIcons = requiredElement<HTMLElement>('[data-part="theme-toggle-icons"]');
 
 function applyTheme(theme: Theme): void {
-  const isDark = theme === Theme.DARK;
   store.dataset.theme = theme;
-  const label = isDark ? themeToggle.dataset.lightLabel : themeToggle.dataset.darkLabel;
-  const title = isDark ? themeToggle.dataset.lightTitle : themeToggle.dataset.darkTitle;
-  themeToggle.setAttribute('aria-label', label == null ? '' : label);
-  themeToggle.dataset.tooltip = title == null ? '' : title;
+  const { label, title } = toggleTexts(theme);
+  themeToggle.setAttribute('aria-label', label ?? '');
+  themeToggle.dataset.tooltip = title ?? '';
 }
 
 function currentTheme(): Theme {
-  return store.dataset.theme === Theme.DARK ? Theme.DARK : Theme.LIGHT;
+  return Object.values(Theme).find((theme) => theme === store.dataset.theme) ?? Theme.LIGHT;
+}
+
+function otherTheme(theme: Theme): Theme {
+  switch (theme) {
+    case Theme.DARK:
+      return Theme.LIGHT;
+    case Theme.LIGHT:
+      return Theme.DARK;
+  }
+}
+
+function toggleTexts(theme: Theme): ToggleTexts {
+  const { darkLabel, darkTitle, lightLabel, lightTitle } = themeToggle.dataset;
+  switch (theme) {
+    case Theme.DARK:
+      return { label: lightLabel, title: lightTitle };
+    case Theme.LIGHT:
+      return { label: darkLabel, title: darkTitle };
+  }
 }
 
 applyTheme(currentTheme());
 themeToggle.addEventListener('click', () => {
-  const next = currentTheme() === Theme.DARK ? Theme.LIGHT : Theme.DARK;
+  const next = otherTheme(currentTheme());
   themeIcons.dataset.switching = '';
   applyTheme(next);
   if (!saveText(THEME_STORAGE_KEY, next)) {
     themeToggle.dataset.themeUnsaved = '';
   }
 });
+
+type ToggleTexts = { label: string | undefined; title: string | undefined };

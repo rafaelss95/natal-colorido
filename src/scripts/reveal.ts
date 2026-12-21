@@ -14,6 +14,6 @@ const revealObserver = new IntersectionObserver(
   { root: scroller, rootMargin: '-60px' },
 );
 
-for (const element of document.querySelectorAll('.reveal')) {
+for (const element of document.querySelectorAll('[data-reveal]')) {
   revealObserver.observe(element);
 }

@@ -9,7 +9,7 @@ import {
 } from '#build/crispim-mail-document';
 import { giftCardImage } from '#build/gift-card';
 import { captureImages, printDocuments } from '#build/pdf-printer';
-import { DeliveredBook, saveDeliveredDigests } from '#source/delivered-files';
+import { DeliveredProduct, saveDeliveredDigests } from '#source/delivered-files';
 
 const bookFolder = join(import.meta.dirname, '..');
 const outputFolder = join(bookFolder, 'out');
@@ -45,7 +45,7 @@ async function buildCrispimMail(): Promise<void> {
       ],
       workFolder,
     );
-    saveDeliveredDigests(join(import.meta.dirname, '..', '..'), DeliveredBook.GIFT);
+    saveDeliveredDigests(join(import.meta.dirname, '..', '..'), DeliveredProduct.GIFT);
   } finally {
     rmSync(workFolder, { force: true, recursive: true });
   }

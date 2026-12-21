@@ -1,3 +1,5 @@
+import { Version } from '#drawing/kit/version';
+
 export enum Color {
   BLUE = '#3d8fd6',
   BLUE_LIGHT = '#7cb9ea',
@@ -47,4 +49,13 @@ export enum Color {
   WHITE = '#ffffff',
   WOOD = '#b67a43',
   WOOD_SHADE = '#8f5a2b',
+}
+
+export function pageBackground(version: Version): Color {
+  switch (version) {
+    case Version.COLOR:
+      return Color.CREAM;
+    case Version.LINE:
+      return Color.WHITE;
+  }
 }

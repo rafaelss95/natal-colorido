@@ -11,7 +11,7 @@
   }
 }
 
-.hover-lift.reveal {
+.hover-lift[data-reveal] {
   @media (prefers-reduced-motion: no-preference) {
     transition:
       box-shadow var(--duration-250) var(--ease-standard),
@@ -49,7 +49,7 @@
   }
 }
 
-.hover-lift:not(.reveal) {
+.hover-lift:not([data-reveal]) {
   @media (prefers-reduced-motion: no-preference) {
     transition:
       box-shadow var(--duration-250) var(--ease-standard),
@@ -173,7 +173,7 @@
   }
 }
 
-.reveal:not(.hover-lift) {
+[data-reveal]:not(.hover-lift) {
   @media (prefers-reduced-motion: no-preference) {
     transition:
       opacity var(--duration-600) var(--ease-out) var(--reveal-delay, 0s),
@@ -185,7 +185,7 @@
   }
 }
 
-[data-enhanced] .reveal:not([data-visible]) {
+[data-enhanced] [data-reveal]:not([data-visible]) {
   opacity: 0;
 
   @media (prefers-reduced-motion: no-preference) {

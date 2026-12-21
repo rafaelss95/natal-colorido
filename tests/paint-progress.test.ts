@@ -6,6 +6,7 @@ import {
   coveredRatio,
   hasPaint,
   isFinished,
+  paintModeOf,
   savedMode,
   shownRatio,
 } from '#source/paint-progress';
@@ -109,4 +110,9 @@ test('a drawing holds paint when either mode covers a numbered part', () => {
   expect(hasPaint(emptyProgress)).toBe(false);
   expect(hasPaint({ ...emptyProgress, freeRatio: SOME_RATIO })).toBe(true);
   expect(hasPaint({ ...emptyProgress, paintedRatio: SOME_RATIO })).toBe(true);
+});
+
+test('paintModeOf reads a mode and falls back to painting by number', () => {
+  expect(paintModeOf(PaintMode.FREE)).toBe(PaintMode.FREE);
+  expect(paintModeOf(undefined)).toBe(PaintMode.BY_NUMBER);
 });

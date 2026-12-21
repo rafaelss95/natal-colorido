@@ -6,7 +6,7 @@ import type {
   ShapeItem,
   TubeItem,
 } from '#drawing/kit/drawing';
-import { Color } from '#drawing/kit/color';
+import { Color, pageBackground } from '#drawing/kit/color';
 import { DrawingItemKind } from '#drawing/kit/drawing';
 import { roundToDigits } from '#drawing/kit/number-format';
 import { Version } from '#drawing/kit/version';
@@ -30,14 +30,13 @@ export function renderBody(drawing: Drawing, version: Version, clipPrefix: strin
 export function renderDrawing(drawing: Drawing, version: Version): string {
   const writer = new SvgWriter(version, CLIP_PREFIX);
   writer.writeItems(drawing.items());
-  const background = version === Version.COLOR ? Color.CREAM : Color.WHITE;
   const size = `width="${String(drawing.width)}" height="${String(drawing.height)}"`;
   const preview = `width="${String(PREVIEW_WIDTH_IN_PIXELS)}" height="${String(PREVIEW_HEIGHT_IN_PIXELS)}"`;
   const viewBox = `0 0 ${String(drawing.width)} ${String(drawing.height)}`;
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" ${preview} viewBox="${viewBox}">`,
     writer.definitionsText(),
-    `<rect ${size} fill="${background}"/>`,
+    `<rect ${size} fill="${pageBackground(version)}"/>`,
     writer.bodyText(),
     '</svg>\n',
   ].join('');

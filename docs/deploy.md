@@ -36,7 +36,7 @@ The Meta pixel stays off unless the build environment sets `META_PIXEL_ENABLED` 
 
 With the switch off, the content security policy does not allow the Meta hosts, the store sends no events, and the privacy page hides the ad topic.
 
-With the switch on, the policy allows four hosts.
+With the switch on, the policy allows these hosts.
 
 - `https://connect.facebook.net` for the pixel script
 - `https://www.facebook.com` for its image, its connection, its event form, and its hidden frame
@@ -60,7 +60,7 @@ Before the first deploy to `main`, the domain has to serve the Worker. In the Cl
 
 ## Game page
 
-The game page under `/jogo/` stays out of search results three ways: it is missing from the sitemap, its layout carries a `noindex, nofollow` robots tag, and `public/_headers` sends `X-Robots-Tag: noindex, nofollow` for every file under `/jogo/`, including the numbered PDF. It loads only the Cloudflare Web Analytics beacon.
+The game page under `/jogo/` stays out of search results in several ways: it is missing from the sitemap, its layout carries a `noindex, nofollow` robots tag, and `public/_headers` sends `X-Robots-Tag: noindex, nofollow` for every file under `/jogo/`, including the numbered PDF. It loads only the Cloudflare Web Analytics beacon.
 
 Builds outside production, such as the branch Previews and local builds, add a Jogo link to the store footer and a link home to the game footer, so both pages are easy to reach while testing. The production build leaves those links out.
 

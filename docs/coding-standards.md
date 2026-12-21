@@ -36,9 +36,9 @@ A parameter is `ReadonlyArray<T>` unless the function changes it.
 
 Fuse a chain of array methods into one pass when the intermediate array is thrown away. Use a `for` loop with `push` when the fused callback would be hard to read.
 
-Name things in full. A collection is plural. A number ends in `Count` or `Number`. A name is positive. Invert the condition instead of using a negative name. A boolean starts with `is`, `has`, `can`, or `should`. A comparator takes `(one, other)`, including one declared as its own function.
+Name things in full. A collection is plural. A number ends in `Count` or `Number`. A name is positive. Invert the condition instead of using a negative name. A boolean starts with `can`, `has`, `is`, or `should`. A comparator takes `(one, other)`, including one declared as its own function.
 
-A numeric constant is named for what it measures. A duration names its time unit, such as `IN_MILLISECONDS` or `IN_SECONDS`. A size names its unit, such as `IN_REM`, `IN_PIXELS`, or `IN_PERCENT`. Two concepts that share a value still get two constants.
+A numeric constant is named for what it measures. A duration names its time unit, such as `IN_MILLISECONDS` or `IN_SECONDS`. A size names its unit, such as `IN_PERCENT`, `IN_PIXELS`, or `IN_REM`. Two concepts that share a value still get two constants.
 
 A function returns `null` for an absent value.
 
@@ -86,7 +86,7 @@ A global class never sets a property that a component sets on the same element. 
 
 A color or another value that changes with the theme, such as the icon the theme toggle shows, is a token with its light value on `.store[data-theme="light"]` and its dark value on `.store[data-theme="dark"]` in `theme.css`. A token that is the same in both themes sits on `.store`. Components use the token and do not add a dark theme rule.
 
-Name a token by its role or by the color it holds, as in `--background`, `--text-soft`, or `--pine-ink`. Do not prefix tokens with the project name. Delete a token nothing reads.
+Name a token by its role or by the color it holds, as in `--background`, `--pine-ink`, or `--text-soft`. Do not prefix tokens with the project name. Delete a token nothing reads.
 
 Where the space changes between siblings, group them in a wrapper with its own `gap`. An optical nudge uses `translate` or padding, and an overlap uses relative positioning.
 
@@ -96,7 +96,7 @@ A radius token is named by its size in pixels, from `--radius-2` to `--radius-32
 
 A duration token is named by its time in milliseconds, from `--duration-150` to `--duration-1200`. Decorative motion that does not answer the visitor, such as the float of the cards and the fall of the confetti, keeps its time in a named custom property of its component, as the snowfall does with `--duration` and `--delay`.
 
-A font size token is named by its size in pixels, from `--font-size-11` to `--font-size-56`. Text that follows the size of its box, such as the discount seal, sits in a size container and uses `cqw`.
+A font size token is named by its size in pixels, from `--font-size-12` to `--font-size-56`. Text that follows the size of its box, such as the discount seal, sits in a size container and uses `cqw`.
 
 Layers take a token named after what they lift, such as `--layer-header` or `--layer-tooltip`, so a `z-index` says what sits above what. `--layer-raised` lifts an element over its siblings. Two layers that share a number still get two tokens.
 
@@ -153,7 +153,7 @@ Pick the image format by what the image is:
 
 Vitest files end in `.test.ts`, and each one tests one module. An enum that only lists its members needs no test of its own.
 
-Browser tests end in `.spec.ts`, one file per feature, named after the script in `src/scripts` it exercises where there is one, as in `tests/browser/faq.spec.ts`. They use `getByRole`, `getByLabel`, and `getByText`. Drive the page with clicks, keys, dragging, and hover.
+Browser tests end in `.spec.ts`, one file per feature, named after the script in `src/scripts` it exercises where there is one, as in `tests/browser/faq.spec.ts`. They use `getByLabel`, `getByRole`, and `getByText`. Drive the page with clicks, keys, dragging, and hover.
 
 ## Verification
 

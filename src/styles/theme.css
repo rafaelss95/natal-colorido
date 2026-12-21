@@ -42,8 +42,6 @@
   --blob-pink: #513869;
   --book-ink: #f3eadf;
   --book-paper-background: #202f58;
-  --book-paper-shadow: 0 0 0 0.0625rem rgb(243 234 223 / 10%);
-  --book-under-shade: rgb(0 0 0 / 60%);
   --bulb-glow: brightness(1.2) drop-shadow(0 0 0.3125rem #ffdc79);
   --card-background: #202f58;
   --cranberry: #c73a4a;
@@ -84,8 +82,6 @@
   --blob-pink: color-mix(in srgb, var(--paint-pink) 30%, transparent);
   --book-ink: #2e221c;
   --book-paper-background: #fff;
-  --book-paper-shadow: 0 0 0 0.0625rem rgb(46 34 28 / 8%);
-  --book-under-shade: rgb(46 34 28 / 30%);
   --bulb-glow: none;
   --card-background: #fff;
   --cranberry: #b3313e;

@@ -106,7 +106,7 @@ export function roundedPolygon(vertices: ReadonlyArray<Point>, amount: number): 
 export function scallopsAlong(points: ReadonlyArray<Point>, bump: number, isClosed = true): string {
   const [first] = points;
   if (first == null) {
-    return '';
+    throw new EmptyScallopsError();
   }
   const sequence = isClosed ? [...points, first] : points;
   let path = `M${pair(first)}`;
@@ -164,6 +164,13 @@ function roundHalfEven(value: number): number {
     return Math.round(value);
   }
   return lower % HALVING_DIVISOR === 0 ? lower : lower + 1;
+}
+
+export class EmptyScallopsError extends Error {
+  constructor() {
+    super('Scallops need at least one point to follow.');
+    this.name = 'EmptyScallopsError';
+  }
 }
 
 export type EllipsePointsOptions = {

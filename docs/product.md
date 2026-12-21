@@ -29,7 +29,7 @@ Parents and relatives of children from 2 to 8 who want a cheap activity for the 
 The sections run in this order.
 
 1. Hero with the title, the price, and the buy button
-2. Drawings, a grid of three marked samples with zoom, a switch between line art and colored pages that the zoom repeats, and a card with the remaining drawing count and a buy button. Visitors can download one free A4 drawing of Crispim without signing up. The sheet carries the address of the site and a QR code, so whoever sees it can find the store
+2. Drawings, a grid of marked samples with zoom, a switch between line art and colored pages that the zoom repeats, and a card with the remaining drawing count and a buy button. Visitors can download one free A4 drawing of Crispim without signing up. The sheet carries the address of the site and a QR code, so whoever sees it can find the store
 3. Who it is for
 4. Bonus, the color by number game
 5. Offer with the details, the price, the buy button, and the guarantee and delivery notes

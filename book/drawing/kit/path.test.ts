@@ -5,6 +5,7 @@ import {
   degreesToRadians,
   ellipse,
   ellipsePoints,
+  EmptyScallopsError,
   fixed,
   lens,
   pointedStar,
@@ -73,7 +74,7 @@ test('scallopsAlong bulges between points and can stay open', () => {
   const openPath = 'M0.0 0.0A5.1 5.1 0 0 1 10.0 0.0A5.1 5.1 0 0 1 10.0 10.0';
   expect(scallopsAlong(points, SCALLOP_BUMP_IN_PIXELS)).toBe(`${openPath}A7.2 7.2 0 0 1 0.0 0.0Z`);
   expect(scallopsAlong(points, SCALLOP_BUMP_IN_PIXELS, false)).toBe(openPath);
-  expect(scallopsAlong([], SCALLOP_BUMP_IN_PIXELS)).toBe('');
+  expect(() => scallopsAlong([], SCALLOP_BUMP_IN_PIXELS)).toThrow(EmptyScallopsError);
 });
 
 test('lens draws a pointed leaf along its angle', () => {

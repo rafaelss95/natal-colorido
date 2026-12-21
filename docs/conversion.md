@@ -71,7 +71,7 @@ Cookieless mode is off on purpose, because the PostHog SDK refuses to record a s
 
 With the same consent, PostHog also counts the clicks toward the checkout. A click on any buy link that leads there sends one `checkout_clicked`, by mouse, by keyboard, or with a middle or modified click that opens a new tab. The event means a click toward the checkout, not an opened checkout or a sale.
 
-It carries `cta_location`, the `data-checkout-location` of the part of the page around the link, such as `header`, `hero`, `mobile-bar`, or `offer`, and `other` outside them. It also carries `utm_campaign` and `utm_content` when the visit arrived with them, read from the buy link that already passes them to the checkout.
+It carries `checkout_location`, the `data-checkout-location` of the part of the page around the link, such as `header`, `hero`, `mobile-bar`, or `offer`, and `other` outside them. It also carries `utm_campaign` and `utm_content` when the visit arrived with them, read from the buy link that already passes them to the checkout.
 
 `source/checkout-click.ts` builds the event, and `src/scripts/checkout-click.ts` listens to the clicks from the moment the page runs. The script reads the saved cookie choice on every click, so nothing is sent before the visitor accepts, after a refusal, or once the saved choice is no longer accepted. The link works the same in every case.
 
@@ -81,7 +81,7 @@ A double click counts once. A long press that opens a new tab on a phone fires n
 
 PostHog starts only after the page has loaded and the browser is idle. Safari has no idle callback, so it waits two more seconds, and every browser on the iPhone uses Safari, including the Instagram one. A tap in those first seconds used to be lost, while the `$pageview` and `$pageleave` of the same visit still arrived.
 
-Now that click leaves through `earlyCheckoutClickBeacon`, a `sendBeacon` straight to the capture endpoint of PostHog in the format the SDK itself uses. It carries the two UTM fields, `cta_location`, the project key, and these details.
+Now that click leaves through `earlyCheckoutClickBeacon`, a `sendBeacon` straight to the capture endpoint of PostHog in the format the SDK itself uses. It carries the UTM fields, `checkout_location`, the project key, and these details.
 
 - The device, as `eventContext` in `source/event-context.ts` reads it
 - The session id that PostHog then starts with, so the click and the pageview of the visit share one session
@@ -99,7 +99,7 @@ The device comes from the same functions of `@posthog/core` that the SDK uses. T
 - `$webview_app` and its version, such as Instagram
 - The screen and viewport sizes
 
-It leaves out three details.
+It leaves out these details.
 
 - `$browser_version`, whose patterns would add weight to every page for a detail no report uses
 - `$lib_version`, since the SDK did not build the event
@@ -109,13 +109,13 @@ It leaves out three details.
 
 Once PostHog runs, the click leaves through PostHog with `sendBeacon`. `withoutPrivateCheckoutDetails` keeps only the properties above and the technical ones PostHog needs. It drops the page address, the referrer, click ids such as `fbclid`, the other UTM fields, and person properties.
 
-Each click takes one of the two paths, never both, and neither makes the link wait.
+Each click takes one of these paths, never both, and neither makes the link wait.
 
 ### Checking the event
 
 To check it, open PostHog, go to Activity, and filter by the event `checkout_clicked`.
 
-To test it in production, open the store on a phone with a test `utm_campaign` and `utm_content`, accept the cookie notice, tap a buy button at once, and close the checkout without paying. Activity then shows one `checkout_clicked` with those two values, the `cta_location` of the button, and the device, next to the `$pageview` of the visit.
+To test it in production, open the store on a phone with a test `utm_campaign` and `utm_content`, accept the cookie notice, tap a buy button at once, and close the checkout without paying. Activity then shows one `checkout_clicked` with those values, the `checkout_location` of the button, and the device, next to the `$pageview` of the visit.
 
 A click that came before PostHog started has `$lib` but no `$lib_version`. Its `$session_id` is the one of the `$pageview` when PostHog started while the checkout opened.
 

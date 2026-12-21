@@ -76,19 +76,19 @@ export async function writeBookPageImages(
   );
   const watermark = Buffer.from(watermarkSvg(galleryFrame));
   for (const { fit, page } of pages) {
-    const path = join(workFolder, `${page}.png`);
-    if (fit === PageFit.BLEED) {
-      await sharp(path)
-        .resize(galleryFrame.width, galleryFrame.height, { fit: 'cover' })
-        .webp({ quality: SITE_WEBP_QUALITY })
-        .toFile(join(samplesFolder, `${page}.webp`));
-      continue;
+    const sample = await samplePage(join(workFolder, `${page}.png`), fit, watermark);
+    await sample.webp({ quality: SITE_WEBP_QUALITY }).toFile(join(samplesFolder, `${page}.webp`));
+  }
+}
+
+async function samplePage(path: string, fit: PageFit, watermark: Buffer): Promise<Sharp> {
+  switch (fit) {
+    case PageFit.BLEED:
+      return sharp(path).resize(galleryFrame.width, galleryFrame.height, { fit: 'cover' });
+    case PageFit.FRAMED: {
+      const framed = await framedPage(path);
+      return framed.composite([{ input: watermark }]);
     }
-    const framed = await framedPage(path);
-    await framed
-      .composite([{ input: watermark }])
-      .webp({ quality: SITE_WEBP_QUALITY })
-      .toFile(join(samplesFolder, `${page}.webp`));
   }
 }
 

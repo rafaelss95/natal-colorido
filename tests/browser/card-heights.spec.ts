@@ -84,13 +84,11 @@ function sectionBoxes(thresholds: CardThresholds): SectionBoxes {
         style.backgroundColor !== 'rgba(0, 0, 0, 0)' ||
         style.backgroundImage !== 'none' ||
         style.boxShadow !== 'none';
-      return (
-        hasSurface &&
-        element.closest('[aria-hidden="true"]') == null &&
+      const isLarge =
         Number(style.borderTopLeftRadius.replace('px', '')) >= thresholds.minimumRadiusInPixels &&
         box.height >= thresholds.minimumHeightInPixels &&
-        box.width >= thresholds.minimumWidthInPixels
-      );
+        box.width >= thresholds.minimumWidthInPixels;
+      return hasSurface && isLarge && element.closest('[aria-hidden="true"]') == null;
     },
   );
   const cards = candidates.filter(

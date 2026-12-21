@@ -33,7 +33,7 @@ const steps = [
   numberedBookStepOrder(FIRST_COLOR_NUMBER),
   bookCopy.text.numberedBookStepFree,
 ] as const;
-const hexPrefixPattern = /^#/u;
+const HEX_PREFIX_PATTERN = /^#/u;
 
 export function answersSheets(assets: BookAssets): string {
   return pagedGrid(ANSWERS_PAGE_DRAWING_COUNT, (start) => {
@@ -59,7 +59,7 @@ export function legendStyles(analyses: ReadonlyArray<DrawingAnalysis>): string {
   return Array.from(
     colors,
     (color) =>
-      `.legend-dot[data-color="${color.replace(hexPrefixPattern, '')}"] { background: ${color}; }`,
+      `.legend-dot[data-color="${color.replace(HEX_PREFIX_PATTERN, '')}"] { background: ${color}; }`,
   ).join('\n');
 }
 
@@ -138,7 +138,7 @@ function legendHtml({ palette, regions }: DrawingAnalysis): string {
       continue;
     }
     items.push(
-      `<div class="legend-item"><div class="legend-dot" data-color="${color.replace(hexPrefixPattern, '')}"><span>${String(shownNumber)}</span></div><p class="legend-name">${escapeHtml(colorNameText(name))}</p></div>`,
+      `<div class="legend-item"><div class="legend-dot" data-color="${color.replace(HEX_PREFIX_PATTERN, '')}"><span>${String(shownNumber)}</span></div><p class="legend-name">${escapeHtml(colorNameText(name))}</p></div>`,
     );
   }
   return items.join('');

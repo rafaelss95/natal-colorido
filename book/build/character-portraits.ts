@@ -150,12 +150,7 @@ function drawnMask(image: RasterImage, crop: PortraitCrop, options: CutOutOption
       const sourceRow = crop.top + row;
       const offset = (sourceRow * image.width + sourceColumn) * image.channelCount;
       const lightest = Math.min(...image.pixels.subarray(offset, offset + ALPHA_CHANNEL_INDEX));
-      const isErased =
-        erased != null &&
-        sourceColumn >= erased.left &&
-        sourceColumn < erased.right &&
-        sourceRow >= erased.top &&
-        sourceRow < erased.bottom;
+      const isErased = erased != null && isInsideCrop(erased, sourceColumn, sourceRow);
       pixels[row * width + column] = !isErased && lightest < backgroundMinimumChannel ? 1 : 0;
     }
   }
@@ -192,6 +187,10 @@ async function writeCrispimWithGift(portraitFolder: string): Promise<void> {
     .resize({ height: STANDING_HEIGHT_IN_PIXELS })
     .webp({ alphaQuality: 100, quality: PORTRAIT_WEBP_QUALITY })
     .toFile(join(portraitFolder, 'crispim-with-gift.webp'));
+}
+
+function isInsideCrop(crop: PortraitCrop, column: number, row: number): boolean {
+  return column >= crop.left && column < crop.right && row >= crop.top && row < crop.bottom;
 }
 
 type CastLayout = {

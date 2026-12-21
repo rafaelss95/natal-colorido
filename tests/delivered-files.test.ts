@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import {
-  DeliveredBook,
+  DeliveredProduct,
   deliveredDigestsText,
   deliveredFiles,
   saveDeliveredDigests,
@@ -17,13 +17,13 @@ test('the digests are sorted by path', () => {
 
 test('a book saves the digests of its files and keeps the others', () => {
   const files = Object.fromEntries(
-    deliveredFiles(DeliveredBook.GIFT).map((path) => [path, `made ${path}`]),
+    deliveredFiles(DeliveredProduct.GIFT).map((path) => [path, `made ${path}`]),
   );
   const root = writeTree({
     ...files,
     'book/delivered-files.json': '{ "book/out/natal-colorido.pdf": "kept" }\n',
   });
-  saveDeliveredDigests(root, DeliveredBook.GIFT);
+  saveDeliveredDigests(root, DeliveredProduct.GIFT);
   const saved = JSON.parse(readFileSync(join(root, 'book/delivered-files.json'), 'utf8')) as Record<
     string,
     string
@@ -34,15 +34,15 @@ test('a book saves the digests of its files and keeps the others', () => {
     'book/out/correio-do-crispim.pdf',
     'book/out/natal-colorido.pdf',
   ]);
-  expect(deliveredFiles(DeliveredBook.BOOK)).toContain('book/out/pinte-por-numero.pdf');
+  expect(deliveredFiles(DeliveredProduct.BOOK)).toContain('book/out/pinte-por-numero.pdf');
 });
 
 test('a book without saved digests starts a new file', () => {
   const files = Object.fromEntries(
-    deliveredFiles(DeliveredBook.BOOK).map((path) => [path, `made ${path}`]),
+    deliveredFiles(DeliveredProduct.BOOK).map((path) => [path, `made ${path}`]),
   );
   const root = writeTree(files);
-  saveDeliveredDigests(root, DeliveredBook.BOOK);
+  saveDeliveredDigests(root, DeliveredProduct.BOOK);
   expect(readFileSync(join(root, 'book/delivered-files.json'), 'utf8')).toContain(
     'book/out/natal-colorido.pdf',
   );

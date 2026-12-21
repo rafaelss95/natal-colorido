@@ -1,5 +1,7 @@
 ---
-import { HeroDoodle } from '#source/hero-doodle';
+import { HeroDoodle } from '#source/props/hero-doodle';
+
+type DoodleDrawing = { paths: ReadonlyArray<string>; viewBox: string };
 
 type Props = { doodle: HeroDoodle };
 
@@ -28,7 +30,7 @@ const drawings = {
     ],
     viewBox: '0 0 40 40',
   },
-} as const;
+} satisfies Record<HeroDoodle, DoodleDrawing>;
 const doodleClasses = {
   [HeroDoodle.ARROW]: 'crayon-doodle-arrow',
   [HeroDoodle.SPARKLES]: 'crayon-doodle-sparkles',

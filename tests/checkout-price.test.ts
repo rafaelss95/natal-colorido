@@ -5,7 +5,6 @@ import { prices } from '#source/prices';
 
 const DAY_AFTER_OFFER = new Date('2026-12-25T00:07:00-03:00');
 const FOUND_STATUS_NUMBER = 200;
-const MISSING_STATUS_NUMBER = 404;
 const OFFER_DAY = new Date('2026-12-18T12:00:00-03:00');
 
 function checkoutPage(priceInCents: number): string {
@@ -29,7 +28,7 @@ test('the checkout has to charge what the site shows on that day', () => {
 });
 
 test('a checkout page that does not answer or hides its price is a problem', () => {
-  expect(checkoutProblems({ status: MISSING_STATUS_NUMBER, text: '' }, OFFER_DAY)).toEqual([
+  expect(checkoutProblems({ status: 404, text: '' }, OFFER_DAY)).toEqual([
     'The checkout page answers 404',
   ]);
   expect(checkoutProblems({ status: FOUND_STATUS_NUMBER, text: '' }, OFFER_DAY)).toEqual([

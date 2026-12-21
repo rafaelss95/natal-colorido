@@ -1,8 +1,8 @@
 ---
 import CharacterPortrait from '#components/CharacterPortrait.astro';
 import DrawnUnderline from '#components/DrawnUnderline.astro';
-import { EdgeSlope } from '#source/edge-slope';
-import { HeadingSize } from '#source/heading-size';
+import { EdgeSlope } from '#source/props/edge-slope';
+import { HeadingSize } from '#source/props/heading-size';
 import { splitLastWord } from '#source/last-word';
 import { SectionHeadingTextWidth } from '#source/section-heading-text-width';
 import { SectionHeadingTone } from '#source/section-heading-tone';
@@ -59,9 +59,9 @@ const toneClasses = {
     sizeClasses[size],
     textWidthClasses[textWidth],
     toneClasses[tone],
-    { reveal: shouldReveal },
   ]}
   data-part="section-heading"
+  data-reveal={shouldReveal ? '' : undefined}
 >
   <div class="section-heading-top">
     {hasEyebrowSlot ? (

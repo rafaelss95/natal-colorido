@@ -1,3 +1,4 @@
+import type { ActiveDrawing } from '#scripts/game-painting-state';
 import { requiredElement } from '#scripts/elements';
 import { templateElement } from '#scripts/game-effects';
 import { paintingState } from '#scripts/game-painting-state';
@@ -42,10 +43,20 @@ export function updateCoach(): void {
     coach.textContent = copy.text.gameCoachPeek;
     return;
   }
-  if (paintingState.mode === PaintMode.FREE) {
-    coach.textContent = pointerVerbText(copy.text.gameCoachFreeClick, copy.text.gameCoachFreeTouch);
-    return;
+  switch (paintingState.mode) {
+    case PaintMode.BY_NUMBER:
+      showNumberCoach(drawing);
+      return;
+    case PaintMode.FREE:
+      coach.textContent = pointerVerbText(
+        copy.text.gameCoachFreeClick,
+        copy.text.gameCoachFreeTouch,
+      );
+      return;
   }
+}
+
+function showNumberCoach(drawing: ActiveDrawing): void {
   if (isDrawingDone(drawing)) {
     coach.textContent = copy.text.gameCoachDone;
     return;
@@ -54,7 +65,7 @@ export function updateCoach(): void {
   const entry = drawing.data.palette.find(
     (candidate) => candidate.number === paintingState.selectedNumber,
   );
-  const number = swatch?.querySelector('.game-coach-swatch-number');
+  const number = swatch?.querySelector('[data-part="game-coach-swatch-number"]');
   if (swatch == null || number == null) {
     return;
   }

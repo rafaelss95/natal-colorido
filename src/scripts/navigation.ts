@@ -16,7 +16,11 @@ const sectionIds = navigationLinks.map((link) => link.dataset.section ?? '');
 const timers: NavigationTimers = {};
 
 function isPlainClick(event: MouseEvent): boolean {
-  return event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+  return event.button === 0 && !hasModifierKey(event);
+}
+
+function hasModifierKey(event: MouseEvent): boolean {
+  return event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
 }
 
 function returnToTop(event: MouseEvent): void {

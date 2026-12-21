@@ -182,7 +182,7 @@ function sheetCenter(): Point {
 function startGesture(event: PointerEvent): void {
   if (
     event.target instanceof Element &&
-    event.target.closest('.game-painting-stage-bar, .game-toolbar') != null
+    event.target.closest('[data-part="game-stage-bar"], [data-part="game-toolbar"]') != null
   ) {
     return;
   }
@@ -214,30 +214,61 @@ function moveGesture(event: PointerEvent): void {
     return;
   }
   pointers.set(event.pointerId, { left: event.clientX, top: event.clientY });
+  switch (gesture.kind) {
+    case GestureKind.PAN:
+      movePointer(event, gesture);
+      return;
+    case GestureKind.PINCH:
+      movePinch(gesture);
+      return;
+    case GestureKind.STILL:
+    case GestureKind.TAP:
+      movePointer(event, gesture);
+      return;
+  }
+}
+
+function movePinch(pinch: PinchGesture): void {
   const [first, second] = [...pointers.values()];
-  if (gesture.kind === GestureKind.PINCH && first != null && second != null) {
-    const spread = Math.hypot(first.left - second.left, first.top - second.top) / gesture.distance;
-    const next = Math.min(MAXIMUM_SCALE_NUMBER, Math.max(1, gesture.view.scale * spread));
-    const ratio = next / gesture.view.scale;
-    view.scale = next;
-    view.left = gesture.center.left - (gesture.center.left - gesture.view.left) * ratio;
-    view.top = gesture.center.top - (gesture.center.top - gesture.view.top) * ratio;
-    applyView();
+  if (first == null || second == null) {
     return;
   }
-  if (gesture.kind === GestureKind.PINCH) {
+  const spread = Math.hypot(first.left - second.left, first.top - second.top) / pinch.distance;
+  const next = Math.min(MAXIMUM_SCALE_NUMBER, Math.max(1, pinch.view.scale * spread));
+  const ratio = next / pinch.view.scale;
+  view.scale = next;
+  view.left = pinch.center.left - (pinch.center.left - pinch.view.left) * ratio;
+  view.top = pinch.center.top - (pinch.center.top - pinch.view.top) * ratio;
+  applyView();
+}
+
+function movePointer(event: PointerEvent, pointer: PointerGesture): void {
+  const deltaX = event.clientX - pointer.start.left;
+  const deltaY = event.clientY - pointer.start.top;
+  switch (pointer.kind) {
+    case GestureKind.PAN:
+      view.left = pointer.view.left + deltaX;
+      view.top = pointer.view.top + deltaY;
+      applyView();
+      return;
+    case GestureKind.STILL:
+      return;
+    case GestureKind.TAP:
+      leaveTap(event, pointer, Math.hypot(deltaX, deltaY));
+      return;
+  }
+}
+
+function leaveTap(event: PointerEvent, tap: PointerGesture, distance: number): void {
+  if (distance <= PANNING_DISTANCE_IN_PIXELS) {
     return;
   }
-  const deltaX = event.clientX - gesture.start.left;
-  const deltaY = event.clientY - gesture.start.top;
-  if (gesture.kind === GestureKind.TAP && Math.hypot(deltaX, deltaY) > PANNING_DISTANCE_IN_PIXELS) {
-    gesture = { ...gesture, kind: view.scale > 1 ? GestureKind.PAN : GestureKind.STILL };
-  }
-  if (gesture.kind === GestureKind.PAN) {
-    view.left = gesture.view.left + deltaX;
-    view.top = gesture.view.top + deltaY;
-    applyView();
-  }
+  const next: PointerGesture = {
+    ...tap,
+    kind: view.scale > 1 ? GestureKind.PAN : GestureKind.STILL,
+  };
+  gesture = next;
+  movePointer(event, next);
 }
 
 function endGesture(event: PointerEvent): void {

@@ -10,17 +10,17 @@ import SectionEdge from '#components/SectionEdge.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import { samplePhotoSizing } from '#source/art-image';
 import { BuyButtonVariant } from '#source/buy-button-variant';
-import { ButtonWidth } from '#source/button-width';
+import { ButtonWidth } from '#source/props/button-width';
 import { checkoutLink } from '#source/checkout-link';
 import { CheckoutLocation } from '#source/checkout-location';
 import { copy, sampleNote, samplesMoreCount } from '#source/copy';
 import { samplePages } from '#source/ebook';
 import { DrawingLevel, gameDrawings } from '#source/game-drawings';
-import { PageShape } from '#source/page-shape';
+import { PageShape } from '#source/props/page-shape';
 import { StoryCharacter } from '#source/story-character';
 import { BuyButtonElement } from '#source/buy-button-element';
 import { BuyButtonShape } from '#source/buy-button-shape';
-import type { EdgeSlope } from '#source/edge-slope';
+import type { EdgeSlope } from '#source/props/edge-slope';
 
 type Props = { slope: EdgeSlope };
 
@@ -46,10 +46,10 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
   <SectionEdge slope={slope} />
   <div class="container section-stack">
     <SectionHeading
-      slope={slope}
       character={StoryCharacter.RUBI}
-      shouldReveal
       eyebrow={copy.text.navigationDrawings}
+      shouldReveal
+      slope={slope}
       title={copy.text.previewsTitle}
     >
       {copy.text.previewsText}

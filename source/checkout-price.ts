@@ -1,7 +1,7 @@
 import { CHECKOUT_URL } from '#source/checkout-link';
-import { PricePhase, pricePhaseOn } from '#source/offer-calendar';
+import { pricePhaseOn } from '#source/offer-calendar';
 import { formattedPrice } from '#source/price-texts';
-import { prices } from '#source/prices';
+import { priceInCentsDuring } from '#source/prices';
 
 const CODE_PATTERN = /\/(?<code>\w+)$/u;
 const SUCCESS_STATUS_NUMBER = 200;
@@ -20,8 +20,7 @@ export function checkoutProblems(answer: CheckoutAnswer, now: Date): ReadonlyArr
   if (checkoutPrice == null) {
     return ['The price of the checkout page could not be read'];
   }
-  const sitePrice =
-    pricePhaseOn(now) === PricePhase.REGULAR ? prices.regularInCents : prices.offerInCents;
+  const sitePrice = priceInCentsDuring(pricePhaseOn(now));
   return checkoutPrice === sitePrice
     ? []
     : [

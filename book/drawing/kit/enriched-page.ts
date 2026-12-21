@@ -1,5 +1,5 @@
 import type { PageText } from '#drawing/kit/save-drawing';
-import { Color } from '#drawing/kit/color';
+import { pageBackground } from '#drawing/kit/color';
 import { Drawing } from '#drawing/kit/drawing';
 import { formatFixed } from '#drawing/kit/number-format';
 import { renderBody } from '#drawing/kit/render';
@@ -16,7 +16,7 @@ const BEHIND_SPRITE_PREFIX = 'behind-sprite';
 const FRONT_SPRITE_PREFIX = 'front-sprite';
 const HIDDEN_AREA_IDENTIFIER = 'hidden-area';
 const RECOLOR_INK_IDENTIFIER = 'recolor-ink';
-const viewBoxPattern = /viewBox="(?<values>[^"]+)"/u;
+const VIEW_BOX_PATTERN = /viewBox="(?<values>[^"]+)"/u;
 const originalBackgrounds = [
   /<rect x="0" y="0" width="[^"]+" height="[^"]+" fill="#ffffff" stroke="none"\/>/su,
   /<path d="M0,0C[^"]*" fill="#fff4e0"\/>/su,
@@ -37,22 +37,36 @@ function composeVersion(
   { behind, front, hiddenArea, original, recolor }: EnrichedPageParts,
   version: Version,
 ): string {
-  const background = version === Version.COLOR ? Color.CREAM : Color.WHITE;
-  const originalText = version === Version.COLOR ? original.color : original.line;
-  const recolored = version === Version.COLOR ? recoloredOriginal(original.color, recolor) : '';
+  const { originalText, recolored } = versionOriginal(original, recolor, version);
   const size = `width="${String(PAGE_WIDTH_IN_PIXELS)}" height="${String(PAGE_HEIGHT_IN_PIXELS)}"`;
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" ${size} viewBox="0 0 ${String(PAGE_WIDTH_IN_PIXELS)} ${String(PAGE_HEIGHT_IN_PIXELS)}">`,
-    `<rect ${size} fill="${background}"/>`,
+    `<rect ${size} fill="${pageBackground(version)}"/>`,
     renderBody(behind, version, BEHIND_PREFIX),
-    withoutHiddenArea(`${nestedOriginal(originalText)}${recolored}`, hiddenArea),
+    withoutHiddenArea(`${nestedOriginal(originalText)}${recolored ?? ''}`, hiddenArea),
     renderBody(front, version, FRONT_PREFIX),
     '</svg>\n',
   ].join('');
 }
 
+function versionOriginal(
+  original: PageText,
+  recolor: OriginalRecolor | null,
+  version: Version,
+): VersionOriginal {
+  switch (version) {
+    case Version.COLOR:
+      return {
+        originalText: original.color,
+        recolored: recoloredOriginal(original.color, recolor),
+      };
+    case Version.LINE:
+      return { originalText: original.line, recolored: null };
+  }
+}
+
 function nestedOriginal(text: string): string {
-  const viewBox = viewBoxPattern.exec(text)?.groups?.values ?? '';
+  const viewBox = VIEW_BOX_PATTERN.exec(text)?.groups?.values ?? '';
   const [viewWidth = 1, viewHeight = 1] = viewBox
     .trim()
     .split(/\s+/u)
@@ -75,9 +89,9 @@ function nestedOriginal(text: string): string {
   return `<svg ${placement.join(' ')} viewBox="${viewBox}">${inner}</svg>`;
 }
 
-function recoloredOriginal(original: string, recolor: OriginalRecolor | null): string {
+function recoloredOriginal(original: string, recolor: OriginalRecolor | null): string | null {
   if (recolor == null) {
-    return '';
+    return null;
   }
   const openTagEnd = original.indexOf('>', original.indexOf('<svg')) + 1;
   const inkElements = original.match(recolor.ink) ?? [];
@@ -109,3 +123,5 @@ export type EnrichedPageParts = {
 type OriginalRecolor = { areas: ReadonlyArray<RecolorArea>; ink: RegExp; inkArea: string };
 
 type RecolorArea = { fill: string; path: string };
+
+type VersionOriginal = { originalText: string; recolored: string | null };

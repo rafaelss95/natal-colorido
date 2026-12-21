@@ -1,4 +1,5 @@
 {
+  "copyObjects": ["bookCopy", "copy"],
   "delivery": {
     "files": [
       "book/out/correio-do-crispim-cartao.png",

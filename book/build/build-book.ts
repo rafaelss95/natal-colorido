@@ -18,7 +18,7 @@ import { writeSolvedImage, writeThumbnails } from '#build/print-images';
 import { adventSheet, certificateSheet } from '#build/shared-sheets';
 import { PageFit, writeBookPageImages, writeSiteImages } from '#build/site-images';
 import { creamBackground, grayscale, renderPage, whiteBackground } from '#build/svg-raster';
-import { DeliveredBook, saveDeliveredDigests } from '#source/delivered-files';
+import { DeliveredProduct, saveDeliveredDigests } from '#source/delivered-files';
 import { BookPage } from '#source/ebook';
 import { NUMBERED_BOOK_FILE, gameDrawings } from '#source/game-drawings';
 
@@ -83,7 +83,7 @@ async function buildBook(): Promise<void> {
     await writeBookPageImages(bookPages(assets, [...analyses.values()]), samplesFolder, workFolder);
     logStep('site images', startedAt);
     installSiteFiles();
-    saveDeliveredDigests(repositoryFolder, DeliveredBook.BOOK);
+    saveDeliveredDigests(repositoryFolder, DeliveredProduct.BOOK);
   } finally {
     rmSync(workFolder, { force: true, recursive: true });
   }

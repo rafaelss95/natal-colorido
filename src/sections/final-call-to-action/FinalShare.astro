@@ -4,7 +4,7 @@ import LinkIcon from '#components/icons/LinkIcon.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import { copy, shareMessage } from '#source/copy';
 import { IconButtonVariant } from '#source/icon-button-variant';
-import { IconSize } from '#source/icons';
+import { IconSize } from '#source/props/icons';
 
 const familyShareUrl = new URL('https://wa.me/');
 familyShareUrl.searchParams.set('text', shareMessage(Astro.site?.href ?? ''));

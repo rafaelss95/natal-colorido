@@ -67,16 +67,23 @@ function earlierNeighbors({
   }
   const above = (row - 1) * width + column;
   neighbors.push(above);
-  if (connectivity === Connectivity.EDGES) {
-    return neighbors;
+  switch (connectivity) {
+    case Connectivity.EDGES:
+      return neighbors;
+    case Connectivity.EDGES_AND_CORNERS:
+      return [...neighbors, ...cornersAbove(above, column, width)];
   }
+}
+
+function cornersAbove(above: number, column: number, width: number): ReadonlyArray<number> {
+  const corners: number[] = [];
   if (column > 0) {
-    neighbors.push(above - 1);
+    corners.push(above - 1);
   }
   if (column < width - 1) {
-    neighbors.push(above + 1);
+    corners.push(above + 1);
   }
-  return neighbors;
+  return corners;
 }
 
 function finalLabels(

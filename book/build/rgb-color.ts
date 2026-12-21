@@ -2,7 +2,7 @@ import { roundHalfToEven } from '#build/python-number';
 
 const HEX_PAIR_LENGTH = 2;
 const HEX_RADIX = 16;
-const hexColorPattern = /^#(?<red>[\da-f]{2})(?<green>[\da-f]{2})(?<blue>[\da-f]{2})$/iu;
+const HEX_COLOR_PATTERN = /^#(?<red>[\da-f]{2})(?<green>[\da-f]{2})(?<blue>[\da-f]{2})$/iu;
 
 export function formatHexColor({ blue, green, red }: RgbColor): string {
   const pairs = [red, green, blue].map((channel) =>
@@ -12,7 +12,7 @@ export function formatHexColor({ blue, green, red }: RgbColor): string {
 }
 
 export function parseHexColor(text: string): RgbColor {
-  const groups = hexColorPattern.exec(text)?.groups;
+  const groups = HEX_COLOR_PATTERN.exec(text)?.groups;
   if (groups == null) {
     throw new Error(`${text} is not a hex color`);
   }

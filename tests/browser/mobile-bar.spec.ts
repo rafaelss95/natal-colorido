@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import { DECEMBER_MONTH_NUMBER } from '#source/christmas-clock';
 import { CookieChoice, COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-consent';
 import { copy, priceDeadline } from '#source/copy';
 import { OFFER_LAST_DAY_NUMBER } from '#source/offer-calendar';
@@ -217,7 +218,7 @@ test('the phone bar shows the deadline only during the offer', async ({ page }) 
   await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
   await page.locator('[data-part="previews"]').scrollIntoViewIfNeeded();
   const bar = page.locator('[data-part="mobile-bar"]');
-  const deadline = bar.getByText(priceDeadline(OFFER_LAST_DAY_NUMBER));
+  const deadline = bar.getByText(priceDeadline(OFFER_LAST_DAY_NUMBER, DECEMBER_MONTH_NUMBER));
   await expect(deadline).toBeVisible();
   await page.clock.fastForward('02:00');
   await page.reload();

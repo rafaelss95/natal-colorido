@@ -111,24 +111,42 @@ export function paintShownRegions(drawing: ActiveDrawing): void {
 
 function paintShownRegion(drawing: ActiveDrawing, region: number): void {
   const { number = 0 } = drawing.data.regions[region - 1] ?? {};
-  const isHinted =
-    paintingState.mode === PaintMode.BY_NUMBER &&
-    !paintingState.isPeeking &&
-    number > 0 &&
-    number === paintingState.selectedNumber &&
-    !drawing.numberColors.has(region);
-  if (isHinted) {
+  if (isHintedRegion(drawing, region, number)) {
     stripeRegion(drawing.image, drawing.regions, region, paletteColor(drawing, number));
     return;
   }
   paintRegion(drawing.image, drawing.regions, region, regionColor(drawing, region));
 }
 
-function regionColor(drawing: ActiveDrawing, region: number): RgbColor {
-  if (paintingState.mode === PaintMode.FREE) {
-    const index = drawing.freeColors.get(region);
-    return index == null || index === ERASER_INDEX ? whiteColor : freeColor(index);
+function isHintedRegion(drawing: ActiveDrawing, region: number, number: number): boolean {
+  switch (paintingState.mode) {
+    case PaintMode.BY_NUMBER:
+      return (
+        !paintingState.isPeeking &&
+        number > 0 &&
+        number === paintingState.selectedNumber &&
+        !drawing.numberColors.has(region)
+      );
+    case PaintMode.FREE:
+      return false;
   }
+}
+
+function regionColor(drawing: ActiveDrawing, region: number): RgbColor {
+  switch (paintingState.mode) {
+    case PaintMode.BY_NUMBER:
+      return numberRegionColor(drawing, region);
+    case PaintMode.FREE:
+      return freeRegionColor(drawing, region);
+  }
+}
+
+function freeRegionColor(drawing: ActiveDrawing, region: number): RgbColor {
+  const index = drawing.freeColors.get(region);
+  return index == null || index === ERASER_INDEX ? whiteColor : freeColor(index);
+}
+
+function numberRegionColor(drawing: ActiveDrawing, region: number): RgbColor {
   const number = drawing.numberColors.get(region);
   return number == null ? whiteColor : paletteColor(drawing, number);
 }

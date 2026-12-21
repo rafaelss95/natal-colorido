@@ -17,7 +17,7 @@ const coverStars = [
   { column: 118, radius: 1.8, row: 12 },
   { column: 98, radius: 2, row: 150 },
 ] as const;
-const identifierPattern = /(?<prefix>\sid="|href="#)/gu;
+const IDENTIFIER_PATTERN = /(?<prefix>\sid="|href="#)/gu;
 
 export function crispimMailCoverSheet(pages: ReadonlyArray<string>): string {
   const bookNameHtml = logoHtml(bookCopy.text.bookName);
@@ -29,7 +29,7 @@ export function crispimMailCoverSheet(pages: ReadonlyArray<string>): string {
   );
   const bonusHtml = escapeHtml(crispimMailCoverBonus(greetingCardCount, giftTagCount));
   const cards = coverCardPositions.map((position, index) => {
-    const pageHtml = (pages[index] ?? '').replaceAll(identifierPattern, '$<prefix>cover-');
+    const pageHtml = (pages[index] ?? '').replaceAll(IDENTIFIER_PATTERN, '$<prefix>cover-');
     return `<div class="cover-card cover-card-${position} cover-page"><div class="cover-page-sheet">${pageHtml}</div></div>`;
   });
   return `<section class="sheet cover">${coverStarsSvg(coverStars)}<div class="cover-top"><p class="cover-logo">${bookNameHtml}</p><h1 class="cover-title">${titleFirstLineHtml}<br>${titleSecondLineHtml}</h1><p class="cover-lead">${leadHtml}</p></div><div class="cover-cards">${cards.join('')}</div><div class="cover-bottom"><p class="cover-badge">${badgeHtml}</p><p class="cover-bonus">${bonusHtml}</p></div></section>`;

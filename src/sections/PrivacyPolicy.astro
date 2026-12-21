@@ -1,8 +1,9 @@
 ---
 import BackLink from '#components/BackLink.astro';
 import EmailLink from '#components/EmailLink.astro';
-import { copy, privacyUpdated } from '#source/copy';
+import { copy, privacyLinksText, privacyUpdated } from '#source/copy';
 import { ebook } from '#source/ebook';
+import { CLICK_RETENTION_IN_DAYS } from '#source/purchase';
 
 const POLICY_UPDATE_DATE = new Date('2026-12-18T12:00:00-03:00');
 const topics = [
@@ -14,7 +15,10 @@ const topics = [
     title: copy.text.privacyPurchaseTitle,
   },
   { text: copy.text.privacyDeviceText, title: copy.text.privacyDeviceTitle },
-  { text: copy.text.privacyLinksText, title: copy.text.privacyLinksTitle },
+  {
+    text: privacyLinksText(CLICK_RETENTION_IN_DAYS),
+    title: copy.text.privacyLinksTitle,
+  },
 ];
 ---
 <section class="section">

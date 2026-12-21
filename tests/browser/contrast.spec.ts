@@ -1,6 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import sharp from 'sharp';
+import { DECEMBER_MONTH_NUMBER } from '#source/christmas-clock';
 import { copy, priceDeadline } from '#source/copy';
 import { OFFER_LAST_DAY_NUMBER } from '#source/offer-calendar';
 import { regularPriceText } from '#source/price-texts';
@@ -66,7 +67,7 @@ async function measureFixedBar(page: Page): Promise<void> {
     }),
   );
   expect(contents).toContain(regularPriceText);
-  expect(contents).toContain(priceDeadline(OFFER_LAST_DAY_NUMBER));
+  expect(contents).toContain(priceDeadline(OFFER_LAST_DAY_NUMBER, DECEMBER_MONTH_NUMBER));
   for (const text of texts) {
     await expectContrast(text);
   }
