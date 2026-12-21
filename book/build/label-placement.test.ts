@@ -2,6 +2,8 @@ import { assert, expect, test } from 'vitest';
 import { labelComponents } from '#build/connected-components';
 import { placeLabel } from '#build/label-placement';
 
+const EDGE_REGION_HEIGHT_IN_PIXELS = 21;
+const EDGE_REGION_WIDTH_IN_PIXELS = 40;
 const LARGE_SQUARE_SIDE_LENGTH = 61;
 const MEDIUM_SQUARE_SIDE_LENGTH = 21;
 const SMALL_SQUARE_SIDE_LENGTH = 13;
@@ -55,4 +57,12 @@ test('clamps the label size between ten and thirty pixels', () => {
 
 test('leaves a thin region without a label', () => {
   expect(placedLabel(squareRows(THIN_SQUARE_SIDE_LENGTH))).toBeNull();
+});
+
+test('keeps the label away from the edge of the image', () => {
+  const rows = Array.from(
+    { length: EDGE_REGION_HEIGHT_IN_PIXELS },
+    () => `${'#'.repeat(EDGE_REGION_WIDTH_IN_PIXELS)}.`,
+  );
+  expect(placedLabel(rows)).toMatchObject({ column: 10, row: 10 });
 });
