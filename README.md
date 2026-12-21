@@ -6,6 +6,8 @@ A one-page store for a printable Christmas coloring book for children. It is bui
 
 Node comes from `.node-version`. `npm ci` installs the pinned tools, and `pre-commit install --hook-type pre-commit --hook-type commit-msg` runs the checks before each commit.
 
+The files that make the book are encrypted with git-crypt. After a clone, `git-crypt unlock` with the key file opens them. Until then, `npm run build` stops and says so, and the checks fail on those files. [Deploy](docs/deploy.md#secret-files) says which files these are and where the key lives.
+
 - `npm run dev` serves the site while you work
 - `npm run check` runs every static check and the unit tests
 - `npm run build` and then `npm run test:browser` test the built site
@@ -20,7 +22,7 @@ Node comes from `.node-version`. `npm ci` installs the pinned tools, and `pre-co
 - [Artwork](docs/artwork.md) explains where the book sources live, how the book routine runs, and which copies the site uses
 - [Coding standards](docs/coding-standards.md) hold the rules every change follows, so read them before changing anything
 - [Conversion](docs/conversion.md) explains how visits and sales are linked
-- [Deploy](docs/deploy.md) covers Workers Builds, Previews, and the share preview
+- [Deploy](docs/deploy.md) covers Workers Builds, Previews, the share preview, and the encrypted files
 - [Lint exceptions](docs/lint-exceptions.md) list each disabled lint rule and why
 - [Product requirements](docs/product.md) say what the site sells, to whom, and how success is measured
 - [Testing](docs/testing.md) explains the checks, what each one enforces, the browser tests, and the screenshots
