@@ -8,29 +8,9 @@ const RED_KEY_WEIGHT = 10_000;
 const RGB_CHANNEL_COUNT = 3;
 
 export function dominantColor(samples: ReadonlyArray<number>, image: Uint8Array): RgbColor {
-  const buckets = new Map<number, ColorBucket>();
-  for (const pixel of samples) {
-    const offset = pixel * RGB_CHANNEL_COUNT;
-    const red = image[offset] ?? 0;
-    const green = image[offset + 1] ?? 0;
-    const blue = image[offset + BLUE_CHANNEL_INDEX] ?? 0;
-    const key =
-      Math.trunc(red / QUANTIZATION_STEP) * RED_KEY_WEIGHT +
-      Math.trunc(green / QUANTIZATION_STEP) * GREEN_KEY_WEIGHT +
-      Math.trunc(blue / QUANTIZATION_STEP);
-    const bucket = buckets.get(key) ?? { blueSum: 0, count: 0, greenSum: 0, key, redSum: 0 };
-    bucket.blueSum += blue;
-    bucket.count += 1;
-    bucket.greenSum += green;
-    bucket.redSum += red;
-    buckets.set(key, bucket);
-  }
   let top: ColorBucket | null = null;
-  for (const bucket of buckets.values()) {
-    if (
-      top != null &&
-      (bucket.count < top.count || (bucket.count === top.count && bucket.key > top.key))
-    ) {
+  for (const bucket of colorBuckets(samples, image)) {
+    if (top != null && !isAhead(bucket, top)) {
       continue;
     }
     top = bucket;
@@ -43,6 +23,36 @@ export function dominantColor(samples: ReadonlyArray<number>, image: Uint8Array)
     green: top.greenSum / top.count,
     red: top.redSum / top.count,
   };
+}
+
+function colorBuckets(
+  samples: ReadonlyArray<number>,
+  image: Uint8Array,
+): ReadonlyArray<ColorBucket> {
+  const buckets = new Map<number, ColorBucket>();
+  for (const pixel of samples) {
+    const offset = pixel * RGB_CHANNEL_COUNT;
+    const red = image[offset] ?? 0;
+    const green = image[offset + 1] ?? 0;
+    const blue = image[offset + BLUE_CHANNEL_INDEX] ?? 0;
+    const key =
+      Math.trunc(red / QUANTIZATION_STEP) * RED_KEY_WEIGHT +
+      Math.trunc(green / QUANTIZATION_STEP) * GREEN_KEY_WEIGHT +
+      Math.trunc(blue / QUANTIZATION_STEP);
+    const bucket = buckets.get(key) ?? { blueSum: 0, count: 0, greenSum: 0, key, redSum: 0 };
+    buckets.set(key, {
+      blueSum: bucket.blueSum + blue,
+      count: bucket.count + 1,
+      greenSum: bucket.greenSum + green,
+      key,
+      redSum: bucket.redSum + red,
+    });
+  }
+  return [...buckets.values()];
+}
+
+function isAhead(bucket: ColorBucket, top: ColorBucket): boolean {
+  return bucket.count > top.count || (bucket.count === top.count && bucket.key <= top.key);
 }
 
 type ColorBucket = {

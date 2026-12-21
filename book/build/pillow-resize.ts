@@ -78,10 +78,10 @@ function resampleAxis(
     ? createRasterImage(outputLength, image.height, image.channelCount)
     : createRasterImage(image.width, outputLength, image.channelCount);
   const strides = {
-    input: isHorizontal ? image.channelCount : image.width * image.channelCount,
-    inputLine: isHorizontal ? image.width * image.channelCount : image.channelCount,
-    output: isHorizontal ? output.channelCount : output.width * output.channelCount,
-    outputLine: isHorizontal ? output.width * output.channelCount : output.channelCount,
+    input: pixelStride(image, isHorizontal),
+    inputLine: pixelStride(image, !isHorizontal),
+    output: pixelStride(output, isHorizontal),
+    outputLine: pixelStride(output, !isHorizontal),
   };
   const lineCount = isHorizontal ? image.height : image.width;
   for (let line = 0; line < lineCount; line += 1) {
@@ -94,6 +94,10 @@ function resampleAxis(
     }
   }
   return output;
+}
+
+function pixelStride({ channelCount, width }: RasterImage, isAlongRow: boolean): number {
+  return isAlongRow ? channelCount : width * channelCount;
 }
 
 function resampleKernels(inputLength: number, outputLength: number): ReadonlyArray<Kernel> {

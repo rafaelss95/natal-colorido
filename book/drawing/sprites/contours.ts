@@ -5,6 +5,11 @@ export enum ContourMode {
   TWO_LEVEL = 'two-level',
 }
 
+enum BorderKind {
+  HOLE = 'hole',
+  OUTER = 'outer',
+}
+
 const DIRECTION_MASK = 7;
 const LAST_DOUBLED_DIRECTION = 15;
 const HALF_TURN_STEPS = 4;
@@ -90,80 +95,135 @@ function parentOf(found: ReadonlyArray<FoundContour>, ownerIndex: number): numbe
 }
 
 function scanRow({ found, mode, row, scan }: RowScan): void {
-  const { owners, pixels, width } = scan;
-  let previous = 0;
-  let lastBorder = row * width;
-  for (let column = 1; column < width - 1; column += 1) {
-    const position = row * width + column;
-    const value = pixels[position] ?? 0;
-    if (value === previous) {
-      continue;
-    }
-    const isOuter = previous === 0 && value === 1;
-    const isHole = !isOuter && value === 0 && previous >= 1;
-    if (isHole && (previous & MARKED_BITS) !== 0) {
-      lastBorder = position - 1;
-    }
-    const isSkipped = mode === ContourMode.EXTERNAL && (isHole || (pixels[lastBorder] ?? 0) > 0);
-    if ((!isOuter && !isHole) || isSkipped) {
-      previous = value;
-      lastBorder = (previous & MARKED_BITS) === 0 ? lastBorder : position;
-      continue;
-    }
-    const start = isHole ? position - 1 : position;
-    const parent = isHole ? parentOf(found, owners[lastBorder] ?? -1) : null;
-    const points = traceBorder({ identifier: found.length, isHole, scan, start });
-    found.push({ isHole, parent, points });
-    lastBorder = start;
-    previous = pixels[position] ?? 0;
+  new RowScanner(found, mode, scan).scan(row);
+}
+
+function borderKind(previous: number, value: number): BorderKind | null {
+  if (previous === 0 && value === 1) {
+    return BorderKind.OUTER;
   }
+  return value === 0 && previous >= 1 ? BorderKind.HOLE : null;
+}
+
+function borderMark(direction: number, searchEnd: number, value: number): number | null {
+  if (direction >= 1 && direction - 1 < searchEnd) {
+    return RIGHT_EDGE;
+  }
+  return value === 1 ? VISITED : null;
+}
+
+function firstNeighbor({ pixels, steps }: Scan, start: number, searchEnd: number): Neighbor {
+  let direction = searchEnd;
+  let pixel = start;
+  do {
+    direction = (direction - 1) & DIRECTION_MASK;
+    pixel = start + (steps[direction] ?? 0);
+  } while ((pixels[pixel] ?? 0) === 0 && direction !== searchEnd);
+  return { direction, pixel };
+}
+
+function nextNeighbor({ pixels, steps }: Scan, current: number, direction: number): Neighbor {
+  let turned = direction;
+  let pixel = current;
+  while (turned < LAST_DOUBLED_DIRECTION) {
+    turned += 1;
+    pixel = current + (steps[turned] ?? 0);
+    if ((pixels[pixel] ?? 0) !== 0) {
+      break;
+    }
+  }
+  return { direction: turned & DIRECTION_MASK, pixel };
 }
 
 function traceBorder({ identifier, isHole, scan, start }: BorderTrace): Contour {
-  const { owners, pixels, steps, width } = scan;
+  const { owners, pixels, width } = scan;
   const points: PixelPoint[] = [];
   let column = (start % width) - 1;
   let row = Math.floor(start / width) - 1;
   const firstSearchEnd = isHole ? 0 : OUTER_START_DIRECTION;
-  let direction = firstSearchEnd;
-  let first = start;
-  do {
-    direction = (direction - 1) & DIRECTION_MASK;
-    first = start + (steps[direction] ?? 0);
-  } while ((pixels[first] ?? 0) === 0 && direction !== firstSearchEnd);
-  if (direction === firstSearchEnd) {
+  const opening = firstNeighbor(scan, start, firstSearchEnd);
+  if (opening.direction === firstSearchEnd) {
     pixels[start] = RIGHT_EDGE;
     owners[start] = identifier;
     return [{ column, row }];
   }
+  let { direction } = opening;
   let current = start;
   for (;;) {
-    const searchEnd = direction;
-    let next = current;
-    while (direction < LAST_DOUBLED_DIRECTION) {
-      direction += 1;
-      next = current + (steps[direction] ?? 0);
-      if ((pixels[next] ?? 0) !== 0) {
-        break;
-      }
-    }
-    direction &= DIRECTION_MASK;
-    if (direction >= 1 && direction - 1 < searchEnd) {
-      pixels[current] = RIGHT_EDGE;
-      owners[current] = identifier;
-    } else if (pixels[current] === 1) {
-      pixels[current] = VISITED;
+    const next = nextNeighbor(scan, current, direction);
+    const mark = borderMark(next.direction, direction, pixels[current] ?? 0);
+    if (mark != null) {
+      pixels[current] = mark;
       owners[current] = identifier;
     }
     points.push({ column, row });
-    const [stepColumn, stepRow] = directionSteps[direction] ?? [0, 0];
+    const [stepColumn, stepRow] = directionSteps[next.direction] ?? [0, 0];
     column += stepColumn;
     row += stepRow;
-    if (next === start && current === first) {
+    if (next.pixel === start && current === opening.pixel) {
       return points;
     }
-    current = next;
-    direction = (direction + HALF_TURN_STEPS) & DIRECTION_MASK;
+    current = next.pixel;
+    direction = (next.direction + HALF_TURN_STEPS) & DIRECTION_MASK;
+  }
+}
+
+class RowScanner {
+  readonly #found: FoundContour[];
+  #lastBorder = 0;
+  readonly #mode: ContourMode;
+  #previous = 0;
+  readonly #scan: Scan;
+
+  constructor(found: FoundContour[], mode: ContourMode, scan: Scan) {
+    this.#found = found;
+    this.#mode = mode;
+    this.#scan = scan;
+  }
+
+  scan(row: number): void {
+    const { pixels, width } = this.#scan;
+    this.#lastBorder = row * width;
+    for (let column = 1; column < width - 1; column += 1) {
+      const position = row * width + column;
+      const value = pixels[position] ?? 0;
+      if (value === this.#previous) {
+        continue;
+      }
+      this.#visit(position, value);
+    }
+  }
+
+  #isSkipped(kind: BorderKind): boolean {
+    const isHole = kind === BorderKind.HOLE;
+    return (
+      this.#mode === ContourMode.EXTERNAL &&
+      (isHole || (this.#scan.pixels[this.#lastBorder] ?? 0) > 0)
+    );
+  }
+
+  #trace(position: number, kind: BorderKind): void {
+    const { owners, pixels } = this.#scan;
+    const isHole = kind === BorderKind.HOLE;
+    const start = isHole ? position - 1 : position;
+    const parent = isHole ? parentOf(this.#found, owners[this.#lastBorder] ?? -1) : null;
+    const points = traceBorder({ identifier: this.#found.length, isHole, scan: this.#scan, start });
+    this.#found.push({ isHole, parent, points });
+    this.#lastBorder = start;
+    this.#previous = pixels[position] ?? 0;
+  }
+
+  #visit(position: number, value: number): void {
+    const kind = borderKind(this.#previous, value);
+    if (kind === BorderKind.HOLE && (this.#previous & MARKED_BITS) !== 0) {
+      this.#lastBorder = position - 1;
+    }
+    if (kind == null || this.#isSkipped(kind)) {
+      this.#previous = value;
+      this.#lastBorder = (value & MARKED_BITS) === 0 ? this.#lastBorder : position;
+      return;
+    }
+    this.#trace(position, kind);
   }
 }
 
@@ -172,6 +232,8 @@ type BorderTrace = { identifier: number; isHole: boolean; scan: Scan; start: num
 export type Contour = ReadonlyArray<PixelPoint>;
 
 type FoundContour = { isHole: boolean; parent: number | null; points: Contour };
+
+type Neighbor = { direction: number; pixel: number };
 
 export type PixelPoint = { column: number; row: number };
 
