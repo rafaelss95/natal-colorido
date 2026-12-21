@@ -9,36 +9,18 @@ on:
       - completed
     workflows:
       - CI
-      - Check the live site
-      - Update generated files
-
-concurrency:
-  group: merge-pull-requests
 
 jobs:
   merge:
     if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
     permissions:
       actions: read
       checks: read
       contents: read
       pull-requests: read
       statuses: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/setup-node@v4
-        with:
-          cache: npm
-          node-version-file: .node-version
-      - run: npm ci
-      - run: npm run secrets:unlock
-        env:
-          GIT_CRYPT_KEY: ${{ secrets.GIT_CRYPT_KEY }}
-      - name: Merge the oldest pull request that is ready
-        env:
-          GH_TOKEN: ${{ github.token }}
-          MERGE_TOKEN: ${{ secrets.TOOLKIT_TOKEN }}
-        run: npm run merge:pull-request
+    uses: rafaelss95/toolkit/.github/workflows/merge-pull-requests.yml@main
+    with:
+      required-workflows: CI
+    secrets:
+      toolkit-token: ${{ secrets.TOOLKIT_TOKEN }}

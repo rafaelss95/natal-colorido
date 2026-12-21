@@ -5,10 +5,10 @@ import { copyFileSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { drawingData } from '#assets/game/teddy/data';
-import { reportProblems } from '#source/checks/report';
 import { shownColorNumbers } from '#source/drawing-data';
 import { GAME_PATH } from '#source/game-drawings';
 import { startPreviewServer } from '#source/preview-server';
+import { reportProblems } from '#source/problem-report';
 
 const CELEBRATION_HOLD_IN_MILLISECONDS = 2200;
 const CLOCK_ALIGNMENT_IN_MILLISECONDS = 1000;

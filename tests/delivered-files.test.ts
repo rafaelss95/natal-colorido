@@ -1,0 +1,49 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { expect, test } from 'vitest';
+import {
+  DeliveredBook,
+  deliveredDigestsText,
+  deliveredFiles,
+  saveDeliveredDigests,
+} from '#source/delivered-files';
+import { writeTree } from '#tests/temporary-files';
+
+test('the digests are sorted by path', () => {
+  expect(deliveredDigestsText({ 'b.pdf': '2', 'a.pdf': '1' })).toBe(
+    '{\n  "a.pdf": "1",\n  "b.pdf": "2"\n}\n',
+  );
+});
+
+test('a book saves the digests of its files and keeps the others', () => {
+  const files = Object.fromEntries(
+    deliveredFiles(DeliveredBook.GIFT).map((path) => [path, `made ${path}`]),
+  );
+  const root = writeTree({
+    ...files,
+    'book/delivered-files.json': '{ "book/out/natal-colorido.pdf": "kept" }\n',
+  });
+  saveDeliveredDigests(root, DeliveredBook.GIFT);
+  const saved = JSON.parse(readFileSync(join(root, 'book/delivered-files.json'), 'utf8')) as Record<
+    string,
+    string
+  >;
+  expect(saved['book/out/natal-colorido.pdf']).toBe('kept');
+  expect(Object.keys(saved)).toEqual([
+    'book/out/correio-do-crispim-cartao.png',
+    'book/out/correio-do-crispim.pdf',
+    'book/out/natal-colorido.pdf',
+  ]);
+  expect(deliveredFiles(DeliveredBook.BOOK)).toContain('book/out/pinte-por-numero.pdf');
+});
+
+test('a book without saved digests starts a new file', () => {
+  const files = Object.fromEntries(
+    deliveredFiles(DeliveredBook.BOOK).map((path) => [path, `made ${path}`]),
+  );
+  const root = writeTree(files);
+  saveDeliveredDigests(root, DeliveredBook.BOOK);
+  expect(readFileSync(join(root, 'book/delivered-files.json'), 'utf8')).toContain(
+    'book/out/natal-colorido.pdf',
+  );
+});

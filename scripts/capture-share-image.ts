@@ -1,6 +1,6 @@
 import { chromium } from '@playwright/test';
-import { reportProblems } from '#source/checks/report';
 import { startPreviewServer } from '#source/preview-server';
+import { reportProblems } from '#source/problem-report';
 import { shareImage } from '#source/share-image';
 
 const PREVIEW_PORT_NUMBER = 4332;

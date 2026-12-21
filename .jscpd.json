@@ -1,0 +1,22 @@
+{
+  "absolute": false,
+  "format": [
+    "css",
+    "javascript",
+    "tsx",
+    "typescript"
+  ],
+  "gitignore": true,
+  "ignore": [
+    "src/assets/game/**"
+  ],
+  "ignorePattern": [
+    "import \\{[^}]*\\} from '[^']+';"
+  ],
+  "minLines": 5,
+  "minTokens": 50,
+  "reporters": [
+    "console"
+  ],
+  "threshold": 0
+}

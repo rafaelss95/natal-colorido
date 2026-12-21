@@ -11,18 +11,8 @@ concurrency:
 
 jobs:
   conflicts:
-    runs-on: ubuntu-latest
     permissions:
       actions: write
       contents: read
       pull-requests: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          cache: npm
-          node-version-file: .node-version
-      - run: npm ci
-      - run: npm run update:pull-requests
-        env:
-          GH_TOKEN: ${{ github.token }}
+    uses: rafaelss95/toolkit/.github/workflows/update-pull-requests.yml@main

@@ -1,0 +1,41 @@
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const DELIVERED_FILE_NAME = 'book/delivered-files.json';
+const JSON_INDENT_COUNT = 2;
+
+export enum DeliveredBook {
+  BOOK = 'book',
+  GIFT = 'gift',
+}
+
+export function deliveredDigestsText(digests: Readonly<Record<string, string>>): string {
+  const sorted: Record<string, string> = {};
+  for (const path of Object.keys(digests).toSorted()) {
+    sorted[path] = digests[path] ?? '';
+  }
+  return `${JSON.stringify(sorted, null, JSON_INDENT_COUNT)}\n`;
+}
+
+export function deliveredFiles(book: DeliveredBook): ReadonlyArray<string> {
+  switch (book) {
+    case DeliveredBook.BOOK:
+      return ['book/out/natal-colorido.pdf', 'book/out/pinte-por-numero.pdf'];
+    case DeliveredBook.GIFT:
+      return ['book/out/correio-do-crispim-cartao.png', 'book/out/correio-do-crispim.pdf'];
+  }
+}
+
+export function saveDeliveredDigests(root: string, book: DeliveredBook): void {
+  const path = join(root, DELIVERED_FILE_NAME);
+  const saved: Record<string, string> = existsSync(path)
+    ? (JSON.parse(readFileSync(path, 'utf8')) as Record<string, string>)
+    : {};
+  for (const file of deliveredFiles(book)) {
+    saved[file] = createHash('sha256')
+      .update(readFileSync(join(root, file)))
+      .digest('hex');
+  }
+  writeFileSync(path, deliveredDigestsText(saved));
+}

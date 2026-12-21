@@ -67,12 +67,12 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: `npm run preview -- --ignore-lock --port ${String(PREVIEW_PORT_NUMBER)}`,
+      command: `pnpm run preview --ignore-lock --port ${String(PREVIEW_PORT_NUMBER)}`,
       port: PREVIEW_PORT_NUMBER,
       reuseExistingServer: !isContinuousIntegration,
     },
     {
-      command: `npm run build -- --outDir ${PIXEL_PREVIEW_FOLDER} && npm run preview -- --ignore-lock --outDir ${PIXEL_PREVIEW_FOLDER} --port ${String(PIXEL_PREVIEW_PORT_NUMBER)}`,
+      command: `pnpm run build --outDir ${PIXEL_PREVIEW_FOLDER} && pnpm run preview --ignore-lock --outDir ${PIXEL_PREVIEW_FOLDER} --port ${String(PIXEL_PREVIEW_PORT_NUMBER)}`,
       env: {
         META_PIXEL_ENABLED: 'on',
         META_PIXEL_ID: PIXEL_TEST_IDENTIFIER,
