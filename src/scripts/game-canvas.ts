@@ -19,57 +19,6 @@ export const whiteColor: RgbColor = [
   WHITE_CHANNEL_NUMBER,
 ];
 
-export function colorFromText(text: string, context: CanvasRenderingContext2D): RgbColor {
-  context.fillStyle = text.trim();
-  const normalized = context.fillStyle;
-  const [, red = '0', green = '0', blue = '0'] =
-    /^#(?<red>[\da-f]{2})(?<green>[\da-f]{2})(?<blue>[\da-f]{2})$/iu.exec(normalized) ?? [];
-  const hexBase = 16;
-  return [
-    Number.parseInt(red, hexBase),
-    Number.parseInt(green, hexBase),
-    Number.parseInt(blue, hexBase),
-  ];
-}
-
-export function paintRegion(
-  image: ImageData,
-  regions: RegionIndex,
-  region: number,
-  color: RgbColor,
-): void {
-  const [red, green, blue] = color;
-  for (
-    let slot = regions.starts[region] ?? 0;
-    slot < (regions.starts[region + 1] ?? 0);
-    slot += 1
-  ) {
-    const pixel = (regions.members[slot] ?? 0) * CHANNEL_COUNT;
-    image.data[pixel] = red;
-    image.data[pixel + GREEN_CHANNEL_NUMBER] = green;
-    image.data[pixel + BLUE_CHANNEL_NUMBER] = blue;
-    image.data[pixel + ALPHA_CHANNEL_NUMBER] = OPAQUE_ALPHA_NUMBER;
-  }
-}
-
-export function regionColors(
-  image: ImageData,
-  regions: RegionIndex,
-  region: number,
-): Uint8ClampedArray {
-  const start = regions.starts[region] ?? 0;
-  const end = regions.starts[region + 1] ?? 0;
-  const colors = new Uint8ClampedArray((end - start) * ALPHA_CHANNEL_NUMBER);
-  for (let slot = start; slot < end; slot += 1) {
-    const pixel = (regions.members[slot] ?? 0) * CHANNEL_COUNT;
-    const place = (slot - start) * ALPHA_CHANNEL_NUMBER;
-    colors[place] = image.data[pixel] ?? 0;
-    colors[place + GREEN_CHANNEL_NUMBER] = image.data[pixel + GREEN_CHANNEL_NUMBER] ?? 0;
-    colors[place + BLUE_CHANNEL_NUMBER] = image.data[pixel + BLUE_CHANNEL_NUMBER] ?? 0;
-  }
-  return colors;
-}
-
 export function regionIndex(mapPixels: Uint8ClampedArray, regionCount: number): RegionIndex {
   const owners = new Int32Array(PIXEL_COUNT);
   const sizes = new Int32Array(regionCount + 1);
@@ -96,47 +45,82 @@ export function regionIndex(mapPixels: Uint8ClampedArray, regionCount: number): 
   return { members, owners, starts };
 }
 
-export function shadeRegion(image: ImageData, regions: RegionIndex, region: RegionBlend): void {
-  const { base, color, index, share } = region;
-  const start = regions.starts[index] ?? 0;
-  for (let slot = start; slot < (regions.starts[index + 1] ?? 0); slot += 1) {
-    const pixel = (regions.members[slot] ?? 0) * CHANNEL_COUNT;
-    const place = (slot - start) * ALPHA_CHANNEL_NUMBER;
-    for (let channel = 0; channel < ALPHA_CHANNEL_NUMBER; channel += 1) {
-      const from = base[place + channel] ?? 0;
-      image.data[pixel + channel] = from + ((color[channel] ?? 0) - from) * share;
+export class SheetPixels {
+  readonly #data: Uint8ClampedArray;
+  readonly #regions: RegionIndex;
+
+  constructor(image: ImageData, regions: RegionIndex) {
+    this.#data = image.data;
+    this.#regions = regions;
+  }
+
+  colorsOf(region: number): Uint8ClampedArray {
+    const start = this.#regions.starts[region] ?? 0;
+    const end = this.#regions.starts[region + 1] ?? 0;
+    const colors = new Uint8ClampedArray((end - start) * ALPHA_CHANNEL_NUMBER);
+    for (let slot = start; slot < end; slot += 1) {
+      const pixel = (this.#regions.members[slot] ?? 0) * CHANNEL_COUNT;
+      const place = (slot - start) * ALPHA_CHANNEL_NUMBER;
+      colors[place] = this.#data[pixel] ?? 0;
+      colors[place + GREEN_CHANNEL_NUMBER] = this.#data[pixel + GREEN_CHANNEL_NUMBER] ?? 0;
+      colors[place + BLUE_CHANNEL_NUMBER] = this.#data[pixel + BLUE_CHANNEL_NUMBER] ?? 0;
     }
-    image.data[pixel + ALPHA_CHANNEL_NUMBER] = OPAQUE_ALPHA_NUMBER;
+    return colors;
+  }
+
+  paint(region: number, color: RgbColor): void {
+    for (const index of this.#members(region)) {
+      this.#write(index, color);
+    }
+  }
+
+  shade({ base, color, index, share }: RegionBlend): void {
+    const start = this.#regions.starts[index] ?? 0;
+    for (let slot = start; slot < (this.#regions.starts[index + 1] ?? 0); slot += 1) {
+      const pixel = (this.#regions.members[slot] ?? 0) * CHANNEL_COUNT;
+      const place = (slot - start) * ALPHA_CHANNEL_NUMBER;
+      for (let channel = 0; channel < ALPHA_CHANNEL_NUMBER; channel += 1) {
+        const from = base[place + channel] ?? 0;
+        this.#data[pixel + channel] = from + ((color[channel] ?? 0) - from) * share;
+      }
+      this.#data[pixel + ALPHA_CHANNEL_NUMBER] = OPAQUE_ALPHA_NUMBER;
+    }
+  }
+
+  stripe(region: number, color: RgbColor): void {
+    const tint = stripeTint(color);
+    for (const index of this.#members(region)) {
+      const diagonal = (index % SHEET_WIDTH_IN_PIXELS) + Math.floor(index / SHEET_WIDTH_IN_PIXELS);
+      this.#write(
+        index,
+        diagonal % STRIPE_PERIOD_IN_PIXELS < STRIPE_WIDTH_IN_PIXELS ? tint : whiteColor,
+      );
+    }
+  }
+
+  #members(region: number): Int32Array {
+    return this.#regions.members.subarray(
+      this.#regions.starts[region] ?? 0,
+      this.#regions.starts[region + 1] ?? 0,
+    );
+  }
+
+  #write(index: number, [red, green, blue]: RgbColor): void {
+    const pixel = index * CHANNEL_COUNT;
+    this.#data[pixel] = red;
+    this.#data[pixel + GREEN_CHANNEL_NUMBER] = green;
+    this.#data[pixel + BLUE_CHANNEL_NUMBER] = blue;
+    this.#data[pixel + ALPHA_CHANNEL_NUMBER] = OPAQUE_ALPHA_NUMBER;
   }
 }
 
-export function stripeRegion(
-  image: ImageData,
-  regions: RegionIndex,
-  region: number,
-  color: RgbColor,
-): void {
-  const tint = color.map((channel) =>
+function stripeTint(color: RgbColor): RgbColor {
+  const [red, green, blue] = color.map((channel) =>
     Math.round(
       channel * STRIPE_TINT_SHARE_NUMBER + STRIPE_SHADE_NUMBER * (1 - STRIPE_TINT_SHARE_NUMBER),
     ),
   );
-  for (
-    let slot = regions.starts[region] ?? 0;
-    slot < (regions.starts[region + 1] ?? 0);
-    slot += 1
-  ) {
-    const index = regions.members[slot] ?? 0;
-    const diagonal = (index % SHEET_WIDTH_IN_PIXELS) + Math.floor(index / SHEET_WIDTH_IN_PIXELS);
-    const shown = diagonal % STRIPE_PERIOD_IN_PIXELS < STRIPE_WIDTH_IN_PIXELS ? tint : whiteColor;
-    const pixel = index * CHANNEL_COUNT;
-    const [red = WHITE_CHANNEL_NUMBER, green = WHITE_CHANNEL_NUMBER, blue = WHITE_CHANNEL_NUMBER] =
-      shown;
-    image.data[pixel] = red;
-    image.data[pixel + GREEN_CHANNEL_NUMBER] = green;
-    image.data[pixel + BLUE_CHANNEL_NUMBER] = blue;
-    image.data[pixel + ALPHA_CHANNEL_NUMBER] = OPAQUE_ALPHA_NUMBER;
-  }
+  return [red ?? WHITE_CHANNEL_NUMBER, green ?? WHITE_CHANNEL_NUMBER, blue ?? WHITE_CHANNEL_NUMBER];
 }
 
 export type RegionBlend = {

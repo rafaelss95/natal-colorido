@@ -5,10 +5,7 @@ import { requiredElement } from '#scripts/elements';
 import {
   SHEET_HEIGHT_IN_PIXELS,
   SHEET_WIDTH_IN_PIXELS,
-  paintRegion,
-  regionColors,
-  shadeRegion,
-  stripeRegion,
+  SheetPixels,
   whiteColor,
 } from '#scripts/game-canvas';
 import { colorText, freeColor, paletteColor } from '#scripts/game-colors';
@@ -27,15 +24,16 @@ const peekCanvas = requiredElement('[data-part="game-peek"]', HTMLCanvasElement)
 const inkCanvas = requiredElement('[data-part="game-ink"]', HTMLCanvasElement);
 export const paintContext = paintCanvas.getContext('2d');
 const peekContext = peekCanvas.getContext('2d');
+const solvedDrawings = new WeakSet<ActiveDrawing>();
 
 export function animateFill(drawing: ActiveDrawing, region: number): void {
   const target = regionColor(drawing, region);
   if (isMotionReduced() || paintContext == null) {
-    paintRegion(drawing.image, drawing.regions, region, target);
+    pixelsOf(drawing).paint(region, target);
     paintContext?.putImageData(drawing.image, 0, 0);
     return;
   }
-  const base = regionColors(drawing.image, drawing.regions, region);
+  const base = pixelsOf(drawing).colorsOf(region);
   const start = performance.now();
   drawing.animating.add(region);
   const step = (now: number): void => {
@@ -44,7 +42,7 @@ export function animateFill(drawing: ActiveDrawing, region: number): void {
     }
     const progress = Math.min(1, (now - start) / FILL_DURATION_IN_MILLISECONDS);
     const share = 1 - (1 - progress) ** CUBIC_POWER_NUMBER;
-    shadeRegion(drawing.image, drawing.regions, { base, color: target, index: region, share });
+    pixelsOf(drawing).shade({ base, color: target, index: region, share });
     paintContext.putImageData(drawing.image, 0, 0);
     if (progress < 1) {
       globalThis.requestAnimationFrame(step);
@@ -82,21 +80,21 @@ export function drawSnapshot(canvas: HTMLCanvasElement): boolean {
 }
 
 export function drawSolution(drawing: ActiveDrawing): void {
-  if (drawing.hasSolution || peekContext == null) {
+  if (solvedDrawings.has(drawing) || peekContext == null) {
     return;
   }
   const image = peekContext.createImageData(SHEET_WIDTH_IN_PIXELS, SHEET_HEIGHT_IN_PIXELS);
+  const solution = new SheetPixels(image, drawing.regions);
   for (let region = 1; region < drawing.regions.starts.length - 1; region += 1) {
     const { number = 0 } = drawing.data.regions[region - 1] ?? {};
-    paintRegion(
-      image,
-      drawing.regions,
-      region,
-      number > 0 ? paletteColor(drawing, number) : whiteColor,
-    );
+    solution.paint(region, number > 0 ? paletteColor(drawing, number) : whiteColor);
   }
   peekContext.putImageData(image, 0, 0);
-  drawing.hasSolution = true;
+  solvedDrawings.add(drawing);
+}
+
+function pixelsOf(drawing: ActiveDrawing): SheetPixels {
+  return new SheetPixels(drawing.image, drawing.regions);
 }
 
 export function paintShownRegions(drawing: ActiveDrawing): void {
@@ -112,10 +110,10 @@ export function paintShownRegions(drawing: ActiveDrawing): void {
 function paintShownRegion(drawing: ActiveDrawing, region: number): void {
   const { number = 0 } = drawing.data.regions[region - 1] ?? {};
   if (isHintedRegion(drawing, region, number)) {
-    stripeRegion(drawing.image, drawing.regions, region, paletteColor(drawing, number));
+    pixelsOf(drawing).stripe(region, paletteColor(drawing, number));
     return;
   }
-  paintRegion(drawing.image, drawing.regions, region, regionColor(drawing, region));
+  pixelsOf(drawing).paint(region, regionColor(drawing, region));
 }
 
 function isHintedRegion(drawing: ActiveDrawing, region: number, number: number): boolean {
@@ -156,7 +154,7 @@ export function settleAnimations(drawing: ActiveDrawing): void {
     return;
   }
   for (const region of drawing.animating) {
-    paintRegion(drawing.image, drawing.regions, region, regionColor(drawing, region));
+    pixelsOf(drawing).paint(region, regionColor(drawing, region));
   }
   drawing.animating.clear();
   paintContext?.putImageData(drawing.image, 0, 0);

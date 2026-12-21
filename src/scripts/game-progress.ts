@@ -7,8 +7,7 @@ import { ERASER_INDEX, PaintMode, coveredRatio } from '#source/paint-progress';
 
 export function persist(drawing: ActiveDrawing): void {
   const now = Date.now();
-  drawing.spentInMilliseconds += now - drawing.since;
-  drawing.since = now;
+  const spentInMilliseconds = drawing.clock.countUntil(now);
   const paintedRatio = coveredRatio(drawing.data.regions, drawing.numberColors);
   const isPainted = hasModePaint(drawing, paintedRatio);
   const progress: DrawingProgress = {
@@ -18,7 +17,7 @@ export function persist(drawing: ActiveDrawing): void {
     lastPaintedAt: now,
     numberColors: [...drawing.numberColors],
     paintedRatio,
-    spentInMilliseconds: drawing.spentInMilliseconds,
+    spentInMilliseconds,
     thumbnailUrl: isPainted ? thumbnailUrl() : null,
   };
   saveDrawingProgress(drawing.id, progress);

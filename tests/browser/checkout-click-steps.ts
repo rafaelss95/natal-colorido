@@ -108,7 +108,8 @@ export async function clickWhilePostHogLoads(page: Page): Promise<EventPropertie
   await expect.poll(() => checkoutClickCount(visit)).toBe(1);
   await Promise.all(visit.heldLibraries.map((route) => route.fallback()));
   const properties = await expectSameVisitAsTheNextPageview(visit);
-  await releaseCheckout(visit);
+  visit.checkoutAnswer = CheckoutAnswer.PAGE;
+  await Promise.all(visit.heldCheckouts.map((route) => answerCheckout(route)));
   await click;
   await page.waitForURL((url) => url.hostname === checkoutHost);
   expect(await checkoutClickCount(visit)).toBe(1);
@@ -136,7 +137,8 @@ export async function tapBeforePostHog(page: Page): Promise<EventProperties> {
   const tap = heroBuyLink(page).tap();
   await expect.poll(() => checkoutClickCount(visit)).toBe(1);
   const [properties = {}] = await checkoutClicks(visit);
-  await releaseCheckout(visit);
+  visit.checkoutAnswer = CheckoutAnswer.PAGE;
+  await Promise.all(visit.heldCheckouts.map((route) => answerCheckout(route)));
   await tap;
   await page.waitForURL((url) => url.hostname === checkoutHost);
   expect(await checkoutClickCount(visit)).toBe(1);
@@ -171,11 +173,6 @@ async function expectSameVisitAsTheNextPageview(visit: StoreVisit): Promise<Even
 async function pageviewCount(visit: StoreVisit): Promise<number> {
   const pageviews = await eventsNamed(visit, PAGEVIEW_EVENT_NAME);
   return pageviews.length;
-}
-
-async function releaseCheckout(visit: StoreVisit): Promise<void> {
-  visit.checkoutAnswer = CheckoutAnswer.PAGE;
-  await Promise.all(visit.heldCheckouts.map((route) => answerCheckout(route)));
 }
 
 function bodyText(body: Buffer): Promise<string> | string {

@@ -1,4 +1,4 @@
-import { requiredElement, setText } from '#scripts/elements';
+import { requiredElement } from '#scripts/elements';
 
 const COPIED_DURATION_IN_MILLISECONDS = 2000;
 const TOOLTIP_FADE_IN_MILLISECONDS = 200;
@@ -16,7 +16,7 @@ function hideCopied(): void {
   const hiddenCount = copyCount;
   copyButton.toggleAttribute('data-tooltip-dismissed', true);
   copyButton.toggleAttribute('data-tooltip-shown', false);
-  setText(announcement, '');
+  announcement.textContent = '';
   if (copyButton.matches(':hover, :focus-visible')) {
     return;
   }
@@ -31,7 +31,7 @@ function hideCopied(): void {
 function showCopied(text: string): void {
   copyButton.toggleAttribute('data-tooltip-dismissed', false);
   copyButton.toggleAttribute('data-tooltip-shown', true);
-  setText(announcement, text);
+  announcement.textContent = text;
   copyCount += 1;
   const shownCount = copyCount;
   globalThis.setTimeout(() => {

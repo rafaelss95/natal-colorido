@@ -15,7 +15,8 @@ export function approximatePolygon(contour: Contour, epsilon: number): Contour {
   return cleanedPoints(kept, squaredEpsilon);
 }
 
-function cleanedPoints(points: PixelPoint[], squaredEpsilon: number): Contour {
+function cleanedPoints(kept: ReadonlyArray<PixelPoint>, squaredEpsilon: number): Contour {
+  const points = [...kept];
   const count = points.length;
   let keptCount = count;
   let position = count - 1;

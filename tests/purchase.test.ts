@@ -68,7 +68,7 @@ test('only a signed approved purchase for a consenting click sends a conversion 
     expect(send).not.toHaveBeenCalled();
     await purchase(signed(body), environment);
     await purchase(signed(body), environment);
-    expect(send.mock.calls).toHaveLength(1);
+    expect(send).toHaveBeenCalledOnce();
     const [[address, request] = []] = send.mock.calls;
     expect(address).toMatch(/bzr\.openai\.com/u);
     expect(request?.body).toContain('"oppref":"original"');

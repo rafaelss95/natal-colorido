@@ -49,6 +49,33 @@ const VIDEO_PATH = 'public/videos/game-preview.mp4';
 const videoScale = `scale=${String(VIDEO_WIDTH_IN_PIXELS)}:${String(VIDEO_HEIGHT_IN_PIXELS)}:flags=lanczos`;
 const ZOOM_PASS_THROUGH_STYLE = '[data-part="game-zoom"] { pointer-events: none; }';
 
+class FrameRecorder {
+  #frameCount = 0;
+  readonly #frameFolder: string;
+  readonly page: Page;
+
+  constructor(page: Page, frameFolder: string) {
+    this.#frameFolder = frameFolder;
+    this.page = page;
+  }
+
+  get frameCount(): number {
+    return this.#frameCount;
+  }
+
+  async film(durationInMilliseconds: number): Promise<void> {
+    const frameCount = Math.round(durationInMilliseconds / FRAME_DURATION_IN_MILLISECONDS);
+    for (let frame = 0; frame < frameCount; frame += 1) {
+      await advanceFrame(this.page, this.#frameCount);
+      writeFileSync(
+        framePath(this.#frameFolder, this.#frameCount),
+        await stableScreenshot(this.page),
+      );
+      this.#frameCount += 1;
+    }
+  }
+}
+
 async function advanceFrame(page: Page, frame: number): Promise<void> {
   await page.clock.runFor(FRAME_DURATION_IN_MILLISECONDS);
   await page.evaluate(
@@ -120,18 +147,6 @@ function encodeVideo(frameFolder: string, frameCount: number): void {
   renameSync(temporaryPath, VIDEO_PATH);
 }
 
-async function film(recording: Recording, durationInMilliseconds: number): Promise<void> {
-  const frameCount = Math.round(durationInMilliseconds / FRAME_DURATION_IN_MILLISECONDS);
-  for (let frame = 0; frame < frameCount; frame += 1) {
-    await advanceFrame(recording.page, recording.frameCount);
-    writeFileSync(
-      framePath(recording.frameFolder, recording.frameCount),
-      await stableScreenshot(recording.page),
-    );
-    recording.frameCount += 1;
-  }
-}
-
 function framePath(frameFolder: string, frameNumber: number): string {
   return join(
     frameFolder,
@@ -151,7 +166,7 @@ async function openGame(page: Page, address: string): Promise<void> {
   await page.clock.runFor(LOAD_WAIT_IN_MILLISECONDS);
 }
 
-async function paintDrawing(recording: Recording): Promise<void> {
+async function paintDrawing(recording: FrameRecorder): Promise<void> {
   const { page } = recording;
   const bounds = await page.locator('[data-part="game-paint"]').boundingBox();
   if (bounds == null) {
@@ -162,7 +177,7 @@ async function paintDrawing(recording: Recording): Promise<void> {
       .locator(`[data-part="game-number-swatches"] [data-number="${String(number)}"]`)
       .tap();
     await waitForRelease(page);
-    await film(recording, COLOR_PAUSE_IN_MILLISECONDS);
+    await recording.film(COLOR_PAUSE_IN_MILLISECONDS);
     for (const { label } of drawingData.regions.filter((region) => region.number === number)) {
       if (label == null) {
         continue;
@@ -172,7 +187,7 @@ async function paintDrawing(recording: Recording): Promise<void> {
         bounds.y + ((label.row + HALF) / drawingData.height) * bounds.height,
       );
       await waitForRelease(page);
-      await film(recording, TAP_INTERVAL_IN_MILLISECONDS);
+      await recording.film(TAP_INTERVAL_IN_MILLISECONDS);
     }
   }
 }
@@ -193,10 +208,10 @@ async function record(address: string): Promise<void> {
     await page.addStyleTag({ content: ZOOM_PASS_THROUGH_STYLE });
     await settleAnimations(page);
     await alignClock(page);
-    const recording = { frameCount: 0, frameFolder, page };
-    await film(recording, OPENING_HOLD_IN_MILLISECONDS);
+    const recording = new FrameRecorder(page, frameFolder);
+    await recording.film(OPENING_HOLD_IN_MILLISECONDS);
     await paintDrawing(recording);
-    await film(recording, CELEBRATION_HOLD_IN_MILLISECONDS);
+    await recording.film(CELEBRATION_HOLD_IN_MILLISECONDS);
     encodeVideo(frameFolder, recording.frameCount);
     saveStill(frameFolder, framePath(frameFolder, 0), POSTER_PATH, videoScale);
     await savePaintedDrawing(context, frameFolder, address);
@@ -225,7 +240,7 @@ async function savePaintedDrawing(
     if (!(painting instanceof HTMLElement) || sheet == null) {
       return;
     }
-    painting.style.backgroundColor = getComputedStyle(sheet).backgroundColor;
+    painting.style.setProperty('background-color', getComputedStyle(sheet).backgroundColor);
   });
   await settleAnimations(page);
   const screenshotPath = join(frameFolder, 'painted.jpg');
@@ -282,5 +297,3 @@ try {
 type AnimationClock = typeof globalThis & AnimationStarts;
 
 type AnimationStarts = { animationStarts?: WeakMap<Animation, number> };
-
-type Recording = { frameCount: number; frameFolder: string; page: Page };

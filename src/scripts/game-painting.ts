@@ -31,6 +31,7 @@ import {
 import { loadProgress } from '#scripts/game-storage';
 import { enterSwatches, numberSwatches, renderSwatches } from '#scripts/game-swatches';
 import { fitSheet, onSheetTap } from '#scripts/game-view';
+import { PaintingClock } from '#scripts/painting-clock';
 import { onShortcut } from '#scripts/shortcuts';
 import { copy, gameToastWrongColor } from '#source/copy';
 import { shownColorNumbers } from '#source/drawing-data';
@@ -172,16 +173,14 @@ async function loadDrawing(
   const saved = loadProgress()[id];
   const drawing: ActiveDrawing = {
     animating: new Set(),
+    clock: new PaintingClock(saved?.spentInMilliseconds ?? 0),
     data,
     freeColors: new Map(saved?.freeColors),
-    hasSolution: false,
     id,
     image: context.createImageData(SHEET_WIDTH_IN_PIXELS, SHEET_HEIGHT_IN_PIXELS),
     numberColors: new Map(saved?.numberColors),
     regions: regionIndex(mapPixels, data.regions.length),
     shownNumbers: shownColorNumbers(data.palette, data.regions),
-    since: Date.now(),
-    spentInMilliseconds: saved?.spentInMilliseconds ?? 0,
   };
   return drawing;
 }

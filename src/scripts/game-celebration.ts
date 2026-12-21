@@ -16,7 +16,7 @@ const title = requiredElement('[data-part="game-title"]', HTMLElement);
 export function celebrate(drawing: ActiveDrawing): void {
   const minuteCount = Math.max(
     1,
-    Math.round(drawing.spentInMilliseconds / MILLISECONDS_PER_MINUTE_COUNT),
+    Math.round(drawing.clock.spentInMilliseconds / MILLISECONDS_PER_MINUTE_COUNT),
   );
   doneSummary.textContent = gameDoneSummary(minuteCount);
   doneName.textContent = title.textContent;

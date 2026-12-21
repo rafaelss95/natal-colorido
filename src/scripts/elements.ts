@@ -12,14 +12,6 @@ export function isHidden(element: HTMLElement): boolean {
   return element.hidden !== false;
 }
 
-export function setText(element: HTMLElement, text: string): boolean {
-  if (element.textContent === text) {
-    return false;
-  }
-  element.textContent = text;
-  return true;
-}
-
 export function pixelNumber(text: string): number {
   return Number(text.replace(/px$/u, ''));
 }

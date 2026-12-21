@@ -163,13 +163,14 @@ function zoomAround(factor: number, center: Point): void {
 
 function applyView(): void {
   sheet.style.transform = `translate(${pixels(view.left - fitted.left)}, ${pixels(view.top - fitted.top)}) scale(${String(view.scale)})`;
-  showZoomedOutState(fitButton, copy.text.gameZoomFit);
-  showZoomedOutState(zoomOutButton, copy.text.gameZoomOut);
-}
-
-function showZoomedOutState(button: HTMLButtonElement, label: string): void {
-  button.disabled = view.scale <= 1;
-  button.dataset.tooltip = button.disabled ? copy.text.gameZoomFitHint : label;
+  const isZoomedOut = view.scale <= 1;
+  for (const [button, label] of [
+    [fitButton, copy.text.gameZoomFit],
+    [zoomOutButton, copy.text.gameZoomOut],
+  ] as const) {
+    button.disabled = isZoomedOut;
+    button.dataset.tooltip = isZoomedOut ? copy.text.gameZoomFitHint : label;
+  }
 }
 
 function sheetCenter(): Point {
