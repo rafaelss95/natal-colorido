@@ -5,13 +5,19 @@ import { bookCopy } from '#source/copy';
 import { DrawingLevel, drawingLevelOf, gameDrawings } from '#source/game-drawings';
 
 const CARD_COUNT = 16;
+const CARD_DATA_PATTERN =
+  /^data-characters="(?<characters>[a-z -]+)" data-level="(?<level>[a-z]+)"/u;
 const CAST_MINIMUM_COUNT = 12;
 const COLUMN_COUNT = 2;
+const CROP_PATTERN = /<svg class="page-crop"[^>]*><svg[^>]*>/u;
 const DETAILED_STAR_COUNT = 2;
+const GREETING_PATTERN = /<p class="greeting-text">(?<greeting>[^<]+)<\/p>/u;
+const LEVEL_STAR_PATTERN = /class="level-star"/gu;
 const LEVEL_CARD_COUNT = 8;
 const MAXIMUM_CHARACTER_CARD_COUNT = 3;
 const PAGE_CARD_COUNT = 4;
 const SIMPLE_STAR_COUNT = 1;
+const SOURCE_PATTERN = /(?:href|src)="(?<source>file:[^"]+)"/u;
 const assets = {
   artFolder: '/book/art',
   colorPoseFolder: '/work/poses',
@@ -28,25 +34,28 @@ function cardSummaries(content: string): ReadonlyArray<CardSummary> {
   return content
     .split('<div class="greeting-card" ')
     .slice(1)
-    .map((html) => {
-      const [, characters = '', level = ''] =
-        /^data-characters="(?<characters>[a-z -]+)" data-level="(?<level>[a-z]+)"/u.exec(html) ??
-        [];
-      const [, source = ''] = /(?:href|src)="(?<source>file:[^"]+)"/u.exec(html) ?? [];
-      const [, greeting = ''] =
-        /<p class="greeting-text">(?<greeting>[^<]+)<\/p>/u.exec(html) ?? [];
-      const [crop = source] = /<svg class="page-crop"[^>]*><svg[^>]*>/u.exec(html) ?? [];
-      return {
-        characters: characters.split(' '),
-        crop,
-        greeting,
-        html,
-        level: drawingLevelOf(level),
-        source,
-        sourceLevel: drawingLevel(source),
-        starCount: html.match(/class="level-star"/gu)?.length ?? 0,
-      };
-    });
+    .map((html) => cardSummary(html));
+}
+
+function cardSummary(html: string): CardSummary {
+  const [, characters = '', level = ''] = CARD_DATA_PATTERN.exec(html) ?? [];
+  const source = firstGroup(SOURCE_PATTERN, html);
+  const [crop = source] = CROP_PATTERN.exec(html) ?? [];
+  return {
+    characters: characters.split(' '),
+    crop,
+    greeting: firstGroup(GREETING_PATTERN, html),
+    html,
+    level: drawingLevelOf(level),
+    source,
+    sourceLevel: drawingLevel(source),
+    starCount: html.match(LEVEL_STAR_PATTERN)?.length ?? 0,
+  };
+}
+
+function firstGroup(pattern: RegExp, text: string): string {
+  const [, group = ''] = pattern.exec(text) ?? [];
+  return group;
 }
 
 function characterCounts(cards: ReadonlyArray<CardSummary>): ReadonlyMap<string, number> {

@@ -46,8 +46,7 @@ export function showDrawings(): void {
   for (const item of items) {
     const progress = book[item.dataset.id ?? ''];
     const drawingState = stateOfProgress(progress);
-    showThumbnail(item, progress?.thumbnailUrl ?? null);
-    showRatio(item, shownRatio(progress));
+    showProgress(item, progress);
     item.dataset.state = drawingState;
     item.hidden = currentLevel != null && item.dataset.level !== currentLevel;
     if (item.hidden) {
@@ -69,6 +68,11 @@ export function showDrawings(): void {
     grid.toggleAttribute('data-sorting', false);
     revealItems();
   }
+}
+
+function showProgress(item: HTMLElement, progress: DrawingProgress | undefined): void {
+  showThumbnail(item, progress?.thumbnailUrl ?? null);
+  showRatio(item, shownRatio(progress));
 }
 
 function recentFirst(one: ShownItem, other: ShownItem): number {

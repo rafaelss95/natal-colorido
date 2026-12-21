@@ -60,6 +60,12 @@ async function verify(body: ArrayBuffer, signature: string, token: string): Prom
   return crypto.subtle.verify('HMAC', key, bytes, body);
 }
 
+function approvalTime(approvedDate: string | null): number {
+  return approvedDate != null && ZONED_DATE_PATTERN.test(approvedDate)
+    ? Date.parse(approvedDate)
+    : Date.now();
+}
+
 async function forward(order: Order, environment: ReadyEnvironment): Promise<Response> {
   const { amount, approvedDate, orderId, reference } = order;
   if (reference == null || !REFERENCE_PATTERN.test(reference)) {
@@ -75,17 +81,13 @@ async function forward(order: Order, environment: ReadyEnvironment): Promise<Res
   if (oppref == null || oppref.length === 0) {
     return reply(Status.OK);
   }
-  const timestamp =
-    approvedDate != null && ZONED_DATE_PATTERN.test(approvedDate)
-      ? Date.parse(approvedDate)
-      : Date.now();
   const event = {
     action_source: 'web',
     data: { amount, currency: 'BRL', type: 'contents' },
     id,
     oppref,
     source_url: CHECKOUT_URL,
-    timestamp_ms: timestamp,
+    timestamp_ms: approvalTime(approvedDate),
     type: 'order_created',
   };
   const result = await fetch(ADDRESS, {

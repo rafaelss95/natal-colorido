@@ -320,42 +320,47 @@ test('a finished drawing reopens with the last color selected', async ({ page })
 });
 
 async function readFinishedColors(page: Page, part: PaintedLabel): Promise<FinishedColors> {
-  const colors = await page.evaluate((pagePart) => {
+  const reading = await page.evaluate((pagePart) => {
     const CENTER_DIVISOR = 2;
     const done = document.querySelector<HTMLCanvasElement>('[data-part="game-done-image"]');
     const paint = document.querySelector<HTMLCanvasElement>('[data-part="game-paint"]');
-    const swatches = [
+    const dot = [
       ...document.querySelectorAll<HTMLElement>(
         '[data-part="game-number-swatches"] [data-part="game-swatch"]',
       ),
-    ];
-    const swatch = swatches.find(
-      (candidate) =>
-        candidate.querySelector('[data-part="game-swatch-number"]')?.textContent ===
-        pagePart.shownNumber,
-    );
-    const dot = swatch?.querySelector<HTMLElement>('.game-palette-swatch-dot');
+    ]
+      .find(
+        (candidate) =>
+          candidate.querySelector('[data-part="game-swatch-number"]')?.textContent ===
+          pagePart.shownNumber,
+      )
+      ?.querySelector<HTMLElement>('.game-palette-swatch-dot');
     const context = done?.getContext('2d');
-    if (done == null || paint == null || dot == null || context == null) {
+    if (paint == null || dot == null || context == null) {
       return null;
     }
-    const scale = Math.min(done.width / paint.width, done.height / paint.height);
-    const left = (done.width - paint.width * scale) / CENTER_DIVISOR;
-    const top = (done.height - paint.height * scale) / CENTER_DIVISOR;
+    const { height, width } = context.canvas;
+    const scale = Math.min(width / paint.width, height / paint.height);
+    const left = (width - paint.width * scale) / CENTER_DIVISOR;
+    const top = (height - paint.height * scale) / CENTER_DIVISOR;
     const pixelX = Math.round(left + pagePart.column * scale);
     const pixelY = Math.round(top + pagePart.row * scale);
-    const [red = 0, green = 0, blue = 0] = context.getImageData(pixelX, pixelY, 1, 1).data;
-    const [expectedRed = 0, expectedGreen = 0, expectedBlue = 0] =
-      getComputedStyle(dot).backgroundColor.match(/\d+/gu)?.map(Number) ?? [];
     return {
-      actual: { blue, green, red },
-      expected: { blue: expectedBlue, green: expectedGreen, red: expectedRed },
+      dotColor: getComputedStyle(dot).backgroundColor,
+      pixel: [...context.getImageData(pixelX, pixelY, 1, 1).data],
     };
   }, part);
-  if (colors == null) {
+  if (reading == null) {
     throw new MissingPartError('finished picture with its palette');
   }
-  return colors;
+  return {
+    actual: colorChannels(reading.pixel),
+    expected: colorChannels(reading.dotColor.match(/\d+/gu)?.map(Number) ?? []),
+  };
+}
+
+function colorChannels([red = 0, green = 0, blue = 0]: ReadonlyArray<number>): ColorChannels {
+  return { blue, green, red };
 }
 
 type ColorChannels = { blue: number; green: number; red: number };

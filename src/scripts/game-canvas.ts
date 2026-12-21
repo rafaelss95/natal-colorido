@@ -20,20 +20,8 @@ export const whiteColor: RgbColor = [
 ];
 
 export function regionIndex(mapPixels: Uint8ClampedArray, regionCount: number): RegionIndex {
-  const owners = new Int32Array(PIXEL_COUNT);
-  const sizes = new Int32Array(regionCount + 1);
-  for (let index = 0; index < PIXEL_COUNT; index += 1) {
-    const pixel = index * CHANNEL_COUNT;
-    const owner =
-      (mapPixels[pixel] ?? 0) +
-      (mapPixels[pixel + GREEN_CHANNEL_NUMBER] ?? 0) * MAP_CHANNEL_RANGE_NUMBER;
-    owners[index] = owner;
-    sizes[owner] = (sizes[owner] ?? 0) + 1;
-  }
-  const starts = new Int32Array(regionCount + SENTINEL_SLOT_COUNT);
-  for (let region = 0; region <= regionCount; region += 1) {
-    starts[region + 1] = (starts[region] ?? 0) + (sizes[region] ?? 0);
-  }
+  const owners = regionOwners(mapPixels);
+  const starts = regionStarts(owners, regionCount);
   const cursors = starts.slice(0, regionCount + 1);
   const members = new Int32Array(PIXEL_COUNT);
   for (let index = 0; index < PIXEL_COUNT; index += 1) {
@@ -43,6 +31,29 @@ export function regionIndex(mapPixels: Uint8ClampedArray, regionCount: number): 
     cursors[owner] = slot + 1;
   }
   return { members, owners, starts };
+}
+
+function regionOwners(mapPixels: Uint8ClampedArray): Int32Array {
+  const owners = new Int32Array(PIXEL_COUNT);
+  for (let index = 0; index < PIXEL_COUNT; index += 1) {
+    const pixel = index * CHANNEL_COUNT;
+    owners[index] =
+      (mapPixels[pixel] ?? 0) +
+      (mapPixels[pixel + GREEN_CHANNEL_NUMBER] ?? 0) * MAP_CHANNEL_RANGE_NUMBER;
+  }
+  return owners;
+}
+
+function regionStarts(owners: Int32Array, regionCount: number): Int32Array {
+  const sizes = new Int32Array(regionCount + 1);
+  for (const owner of owners) {
+    sizes[owner] = (sizes[owner] ?? 0) + 1;
+  }
+  const starts = new Int32Array(regionCount + SENTINEL_SLOT_COUNT);
+  for (let region = 0; region <= regionCount; region += 1) {
+    starts[region + 1] = (starts[region] ?? 0) + (sizes[region] ?? 0);
+  }
+  return starts;
 }
 
 export class SheetPixels {

@@ -48,23 +48,27 @@ function scrollToHash(): void {
   }, HASH_SCROLL_DELAY_IN_MILLISECONDS);
 }
 
-function updateActiveSection(): void {
-  const line = scroller.getBoundingClientRect().top + ACTIVE_SECTION_OFFSET_IN_PIXELS;
+function currentSectionId(): string | null {
   const isAtBottom =
     scroller.scrollTop + scroller.clientHeight >=
     scroller.scrollHeight - BOTTOM_TOLERANCE_IN_PIXELS;
-  let current: string | null = null;
   if (isAtBottom) {
-    current = sectionIds.at(-1) ?? null;
-  } else {
-    for (const id of sectionIds) {
-      const section = document.querySelector(`#${CSS.escape(id)}`);
-      if (section == null || section.getBoundingClientRect().top > line) {
-        continue;
-      }
-      current = id;
-    }
+    return sectionIds.at(-1) ?? null;
   }
+  const line = scroller.getBoundingClientRect().top + ACTIVE_SECTION_OFFSET_IN_PIXELS;
+  let current: string | null = null;
+  for (const id of sectionIds) {
+    const section = document.querySelector(`#${CSS.escape(id)}`);
+    if (section == null || section.getBoundingClientRect().top > line) {
+      continue;
+    }
+    current = id;
+  }
+  return current;
+}
+
+function updateActiveSection(): void {
+  const current = currentSectionId();
   let activeLink: HTMLAnchorElement | null = null;
   for (const link of navigationLinks) {
     if (link.dataset.section === current) {

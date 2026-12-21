@@ -12,6 +12,7 @@ import {
   openPage,
   settleVisit,
 } from '#tests/browser/exit-offer-steps';
+import { requiredBox } from '#tests/browser/required-box';
 
 const WIDTH_TOLERANCE_IN_PIXELS = 2;
 
@@ -46,15 +47,10 @@ test('the exit offer ends in one buy bar attached to its corner and also closes 
   await expect(offer.getByRole('button')).toHaveCount(1);
   await expect
     .poll(async () => {
-      const buttonBox = await buyButton.boundingBox();
-      const offerBox = await offer.boundingBox();
-      const rightGap =
-        (offerBox?.x ?? 0) + (offerBox?.width ?? 0) - (buttonBox?.x ?? 0) - (buttonBox?.width ?? 0);
-      const bottomGap =
-        (offerBox?.y ?? 0) +
-        (offerBox?.height ?? 0) -
-        (buttonBox?.y ?? 0) -
-        (buttonBox?.height ?? 0);
+      const buttonBox = await requiredBox(buyButton, 'button');
+      const offerBox = await requiredBox(offer, 'offer');
+      const rightGap = offerBox.x + offerBox.width - buttonBox.x - buttonBox.width;
+      const bottomGap = offerBox.y + offerBox.height - buttonBox.y - buttonBox.height;
       return Math.max(Math.abs(rightGap), Math.abs(bottomGap));
     })
     .toBeLessThan(WIDTH_TOLERANCE_IN_PIXELS);

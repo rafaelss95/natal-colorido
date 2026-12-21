@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { copy, footerSignature, paymentSummary } from '#source/copy';
 import { ebook } from '#source/ebook';
 import { GAME_PATH } from '#source/game-drawings';
+import { requiredBox } from '#tests/browser/required-box';
 
 const PHONE_WIDTH_LIMIT_IN_PIXELS = 640;
 
@@ -17,9 +18,9 @@ for (const path of ['/', GAME_PATH]) {
     await page.goto(path);
     const footer = page.locator('[data-part="footer"]');
     await footer.scrollIntoViewIfNeeded();
-    const footerBox = await footer.boundingBox();
-    const footerTop = footerBox?.y ?? 0;
-    const footerBottom = footerTop + (footerBox?.height ?? 0);
+    const footerBox = await requiredBox(footer, 'footer');
+    const footerTop = footerBox.y;
+    const footerBottom = footerTop + footerBox.height;
     const contents = [
       ...(await footer.getByRole('link').or(footer.getByRole('button')).all()),
       footer.getByText(copy.text.footerText),
@@ -27,10 +28,10 @@ for (const path of ['/', GAME_PATH]) {
       footer.getByText(footerSignatureText),
     ];
     for (const content of contents) {
-      const box = await content.boundingBox();
+      const box = await requiredBox(content, 'box');
       expect(box).not.toBeNull();
-      expect(box?.y ?? 0).toBeGreaterThanOrEqual(footerTop);
-      expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(footerBottom);
+      expect(box.y).toBeGreaterThanOrEqual(footerTop);
+      expect(box.y + box.height).toBeLessThanOrEqual(footerBottom);
     }
   });
 }
