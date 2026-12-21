@@ -213,34 +213,31 @@ async function showTextScale(
   enlargement: TextEnlargement,
   scaleInPercent: number,
 ): Promise<void> {
-  await page.evaluate(async () => {
-    await document.fonts.ready;
-    document.documentElement.style.fontSize = '';
-    for (const element of document.querySelectorAll<HTMLElement>(
-      '[data-part="cookie-banner"], [data-part="cookie-banner"] *',
-    )) {
-      element.style.fontSize = '';
-    }
-  });
-  switch (enlargement) {
-    case TextEnlargement.LETTERS:
-      await page.evaluate((textRatio) => {
-        const elements = [
-          ...document.querySelectorAll<HTMLElement>(
-            '[data-part="cookie-banner"], [data-part="cookie-banner"] *',
-          ),
-        ];
-        const sizes = elements.map((element) => getComputedStyle(element).fontSize);
-        for (const [index, element] of elements.entries()) {
-          const size = sizes[index] ?? '0px';
-          element.style.fontSize = `calc(${size} * ${String(textRatio)})`;
-        }
-      }, scaleInPercent / DEFAULT_TEXT_IN_PERCENT);
-      break;
-    case TextEnlargement.PAGE:
-      await page.evaluate((percent) => {
-        document.documentElement.style.fontSize = `${String(percent)}%`;
-      }, scaleInPercent);
-      break;
-  }
+  await page.evaluate(
+    async ({ isLetters, percent, textRatio }) => {
+      await document.fonts.ready;
+      const elements = [
+        ...document.querySelectorAll<HTMLElement>(
+          '[data-part="cookie-banner"], [data-part="cookie-banner"] *',
+        ),
+      ];
+      for (const element of elements) {
+        element.style.fontSize = '';
+      }
+      document.documentElement.style.fontSize = isLetters ? '' : `${String(percent)}%`;
+      if (!isLetters) {
+        return;
+      }
+      const sizes = elements.map((element) => getComputedStyle(element).fontSize);
+      for (const [index, element] of elements.entries()) {
+        const size = sizes[index] ?? '0px';
+        element.style.fontSize = `calc(${size} * ${String(textRatio)})`;
+      }
+    },
+    {
+      isLetters: enlargement === TextEnlargement.LETTERS,
+      percent: scaleInPercent,
+      textRatio: scaleInPercent / DEFAULT_TEXT_IN_PERCENT,
+    },
+  );
 }

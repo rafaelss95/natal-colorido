@@ -44,10 +44,11 @@ export function contourArea(points: ReadonlyArray<PixelPoint>): number {
 
 export function findContours(mask: Mask, mode: ContourMode): ReadonlyArray<Contour> {
   const scan = createScan(mask);
-  const found: FoundContour[] = [];
+  const scanner = new RowScanner(mode, scan);
   for (let row = 1; row < scan.height - 1; row += 1) {
-    scanRow({ found, mode, row, scan });
+    scanner.scan(row);
   }
+  const { found } = scanner;
   const holesByParent = new Map<number, Contour[]>();
   for (const contour of found) {
     if (!contour.isHole || contour.parent == null) {
@@ -92,10 +93,6 @@ function parentOf(found: ReadonlyArray<FoundContour>, ownerIndex: number): numbe
     return null;
   }
   return owner.isHole ? owner.parent : ownerIndex;
-}
-
-function scanRow({ found, mode, row, scan }: RowScan): void {
-  new RowScanner(found, mode, scan).scan(row);
 }
 
 function borderKind(previous: number, value: number): BorderKind | null {
@@ -169,21 +166,25 @@ function traceBorder({ identifier, isHole, scan, start }: BorderTrace): Contour 
 }
 
 class RowScanner {
-  readonly #found: FoundContour[];
+  readonly #found: FoundContour[] = [];
   #lastBorder = 0;
   readonly #mode: ContourMode;
   #previous = 0;
   readonly #scan: Scan;
 
-  constructor(found: FoundContour[], mode: ContourMode, scan: Scan) {
-    this.#found = found;
+  constructor(mode: ContourMode, scan: Scan) {
     this.#mode = mode;
     this.#scan = scan;
+  }
+
+  get found(): ReadonlyArray<FoundContour> {
+    return this.#found;
   }
 
   scan(row: number): void {
     const { pixels, width } = this.#scan;
     this.#lastBorder = row * width;
+    this.#previous = 0;
     for (let column = 1; column < width - 1; column += 1) {
       const position = row * width + column;
       const value = pixels[position] ?? 0;
@@ -236,8 +237,6 @@ type FoundContour = { isHole: boolean; parent: number | null; points: Contour };
 type Neighbor = { direction: number; pixel: number };
 
 export type PixelPoint = { column: number; row: number };
-
-type RowScan = { found: FoundContour[]; mode: ContourMode; row: number; scan: Scan };
 
 type Scan = {
   height: number;

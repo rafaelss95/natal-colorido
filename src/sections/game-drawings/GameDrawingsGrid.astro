@@ -1,9 +1,9 @@
 ---
 import { gameFiles } from '#assets/game-files';
+import DashedCardButton from '#components/DashedCardButton.astro';
 import DrawingCard from '#components/DrawingCard.astro';
 import DrawingMeta from '#components/DrawingMeta.astro';
 import LevelStars from '#components/LevelStars.astro';
-import PlainButton from '#components/PlainButton.astro';
 import ArrowRightIcon from '#components/icons/ArrowRightIcon.astro';
 import CheckIcon from '#components/icons/CheckIcon.astro';
 import { copy, gameColorCount } from '#source/copy';
@@ -71,10 +71,7 @@ import { PaperCardSize } from '#source/props/paper-card-size';
     data-target={DrawingLevel.DETAILED}
     hidden
   >
-    <PlainButton
-      class="game-drawings-grid-more-button hover-press"
-      data-part="game-more-button"
-    >
+    <DashedCardButton part="game-more-button">
       <span class="game-drawings-grid-more-choice game-drawings-grid-more-choice-simple">
         <LevelStars level={DrawingLevel.SIMPLE} size={IconSize.LARGE} />
         {copy.text.gameMoreSimple}
@@ -84,7 +81,7 @@ import { PaperCardSize } from '#source/props/paper-card-size';
         {copy.text.gameMoreDetailed}
       </span>
       <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
-    </PlainButton>
+    </DashedCardButton>
   </li>
 </ul>
 <style>
@@ -183,26 +180,6 @@ import { PaperCardSize } from '#source/props/paper-card-size';
     @media (prefers-reduced-motion: no-preference) {
       animation: list-loading-pulse var(--duration-1200) var(--ease-standard)
         infinite alternate;
-    }
-  }
-
-  .game-drawings-grid-more-button {
-    align-items: center;
-    border: 0.125rem dashed var(--line);
-    border-radius: var(--radius-20);
-    color: var(--pine-ink);
-    display: flex;
-    flex-direction: column;
-    font-weight: 600;
-    gap: var(--space-6);
-    justify-content: center;
-    padding: var(--space-16);
-    text-align: center;
-  }
-
-  .game-drawings-grid-more-button:hover:not(:active) {
-    @media (hover: hover) {
-      background-color: var(--hover-background);
     }
   }
 

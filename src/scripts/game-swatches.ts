@@ -50,7 +50,7 @@ export function renderSwatches(): void {
     swatch.dataset.colorName = colorNameText(entry.name);
     swatch.setAttribute('aria-pressed', String(entry.number === paintingState.selectedNumber));
     swatch.toggleAttribute('data-done', isColorDone(drawing, entry.number));
-    const number = swatch.querySelector('[data-part="game-swatch-number"]');
+    const number = swatch.querySelector('[data-part="swatch-number"]');
     if (number != null) {
       number.textContent = String(shownNumber);
     }

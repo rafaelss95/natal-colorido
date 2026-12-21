@@ -331,10 +331,10 @@ async function readFinishedColors(page: Page, part: PaintedLabel): Promise<Finis
     ]
       .find(
         (candidate) =>
-          candidate.querySelector('[data-part="game-swatch-number"]')?.textContent ===
+          candidate.querySelector('[data-part="swatch-number"]')?.textContent ===
           pagePart.shownNumber,
       )
-      ?.querySelector<HTMLElement>('.game-palette-swatch-dot');
+      ?.querySelector<HTMLElement>('.swatch-button-dot');
     const context = done?.getContext('2d');
     if (paint == null || dot == null || context == null) {
       return null;

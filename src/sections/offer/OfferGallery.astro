@@ -2,12 +2,8 @@
 import { bookPageImages } from '#assets/page-images';
 import PageZoom from '#components/PageZoom.astro';
 import PaperCard from '#components/PaperCard.astro';
-import PlainButton from '#components/PlainButton.astro';
-import {
-  ART_IMAGE_QUALITY_PERCENT,
-  artThumbSizing,
-  bookPageSizing,
-} from '#source/art-image';
+import ThumbButton from '#components/ThumbButton.astro';
+import { ART_IMAGE_QUALITY_PERCENT, bookPageSizing } from '#source/art-image';
 import { copy, includedPages, viewSlide } from '#source/copy';
 import { BookPage } from '#source/ebook';
 import { gameDrawings } from '#source/game-drawings';
@@ -92,23 +88,12 @@ const slides = [
 </div>
 <div class="offer-gallery-thumbs">
   {slides.map((slide, index) => (
-    <PlainButton
-      aria-label={viewSlide(slide.label)}
-      aria-pressed={index === 0 ? 'true' : 'false'}
-      class="hover-raise offer-gallery-thumb"
-      data-active={index === 0 ? '' : undefined}
-      data-part="offer-thumb"
-    >
-      <Image
-        alt=""
-        class="offer-gallery-thumb-art"
-        loading="lazy"
-        quality={ART_IMAGE_QUALITY_PERCENT}
-        sizes={artThumbSizing.sizes}
-        src={slide.image}
-        widths={[...artThumbSizing.widths]}
-      />
-    </PlainButton>
+    <ThumbButton
+      image={slide.image}
+      isPressed={index === 0}
+      label={viewSlide(slide.label)}
+      part="offer-thumb"
+    />
   ))}
 </div>
 <script>
@@ -187,53 +172,6 @@ const slides = [
     @media (--tablet-screen) and (--below-desktop-screen) and (orientation: portrait) {
       aspect-ratio: 3 / 4;
     }
-  }
-
-  .offer-gallery-thumb {
-    border-radius: var(--radius-8);
-    overflow: hidden;
-    position: relative;
-
-    @media (--below-desktop-screen) {
-      aspect-ratio: 3 / 4;
-    }
-  }
-
-  .offer-gallery-thumb-art {
-    display: block;
-    height: 100%;
-    object-fit: cover;
-    width: 100%;
-  }
-
-  .offer-gallery-thumb::after {
-    border-radius: inherit;
-    content: '';
-    inset: 0;
-    pointer-events: none;
-    position: absolute;
-    transition: box-shadow var(--duration-250) var(--ease-standard);
-  }
-
-  .offer-gallery-thumb:hover:not([data-active])::after {
-    @media (hover: hover) {
-      box-shadow: inset 0 0 0 0.125rem
-        color-mix(in oklab, var(--pine-ink) 60%, transparent);
-    }
-
-    @media (hover: none) {
-      box-shadow: inset 0 0 0 0.0625rem var(--line);
-    }
-  }
-
-  .offer-gallery-thumb:not([data-active], :hover)::after {
-    box-shadow: inset 0 0 0 0.0625rem var(--line);
-  }
-
-  .offer-gallery-thumb[data-active]::after {
-    box-shadow:
-      inset 0 0 0 0.1875rem var(--pine-ink),
-      inset 0 0 0 0.3125rem var(--background);
   }
 
   .offer-gallery-thumbs {

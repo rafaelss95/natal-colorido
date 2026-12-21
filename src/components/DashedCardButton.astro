@@ -1,0 +1,29 @@
+---
+type Props = { part: string };
+
+const { part } = Astro.props;
+---
+<button class="dashed-card-button hover-press" data-part={part} type="button">
+  <slot />
+</button>
+<style>
+  .dashed-card-button {
+    align-items: center;
+    border: 0.125rem dashed var(--line);
+    border-radius: var(--radius-20);
+    color: var(--pine-ink);
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+    gap: var(--space-6);
+    justify-content: center;
+    padding: var(--space-16);
+    text-align: center;
+  }
+
+  .dashed-card-button:hover:not(:active) {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+    }
+  }
+</style>

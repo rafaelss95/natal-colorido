@@ -3,7 +3,6 @@ import { copy } from '#source/copy';
 import { jsonValue, valueAt } from '#source/json-values';
 import { productStructuredData } from '#source/structured-data';
 
-const RETURN_WINDOW_DAYS_COUNT = 7;
 const page = {
   imageUrl: 'https://natalcolorido.com.br/share-image.jpg',
   pageUrl: 'https://natalcolorido.com.br/',
@@ -17,7 +16,7 @@ test('during the Christmas offer the product carries the offer price until the 2
   expect(product(new Date('2026-12-12T12:00:00Z'))).toMatchObject({
     name: copy.text.ebookTitle,
     offers: {
-      hasMerchantReturnPolicy: { merchantReturnDays: RETURN_WINDOW_DAYS_COUNT },
+      hasMerchantReturnPolicy: { merchantReturnDays: 7 },
       price: '14.97',
       priceCurrency: 'BRL',
       priceValidUntil: '2026-12-24',

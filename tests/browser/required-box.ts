@@ -9,4 +9,4 @@ export async function requiredBox(locator: Locator, part: string): Promise<Box> 
   return box;
 }
 
-export type Box = NonNullable<Awaited<ReturnType<Locator['boundingBox']>>>;
+export type Box = Exclude<Awaited<ReturnType<Locator['boundingBox']>>, null>;

@@ -1,5 +1,6 @@
 import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import type { Box } from '#tests/browser/required-box';
 import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
 import { slug } from '#source/slug';
@@ -70,5 +71,3 @@ test('on a phone on its side every free color fits beside the drawing', async ({
     panel.y + panel.height + EDGE_TOLERANCE_IN_PIXELS,
   );
 });
-
-type Box = Exclude<Awaited<ReturnType<Locator['boundingBox']>>, null>;
