@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { jsonValue, textRecord } from '#source/json-values';
+import { BrokenDigestFileError } from '#source/errors/broken-digest-file-error';
+import { isRecord, jsonValue, textRecord } from '#source/json-values';
 
 const DELIVERED_FILE_NAME = 'book/delivered-files.json';
 const JSON_INDENT_COUNT = 2;
@@ -30,11 +31,20 @@ export function deliveredFiles(product: DeliveredProduct): ReadonlyArray<string>
 
 export function saveDeliveredDigests(root: string, product: DeliveredProduct): void {
   const path = join(root, DELIVERED_FILE_NAME);
-  const saved = existsSync(path) ? textRecord(jsonValue(readFileSync(path, 'utf8'))) : {};
+  const saved = existsSync(path) ? savedDigests(path) : {};
   for (const file of deliveredFiles(product)) {
     saved[file] = createHash('sha256')
       .update(readFileSync(join(root, file)))
       .digest('hex');
   }
   writeFileSync(path, deliveredDigestsText(saved));
+}
+
+function savedDigests(path: string): Record<string, string> {
+  const value = jsonValue(readFileSync(path, 'utf8'));
+  const digests = textRecord(value);
+  if (!isRecord(value) || Object.keys(digests).length !== Object.keys(value).length) {
+    throw new BrokenDigestFileError(path);
+  }
+  return digests;
 }

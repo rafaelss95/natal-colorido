@@ -7,6 +7,7 @@ import {
   deliveredFiles,
   saveDeliveredDigests,
 } from '#source/delivered-files';
+import { BrokenDigestFileError } from '#source/errors/broken-digest-file-error';
 import { jsonValue, textRecord } from '#source/json-values';
 import { writeTree } from '#tests/temporary-files';
 
@@ -50,4 +51,17 @@ test('a book without saved digests starts a new file', () => {
   expect(readFileSync(join(root, 'book/delivered-files.json'), 'utf8')).toContain(
     'book/out/natal-colorido.pdf',
   );
+});
+
+test('a book stops on saved digests it cannot read instead of dropping them', () => {
+  const files = Object.fromEntries(
+    deliveredFiles(DeliveredProduct.BOOK).map((path) => [path, `made ${path}`]),
+  );
+  for (const savedText of ['<<<<<<< ours\n', '{ "book/out/correio-do-crispim.pdf": 7 }\n']) {
+    const root = writeTree({ ...files, 'book/delivered-files.json': savedText });
+    expect(() => {
+      saveDeliveredDigests(root, DeliveredProduct.BOOK);
+    }).toThrow(BrokenDigestFileError);
+    expect(readFileSync(join(root, 'book/delivered-files.json'), 'utf8')).toBe(savedText);
+  }
 });
