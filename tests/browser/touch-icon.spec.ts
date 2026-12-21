@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
 import sharp from 'sharp';
 import { GAME_PATH } from '#source/game-drawings';
+import { pageName } from '#tests/browser/page-names';
 
 for (const path of ['/', GAME_PATH]) {
-  test(`an iPhone finds the icon of the saved page ${path}`, async ({ page }) => {
+  test(`an iPhone finds the icon of the saved ${pageName(path)}`, async ({ page }) => {
     await page.goto(path);
     const address = await page.locator('link[rel="apple-touch-icon"]').getAttribute('href');
     const response = await page.request.get(address ?? '');

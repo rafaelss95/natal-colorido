@@ -3,6 +3,7 @@ import { copy, footerSignature, paymentSummary } from '#source/copy';
 import { ebook } from '#source/ebook';
 import { GAME_PATH } from '#source/game-drawings';
 import { requiredBox } from '#tests/browser/boxes';
+import { pageName } from '#tests/browser/page-names';
 
 const PHONE_WIDTH_LIMIT_IN_PIXELS = 640;
 
@@ -14,7 +15,9 @@ test.skip(
 const footerSignatureText = footerSignature(new Date().getFullYear());
 
 for (const path of ['/', GAME_PATH]) {
-  test(`the footer on ${path} fits its links and text on phones`, async ({ page }) => {
+  test(`the footer of the ${pageName(path)} fits its links and text on phones`, async ({
+    page,
+  }) => {
     await page.goto(path);
     const footer = page.locator('[data-part="footer"]');
     await footer.scrollIntoViewIfNeeded();

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
+import { pageName } from '#tests/browser/page-names';
 
 const routes = ['/', '/privacidade/', GAME_PATH, `${GAME_PATH}#rubi`] as const;
 
@@ -9,7 +10,9 @@ for (const route of routes) {
     ['accept', copy.text.cookieAcceptLabel],
     ['refuse', copy.text.cookieRefuseLabel],
   ] as const) {
-    test(`${choice} on ${route} dismisses the banner across all routes`, async ({ page }) => {
+    test(`${choice} on the ${pageName(route)} dismisses the banner across all routes`, async ({
+      page,
+    }) => {
       await page.goto(route);
       const banner = page.getByRole('region', { name: copy.text.cookieBannerTitle });
       await expect(banner).toBeInViewport();

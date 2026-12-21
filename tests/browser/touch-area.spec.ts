@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { GAME_PATH } from '#source/game-drawings';
+import { pageName } from '#tests/browser/page-names';
 
 const MINIMUM_TOUCH_AREA_IN_PIXELS = 44;
 const PHONE_WIDTH_LIMIT_IN_PIXELS = 640;
@@ -41,7 +42,7 @@ function shortControls(minimumInPixels: number): ReadonlyArray<string> {
 }
 
 for (const path of ['/', '/privacidade/', GAME_PATH]) {
-  test(`every link and button on ${path} answers a finger on 44 px from top to bottom`, async ({
+  test(`every link and button of the ${pageName(path)} answers a finger on 44 px from top to bottom`, async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
