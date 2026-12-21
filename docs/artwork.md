@@ -9,6 +9,8 @@ The repository holds the whole book: the drawing sources, the routine that draws
 - `book/drawing` draws the scenes, the bonus pages, and the enriched pages, and keeps the character sprites in `book/out/sprites`
 - `book/build` reads `book/art` and writes everything else to `book/out`, which Git ignores
 
+`book/art`, `book/delivered`, and `book/originals` are encrypted, like the game drawings in `src/assets/game`, so they open only after `git-crypt unlock`. [Deploy](deploy.md#secret-files) explains the key.
+
 ## Commands
 
 - `npm run book` runs the drawing step, the free sheet, the build step, and the Correio do Crispim step in order
