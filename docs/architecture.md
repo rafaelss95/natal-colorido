@@ -6,8 +6,8 @@ The site is an Astro app that builds static pages, served by Cloudflare Workers 
 
 - `book` holds the book sources and the routines that draw the scenes and build the PDFs
 - `public` holds the files served as they are, such as the game preview video, the numbered PDF, and the security headers
-- `scripts` holds the commands behind `npm run`, such as the checks and the video recording
-- `source` holds the TypeScript that the site, the book, and the checks share, such as the visitor copy, the book facts, and the worker. The project checks live in `source/checks`
+- `scripts` holds the commands behind `pnpm run` that the toolkit does not cover, such as the check of the checkout price and the video recording
+- `source` holds the TypeScript that the site, the book, and the tests share, such as the visitor copy, the book facts, and the worker. `source/errors` holds one error class for each failure, and `source/props` holds the enums that name the choices of the components
 - `src/assets` holds the photos, with the address of the site in a corner of each photo of children, the pages, the samples, the video poster, and the game drawings
 - `src/components` holds the pieces that more than one page or section uses
 - `src/layouts` holds the page shells
@@ -16,7 +16,7 @@ The site is an Astro app that builds static pages, served by Cloudflare Workers 
 - `src/scripts` holds the browser scripts
 - `src/sections` holds the sections of the store page. A part that only one section uses lives in a folder named after that section, such as `src/sections/hero`
 - `src/styles` holds the global styles
-- `tests` holds the Vitest tests, and `tests/browser` holds the Playwright tests
+- `tests` holds the Vitest tests, `tests/browser` holds the Playwright tests, and `tests/screenshots` holds the pictures that `toolkit screenshots` compares
 
 ## Layouts
 
@@ -30,6 +30,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 - `Button.astro` for every button, and for a link that looks like one, in a tone for each role. It takes the icon component in its `icon` prop, picks the icon size, and ends the icon on the line where the text sits
 - `BuyButton.astro` for the checkout button
 - `CloseButton.astro` for the close button of a dialog, an `IconButton` with the close look
+- `DashedCardButton.astro` for the dashed card at the end of the drawing list that offers the drawings of the other level
 - `Dialog.astro` for the dialog shell
 - `DrawingCard.astro` for a drawing with its caption, on the store and in the game
 - `EbookCover.astro` for the cover drawn on the hero. The offer gallery shows the real cover, captured from the book with its other pages
@@ -44,8 +45,10 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 - `SegmentedControl.astro` for a choice between modes, tabs, or filters
 - `Footer.astro` and `Header.astro` for the footer and the header of both pages, with `StoreNavigation.astro` for the store links, theme toggle, buy button and phone menu inside the header, and `MobileBar.astro` for the buy bar on phones
 - `SkipLink.astro` for the link that jumps to the main content of both pages
+- `SwatchButton.astro` for a color of the game, painted from `--swatch-color`. Its variant picks the eraser, a color to paint freely, or a numbered color, which carries its number
 - `SpeechBubble.astro` for what a character says, with the tail that comes out of the mouth. The parent places the tail in `--speech-mouth-top`, `--speech-tail-height`, and `--speech-tail-length`
 - `TextLink.astro` for an underlined link in a text, with an optional icon
+- `ThumbButton.astro` for a page of the book viewer that the offer shows, pressed while its page is the one on show
 
 ## Hero parts
 

@@ -175,12 +175,6 @@ function readyEnvironment({
   return { ADS_KEY, CLICKS, KIWIFY_TOKEN };
 }
 
-export type PurchaseEnvironment = {
-  ADS_KEY?: string;
-  CLICKS?: StorageBinding;
-  KIWIFY_TOKEN?: string;
-};
-
 type Order = {
   amount: number | null;
   approvedDate: string | null;
@@ -188,6 +182,12 @@ type Order = {
   isPaidBook: boolean;
   orderId: string | null;
   reference: string | null;
+};
+
+export type PurchaseEnvironment = {
+  ADS_KEY?: string;
+  CLICKS?: StorageBinding;
+  KIWIFY_TOKEN?: string;
 };
 
 type ReadyEnvironment = { ADS_KEY: string; CLICKS: StorageBinding; KIWIFY_TOKEN: string };

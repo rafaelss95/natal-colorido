@@ -2,15 +2,15 @@
 
 Cloudflare Workers Builds publishes the site with `wrangler.jsonc`, which serves the `dist` folder as static assets. A request that matches no file reaches `source/worker.ts`, which redirects it to the home page and keeps the query string, so an old or mistyped link with campaign parameters still lands on the store.
 
-A missing file under `/.well-known/` answers 404 instead, so a tool that looks for a file there, such as the ARD manifest that Lighthouse checks, learns that the site has none instead of reading the home page. The build command is `npm run build`. A push to `main` runs `npx wrangler deploy`.
+A missing file under `/.well-known/` answers 404 instead, so a tool that looks for a file there, such as the ARD manifest that Lighthouse checks, learns that the site has none instead of reading the home page. The build command is `pnpm run build`. A push to `main` runs `pnpm exec wrangler deploy`.
 
-A push to any other branch runs `npx wrangler preview`, which creates a Preview and comments its URL on the pull request. Workers Builds uses the Wrangler version pinned in `package.json`, and `wrangler preview` needs 4.135.0 or later. No script in the repository calls Wrangler, so knip ignores it. Node comes from `.node-version`.
+A push to any other branch runs `pnpm exec wrangler preview`, which creates a Preview and comments its URL on the pull request. Workers Builds uses the Wrangler version pinned in `package.json`, and `wrangler preview` needs 4.135.0 or later. No script in the repository calls Wrangler, so knip ignores it. Node comes from `.node-version`.
 
-After a build, `npx wrangler deploy --dry-run` checks the configuration without publishing.
+After a build, `pnpm exec wrangler deploy --dry-run` checks the configuration without publishing.
 
 ## Addresses and previews of a link
 
-Links shared on WhatsApp, Instagram, and other apps show `public/share-image.jpg`, a 1200 by 630 capture of the hero without the header, price, and buttons. `npm run capture:share-image` takes it from `dist`, and CI asks for a new one when the hero changes. Apps keep the old preview of a link for a while, and the [Sharing Debugger](https://developers.facebook.com/tools/debug/) of Meta reads the page again.
+Links shared on WhatsApp, Instagram, and other apps show `public/share-image.jpg`, a 1200 by 630 capture of the hero without the header, price, and buttons. `pnpm run make:share-image` takes it from `dist`, and CI asks for a new one when the hero changes. Apps keep the old preview of a link for a while, and the [Sharing Debugger](https://developers.facebook.com/tools/debug/) of Meta reads the page again.
 
 The share tags need absolute URLs, so `astro.config.ts` picks the address at build time with `source/site-url.ts`. It is the production domain `natalcolorido.com.br` on `main` and locally, and the branch Preview address on other branches, read from `WORKERS_CI_BRANCH`. `source/site-address.ts` holds the domain and the `workers.dev` host.
 
@@ -72,17 +72,17 @@ The Cloudflare Web Analytics beacon is added only when Workers Builds builds `ma
 
 ## Secret files
 
-The repository is public, so git-crypt encrypts the files that make the book: the art in `book/art` and `book/originals`, the game drawings in `src/assets/game`, the numbered bonus book in `book/delivered`, the screenshots of the game, and `source/game-key.ts`. That module holds the part of the game address that only the book prints. `.gitattributes` lists these files, and `npm run check:encrypted` fails when one of them is committed without encryption.
+The repository is public, so git-crypt encrypts the files that make the book: the art in `book/art` and `book/originals`, the game drawings in `src/assets/game`, the numbered bonus book in `book/delivered`, the screenshots of the game, and `source/game-key.ts`. That module holds the part of the game address that only the book prints. `.gitattributes` lists these files, and `toolkit encrypted`, part of `pnpm run check`, fails when one of them is committed without encryption.
 
-The key lives in the secret `GIT_CRYPT_KEY`, in base64, both in GitHub and in the build variables of the Worker in Cloudflare. In CI, `npm run secrets:unlock` installs git-crypt, unlocks the checkout, and masks the game address in the logs. Workers Builds has no git-crypt, so `npm run build` first runs `scripts/open-secrets.ts`, which opens the files with the same key. Without the key, the build stops and says so.
+The key lives in the secret `GIT_CRYPT_KEY`, in base64, both in GitHub and in the build variables of the Worker in Cloudflare. In CI, `toolkit unlock` installs git-crypt, unlocks the checkout, and masks the game address, which `toolkit.secret.json` lists, in the logs. Workers Builds has no git-crypt, so `pnpm run build` first runs `toolkit open`, which opens the files with the same key. Without the key, the build stops and says so.
 
 On another machine, `git-crypt unlock` with the key file opens the files.
 
-No job attaches a file it makes, since anyone can download what a run of a public repository attaches. The history from before the encryption stays in the private repository `natal-colorido-store`, which also receives the files to deliver.
+No job attaches a file it makes, since anyone can download what a run of a public repository attaches. The history from before the encryption stays in the private repository `natal-colorido-store`. `toolkit deliver` also sends it the files to deliver, which `delivery` in `toolkit.config.json` lists.
 
 ## Watching the live site
 
-The Check the live site workflow runs after every deploy and 7 minutes past every hour, so the run of 0:07 comes right after the day the offer ends. It opens the pages and files in `source/live-site.ts` and compares the price on the checkout page with the one the site shows on that day. `npm run check:live-site` does the same on any machine.
+The Check the live site workflow runs after every deploy and 7 minutes past every hour, so the run of 0:07 comes right after the day the offer ends. It opens the pages and files of `liveSite` in `toolkit.config.json`, and the secret ones in `toolkit.secret.json`, then runs `pnpm run check:checkout-price`, which compares the price on the checkout page with the one the site shows on that day. `toolkit live-site` does the same on any machine.
 
 On GitHub every run first waits for the deploy of the last commit to end, so a run that starts in the middle of a deploy does not judge the old version.
 

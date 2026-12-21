@@ -11,16 +11,16 @@ The repository holds the whole book: the drawing sources, the routine that draws
 
 ## Commands
 
-- `npm run book` runs the drawing step, the free sheet, the build step, and the Correio do Crispim step in order
-- `npm run book:draw` redraws the scenes into `book/art`. It takes about a minute when the sprites have to be built, and under a second after that
-- `npm run book:build` writes the PDFs, the game files, and the site images to `book/out` in about a minute
-- `npm run book:free-sample` prints the free sheet of Crispim, as [Free sheet](#free-sheet) explains
-- `npm run book:gift` writes the Correio do Crispim to `book/out` in a few seconds: `correio-do-crispim.pdf` and the gift card alone as `correio-do-crispim-cartao.png`
-- `npm run book:portraits` cuts the story characters out of their colored scenes, as [Character portraits](#character-portraits) explains
-- `npm run book:compare <folder>` compares the art in `book/art` with another folder pixel by pixel
-- `npm run book:sprites` rebuilds the character sprites
-- `npm run capture:share-image` takes the image that a shared link shows, as [Deploy](deploy.md) explains
-- `npm run record:video` films the game for the site, as [Game video](#game-video) explains
+- `pnpm run book` runs the drawing step, the free sheet, the build step, and the Correio do Crispim step in order
+- `pnpm run book:draw` redraws the scenes into `book/art`. It takes about a minute when the sprites have to be built, and under a second after that
+- `pnpm run book:build` writes the PDFs, the game files, and the site images to `book/out` in about a minute
+- `pnpm run book:free-sample` prints the free sheet of Crispim, as [Free sheet](#free-sheet) explains
+- `pnpm run book:gift` writes the Correio do Crispim to `book/out` in a few seconds: `correio-do-crispim.pdf` and the gift card alone as `correio-do-crispim-cartao.png`
+- `pnpm run book:portraits` cuts the story characters out of their colored scenes, as [Character portraits](#character-portraits) explains
+- `pnpm run book:compare <folder>` compares the art in `book/art` with another folder pixel by pixel
+- `pnpm run book:sprites` rebuilds the character sprites
+- `pnpm run make:share-image` takes the image that a shared link shows, as [Deploy](deploy.md) explains
+- `pnpm run make:video` films the game for the site, as [Game video](#game-video) explains
 
 The drawing step needs `rsvg-convert`, and the build step needs Playwright's Chromium and the DejaVu Sans font for the sample mark.
 
@@ -33,7 +33,7 @@ An enriched page builds on a base page and can change it in two ways.
 
 ### Character portraits
 
-`npm run book:portraits` cuts five characters out of `book/art` along their own outline and trims each to its own width. It writes them side by side to one sprite, `src/assets/characters/cast.webp`, with the place of each in `cast.json`. The section headings of the store show them, so each label starts right after its character.
+`pnpm run book:portraits` cuts five characters out of `book/art` along their own outline and trims each to its own width. It writes them side by side to one sprite, `src/assets/characters/cast.webp`, with the place of each in `cast.json`. The section headings of the store show them, so each label starts right after its character.
 
 It also cuts the whole penguin, skates included, who answers the store questions. The penguin scene sets a darker ink and leaves out the igloo behind it, so the ice and the igloo do not join its outline.
 
@@ -41,7 +41,7 @@ The Crispim with a gift, who offers the free sheet, comes from the sprite of his
 
 ### Free sheet
 
-`npm run book:free-sample` prints `public/crispim.pdf`, the A4 drawing that the store gives away. It is the page of the book with an invite at its foot: the address of the site and a QR code. Both open the store, the address with a click in the PDF and the code from the paper.
+`pnpm run book:free-sample` prints `public/crispim.pdf`, the A4 drawing that the store gives away. It is the page of the book with an invite at its foot: the address of the site and a QR code. Both open the store, the address with a click in the PDF and the code from the paper.
 
 The sheet has no AMOSTRA over it, since it is a gift to paint. That mark belongs to the previews of the pages that only the book has. `public/_headers` sends the file as a download, so the button that offers it is a plain link.
 
@@ -51,13 +51,13 @@ The last page of the book and of the numbered book has the same invite, and the 
 
 ### Game video
 
-`npm run record:video` serves `dist` and films Mel, o ursinho in fullscreen at 600 by 800 pixels. It paints every numbered part on a stepped clock and scales the frames to 720 by 960. It writes these files.
+`pnpm run make:video` serves `dist` and films Mel, o ursinho in fullscreen at 600 by 800 pixels. It paints every numbered part on a stepped clock and scales the frames to 720 by 960. It writes these files.
 
 - `public/videos/game-preview.mp4`, the video
 - `src/assets/videos/game-preview-painted.jpg`, the finished drawing that the hero shows beside the cover. It comes from a second page 480 pixels wide, where the drawing fills the screen and every color fits, on a white background
 - `src/assets/videos/game-preview-poster.jpg`, the poster of the video
 
-Run `npm run build` first, and `npm run book:build` after it, since the book takes the poster.
+Run `pnpm run build` first, and `pnpm run book:build` after it, since the book takes the poster.
 
 ## Correio do Crispim
 
@@ -111,7 +111,7 @@ Each drawing module exports `drawingData`, checked against the `DrawingData` typ
 
 The enum reads its text from the color keys in `copy.text`, so the book legend, the swatch labels of the game, and the free paints share one name for each color. The game page loads a drawing module only when that drawing opens, and the library counts the colors of each drawing from its module when the site builds.
 
-To publish a change, run `npm run book`. The build step copies `book/out/game`, `book/out/pinte-por-numero.pdf`, `book/out/site/pages`, and `book/out/site/samples` into the folders above by itself. `source/ebook.ts` lists the sample pages and the page count of the book.
+To publish a change, run `pnpm run book`. The build step copies `book/out/game`, `book/out/pinte-por-numero.pdf`, `book/out/site/pages`, and `book/out/site/samples` into the folders above by itself. `source/ebook.ts` lists the sample pages and the page count of the book.
 
 The full book in `book/out/natal-colorido.pdf` and the numbered one go to the checkout platform, and `book/out/correio-do-crispim.pdf` with `book/out/correio-do-crispim-cartao.png` goes there as the order bump.
 
@@ -119,24 +119,24 @@ The full book in `book/out/natal-colorido.pdf` and the numbered one go to the ch
 
 Generated files are never edited by hand. `source/generated-files.ts` lists the command and the files of each output.
 
-| Command                       | What it makes                                             |
-| ----------------------------- | --------------------------------------------------------- |
-| `npm run book:build`          | The book, the numbered book, and the game and site images |
-| `npm run book:draw`           | `book/art`                                                |
-| `npm run book:free-sample`    | The free sheet                                            |
-| `npm run book:gift`           | The Correio do Crispim                                    |
-| `npm run book:portraits`      | The character portraits                                   |
-| `npm run capture:share-image` | The image that a shared link shows                        |
-| `npm run record:video`        | The video and its poster                                  |
+| Command                     | What it makes                                             |
+| --------------------------- | --------------------------------------------------------- |
+| `pnpm run book:build`       | The book, the numbered book, and the game and site images |
+| `pnpm run book:draw`        | `book/art`                                                |
+| `pnpm run book:free-sample` | The free sheet                                            |
+| `pnpm run book:gift`        | The Correio do Crispim                                    |
+| `pnpm run book:portraits`   | The character portraits                                   |
+| `pnpm run make:share-image` | The image that a shared link shows                        |
+| `pnpm run make:video`       | The video and its poster                                  |
 
-`npm run generated` makes again every output that reads a file changed since `origin/main`, and nothing else. It works in this order.
+`toolkit generated` makes again every output that reads a file changed since `origin/main`, and nothing else. It works in this order.
 
 1. Compares a fingerprint of the inputs and the files of each output at `origin/main` with the working tree
 2. Runs the commands in the order drawings, portraits, free sheet, book, video, gift card, share image
 3. Runs one again when a later command changed its inputs, such as a new video poster for the book
 4. Lists the generated files that changed
 
-CI runs `npm run check:generated` in its own job, which does the same and fails when a generated file comes out different from the committed one. A change that leaves every output the same passes without anything to commit. On a pull request the job compares with `main`, and on a push with the commit before it.
+CI runs `toolkit generated --check` in its own job, which does the same and fails when a generated file comes out different from the committed one. A change that leaves every output the same passes without anything to commit. On a pull request the job compares with `main`, and on a push with the commit before it.
 
 The committed files are the ones CI makes. The drawings, the game, and the Correio do Crispim PDF match everywhere. Chromium antialiases text a little differently on each machine, so these come out different elsewhere.
 
@@ -146,9 +146,9 @@ The committed files are the ones CI makes. The drawings, the game, and the Corre
 - The site samples
 - The video with its poster and painted drawing
 
-The Update generated files workflow runs on the pull request and commits the files, so nobody starts it by hand. `npm run generated` on another machine is for looking at a change before the workflow runs. The workflow does this in order.
+The Update generated files workflow runs on the pull request and commits the files, so nobody starts it by hand. `toolkit generated` on another machine is for looking at a change before the workflow runs. The workflow does this in order.
 
-1. Brings `main` in, runs `npm run generated`, and commits the files
+1. Brings `main` in, runs `toolkit generated`, and commits the files
 2. Updates the screenshots, which show the samples and the poster, and commits them
 3. Sends the PDFs and the card to the `delivered` folder of the private repository `natal-colorido-store` when the digests in `book/delivered-files.json` change, to download there and upload to the checkout platform
 
@@ -156,7 +156,7 @@ The Update generated files workflow runs on the pull request and commits the fil
 
 The PDFs and the card in `book/out` go to the checkout platform and stay out of Git, so `book/delivered-files.json` keeps their digests.
 
-`npm run book:build` and `npm run book:gift` write it, so it changes only when one of those files changes, which also means the new file has to go to the checkout platform. CI fails when the job makes one of them differently from the saved digest.
+`pnpm run book:build` and `pnpm run book:gift` write it, so it changes only when one of those files changes, which also means the new file has to go to the checkout platform. CI fails when the job makes one of them differently from the saved digest.
 
 `.gitattributes` marks every tracked generated file, `book/delivered-files.json`, and the screenshots of the browser tests with `linguist-generated`, so GitHub folds them in a diff, and with `-merge`, so Git never mixes two versions of one. A conflict on them is solved by running the command again. The check also fails when a generated file is missing from `.gitattributes`.
 
@@ -185,6 +185,6 @@ The video recording removes every source of chance.
 - It runs the encoder on one thread, since x264 splits the work by thread and the number of processors changes from one CI machine to another
 - It seeds the random numbers of the confetti
 
-On another processor, Chromium still draws blurs, shadows, and confetti a few shades apart. So after each command `npm run generated` compares every image and the video with the committed file, frame by frame, at 360 × 480. When no frame has more than 0.1% of its pixels off by more than 32 shades in a channel, the committed file stays.
+On another processor, Chromium still draws blurs, shadows, and confetti a few shades apart. So after each command `toolkit generated` compares every image and the video with the committed file, frame by frame, at 360 × 480. When no frame has more than 0.1% of its pixels off by more than 32 shades in a channel, the committed file stays.
 
-The book shows the video poster, so `npm run generated` runs the book again after a new video.
+The book shows the video poster, so `toolkit generated` runs the book again after a new video.

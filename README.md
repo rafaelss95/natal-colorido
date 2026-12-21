@@ -4,12 +4,12 @@ A one-page store for a printable Christmas coloring book for children. It is bui
 
 ## Start
 
-Node comes from `.node-version`. `npm ci` installs the pinned tools, and `pre-commit install --hook-type pre-commit --hook-type commit-msg` runs the checks before each commit.
+Node comes from `.node-version`. `pnpm install` installs the pinned tools and writes the Git hooks of the [toolkit](https://github.com/rafaelss95/toolkit), which run the checks before each commit and drop the lines that credit a coding tool.
 
-- `npm run dev` serves the site while you work
-- `npm run check` runs every static check and the unit tests
-- `npm run build` and then `npm run test:browser` test the built site
-- `npm run check:lighthouse` scores the built site
+- `pnpm run dev` serves the site while you work
+- `pnpm run check` runs every static check and the unit tests
+- `pnpm run build` and then `pnpm run test:browser` test the built site
+- `pnpm exec toolkit pages` checks how the built pages look and move
 - `pnpm run book` redraws the scenes and builds the PDFs, the game files, and the site images, as [Artwork](docs/artwork.md) explains
 
 ## Docs
@@ -21,8 +21,8 @@ Node comes from `.node-version`. `npm ci` installs the pinned tools, and `pre-co
 - [Coding standards](docs/coding-standards.md) hold the rules every change follows, so read them before changing anything
 - [Conversion](docs/conversion.md) explains how visits and sales are linked
 - [Deploy](docs/deploy.md) covers Workers Builds, Previews, and the share preview
-- [Lint exceptions](docs/lint-exceptions.md) list each disabled lint rule and why
+- [Lint exceptions](docs/lint-exceptions.md) list each lint rule the store turns off on top of the toolkit and why
 - [Product requirements](docs/product.md) say what the site sells, to whom, and how success is measured
-- [Testing](docs/testing.md) explains the checks, what each one enforces, the browser tests, and the screenshots
+- [Testing](docs/testing.md) explains the checks, the browser tests, the page checks, and the workflows
 
 <!-- /sort:docs -->
