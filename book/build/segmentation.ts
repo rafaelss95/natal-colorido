@@ -79,7 +79,7 @@ function samplePixels(
   return pixels;
 }
 
-type Crop = { height: number; left: number; top: number; width: number };
+export type Crop = { height: number; left: number; top: number; width: number };
 
 type DrawingSegmentation = {
   labels: Int32Array;
