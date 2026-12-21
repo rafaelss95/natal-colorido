@@ -112,7 +112,32 @@
     "script": "check:checkout-price"
   },
   "pages": [
-    { "name": "home", "path": "/" },
-    { "name": "privacy", "path": "/privacidade/" }
-  ]
+    {
+      "kilobyteBudgets": {
+        "document": 50,
+        "font": 110,
+        "image": 400,
+        "script": 20,
+        "stylesheet": 0,
+        "total": 550
+      },
+      "maximumRequestCount": 37,
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "kilobyteBudgets": {
+        "document": 25,
+        "font": 110,
+        "image": 0,
+        "script": 20,
+        "stylesheet": 0,
+        "total": 160
+      },
+      "maximumRequestCount": 15,
+      "name": "privacy",
+      "path": "/privacidade/"
+    }
+  ],
+  "screenshotTime": "2026-12-10T15:00:00Z"
 }

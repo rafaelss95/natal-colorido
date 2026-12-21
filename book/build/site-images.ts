@@ -11,7 +11,7 @@ import { watermarkSvg } from '#build/watermark';
 import { PageImage, samplePages } from '#source/ebook';
 
 const CENTER_DIVISOR = 2;
-const GALLERY_MARGIN_IN_PIXELS = 40;
+const GALLERY_MARGIN_IN_PIXELS = 51;
 const RGB_CHANNEL_COUNT = 3;
 const SAMPLE_FRAME_MARGIN_IN_PIXELS = 24;
 const SAMPLE_FRAME_RADIUS_IN_PIXELS = 16;
@@ -20,7 +20,7 @@ const SITE_WEBP_QUALITY = 70;
 const TRIM_THRESHOLD = 12;
 const a4Viewport = { height: 1123, width: 794 } as const;
 const FRAME_INK = '#1b1b1b';
-const galleryFrame = { height: 800, width: 600 } as const;
+const galleryFrame = { height: 1024, width: 768 } as const;
 const pageFrame = { height: 500, width: 400 } as const;
 const sampleFrame = { height: 800, width: 640 } as const;
 const WHITE_BACKGROUND = 'white';

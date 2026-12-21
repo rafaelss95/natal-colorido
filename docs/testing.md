@@ -34,7 +34,6 @@ The tests click through the theme, the questions, the book, the color mode, the 
 - `family-fit.spec.ts` and `offer-fit.spec.ts` check that the family photo and the whole book offer fit each screen in `laptop-screens.ts`
 - `hero-pair.spec.ts` checks at 1024, 1280, and 1440 wide that the captions under the cover and the game stay on one line, inside the screen, and level with the hero buttons
 - `night-stars.spec.ts` checks from phone to desktop that no star of the dark hero touches its text or buttons
-- `page-budget.spec.ts` keeps the first load within a request and byte budget on one origin
 - `section-lights.spec.ts` checks that the lights of each section hang inside the box that cuts them, because an iPhone cut that box from top to bottom too
 - `text-with-icon.spec.ts` checks that the drawing of each icon in `TextWithIcon` ends on the line of the text beside it
 
@@ -73,7 +72,7 @@ The store pixel is tested on a production build. Playwright builds the site into
 
 ## Page checks
 
-`toolkit pages` opens the built home, the privacy page, and the game in Chromium and in the engine of Safari, as [the toolkit](https://github.com/rafaelss95/toolkit#page-checks) describes. The game page and its numbered PDF sit at a secret address, so their settings live in the encrypted `toolkit.secret.json`, and the checks name the game page `jogo`.
+`toolkit pages` opens the built home, the privacy page, and the game in Chromium and in the engine of Safari, as [the toolkit](https://github.com/rafaelss95/toolkit#page-checks) describes. The game page and its numbered PDF sit at a secret address, so their settings live in the encrypted `toolkit.secret.json`, and the checks name the game page `jogo`. Each page has a budget of requests and kilobytes for its first load, and loads nothing from another origin.
 
 `toolkit screenshots` compares each section with its picture in `tests/screenshots`. The pictures of the game are encrypted, since they show the game to whoever reads the repository. The Update generated files workflow takes the pictures again on every pull request, so a picture taken on another machine never lands on `main`.
 

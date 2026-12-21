@@ -47,13 +47,7 @@ async function analyzeDrawings(assets: BookAssets): Promise<ReadonlyMap<string, 
     );
     const analysis = analyzeDrawing(line, color);
     analyses.set(id, analysis);
-    await writeGameFiles({
-      analysis,
-      artFolder,
-      drawingId: id,
-      gameFolder,
-      thumbnailPath: join(assets.thumbnailFolder, `${id}.jpg`),
-    });
+    await writeGameFiles({ analysis, artFolder, drawingId: id, gameFolder });
     await writeSolvedImage(analysis, line, join(assets.solvedFolder, `${id}.jpg`));
   }
   return analyses;

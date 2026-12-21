@@ -1,6 +1,5 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import sharp from 'sharp';
 import type { DrawingAnalysis } from '#build/drawing-analysis';
 import type { RasterImage } from '#build/raster-image';
 import { gameDataModule } from '#build/game-data';
@@ -22,14 +21,13 @@ const INK_WEBP_QUALITY = 90;
 const RGBA_CHANNEL_COUNT = 4;
 const THUMBNAIL_WEBP_QUALITY = 78;
 const inkFrame = { height: 1350, width: 1080 } as const;
-const thumbnailFrame = { height: 300, width: 240 } as const;
+const thumbnailFrame = { height: 500, width: 400 } as const;
 
 export async function writeGameFiles({
   analysis,
   artFolder,
   drawingId,
   gameFolder,
-  thumbnailPath,
 }: GameFileSources): Promise<void> {
   const drawingFolder = join(gameFolder, drawingId);
   mkdirSync(drawingFolder, { recursive: true });
@@ -38,14 +36,12 @@ export async function writeGameFiles({
     regionMapImage(analysis.identifiers, analysis.size),
     join(drawingFolder, 'map.png'),
   );
-  const line = grayscale(
-    await renderPage(join(artFolder, `${drawingId}.svg`), inkFrame, whiteBackground),
-  );
+  const artPath = join(artFolder, `${drawingId}.svg`);
+  const line = grayscale(await renderPage(artPath, inkFrame, whiteBackground));
   await rasterSharp(inkImage(line))
     .webp({ effort: INK_WEBP_EFFORT, lossless: true, quality: INK_WEBP_QUALITY })
     .toFile(join(drawingFolder, 'ink.webp'));
-  await sharp(thumbnailPath)
-    .resize(thumbnailFrame.width, thumbnailFrame.height, { fit: 'fill' })
+  await rasterSharp(await renderPage(artPath, thumbnailFrame, whiteBackground))
     .webp({ quality: THUMBNAIL_WEBP_QUALITY })
     .toFile(join(drawingFolder, 'thumb.webp'));
 }
@@ -68,5 +64,4 @@ type GameFileSources = {
   artFolder: string;
   drawingId: string;
   gameFolder: string;
-  thumbnailPath: string;
 };

@@ -2,7 +2,12 @@
 import { Image } from 'astro:assets';
 import { pageImages } from '#assets/page-images';
 import LogoMark from '#components/LogoMark.astro';
-import { ART_IMAGE_QUALITY_PERCENT, artCardSizing } from '#source/art-image';
+import {
+  ART_IMAGE_QUALITY_PERCENT,
+  artCardSizing,
+  EMPTY_IMAGE_URL,
+  PHONE_MEDIA,
+} from '#source/art-image';
 import { copy, coverLead } from '#source/copy';
 import { CoverShape } from '#source/props/cover-shape';
 import { coverPages } from '#source/ebook';
@@ -20,6 +25,11 @@ const stars = [
   { centerX: 276, centerY: 36, isSmall: true },
   { centerX: 24, centerY: 196, isSmall: false },
   { centerX: 86, centerY: 200, isSmall: false },
+];
+const cards = [
+  { page: coverPages.left, sideClass: 'ebook-cover-card-left' },
+  { page: coverPages.right, sideClass: 'ebook-cover-card-right' },
+  { page: coverPages.center, sideClass: 'ebook-cover-card-center' },
 ];
 const shapeClasses = {
   [CoverShape.ROUNDED]: 'ebook-cover-rounded',
@@ -56,39 +66,22 @@ const shapeClasses = {
     <p class="ebook-cover-lead">{coverLead(gameDrawings.length)}</p>
   </div>
   <div class="ebook-cover-cards">
-    <div class="ebook-cover-card ebook-cover-card-left">
-      <Image
-        alt=""
-        class="art"
-        loading="eager"
-        quality={ART_IMAGE_QUALITY_PERCENT}
-        sizes={artCardSizing.sizes}
-        src={pageImages[coverPages.left]}
-        widths={[...artCardSizing.widths]}
-      />
-    </div>
-    <div class="ebook-cover-card ebook-cover-card-right">
-      <Image
-        alt=""
-        class="art"
-        loading="eager"
-        quality={ART_IMAGE_QUALITY_PERCENT}
-        sizes={artCardSizing.sizes}
-        src={pageImages[coverPages.right]}
-        widths={[...artCardSizing.widths]}
-      />
-    </div>
-    <div class="ebook-cover-card ebook-cover-card-center">
-      <Image
-        alt=""
-        class="art"
-        loading="eager"
-        quality={ART_IMAGE_QUALITY_PERCENT}
-        sizes={artCardSizing.sizes}
-        src={pageImages[coverPages.center]}
-        widths={[...artCardSizing.widths]}
-      />
-    </div>
+    {cards.map(({ page, sideClass }) => (
+      <div class:list={['ebook-cover-card', sideClass]}>
+        <picture>
+          <source media={PHONE_MEDIA} srcset={EMPTY_IMAGE_URL} />
+          <Image
+            alt=""
+            class="art"
+            loading="eager"
+            quality={ART_IMAGE_QUALITY_PERCENT}
+            sizes={artCardSizing.sizes}
+            src={pageImages[page]}
+            widths={[...artCardSizing.widths]}
+          />
+        </picture>
+      </div>
+    ))}
   </div>
 </div>
 <style>

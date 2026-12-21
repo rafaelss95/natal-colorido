@@ -6,6 +6,7 @@ import DrawingMeta from '#components/DrawingMeta.astro';
 import LevelStars from '#components/LevelStars.astro';
 import ArrowRightIcon from '#components/icons/ArrowRightIcon.astro';
 import CheckIcon from '#components/icons/CheckIcon.astro';
+import { gameThumbSizing } from '#source/art-image';
 import { copy, gameColorCount } from '#source/copy';
 import { DrawingLevel, gameDrawings } from '#source/game-drawings';
 import { IconSize } from '#source/props/icons';
@@ -34,6 +35,7 @@ import { PaperCardSize } from '#source/props/paper-card-size';
           element={PaperCardElement.BUTTON}
           image={files.thumb}
           imagePart="game-thumb"
+          imageSizing={gameThumbSizing}
           part="game-drawing"
           size={PaperCardSize.COMPACT}
         >
