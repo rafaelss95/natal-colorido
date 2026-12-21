@@ -1,0 +1,155 @@
+---
+import HoverIcon from '#components/HoverIcon.astro';
+import AwardIcon from '#components/icons/AwardIcon.astro';
+import BookOpenIcon from '#components/icons/BookOpenIcon.astro';
+import CalendarIcon from '#components/icons/CalendarIcon.astro';
+import PaintBucketIcon from '#components/icons/PaintBucketIcon.astro';
+import PaletteIcon from '#components/icons/PaletteIcon.astro';
+import { copy, includedPages } from '#source/copy';
+import { gameDrawings } from '#source/game-drawings';
+import { IconSize } from '#source/icons';
+import type { IncludedItem } from '#source/included-tag';
+import { IncludedTag } from '#source/included-tag';
+
+const includedItems = [
+  {
+    icon: BookOpenIcon,
+    label: includedPages(gameDrawings.length),
+    purpose: copy.text.includedPagesPurpose,
+    tag: IncludedTag.INCLUDED,
+  },
+  {
+    icon: CalendarIcon,
+    label: copy.text.includedAdvent,
+    purpose: copy.text.includedAdventPurpose,
+    tag: IncludedTag.INCLUDED,
+  },
+  {
+    icon: AwardIcon,
+    label: copy.text.includedCertificate,
+    purpose: copy.text.includedCertificatePurpose,
+    tag: IncludedTag.INCLUDED,
+  },
+  {
+    icon: PaletteIcon,
+    label: copy.text.includedColorIdeas,
+    purpose: copy.text.includedColorIdeasPurpose,
+    tag: IncludedTag.INCLUDED,
+  },
+  {
+    icon: PaintBucketIcon,
+    label: copy.text.includedGame,
+    purpose: copy.text.includedGamePurpose,
+    tag: IncludedTag.BONUS,
+  },
+] as const satisfies ReadonlyArray<IncludedItem>;
+const tagLabels = {
+  [IncludedTag.BONUS]: copy.text.includedBonusTag,
+  [IncludedTag.INCLUDED]: null,
+} as const satisfies Readonly<Record<IncludedTag, string | null>>;
+---
+<div class="offer-included">
+  <h3 class="offer-included-title">{copy.text.includedTitle}</h3>
+  <ul class="offer-included-list">
+    {includedItems.map((item) => (
+      <li class="hover-group offer-included-item">
+        <HoverIcon icon={item.icon} size={IconSize.LARGE} />
+        <span class="offer-included-text">
+          <span class="offer-included-label">{item.label}</span>
+          <span class="offer-included-purpose">{item.purpose}</span>
+        </span>
+        {tagLabels[item.tag] != null && (
+          <span class="offer-included-tag">{tagLabels[item.tag]}</span>
+        )}
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .offer-included {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+
+    @media (--below-desktop-screen) {
+      gap: var(--space-12);
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      gap: var(--space-8);
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      gap: var(--space-12);
+    }
+  }
+
+  .offer-included-item {
+    --hover-icon-color: var(--pine-ink);
+    align-items: center;
+    color: var(--text);
+    display: flex;
+    flex-grow: 1;
+    font-size: var(--font-size-15);
+    gap: var(--space-12);
+    line-height: var(--line-height-snug);
+
+    @media (--below-desktop-screen) {
+      padding-block: var(--space-6);
+    }
+
+    @media (--desktop-screen) {
+      padding-block: var(--space-2);
+    }
+  }
+
+  .offer-included-item:not(:first-child) {
+    border-top: 0.0625rem solid var(--line);
+  }
+
+  .offer-included-label {
+    font-weight: 600;
+  }
+
+  .offer-included-list {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .offer-included-purpose {
+    color: var(--text-soft);
+    font-size: var(--font-size-15);
+
+    @media (--desktop-screen) and (--very-short-screen) {
+      display: none;
+    }
+  }
+
+  .offer-included-tag {
+    background-color: var(--gold);
+    border-radius: var(--radius-pill);
+    color: color-mix(in oklab, var(--pine) 70%, var(--black));
+    flex-shrink: 0;
+    font-size: var(--font-size-12);
+    font-weight: 700;
+    letter-spacing: var(--letter-spacing-wide);
+    padding: var(--space-4) var(--space-10);
+    text-transform: uppercase;
+  }
+
+  .offer-included-text {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: var(--space-2);
+  }
+
+  .offer-included-title {
+    color: var(--text-soft);
+    font-size: var(--font-size-12);
+    font-weight: 700;
+    letter-spacing: var(--letter-spacing-widest);
+    text-transform: uppercase;
+  }
+</style>

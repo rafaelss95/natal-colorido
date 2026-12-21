@@ -1,0 +1,84 @@
+---
+import TextWithIcon from '#components/TextWithIcon.astro';
+import { ButtonSize } from '#source/button-size';
+import { ButtonTone } from '#source/button-tone';
+import type { IconComponent } from '#source/icons';
+import { IconSize } from '#source/icons';
+
+type Props = {
+  href?: string;
+  icon?: IconComponent;
+  part?: string;
+  size?: ButtonSize;
+  tone: ButtonTone;
+};
+
+const { href, icon, part, size = ButtonSize.REGULAR, tone } = Astro.props;
+const Element = href == null ? 'button' : 'a';
+const elementAttributes =
+  href == null ? ({ type: 'button' } as const) : { href };
+const iconSizes = {
+  [ButtonSize.COMPACT]: IconSize.MEDIUM,
+  [ButtonSize.REGULAR]: IconSize.LARGE,
+} satisfies Record<ButtonSize, IconSize>;
+const sizeClasses = {
+  [ButtonSize.COMPACT]: 'button-compact',
+  [ButtonSize.REGULAR]: 'button-regular',
+} satisfies Record<ButtonSize, string>;
+const toneClasses = {
+  [ButtonTone.DANGER]: 'button-danger',
+  [ButtonTone.PRIMARY]: 'button-primary',
+  [ButtonTone.SECONDARY]: 'button-secondary',
+} satisfies Record<ButtonTone, string>;
+---
+<Element
+  class:list={['button', 'hover-press', sizeClasses[size], toneClasses[tone]]}
+  data-part={part}
+  data-press="own"
+  {...elementAttributes}
+>
+  {icon != null ? (
+    <TextWithIcon icon={icon} size={iconSizes[size]}>
+      <slot />
+    </TextWithIcon>
+  ) : (
+    <slot />
+  )}
+</Element>
+<style>
+  .button {
+    align-items: center;
+    border-radius: var(--radius-16);
+    display: inline-flex;
+    font-size: var(--font-size-15);
+    font-weight: 600;
+    gap: var(--space-6);
+    justify-content: center;
+    padding-inline: var(--button-padding, var(--space-20));
+  }
+
+  .button-compact {
+    min-height: 2.75rem;
+  }
+
+  .button-danger {
+    background-color: var(--cranberry);
+    color: var(--paper-white);
+  }
+
+  .button-primary {
+    background-color: var(--pine);
+    color: var(--snow);
+  }
+
+  .button-regular {
+    min-height: 3.25rem;
+  }
+
+  .button-secondary {
+    background-color: var(--card-background);
+    box-shadow: inset 0 0 0 0.125rem
+      color-mix(in oklab, var(--pine-ink) 35%, transparent);
+    color: var(--pine-ink);
+  }
+</style>

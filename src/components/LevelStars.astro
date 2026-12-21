@@ -1,0 +1,22 @@
+---
+import StarIcon from '#components/icons/StarIcon.astro';
+import { DrawingLevel } from '#source/game-drawings';
+import type { IconSize } from '#source/icons';
+import { IconFill } from '#source/icons';
+
+type Props = { level: DrawingLevel; size?: IconSize };
+
+const { level, ...iconProps } = Astro.props;
+---
+<span class="level-stars">
+  <StarIcon fill={IconFill.SOLID} {...iconProps} />
+  {level === DrawingLevel.DETAILED && (
+    <StarIcon fill={IconFill.SOLID} {...iconProps} />
+  )}
+</span>
+<style>
+  .level-stars {
+    color: var(--star);
+    display: inline-flex;
+  }
+</style>

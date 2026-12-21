@@ -1,0 +1,165 @@
+---
+import SectionEdge from '#components/SectionEdge.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import OfferGallery from '#sections/offer/OfferGallery.astro';
+import OfferPriceCard from '#sections/offer/OfferPriceCard.astro';
+import { CheckoutLocation } from '#source/checkout-location';
+import { copy } from '#source/copy';
+import { StoryCharacter } from '#source/story-character';
+import type { EdgeSlope } from '#source/edge-slope';
+
+type Props = { slope: EdgeSlope };
+
+const { slope } = Astro.props;
+const checkoutLocation = CheckoutLocation.OFFER;
+---
+<section
+  class="offer section-pink"
+  data-checkout-location={checkoutLocation}
+  data-part="offer"
+  id="livro"
+>
+  <SectionEdge slope={slope} />
+  <div class="container offer-grid">
+    <div class="offer-heading">
+      <SectionHeading
+        slope={slope}
+        character={StoryCharacter.CRISPIM}
+        shouldReveal
+        eyebrow={copy.text.navigationBook}
+        title={copy.text.ebookTitle}
+      >
+        {copy.text.ebookText}
+      </SectionHeading>
+    </div>
+    <div class="hover-lift offer-col offer-media reveal">
+      <OfferGallery />
+    </div>
+    <div class="offer-col offer-content reveal">
+      <OfferPriceCard />
+    </div>
+  </div>
+</section>
+<style>
+  .offer {
+    position: relative;
+
+    @media (--desktop-screen) and (--short-screen) {
+      padding-block: var(--space-24)
+        calc(var(--space-8) + var(--section-edge-rise));
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      padding-block: var(--space-40)
+        calc(var(--space-40) + var(--section-edge-rise));
+    }
+
+    @media (--phone-screen) {
+      padding-block: var(--space-32)
+        calc(var(--space-32) + var(--section-edge-rise));
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      padding-block: var(--space-40)
+        calc(var(--space-40) + var(--section-edge-rise));
+    }
+  }
+
+  .offer-col {
+    min-width: 0;
+  }
+
+  .offer-col:nth-child(2) {
+    --reveal-delay: 0.1s;
+  }
+
+  .offer-content {
+    @media (--desktop-screen) {
+      display: flex;
+      flex-direction: column;
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      --offer-pad: var(--space-20);
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      --offer-pad: var(--space-24);
+    }
+
+    @media (--phone-screen) {
+      --offer-pad: var(--space-20);
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      --offer-pad: var(--space-24);
+    }
+  }
+
+  .offer-grid {
+    column-gap: var(--split-gap);
+    display: grid;
+
+    @media (--below-desktop-screen) {
+      row-gap: var(--split-gap);
+    }
+
+    @media (--desktop-screen) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    @media (--desktop-screen) and (--short-screen) {
+      min-height: calc(100cqh - 2.5rem);
+      row-gap: var(--space-12);
+    }
+
+    @media (--desktop-screen) and (--tall-screen) {
+      min-height: 46rem;
+      row-gap: var(--space-24);
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .offer-heading {
+    @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .offer-media {
+    --card-shadow: 0 0 0 0.0625rem var(--line);
+    background-color: var(--card-background);
+    border-radius: var(--radius-24);
+    overflow: hidden;
+
+    @media (--below-desktop-screen) {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (--desktop-screen) {
+      contain: size;
+      display: grid;
+      grid-column: 1;
+      grid-row: 2;
+      grid-template-columns: 5rem minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      margin-inline: auto;
+      max-width: 28rem;
+      width: 100%;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
+      contain: size;
+    }
+  }
+</style>

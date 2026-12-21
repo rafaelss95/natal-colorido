@@ -1,0 +1,19 @@
+---
+import IconButton from '#components/IconButton.astro';
+import CloseIcon from '#components/icons/CloseIcon.astro';
+import { IconButtonVariant } from '#source/icon-button-variant';
+import { IconSize } from '#source/icons';
+import { TooltipAlign } from '#source/tooltip-align';
+
+type Props = { label: string; part: string };
+
+const { label, part } = Astro.props;
+---
+<IconButton
+  label={label}
+  part={part}
+  tooltipAlign={TooltipAlign.END}
+  variant={IconButtonVariant.CLOSE}
+>
+  <CloseIcon size={IconSize.LARGE} />
+</IconButton>

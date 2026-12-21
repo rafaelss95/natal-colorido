@@ -1,0 +1,32 @@
+---
+import LevelStars from '#components/LevelStars.astro';
+import type { DrawingLevel } from '#source/game-drawings';
+import { IconSize } from '#source/icons';
+
+type Props = { level: DrawingLevel; text: string };
+
+const { level, text } = Astro.props;
+---
+<span class="drawing-meta">
+  <LevelStars level={level} size={IconSize.SMALL} />
+  {text}
+</span>
+<style>
+  .drawing-meta {
+    align-items: center;
+    color: var(--text-soft);
+    display: flex;
+    font-size: var(--font-size-14);
+    justify-content: center;
+    white-space: nowrap;
+
+    @media (--phone-screen) {
+      gap: var(--space-2);
+      letter-spacing: var(--letter-spacing-tighter);
+    }
+
+    @media (--tablet-screen) {
+      gap: var(--space-6);
+    }
+  }
+</style>

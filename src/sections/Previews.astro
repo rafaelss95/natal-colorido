@@ -1,0 +1,237 @@
+---
+import { sampleImages } from '#assets/page-images';
+import BuyButton from '#components/BuyButton.astro';
+import DrawingCard from '#components/DrawingCard.astro';
+import DrawingMeta from '#components/DrawingMeta.astro';
+import FreeSample from '#components/FreeSample.astro';
+import PageZoom from '#components/PageZoom.astro';
+import PreviewModeSwitch from '#components/PreviewModeSwitch.astro';
+import SectionEdge from '#components/SectionEdge.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import { samplePhotoSizing } from '#source/art-image';
+import { BuyButtonVariant } from '#source/buy-button-variant';
+import { ButtonWidth } from '#source/button-width';
+import { checkoutLink } from '#source/checkout-link';
+import { CheckoutLocation } from '#source/checkout-location';
+import { copy, sampleNote, samplesMoreCount } from '#source/copy';
+import { samplePages } from '#source/ebook';
+import { DrawingLevel, gameDrawings } from '#source/game-drawings';
+import { PageShape } from '#source/page-shape';
+import { StoryCharacter } from '#source/story-character';
+import { BuyButtonElement } from '#source/buy-button-element';
+import { BuyButtonShape } from '#source/buy-button-shape';
+import type { EdgeSlope } from '#source/edge-slope';
+
+type Props = { slope: EdgeSlope };
+
+const { slope } = Astro.props;
+const levelLabels = {
+  [DrawingLevel.DETAILED]: copy.text.drawingLevelDetailed,
+  [DrawingLevel.SIMPLE]: copy.text.drawingLevelSimple,
+} satisfies Record<DrawingLevel, string>;
+const samples = samplePages.map(({ image, title }) => ({
+  image,
+  level:
+    gameDrawings.find(({ id }) => id === image)?.level ?? DrawingLevel.SIMPLE,
+  title,
+}));
+const checkoutLocation = CheckoutLocation.PREVIEWS;
+---
+<section
+  class="section section-blue"
+  data-checkout-location={checkoutLocation}
+  data-part="previews"
+  id="desenhos"
+>
+  <SectionEdge slope={slope} />
+  <div class="container section-stack">
+    <SectionHeading
+      slope={slope}
+      character={StoryCharacter.RUBI}
+      shouldReveal
+      eyebrow={copy.text.navigationDrawings}
+      title={copy.text.previewsTitle}
+    >
+      {copy.text.previewsText}
+    </SectionHeading>
+    <div class="previews-gallery" data-mode="line" data-part="preview-gallery">
+      <div class="previews-toolbar">
+        <PreviewModeSwitch />
+      </div>
+      <ul class="previews-sample-grid">
+        {samples.map((page) => (
+          <li class="previews-sample-item" data-part="sample-card">
+            <DrawingCard
+              caption={page.title}
+              colorImage={sampleImages[page.image].color}
+              image={sampleImages[page.image].line}
+              imageSizing={samplePhotoSizing}
+            >
+              <PageZoom
+                color={sampleImages[page.image].color}
+                line={sampleImages[page.image].line}
+                name={page.image}
+                shape={PageShape.SAMPLE}
+                title={page.title}
+              />
+              <DrawingMeta
+                level={page.level}
+                slot="details"
+                text={levelLabels[page.level]}
+              />
+            </DrawingCard>
+          </li>
+        ))}
+        <li>
+          <a
+            class="hover-lift previews-sample-more"
+            data-part="buy-button"
+            href={checkoutLink()}
+          >
+            <div class="previews-sample-more-body">
+              <p class="previews-sample-more-count">
+                {samplesMoreCount(gameDrawings.length - samplePages.length)}
+              </p>
+              <p class="previews-sample-more-text">
+                {copy.text.samplesMoreText}
+              </p>
+              <p class="previews-sample-more-detail">
+                {copy.text.samplesMoreDetail}
+              </p>
+            </div>
+            <BuyButton
+              element={BuyButtonElement.FACE}
+              hasPrice
+              shape={BuyButtonShape.FLUSH}
+              variant={BuyButtonVariant.COMPACT}
+              width={ButtonWidth.FULL}
+            />
+          </a>
+        </li>
+      </ul>
+      <p class="previews-sample-note">
+        {sampleNote(samplePages.length, gameDrawings.length)}
+      </p>
+      <FreeSample />
+    </div>
+  </div>
+</section>
+<script>
+  import '#scripts/preview-paint';
+</script>
+<style>
+  .previews-gallery {
+    --painted-clip: polygon(0 0, 130% 0, 100% 100%, 0 100%);
+    --unpainted-clip: polygon(0 0, 0 0, -30% 100%, 0 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .previews-gallery[data-mode='color'] {
+    --opposite-mode-clip: var(--unpainted-clip);
+    --selected-mode-clip: var(--painted-clip);
+  }
+
+  .previews-gallery[data-mode='line'] {
+    --opposite-mode-clip: var(--painted-clip);
+    --selected-mode-clip: var(--unpainted-clip);
+  }
+
+  .previews-sample-grid {
+    display: grid;
+
+    @media (--below-laptop-screen) {
+      gap: var(--space-16);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--laptop-screen) {
+      gap: var(--space-20);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .previews-sample-item {
+    display: grid;
+  }
+
+  .previews-sample-item:not([data-painted], [data-peeking]) {
+    --color-page-clip: var(--selected-mode-clip);
+  }
+
+  .previews-sample-item[data-painted] {
+    --color-page-clip: var(--painted-clip);
+  }
+
+  .previews-sample-item[data-peeking]:not([data-painted]) {
+    --color-page-clip: var(--opposite-mode-clip);
+  }
+
+  .previews-sample-more {
+    --buy-flush-radius: var(--radius-20);
+    --card-shadow:
+      0 0 0 0.0625rem var(--line), 0 0.75rem 1.5rem -1rem rgb(46 34 28 / 35%);
+    background-color: var(--pine);
+    border-radius: var(--buy-flush-radius);
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .previews-sample-more-body {
+    align-items: center;
+    aspect-ratio: 4 / 5;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    justify-content: center;
+    padding: var(--space-20) var(--space-12);
+  }
+
+  .previews-sample-more-count {
+    color: var(--snow);
+    font-family: var(--font-festive);
+    font-size: var(--font-size-48);
+    font-weight: 600;
+    line-height: var(--line-height-solid);
+  }
+
+  .previews-sample-more-detail {
+    color: color-mix(in oklab, var(--snow) 75%, transparent);
+    font-size: var(--font-size-15);
+    line-height: var(--line-height-normal);
+
+    @media (--below-laptop-screen) {
+      display: none;
+    }
+
+    @media (--laptop-screen) {
+      display: block;
+    }
+  }
+
+  .previews-sample-more-text {
+    color: color-mix(in oklab, var(--snow) 85%, transparent);
+    font-size: var(--font-size-15);
+    line-height: var(--line-height-normal);
+  }
+
+  .previews-sample-note {
+    color: var(--text-soft);
+    font-size: var(--font-size-15);
+    line-height: var(--line-height-relaxed);
+    text-align: center;
+  }
+
+  .previews-toolbar {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+  }
+</style>

@@ -1,0 +1,246 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import CloseButton from '#components/CloseButton.astro';
+import Dialog from '#components/Dialog.astro';
+import PreviewModeSwitch from '#components/PreviewModeSwitch.astro';
+import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
+import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
+import { copy, zoomPageLabel } from '#source/copy';
+import { DialogSize } from '#source/dialog-size';
+import { PageShape } from '#source/page-shape';
+
+type Props = {
+  color?: ImageMetadata | null;
+  line: ImageMetadata;
+  name: string;
+  shape: PageShape;
+  title: string;
+};
+
+const { color = null, line, name, shape, title } = Astro.props;
+const shapeClasses = {
+  [PageShape.PAGE]: 'page-zoom-body-whole',
+  [PageShape.SAMPLE]: 'page-zoom-body-sample',
+} satisfies Record<PageShape, string>;
+const dialogId = `page-zoom-${name}`;
+const titleId = `${dialogId}-title`;
+---
+<button
+  aria-controls={dialogId}
+  aria-label={zoomPageLabel(title)}
+  class="hover-press page-zoom"
+  data-part="page-zoom"
+  type="button"
+>
+  <span aria-hidden="true" class="page-zoom-hint">
+    <ZoomInIcon />
+    {copy.text.zoomHint}
+  </span>
+</button>
+<Dialog
+  aria-labelledby={titleId}
+  id={dialogId}
+  part="page-zoom-dialog"
+  size={DialogSize.FIT}
+>
+  <div class:list={['page-zoom-body', shapeClasses[shape]]}>
+    <div class="page-zoom-header">
+      <h3 class="page-zoom-title" id={titleId}>
+        {title}
+      </h3>
+      <CloseButton label={copy.text.zoomCloseLabel} part="page-zoom-close" />
+    </div>
+    {color != null && (
+      <div class="page-zoom-mode">
+        <PreviewModeSwitch />
+      </div>
+    )}
+    <div class="page-zoom-art">
+      <div class="page-zoom-sheet">
+        <p class="page-zoom-loading">{copy.text.gameLoading}</p>
+        <Image
+          alt={title}
+          class="fill-parent page-zoom-image"
+          loading="lazy"
+          quality={ART_IMAGE_QUALITY_PERCENT}
+          src={line}
+        />
+        {color != null && (
+          <span
+            aria-hidden="true"
+            class="page-zoom-color"
+            data-part="drawing-color"
+            hidden
+          >
+            <Image
+              alt=""
+              class="fill-parent page-zoom-image"
+              loading="lazy"
+              quality={ART_IMAGE_QUALITY_PERCENT}
+              src={color}
+            />
+          </span>
+        )}
+      </div>
+    </div>
+    <p class="page-zoom-note">{copy.text.zoomNote}</p>
+  </div>
+</Dialog>
+<script>
+  import '#scripts/page-zoom';
+</script>
+<style>
+  .page-zoom {
+    cursor: zoom-in;
+    inset: 0;
+    position: absolute;
+  }
+
+  .page-zoom-art {
+    background-color: var(--book-paper-background);
+    border-block: 0.0625rem solid var(--line);
+    min-height: 0;
+    position: relative;
+    width: 100%;
+  }
+
+  .page-zoom-body {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 2rem);
+  }
+
+  .page-zoom-body-sample {
+    width: clamp(
+      min(20rem, calc(100vw - 2rem)),
+      calc((100dvh - 14.5rem) * 4 / 5),
+      min(36rem, calc(100vw - 2rem))
+    );
+  }
+
+  .page-zoom-body-sample .page-zoom-art,
+  .page-zoom-body-sample .page-zoom-sheet {
+    aspect-ratio: 4 / 5;
+  }
+
+  .page-zoom-body-whole {
+    width: min(36rem, calc(100vw - 2rem), calc((100dvh - 11rem) * 3 / 4));
+  }
+
+  .page-zoom-body-whole .page-zoom-art,
+  .page-zoom-body-whole .page-zoom-sheet {
+    aspect-ratio: 3 / 4;
+  }
+
+  .page-zoom-color {
+    clip-path: var(--selected-mode-clip);
+    inset: 0;
+    position: absolute;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: clip-path var(--duration-1200) var(--ease-standard);
+    }
+  }
+
+  .page-zoom-header {
+    align-items: center;
+    display: flex;
+    gap: var(--space-16);
+    justify-content: space-between;
+    padding: var(--space-16) var(--space-16) var(--space-12) var(--space-20);
+    position: relative;
+    z-index: var(--layer-raised);
+  }
+
+  .page-zoom-hint {
+    align-items: center;
+    background-color: var(--card-background);
+    border-radius: var(--radius-pill);
+    box-shadow:
+      0 0 0 0.0625rem var(--line),
+      0 0.5rem 1rem -0.5rem rgb(0 0 0 / 30%);
+    color: var(--text);
+    display: flex;
+    font-size: var(--font-size-13);
+    font-weight: 600;
+    gap: var(--space-6);
+    inset: auto auto 0.5rem 50%;
+    padding: var(--space-6) var(--space-12);
+    position: absolute;
+    transition: opacity var(--duration-150) var(--ease-standard);
+    translate: -50% 0;
+    white-space: nowrap;
+  }
+
+  .page-zoom-image {
+    object-fit: contain;
+  }
+
+  .page-zoom-loading {
+    color: var(--text-soft);
+    font-size: var(--font-size-14);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: page-zoom-pulse var(--duration-1200) var(--ease-standard)
+        infinite alternate;
+    }
+  }
+
+  .page-zoom-mode {
+    display: flex;
+    justify-content: center;
+    padding: 0 var(--space-16) var(--space-12);
+  }
+
+  .page-zoom-note {
+    color: var(--text-soft);
+    font-size: var(--font-size-13);
+    line-height: var(--line-height-relaxed);
+    padding: var(--space-12) var(--space-20) var(--space-20);
+    text-align: center;
+  }
+
+  .page-zoom-sheet {
+    display: grid;
+    inset-block: 0;
+    left: 50%;
+    place-items: center;
+    position: absolute;
+    translate: -50% 0;
+  }
+
+  .page-zoom-title {
+    color: var(--book-ink);
+    font-family: var(--font-festive);
+    font-size: var(--font-size-18);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .page-zoom:focus-visible .page-zoom-hint {
+    opacity: 1;
+  }
+
+  .page-zoom:hover:not(:focus-visible) .page-zoom-hint {
+    @media (hover: hover) {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      opacity: 0;
+    }
+  }
+
+  .page-zoom:not(:focus-visible, :hover) .page-zoom-hint {
+    opacity: 0;
+  }
+
+  @keyframes page-zoom-pulse {
+    from {
+      opacity: 0.45;
+    }
+  }
+</style>

@@ -1,0 +1,13 @@
+*.log
+.DS_Store
+.astro/
+.env
+.wrangler/
+blob-report/
+book/out/
+coverage/
+dist-pixel/
+dist/
+node_modules/
+playwright-report/
+test-results/

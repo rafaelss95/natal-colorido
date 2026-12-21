@@ -1,0 +1,57 @@
+---
+import PhaseContent from '#components/PhaseContent.astro';
+import { copy, discountPercent } from '#source/copy';
+import { offerPhases } from '#source/offer-calendar';
+import { prices } from '#source/prices';
+---
+<PhaseContent phases={offerPhases}>
+  <span class="discount-seal" data-part="discount-seal">
+    <span class="discount-seal-percent">
+      {discountPercent(prices.discountPercent)}
+    </span>
+    <span class="discount-seal-off">{copy.text.discountOff}</span>
+  </span>
+</PhaseContent>
+<style>
+  .discount-seal {
+    align-items: center;
+    background-color: var(--gold);
+    border-radius: var(--radius-pill);
+    box-shadow:
+      inset 0 0 0 0.25rem var(--gold),
+      inset 0 0 0 0.3125rem color-mix(in oklab, var(--pine) 45%, transparent),
+      0 0.5rem 1rem -0.375rem rgb(46 34 28 / 45%);
+    color: color-mix(in oklab, var(--pine) 70%, var(--black));
+    container-type: size;
+    display: flex;
+    flex-direction: column;
+    font-weight: 800;
+    justify-content: center;
+    line-height: var(--line-height-solid);
+    position: absolute;
+    right: var(--discount-seal-inset, 1rem);
+    rotate: 12deg;
+    top: var(--discount-seal-inset, 1rem);
+
+    @media (--phone-screen) {
+      height: 3.25rem;
+      width: 3.25rem;
+    }
+
+    @media (--tablet-screen) {
+      height: 4.5rem;
+      width: 4.5rem;
+    }
+  }
+
+  .discount-seal-off {
+    font-size: 19cqw;
+    letter-spacing: var(--letter-spacing-wide);
+  }
+
+  .discount-seal-percent {
+    font-family: var(--font-festive);
+    font-size: 33cqw;
+    letter-spacing: var(--letter-spacing-tight);
+  }
+</style>

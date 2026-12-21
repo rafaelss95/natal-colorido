@@ -1,0 +1,65 @@
+---
+import Button from '#components/Button.astro';
+import BuyButton from '#components/BuyButton.astro';
+import ArrowDownIcon from '#components/icons/ArrowDownIcon.astro';
+import HeroPrice from '#sections/hero/HeroPrice.astro';
+import { ButtonTone } from '#source/button-tone';
+import { BuyButtonVariant } from '#source/buy-button-variant';
+import { ButtonWidth } from '#source/button-width';
+import { BuyButtonEffect } from '#source/buy-button-effect';
+import { copy, paymentSummary } from '#source/copy';
+import { ebook } from '#source/ebook';
+---
+<div class="hero-buy">
+  <HeroPrice />
+  <div class="hero-buy-actions" data-visible>
+    <Button href="/#desenhos" tone={ButtonTone.SECONDARY}>
+      {copy.text.heroSeeDrawings}
+      <ArrowDownIcon />
+    </Button>
+    <BuyButton
+      effect={BuyButtonEffect.SHINE}
+      variant={BuyButtonVariant.FULL}
+      width={ButtonWidth.FULL_ON_PHONE}
+    />
+  </div>
+  <p class="hero-buy-trust">{paymentSummary(ebook.guaranteeInDays)}</p>
+</div>
+<style>
+  .hero-buy {
+    display: flex;
+    flex-direction: column;
+
+    @media (--phone-screen) {
+      gap: var(--space-8);
+    }
+
+    @media (--tablet-screen) {
+      gap: var(--space-20);
+    }
+  }
+
+  .hero-buy-actions {
+    display: flex;
+
+    @media (--phone-screen) {
+      flex-direction: column;
+      gap: var(--space-10);
+    }
+
+    @media (--tablet-screen) {
+      align-items: center;
+      flex-direction: row;
+      gap: var(--space-12);
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      justify-content: center;
+    }
+  }
+
+  .hero-buy-trust {
+    color: var(--text-soft);
+    font-size: var(--font-size-13);
+  }
+</style>

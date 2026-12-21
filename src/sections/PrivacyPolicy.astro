@@ -1,0 +1,85 @@
+---
+import BackLink from '#components/BackLink.astro';
+import EmailLink from '#components/EmailLink.astro';
+import { copy, privacyUpdated } from '#source/copy';
+import { ebook } from '#source/ebook';
+
+const POLICY_UPDATE_DATE = new Date('2026-12-18T12:00:00-03:00');
+const topics = [
+  { text: copy.text.privacyVisitsText, title: copy.text.privacyVisitsTitle },
+  { text: copy.text.privacySessionText, title: copy.text.privacySessionTitle },
+  { text: copy.text.privacyMetaText, title: copy.text.privacyMetaTitle },
+  {
+    text: copy.text.privacyPurchaseText,
+    title: copy.text.privacyPurchaseTitle,
+  },
+  { text: copy.text.privacyDeviceText, title: copy.text.privacyDeviceTitle },
+  { text: copy.text.privacyLinksText, title: copy.text.privacyLinksTitle },
+];
+---
+<section class="section">
+  <div class="container privacy-policy">
+    <BackLink href="/" label={copy.text.privacyBackLabel} />
+    <div class="privacy-policy-heading">
+      <h1 class="privacy-policy-title">{copy.text.privacyTitle}</h1>
+      <p class="privacy-policy-text">{copy.text.privacyIntro}</p>
+    </div>
+    {topics.map((topic) => (
+      <div class="privacy-policy-topic">
+        <h2 class="privacy-policy-topic-title">{topic.title}</h2>
+        <p class="privacy-policy-text">{topic.text}</p>
+      </div>
+    ))}
+    <div class="privacy-policy-topic">
+      <h2 class="privacy-policy-topic-title">{copy.text.privacyRightsTitle}</h2>
+      <p class="privacy-policy-text">
+        {copy.text.privacyRightsLead} <EmailLink address={ebook.supportEmail} />
+      </p>
+    </div>
+    <p class="privacy-policy-updated">{privacyUpdated(POLICY_UPDATE_DATE)}</p>
+    <BackLink href="/" label={copy.text.privacyBackLabel} />
+  </div>
+</section>
+<style>
+  .privacy-policy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+    max-width: 39rem;
+  }
+
+  .privacy-policy-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .privacy-policy-text {
+    color: var(--text-soft);
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-loose);
+  }
+
+  .privacy-policy-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    font-size: var(--font-size-36);
+    line-height: var(--line-height-tight);
+  }
+
+  .privacy-policy-topic {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .privacy-policy-topic-title {
+    color: var(--text);
+    font-size: var(--font-size-18);
+  }
+
+  .privacy-policy-updated {
+    color: var(--text-soft);
+    font-size: var(--font-size-14);
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+import '@fontsource-variable/fraunces/opsz.css';
+import frauncesLatinUrl from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
+import '@fontsource-variable/geist/index.css';
+import geistLatinUrl from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import '#styles/main.css';
+import { GAME_PATH } from '#source/game-drawings';
+import { inlineScripts, scriptHash } from '#source/inline-scripts';
+import { siteAddress } from '#source/site-address';
+import { isProductionBuild } from '#source/site-url';
+import { webAnalyticsBeacon, WEB_ANALYTICS_TOKEN } from '#source/web-analytics';
+
+type Props = { description: string; pricePhase?: string; title: string };
+
+const { description, pricePhase, title } = Astro.props;
+const isProduction = isProductionBuild(siteAddress);
+const analyticsBeacon = webAnalyticsBeacon(WEB_ANALYTICS_TOKEN, isProduction);
+const maskedGameAddress = btoa(GAME_PATH);
+Astro.csp?.insertScriptHash(await scriptHash(inlineScripts.theme));
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+      name="viewport"
+    />
+    <meta content={description} name="description" />
+    <title>{title}</title>
+    <slot name="head" />
+    <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
+    <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link
+      as="font"
+      crossorigin
+      href={frauncesLatinUrl}
+      rel="preload"
+      type="font/woff2"
+    />
+    <link
+      as="font"
+      crossorigin
+      href={geistLatinUrl}
+      rel="preload"
+      type="font/woff2"
+    />
+  </head>
+  <body>
+    <div
+      class="store"
+      data-game-address={maskedGameAddress}
+      data-part="store"
+      data-price-phase={pricePhase}
+      data-theme="light"
+    >
+      <script is:inline set:html={inlineScripts.theme} />
+      <slot />
+    </div>
+    <slot name="after" />
+    <script>
+      import '#scripts/cookie-consent';
+      import '#scripts/game-shortcut';
+      import '#scripts/press';
+      import '#scripts/theme';
+      import '#scripts/tooltip-backdrop';
+    </script>
+    {analyticsBeacon != null && (
+      <script
+        data-cf-beacon={analyticsBeacon}
+        is:inline
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        type="module"
+      />
+    )}
+  </body>
+</html>
+<style>
+  .store {
+    background-color: var(--background);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+    transition:
+      color var(--duration-250) var(--ease-standard),
+      background-color var(--duration-250) var(--ease-standard);
+  }
+</style>

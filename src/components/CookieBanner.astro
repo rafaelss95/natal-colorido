@@ -1,0 +1,232 @@
+---
+import Button from '#components/Button.astro';
+import TextLink from '#components/TextLink.astro';
+import { ButtonSize } from '#source/button-size';
+import { ButtonTone } from '#source/button-tone';
+import { CookieBannerVariant } from '#source/cookie-banner-variant';
+import { cookieBannerScript } from '#source/cookie-consent';
+import { copy } from '#source/copy';
+import { scriptHash, servedInlineScript } from '#source/inline-scripts';
+import {
+  isMetaPixelEnabled,
+  metaPixelEnvironmentFrom,
+  metaPixelIdentifier,
+} from '#source/meta-pixel';
+
+type Props = { variant: CookieBannerVariant };
+
+const { variant } = Astro.props;
+const variantClasses = {
+  [CookieBannerVariant.COMPACT]: 'cookie-banner-compact',
+  [CookieBannerVariant.REGULAR]: 'cookie-banner-regular',
+} satisfies Record<CookieBannerVariant, string>;
+const environment = metaPixelEnvironmentFrom(process.env);
+const hasAdPixel =
+  isMetaPixelEnabled(environment.flag) &&
+  metaPixelIdentifier(environment.identifier) != null;
+const reassurance = hasAdPixel
+  ? copy.text.cookieBannerPixelReassurance
+  : copy.text.cookieBannerReassurance;
+const text = hasAdPixel
+  ? copy.text.cookieBannerPixelText
+  : copy.text.cookieBannerText;
+const bannerScript = servedInlineScript(cookieBannerScript());
+Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
+---
+<div
+  aria-labelledby="cookie-banner-title"
+  class:list={['cookie-banner', variantClasses[variant]]}
+  data-part="cookie-banner"
+  role="region"
+>
+  <div class="cookie-banner-inner">
+    <div class="cookie-banner-copy">
+      <h2
+        class="cookie-banner-title visually-hidden-on-phone"
+        id="cookie-banner-title"
+      >
+        {copy.text.cookieBannerTitle}
+      </h2>
+      <p class="cookie-banner-text">
+        {text} <span class="visually-hidden-on-phone">{reassurance} </span>
+        <span class="cookie-banner-link">
+          <TextLink href="/privacidade/" isStretched>
+            {copy.text.cookiePrivacyLink}
+          </TextLink>
+        </span>
+      </p>
+    </div>
+    <div class="cookie-banner-actions">
+      <div class="cookie-banner-action">
+        <Button
+          part="cookie-refuse"
+          size={ButtonSize.COMPACT}
+          tone={ButtonTone.SECONDARY}
+        >
+          {copy.text.cookieRefuseLabel}
+        </Button>
+      </div>
+      <div class="cookie-banner-action">
+        <Button
+          part="cookie-accept"
+          size={ButtonSize.COMPACT}
+          tone={ButtonTone.PRIMARY}
+        >
+          {copy.text.cookieAcceptLabel}
+        </Button>
+      </div>
+    </div>
+  </div>
+</div>
+<script is:inline set:html={bannerScript} />
+<style>
+  .cookie-banner {
+    background-color: var(--notice-background);
+    border: 0.0625rem solid var(--notice-line);
+    z-index: var(--layer-cookie-banner);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: cookie-in var(--duration-400) var(--ease-out);
+    }
+  }
+
+  .cookie-banner-action {
+    display: grid;
+    flex: 1 1 0;
+    min-width: max-content;
+  }
+
+  .cookie-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+  }
+
+  .cookie-banner-compact {
+    @media (--phone-screen) {
+      border-radius: var(--radius-16) var(--radius-16) 0 0;
+      flex-shrink: 0;
+      padding: var(--space-6) var(--space-12);
+      position: relative;
+      translate: 0 calc(-1 * var(--mobile-bar-height, 0rem));
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: translate var(--duration-250) var(--ease-out);
+      }
+    }
+
+    @media (--tablet-screen) {
+      border-radius: var(--radius-20);
+      bottom: 1.5rem;
+      filter: drop-shadow(0 1rem 1.25rem rgb(0 0 0 / 18%));
+      padding: var(--space-16) var(--space-20);
+      position: fixed;
+      right: 1.5rem;
+      width: 22rem;
+    }
+  }
+
+  .cookie-banner-compact .cookie-banner-actions {
+    @media (--phone-screen) {
+      --button-padding: var(--space-10);
+      flex: 1 1 10.5rem;
+    }
+  }
+
+  .cookie-banner-compact .cookie-banner-copy {
+    @media (--phone-screen) {
+      flex: 99 1 8.5rem;
+    }
+  }
+
+  .cookie-banner-compact .cookie-banner-inner {
+    @media (--phone-screen) {
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-8);
+    }
+  }
+
+  .cookie-banner-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .cookie-banner-inner {
+    display: flex;
+
+    @media (--tablet-screen) {
+      flex-direction: column;
+      gap: var(--space-12);
+    }
+  }
+
+  .cookie-banner-link {
+    position: relative;
+    white-space: nowrap;
+
+    @media (--phone-screen) {
+      padding-bottom: var(--space-6);
+      padding-top: calc(var(--space-20) + var(--space-2));
+    }
+
+    @media (--tablet-screen) {
+      padding-block: var(--space-12);
+    }
+  }
+
+  .cookie-banner-regular {
+    filter: drop-shadow(0 1rem 1.25rem rgb(0 0 0 / 18%));
+
+    @media (--rail-layout) {
+      border-radius: var(--radius-20);
+      bottom: 1.5rem;
+      padding: var(--space-16) var(--space-20);
+      position: fixed;
+      right: 1.5rem;
+      width: 22rem;
+    }
+
+    @media (--stacked-layout) {
+      border-radius: var(--radius-20) var(--radius-20) 0 0;
+      flex-shrink: 0;
+      padding: var(--space-16) var(--space-20)
+        calc(var(--space-16) + env(safe-area-inset-bottom));
+      position: relative;
+    }
+  }
+
+  .cookie-banner-regular .cookie-banner-inner {
+    @media (--phone-screen) {
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+  }
+
+  .cookie-banner-text {
+    color: var(--text-soft);
+
+    @media (--phone-screen) {
+      font-size: var(--font-size-12);
+      line-height: var(--line-height-snug);
+    }
+
+    @media (--tablet-screen) {
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-relaxed);
+    }
+  }
+
+  .cookie-banner-title {
+    color: var(--text);
+    font-size: var(--font-size-16);
+    font-weight: 600;
+  }
+
+  @keyframes cookie-in {
+    from {
+      transform: translateY(1rem);
+    }
+  }
+</style>

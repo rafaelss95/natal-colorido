@@ -1,0 +1,27 @@
+---
+import { copy } from '#source/copy';
+---
+<div class="game-drawings-heading">
+  <h1 class="game-drawings-heading-title" id="game-title">
+    {copy.text.gameTitle}
+  </h1>
+  <p class="game-drawings-heading-intro">{copy.text.gameIntro}</p>
+</div>
+<style>
+  .game-drawings-heading {
+    display: grid;
+    gap: var(--space-10);
+  }
+
+  .game-drawings-heading-intro {
+    color: var(--text-soft);
+    max-width: 37.5rem;
+  }
+
+  .game-drawings-heading-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: var(--line-height-tight);
+  }
+</style>

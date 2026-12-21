@@ -1,0 +1,17 @@
+---
+import GameLayout from '#layouts/GameLayout.astro';
+import { drawingRoutes } from '#source/game-drawings';
+import { GAME_KEY } from '#source/game-key';
+
+export function getStaticPaths() {
+  return drawingRoutes.map(({ id, slug }) => ({
+    params: { drawing: slug, key: GAME_KEY },
+    props: { id },
+  }));
+}
+
+const { id } = Astro.props;
+
+type Props = { id: string };
+---
+<GameLayout openDrawingId={id} />

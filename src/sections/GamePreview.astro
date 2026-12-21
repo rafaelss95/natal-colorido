@@ -1,0 +1,262 @@
+---
+import posterImage from '#assets/videos/game-preview-poster.jpg';
+import LoopVideo from '#components/LoopVideo.astro';
+import SectionEdge from '#components/SectionEdge.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import BrushIcon from '#components/icons/BrushIcon.astro';
+import PointerIcon from '#components/icons/PointerIcon.astro';
+import PrinterIcon from '#components/icons/PrinterIcon.astro';
+import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
+import StickyNote from '#sections/game-preview/StickyNote.astro';
+import { copy, gamePreviewText } from '#source/copy';
+import { NoteColor } from '#source/note-color';
+import { ageRangesInYears } from '#source/age-ranges';
+import { StoryCharacter } from '#source/story-character';
+import type { EdgeSlope } from '#source/edge-slope';
+
+type Props = { slope: EdgeSlope };
+
+const { slope } = Astro.props;
+const notes = [
+  {
+    color: NoteColor.YELLOW,
+    icon: PointerIcon,
+    text: copy.text.gamePreviewTapText,
+    title: copy.text.gamePreviewTapTitle,
+  },
+  {
+    color: NoteColor.BLUE,
+    icon: ZoomInIcon,
+    text: copy.text.gamePreviewZoomText,
+    title: copy.text.gamePreviewZoomTitle,
+  },
+  {
+    color: NoteColor.PINK,
+    icon: BrushIcon,
+    text: copy.text.gamePreviewFreeText,
+    title: copy.text.gamePreviewFreeTitle,
+  },
+  {
+    color: NoteColor.GREEN,
+    icon: PrinterIcon,
+    text: copy.text.gamePreviewPaperText,
+    title: copy.text.gamePreviewPaperTitle,
+  },
+] as const;
+---
+<section class="section section-green" data-part="game-preview" id="bonus">
+  <SectionEdge slope={slope} />
+  <div class="container game-preview-grid">
+    <div class="game-preview-heading">
+      <SectionHeading
+        slope={slope}
+        character={StoryCharacter.MEL}
+        shouldReveal
+        eyebrow={copy.text.navigationBonus}
+        title={copy.text.gamePreviewTitle}
+      >
+        {gamePreviewText(ageRangesInYears.paintByNumber.minimum)}
+      </SectionHeading>
+    </div>
+    <div class="hover-lift game-preview-stage reveal">
+      <div class="game-preview-tablet">
+        <LoopVideo
+          captionsPath="/videos/game-preview.vtt"
+          height={960}
+          label={copy.text.gamePreviewVideoLabel}
+          playbackRatio={0.65}
+          poster={posterImage}
+          sourcePath="/videos/game-preview.mp4"
+          width={720}
+        />
+      </div>
+    </div>
+    <ul class="game-preview-notes reveal">
+      {notes.map((note) => (
+        <li class="game-preview-note">
+          <StickyNote
+            color={note.color}
+            icon={note.icon}
+            text={note.text}
+            title={note.title}
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .game-preview-grid {
+    display: grid;
+    gap: var(--split-gap);
+
+    @media (--laptop-screen) and (--below-wide-screen) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--wide-screen) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+  }
+
+  .game-preview-heading {
+    @media (--laptop-screen) {
+      align-self: end;
+      grid-column: 2;
+    }
+  }
+
+  .game-preview-note {
+    transform-origin: center top;
+    z-index: var(--layer-raised);
+
+    @media (--below-wide-screen) {
+      padding-top: calc(var(--cord-sag) * 0.75 + var(--space-4));
+    }
+  }
+
+  .game-preview-note:not(:nth-child(3n + 1)) {
+    @media (--wide-screen) {
+      padding-top: calc(var(--cord-sag) * 0.94 + var(--space-4));
+    }
+  }
+
+  .game-preview-note:nth-child(1) {
+    rotate: -2deg;
+  }
+
+  .game-preview-note:nth-child(2) {
+    rotate: 1.5deg;
+  }
+
+  .game-preview-note:nth-child(3) {
+    rotate: -1.25deg;
+  }
+
+  .game-preview-note:nth-child(3n + 1) {
+    @media (--wide-screen) {
+      padding-top: calc(var(--cord-sag) * 0.44 + var(--space-4));
+    }
+  }
+
+  .game-preview-note:nth-child(4) {
+    rotate: 2deg;
+  }
+
+  .game-preview-note:nth-child(even) {
+    --swing-angle: -3.5deg;
+  }
+
+  .game-preview-note:nth-child(odd) {
+    --swing-angle: 3.5deg;
+  }
+
+  .game-preview-notes {
+    --cord-sag: 1.75rem;
+    display: grid;
+    isolation: isolate;
+    position: relative;
+
+    @media (--below-wide-screen) {
+      gap: var(--space-32) var(--space-16);
+      grid-template: auto auto / repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--laptop-screen) {
+      align-self: start;
+      grid-column: 2;
+    }
+
+    @media (--wide-screen) {
+      gap: var(--space-12);
+      grid-template: auto / repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .game-preview-notes::after {
+    @media (--below-wide-screen) {
+      grid-area: 2 / 1 / 3 / 3;
+    }
+
+    @media (--wide-screen) {
+      display: none;
+    }
+  }
+
+  .game-preview-notes::before {
+    @media (--below-wide-screen) {
+      grid-area: 1 / 1 / 2 / 3;
+    }
+
+    @media (--wide-screen) {
+      grid-area: 1 / 1 / 2 / 5;
+    }
+  }
+
+  .game-preview-notes::before,
+  .game-preview-notes::after {
+    background-color: color-mix(
+      in srgb,
+      var(--paint-beige) 70%,
+      var(--paint-brown)
+    );
+    content: '';
+    height: var(--cord-sag);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 100 20'%3E%3Cpath d='M0 1Q50 37 100 1' fill='none' stroke='%23000' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+    position: absolute;
+
+    @media (--below-laptop-screen) {
+      inset: 0 calc(var(--page-gutter) * -1) auto;
+    }
+
+    @media (--laptop-screen) {
+      inset: 0 calc(var(--space-12) * -1) auto;
+    }
+  }
+
+  .game-preview-stage {
+    --card-shadow: inset 0 0 0 0.0625rem var(--line);
+    background-color: var(--stage-background);
+    background-image: repeating-linear-gradient(
+      172deg,
+      transparent 0 2.5rem,
+      color-mix(in oklab, var(--snow) 6%, transparent) 2.5rem 2.625rem
+    );
+    border-radius: var(--radius-24);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+
+    @media (--below-laptop-screen) {
+      padding: var(--space-32) var(--space-16);
+    }
+
+    @media (--laptop-screen) {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      padding: var(--space-40);
+    }
+  }
+
+  .game-preview-tablet {
+    --loop-video-radius: var(--radius-16);
+    --video-toggle-inset: -0.75rem;
+    aspect-ratio: 3 / 4;
+    background-color: var(--device-frame);
+    border-radius: var(--radius-24);
+    box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 55%);
+    padding: var(--space-10);
+    position: relative;
+    rotate: -2deg;
+
+    @media (--below-laptop-screen) {
+      width: min(22rem, 92%);
+    }
+
+    @media (--laptop-screen) {
+      width: min(26.5rem, 100%);
+    }
+  }
+</style>

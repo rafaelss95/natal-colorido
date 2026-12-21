@@ -1,0 +1,149 @@
+name: CI
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  all-checks:
+    if: always() && (github.event_name == 'push' || github.event.pull_request.draft == false)
+    needs:
+      - browser
+      - check
+      - generated
+      - pull-request-title
+      - secrets
+    runs-on: ubuntu-latest
+    steps:
+      - if: contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'failure')
+        run: exit 1
+
+  browser:
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - desktop
+          - iphone
+          - phone
+          - tablet
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version-file: .node-version
+      - run: npm ci
+      - run: npm run secrets:unlock
+        env:
+          GIT_CRYPT_KEY: ${{ secrets.GIT_CRYPT_KEY }}
+      - uses: actions/cache@v4
+        with:
+          key: playwright-${{ runner.os }}-${{ matrix.project == 'iphone' && 'webkit' || 'chromium' }}-${{ hashFiles('package-lock.json') }}
+          path: ~/.cache/ms-playwright
+      - run: npx playwright install --with-deps ${{ matrix.project == 'iphone' && 'webkit' || 'chromium' }}
+      - run: npm run build
+      - if: matrix.project == 'desktop'
+        run: npm run check:built-assets
+      - if: matrix.project == 'desktop'
+        run: npm run check:lighthouse
+      - if: github.event_name == 'pull_request'
+        run: git fetch --depth=1 --no-tags origin main:refs/remotes/origin/main
+      - if: github.event_name == 'pull_request'
+        run: npm run test:browser:repeat -- --project=${{ matrix.project }}
+      - run: npm run test:browser -- --project=${{ matrix.project }}
+
+  check:
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version-file: .node-version
+      - run: npm ci
+      - run: npm run secrets:unlock
+        env:
+          GIT_CRYPT_KEY: ${{ secrets.GIT_CRYPT_KEY }}
+      - run: npm run check:dead-code
+      - run: npm run check:encrypted
+      - run: npm run check:line-endings
+      - run: npm run check:sorted
+      - run: npm run check:source
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run lint:styles
+      - run: npm run typecheck
+      - run: npm test
+
+  generated:
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version-file: .node-version
+      - run: npm ci
+      - run: npm run secrets:unlock
+        env:
+          GIT_CRYPT_KEY: ${{ secrets.GIT_CRYPT_KEY }}
+      - uses: actions/cache@v4
+        with:
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          path: ~/.cache/ms-playwright
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install --yes ffmpeg librsvg2-bin
+        timeout-minutes: 3
+      - run: npm run check:generated
+        env:
+          GENERATED_BASE_REF: ${{ github.event_name == 'push' && github.event.before || 'origin/main' }}
+
+  pull-request-title:
+    if: github.event_name == 'pull_request' && github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version-file: .node-version
+      - run: npm ci
+      - run: npm run check:commit-title
+        env:
+          COMMIT_TITLE: ${{ github.event.pull_request.title }}
+
+  secrets:
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version-file: .node-version
+      - run: npm ci
+      - run: npm run install:gitleaks
+      - run: npm run check:secrets

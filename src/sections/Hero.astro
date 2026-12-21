@@ -1,0 +1,300 @@
+---
+import DrawnUnderline from '#components/DrawnUnderline.astro';
+import CrayonDoodle from '#sections/hero/CrayonDoodle.astro';
+import CrayonGrain from '#sections/hero/CrayonGrain.astro';
+import HeroBuy from '#sections/hero/HeroBuy.astro';
+import NightStars from '#sections/hero/NightStars.astro';
+import ProductPair from '#sections/hero/ProductPair.astro';
+import Snowfall from '#sections/hero/Snowfall.astro';
+import { ageRangesInYears } from '#source/age-ranges';
+import { CheckoutLocation } from '#source/checkout-location';
+import { ageNote, copy, heroTitle } from '#source/copy';
+import { gameDrawings } from '#source/game-drawings';
+import { HeroDoodle } from '#source/hero-doodle';
+import { splitLastWord } from '#source/last-word';
+import { ProductPairVariant } from '#source/product-pair-variant';
+
+const checkoutLocation = CheckoutLocation.HERO;
+const { lastWord: accentLastWord, leadingText: accentLeadingText } =
+  splitLastWord(copy.text.heroTitleAccent);
+---
+<section
+  class="hero"
+  data-checkout-location={checkoutLocation}
+  data-part="hero"
+>
+  <NightStars />
+  <Snowfall />
+  <CrayonGrain />
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-text">
+        <p class="hero-age">
+          {ageNote(
+            ageRangesInYears.book.minimum,
+            ageRangesInYears.book.maximum,
+          )}
+          <CrayonDoodle doodle={HeroDoodle.STAR} />
+        </p>
+        <h1 class="hero-title">
+          {heroTitle(gameDrawings.length)}{' '}
+          <span class="hero-accent">
+            {accentLeadingText}
+            <DrawnUnderline>
+              {accentLastWord}
+              <CrayonDoodle doodle={HeroDoodle.SPARKLES} />
+            </DrawnUnderline>
+          </span>
+        </h1>
+        <div class="hero-products" data-part="hero-products">
+          <ProductPair variant={ProductPairVariant.COMPACT} />
+        </div>
+        <p class="hero-digital-note">{copy.text.heroDigitalNote}</p>
+        <p class="hero-lead">{copy.text.heroLead}</p>
+        <CrayonDoodle doodle={HeroDoodle.ARROW} />
+      </div>
+      <HeroBuy />
+    </div>
+    <div class="hero-visual">
+      <div class="hero-pair" data-part="hero-pair">
+        <ProductPair variant={ProductPairVariant.SHOWCASE} />
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .hero {
+    background-color: var(--section-yellow);
+    background-image:
+      radial-gradient(ellipse at 55% 45%, var(--hero-glow), transparent 65%),
+      radial-gradient(
+        circle at 100% 0%,
+        var(--blob-pink) 0 11rem,
+        transparent 11.5rem
+      ),
+      radial-gradient(
+        circle at 0% 55%,
+        var(--blob-blue) 0 9rem,
+        transparent 9.5rem
+      ),
+      radial-gradient(
+        circle at 100% 100%,
+        var(--blob-green) 0 10rem,
+        transparent 10.5rem
+      );
+    min-height: 100cqh;
+    overflow: hidden;
+    position: relative;
+
+    @media (--tablet-screen) {
+      align-content: center;
+      display: grid;
+    }
+  }
+
+  .hero-accent {
+    --section-accent: var(--paint-red);
+    color: var(--cranberry-ink);
+  }
+
+  .hero-age {
+    background-color: var(--paint-light-yellow);
+    border-radius: var(--radius-pill);
+    color: var(--cocoa);
+    font-size: var(--font-size-13);
+    font-weight: 600;
+    line-height: var(--line-height-normal);
+    padding: var(--space-4) var(--space-12);
+    position: relative;
+
+    @media (--desktop-screen) {
+      align-self: flex-start;
+    }
+
+    @media (--phone-screen) {
+      align-self: flex-start;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      align-self: center;
+    }
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+
+    @media (--phone-screen) {
+      gap: var(--space-12);
+    }
+
+    @media (--tablet-screen) {
+      gap: var(--space-24);
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise-in var(--duration-800) var(--ease-out) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: fade-in var(--duration-800) var(--ease-out) both;
+    }
+  }
+
+  .hero-digital-note {
+    color: var(--text-soft);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-relaxed);
+
+    @media (--phone-screen) {
+      display: block;
+    }
+
+    @media (--tablet-screen) {
+      display: none;
+    }
+  }
+
+  .hero-grid {
+    display: grid;
+    position: relative;
+
+    @media (--below-desktop-screen) {
+      gap: var(--space-40);
+      padding-bottom: calc(var(--space-56) + var(--section-edge-rise));
+    }
+
+    @media (--desktop-screen) {
+      align-items: end;
+      gap: var(--space-64);
+      grid-template-columns: 1.1fr 0.9fr;
+      padding-bottom: calc(var(--space-80) + var(--section-edge-rise));
+    }
+
+    @media (--phone-screen) {
+      padding-top: var(--space-24);
+    }
+
+    @media (--tablet-screen) {
+      padding-top: var(--space-56);
+    }
+  }
+
+  .hero-lead {
+    color: var(--text-soft);
+    line-height: var(--line-height-loose);
+    max-width: 32rem;
+
+    @media (--phone-screen) {
+      display: none;
+    }
+
+    @media (--tablet-screen) {
+      font-size: var(--font-size-18);
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      margin-inline: auto;
+    }
+  }
+
+  .hero-pair {
+    @media (--desktop-screen) {
+      --product-pair-caption-height: 3.25rem;
+      width: calc(
+        100% +
+          max(
+            0rem,
+            min(9rem, max(var(--page-gutter), (100cqw - 69rem) / 2) - 1.5rem)
+          )
+      );
+    }
+  }
+
+  .hero-products {
+    @media (--phone-screen) {
+      display: block;
+    }
+
+    @media (--tablet-screen) {
+      display: none;
+    }
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+
+    @media (--phone-screen) {
+      gap: var(--space-10);
+    }
+
+    @media (--tablet-screen) {
+      gap: var(--space-16);
+    }
+  }
+
+  .hero-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    font-weight: 600;
+    letter-spacing: var(--letter-spacing-tight);
+    line-height: var(--line-height-tight);
+    text-wrap: balance;
+
+    @media (--phone-screen) {
+      font-size: clamp(var(--font-size-28), 8.75vw, var(--font-size-36));
+    }
+
+    @media (--tablet-screen) {
+      font-size: var(--font-size-56);
+    }
+  }
+
+  .hero-visual {
+    margin-inline: auto;
+    position: relative;
+    width: 100%;
+
+    @media (--desktop-screen) {
+      padding-bottom: calc(var(--space-20) + 0.8125rem * 1.4);
+    }
+
+    @media (--phone-screen) {
+      display: none;
+    }
+
+    @media (--tablet-screen) and (--below-desktop-screen) {
+      max-width: 36rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: visual-in var(--duration-800) var(--ease-out)
+        var(--duration-150) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: fade-in var(--duration-800) var(--ease-out) var(--duration-150)
+        both;
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+  }
+
+  @keyframes visual-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.875rem) rotate(-2deg);
+    }
+  }
+</style>

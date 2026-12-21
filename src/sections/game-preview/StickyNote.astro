@@ -1,0 +1,127 @@
+---
+import HoverIcon from '#components/HoverIcon.astro';
+import type { IconComponent } from '#source/icons';
+import { IconSize } from '#source/icons';
+import { NoteColor } from '#source/note-color';
+
+type Props = {
+  color: NoteColor;
+  icon: IconComponent;
+  text: string;
+  title: string;
+};
+
+const { color, icon, text, title } = Astro.props;
+const colorClasses = {
+  [NoteColor.BLUE]: 'sticky-note-blue',
+  [NoteColor.GREEN]: 'sticky-note-green',
+  [NoteColor.PINK]: 'sticky-note-pink',
+  [NoteColor.YELLOW]: 'sticky-note-yellow',
+} satisfies Record<NoteColor, string>;
+---
+<div
+  class:list={[
+    'hover-group',
+    'hover-swing',
+    'sticky-note',
+    colorClasses[color],
+  ]}
+>
+  <HoverIcon icon={icon} size={IconSize.EXTRA_LARGE} />
+  <p class="sticky-note-title">{title}</p>
+  <p class="sticky-note-text">{text}</p>
+</div>
+<style>
+  .sticky-note {
+    --card-shadow: 0 1rem 1.25rem -0.75rem rgb(0 0 0 / 45%);
+    align-items: flex-start;
+    background-color: var(--note-color);
+    border-radius: var(--radius-2) var(--radius-2) var(--radius-24)
+      var(--radius-2);
+    color: var(--paint-black);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    height: 100%;
+    position: relative;
+
+    @media (--below-wide-screen) {
+      padding: var(--space-32) var(--space-16) var(--space-16);
+    }
+
+    @media (--wide-screen) {
+      padding: var(--space-32) var(--space-12) var(--space-16);
+    }
+  }
+
+  .sticky-note-blue {
+    --note-color: color-mix(
+      in srgb,
+      var(--paint-light-blue) 75%,
+      var(--paper-white)
+    );
+  }
+
+  .sticky-note-green {
+    --note-color: color-mix(
+      in srgb,
+      var(--paint-light-green) 35%,
+      var(--paper-white)
+    );
+  }
+
+  .sticky-note-pink {
+    --note-color: color-mix(in srgb, var(--paint-pink) 60%, var(--paper-white));
+  }
+
+  .sticky-note-text {
+    font-size: var(--font-size-15);
+    line-height: var(--line-height-normal);
+  }
+
+  .sticky-note-title {
+    font-family: var(--font-festive);
+    font-size: var(--font-size-18);
+    font-weight: 600;
+    line-height: var(--line-height-snug);
+  }
+
+  .sticky-note-yellow {
+    --note-color: var(--paint-light-yellow);
+  }
+
+  .sticky-note::after {
+    background-image: linear-gradient(
+      color-mix(in srgb, var(--paint-gray) 30%, var(--paper-white)),
+      var(--paint-gray)
+    );
+    border-radius: var(--radius-2);
+    content: '';
+    height: 0.25rem;
+    left: 50%;
+    position: absolute;
+    top: 0;
+    translate: -50% 0;
+    width: 1.0625rem;
+  }
+
+  .sticky-note::before {
+    --peg-shade: color-mix(in srgb, var(--paint-beige) 45%, var(--paint-brown));
+    --peg-side: color-mix(in srgb, var(--paint-beige) 72%, var(--paint-brown));
+    background-image: linear-gradient(
+      90deg,
+      var(--peg-side) 46%,
+      var(--peg-shade) 46% 54%,
+      var(--peg-side) 54%
+    );
+    border-radius: var(--radius-2);
+    box-shadow: 0 0.15rem 0.25rem rgb(0 0 0 / 35%);
+    content: '';
+    height: 2.25rem;
+    left: 50%;
+    position: absolute;
+    top: -0.9375rem;
+    translate: -50% 0;
+    width: 0.9375rem;
+  }
+</style>

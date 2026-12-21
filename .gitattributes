@@ -1,0 +1,21 @@
+* text=auto eol=lf
+*.pdf binary
+book/art/** -merge linguist-generated
+book/art/** filter=git-crypt diff=git-crypt
+book/delivered-files.json -merge linguist-generated
+book/delivered/** filter=git-crypt diff=git-crypt
+book/delivered/pinte-por-numero.pdf -merge linguist-generated
+book/originals/** filter=git-crypt diff=git-crypt
+public/crispim.pdf -merge linguist-generated
+public/share-image.jpg -merge linguist-generated
+public/videos/game-preview.mp4 -merge linguist-generated
+source/game-key.ts filter=git-crypt diff=git-crypt
+src/assets/characters/** -merge linguist-generated
+src/assets/game/** -merge linguist-generated
+src/assets/game/** filter=git-crypt diff=git-crypt
+src/assets/pages/** -merge linguist-generated
+src/assets/samples/** -merge linguist-generated
+src/assets/videos/game-preview-painted.jpg -merge linguist-generated
+src/assets/videos/game-preview-poster.jpg -merge linguist-generated
+tests/browser/screenshots/** -merge linguist-generated
+tests/browser/screenshots/*/game-*.png filter=git-crypt diff=git-crypt

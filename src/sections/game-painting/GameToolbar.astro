@@ -1,0 +1,141 @@
+---
+import IconButton from '#components/IconButton.astro';
+import CheckIcon from '#components/icons/CheckIcon.astro';
+import EyeIcon from '#components/icons/EyeIcon.astro';
+import MaximizeIcon from '#components/icons/MaximizeIcon.astro';
+import MinimizeIcon from '#components/icons/MinimizeIcon.astro';
+import RotateCcwIcon from '#components/icons/RotateCcwIcon.astro';
+import ShrinkIcon from '#components/icons/ShrinkIcon.astro';
+import ZoomInIcon from '#components/icons/ZoomInIcon.astro';
+import ZoomOutIcon from '#components/icons/ZoomOutIcon.astro';
+import TestingOnly from '#components/TestingOnly.astro';
+import { copy } from '#source/copy';
+import { IconButtonVariant } from '#source/icon-button-variant';
+import { IconSize } from '#source/icons';
+---
+<p hidden id="game-zoom-fit-hint">
+  {copy.text.gameZoomFitHint}
+</p>
+<div class="game-toolbar" data-part="game-toolbar">
+  <div class="game-toolbar-zoom">
+    <IconButton
+      aria-describedby="game-zoom-fit-hint"
+      isDisabled
+      label={copy.text.gameZoomOut}
+      part="game-zoom-out"
+      tooltip={copy.text.gameZoomFitHint}
+      variant={IconButtonVariant.PLAIN_TEXT}
+    >
+      <ZoomOutIcon size={IconSize.EXTRA_LARGE} />
+    </IconButton>
+    <IconButton
+      label={copy.text.gameZoomIn}
+      part="game-zoom-in"
+      variant={IconButtonVariant.PLAIN_TEXT}
+    >
+      <ZoomInIcon size={IconSize.EXTRA_LARGE} />
+    </IconButton>
+    <IconButton
+      aria-describedby="game-zoom-fit-hint"
+      isDisabled
+      label={copy.text.gameZoomFit}
+      part="game-zoom-fit"
+      tooltip={copy.text.gameZoomFitHint}
+      variant={IconButtonVariant.PLAIN_TEXT}
+    >
+      <ShrinkIcon size={IconSize.EXTRA_LARGE} />
+    </IconButton>
+    <IconButton
+      label={copy.text.gameFullscreenEnter}
+      part="game-fullscreen"
+      variant={IconButtonVariant.PLAIN_TEXT}
+    >
+      <MaximizeIcon size={IconSize.EXTRA_LARGE} />
+      <MinimizeIcon size={IconSize.EXTRA_LARGE} slot="toggled" />
+    </IconButton>
+  </div>
+  <div class="game-toolbar-tools">
+    <IconButton
+      aria-pressed="false"
+      label={copy.text.gamePeek}
+      part="game-peek-button"
+      variant={IconButtonVariant.PLAIN_PINE}
+    >
+      <EyeIcon size={IconSize.LARGE} />
+    </IconButton>
+    <IconButton
+      label={copy.text.gameRestart}
+      part="game-restart-open"
+      variant={IconButtonVariant.PLAIN_CRANBERRY}
+    >
+      <RotateCcwIcon size={IconSize.LARGE} />
+    </IconButton>
+    <TestingOnly>
+      <IconButton
+        label={copy.text.gameComplete}
+        part="game-complete"
+        variant={IconButtonVariant.PLAIN_PINE}
+      >
+        <CheckIcon size={IconSize.LARGE} />
+      </IconButton>
+    </TestingOnly>
+  </div>
+</div>
+<style>
+  .game-toolbar {
+    display: flex;
+    position: absolute;
+    visibility: var(--game-unready-visibility);
+    z-index: var(--layer-game-toolbar);
+
+    @media (--phone-screen) {
+      --toolbar-button-width: 2.75rem;
+    }
+
+    @media (--side-layout) {
+      --toolbar-button-height: 2.125rem;
+      border-left: 0.0625rem solid var(--line);
+      flex-direction: column;
+      gap: var(--space-4);
+      height: var(--fit-height);
+      left: calc(var(--fit-left) + var(--fit-width));
+      padding: var(--space-6) var(--space-4);
+      top: var(--fit-top);
+    }
+
+    @media (--tablet-screen) {
+      --toolbar-button-width: 3rem;
+    }
+
+    @media (--top-toolbar-layout) {
+      --toolbar-button-height: 2.375rem;
+      align-items: center;
+      height: var(--toolbar-height);
+      justify-content: space-between;
+      left: calc(var(--fit-left) - var(--rail-width));
+      padding-inline: var(--space-8);
+      top: calc(var(--fit-top) - var(--toolbar-height));
+      width: calc(var(--rail-width) + var(--fit-width));
+    }
+  }
+
+  .game-toolbar-tools {
+    display: flex;
+    gap: var(--space-2);
+
+    @media (--side-layout) {
+      border-top: 0.0625rem solid var(--line);
+      flex-direction: column;
+      padding-top: var(--space-4);
+    }
+  }
+
+  .game-toolbar-zoom {
+    display: flex;
+    gap: var(--space-2);
+
+    @media (--side-layout) {
+      flex-direction: column;
+    }
+  }
+</style>

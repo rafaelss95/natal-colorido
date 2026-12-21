@@ -1,0 +1,22 @@
+---
+import IconButton from '#components/IconButton.astro';
+import ArrowLeftIcon from '#components/icons/ArrowLeftIcon.astro';
+import { copy } from '#source/copy';
+import { IconButtonVariant } from '#source/icon-button-variant';
+import { IconSize } from '#source/icons';
+---
+<div class="game-back-button">
+  <IconButton
+    label={copy.text.gameBackLabel}
+    part="game-back"
+    text={copy.text.gameBackText}
+    variant={IconButtonVariant.OUTLINED_WITH_TEXT}
+  >
+    <ArrowLeftIcon size={IconSize.EXTRA_LARGE} />
+  </IconButton>
+</div>
+<style>
+  .game-back-button {
+    pointer-events: auto;
+  }
+</style>

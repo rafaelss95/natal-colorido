@@ -1,0 +1,151 @@
+---
+import CookieBanner from '#components/CookieBanner.astro';
+import ExitOffer from '#components/ExitOffer.astro';
+import Footer from '#components/Footer.astro';
+import Header from '#components/Header.astro';
+import MobileBar from '#components/MobileBar.astro';
+import PageScrollIndicator from '#components/PageScrollIndicator.astro';
+import SkipLink from '#components/SkipLink.astro';
+import StoreNavigation from '#components/StoreNavigation.astro';
+import BaseLayout from '#layouts/BaseLayout.astro';
+import { CHECKOUT_URL } from '#source/checkout-link';
+import { CookieBannerVariant } from '#source/cookie-banner-variant';
+import { copy } from '#source/copy';
+import {
+  inlineScripts,
+  scriptHash,
+  servedInlineScript,
+} from '#source/inline-scripts';
+import {
+  isMetaPixelEnabled,
+  metaPixelEnvironmentFrom,
+  metaPixelIdentifier,
+  metaPixelScript,
+} from '#source/meta-pixel';
+import { pricePhaseOn } from '#source/offer-calendar';
+import { sessionReplay, sessionReplayOptions } from '#source/session-replay';
+import { shareImage } from '#source/share-image';
+import { StorePage } from '#source/store-page';
+import { siteAddress } from '#source/site-address';
+import { isProductionBuild, productionUrl } from '#source/site-url';
+import { productStructuredData } from '#source/structured-data';
+
+type Props = { description?: string; page: StorePage; title?: string };
+
+const {
+  description = copy.text.metaDescription,
+  page,
+  title = copy.text.pageTitle,
+} = Astro.props;
+const isHome = page === StorePage.HOME;
+const isProduction = isProductionBuild(siteAddress);
+const metaPixelEnvironment = metaPixelEnvironmentFrom(process.env);
+const pixelIdentifier = isMetaPixelEnabled(metaPixelEnvironment.flag)
+  ? metaPixelIdentifier(metaPixelEnvironment.identifier)
+  : null;
+const pixelScript =
+  pixelIdentifier == null
+    ? null
+    : servedInlineScript(metaPixelScript(pixelIdentifier));
+const replayOptions = sessionReplayOptions(sessionReplay, isProduction);
+const canonicalUrl = new URL(Astro.url.pathname, productionUrl(siteAddress))
+  .href;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const shareImageUrl = new URL(shareImage.path, Astro.site).href;
+const inlineScriptHashes = await Promise.all(
+  [Object.values(inlineScripts), pixelScript == null ? [] : [pixelScript]]
+    .flat()
+    .map((code) => scriptHash(code)),
+);
+for (const hash of inlineScriptHashes) {
+  Astro.csp?.insertScriptHash(hash);
+}
+const productData = isHome
+  ? productStructuredData({
+      imageUrl: new URL(shareImage.path, productionUrl(siteAddress)).href,
+      now: new Date(),
+      pageUrl: canonicalUrl,
+    })
+  : null;
+---
+<BaseLayout
+  description={description}
+  pricePhase={pricePhaseOn(new Date())}
+  title={title}
+>
+  <Fragment slot="head">
+    <meta content="website" property="og:type" />
+    <meta content="pt_BR" property="og:locale" />
+    <meta content={copy.text.ebookTitle} property="og:site_name" />
+    <meta content={copy.text.shareTitle} property="og:title" />
+    <meta content={description} property="og:description" />
+    <meta content={pageUrl} property="og:url" />
+    <meta content={shareImageUrl} property="og:image" />
+    <meta content="image/jpeg" property="og:image:type" />
+    <meta
+      content={String(shareImage.widthInPixels)}
+      property="og:image:width"
+    />
+    <meta
+      content={String(shareImage.heightInPixels)}
+      property="og:image:height"
+    />
+    <meta content={copy.text.shareImageAlt} property="og:image:alt" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href={canonicalUrl} rel="canonical" />
+    {productData != null && (
+      <script is:inline set:html={productData} type="application/ld+json" />
+    )}
+    <script is:inline set:html={inlineScripts.enhancement} />
+    {pixelScript != null && <script is:inline set:html={pixelScript} />}
+  </Fragment>
+  <script is:inline set:html={inlineScripts.pricePhase} />
+  <SkipLink />
+  <Header logoHref="/">
+    <StoreNavigation />
+  </Header>
+  <div
+    class="page-scroller store-layout-scroller"
+    data-checkout-origin={isHome ? new URL(CHECKOUT_URL).origin : null}
+    data-part="scroll-root"
+    data-store-origin={isHome ? productionUrl(siteAddress) : null}
+  >
+    <PageScrollIndicator />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer hasExitOffer />
+  </div>
+  <CookieBanner variant={CookieBannerVariant.COMPACT} />
+  <MobileBar shouldWaitForHero={isHome} />
+  <ExitOffer />
+  <script is:inline set:html={inlineScripts.phaseTexts} />
+  {replayOptions != null && (
+    <div
+      data-options={replayOptions}
+      data-part="session-replay"
+      hidden
+      slot="after"
+    />
+  )}
+</BaseLayout>
+<script>
+  import '#scripts/lazy-images';
+  import '#scripts/mobile-menu';
+  import '#scripts/navigation';
+  import '#scripts/reveal';
+</script>
+<style>
+  .store-layout-scroller {
+    container-name: store;
+    container-type: size;
+    scroll-behavior: smooth;
+    scroll-padding-bottom: var(--mobile-bar-height, 0);
+  }
+
+  .store-layout-scroller::after {
+    content: '';
+    display: block;
+    height: var(--mobile-bar-height, 0);
+  }
+</style>

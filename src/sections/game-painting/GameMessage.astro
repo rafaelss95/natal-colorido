@@ -1,0 +1,62 @@
+---
+type Props = {
+  text?: string;
+  textPart?: string;
+  title: string;
+  titleIdentifier: string;
+};
+
+const { text, textPart, title, titleIdentifier } = Astro.props;
+---
+<div class="game-message">
+  <slot name="heading" />
+  <h2 class="game-message-title" id={titleIdentifier}>
+    {title}
+  </h2>
+  <p class="game-message-text" data-part={textPart}>
+    {text}
+  </p>
+  <div class="game-message-actions">
+    <slot />
+  </div>
+</div>
+<style>
+  .game-message {
+    display: grid;
+    gap: var(--space-12);
+
+    @media (--phone-screen) {
+      padding: var(--space-24) var(--space-24) var(--space-20);
+    }
+
+    @media (--tablet-screen) {
+      padding: var(--space-32) var(--space-32) var(--space-24);
+    }
+  }
+
+  .game-message-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-12);
+    justify-content: flex-end;
+    padding-top: var(--space-12);
+  }
+
+  .game-message-text {
+    color: var(--text-soft);
+  }
+
+  .game-message-title {
+    color: var(--pine-ink);
+    font-family: var(--font-festive);
+    line-height: var(--line-height-tight);
+
+    @media (--phone-screen) {
+      font-size: var(--font-size-28);
+    }
+
+    @media (--tablet-screen) {
+      font-size: var(--font-size-32);
+    }
+  }
+</style>

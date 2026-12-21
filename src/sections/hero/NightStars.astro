@@ -1,0 +1,41 @@
+<svg
+  aria-hidden="true"
+  class="fill-parent night-stars"
+  data-part="night-stars"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <symbol id="night-star" viewBox="0 0 10 14">
+      <path d="M5 0Q5.5 6 10 7Q5.5 8 5 14Q4.5 8 0 7Q4.5 6 5 0Z" />
+    </symbol>
+  </defs>
+  <use height="21" href="#night-star" width="16" x="93%" y="7%" />
+  <use height="9" href="#night-star" width="7" x="96%" y="20%" />
+  <use height="7" href="#night-star" width="5" x="92%" y="66%" />
+  <g class="night-stars-wide">
+    <use height="10" href="#night-star" width="7" x="28%" y="5%" />
+    <use height="15" href="#night-star" width="11" x="34%" y="9%" />
+    <use height="22" href="#night-star" width="16" x="51%" y="12%" />
+    <use height="16" href="#night-star" width="12" x="81%" y="5%" />
+    <use height="8" href="#night-star" width="6" x="88%" y="5%" />
+    <use height="24" href="#night-star" width="18" x="4%" y="86%" />
+    <use height="12" href="#night-star" width="9" x="17%" y="87%" />
+    <use height="20" href="#night-star" width="15" x="48%" y="82%" />
+    <use height="14" href="#night-star" width="10" x="84%" y="81%" />
+    <use height="13" href="#night-star" width="10" x="90%" y="86%" />
+    <use height="24" href="#night-star" width="18" x="96%" y="78%" />
+  </g>
+</svg>
+<style>
+  .night-stars {
+    display: var(--hero-stars);
+    fill: var(--gold);
+    pointer-events: none;
+  }
+
+  .night-stars-wide {
+    @media (--below-desktop-screen) {
+      display: none;
+    }
+  }
+</style>

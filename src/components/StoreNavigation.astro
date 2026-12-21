@@ -1,0 +1,285 @@
+---
+import BuyButton from '#components/BuyButton.astro';
+import IconButton from '#components/IconButton.astro';
+import ThemeToggle from '#components/ThemeToggle.astro';
+import { BuyButtonVariant } from '#source/buy-button-variant';
+import { CheckoutLocation } from '#source/checkout-location';
+import { copy } from '#source/copy';
+import { IconButtonVariant } from '#source/icon-button-variant';
+import { TooltipAlign } from '#source/tooltip-align';
+
+const navigationItems = [
+  {
+    href: '/#desenhos',
+    label: copy.text.navigationDrawings,
+    section: 'desenhos',
+  },
+  { href: '/#bonus', label: copy.text.navigationBonus, section: 'bonus' },
+  { href: '/#livro', label: copy.text.navigationBook, section: 'livro' },
+  {
+    href: '/#duvidas',
+    label: copy.text.navigationQuestions,
+    section: 'duvidas',
+  },
+];
+const checkoutLocation = CheckoutLocation.HEADER;
+---
+<nav aria-label={copy.text.navigationLabel} class="store-navigation">
+  {navigationItems.map((item) => (
+    <a
+      class="store-navigation-link"
+      data-part="navigation-link"
+      data-section={item.section}
+      href={item.href}
+    >
+      {item.label}
+    </a>
+  ))}
+  <span class="store-navigation-bar" data-part="navigation-bar" hidden />
+</nav>
+<div class="store-navigation-actions" data-checkout-location={checkoutLocation}>
+  <ThemeToggle />
+  <div class="store-navigation-buy">
+    <BuyButton variant={BuyButtonVariant.COMPACT} />
+  </div>
+  <span class="store-navigation-menu-toggle">
+    <IconButton
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      label={copy.text.menuButtonLabel}
+      part="menu-button"
+      popovertarget="mobile-menu"
+      tooltipAlign={TooltipAlign.END}
+      variant={IconButtonVariant.OUTLINED}
+    >
+      <span class="store-navigation-menu-bars" data-part="menu-bars"></span>
+    </IconButton>
+  </span>
+</div>
+<nav
+  aria-label={copy.text.navigationLabel}
+  class="store-navigation-menu"
+  data-part="mobile-menu"
+  id="mobile-menu"
+  popover
+>
+  {navigationItems.map((item) => (
+    <a
+      class="store-navigation-menu-link"
+      data-part="mobile-menu-link"
+      data-section={item.section}
+      href={item.href}
+    >
+      {item.label}
+    </a>
+  ))}
+</nav>
+<style>
+  .store-navigation {
+    align-items: center;
+    gap: var(--space-24);
+    position: relative;
+
+    @media (--below-laptop-screen) {
+      display: none;
+    }
+
+    @media (--laptop-screen) {
+      display: flex;
+    }
+  }
+
+  .store-navigation-actions {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8);
+  }
+
+  .store-navigation-bar {
+    background-color: var(--cranberry);
+    border-radius: var(--radius-pill);
+    height: 0.125rem;
+    position: absolute;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        left var(--duration-400) var(--ease-out),
+        width var(--duration-400) var(--ease-out),
+        top var(--duration-400) var(--ease-out);
+    }
+  }
+
+  .store-navigation-buy {
+    @media (--phone-screen) {
+      display: none;
+    }
+
+    @media (--tablet-screen) {
+      display: block;
+    }
+  }
+
+  .store-navigation-link {
+    border-radius: var(--radius-8);
+    font-size: var(--font-size-15);
+    font-weight: 500;
+    padding-block: var(--space-4);
+    position: relative;
+    transition: color var(--duration-150) var(--ease-standard);
+  }
+
+  .store-navigation-link::after {
+    background-color: var(--navigation-hover-line);
+    border-radius: var(--radius-pill);
+    content: '';
+    height: 0.125rem;
+    inset: 100% 0 auto;
+    position: absolute;
+    transition: opacity var(--duration-150) var(--ease-standard);
+  }
+
+  .store-navigation-link:hover:not([aria-current='true'])::after {
+    @media (hover: hover) {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      opacity: 0;
+    }
+  }
+
+  .store-navigation-link:not(:hover, [aria-current='true'])::after {
+    opacity: 0;
+  }
+
+  .store-navigation-link:not([aria-current='true']) {
+    color: var(--text-soft);
+  }
+
+  .store-navigation-link[aria-current='true'] {
+    color: var(--pine-ink);
+  }
+
+  .store-navigation-link[aria-current='true']::after {
+    opacity: 0;
+  }
+
+  .store-navigation-menu {
+    background-color: var(--background);
+    border-color: var(--line);
+    border-style: solid;
+    border-width: 0 0 0.0625rem;
+    box-shadow: 0 1.5rem 2rem -1.5rem rgb(46 34 28 / 35%);
+    color: var(--text);
+    flex-direction: column;
+    gap: var(--space-4);
+    inset: var(--header-height, 4.0625rem) 0 auto;
+    padding: var(--space-8) var(--space-16) var(--space-16);
+    width: 100%;
+  }
+
+  .store-navigation-menu-bars {
+    height: 1.25rem;
+    position: relative;
+    width: 1.25rem;
+  }
+
+  .store-navigation-menu-bars::after,
+  .store-navigation-menu-bars::before {
+    background-color: currentcolor;
+    border-radius: var(--radius-2);
+    content: '';
+    height: 0.125rem;
+    left: 0;
+    position: absolute;
+    top: calc(50% - 0.0625rem);
+    width: 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        box-shadow var(--duration-250) var(--ease-spring),
+        transform var(--duration-250) var(--ease-spring);
+    }
+  }
+
+  .store-navigation-menu-bars:not([data-open])::after {
+    transform: translateY(0.4375rem);
+  }
+
+  .store-navigation-menu-bars:not([data-open])::before {
+    box-shadow: 0 0.4375rem 0 currentcolor;
+    transform: translateY(-0.4375rem);
+  }
+
+  .store-navigation-menu-bars[data-open]::after {
+    transform: rotate(-45deg);
+  }
+
+  .store-navigation-menu-bars[data-open]::before {
+    box-shadow: 0 0 0 transparent;
+    transform: rotate(45deg);
+  }
+
+  .store-navigation-menu-link {
+    align-items: center;
+    border-radius: var(--radius-12);
+    display: flex;
+    font-size: var(--font-size-18);
+    font-weight: 500;
+    min-height: 3rem;
+    padding-inline: var(--space-16);
+    transition:
+      background-color var(--duration-150) var(--ease-standard),
+      color var(--duration-150) var(--ease-standard);
+  }
+
+  .store-navigation-menu-link:hover:not([aria-current='true']) {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+      color: var(--pine-ink);
+    }
+
+    @media (hover: none) {
+      color: var(--text);
+    }
+  }
+
+  .store-navigation-menu-link:not(:hover, [aria-current='true']) {
+    color: var(--text);
+  }
+
+  .store-navigation-menu-link[aria-current='true'] {
+    background-color: var(--selected-background);
+    color: var(--pine-ink);
+  }
+
+  .store-navigation-menu-toggle {
+    @media (--below-laptop-screen) {
+      display: contents;
+    }
+
+    @media (--laptop-screen) {
+      display: none;
+    }
+  }
+
+  .store-navigation-menu::backdrop {
+    background-color: color-mix(in oklab, var(--pine-dark) 30%, transparent);
+    inset: var(--header-height, 4.0625rem) 0 0;
+  }
+
+  .store-navigation-menu:popover-open {
+    display: flex;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: menu-in var(--duration-250) var(--ease-out);
+    }
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      translate: 0 -0.75rem;
+    }
+  }
+</style>
