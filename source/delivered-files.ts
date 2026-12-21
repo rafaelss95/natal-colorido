@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { jsonValue, textRecord } from '#source/json-values';
 
 const DELIVERED_FILE_NAME = 'book/delivered-files.json';
 const JSON_INDENT_COUNT = 2;
@@ -29,9 +30,7 @@ export function deliveredFiles(product: DeliveredProduct): ReadonlyArray<string>
 
 export function saveDeliveredDigests(root: string, product: DeliveredProduct): void {
   const path = join(root, DELIVERED_FILE_NAME);
-  const saved: Record<string, string> = existsSync(path)
-    ? (JSON.parse(readFileSync(path, 'utf8')) as Record<string, string>)
-    : {};
+  const saved = existsSync(path) ? textRecord(jsonValue(readFileSync(path, 'utf8'))) : {};
   for (const file of deliveredFiles(product)) {
     saved[file] = createHash('sha256')
       .update(readFileSync(join(root, file)))

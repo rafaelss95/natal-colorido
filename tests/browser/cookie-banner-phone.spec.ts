@@ -212,35 +212,34 @@ async function showTextScale(
   enlargement: TextEnlargement,
   scaleInPercent: number,
 ): Promise<void> {
-  const ratio = scaleInPercent / DEFAULT_TEXT_IN_PERCENT;
-  await page.evaluate(
-    async ({ kind, percent, textRatio }) => {
-      await document.fonts.ready;
-      const banner = document.querySelector('[data-part="cookie-banner"]');
-      if (!(banner instanceof HTMLElement)) {
-        return;
-      }
-      const elements = [banner, ...banner.querySelectorAll('*')].filter(
-        (element): element is HTMLElement => element instanceof HTMLElement,
-      );
-      for (const element of elements) {
-        element.style.fontSize = '';
-      }
-      switch (kind) {
-        case 'letters': {
-          document.documentElement.style.fontSize = '';
-          const sizes = elements.map((element) => getComputedStyle(element).fontSize);
-          for (const [index, element] of elements.entries()) {
-            const size = sizes[index] ?? '0px';
-            element.style.fontSize = `calc(${size} * ${String(textRatio)})`;
-          }
-          break;
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    document.documentElement.style.fontSize = '';
+    for (const element of document.querySelectorAll<HTMLElement>(
+      '[data-part="cookie-banner"], [data-part="cookie-banner"] *',
+    )) {
+      element.style.fontSize = '';
+    }
+  });
+  switch (enlargement) {
+    case TextEnlargement.LETTERS:
+      await page.evaluate((textRatio) => {
+        const elements = [
+          ...document.querySelectorAll<HTMLElement>(
+            '[data-part="cookie-banner"], [data-part="cookie-banner"] *',
+          ),
+        ];
+        const sizes = elements.map((element) => getComputedStyle(element).fontSize);
+        for (const [index, element] of elements.entries()) {
+          const size = sizes[index] ?? '0px';
+          element.style.fontSize = `calc(${size} * ${String(textRatio)})`;
         }
-        case 'page':
-          document.documentElement.style.fontSize = `${String(percent)}%`;
-          break;
-      }
-    },
-    { kind: enlargement, percent: scaleInPercent, textRatio: ratio },
-  );
+      }, scaleInPercent / DEFAULT_TEXT_IN_PERCENT);
+      break;
+    case TextEnlargement.PAGE:
+      await page.evaluate((percent) => {
+        document.documentElement.style.fontSize = `${String(percent)}%`;
+      }, scaleInPercent);
+      break;
+  }
 }

@@ -194,7 +194,7 @@ test('a hero buy button that misses the first screen by less than a pixel keeps 
   await page.addInitScript(() => {
     const watchBar = (): void => {
       const buyBar = document.querySelector('[data-part="mobile-bar"]');
-      if (buyBar instanceof HTMLElement && !buyBar.hidden) {
+      if (buyBar instanceof HTMLElement && buyBar.hidden === false) {
         document.documentElement.dataset.barShown = 'true';
       }
       requestAnimationFrame(watchBar);

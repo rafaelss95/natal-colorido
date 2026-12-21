@@ -4,6 +4,7 @@ import {
   ERASER_INDEX,
   PaintMode,
   coveredRatio,
+  drawingProgressOf,
   hasPaint,
   isFinished,
   paintModeOf,
@@ -12,6 +13,7 @@ import {
 } from '#source/paint-progress';
 
 const FREE_RATIO = 0.25;
+const SAVED_COLOR_INDEX = 2;
 const HALF_RATIO = 0.5;
 const NUMBER_RATIO = 0.75;
 const OPEN_RATIO = 0.9;
@@ -115,4 +117,27 @@ test('a drawing holds paint when either mode covers a numbered part', () => {
 test('paintModeOf reads a mode and falls back to painting by number', () => {
   expect(paintModeOf(PaintMode.FREE)).toBe(PaintMode.FREE);
   expect(paintModeOf()).toBe(PaintMode.BY_NUMBER);
+});
+
+test('saved progress is read field by field, and a save without a painted share is dropped', () => {
+  expect(
+    drawingProgressOf({
+      freeColors: [[1, SAVED_COLOR_INDEX], 'broken'],
+      lastMode: PaintMode.FREE,
+      numberColors: [],
+      paintedRatio: FREE_RATIO,
+    }),
+  ).toEqual({
+    freeColors: [[1, SAVED_COLOR_INDEX]],
+    lastMode: PaintMode.FREE,
+    lastPaintedAt: 0,
+    numberColors: [],
+    paintedRatio: FREE_RATIO,
+    spentInMilliseconds: 0,
+    thumbnailUrl: null,
+  });
+  expect(drawingProgressOf({ freeRatio: FREE_RATIO, paintedRatio: FREE_RATIO })).toMatchObject({
+    freeRatio: FREE_RATIO,
+  });
+  expect(drawingProgressOf({ lastMode: 'other' })).toBeNull();
 });

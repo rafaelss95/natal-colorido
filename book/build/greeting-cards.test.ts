@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { greetingCardCount, greetingCardPages } from '#build/greeting-cards';
 import { escapeHtml } from '#build/html-text';
 import { bookCopy } from '#source/copy';
-import { DrawingLevel, gameDrawings } from '#source/game-drawings';
+import { DrawingLevel, drawingLevelOf, gameDrawings } from '#source/game-drawings';
 
 const CARD_COUNT = 16;
 const CAST_MINIMUM_COUNT = 12;
@@ -41,7 +41,7 @@ function cardSummaries(content: string): ReadonlyArray<CardSummary> {
         crop,
         greeting,
         html,
-        level,
+        level: drawingLevelOf(level),
         source,
         sourceLevel: drawingLevel(source),
         starCount: html.match(/class="level-star"/gu)?.length ?? 0,
@@ -66,9 +66,9 @@ function columnSharedCharacters(cards: ReadonlyArray<CardSummary>): ReadonlyArra
   return shared;
 }
 
-function drawingLevel(source: string): string {
+function drawingLevel(source: string): DrawingLevel | null {
   const [, drawingId = ''] = /\/book\/art\/(?<drawingId>[a-z-]+)\.svg$/u.exec(source) ?? [];
-  return gameDrawings.find(({ id }) => id === drawingId)?.level ?? '';
+  return gameDrawings.find(({ id }) => id === drawingId)?.level ?? null;
 }
 
 function isApprovedLineArt(source: string): boolean {
@@ -137,8 +137,8 @@ type CardSummary = {
   crop: string;
   greeting: string;
   html: string;
-  level: string;
+  level: DrawingLevel | null;
   source: string;
-  sourceLevel: string;
+  sourceLevel: DrawingLevel | null;
   starCount: number;
 };

@@ -1,7 +1,13 @@
+import { textAt } from '#source/json-values';
+
 async function registerClick(): Promise<void> {
   const oppref = new URLSearchParams(globalThis.location.search).get('oppref');
   const store = document.querySelector<HTMLElement>('[data-part="scroll-root"]');
-  if (!oppref || globalThis.location.origin !== store?.dataset.storeOrigin) {
+  if (
+    oppref == null ||
+    oppref.length === 0 ||
+    globalThis.location.origin !== store?.dataset.storeOrigin
+  ) {
     return;
   }
   const response = await fetch('/ads/click', {
@@ -13,8 +19,9 @@ async function registerClick(): Promise<void> {
   if (!response.ok) {
     return;
   }
-  const { sck } = await response.json();
-  if (typeof sck !== 'string' || !/^[0-9a-f]{32}$/u.test(sck)) {
+  const answer: unknown = await response.json();
+  const sck = textAt(answer, ['sck']);
+  if (sck == null || !/^[0-9a-f]{32}$/u.test(sck)) {
     return;
   }
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-part="buy-button"]')) {

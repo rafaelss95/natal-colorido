@@ -15,7 +15,7 @@ import {
   isCookieChoiceAccepted,
 } from '#source/cookie-consent';
 import { eventContext } from '#source/event-context';
-import { sessionIdentifierAt } from '#source/session-replay';
+import { sessionIdentifierAt, sessionReplayOf } from '#source/session-replay';
 
 const IDLE_FALLBACK_DELAY_IN_MILLISECONDS = 2000;
 const replay = savedReplay();
@@ -118,7 +118,7 @@ function isRecordingAllowed(): boolean {
 function savedReplay(): SessionReplay | null {
   const optionsText = document.querySelector<HTMLElement>('[data-part="session-replay"]')?.dataset
     .options;
-  return optionsText == null ? null : (JSON.parse(optionsText) as SessionReplay);
+  return optionsText == null ? null : sessionReplayOf(optionsText);
 }
 
 function session(): string {

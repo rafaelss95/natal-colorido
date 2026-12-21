@@ -1,5 +1,5 @@
 import type { ActiveDrawing } from '#scripts/game-painting-state';
-import type { DrawingProgress } from '#scripts/game-storage';
+import type { DrawingProgress } from '#source/paint-progress';
 import { paintingState } from '#scripts/game-painting-state';
 import { thumbnailUrl } from '#scripts/game-sheet';
 import { saveDrawingProgress } from '#scripts/game-storage';

@@ -1,4 +1,4 @@
-import { requiredElement } from '#scripts/elements';
+import { isHidden, requiredElement } from '#scripts/elements';
 
 const EDGE_TOLERANCE_IN_PIXELS = 1;
 const LEAVING_STATE = 'leaving';
@@ -43,7 +43,7 @@ function hideBarAtTop(button: HTMLElement): void {
 }
 
 function isShown(): boolean {
-  return !bar.hidden && bar.dataset.state !== LEAVING_STATE;
+  return !isHidden(bar) && bar.dataset.state !== LEAVING_STATE;
 }
 
 function isWhole(button: HTMLElement): boolean {

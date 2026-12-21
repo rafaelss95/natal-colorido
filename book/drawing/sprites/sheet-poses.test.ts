@@ -9,6 +9,9 @@ const bookFolder = join(repositoryRoot(), 'book');
 const poseListFiles = ['drawing/sprites/sheet-poses.ts', 'drawing/sprites/sprite.ts'] as const;
 const sheetFolder = join(bookFolder, 'originals', 'sheet');
 const SVG_EXTENSION = '.svg';
+const spriteKeys: ReadonlyMap<string, string> = new Map(
+  Object.entries(SpriteName).map(([key, value]) => [value, key]),
+);
 
 function codeTexts(): ReadonlyArray<string> {
   const texts: string[] = [];
@@ -55,12 +58,8 @@ function missingSources(): ReadonlyArray<string> {
 
 function poseReferences(pose: string): ReadonlyArray<string> {
   const spriteName = pose.replaceAll('/', '-');
-  const entry = Object.entries(SpriteName).find(([, value]) => value === spriteName);
-  if (entry == null) {
-    return [`'${pose}'`];
-  }
-  const [key] = entry;
-  return [`'${pose}'`, `SpriteName.${key}`];
+  const key = spriteKeys.get(spriteName);
+  return key == null ? [`'${pose}'`] : [`'${pose}'`, `SpriteName.${key}`];
 }
 
 test('every colored pose reads a file of the character sheet', () => {

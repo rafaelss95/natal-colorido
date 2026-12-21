@@ -26,6 +26,6 @@ export enum SpriteName {
 
 export type Sprite = { bounds: SpriteBounds; color: string; line: string };
 
-type SpriteBounds = { height: number; left: number; top: number; width: number };
+export type SpriteBounds = { height: number; left: number; top: number; width: number };
 
 export type SpriteSource = (name: SpriteName) => Sprite;

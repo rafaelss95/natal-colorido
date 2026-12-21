@@ -1,6 +1,6 @@
 import { trackClick } from '#scripts/ad-reference';
 import { savedText, saveText } from '#scripts/browser-storage';
-import { requiredElement } from '#scripts/elements';
+import { isHidden, requiredElement } from '#scripts/elements';
 import { startSessionReplay } from '#scripts/session-replay';
 import { onShortcut } from '#scripts/shortcuts';
 import {
@@ -44,7 +44,7 @@ function syncChoice(): void {
   const choice = readChoice();
   if (choice == null) {
     banner.hidden = false;
-  } else if (!banner.hidden || choice === CookieChoice.REFUSED) {
+  } else if (!isHidden(banner) || choice === CookieChoice.REFUSED) {
     applyChoice(choice);
   }
 }

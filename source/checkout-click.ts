@@ -51,13 +51,9 @@ export function withoutPrivateCheckoutDetails(event: CaptureResult): CaptureResu
   if (event.event !== CHECKOUT_CLICKED_EVENT_NAME) {
     return event;
   }
-  const properties: Properties = {};
-  for (const [name, value] of Object.entries(event.properties)) {
-    if (!isKeptProperty(name)) {
-      continue;
-    }
-    properties[name] = value;
-  }
+  const properties: Properties = Object.fromEntries(
+    Object.entries(event.properties).filter(([name]) => isKeptProperty(name)),
+  );
   const safeEvent: CaptureResult = { event: event.event, properties, uuid: event.uuid };
   if (event.timestamp != null) {
     safeEvent.timestamp = event.timestamp;

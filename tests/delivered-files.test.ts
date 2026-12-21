@@ -7,6 +7,7 @@ import {
   deliveredFiles,
   saveDeliveredDigests,
 } from '#source/delivered-files';
+import { jsonValue, textRecord } from '#source/json-values';
 import { writeTree } from '#tests/temporary-files';
 
 test('the digests are sorted by path', () => {
@@ -29,10 +30,8 @@ test('a book saves the digests of its files and keeps the others', () => {
     'book/delivered-files.json': '{ "book/out/natal-colorido.pdf": "kept" }\n',
   });
   saveDeliveredDigests(root, DeliveredProduct.GIFT);
-  const saved = JSON.parse(readFileSync(join(root, 'book/delivered-files.json'), 'utf8')) as Record<
-    string,
-    string
-  >;
+  const savedText = readFileSync(join(root, 'book/delivered-files.json'), 'utf8');
+  const saved = textRecord(jsonValue(savedText));
   expect(saved['book/out/natal-colorido.pdf']).toBe('kept');
   expect(Object.keys(saved)).toEqual([
     'book/out/correio-do-crispim-cartao.png',

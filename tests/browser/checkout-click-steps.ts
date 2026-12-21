@@ -246,21 +246,22 @@ async function recordBeacons(page: Page, visit: StoreVisit): Promise<void> {
         blobTexts.set(this, texts.join(''));
       }
     };
-    const send = Navigator.prototype.sendBeacon;
+    const send = Navigator.prototype.sendBeacon.bind(navigator);
     Navigator.prototype.sendBeacon = function sendBeacon(
       this: Navigator,
       address: string | URL,
       data?: BodyInit | null,
     ): boolean {
       const text = data instanceof NativeBlob ? blobTexts.get(data) : null;
-      if (text != null) {
+      const recorder: unknown = Reflect.get(globalThis, recorderName);
+      if (text != null && typeof recorder === 'function') {
         let binary = '';
         for (const byte of new TextEncoder().encode(text)) {
           binary += String.fromCodePoint(byte);
         }
-        void (globalThis as unknown as BeaconRecorders)[recorderName]?.(btoa(binary));
+        void Reflect.apply(recorder, globalThis, [btoa(binary)]);
       }
-      return send.call(this, address, data);
+      return send(address, data);
     };
   }, BEACON_RECORDER_NAME);
 }
@@ -336,8 +337,6 @@ async function watchedVisit(page: Page, checkoutAnswer: CheckoutAnswer): Promise
   });
   return visit;
 }
-
-type BeaconRecorders = Readonly<Record<string, ((body: string) => Promise<void>) | undefined>>;
 
 export type EventProperties = Readonly<Record<string, unknown>>;
 

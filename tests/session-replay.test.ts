@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import {
   isSessionReplayActive,
   sessionIdentifierAt,
+  sessionReplayOf,
   sessionReplayOptions,
 } from '#source/session-replay';
 
@@ -33,4 +34,13 @@ test('a session id is a UUID version 7 that starts at the given time and keeps t
 test('a session id from a random UUID is a valid UUID version 7', () => {
   expect(sessionIdentifierAt(Date.now(), crypto.randomUUID())).toMatch(VERSION_SEVEN_PATTERN);
   expect(sessionIdentifierAt(0, crypto.randomUUID())).toMatch(/^00000000-0000-7/u);
+});
+
+test('the replay options of the page are read back, and options without a host read as none', () => {
+  expect(sessionReplayOf(JSON.stringify(replay))).toEqual(replay);
+  expect(sessionReplayOf(JSON.stringify({ apiHost: replay.apiHost }))).toEqual({
+    apiHost: replay.apiHost,
+    projectKey: null,
+  });
+  expect(sessionReplayOf('{}')).toBeNull();
 });

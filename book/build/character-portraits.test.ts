@@ -56,7 +56,7 @@ function sceneImage(): RasterImage {
   const [firstRow] = sceneRows;
   const image = createRasterImage(firstRow.length, sceneRows.length, RGB_CHANNEL_COUNT);
   for (const [row, text] of sceneRows.entries()) {
-    for (const [column, letter] of Array.from(text).entries()) {
+    for (const [column, letter] of text.split('').entries()) {
       const { blue, green, red } = sceneColors.get(letter) ?? whiteBackground;
       image.pixels.set([red, green, blue], (row * image.width + column) * RGB_CHANNEL_COUNT);
     }

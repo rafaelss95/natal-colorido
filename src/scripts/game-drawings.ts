@@ -1,6 +1,6 @@
-import type { DrawingProgress } from '#scripts/game-storage';
 import type { DrawingLevel } from '#source/game-drawings';
-import { requiredElement } from '#scripts/elements';
+import type { DrawingProgress } from '#source/paint-progress';
+import { isHidden, requiredElement } from '#scripts/elements';
 import { loadProgress } from '#scripts/game-storage';
 import { gameProgressText } from '#source/copy';
 import { ALL_LEVELS_FILTER, drawingLevelOf, otherDrawingLevel } from '#source/game-drawings';
@@ -88,7 +88,7 @@ function fillLastRow(): void {
     return;
   }
   const columnCount = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-  const shownCount = items.filter((item) => !item.hidden).length;
+  const shownCount = items.filter((item) => !isHidden(item)).length;
   const leftCount = (columnCount - (shownCount % columnCount)) % columnCount;
   moreItem.hidden = leftCount === 0;
   moreItem.style.gridColumn = `span ${String(Math.max(1, leftCount))}`;
@@ -119,7 +119,7 @@ function revealItems(): void {
   for (const item of [...items, moreItem]) {
     revealObserver.unobserve(item);
     delete item.dataset.entering;
-    if (item.hidden) {
+    if (isHidden(item)) {
       continue;
     }
     item.dataset.waiting = '';

@@ -7,6 +7,7 @@ import {
   withoutPrivateCheckoutDetails,
 } from '#source/checkout-click';
 import { CheckoutLocation } from '#source/checkout-location';
+import { isRecord, textAt, valueAt } from '#source/json-values';
 
 const CHECKOUT_ADDRESS = 'https://pay.kiwify.com.br/abc';
 const CLICK_TIME = new Date('2026-12-15T21:00:00-03:00');
@@ -31,6 +32,16 @@ const earlyClick = {
   timestamp: '2026-12-16T17:51:00.000Z',
   visitorIdentifier: 'visitor',
 };
+
+function beaconEvent(body: string): CaptureResult {
+  const decoded = decodedBeacon(body);
+  const properties = valueAt(decoded, ['properties']);
+  return {
+    event: textAt(decoded, ['event']) ?? '',
+    properties: isRecord(properties) ? { ...properties } : {},
+    uuid: textAt(decoded, ['uuid']) ?? '',
+  };
+}
 
 function decodedBeacon(body: string): unknown {
   const bytes = Uint8Array.from(atob(body), (character) => character.codePointAt(0) ?? 0);
@@ -130,6 +141,6 @@ test('a click before PostHog starts goes to the capture endpoint with the click,
 });
 
 test('a click before PostHog starts carries nothing that the filter of PostHog clicks would drop', () => {
-  const event = decodedBeacon(earlyCheckoutClickBeacon(earlyClick).body) as CaptureResult;
+  const event = beaconEvent(earlyCheckoutClickBeacon(earlyClick).body);
   expect(withoutPrivateCheckoutDetails(event).properties).toEqual(event.properties);
 });
