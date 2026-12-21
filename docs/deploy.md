@@ -78,7 +78,7 @@ The key lives in the secret `GIT_CRYPT_KEY`, in base64, both in GitHub and in th
 
 On another machine, `git-crypt unlock` with the key file opens the files.
 
-No job attaches a file it makes, since anyone can download what a run of a public repository attaches. The history from before the encryption stays in the private repository `natal-colorido-store`, which also receives the files to deliver.
+No job attaches a file it makes, since anyone can download what a run of a public repository attaches. The private repository `natal-colorido-store` receives the files to deliver.
 
 ## Watching the live site
 
