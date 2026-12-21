@@ -32,7 +32,7 @@ export function isFinished(progress?: SavedProgress): boolean {
   return progress != null && (progress.paintedRatio >= 1 || (progress.freeRatio ?? 0) >= 1);
 }
 
-export function paintModeOf(text: string | undefined): PaintMode {
+export function paintModeOf(text?: string): PaintMode {
   return Object.values(PaintMode).find((mode) => mode === text) ?? PaintMode.BY_NUMBER;
 }
 

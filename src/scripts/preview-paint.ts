@@ -2,8 +2,8 @@ import { requiredElement } from '#scripts/elements';
 
 const PAINTED_TIME_IN_MILLISECONDS = 2600;
 const PAINT_STAGGER_IN_MILLISECONDS = 180;
-const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
-const previewGallery = requiredElement<HTMLElement>('[data-part="preview-gallery"]');
+const scroller = requiredElement('[data-part="scroll-root"]', HTMLElement);
+const previewGallery = requiredElement('[data-part="preview-gallery"]', HTMLElement);
 const mousePointerQuery = globalThis.matchMedia('(hover: hover) and (pointer: fine)');
 const touchQuery = globalThis.matchMedia(
   '(hover: none) and (prefers-reduced-motion: no-preference)',

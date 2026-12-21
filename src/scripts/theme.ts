@@ -7,9 +7,9 @@ enum Theme {
 }
 
 const THEME_STORAGE_KEY = 'natal-colorido:theme';
-const store = requiredElement<HTMLElement>('[data-part="store"]');
-const themeToggle = requiredElement<HTMLButtonElement>('[data-part="theme-toggle"]');
-const themeIcons = requiredElement<HTMLElement>('[data-part="theme-toggle-icons"]');
+const store = requiredElement('[data-part="store"]', HTMLElement);
+const themeToggle = requiredElement('[data-part="theme-toggle"]', HTMLButtonElement);
+const themeIcons = requiredElement('[data-part="theme-toggle-icons"]', HTMLElement);
 
 function applyTheme(theme: Theme): void {
   store.dataset.theme = theme;

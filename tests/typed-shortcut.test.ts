@@ -7,7 +7,7 @@ const KEY_INTERVAL_IN_MILLISECONDS = 200;
 const PAUSE_IN_MILLISECONDS = 2000;
 
 function typeWord(word: string, startTime: number, typing: Typing = emptyTyping): Typing {
-  return [...word].reduce(
+  return Array.from(word).reduce(
     (accumulator, key, index) =>
       nextTyping(accumulator, key, startTime + index * KEY_INTERVAL_IN_MILLISECONDS),
     typing,

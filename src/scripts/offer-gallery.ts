@@ -2,9 +2,9 @@ import { requiredElement } from '#scripts/elements';
 
 const offerSlides = [...document.querySelectorAll<HTMLElement>('[data-part="offer-slide"]')];
 const offerThumbs = [...document.querySelectorAll<HTMLButtonElement>('[data-part="offer-thumb"]')];
-const offerLabel = requiredElement<HTMLElement>('[data-part="offer-label"]');
-const offerStage = requiredElement<HTMLElement>('[data-part="offer-stage"]');
-const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
+const offerLabel = requiredElement('[data-part="offer-label"]', HTMLElement);
+const offerStage = requiredElement('[data-part="offer-stage"]', HTMLElement);
+const scroller = requiredElement('[data-part="scroll-root"]', HTMLElement);
 let currentIndex = 0;
 
 async function prepareSlide(slide: HTMLElement): Promise<void> {

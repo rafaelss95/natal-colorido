@@ -3,9 +3,9 @@ import { requiredElement } from '#scripts/elements';
 const ACTIVE_SECTION_OFFSET_IN_PIXELS = 96;
 const BOTTOM_TOLERANCE_IN_PIXELS = 4;
 const HASH_SCROLL_DELAY_IN_MILLISECONDS = 50;
-const logoLink = requiredElement<HTMLAnchorElement>('[data-part="logo"]');
-const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
-const navigationBar = requiredElement<HTMLElement>('[data-part="navigation-bar"]');
+const logoLink = requiredElement('[data-part="logo"]', HTMLAnchorElement);
+const scroller = requiredElement('[data-part="scroll-root"]', HTMLElement);
+const navigationBar = requiredElement('[data-part="navigation-bar"]', HTMLElement);
 const mobileLinks = [
   ...document.querySelectorAll<HTMLAnchorElement>('[data-part="mobile-menu-link"]'),
 ];

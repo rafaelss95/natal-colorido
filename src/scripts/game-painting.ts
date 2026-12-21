@@ -39,13 +39,13 @@ import { Shortcut } from '#source/typed-shortcut';
 
 const TAP_REACH_IN_PIXELS = 14;
 const TAP_REACH_MINIMUM_IN_PIXELS = 4;
-const painting = requiredElement<HTMLElement>('[data-part="game-painting"]');
-const sheet = requiredElement<HTMLElement>('[data-part="game-sheet"]');
-const loading = requiredElement<HTMLElement>('[data-part="game-loading"]');
-const title = requiredElement<HTMLElement>('[data-part="game-title"]');
+const painting = requiredElement('[data-part="game-painting"]', HTMLElement);
+const sheet = requiredElement('[data-part="game-sheet"]', HTMLElement);
+const loading = requiredElement('[data-part="game-loading"]', HTMLElement);
+const title = requiredElement('[data-part="game-title"]', HTMLElement);
 const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-part="game-mode"]')];
-const peekButton = requiredElement<HTMLButtonElement>('[data-part="game-peek-button"]');
-const restartDialog = requiredElement<HTMLDialogElement>('[data-part="game-restart"]');
+const peekButton = requiredElement('[data-part="game-peek-button"]', HTMLButtonElement);
+const restartDialog = requiredElement('[data-part="game-restart"]', HTMLDialogElement);
 
 export function closePainting(): void {
   paintingState.drawing = null;
@@ -195,7 +195,6 @@ function completeRegion(drawing: ActiveDrawing, region: number, number: number):
       if (!drawing.freeColors.has(region)) {
         drawing.freeColors.set(region, paintingState.freeIndex);
       }
-      return;
   }
 }
 
@@ -258,7 +257,6 @@ function tapDrawing(clientX: number, clientY: number): void {
       return;
     case PaintMode.FREE:
       tapFree(drawing, tap);
-      return;
   }
 }
 
@@ -328,20 +326,20 @@ peekButton.addEventListener('click', () => {
   setPeeking(!paintingState.isPeeking);
   drawAll();
 });
-requiredElement<HTMLButtonElement>('[data-part="game-restart-open"]').addEventListener(
+requiredElement('[data-part="game-restart-open"]', HTMLButtonElement).addEventListener(
   'click',
   () => {
     restartDialog.showModal();
     restartDialog.focus();
   },
 );
-requiredElement<HTMLButtonElement>('[data-part="game-restart-cancel"]').addEventListener(
+requiredElement('[data-part="game-restart-cancel"]', HTMLButtonElement).addEventListener(
   'click',
   () => {
     restartDialog.close();
   },
 );
-requiredElement<HTMLButtonElement>('[data-part="game-restart-confirm"]').addEventListener(
+requiredElement('[data-part="game-restart-confirm"]', HTMLButtonElement).addEventListener(
   'click',
   () => {
     restartDialog.close();

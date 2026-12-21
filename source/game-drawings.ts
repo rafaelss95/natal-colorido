@@ -76,7 +76,7 @@ export const gameDrawings = [
 
 export const drawingRoutes = gameDrawings.map(({ id, title }) => ({ id, slug: slug(title) }));
 
-export function drawingLevelOf(text: string | undefined): DrawingLevel | null {
+export function drawingLevelOf(text?: string): DrawingLevel | null {
   return Object.values(DrawingLevel).find((level) => level === text) ?? null;
 }
 

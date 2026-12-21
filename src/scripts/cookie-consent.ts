@@ -11,9 +11,9 @@ import {
 } from '#source/cookie-consent';
 import { Shortcut } from '#source/typed-shortcut';
 
-const acceptButton = requiredElement<HTMLButtonElement>('[data-part="cookie-accept"]');
-const banner = requiredElement<HTMLElement>('[data-part="cookie-banner"]');
-const refuseButton = requiredElement<HTMLButtonElement>('[data-part="cookie-refuse"]');
+const acceptButton = requiredElement('[data-part="cookie-accept"]', HTMLButtonElement);
+const banner = requiredElement('[data-part="cookie-banner"]', HTMLElement);
+const refuseButton = requiredElement('[data-part="cookie-refuse"]', HTMLButtonElement);
 
 function applyChoice(choice: CookieChoice): void {
   banner.hidden = true;

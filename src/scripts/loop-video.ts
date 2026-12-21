@@ -1,7 +1,7 @@
 import { requiredElement } from '#scripts/elements';
 
 const reducedMotionQuery = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
-const scroller = requiredElement<HTMLElement>('[data-part="scroll-root"]');
+const scroller = requiredElement('[data-part="scroll-root"]', HTMLElement);
 
 for (const loopVideo of document.querySelectorAll<HTMLElement>('[data-part="loop-video"]')) {
   const video = loopVideo.querySelector<HTMLVideoElement>('[data-part="loop-video-media"]');

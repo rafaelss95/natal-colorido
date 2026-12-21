@@ -22,9 +22,9 @@ const FILL_DURATION_IN_MILLISECONDS = 260;
 const THUMBNAIL_HEIGHT_IN_PIXELS = 300;
 const THUMBNAIL_QUALITY_RATIO = 0.8;
 const THUMBNAIL_WIDTH_IN_PIXELS = 240;
-const paintCanvas = requiredElement<HTMLCanvasElement>('[data-part="game-paint"]');
-const peekCanvas = requiredElement<HTMLCanvasElement>('[data-part="game-peek"]');
-const inkCanvas = requiredElement<HTMLCanvasElement>('[data-part="game-ink"]');
+const paintCanvas = requiredElement('[data-part="game-paint"]', HTMLCanvasElement);
+const peekCanvas = requiredElement('[data-part="game-peek"]', HTMLCanvasElement);
+const inkCanvas = requiredElement('[data-part="game-ink"]', HTMLCanvasElement);
 export const paintContext = paintCanvas.getContext('2d');
 const peekContext = peekCanvas.getContext('2d');
 

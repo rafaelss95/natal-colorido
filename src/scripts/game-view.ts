@@ -27,15 +27,15 @@ const SWATCH_ROOM_IN_PIXELS = 12;
 const SIDE_SPACE_IN_PIXELS = 200;
 const WHEEL_ZOOM_FACTOR_NUMBER = 1.15;
 const reducedMotionPreference = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
-const painting = requiredElement<HTMLElement>('[data-part="game-painting"]');
-const rail = requiredElement<HTMLElement>('[data-part="game-panel"]');
-const numberSwatches = requiredElement<HTMLElement>('[data-part="game-number-swatches"]');
-const freeSwatches = requiredElement<HTMLElement>('[data-part="game-free-swatches"]');
-const stage = requiredElement<HTMLElement>('[data-part="game-stage"]');
-const sheet = requiredElement<HTMLElement>('[data-part="game-sheet"]');
-const toolbar = requiredElement<HTMLElement>('[data-part="game-toolbar"]');
-const fitButton = requiredElement<HTMLButtonElement>('[data-part="game-zoom-fit"]');
-const zoomOutButton = requiredElement<HTMLButtonElement>('[data-part="game-zoom-out"]');
+const painting = requiredElement('[data-part="game-painting"]', HTMLElement);
+const rail = requiredElement('[data-part="game-panel"]', HTMLElement);
+const numberSwatches = requiredElement('[data-part="game-number-swatches"]', HTMLElement);
+const freeSwatches = requiredElement('[data-part="game-free-swatches"]', HTMLElement);
+const stage = requiredElement('[data-part="game-stage"]', HTMLElement);
+const sheet = requiredElement('[data-part="game-sheet"]', HTMLElement);
+const toolbar = requiredElement('[data-part="game-toolbar"]', HTMLElement);
+const fitButton = requiredElement('[data-part="game-zoom-fit"]', HTMLButtonElement);
+const zoomOutButton = requiredElement('[data-part="game-zoom-out"]', HTMLButtonElement);
 const fitted: Box = { height: 0, left: 0, top: 0, width: 0 };
 const pointers = new Map<number, Point>();
 const tapListeners: TapListener[] = [];
@@ -224,7 +224,6 @@ function moveGesture(event: PointerEvent): void {
     case GestureKind.STILL:
     case GestureKind.TAP:
       movePointer(event, gesture);
-      return;
   }
 }
 
@@ -250,12 +249,12 @@ function movePointer(event: PointerEvent, pointer: PointerGesture): void {
       view.left = pointer.view.left + deltaX;
       view.top = pointer.view.top + deltaY;
       applyView();
-      return;
+      break;
     case GestureKind.STILL:
-      return;
+      break;
     case GestureKind.TAP:
       leaveTap(event, pointer, Math.hypot(deltaX, deltaY));
-      return;
+      break;
   }
 }
 
@@ -317,7 +316,7 @@ stage.addEventListener(
   },
   { passive: false },
 );
-requiredElement<HTMLButtonElement>('[data-part="game-zoom-in"]').addEventListener('click', () => {
+requiredElement('[data-part="game-zoom-in"]', HTMLButtonElement).addEventListener('click', () => {
   glideSheet();
   zoomAround(BUTTON_ZOOM_FACTOR_NUMBER, sheetCenter());
 });

@@ -7,9 +7,10 @@ import { copy } from '#source/copy';
 import { PaintMode } from '#source/paint-progress';
 
 const TOAST_DURATION_IN_MILLISECONDS = 1600;
-const coach = requiredElement<HTMLElement>('[data-part="game-coach"]');
-const coachSwatchTemplate = requiredElement<HTMLTemplateElement>(
+const coach = requiredElement('[data-part="game-coach"]', HTMLElement);
+const coachSwatchTemplate = requiredElement(
   '[data-part="game-coach-swatch-template"]',
+  HTMLTemplateElement,
 );
 const mousePointerQuery = globalThis.matchMedia('(hover: hover) and (pointer: fine)');
 const timers: CoachTimers = { toast: null };
@@ -52,7 +53,6 @@ export function updateCoach(): void {
         copy.text.gameCoachFreeClick,
         copy.text.gameCoachFreeTouch,
       );
-      return;
   }
 }
 

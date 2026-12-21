@@ -13,13 +13,14 @@ const confettiColors = [
   'var(--paint-pink)',
 ] as const;
 const reducedMotionPreference = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
-const confettiTemplate = requiredElement<HTMLTemplateElement>(
+const confettiTemplate = requiredElement(
   '[data-part="game-confetti-template"]',
+  HTMLTemplateElement,
 );
-const painting = requiredElement<HTMLElement>('[data-part="game-painting"]');
-const rippleTemplate = requiredElement<HTMLTemplateElement>('[data-part="game-ripple-template"]');
-const sheet = requiredElement<HTMLElement>('[data-part="game-sheet"]');
-const stage = requiredElement<HTMLElement>('[data-part="game-stage"]');
+const painting = requiredElement('[data-part="game-painting"]', HTMLElement);
+const rippleTemplate = requiredElement('[data-part="game-ripple-template"]', HTMLTemplateElement);
+const sheet = requiredElement('[data-part="game-sheet"]', HTMLElement);
+const stage = requiredElement('[data-part="game-stage"]', HTMLElement);
 
 export function isMotionReduced(): boolean {
   return reducedMotionPreference.matches;

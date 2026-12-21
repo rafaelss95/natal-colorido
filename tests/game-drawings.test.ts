@@ -19,7 +19,7 @@ test('each drawing has a distinct nonempty path segment', () => {
 test('drawingLevelOf reads a level and leaves the other filters out', () => {
   expect(drawingLevelOf(DrawingLevel.SIMPLE)).toBe(DrawingLevel.SIMPLE);
   expect(drawingLevelOf(ALL_LEVELS_FILTER)).toBeNull();
-  expect(drawingLevelOf(undefined)).toBeNull();
+  expect(drawingLevelOf()).toBeNull();
 });
 
 test('otherDrawingLevel swaps the level', () => {

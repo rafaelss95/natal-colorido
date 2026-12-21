@@ -114,5 +114,5 @@ test('a drawing holds paint when either mode covers a numbered part', () => {
 
 test('paintModeOf reads a mode and falls back to painting by number', () => {
   expect(paintModeOf(PaintMode.FREE)).toBe(PaintMode.FREE);
-  expect(paintModeOf(undefined)).toBe(PaintMode.BY_NUMBER);
+  expect(paintModeOf()).toBe(PaintMode.BY_NUMBER);
 });

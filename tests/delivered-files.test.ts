@@ -10,9 +10,14 @@ import {
 import { writeTree } from '#tests/temporary-files';
 
 test('the digests are sorted by path', () => {
-  expect(deliveredDigestsText({ 'b.pdf': '2', 'a.pdf': '1' })).toBe(
-    '{\n  "a.pdf": "1",\n  "b.pdf": "2"\n}\n',
-  );
+  expect(
+    deliveredDigestsText(
+      Object.fromEntries([
+        ['b.pdf', '2'],
+        ['a.pdf', '1'],
+      ]),
+    ),
+  ).toBe('{\n  "a.pdf": "1",\n  "b.pdf": "2"\n}\n');
 });
 
 test('a book saves the digests of its files and keeps the others', () => {

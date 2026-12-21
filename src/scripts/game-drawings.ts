@@ -14,10 +14,10 @@ enum DrawingState {
   NEW = 'new',
 }
 
-const drawings = requiredElement<HTMLElement>('[data-part="game-drawings"]');
-const grid = requiredElement<HTMLElement>('[data-part="game-grid"]');
+const drawings = requiredElement('[data-part="game-drawings"]', HTMLElement);
+const grid = requiredElement('[data-part="game-grid"]', HTMLElement);
 const items = [...grid.querySelectorAll<HTMLElement>('[data-part="game-item"]')];
-const moreItem = requiredElement<HTMLElement>('[data-part="game-more"]');
+const moreItem = requiredElement('[data-part="game-more"]', HTMLElement);
 const filterButtons = [
   ...document.querySelectorAll<HTMLButtonElement>('[data-part="game-filter"]'),
 ];

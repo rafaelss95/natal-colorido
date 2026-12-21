@@ -1,11 +1,11 @@
 import { requiredElement } from '#scripts/elements';
 
-const header = requiredElement<HTMLElement>('header');
+const header = requiredElement('header', HTMLElement);
 const headerSizeObserver = new ResizeObserver(keepHeaderHeight);
 const laptopQuery = globalThis.matchMedia('(min-width: 48rem)');
-const menu = requiredElement<HTMLElement>('[data-part="mobile-menu"]');
-const menuBars = requiredElement<HTMLElement>('[data-part="menu-bars"]');
-const menuButton = requiredElement<HTMLButtonElement>('[data-part="menu-button"]');
+const menu = requiredElement('[data-part="mobile-menu"]', HTMLElement);
+const menuBars = requiredElement('[data-part="menu-bars"]', HTMLElement);
+const menuButton = requiredElement('[data-part="menu-button"]', HTMLButtonElement);
 
 function closeMenu(): void {
   if (menu.matches(':popover-open')) {

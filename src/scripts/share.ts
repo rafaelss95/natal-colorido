@@ -2,9 +2,9 @@ import { requiredElement, setText } from '#scripts/elements';
 
 const COPIED_DURATION_IN_MILLISECONDS = 2000;
 const TOOLTIP_FADE_IN_MILLISECONDS = 200;
-const share = requiredElement<HTMLElement>('[data-part="share"]');
-const copyButton = requiredElement<HTMLButtonElement>('[data-part="share-copy"]');
-const announcement = requiredElement<HTMLElement>('[data-part="share-announcement"]');
+const share = requiredElement('[data-part="share"]', HTMLElement);
+const copyButton = requiredElement('[data-part="share-copy"]', HTMLButtonElement);
+const announcement = requiredElement('[data-part="share-announcement"]', HTMLElement);
 const shareUrl = share.dataset.shareUrl ?? globalThis.location.origin;
 let copyCount = 0;
 function restoreTooltip(): void {

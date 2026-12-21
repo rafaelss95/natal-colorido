@@ -104,7 +104,7 @@ async function framedPage(input: Buffer | string): Promise<Sharp> {
       { fit: 'inside' },
     )
     .toBuffer();
-  const { height = 0, width = 0 } = await sharp(fitted).metadata();
+  const { height, width } = await sharp(fitted).metadata();
   const horizontal = galleryFrame.width - width;
   const vertical = galleryFrame.height - height;
   const left = Math.floor(horizontal / CENTER_DIVISOR);

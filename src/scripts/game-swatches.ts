@@ -7,13 +7,13 @@ import { gameColorNameLabel } from '#source/copy';
 import { PaintMode } from '#source/paint-progress';
 
 const SWATCH_ENTRANCE_IN_MILLISECONDS = 900;
-const freeSwatches = requiredElement<HTMLElement>('[data-part="game-free-swatches"]');
+const freeSwatches = requiredElement('[data-part="game-free-swatches"]', HTMLElement);
 export const freeSwatchButtons = [
   ...freeSwatches.querySelectorAll<HTMLButtonElement>('[data-part="game-free-swatch"]'),
 ];
-export const numberSwatches = requiredElement<HTMLElement>('[data-part="game-number-swatches"]');
-const peekButton = requiredElement<HTMLButtonElement>('[data-part="game-peek-button"]');
-const swatchTemplate = requiredElement<HTMLTemplateElement>('[data-part="game-swatch-template"]');
+export const numberSwatches = requiredElement('[data-part="game-number-swatches"]', HTMLElement);
+const peekButton = requiredElement('[data-part="game-peek-button"]', HTMLButtonElement);
+const swatchTemplate = requiredElement('[data-part="game-swatch-template"]', HTMLTemplateElement);
 
 export function enterSwatches(): void {
   numberSwatches.toggleAttribute('data-entering', true);

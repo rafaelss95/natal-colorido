@@ -4,9 +4,9 @@ import { closePainting, openDrawing, showLoadError } from '#scripts/game-paintin
 import '#scripts/game-swatch-tooltip';
 import { GAME_PATH, drawingRoutes } from '#source/game-drawings';
 
-const logoLink = requiredElement<HTMLAnchorElement>('[data-part="logo"]');
-const grid = requiredElement<HTMLElement>('[data-part="game-grid"]');
-const shell = requiredElement<HTMLElement>('[data-part="game-shell"]');
+const logoLink = requiredElement('[data-part="logo"]', HTMLAnchorElement);
+const grid = requiredElement('[data-part="game-grid"]', HTMLElement);
+const shell = requiredElement('[data-part="game-shell"]', HTMLElement);
 const { history, location } = globalThis;
 
 function returnToList(): void {
@@ -70,7 +70,10 @@ logoLink.addEventListener('click', (event) => {
   }
   scrollDrawingsToTop();
 });
-requiredElement('[data-part="game-back"]').addEventListener('click', returnToList);
-requiredElement('[data-part="game-done-next"]').addEventListener('click', returnToList);
+requiredElement('[data-part="game-back"]', HTMLElement).addEventListener('click', returnToList);
+requiredElement('[data-part="game-done-next"]', HTMLElement).addEventListener(
+  'click',
+  returnToList,
+);
 globalThis.addEventListener('popstate', updateRoute);
 await route();
