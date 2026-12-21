@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import type { DrawingData } from '#source/drawing-data';
 import { shownColorNumbers } from '#source/drawing-data';
+import { MissingGameFilesError } from '#source/errors/missing-game-files-error';
 
 const drawingData = import.meta.glob<DrawingData>('/src/assets/game/*/data.ts', {
   eager: true,
@@ -28,7 +29,7 @@ export function gameFiles(id: string): GameFiles {
   const map = mapUrls[`${folder}map.png`];
   const thumb = thumbImages[`${folder}thumb.webp`];
   if (data == null || ink == null || map == null || thumb == null) {
-    throw new Error(`Missing game files for ${id}`);
+    throw new MissingGameFilesError(id);
   }
   return { colorCount: shownColorNumbers(data.palette, data.regions).size, ink, map, thumb };
 }

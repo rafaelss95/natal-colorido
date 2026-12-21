@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
+import { MissingPartError } from '#tests/browser/missing-part-error';
 
 const HALF_RATIO = 0.5;
 const OFFER_PHASE_TIME = '2026-12-14T12:00:00-03:00';
@@ -26,7 +27,7 @@ for (const { height, width } of screens) {
     const priceBox = await card.locator('[data-part="price"]').boundingBox();
     const sealBox = await seal.boundingBox();
     if (cardBox == null || priceBox == null || sealBox == null) {
-      throw new Error('Missing the price card');
+      throw new MissingPartError('price card');
     }
     expect(sealBox.x + sealBox.width * HALF_RATIO).toBeLessThan(cardBox.x + cardBox.width);
     expect(sealBox.y + sealBox.height * HALF_RATIO).toBeGreaterThan(cardBox.y);

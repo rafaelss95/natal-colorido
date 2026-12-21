@@ -1,6 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
+import { MissingPartError } from '#tests/browser/missing-part-error';
 import { pixelPreviewAddress } from '#tests/browser/pixel-preview';
 
 const DEFAULT_TEXT_IN_PERCENT = 100;
@@ -62,7 +63,7 @@ test.beforeEach(async ({ page }) => {
 async function heightOf(notice: Locator): Promise<number> {
   const box = await notice.boundingBox();
   if (box == null) {
-    throw new Error('Missing the cookie notice');
+    throw new MissingPartError('cookie notice');
   }
   return box.height;
 }
@@ -112,7 +113,7 @@ test('a tap on the top of the buy bar never opens the link of the cookie notice'
   await page.waitForFunction(() => document.fonts.status === 'loaded');
   const [linkBox, barBox] = await Promise.all([link.boundingBox(), bar.boundingBox()]);
   if (linkBox == null || barBox == null) {
-    throw new Error('Missing the link of the notice or the buy bar');
+    throw new MissingPartError('link in the notice or buy bar');
   }
   const isOnBuyBar = await page.evaluate(
     ([left = 0, top = 0]) => {
@@ -136,7 +137,7 @@ test('the focus ring of the link stays inside the cookie notice', async ({ page 
     notice.boundingBox(),
   ]);
   if (linkBox == null || noticeBox == null) {
-    throw new Error('Missing the cookie notice or its link');
+    throw new MissingPartError('cookie notice with its link');
   }
   const linkBottom = linkBox.y + linkBox.height + FOCUS_RING_IN_PIXELS;
   expect(linkBottom).toBeLessThanOrEqual(noticeBox.y + noticeBox.height);
@@ -181,7 +182,7 @@ async function expectButtonsToFit(page: Page, situation: string): Promise<void> 
   const notice = page.locator('[data-part="cookie-banner"]');
   const noticeBox = await notice.boundingBox();
   if (noticeBox == null) {
-    throw new Error('Missing the cookie notice');
+    throw new MissingPartError('cookie notice');
   }
   const widths: number[] = [];
   for (const name of phoneLabelNames) {
@@ -189,7 +190,7 @@ async function expectButtonsToFit(page: Page, situation: string): Promise<void> 
     await expect(button, situation).toBeInViewport({ ratio: 1 });
     const box = await button.boundingBox();
     if (box == null) {
-      throw new Error(`Missing ${name}`);
+      throw new MissingPartError(name);
     }
     expect(box.x, situation).toBeGreaterThanOrEqual(noticeBox.x - WIDTH_TOLERANCE_IN_PIXELS);
     expect(box.x + box.width, situation).toBeLessThanOrEqual(

@@ -1,13 +1,7 @@
 import type { SpriteName } from '#drawing/sprites/sprite';
 import { scriptArguments } from '#drawing/kit/command-line';
 import { buildSprite, spriteNames } from '#drawing/sprites/sprite-store';
-
-class UnknownSpriteError extends Error {
-  constructor(name: string) {
-    super(`There is no sprite named ${name}.`);
-    this.name = 'UnknownSpriteError';
-  }
-}
+import { UnknownSpriteError } from '#source/errors/unknown-sprite-error';
 
 const spritesByName: ReadonlyMap<string, SpriteName> = new Map(
   spriteNames.map((sprite) => [sprite, sprite]),

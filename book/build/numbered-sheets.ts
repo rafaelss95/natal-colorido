@@ -11,6 +11,8 @@ import { ageRangesInYears } from '#source/age-ranges';
 import { colorNameText } from '#source/color-name';
 import { bookCopy, minimumAgeNote, numberedBookLead, numberedBookStepOrder } from '#source/copy';
 import { shownColorNumbers } from '#source/drawing-data';
+import { MissingAnalysisError } from '#source/errors/missing-analysis-error';
+import { MissingDrawingError } from '#source/errors/missing-drawing-error';
 import { gameDrawings } from '#source/game-drawings';
 import { PrintedSource } from '#source/printed-link';
 
@@ -96,7 +98,7 @@ export function numberedSampleSheet(
   const [drawing] = gameDrawings;
   const [analysis] = analyses;
   if (drawing == null) {
-    throw new Error('Missing the first drawing');
+    throw new MissingDrawingError('number 1');
   }
   return numberedSheet(assets, drawing, analysis, null);
 }
@@ -108,7 +110,7 @@ function numberedSheet(
   number: number | null,
 ): string {
   if (analysis == null) {
-    throw new Error(`Missing analysis for ${id}`);
+    throw new MissingAnalysisError(id);
   }
   return `<section class="sheet page numbered-page"><div class="legend">${legendHtml(analysis)}</div><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"><svg class="numbers-overlay" viewBox="${DRAWING_VIEW_BOX}" xmlns="http://www.w3.org/2000/svg">${labelsSvg(analysis)}</svg></div>${pageFooterHtml({ level, number, title })}${number == null ? '' : siteLineHtml(PrintedSource.BOOK)}</section>`;
 }

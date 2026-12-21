@@ -1,6 +1,7 @@
 import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
+import { MissingPartError } from '#tests/browser/missing-part-error';
 
 const RISE_IN_PIXELS = 2;
 const SINK_IN_PIXELS = 3;
@@ -23,7 +24,7 @@ async function expectTop(control: Locator, top: number): Promise<void> {
 async function topOf(control: Locator): Promise<number> {
   const box = await control.boundingBox();
   if (box == null) {
-    throw new Error('Missing the control');
+    throw new MissingPartError('control');
   }
   return box.y;
 }

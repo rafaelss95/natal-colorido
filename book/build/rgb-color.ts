@@ -1,4 +1,5 @@
 import { roundHalfToEven } from '#build/python-number';
+import { HexColorError } from '#source/errors/hex-color-error';
 
 const HEX_PAIR_LENGTH = 2;
 const HEX_RADIX = 16;
@@ -14,7 +15,7 @@ export function formatHexColor({ blue, green, red }: RgbColor): string {
 export function parseHexColor(text: string): RgbColor {
   const groups = HEX_COLOR_PATTERN.exec(text)?.groups;
   if (groups == null) {
-    throw new Error(`${text} is not a hex color`);
+    throw new HexColorError(text);
   }
   const { blue = '', green = '', red = '' } = groups;
   return {

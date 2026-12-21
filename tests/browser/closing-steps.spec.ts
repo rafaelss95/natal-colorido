@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
+import { MissingPartError } from '#tests/browser/missing-part-error';
 
 const phoneScreens = [
   { height: 640, width: 360 },
@@ -18,7 +19,7 @@ for (const { height, width } of phoneScreens) {
     const card = await page.locator('[data-part="final-card"]').boundingBox();
     const box = await steps.boundingBox();
     if (card == null || box == null) {
-      throw new Error('Missing the closing card');
+      throw new MissingPartError('closing card');
     }
     const roomBefore = box.x - card.x;
     const roomAfter = card.x + card.width - (box.x + box.width);

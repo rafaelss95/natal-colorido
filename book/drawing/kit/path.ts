@@ -1,4 +1,5 @@
 import { formatFixed } from '#drawing/kit/number-format';
+import { EmptyScallopsError } from '#source/errors/empty-scallops-error';
 
 const HALVING_DIVISOR = 2;
 const HALF_TURN_IN_DEGREES = 180;
@@ -164,13 +165,6 @@ function roundHalfEven(value: number): number {
     return Math.round(value);
   }
   return lower % HALVING_DIVISOR === 0 ? lower : lower + 1;
-}
-
-export class EmptyScallopsError extends Error {
-  constructor() {
-    super('Scallops need at least one point to follow.');
-    this.name = 'EmptyScallopsError';
-  }
 }
 
 export type EllipsePointsOptions = {

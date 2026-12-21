@@ -6,6 +6,7 @@ import { pageSpriteSources } from '#drawing/sprites/page-sprite-sources';
 import { buildPageSprite } from '#drawing/sprites/page-sprites';
 import { sheetPoses } from '#drawing/sprites/sheet-poses';
 import { buildSheetSprite } from '#drawing/sprites/sheet-sprites';
+import { BrokenSpriteError } from '#source/errors/broken-sprite-error';
 import { jsonValue, numberAt, textAt } from '#source/json-values';
 
 const SHEET_FOLDER = 'sheet';
@@ -62,18 +63,11 @@ function createSprite(name: SpriteName): Promise<Sprite> {
   }
   const pose = sheetPoses.find((candidate) => candidate.name === name);
   if (pose == null) {
-    throw new RangeError(`No source for the sprite ${name}`);
+    throw new RangeError(`The sprite ${name} has no source.`);
   }
   return buildSheetSprite(join(bookPaths.originals, SHEET_FOLDER), pose);
 }
 
 function spriteFile(folder: string, name: SpriteName): string {
   return join(folder, `${name}.json`);
-}
-
-export class BrokenSpriteError extends Error {
-  constructor(name: string) {
-    super(`The saved sprite ${name} is missing its bounds or its drawings.`);
-    this.name = 'BrokenSpriteError';
-  }
 }

@@ -7,6 +7,7 @@ import { slug } from '#source/slug';
 import { screenAccessibilityViolations } from '#tests/browser/accessibility-steps';
 import { ColorScheme } from '#tests/browser/color-scheme';
 import { labelCenters, paintNextPart, paintWholeDrawing } from '#tests/browser/game-steps';
+import { MissingPartError } from '#tests/browser/missing-part-error';
 import { securityViolations } from '#tests/browser/security-steps';
 
 const housePath = GAME_PATH + slug(copy.text.drawingGingerbreadHouse);
@@ -301,7 +302,7 @@ test('the finished picture shows the last painted part in its color', async ({ p
   const doneDialog = page.getByRole('dialog', { name: copy.text.gameDoneTitle });
   await expect(doneDialog).toBeVisible();
   if (last == null) {
-    throw new Error('Expected a painted part');
+    throw new MissingPartError('painted part');
   }
   const { actual, expected } = await readFinishedColors(page, last);
   expect(actual).toEqual(expected);
@@ -318,8 +319,8 @@ test('a finished drawing reopens with the last color selected', async ({ page })
   await expect(swatches.first()).toHaveAttribute('aria-pressed', 'false');
 });
 
-function readFinishedColors(page: Page, part: PaintedLabel): Promise<FinishedColors> {
-  return page.evaluate((pagePart) => {
+async function readFinishedColors(page: Page, part: PaintedLabel): Promise<FinishedColors> {
+  const colors = await page.evaluate((pagePart) => {
     const CENTER_DIVISOR = 2;
     const done = document.querySelector<HTMLCanvasElement>('[data-part="game-done-image"]');
     const paint = document.querySelector<HTMLCanvasElement>('[data-part="game-paint"]');
@@ -336,7 +337,7 @@ function readFinishedColors(page: Page, part: PaintedLabel): Promise<FinishedCol
     const dot = swatch?.querySelector<HTMLElement>('.game-palette-swatch-dot');
     const context = done?.getContext('2d');
     if (done == null || paint == null || dot == null || context == null) {
-      throw new Error('Missing finished picture data');
+      return null;
     }
     const scale = Math.min(done.width / paint.width, done.height / paint.height);
     const left = (done.width - paint.width * scale) / CENTER_DIVISOR;
@@ -351,6 +352,10 @@ function readFinishedColors(page: Page, part: PaintedLabel): Promise<FinishedCol
       expected: { blue: expectedBlue, green: expectedGreen, red: expectedRed },
     };
   }, part);
+  if (colors == null) {
+    throw new MissingPartError('finished picture with its palette');
+  }
+  return colors;
 }
 
 type ColorChannels = { blue: number; green: number; red: number };

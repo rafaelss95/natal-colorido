@@ -20,6 +20,7 @@ import {
   coverLead,
 } from '#source/copy';
 import { coverPages, ebook, OFFER_DRAWING } from '#source/ebook';
+import { MissingDrawingError } from '#source/errors/missing-drawing-error';
 import { DrawingLevel, GAME_PATH, gameDrawings, NUMBERED_BOOK_PATH } from '#source/game-drawings';
 import { paperWeightsInGrams } from '#source/paper-weights';
 import { PrintedSource } from '#source/printed-link';
@@ -87,7 +88,7 @@ export function coloringSheets(assets: BookAssets): string {
 export function offerDrawingSheet(assets: BookAssets): string {
   const drawing = gameDrawings.find(({ id }) => id === OFFER_DRAWING);
   if (drawing == null) {
-    throw new Error(`Missing offer drawing ${OFFER_DRAWING}`);
+    throw new MissingDrawingError(OFFER_DRAWING);
   }
   return coloringSheet(assets, drawing, null);
 }

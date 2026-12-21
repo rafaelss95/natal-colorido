@@ -4,6 +4,7 @@ import { DECEMBER_MONTH_NUMBER } from '#source/christmas-clock';
 import { CookieChoice, COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-consent';
 import { copy, priceDeadline } from '#source/copy';
 import { OFFER_LAST_DAY_NUMBER } from '#source/offer-calendar';
+import { MissingPartError } from '#tests/browser/missing-part-error';
 
 const CLEAR_MISS_IN_PIXELS = 4;
 const EDGE_TOLERANCE_IN_PIXELS = 1;
@@ -186,7 +187,7 @@ test('a hero buy button that misses the first screen by less than a pixel keeps 
     notice.boundingBox(),
   ]);
   if (buttonBox == null || noticeBox == null) {
-    throw new Error('Missing the hero buy button or the cookie notice');
+    throw new MissingPartError('buy button in the hero or cookie notice');
   }
   const spareInPixels = Math.ceil(noticeBox.y - buttonBox.y - buttonBox.height);
   const edgeHeight = TALL_PHONE_HEIGHT_IN_PIXELS - spareInPixels;

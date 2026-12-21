@@ -17,7 +17,7 @@ const ROOT_WIDTH_PATTERN = /<svg[^>]*?\swidth="(?<width>[\d.]+)"/u;
 const versionSuffixes = ['', '-color'] as const;
 const [referenceFolder, ...requestedNames] = scriptArguments();
 if (referenceFolder == null) {
-  throw new RangeError('Pass the folder with the reference SVG files');
+  throw new RangeError('Pass the folder with the reference SVG files.');
 }
 const names = requestedNames.length === 0 ? bookPages.map(({ name }) => name) : requestedNames;
 for (const name of names) {

@@ -1,5 +1,6 @@
 import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import { MissingPartError } from '#tests/browser/missing-part-error';
 
 const LARGE_DESKTOP_WIDTH_IN_PIXELS = 1440;
 const NARROW_DESKTOP_WIDTH_IN_PIXELS = 1280;
@@ -65,7 +66,7 @@ function textExtent(label: Locator): Promise<TextExtent> {
 async function verticalEdges(locator: Locator): Promise<VerticalEdges> {
   const box = await locator.boundingBox();
   if (box == null) {
-    throw new Error('the element has no box');
+    throw new MissingPartError('box for the element');
   }
   return { bottom: box.y + box.height, top: box.y };
 }

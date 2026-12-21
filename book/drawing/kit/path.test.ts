@@ -5,7 +5,6 @@ import {
   degreesToRadians,
   ellipse,
   ellipsePoints,
-  EmptyScallopsError,
   fixed,
   lens,
   pointedStar,
@@ -16,6 +15,7 @@ import {
   scallopsAlong,
   star,
 } from '#drawing/kit/path';
+import { EmptyScallopsError } from '#source/errors/empty-scallops-error';
 
 const HALF_TURN_IN_DEGREES = 180;
 const CORNER_SHARE = 0.2;

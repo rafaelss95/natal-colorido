@@ -6,6 +6,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { drawingData } from '#assets/game/teddy/data';
 import { shownColorNumbers } from '#source/drawing-data';
+import { HiddenDrawingError } from '#source/errors/hidden-drawing-error';
+import { RestlessPageError } from '#source/errors/restless-page-error';
+import { StuckPressError } from '#source/errors/stuck-press-error';
 import { GAME_PATH } from '#source/game-drawings';
 import { startPreviewServer } from '#source/preview-server';
 import { reportProblems } from '#source/problem-report';
@@ -79,9 +82,7 @@ async function stableScreenshot(page: Page): Promise<Buffer> {
     }
     previous = next;
   }
-  throw new Error(
-    `The page kept changing over ${String(MAXIMUM_CAPTURE_ATTEMPT_COUNT)} screenshots`,
-  );
+  throw new RestlessPageError(MAXIMUM_CAPTURE_ATTEMPT_COUNT);
 }
 
 async function settleAnimations(page: Page): Promise<void> {
@@ -154,7 +155,7 @@ async function paintDrawing(recording: Recording): Promise<void> {
   const { page } = recording;
   const bounds = await page.locator('[data-part="game-paint"]').boundingBox();
   if (bounds == null) {
-    throw new Error('the drawing is not on screen');
+    throw new HiddenDrawingError();
   }
   for (const number of shownColorNumbers(drawingData.palette, drawingData.regions).keys()) {
     await page
@@ -264,9 +265,7 @@ async function waitForRelease(page: Page): Promise<void> {
       setTimeout(resolve, RELEASE_POLL_IN_MILLISECONDS);
     });
   }
-  throw new Error(
-    `a tapped element stayed pressed over ${String(MAXIMUM_RELEASE_POLL_COUNT)} checks`,
-  );
+  throw new StuckPressError(MAXIMUM_RELEASE_POLL_COUNT);
 }
 
 const server = await startPreviewServer(PREVIEW_PORT_NUMBER);

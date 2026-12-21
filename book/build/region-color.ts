@@ -1,4 +1,5 @@
 import type { RgbColor } from '#build/rgb-color';
+import { EmptyRegionError } from '#source/errors/empty-region-error';
 
 const BLUE_CHANNEL_INDEX = 2;
 const GREEN_KEY_WEIGHT = 100;
@@ -35,7 +36,7 @@ export function dominantColor(samples: ReadonlyArray<number>, image: Uint8Array)
     top = bucket;
   }
   if (top == null) {
-    throw new Error('A region has no pixels to sample');
+    throw new EmptyRegionError();
   }
   return {
     blue: top.blueSum / top.count,
