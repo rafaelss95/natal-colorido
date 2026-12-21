@@ -1,4 +1,5 @@
 import { requiredElement } from '#scripts/elements';
+import { finishes } from '#scripts/promise-outcome';
 
 const offerSlides = [...document.querySelectorAll<HTMLElement>('[data-part="offer-slide"]')];
 const offerThumbs = [...document.querySelectorAll<HTMLButtonElement>('[data-part="offer-thumb"]')];
@@ -53,7 +54,7 @@ const stageObserver = new IntersectionObserver(
     }
     stageObserver.unobserve(offerStage);
     for (const offerSlide of offerSlides) {
-      prepareSlide(offerSlide).catch(() => null);
+      void finishes(prepareSlide(offerSlide));
     }
   },
   { root: scroller, rootMargin: '0px 0px 50% 0px' },
@@ -62,6 +63,6 @@ const stageObserver = new IntersectionObserver(
 stageObserver.observe(offerStage);
 for (const [position, thumb] of offerThumbs.entries()) {
   thumb.addEventListener('click', () => {
-    showOfferSlide(position).catch(() => null);
+    void finishes(showOfferSlide(position));
   });
 }

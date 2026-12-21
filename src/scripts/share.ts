@@ -1,4 +1,5 @@
 import { requiredElement } from '#scripts/elements';
+import { finishes } from '#scripts/promise-outcome';
 
 const COPIED_DURATION_IN_MILLISECONDS = 2000;
 const TOOLTIP_FADE_IN_MILLISECONDS = 200;
@@ -60,13 +61,10 @@ for (const element of document.querySelectorAll<HTMLElement>('[data-tooltip]')) 
 copyButton.addEventListener('blur', restoreTooltip);
 copyButton.addEventListener('pointerleave', restoreTooltip);
 copyButton.addEventListener('click', () => {
-  const copiedText = copyButton.dataset.tooltipFeedback ?? '';
-  navigator.clipboard.writeText(shareUrl).then(
-    () => {
-      showCopied(copiedText);
-    },
-    () => {
-      showCopied(shareUrl);
-    },
-  );
+  void copyShareUrl();
 });
+
+async function copyShareUrl(): Promise<void> {
+  const isCopied = await finishes(navigator.clipboard.writeText(shareUrl));
+  showCopied(isCopied ? (copyButton.dataset.tooltipFeedback ?? '') : shareUrl);
+}

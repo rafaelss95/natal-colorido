@@ -1,3 +1,4 @@
+import { finishes } from '#scripts/promise-outcome';
 import { textAt } from '#source/json-values';
 
 async function registerClick(): Promise<void> {
@@ -35,5 +36,5 @@ async function registerClick(): Promise<void> {
 }
 
 export function trackClick(): void {
-  void registerClick().catch(() => null);
+  void finishes(registerClick());
 }

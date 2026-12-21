@@ -2,6 +2,7 @@ import { requiredElement } from '#scripts/elements';
 import { hideDrawings, scrollDrawingsToTop, showDrawings } from '#scripts/game-drawings';
 import { closePainting, openDrawing, showLoadError } from '#scripts/game-painting';
 import '#scripts/game-swatch-tooltip';
+import { finishes } from '#scripts/promise-outcome';
 import { GAME_PATH, drawingRoutes } from '#source/game-drawings';
 
 const logoLink = requiredElement('[data-part="logo"]', HTMLAnchorElement);
@@ -48,7 +49,7 @@ async function route(): Promise<void> {
 }
 
 function updateRoute(): void {
-  route().catch(() => null);
+  void finishes(route());
 }
 
 grid.addEventListener('click', (event) => {
