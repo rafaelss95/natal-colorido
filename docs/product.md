@@ -88,7 +88,7 @@ The case against the screen is against the endless video, never against the phon
 - Motion stops when the device asks for reduced motion
 - Zero axe violations in both themes
 - Lighthouse scores 100 for accessibility, best practices, and SEO, and performance stays at 90 or more in CI
-- The first load stays under 28 requests and 550 KB, all from the site itself
+- The first load stays under 28 requests and 500 KB, all from the site itself
 
 ## Game
 
