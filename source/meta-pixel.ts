@@ -8,6 +8,7 @@ import { copy } from '#source/copy';
 import { PricePhase } from '#source/offer-calendar';
 import { prices } from '#source/prices';
 
+const PIXEL_ID_PATTERN = /^\d+$/u;
 const CENTS_PER_REAL_COUNT = 100;
 const META_PIXEL_ENABLED_VALUE = 'on';
 const PIXEL_LIBRARY_ADDRESS = 'https://connect.facebook.net/en_US/fbevents.js';
@@ -40,7 +41,7 @@ export function metaPixelEnvironmentFrom(
 }
 
 export function metaPixelIdentifier(value: string | null): string | null {
-  if (value == null || !/^\d+$/u.test(value)) {
+  if (value == null || !PIXEL_ID_PATTERN.test(value)) {
     return null;
   }
   return value;
