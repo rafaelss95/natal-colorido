@@ -5,6 +5,7 @@ import { formatFixed } from '#drawing/kit/number-format';
 import { renderBody } from '#drawing/kit/render';
 import { Version } from '#drawing/kit/version';
 
+const SPACE_PATTERN = /\s+/u;
 const PAGE_WIDTH_IN_PIXELS = 720;
 const PAGE_HEIGHT_IN_PIXELS = 900;
 const PLACEMENT_DIGIT_COUNT = 2;
@@ -69,7 +70,7 @@ function nestedOriginal(text: string): string {
   const viewBox = VIEW_BOX_PATTERN.exec(text)?.groups?.values ?? '';
   const [viewWidth = 1, viewHeight = 1] = viewBox
     .trim()
-    .split(/\s+/u)
+    .split(SPACE_PATTERN)
     .map(Number)
     .slice(VIEW_BOX_DIMENSIONS_START);
   const start = text.indexOf('>', text.indexOf('<svg')) + 1;

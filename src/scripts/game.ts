@@ -5,6 +5,7 @@ import '#scripts/game-swatch-tooltip';
 import { finishes } from '#scripts/promise-outcome';
 import { GAME_PATH, drawingRoutes } from '#source/game-drawings';
 
+const TRAILING_SLASH_PATTERN = /\/$/u;
 const logoLink = requiredElement('[data-part="logo"]', HTMLAnchorElement);
 const grid = requiredElement('[data-part="game-grid"]', HTMLElement);
 const shell = requiredElement('[data-part="game-shell"]', HTMLElement);
@@ -23,7 +24,7 @@ function showList(): void {
 
 async function route(): Promise<void> {
   const legacyId = location.hash.slice(1);
-  const path = location.pathname.replace(/\/$/u, '');
+  const path = location.pathname.replace(TRAILING_SLASH_PATTERN, '');
   const drawing =
     drawingRoutes.find(({ id }) => id === legacyId) ??
     drawingRoutes.find(({ slug }) => GAME_PATH + slug === path);

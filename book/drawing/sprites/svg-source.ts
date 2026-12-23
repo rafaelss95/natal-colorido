@@ -1,3 +1,4 @@
+const SPACE_PATTERN = /\s+/u;
 const inheritedAttributeNames = [
   'fill',
   'stroke',
@@ -23,7 +24,7 @@ export function inheritedGroup(source: SvgSource, inner: string): string {
 
 export function readSvgSource(text: string): SvgSource {
   const values = VIEW_BOX_PATTERN.exec(text)?.groups?.values ?? '';
-  const [left = 0, top = 0, width = 0, height = 0] = values.trim().split(/\s+/u).map(Number);
+  const [left = 0, top = 0, width = 0, height = 0] = values.trim().split(SPACE_PATTERN).map(Number);
   const openStart = text.indexOf(SVG_OPEN);
   const openTag = text.slice(openStart, text.indexOf('>', openStart) + 1);
   const inner = text.slice(text.indexOf(openTag) + openTag.length, text.lastIndexOf(SVG_CLOSE));

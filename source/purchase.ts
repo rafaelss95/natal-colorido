@@ -3,6 +3,8 @@ import { isRecord, jsonValue, numberAt, textAt, valueAt } from '#source/json-val
 import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
 
+const BYTE_PATTERN = /../gu;
+const SIGNATURE_PATTERN = /^[a-f0-9]{40}$/iu;
 const ORIGIN = productionUrl(siteAddress);
 const PRODUCT_ID = '88c4d930-f673-11f1-9e79-3786c508b002';
 const ADDRESS = 'https://bzr.openai.com/v1/events?pid=UwhvHNs7quitZA5JM36CUr';
@@ -44,7 +46,7 @@ async function saveClick(request: Request, environment: ReadyEnvironment): Promi
 }
 
 async function verify(body: ArrayBuffer, signature: string, token: string): Promise<boolean> {
-  if (!/^[a-f0-9]{40}$/iu.test(signature)) {
+  if (!SIGNATURE_PATTERN.test(signature)) {
     return false;
   }
   const key = await crypto.subtle.importKey(
@@ -54,7 +56,7 @@ async function verify(body: ArrayBuffer, signature: string, token: string): Prom
     false,
     ['verify'],
   );
-  const bytes = Uint8Array.from(signature.match(/../gu) ?? [], (pair) =>
+  const bytes = Uint8Array.from(signature.match(BYTE_PATTERN) ?? [], (pair) =>
     Number.parseInt(pair, HEXADECIMAL_BASE_NUMBER),
   );
   return crypto.subtle.verify('HMAC', key, bytes, body);

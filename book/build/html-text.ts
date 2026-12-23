@@ -1,3 +1,4 @@
+const HTML_CHARACTER_PATTERN = /["&'<>]/gu;
 const HTML_MARKER = '\u0000';
 const htmlEscapes = new Map<string, string>([
   ['"', '&quot;'],
@@ -12,7 +13,10 @@ export function copyHtml(text: (marker: string) => string, html: string): string
 }
 
 export function escapeHtml(text: string): string {
-  return text.replaceAll(/["&'<>]/gu, (character) => htmlEscapes.get(character) ?? character);
+  return text.replaceAll(
+    HTML_CHARACTER_PATTERN,
+    (character) => htmlEscapes.get(character) ?? character,
+  );
 }
 
 export function strongHtml(text: string): string {

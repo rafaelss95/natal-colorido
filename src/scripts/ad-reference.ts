@@ -1,6 +1,8 @@
 import { finishes } from '#scripts/promise-outcome';
 import { textAt } from '#source/json-values';
 
+const REFERENCE_PATTERN = /^[0-9a-f]{32}$/u;
+
 async function registerClick(): Promise<void> {
   const oppref = new URLSearchParams(globalThis.location.search).get('oppref');
   const shop = document.querySelector<HTMLElement>('[data-part="scroll-root"]');
@@ -22,7 +24,7 @@ async function registerClick(): Promise<void> {
   }
   const answer: unknown = await response.json();
   const sck = textAt(answer, ['sck']);
-  if (sck == null || !/^[0-9a-f]{32}$/u.test(sck)) {
+  if (sck == null || !REFERENCE_PATTERN.test(sck)) {
     return;
   }
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-part="buy-button"]')) {

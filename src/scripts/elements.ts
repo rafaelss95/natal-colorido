@@ -1,5 +1,7 @@
 import { MissingElementError } from '#source/errors/missing-element-error';
 
+const PIXEL_UNIT_PATTERN = /px$/u;
+
 export function requiredElement<T extends Element>(selector: string, kind: ElementKind<T>): T {
   const element = document.querySelector(selector);
   if (!(element instanceof kind)) {
@@ -13,7 +15,7 @@ export function isHidden(element: HTMLElement): boolean {
 }
 
 export function pixelNumber(text: string): number {
-  return Number(text.replace(/px$/u, ''));
+  return Number(text.replace(PIXEL_UNIT_PATTERN, ''));
 }
 
 export function pixels(value: number): string {
