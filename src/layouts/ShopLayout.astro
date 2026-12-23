@@ -6,7 +6,7 @@ import Header from '#components/Header.astro';
 import MobileBar from '#components/MobileBar.astro';
 import PageScrollIndicator from '#components/PageScrollIndicator.astro';
 import SkipLink from '#components/SkipLink.astro';
-import StoreNavigation from '#components/StoreNavigation.astro';
+import ShopNavigation from '#components/ShopNavigation.astro';
 import BaseLayout from '#layouts/BaseLayout.astro';
 import { CHECKOUT_URL } from '#source/checkout-link';
 import { CookieBannerVariant } from '#source/props/cookie-banner-variant';
@@ -25,19 +25,19 @@ import {
 import { pricePhaseOn } from '#source/offer-calendar';
 import { sessionReplay, sessionReplayOptions } from '#source/session-replay';
 import { shareImage } from '#source/share-image';
-import { StorePage } from '#source/props/store-page';
+import { ShopPage } from '#source/props/shop-page';
 import { siteAddress } from '#source/site-address';
 import { isProductionBuild, productionUrl } from '#source/site-url';
 import { productStructuredData } from '#source/structured-data';
 
-type Props = { description?: string; page: StorePage; title?: string };
+type Props = { description?: string; page: ShopPage; title?: string };
 
 const {
   description = copy.text.metaDescription,
   page,
   title = copy.text.pageTitle,
 } = Astro.props;
-const isHome = page === StorePage.HOME;
+const isHome = page === ShopPage.HOME;
 const isProduction = isProductionBuild(siteAddress);
 const metaPixelEnvironment = metaPixelEnvironmentFrom(process.env);
 const pixelIdentifier = isMetaPixelEnabled(metaPixelEnvironment.flag)
@@ -102,13 +102,13 @@ const productData = isHome
   <script is:inline set:html={inlineScripts.pricePhase} />
   <SkipLink />
   <Header logoHref="/">
-    <StoreNavigation />
+    <ShopNavigation />
   </Header>
   <div
-    class="page-scroller store-layout-scroller"
+    class="page-scroller shop-layout-scroller"
     data-checkout-origin={isHome ? new URL(CHECKOUT_URL).origin : null}
     data-part="scroll-root"
-    data-store-origin={isHome ? productionUrl(siteAddress) : null}
+    data-shop-origin={isHome ? productionUrl(siteAddress) : null}
   >
     <PageScrollIndicator />
     <main id="content" tabindex="-1">
@@ -136,14 +136,14 @@ const productData = isHome
   import '#scripts/reveal';
 </script>
 <style>
-  .store-layout-scroller {
-    container-name: store;
+  .shop-layout-scroller {
+    container-name: shop;
     container-type: size;
     scroll-behavior: smooth;
     scroll-padding-bottom: var(--mobile-bar-height, 0);
   }
 
-  .store-layout-scroller::after {
+  .shop-layout-scroller::after {
     content: '';
     display: block;
     height: var(--mobile-bar-height, 0);

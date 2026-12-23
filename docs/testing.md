@@ -8,7 +8,7 @@
 
 Vitest shuffles the order of files and tests on every run, so a test that leans on another one fails.
 
-[Lint exceptions](lint-exceptions.md) lists the rules the store turns off on top of the toolkit.
+[Lint exceptions](lint-exceptions.md) lists the rules the shop turns off on top of the toolkit.
 
 ## Browser tests
 
@@ -30,7 +30,7 @@ The tests click through the theme, the questions, the book, the color mode, the 
 - `accessibility.spec.ts` runs axe on both themes
 - `card-heights.spec.ts` checks at every width from phone to desktop that cards side by side line up. A card is any rounded surface of at least 140 by 100 pixels outside an `aria-hidden` element. A heading beside a card counts as the top of the column it opens
 - `contrast.spec.ts` checks on the phone, the tablet, and the desktop, in both themes, that the prices and the labels of the buy buttons stand out from the painted background, because axe does not judge text over a gradient. It scrolls until the fixed bar shows, so the old price and the deadline of the bar are measured too
-- `enlarged-text.spec.ts` checks that every text of the store, the privacy page, and the game stays in its box at 320, 360, and 390 wide, also with letters 30% larger. With letters twice as large the open menu and its backdrop follow the header as it grows, and the price still fits the screen
+- `enlarged-text.spec.ts` checks that every text of the shop, the privacy page, and the game stays in its box at 320, 360, and 390 wide, also with letters 30% larger. With letters twice as large the open menu and its backdrop follow the header as it grows, and the price still fits the screen
 - `family-fit.spec.ts` and `offer-fit.spec.ts` check that the family photo and the whole book offer fit each screen in `laptop-screens.ts`
 - `hero-pair.spec.ts` checks at 1024, 1280, and 1440 wide that the captions under the cover and the game stay on one line, inside the screen, and level with the hero buttons
 - `night-stars.spec.ts` checks from phone to desktop that no star of the dark hero touches its text or buttons
@@ -45,7 +45,7 @@ Other tests check that the price and the buy button show before scrolling and le
 
 A tap on WebKit stops the page from loading, the PostHog library included, so PostHog never starts on that page.
 
-To check that the click and the pageview PostHog sends next share one session, one visitor, and one device, the WebKit test uses a click that opens the checkout in a new tab and leaves the store loading. The Chromium projects check the same after a click on the same tab, holding the PostHog library until after the click.
+To check that the click and the pageview PostHog sends next share one session, one visitor, and one device, the WebKit test uses a click that opens the checkout in a new tab and leaves the shop loading. The Chromium projects check the same after a click on the same tab, holding the PostHog library until after the click.
 
 WebKit does not let a test read a beacon body. So `checkout-click-steps.ts` copies the text of each beacon body to the test through a page binding as the page sends it.
 
@@ -55,13 +55,13 @@ Every context sends the outside requests that no test answers to a closed port o
 
 Chromium and WebKit both let a `sendBeacon` sent on `pagehide`, such as the `$pageleave` of PostHog, slip past `route`. That is how test events once reached production PostHog.
 
-### Store pixel
+### Shop pixel
 
-The store pixel is tested on a production build. Playwright builds the site into `dist-pixel` with the Workers Builds branch set to `main`, the pixel switched on, and a test pixel id, and serves it beside the test build.
+The shop pixel is tested on a production build. Playwright builds the site into `dist-pixel` with the Workers Builds branch set to `main`, the pixel switched on, and a test pixel id, and serves it beside the test build.
 
 `pixel-production.spec.ts` keeps the order of the scripts in the built page. It answers the request for the Meta library with a mock that records each call and blocks every other outside request, so no event reaches Meta, PostHog, or Cloudflare. It covers these cases.
 
-- A first visit that reports the store while the notice is still open
+- A first visit that reports the shop while the notice is still open
 - A refusal that stops later events and blocks the next load
 - A reload
 - A returning visitor who accepted
@@ -80,7 +80,7 @@ The store pixel is tested on a production build. Playwright builds the site into
 
 ## Continuous integration
 
-The workflows in `.github/workflows` are copies of the templates of the toolkit, as [its README](https://github.com/rafaelss95/toolkit#automatic-merge) explains. The store sets these inputs on top of them.
+The workflows in `.github/workflows` are copies of the templates of the toolkit, as [its README](https://github.com/rafaelss95/toolkit#automatic-merge) explains. The shop sets these inputs on top of them.
 
 - `ci.yml` makes the generated files again, checks the site, runs the Playwright projects above, installs `ffmpeg` and `librsvg2-bin` for the book, and passes `GIT_CRYPT_KEY` so the run opens the encrypted files
 - `update-branch.yml` installs the same packages, so the update can make the book and the video again

@@ -11,7 +11,7 @@ const letterSizes = [
   { name: 'letters 30% larger', ratio: 1.3 },
 ] as const;
 const pages = [
-  { address: '/', name: 'store' },
+  { address: '/', name: 'shop' },
   { address: '/privacidade/', name: 'privacy page' },
   { address: GAME_PATH, name: 'game' },
 ] as const;

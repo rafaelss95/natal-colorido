@@ -1,6 +1,6 @@
 ---
 import LightString from '#components/LightString.astro';
-import StoreLayout from '#layouts/StoreLayout.astro';
+import ShopLayout from '#layouts/ShopLayout.astro';
 import Faq from '#sections/Faq.astro';
 import FinalCallToAction from '#sections/FinalCallToAction.astro';
 import ForWhom from '#sections/ForWhom.astro';
@@ -9,9 +9,9 @@ import Offer from '#sections/Offer.astro';
 import GamePreview from '#sections/GamePreview.astro';
 import Previews from '#sections/Previews.astro';
 import { EdgeSlope } from '#source/props/edge-slope';
-import { StorePage } from '#source/props/store-page';
+import { ShopPage } from '#source/props/shop-page';
 ---
-<StoreLayout page={StorePage.HOME}>
+<ShopLayout page={ShopPage.HOME}>
   <LightString isFirst />
   <Hero />
   <Previews slope={EdgeSlope.DOWNHILL} />
@@ -20,4 +20,4 @@ import { StorePage } from '#source/props/store-page';
   <Offer slope={EdgeSlope.UPHILL} />
   <Faq slope={EdgeSlope.DOWNHILL} />
   <FinalCallToAction slope={EdgeSlope.UPHILL} />
-</StoreLayout>
+</ShopLayout>

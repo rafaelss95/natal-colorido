@@ -4,7 +4,7 @@ import {
   heroBuyLink,
   iphoneContext,
   openInNewTabBeforePostHog,
-  openStore,
+  openShop,
   tapBeforePostHog,
   tapThroughToCheckout,
 } from '#tests/browser/checkout-click-steps';
@@ -36,7 +36,7 @@ test('in WebKit, a click that opens the checkout in a new tab before PostHog sta
 test('on an iPhone without consent, a tap opens the checkout and nothing reaches PostHog', async ({
   page,
 }) => {
-  const visit = await openStore(page, null);
+  const visit = await openShop(page, null);
   await heroBuyLink(page).tap();
   await page.waitForURL((url) => url.hostname === checkoutHost);
   expect(new URL(page.url()).searchParams.get('utm_campaign')).toBe('natal');

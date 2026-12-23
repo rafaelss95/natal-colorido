@@ -14,16 +14,16 @@ The site is an Astro app that builds static pages, served by Cloudflare Workers 
 - `src/middleware.ts` gives the scripts of each page a low priority at build time, so on a slow phone the pictures and the fonts of the first screen come before them
 - `src/pages` holds the routes, named in Portuguese
 - `src/scripts` holds the browser scripts
-- `src/sections` holds the sections of the store page. A part that only one section uses lives in a folder named after that section, such as `src/sections/hero`
+- `src/sections` holds the sections of the shop page. A part that only one section uses lives in a folder named after that section, such as `src/sections/hero`
 - `src/styles` holds the global styles
 - `tests` holds the Vitest tests, `tests/browser` holds the Playwright tests, and `tests/screenshots` holds the pictures that `toolkit screenshots` compares
 
 ## Layouts
 
-Both pages build on `BaseLayout.astro`, which holds the document head, the fonts, the theme script, the `.store` shell, and the scripts every page needs: the game shortcut, the press spring, the theme, and the tooltip backdrop.
+Both pages build on `BaseLayout.astro`, which holds the document head, the fonts, the theme script, the `.shop` shell, and the scripts every page needs: the game shortcut, the press spring, the theme, and the tooltip backdrop.
 
 - `GameLayout.astro` adds the game script and wraps the game screens in the main landmark. The game shows the shared footer at the end of the drawing list
-- `StoreLayout.astro` adds the navigation, the buy bar, the exit offer, and the scripts of the store page: lazy images, mobile menu, navigation, reveal, and session replay
+- `ShopLayout.astro` adds the navigation, the buy bar, the exit offer, and the scripts of the shop page: lazy images, mobile menu, navigation, reveal, and session replay
 
 ## Shared components
 
@@ -32,7 +32,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 - `CloseButton.astro` for the close button of a dialog, an `IconButton` with the close look
 - `DashedCardButton.astro` for the dashed card at the end of the drawing list that offers the drawings of the other level
 - `Dialog.astro` for the dialog shell
-- `DrawingCard.astro` for a drawing with its caption, on the store and in the game
+- `DrawingCard.astro` for a drawing with its caption, on the shop and in the game
 - `EbookCover.astro` for the cover drawn on the hero. The offer gallery shows the real cover, captured from the book with its other pages
 - `FooterLink.astro` for a link or a button in the footer, dashed for the links that only a build outside production shows
 - `HoverIcon.astro` for the icon beside a text in a list or a link, which tilts while its row is hovered. The parent sets its color in `--hover-icon-color`
@@ -43,7 +43,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 - `PreviewModeSwitch.astro` for the switch between line art and colored pages, above the drawings and in the zoom of each one. Every copy of it changes the same mode
 - `PrintedPhoto.astro` for a photo printed on white paper, with a slot for what is written under it
 - `SegmentedControl.astro` for a choice between modes, tabs, or filters
-- `Footer.astro` and `Header.astro` for the footer and the header of both pages, with `StoreNavigation.astro` for the store links, theme toggle, buy button and phone menu inside the header, and `MobileBar.astro` for the buy bar on phones
+- `Footer.astro` and `Header.astro` for the footer and the header of both pages, with `ShopNavigation.astro` for the shop links, theme toggle, buy button and phone menu inside the header, and `MobileBar.astro` for the buy bar on phones
 - `SkipLink.astro` for the link that jumps to the main content of both pages
 - `SwatchButton.astro` for a color of the game, painted from `--swatch-color`. Its variant picks the eraser, a color to paint freely, or a numbered color, which carries its number
 - `SpeechBubble.astro` for what a character says, with the tail that comes out of the mouth. The parent places the tail in `--speech-mouth-top`, `--speech-tail-height`, and `--speech-tail-length`

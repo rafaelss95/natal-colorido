@@ -26,10 +26,7 @@ for (const route of routes) {
   }
 }
 
-test('a choice in the game dismisses the banner in an open store tab', async ({
-  context,
-  page,
-}) => {
+test('a choice in the game dismisses the banner in an open shop tab', async ({ context, page }) => {
   await page.goto('/');
   const banner = page.getByRole('region', { name: copy.text.cookieBannerTitle });
   await expect(banner).toBeVisible();

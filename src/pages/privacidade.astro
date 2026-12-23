@@ -1,13 +1,13 @@
 ---
-import StoreLayout from '#layouts/StoreLayout.astro';
+import ShopLayout from '#layouts/ShopLayout.astro';
 import PrivacyPolicy from '#sections/PrivacyPolicy.astro';
 import { copy } from '#source/copy';
-import { StorePage } from '#source/props/store-page';
+import { ShopPage } from '#source/props/shop-page';
 ---
-<StoreLayout
+<ShopLayout
   description={copy.text.privacyDescription}
-  page={StorePage.PRIVACY}
+  page={ShopPage.PRIVACY}
   title={copy.text.privacyPageTitle}
 >
   <PrivacyPolicy />
-</StoreLayout>
+</ShopLayout>

@@ -5,7 +5,7 @@ const EDGE_TOLERANCE_IN_PIXELS = 1;
 
 test.skip(({ isMobile }) => isMobile, 'on phones the notice stays in the flow above the buy bar');
 
-test('the store cookie notice floats without shrinking the page', async ({ page }) => {
+test('the shop cookie notice floats without shrinking the page', async ({ page }) => {
   await page.goto('/');
   const notice = page.locator('[data-part="cookie-banner"]');
   await expect(notice).toBeVisible();

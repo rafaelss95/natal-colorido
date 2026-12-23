@@ -28,17 +28,17 @@ const visitTags = {
 
 test.use({ baseURL: pixelPreviewAddress });
 
-test('the production page loads the pixel in the head, before the store it reports on', async ({
+test('the production page loads the pixel in the head, before the shop it reports on', async ({
   request,
 }) => {
   const response = await request.get('/');
   const html = await response.text();
   const head = html.slice(0, html.indexOf('</head>'));
   expect(head.match(/fbevents\.js/gu)).toHaveLength(1);
-  expect(html.indexOf('fbevents.js')).toBeLessThan(html.indexOf('data-part="store"'));
+  expect(html.indexOf('fbevents.js')).toBeLessThan(html.indexOf('data-part="shop"'));
 });
 
-test('a first visit reports the store while the cookie notice is still open', async ({ page }) => {
+test('a first visit reports the shop while the cookie notice is still open', async ({ page }) => {
   const pixel = await recordPixel(page);
   await page.goto('/');
   await expect(page.locator('[data-part="cookie-banner"]')).toBeVisible();
@@ -47,7 +47,7 @@ test('a first visit reports the store while the cookie notice is still open', as
     .toEqual({ ...productDetails, content_name: expect.any(String), value: OFFER_VALUE });
   expect(pixel.libraryLoadCount).toBe(1);
   expect(callsNamed(pixel, 'PageView')).toHaveLength(1);
-  await expectStoreVisit(page, pixel);
+  await expectShopVisit(page, pixel);
   await page.locator('[data-part="cookie-accept"]').click();
   await expect(page.locator('[data-part="cookie-banner"]')).toBeHidden();
   expect(callsNamed(pixel, 'PageView')).toHaveLength(1);
@@ -104,7 +104,7 @@ test('a returning visitor with saved consent is reported on every load, once per
   const pixel = await recordPixel(page, savedChoice(CookieChoice.ACCEPTED));
   await page.goto('/');
   await expect.poll(() => callsNamed(pixel, 'ViewContent')).toHaveLength(1);
-  await expectStoreVisit(page, pixel);
+  await expectShopVisit(page, pixel);
   await page.reload();
   await expect.poll(() => callsNamed(pixel, 'ViewContent')).toHaveLength(LOAD_COUNT);
   expect(callsNamed(pixel, 'PageView')).toHaveLength(LOAD_COUNT);
@@ -114,7 +114,7 @@ test('a returning visitor with saved consent is reported on every load, once per
   await expect.poll(() => callsNamed(pixel, 'BuyButtonClick')).toHaveLength(clickCount + 1);
 });
 
-test('the store reports the regular price after the offer ends', async ({ page }) => {
+test('the shop reports the regular price after the offer ends', async ({ page }) => {
   const pixel = await recordPixel(page, { choice: CookieChoice.ACCEPTED, day: REGULAR_DAY });
   await page.goto('/');
   await expect
@@ -180,7 +180,7 @@ function eventCounts(pixel: PixelRecording): Record<string, number> {
   };
 }
 
-async function expectStoreVisit(page: Page, pixel: PixelRecording): Promise<void> {
+async function expectShopVisit(page: Page, pixel: PixelRecording): Promise<void> {
   await page.locator('[data-part="previews"]').scrollIntoViewIfNeeded();
   await expect.poll(() => callsNamed(pixel, 'ViewSamples')).toHaveLength(1);
   await page.locator('[data-part="previews"] [data-part="page-zoom"]').first().click();

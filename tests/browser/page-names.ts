@@ -1,7 +1,7 @@
 import { GAME_PATH } from '#source/game-drawings';
 
 const pageNames = new Map([
-  ['/', 'store'],
+  ['/', 'shop'],
   ['/privacidade/', 'privacy page'],
   [GAME_PATH, 'game'],
 ]);

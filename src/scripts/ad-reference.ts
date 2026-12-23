@@ -3,11 +3,11 @@ import { textAt } from '#source/json-values';
 
 async function registerClick(): Promise<void> {
   const oppref = new URLSearchParams(globalThis.location.search).get('oppref');
-  const store = document.querySelector<HTMLElement>('[data-part="scroll-root"]');
+  const shop = document.querySelector<HTMLElement>('[data-part="scroll-root"]');
   if (
     oppref == null ||
     oppref.length === 0 ||
-    globalThis.location.origin !== store?.dataset.storeOrigin
+    globalThis.location.origin !== shop?.dataset.shopOrigin
   ) {
     return;
   }
@@ -27,7 +27,7 @@ async function registerClick(): Promise<void> {
   }
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-part="buy-button"]')) {
     const target = new URL(link.href);
-    if (target.origin !== store.dataset.checkoutOrigin) {
+    if (target.origin !== shop.dataset.checkoutOrigin) {
       continue;
     }
     target.searchParams.set('sck', sck);

@@ -31,7 +31,7 @@ test('the saved campaign goes along when the page has none', () => {
   );
 });
 
-test('the code of the store is not read from the visit', () => {
+test('the code of the shop is not read from the visit', () => {
   expect(checkoutLink(EXAMPLE_CHECKOUT_URL, '?sck=visit', 'sck=saved')).toBe(
     'https://checkout.example/winter-book?src=site',
   );
@@ -54,6 +54,6 @@ test('an ad click id goes along so the ad platform can credit the sale', () => {
   );
 });
 
-test('the checkout link leads to the store checkout when no address is given', () => {
+test('the checkout link leads to the shop checkout when no address is given', () => {
   expect(checkoutLink()).toBe(checkoutLink(CHECKOUT_URL));
 });
