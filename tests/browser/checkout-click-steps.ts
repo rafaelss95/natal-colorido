@@ -39,11 +39,11 @@ export const SESSION_IDENTIFIER_PATTERN =
   /^[\da-f]{8}-[\da-f]{4}-7[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/u;
 const siteHosts = new Set<string>(['127.0.0.1', 'localhost']);
 
-export async function openStore(
+export async function openShop(
   page: Page,
   choice: CookieChoice | null,
   search = CAMPAIGN_SEARCH,
-): Promise<StoreVisit> {
+): Promise<ShopVisit> {
   const visit = await watchedVisit(page, CheckoutAnswer.PAGE);
   await page.addInitScript(
     ([key, value]) => {
@@ -69,10 +69,10 @@ function postHogStart(page: Page, choice: CookieChoice | null): Promise<Request>
   }
 }
 
-export async function openStoreBeforePostHog(
+export async function openShopBeforePostHog(
   page: Page,
   checkoutAnswer = CheckoutAnswer.PAGE,
-): Promise<StoreVisit> {
+): Promise<ShopVisit> {
   const visit = await watchedVisit(page, checkoutAnswer);
   await page.route(HELD_IMAGE_PATTERN, async (route) => {
     if (visit.isHoldingImages) {
@@ -86,12 +86,12 @@ export async function openStoreBeforePostHog(
   return visit;
 }
 
-export async function checkoutClickCount(visit: StoreVisit): Promise<number> {
+export async function checkoutClickCount(visit: ShopVisit): Promise<number> {
   const clicks = await checkoutClicks(visit);
   return clicks.length;
 }
 
-export function checkoutClicks(visit: StoreVisit): Promise<ReadonlyArray<EventProperties>> {
+export function checkoutClicks(visit: ShopVisit): Promise<ReadonlyArray<EventProperties>> {
   return eventsNamed(visit, CHECKOUT_CLICKED_EVENT_NAME);
 }
 
@@ -117,14 +117,14 @@ export async function clickWhilePostHogLoads(page: Page): Promise<EventPropertie
 }
 
 export async function openInNewTabBeforePostHog(page: Page): Promise<EventProperties> {
-  const visit = await openStoreBeforePostHog(page);
-  const storeAddress = page.url();
+  const visit = await openShopBeforePostHog(page);
+  const shopAddress = page.url();
   await Promise.all([
     page.context().waitForEvent('page'),
     heroBuyLink(page).click({ modifiers: ['ControlOrMeta'] }),
   ]);
   await expect.poll(() => checkoutClickCount(visit)).toBe(1);
-  expect(page.url()).toBe(storeAddress);
+  expect(page.url()).toBe(shopAddress);
   visit.isHoldingImages = false;
   await Promise.all(visit.heldImages.map((route) => route.fallback()));
   const properties = await expectSameVisitAsTheNextPageview(visit);
@@ -134,7 +134,7 @@ export async function openInNewTabBeforePostHog(page: Page): Promise<EventProper
 
 export async function clickThroughToCheckout(
   page: Page,
-  visit: StoreVisit,
+  visit: ShopVisit,
 ): Promise<EventProperties | undefined> {
   await heroBuyLink(page).click();
   await page.waitForURL((url) => url.hostname === checkoutHost);
@@ -144,7 +144,7 @@ export async function clickThroughToCheckout(
 }
 
 export async function tapThroughToCheckout(page: Page): Promise<Request | undefined> {
-  const visit = await openStoreBeforePostHog(page);
+  const visit = await openShopBeforePostHog(page);
   await heroBuyLink(page).tap();
   await page.waitForURL((url) => url.hostname === checkoutHost);
   await expect.poll(() => visit.postHogRequests.length).toBe(1);
@@ -153,7 +153,7 @@ export async function tapThroughToCheckout(page: Page): Promise<Request | undefi
 }
 
 export async function tapBeforePostHog(page: Page): Promise<EventProperties> {
-  const visit = await openStoreBeforePostHog(page, CheckoutAnswer.ON_RELEASE);
+  const visit = await openShopBeforePostHog(page, CheckoutAnswer.ON_RELEASE);
   const tap = heroBuyLink(page).tap();
   await expect.poll(() => checkoutClickCount(visit)).toBe(1);
   const [properties = {}] = await checkoutClicks(visit);
@@ -179,7 +179,7 @@ async function answerCheckout(route: Route): Promise<void> {
   await route.fulfill({ body: '<title>Checkout</title>', contentType: 'text/html' });
 }
 
-async function expectSameVisitAsTheNextPageview(visit: StoreVisit): Promise<EventProperties> {
+async function expectSameVisitAsTheNextPageview(visit: ShopVisit): Promise<EventProperties> {
   await expect.poll(() => pageviewCount(visit), { timeout: 15_000 }).toBe(1);
   const [click = {}] = await checkoutClicks(visit);
   const [pageview] = await eventsNamed(visit, PAGEVIEW_EVENT_NAME);
@@ -190,7 +190,7 @@ async function expectSameVisitAsTheNextPageview(visit: StoreVisit): Promise<Even
   return click;
 }
 
-async function pageviewCount(visit: StoreVisit): Promise<number> {
+async function pageviewCount(visit: ShopVisit): Promise<number> {
   const pageviews = await eventsNamed(visit, PAGEVIEW_EVENT_NAME);
   return pageviews.length;
 }
@@ -213,7 +213,7 @@ function bodyText(body: Buffer): Promise<string> | string {
 }
 
 async function eventsNamed(
-  visit: StoreVisit,
+  visit: ShopVisit,
   eventName: string,
 ): Promise<ReadonlyArray<EventProperties>> {
   const bodies = [
@@ -243,7 +243,7 @@ function isPostHogRequest(request: Request): boolean {
   return postHogHosts.has(new URL(request.url()).hostname);
 }
 
-async function recordBeacons(page: Page, visit: StoreVisit): Promise<void> {
+async function recordBeacons(page: Page, visit: ShopVisit): Promise<void> {
   await page.exposeBinding(BEACON_RECORDER_NAME, (_source, body: string) => {
     visit.beaconBodies.push(body);
   });
@@ -283,7 +283,7 @@ async function recordBeacons(page: Page, visit: StoreVisit): Promise<void> {
   }, BEACON_RECORDER_NAME);
 }
 
-async function routeOutside(context: BrowserContext, visit: StoreVisit): Promise<void> {
+async function routeOutside(context: BrowserContext, visit: ShopVisit): Promise<void> {
   await context.route(
     (url) => networkProtocols.has(url.protocol) && !siteHosts.has(url.hostname),
     async (route) => {
@@ -336,8 +336,8 @@ function isSentEvent(value: unknown): value is SentEvent {
   return typeof value === 'object' && value != null && 'event' in value && 'properties' in value;
 }
 
-async function watchedVisit(page: Page, checkoutAnswer: CheckoutAnswer): Promise<StoreVisit> {
-  const visit: StoreVisit = {
+async function watchedVisit(page: Page, checkoutAnswer: CheckoutAnswer): Promise<ShopVisit> {
+  const visit: ShopVisit = {
     beaconBodies: [],
     checkoutAnswer,
     heldCheckouts: [],
@@ -361,7 +361,7 @@ type SentBatch = { batch: ReadonlyArray<unknown> };
 
 type SentEvent = { event: string; properties: EventProperties; uuid?: string };
 
-export type StoreVisit = {
+export type ShopVisit = {
   beaconBodies: string[];
   checkoutAnswer: CheckoutAnswer;
   heldCheckouts: Route[];

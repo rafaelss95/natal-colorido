@@ -55,19 +55,19 @@ export function metaPixelScript(pixelIdentifier: string): string {
   const storageKey = JSON.stringify(COOKIE_CHOICE_STORAGE_KEY);
   const snippet = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',${libraryAddress});fbq(${startCommand},${identifier});fbq('track','PageView');`;
   return `(() => {
-${storeEventsScript()}
+${shopEventsScript()}
   let hasStarted = false;
   let isHalted = false;
   const start = () => {
     if (hasStarted || isHalted) return;
     hasStarted = true;
     ${snippet}
-    whenDocumentReady(trackStore);
+    whenDocumentReady(trackShop);
   };
   const halt = () => {
     if (isHalted) return;
     isHalted = true;
-    haltStore();
+    haltShop();
     if (typeof fbq !== 'function') return;
     if (Array.isArray(fbq.queue)) fbq.queue.length = 0;
     fbq('consent', 'revoke');
@@ -85,8 +85,8 @@ ${storeEventsScript()}
 })();`;
 }
 
-function storeEventsScript(): string {
-  return `${storeSignalScript({
+function shopEventsScript(): string {
+  return `${shopSignalScript({
     offerValue: String(prices.offerInCents / CENTS_PER_REAL_COUNT),
     other: JSON.stringify(OTHER_CHECKOUT_LOCATION),
     product: JSON.stringify(productDetails),
@@ -94,19 +94,19 @@ function storeEventsScript(): string {
     regularValue: String(prices.regularInCents / CENTS_PER_REAL_COUNT),
     seenMargin: JSON.stringify(SECTION_SEEN_MARGIN),
   })}
-${storeLifecycleScript()}`;
+${shopLifecycleScript()}`;
 }
 
-function storeLifecycleScript(): string {
-  return `  const trackStore = () => {
-    if (isHalted || storeElement() == null) return;
+function shopLifecycleScript(): string {
+  return `  const trackShop = () => {
+    if (isHalted || shopElement() == null) return;
     fbq('track', 'ViewContent', { ...product, value: value() });
     sendWhenSeen('[data-part="previews"]', 'ViewSamples');
     sendWhenSeen('[data-part="offer"]', 'ViewOffer');
-    clickListener = onStoreClick;
-    document.addEventListener('click', onStoreClick, { capture: true });
+    clickListener = onShopClick;
+    document.addEventListener('click', onShopClick, { capture: true });
   };
-  const haltStore = () => {
+  const haltShop = () => {
     for (const observer of observers) observer.disconnect();
     observers.length = 0;
     if (clickListener == null) return;
@@ -122,19 +122,19 @@ function storeLifecycleScript(): string {
   };`;
 }
 
-function storeSignalScript({
+function shopSignalScript({
   offerValue,
   other,
   product,
   regularPhase,
   regularValue,
   seenMargin,
-}: StoreSignalValues): string {
+}: ShopSignalValues): string {
   return `  const product = ${product};
   const observers = [];
   let clickListener = null;
-  const storeElement = () => document.querySelector('[data-price-phase]');
-  const value = () => (storeElement()?.dataset.pricePhase === ${regularPhase} ? ${regularValue} : ${offerValue});
+  const shopElement = () => document.querySelector('[data-price-phase]');
+  const value = () => (shopElement()?.dataset.pricePhase === ${regularPhase} ? ${regularValue} : ${offerValue});
   const locationOf = (element) => element.closest('[data-checkout-location]')?.dataset.checkoutLocation ?? ${other};
   const send = (name, details) => {
     if (isHalted) return;
@@ -151,7 +151,7 @@ function storeSignalScript({
     observers.push(observer);
     observer.observe(section);
   };
-  const onStoreClick = (event) => {
+  const onShopClick = (event) => {
     if (isHalted || !(event.target instanceof Element)) return;
     const buyButton = event.target.closest('[data-part="buy-button"]');
     if (buyButton != null) {
@@ -167,7 +167,7 @@ export type MetaPixelEnvironment = { flag: string | null; identifier: string | n
 
 export type MetaPixelProcessEnvironment = { META_PIXEL_ENABLED?: string; META_PIXEL_ID?: string };
 
-type StoreSignalValues = {
+type ShopSignalValues = {
   offerValue: string;
   other: string;
   product: string;

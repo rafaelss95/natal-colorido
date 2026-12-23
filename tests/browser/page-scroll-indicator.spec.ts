@@ -10,7 +10,7 @@ test.use({ reducedMotion: 'reduce' });
 
 test.skip(({ isMobile }) => !isMobile, 'a mouse screen keeps the scrollbar of the browser');
 
-test('the store scrollbar stops above the footer', async ({ page }) => {
+test('the shop scrollbar stops above the footer', async ({ page }) => {
   await page.goto('/');
   await scrollToFooter(page);
 });

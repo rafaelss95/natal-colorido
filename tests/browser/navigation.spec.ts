@@ -38,7 +38,7 @@ test('the menu button shows only where the header has no sections', async ({ pag
   });
 });
 
-test('a build outside production links to the game in the store footer', async ({ page }) => {
+test('a build outside production links to the game in the shop footer', async ({ page }) => {
   await page.goto('/');
   const footer = page.getByRole('contentinfo');
   await expect(footer.getByRole('link', { name: copy.text.footerGameLink })).toHaveAttribute(
@@ -66,7 +66,7 @@ test('typing the game shortcut opens the game', async ({ page }) => {
 
 test('the page keeps the game address masked for the shortcut', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('[data-part="store"]')).toHaveAttribute(
+  await expect(page.locator('[data-part="shop"]')).toHaveAttribute(
     'data-game-address',
     btoa(GAME_PATH),
   );

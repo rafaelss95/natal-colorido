@@ -91,7 +91,7 @@ A global style sheet in `src/styles` holds one concern. A global rule that would
 
 A global class never sets a property that a component sets on the same element. `scopedStyleStrategy: 'where'` gives a global class and a scoped class the same weight, so the CSS order would pick the winner, and that order changes when scripts or components change. So `.tooltip` leaves `position` to the element that carries it.
 
-A color or another value that changes with the theme, such as the icon the theme toggle shows, is a token with its light value on `.store[data-theme="light"]` and its dark value on `.store[data-theme="dark"]` in `theme.css`. A token that is the same in both themes sits on `.store`. Components use the token and do not add a dark theme rule.
+A color or another value that changes with the theme, such as the icon the theme toggle shows, is a token with its light value on `.shop[data-theme="light"]` and its dark value on `.shop[data-theme="dark"]` in `theme.css`. A token that is the same in both themes sits on `.shop`. Components use the token and do not add a dark theme rule.
 
 Name a token by its role or by the color it holds, as in `--background`, `--pine-ink`, or `--text-soft`. Do not prefix tokens with the project name. Delete a token nothing reads.
 
@@ -178,12 +178,12 @@ Pull requests are squash merged, and the squash commit takes the pull request ti
 
 ## Automatic rules
 
-Tools enforce every other rule. The [toolkit](https://github.com/rafaelss95/toolkit) holds them, and these files bring them into the store.
+Tools enforce every other rule. The [toolkit](https://github.com/rafaelss95/toolkit) holds them, and these files bring them into the shop.
 
 <!-- sort:automatic-rules -->
 
 - [`.oxfmtrc.json`](../.oxfmtrc.json) formats scripts and sorts imports, and the toolkit formats Astro files
-- [`.oxlintrc.json`](../.oxlintrc.json) extends the lint of the toolkit, and [lint-exceptions.md](lint-exceptions.md) says why the store turns a rule off
+- [`.oxlintrc.json`](../.oxlintrc.json) extends the lint of the toolkit, and [lint-exceptions.md](lint-exceptions.md) says why the shop turns a rule off
 - [`.stylelintrc.json`](../.stylelintrc.json) extends the style rules of the toolkit for tokens, order, margins, and overrides
 - [`docs/testing.md`](testing.md) says how the checks and the tests run
 - [`toolkit.config.json`](../toolkit.config.json) tells the toolkit about the copy, the generated files, the delivery, the live site, and the pages

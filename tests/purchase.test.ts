@@ -4,14 +4,14 @@ import { purchase } from '#source/purchase';
 import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
 
-const shop = productionUrl(siteAddress);
+const shopAddress = productionUrl(siteAddress);
 const TOKEN = 'synthetic';
 const PRODUCT_ID = '88c4d930-f673-11f1-9e79-3786c508b002';
 
 function message(path: string, body: string): Request {
-  return new Request(`${shop}/ads/${path}`, {
+  return new Request(`${shopAddress}/ads/${path}`, {
     body,
-    headers: { 'Content-Type': 'application/json', Origin: shop },
+    headers: { 'Content-Type': 'application/json', Origin: shopAddress },
     method: 'POST',
   });
 }

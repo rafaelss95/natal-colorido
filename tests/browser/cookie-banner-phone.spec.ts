@@ -33,7 +33,7 @@ const phoneScreens = [
   { height: 664, width: 390 },
   { height: 740, width: 430 },
 ] as const;
-const storeBuilds = [
+const shopBuilds = [
   { address: '/', label: 'without the ad pixel' },
   { address: `${pixelPreviewAddress}/`, label: 'with the ad pixel' },
 ] as const;
@@ -68,7 +68,7 @@ async function heightOf(notice: Locator): Promise<number> {
   return box.height;
 }
 
-for (const { address, label } of storeBuilds) {
+for (const { address, label } of shopBuilds) {
   test(`the phone cookie notice leaves the price and a buy button on the first screen ${label}`, async ({
     page,
   }) => {

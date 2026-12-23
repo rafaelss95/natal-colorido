@@ -25,7 +25,7 @@ const readableInlineScripts = {
   } else if (dayNumber >= LAST_DAYS_START_DAY_NUMBER) {
     phase = 'last-days';
   }
-  document.querySelector('[data-part="store"]').dataset.pricePhase = phase;
+  document.querySelector('[data-part="shop"]').dataset.pricePhase = phase;
 })();`,
   theme: `(() => {
   const savedTheme = (() => {
@@ -37,7 +37,7 @@ const readableInlineScripts = {
   })();
   const prefersDark = globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches === true;
   const isDark = savedTheme === 'dark' || (savedTheme !== 'light' && prefersDark);
-  document.querySelector('[data-part="store"]').dataset.theme = isDark ? 'dark' : 'light';
+  document.querySelector('[data-part="shop"]').dataset.theme = isDark ? 'dark' : 'light';
 })();`,
 } as const;
 

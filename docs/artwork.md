@@ -35,15 +35,15 @@ An enriched page builds on a base page and can change it in two ways.
 
 ### Character portraits
 
-`pnpm run book:portraits` cuts five characters out of `book/art` along their own outline and trims each to its own width. It writes them side by side to one sprite, `src/assets/characters/cast.webp`, with the place of each in `cast.json`. The section headings of the store show them, so each label starts right after its character.
+`pnpm run book:portraits` cuts five characters out of `book/art` along their own outline and trims each to its own width. It writes them side by side to one sprite, `src/assets/characters/cast.webp`, with the place of each in `cast.json`. The section headings of the shop show them, so each label starts right after its character.
 
-It also cuts the whole penguin, skates included, who answers the store questions. The penguin scene sets a darker ink and leaves out the igloo behind it, so the ice and the igloo do not join its outline.
+It also cuts the whole penguin, skates included, who answers the shop questions. The penguin scene sets a darker ink and leaves out the igloo behind it, so the ice and the igloo do not join its outline.
 
 The Crispim with a gift, who offers the free sheet, comes from the sprite of his kneeling pose on the character sheet. A character says a whole sentence in two places only: the penguin answers the questions, and Crispim gives his own drawing. In the section headings the label alone is the bubble, small enough to stay a label.
 
 ### Free sheet
 
-`pnpm run book:free-sample` prints `public/crispim.pdf`, the A4 drawing that the store gives away. It is the page of the book with an invite at its foot: the address of the site and a QR code. Both open the store, the address with a click in the PDF and the code from the paper.
+`pnpm run book:free-sample` prints `public/crispim.pdf`, the A4 drawing that the shop gives away. It is the page of the book with an invite at its foot: the address of the site and a QR code. Both open the shop, the address with a click in the PDF and the code from the paper.
 
 The sheet has no AMOSTRA over it, since it is a gift to paint. That mark belongs to the previews of the pages that only the book has. `public/_headers` sends the file as a download, so the button that offers it is a plain link.
 
@@ -166,13 +166,13 @@ The inputs of the book, the gift card and the video are the files their builds i
 
 The video starts from the painting section, the game script and the base layout, since it films the game in full screen, so the header, the footer and the cookie notice are not inputs.
 
-From `source/copy.ts`, each output counts only the texts and functions its files use, so editing store copy never makes the book or the video again.
+From `source/copy.ts`, each output counts only the texts and functions its files use, so editing shop copy never makes the book or the video again.
 
 The checkout link lives alone in `source/checkout-link.ts` and is never an input, so a new checkout link does not ask for a new video or a new book.
 
 The drawing step reads `book/drawing` and `book/originals`. The book and the Correio do Crispim read `book/art`, `book/build`, `book/originals`, the copy, the drawing list, and the video poster, and the Correio also reads the sprite code.
 
-The video reads the record script, every file the game page imports, followed through layouts, components, scripts, and `source`, the global styles, and the files of Mel, o ursinho. `source/import-graph.ts` follows those imports, so a change that only the store uses does not ask for a new video. Tests and checks are never inputs.
+The video reads the record script, every file the game page imports, followed through layouts, components, scripts, and `source`, the global styles, and the files of Mel, o ursinho. `source/import-graph.ts` follows those imports, so a change that only the shop uses does not ask for a new video. Tests and checks are never inputs.
 
 ### Same inputs, same files
 

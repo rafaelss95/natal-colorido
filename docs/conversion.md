@@ -18,13 +18,13 @@ The buy buttons also pass along these names when the visit arrives with them.
 
 The UTM names make a shared link such as `/?utm_source=instagram` show up by name in the sales report. The click ids let the Meta and Google pixels on the checkout credit the sale to the ad that brought the visit.
 
-`src/scripts/checkout-links.ts` keeps the `src` and the UTM names in `sessionStorage` until the tab closes, so they survive a visit to the privacy page. A link with a new campaign replaces the whole saved one. The click ids are not kept, and `sck` is not read from the visit, since the store fills it with its own random code.
+`src/scripts/checkout-links.ts` keeps the `src` and the UTM names in `sessionStorage` until the tab closes, so they survive a visit to the privacy page. A link with a new campaign replaces the whole saved one. The click ids are not kept, and `sck` is not read from the visit, since the shop fills it with its own random code.
 
 ## Ad pixel
 
-The store sends events to the ad pixel only when a build sets `META_PIXEL_ENABLED` to `on` and `META_PIXEL_ID` to the pixel id. The id stays out of the repository, and the switch stays off until that build.
+The shop sends events to the ad pixel only when a build sets `META_PIXEL_ENABLED` to `on` and `META_PIXEL_ID` to the pixel id. The id stays out of the repository, and the switch stays off until that build.
 
-The pixel starts on load, once per page, unless the saved cookie choice is refused. The script sits in the head, so it looks up the store only when it reports on it.
+The pixel starts on load, once per page, unless the saved cookie choice is refused. The script sits in the head, so it looks up the shop only when it reports on it.
 
 | Event            | When it goes out                                        |
 | ---------------- | ------------------------------------------------------- |
@@ -35,11 +35,11 @@ The pixel starts on load, once per page, unless the saved cookie choice is refus
 | `ViewOffer`      | The top of the offer reaches the middle of the screen   |
 | `ViewSamples`    | The top of the samples reaches the middle of the screen |
 
-`BuyButtonClick` and `OpenSample` carry the part of the page they happened in, from the `data-checkout-location` of the nearest section, with the names in `source/checkout-location.ts`. The checkout reports `InitiateCheckout` and `Purchase` itself, so the store never sends them.
+`BuyButtonClick` and `OpenSample` carry the part of the page they happened in, from the `data-checkout-location` of the nearest section, with the names in `source/checkout-location.ts`. The checkout reports `InitiateCheckout` and `Purchase` itself, so the shop never sends them.
 
 The cookie notice changes what the pixel does.
 
-- Accepting does not send the store events again
+- Accepting does not send the shop events again
 - Refusing stops later events on that page, drops the ones still queued, and keeps the pixel from starting on the next load
 - Refusing in another tab counts too, even while the page loads
 
@@ -115,7 +115,7 @@ Each click takes one of these paths, never both, and neither makes the link wait
 
 To check it, open PostHog, go to Activity, and filter by the event `checkout_clicked`.
 
-To test it in production, open the store on a phone with a test `utm_campaign` and `utm_content`, accept the cookie notice, tap a buy button at once, and close the checkout without paying. Activity then shows one `checkout_clicked` with those values, the `checkout_location` of the button, and the device, next to the `$pageview` of the visit.
+To test it in production, open the shop on a phone with a test `utm_campaign` and `utm_content`, accept the cookie notice, tap a buy button at once, and close the checkout without paying. Activity then shows one `checkout_clicked` with those values, the `checkout_location` of the button, and the device, next to the `$pageview` of the visit.
 
 A click that came before PostHog started has `$lib` but no `$lib_version`. Its `$session_id` is the one of the `$pageview` when PostHog started while the checkout opened.
 

@@ -1,6 +1,6 @@
 # Natal Colorido
 
-A one-page store for a printable Christmas coloring book for children. It is built with Astro, served by Cloudflare Workers, and sells through Kiwify. The checkout link lives in `source/checkout-link.ts`, so changing platforms means changing that link and this sentence.
+A one-page shop for a printable Christmas coloring book for children. It is built with Astro, served by Cloudflare Workers, and sells through Kiwify. The checkout link lives in `source/checkout-link.ts`, so changing platforms means changing that link and this sentence.
 
 ## Start
 
@@ -23,7 +23,7 @@ The files that make the book are encrypted with git-crypt. After a clone, `git-c
 - [Coding standards](docs/coding-standards.md) hold the rules every change follows, so read them before changing anything
 - [Conversion](docs/conversion.md) explains how visits and sales are linked
 - [Deploy](docs/deploy.md) covers Workers Builds, Previews, the share preview, and the encrypted files
-- [Lint exceptions](docs/lint-exceptions.md) list each lint rule the store turns off on top of the toolkit and why
+- [Lint exceptions](docs/lint-exceptions.md) list each lint rule the shop turns off on top of the toolkit and why
 - [Product requirements](docs/product.md) say what the site sells, to whom, and how success is measured
 - [Testing](docs/testing.md) explains the checks, the browser tests, the page checks, and the workflows
 

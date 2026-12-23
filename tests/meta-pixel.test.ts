@@ -49,14 +49,14 @@ test('the page view script reads a numeric id and ignores anything else', () => 
   expect(script.indexOf(refusedCheck)).toBeLessThan(script.indexOf('\n  start();\n'));
 });
 
-test('the store events go out only after the pixel starts and carry the product', () => {
+test('the shop events go out only after the pixel starts and carry the product', () => {
   const script = metaPixelScript(SAMPLE_IDENTIFIER);
   const startIndex = script.indexOf('const start = ');
   expect(startIndex).toBeGreaterThan(-1);
-  expect(script.indexOf('whenDocumentReady(trackStore);', startIndex)).toBeGreaterThan(startIndex);
-  expect(script.match(/whenDocumentReady\(trackStore\);/gu)).toHaveLength(1);
+  expect(script.indexOf('whenDocumentReady(trackShop);', startIndex)).toBeGreaterThan(startIndex);
+  expect(script.match(/whenDocumentReady\(trackShop\);/gu)).toHaveLength(1);
   expect(script).toContain('if (hasStarted || isHalted) return;');
-  expect(script).toContain('if (isHalted || storeElement() == null) return;');
+  expect(script).toContain('if (isHalted || shopElement() == null) return;');
   expect(script).toContain('if (isHalted) return;');
   expect(script).not.toMatch(/const \w+ = document\.querySelector\('\[data-price-phase\]'\);/u);
   for (const eventName of [

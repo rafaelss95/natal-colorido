@@ -7,8 +7,8 @@ import {
   checkoutClicks,
   checkoutHost,
   heroBuyLink,
-  openStore,
-  openStoreBeforePostHog,
+  openShop,
+  openShopBeforePostHog,
   PRIVATE_PROPERTY_PATTERN,
   SESSION_IDENTIFIER_PATTERN,
   visitorUserAgent,
@@ -47,7 +47,7 @@ test.use({ userAgent: visitorUserAgent });
 test('with consent, a buy click sends checkout_clicked once with the campaign and the ad', async ({
   page,
 }) => {
-  const visit = await openStore(page, CookieChoice.ACCEPTED);
+  const visit = await openShop(page, CookieChoice.ACCEPTED);
   const properties = await clickThroughToCheckout(page, visit);
   expect(properties).toMatchObject({
     checkout_location: CheckoutLocation.HERO,
@@ -62,7 +62,7 @@ test('with consent, a buy click sends checkout_clicked once with the campaign an
 test('a click before PostHog starts still sends checkout_clicked once, with the click, the device, and the session', async ({
   page,
 }) => {
-  const visit = await openStoreBeforePostHog(page);
+  const visit = await openShopBeforePostHog(page);
   const properties = await clickThroughToCheckout(page, visit);
   expect(Object.keys(properties ?? {}).toSorted()).toEqual(earlyClickPropertyNames);
   expect(properties).toMatchObject({
@@ -92,7 +92,7 @@ test('a click before PostHog starts shares its session, its visitor, and its dev
 });
 
 test('with consent and no campaign, the click sends only where it happened', async ({ page }) => {
-  const visit = await openStore(page, CookieChoice.ACCEPTED, '');
+  const visit = await openShop(page, CookieChoice.ACCEPTED, '');
   const properties = await clickThroughToCheckout(page, visit);
   expect(properties).toMatchObject({ checkout_location: CheckoutLocation.HERO });
   expect(properties).not.toHaveProperty('utm_campaign');
@@ -100,7 +100,7 @@ test('with consent and no campaign, the click sends only where it happened', asy
 });
 
 test('a keyboard press on a buy link opens the checkout and sends one event', async ({ page }) => {
-  const visit = await openStore(page, CookieChoice.ACCEPTED);
+  const visit = await openShop(page, CookieChoice.ACCEPTED);
   await heroBuyLink(page).focus();
   await page.keyboard.press('Enter');
   await page.waitForURL((url) => url.hostname === checkoutHost);
@@ -111,7 +111,7 @@ for (const choice of [null, CookieChoice.REFUSED] as const) {
   test(`with the cookie choice ${choice ?? 'still open'}, the buy link opens the checkout and nothing reaches PostHog`, async ({
     page,
   }) => {
-    const visit = await openStore(page, choice);
+    const visit = await openShop(page, choice);
     await heroBuyLink(page).click();
     await page.waitForURL((url) => url.hostname === checkoutHost);
     expect(new URL(page.url()).searchParams.get('utm_content')).toBe('video-ceia');
@@ -123,7 +123,7 @@ test('after the consent is taken back in another tab, the buy link opens the che
   context,
   page,
 }) => {
-  const visit = await openStore(page, CookieChoice.ACCEPTED);
+  const visit = await openShop(page, CookieChoice.ACCEPTED);
   const otherTab = await context.newPage();
   await otherTab.addInitScript(
     ([key, value]) => {

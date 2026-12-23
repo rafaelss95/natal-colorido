@@ -29,7 +29,7 @@ Parents and relatives of children from 2 to 8 who want a cheap activity for the 
 The sections run in this order.
 
 1. Hero with the title, the price, and the buy button
-2. Drawings, a grid of marked samples with zoom, a switch between line art and colored pages that the zoom repeats, and a card with the remaining drawing count and a buy button. Visitors can download one free A4 drawing of Crispim without signing up. The sheet carries the address of the site and a QR code, so whoever sees it can find the store
+2. Drawings, a grid of marked samples with zoom, a switch between line art and colored pages that the zoom repeats, and a card with the remaining drawing count and a buy button. Visitors can download one free A4 drawing of Crispim without signing up. The sheet carries the address of the site and a QR code, so whoever sees it can find the shop
 3. Who it is for
 4. Bonus, the color by number game
 5. Offer with the details, the price, the buy button, and the guarantee and delivery notes
@@ -80,7 +80,7 @@ The case against the screen is against the endless video, never against the phon
 - Once per visitor, and never after a click on buy
 - It shows a photo of a family painting a page of the book on its whole side, the countdown, one buy bar with the price attached to the foot of its text side, and a close button in the top corner. Escape or a click outside also closes it
 - During the offer its text says what waiting costs: the price doubles on December 25. After the offer it speaks of the delivery by email and the number of drawings
-- Typing `oferta` anywhere on the store page opens it at once, even in production, without marking it as seen, so the owner can check it. Outside production the footer also has a button that opens it
+- Typing `oferta` anywhere on the shop page opens it at once, even in production, without marking it as seen, so the owner can check it. Outside production the footer also has a button that opens it
 
 ### Quality
 
@@ -92,7 +92,7 @@ The case against the screen is against the endless video, never against the phon
 
 ## Game
 
-The game page lives at the address in `GAME_PATH` in `source/game-drawings.ts`. In production nothing on the site links to it, and only the numbered PDF prints it. Builds outside production, such as the previews, add a Jogo link to the store footer so the game is easy to reach while testing.
+The game page lives at the address in `GAME_PATH` in `source/game-drawings.ts`. In production nothing on the site links to it, and only the numbered PDF prints it. Builds outside production, such as the previews, add a Jogo link to the shop footer so the game is easy to reach while testing.
 
 The code in the address is random and stays fixed, since buyers keep the PDF.
 

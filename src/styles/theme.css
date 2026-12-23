@@ -1,4 +1,4 @@
-.store {
+.shop {
   --cocoa: #2e221c;
   --cover-art-green: #1f4a39;
   --cover-art-hill: #295c46;
@@ -35,7 +35,7 @@
   --tooltip-text: var(--background);
 }
 
-.store[data-theme='dark'] {
+.shop[data-theme='dark'] {
   --background: #101b40;
   --blob-blue: #255087;
   --blob-green: #185063;
@@ -75,7 +75,7 @@
   color-scheme: dark;
 }
 
-.store[data-theme='light'] {
+.shop[data-theme='light'] {
   --background: #fcf6ec;
   --blob-blue: color-mix(in srgb, var(--paint-light-blue) 40%, transparent);
   --blob-green: color-mix(in srgb, var(--paint-light-green) 30%, transparent);
@@ -115,10 +115,10 @@
   color-scheme: light;
 }
 
-html:has(> body > .store[data-theme='dark']) {
+html:has(> body > .shop[data-theme='dark']) {
   --base-background: #101b40;
 }
 
-html:has(> body > .store[data-theme='light']) {
+html:has(> body > .shop[data-theme='light']) {
   --base-background: #fcf6ec;
 }

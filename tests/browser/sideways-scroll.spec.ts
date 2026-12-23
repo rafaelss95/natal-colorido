@@ -17,7 +17,7 @@ const screens = [
 
 test.skip(({ isMobile }) => isMobile, 'the test sets each width itself');
 
-test('the store never scrolls sideways', async ({ page }) => {
+test('the shop never scrolls sideways', async ({ page }) => {
   await page.goto('/');
   const scroller = page.locator('[data-part="scroll-root"]');
   for (const { height, width } of screens) {

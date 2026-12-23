@@ -16,15 +16,15 @@ const captionProperties = ['color', 'font-size', 'font-weight', 'text-align'] as
 
 test.use({ reducedMotion: 'reduce' });
 
-test('a drawing card looks the same on the store and in the game', async ({ page }) => {
+test('a drawing card looks the same on the shop and in the game', async ({ page }) => {
   await page.goto('/');
-  const storeCard = page.locator('[data-part="sample-card"] > :not(script)').first();
+  const shopCard = page.locator('[data-part="sample-card"] > :not(script)').first();
   const [firstSample] = samplePages;
-  const storeCaption = storeCard
+  const shopCaption = shopCard
     .getByText(firstSample.title, { exact: true })
     .locator('visible=true');
-  const cardLook = await computedStyles(storeCard, cardProperties);
-  const captionLook = await computedStyles(storeCaption, captionProperties);
+  const cardLook = await computedStyles(shopCard, cardProperties);
+  const captionLook = await computedStyles(shopCaption, captionProperties);
   await page.goto(GAME_PATH);
   const gameCard = page.getByRole('button', { name: copy.text.drawingRubi });
   const gameCaption = gameCard.getByText(copy.text.drawingRubi, { exact: true });
@@ -36,14 +36,14 @@ test('a drawing card looks the same on the store and in the game', async ({ page
   }
 });
 
-test('a hovered drawing card in the game keeps the store look without a colored border', async ({
+test('a hovered drawing card in the game keeps the shop look without a colored border', async ({
   page,
 }) => {
   await page.goto('/');
-  const storeCard = page.locator('[data-part="sample-card"] > :not(script)').first();
-  await storeCard.hover();
-  const hoveredShadow = await settledStyle(storeCard, 'box-shadow');
-  const hoveredLook = await computedStyles(storeCard, cardProperties);
+  const shopCard = page.locator('[data-part="sample-card"] > :not(script)').first();
+  await shopCard.hover();
+  const hoveredShadow = await settledStyle(shopCard, 'box-shadow');
+  const hoveredLook = await computedStyles(shopCard, cardProperties);
   await page.goto(GAME_PATH);
   const gameCard = page.getByRole('button', { name: copy.text.drawingRubi });
   await gameCard.hover();

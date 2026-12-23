@@ -7,19 +7,19 @@ enum Theme {
 }
 
 const THEME_STORAGE_KEY = 'natal-colorido:theme';
-const store = requiredElement('[data-part="store"]', HTMLElement);
+const shop = requiredElement('[data-part="shop"]', HTMLElement);
 const themeToggle = requiredElement('[data-part="theme-toggle"]', HTMLButtonElement);
 const themeIcons = requiredElement('[data-part="theme-toggle-icons"]', HTMLElement);
 
 function applyTheme(theme: Theme): void {
-  store.dataset.theme = theme;
+  shop.dataset.theme = theme;
   const { label, title } = toggleTexts(theme);
   themeToggle.setAttribute('aria-label', label ?? '');
   themeToggle.dataset.tooltip = title ?? '';
 }
 
 function currentTheme(): Theme {
-  return Object.values(Theme).find((theme) => theme === store.dataset.theme) ?? Theme.LIGHT;
+  return Object.values(Theme).find((theme) => theme === shop.dataset.theme) ?? Theme.LIGHT;
 }
 
 function otherTheme(theme: Theme): Theme {

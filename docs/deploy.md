@@ -1,6 +1,6 @@
 # Deploy
 
-Cloudflare Workers Builds publishes the site with `wrangler.jsonc`, which serves the `dist` folder as static assets. A request that matches no file reaches `source/worker.ts`, which redirects it to the home page and keeps the query string, so an old or mistyped link with campaign parameters still lands on the store.
+Cloudflare Workers Builds publishes the site with `wrangler.jsonc`, which serves the `dist` folder as static assets. A request that matches no file reaches `source/worker.ts`, which redirects it to the home page and keeps the query string, so an old or mistyped link with campaign parameters still lands on the shop.
 
 A missing file under `/.well-known/` answers 404 instead, so a tool that looks for a file there, such as the ARD manifest that Lighthouse checks, learns that the site has none instead of reading the home page. The build command is `pnpm run build`. A push to `main` runs `pnpm exec wrangler deploy`.
 
@@ -24,7 +24,7 @@ The home page also carries product data for search engines, built by `source/str
 
 Every page carries a content security policy that Astro writes into a `meta` tag. It lets the page load files only from the site itself, plus the Cloudflare Web Analytics and PostHog hosts listed in `source/content-security.ts`. Astro adds a hash for each bundled script and style.
 
-An inline script that has to run before the page paints lives in `source/inline-scripts.ts`, and `StoreLayout.astro` registers its hash, so a script written straight into the markup is blocked. A new outside service has to be added to `source/content-security.ts` first.
+An inline script that has to run before the page paints lives in `source/inline-scripts.ts`, and `ShopLayout.astro` registers its hash, so a script written straight into the markup is blocked. A new outside service has to be added to `source/content-security.ts` first.
 
 `public/_headers` keeps the other security headers, including `X-Frame-Options`, since a `meta` tag cannot forbid framing, and `Cross-Origin-Opener-Policy: same-origin`, so a window the site opens cannot reach back into it.
 
@@ -34,7 +34,7 @@ It also lets browsers keep every file under `/_astro/` for a year without asking
 
 The Meta pixel stays off unless the build environment sets `META_PIXEL_ENABLED` to `on`. The pixel id is read from `META_PIXEL_ID` at build time and is never stored in the repository. Set both variables in the Cloudflare build environment, outside the repository, before turning the switch on.
 
-With the switch off, the content security policy does not allow the Meta hosts, the store sends no events, and the privacy page hides the ad topic.
+With the switch off, the content security policy does not allow the Meta hosts, the shop sends no events, and the privacy page hides the ad topic.
 
 With the switch on, the policy allows these hosts.
 
@@ -42,9 +42,9 @@ With the switch on, the policy allows these hosts.
 - `https://www.facebook.com` for its image, its connection, its event form, and its hidden frame
 - The two in `metaPixelServerHosts`, in `source/meta-pixel.ts`, for the copy of each event that the pixel sends through a server of Meta. The first is the main one, and the second takes over when it fails
 
-The setup of the pixel chooses those two, so a new pixel brings its own. Open the store with the console of the browser, and an address the policy blocks shows up there.
+The setup of the pixel chooses those two, so a new pixel brings its own. Open the shop with the console of the browser, and an address the policy blocks shows up there.
 
-Store pages then send their events on load unless the visitor has refused the cookie notice. [Conversion](conversion.md) lists the events and what a refusal stops.
+Shop pages then send their events on load unless the visitor has refused the cookie notice. [Conversion](conversion.md) lists the events and what a refusal stops.
 
 The visit measurement uses no cookies and keeps running either way, and the checkout still reports the purchase. The privacy page names each tool by what it does, not by company.
 
@@ -62,7 +62,7 @@ Before the first deploy to `main`, the domain has to serve the Worker. In the Cl
 
 The game page under `/jogo/` stays out of search results in several ways: it is missing from the sitemap, its layout carries a `noindex, nofollow` robots tag, and `public/_headers` sends `X-Robots-Tag: noindex, nofollow` for every file under `/jogo/`, including the numbered PDF. It loads only the Cloudflare Web Analytics beacon.
 
-Builds outside production, such as the branch Previews and local builds, add a Jogo link to the store footer and a link home to the game footer, so both pages are easy to reach while testing. The production build leaves those links out.
+Builds outside production, such as the branch Previews and local builds, add a Jogo link to the shop footer and a link home to the game footer, so both pages are easy to reach while testing. The production build leaves those links out.
 
 Typing `jogo` on any page opens the game in every build, production included, so the owner can reach it without the address.
 

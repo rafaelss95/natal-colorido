@@ -33,8 +33,8 @@ function checkoutLinkOf(target: EventTarget | null): HTMLAnchorElement | null {
     return null;
   }
   const link = target.closest<HTMLAnchorElement>('a[data-part="buy-button"]');
-  const store = document.querySelector<HTMLElement>('[data-part="scroll-root"]');
-  return link != null && link.origin === store?.dataset.checkoutOrigin ? link : null;
+  const shop = document.querySelector<HTMLElement>('[data-part="scroll-root"]');
+  return link != null && link.origin === shop?.dataset.checkoutOrigin ? link : null;
 }
 
 type CheckoutClickCapture = (properties: CheckoutClickProperties) => void;
