@@ -11,17 +11,17 @@ import { giftCardImage } from '#build/gift-card';
 import { captureImages, printDocuments } from '#build/pdf-printer';
 import { DeliveredProduct, saveDeliveredDigests } from '#source/delivered-files';
 
-const bookFolder = join(import.meta.dirname, '..');
-const outputFolder = join(bookFolder, 'out');
+const BOOK_FOLDER = join(import.meta.dirname, '..');
+const OUTPUT_FOLDER = join(BOOK_FOLDER, 'out');
 
 async function buildCrispimMail(): Promise<void> {
   const workFolder = mkdtempSync(join(tmpdir(), 'natal-colorido-crispim-mail-'));
   const assets = {
-    artFolder: join(bookFolder, 'art'),
+    artFolder: join(BOOK_FOLDER, 'art'),
     colorPoseFolder: join(workFolder, 'poses'),
-    linePoseFolder: join(bookFolder, 'originals', 'sheet'),
+    linePoseFolder: join(BOOK_FOLDER, 'originals', 'sheet'),
   };
-  mkdirSync(outputFolder, { recursive: true });
+  mkdirSync(OUTPUT_FOLDER, { recursive: true });
   try {
     await writeColorPoses(assets, crispimMailColorPoses);
     await printDocuments(
@@ -29,7 +29,7 @@ async function buildCrispimMail(): Promise<void> {
         {
           html: crispimMailDocument(assets),
           name: 'correio-do-crispim',
-          pdfPath: join(outputFolder, 'correio-do-crispim.pdf'),
+          pdfPath: join(OUTPUT_FOLDER, 'correio-do-crispim.pdf'),
         },
       ],
       workFolder,
@@ -40,7 +40,7 @@ async function buildCrispimMail(): Promise<void> {
           ...giftCardImage,
           html: giftCardDocument(assets),
           name: 'correio-do-crispim-cartao',
-          pngPath: join(outputFolder, 'correio-do-crispim-cartao.png'),
+          pngPath: join(OUTPUT_FOLDER, 'correio-do-crispim-cartao.png'),
         },
       ],
       workFolder,

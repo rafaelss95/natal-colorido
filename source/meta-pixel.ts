@@ -11,7 +11,7 @@ import { prices } from '#source/prices';
 const CENTS_PER_REAL_COUNT = 100;
 const META_PIXEL_ENABLED_VALUE = 'on';
 const PIXEL_LIBRARY_ADDRESS = 'https://connect.facebook.net/en_US/fbevents.js';
-const pixelStartCommand = ['in', 'it'].join('');
+const PIXEL_START_COMMAND = ['in', 'it'].join('');
 const productDetails = {
   content_ids: ['natal-colorido'],
   content_name: copy.text.ebookTitle,
@@ -51,7 +51,7 @@ export function metaPixelScript(pixelIdentifier: string): string {
   const libraryAddress = JSON.stringify(PIXEL_LIBRARY_ADDRESS);
   const refusedChoice = JSON.stringify(CookieChoice.REFUSED);
   const refusedEvent = JSON.stringify(COOKIE_REFUSED_EVENT_NAME);
-  const startCommand = JSON.stringify(pixelStartCommand);
+  const startCommand = JSON.stringify(PIXEL_START_COMMAND);
   const storageKey = JSON.stringify(COOKIE_CHOICE_STORAGE_KEY);
   const snippet = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',${libraryAddress});fbq(${startCommand},${identifier});fbq('track','PageView');`;
   return `(() => {

@@ -17,7 +17,7 @@ const framedIsland = maskFromRows([
   '00000000000000',
   '00000000000000',
 ]);
-const outerText = [
+const OUTER_TEXT = [
   '2,2 2,3 2,4 2,5 2,6 2,7 2,8 2,9 3,9 4,9 5,9 6,9 7,9 8,9 9,9 10,9 11,9',
   '11,8 11,7 11,6 11,5 11,4 11,3 11,2 10,2 9,2 8,2 7,2 6,2 5,2 4,2 3,2',
 ].join(' ');
@@ -30,14 +30,14 @@ test('the two level mode lists every outer border followed by its holes like Ope
   const contours = findContours(framedIsland, ContourMode.TWO_LEVEL);
   expect(contours.map((contour) => pointsText(contour))).toEqual([
     ISLAND_TEXT,
-    outerText,
+    OUTER_TEXT,
     HOLE_TEXT,
   ]);
 });
 
 test('the external mode keeps only the outer borders', () => {
   const contours = findContours(framedIsland, ContourMode.EXTERNAL);
-  expect(contours.map((contour) => pointsText(contour))).toEqual([outerText]);
+  expect(contours.map((contour) => pointsText(contour))).toEqual([OUTER_TEXT]);
 });
 
 test('contourArea measures the enclosed area with the shoelace formula', () => {

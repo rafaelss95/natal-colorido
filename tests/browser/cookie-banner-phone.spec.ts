@@ -2,7 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { MissingPartError } from '#tests/browser/missing-part-error';
-import { pixelPreviewAddress } from '#tests/browser/pixel-preview';
+import { PIXEL_PREVIEW_ADDRESS } from '#tests/browser/pixel-preview';
 
 const DEFAULT_TEXT_IN_PERCENT = 100;
 const EDGE_DISTANCE_IN_PIXELS = 3;
@@ -35,7 +35,7 @@ const phoneScreens = [
 ] as const;
 const shopBuilds = [
   { address: '/', label: 'without the ad pixel' },
-  { address: `${pixelPreviewAddress}/`, label: 'with the ad pixel' },
+  { address: `${PIXEL_PREVIEW_ADDRESS}/`, label: 'with the ad pixel' },
 ] as const;
 const phoneWidthsInPixels = [
   NARROW_PHONE_WIDTH_IN_PIXELS,
@@ -106,7 +106,7 @@ test('a tap on the top of the buy bar never opens the link of the cookie notice'
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ height: 640, width: 360 });
-  await page.goto(`${pixelPreviewAddress}/`);
+  await page.goto(`${PIXEL_PREVIEW_ADDRESS}/`);
   const link = page.locator('[data-part="cookie-banner"] a');
   const bar = page.locator('[data-part="mobile-bar"]');
   await expect(bar).toBeVisible();
@@ -128,7 +128,7 @@ test('a tap on the top of the buy bar never opens the link of the cookie notice'
 test('the focus ring of the link stays inside the cookie notice', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ height: 664, width: 390 });
-  await page.goto(`${pixelPreviewAddress}/`);
+  await page.goto(`${PIXEL_PREVIEW_ADDRESS}/`);
   const notice = page.locator('[data-part="cookie-banner"]');
   await expect(page.locator('[data-part="mobile-bar"]')).toBeVisible();
   await page.waitForFunction(() => document.fonts.status === 'loaded');
@@ -154,7 +154,7 @@ for (const { height, width } of phoneScreens) {
     page,
   }) => {
     await page.setViewportSize({ height, width });
-    await page.goto(`${pixelPreviewAddress}/`);
+    await page.goto(`${PIXEL_PREVIEW_ADDRESS}/`);
     const notice = page.locator('[data-part="cookie-banner"]');
     await expect.poll(() => heightOf(notice)).toBeLessThanOrEqual(HIGHEST_NOTICE_IN_PIXELS);
   });

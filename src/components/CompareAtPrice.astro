@@ -1,5 +1,5 @@
 ---
-import { regularPriceText } from '#source/price-texts';
+import { REGULAR_PRICE_TEXT } from '#source/price-texts';
 import { PriceVariant } from '#source/props/price-variant';
 
 type Props = { variant: PriceVariant };
@@ -12,7 +12,7 @@ const variantClasses = {
 } satisfies Record<PriceVariant, string>;
 ---
 <s class:list={['compare-at-price', variantClasses[variant]]}>
-  {regularPriceText}
+  {REGULAR_PRICE_TEXT}
 </s>
 <style>
   .compare-at-price {

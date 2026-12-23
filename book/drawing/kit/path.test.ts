@@ -28,7 +28,7 @@ const starSpot = {
   outerRadius: 20,
   pointCount: 5,
 } as const;
-const starPath = [
+const STAR_PATH = [
   'M49.0 32.3Q50.0 30.0 51.0 32.3L54.3 40.4Q55.3 42.7 57.8 42.9L66.5 43.6',
   'Q69.0 43.8 67.1 45.4L60.4 51.2Q58.6 52.8 59.1 55.2L61.2 63.8Q61.8 66.2 59.6 64.9',
   'L52.1 60.3Q50.0 59.0 47.9 60.3L40.4 64.9Q38.2 66.2 38.8 63.8L40.9 55.2',
@@ -64,9 +64,9 @@ test('polygon joins points and roundedPolygon cuts every corner with a curve', (
 
 test('star rounds a five pointed outline the same way pointedStar does', () => {
   expect(star(starSpot.centerX, starSpot.centerY, starSpot.outerRadius, starSpot.innerRadius)).toBe(
-    starPath,
+    STAR_PATH,
   );
-  expect(pointedStar(starSpot)).toBe(starPath);
+  expect(pointedStar(starSpot)).toBe(STAR_PATH);
 });
 
 test('scallopsAlong bulges between points and can stay open', () => {

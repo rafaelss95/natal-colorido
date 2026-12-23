@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { greetingCardCount, greetingCardPages } from '#build/greeting-cards';
+import { GREETING_CARD_COUNT, greetingCardPages } from '#build/greeting-cards';
 import { escapeHtml } from '#build/html-text';
 import { bookCopy } from '#source/copy';
 import { DrawingLevel, drawingLevelOf, gameDrawings } from '#source/game-drawings';
@@ -89,7 +89,7 @@ function isApprovedLineArt(source: string): boolean {
 
 test('lays out sixteen cards, four on each page', () => {
   const pages = greetingCardPages(assets);
-  expect(greetingCardCount).toBe(CARD_COUNT);
+  expect(GREETING_CARD_COUNT).toBe(CARD_COUNT);
   expect(pages).toHaveLength(CARD_COUNT / PAGE_CARD_COUNT);
   for (const { content, title } of pages) {
     expect(content.match(/class="greeting-card"/gu)).toHaveLength(PAGE_CARD_COUNT);

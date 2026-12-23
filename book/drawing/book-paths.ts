@@ -1,9 +1,9 @@
 import { join } from 'node:path';
 
-const bookFolder = join(import.meta.dirname, '..');
+const BOOK_FOLDER = join(import.meta.dirname, '..');
 export const bookPaths = {
-  art: join(bookFolder, 'art'),
-  book: bookFolder,
-  originals: join(bookFolder, 'originals'),
-  sprites: join(bookFolder, 'out', 'sprites'),
+  art: join(BOOK_FOLDER, 'art'),
+  book: BOOK_FOLDER,
+  originals: join(BOOK_FOLDER, 'originals'),
+  sprites: join(BOOK_FOLDER, 'out', 'sprites'),
 } as const;

@@ -4,7 +4,7 @@ import { CHECKOUT_CLICKED_EVENT_NAME } from '#source/checkout-click';
 import { CHECKOUT_URL } from '#source/checkout-link';
 import { CookieChoice, COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-consent';
 import { sessionReplay } from '#source/session-replay';
-import { pixelPreviewAddress } from '#tests/browser/pixel-preview';
+import { PIXEL_PREVIEW_ADDRESS } from '#tests/browser/pixel-preview';
 
 enum CheckoutAnswer {
   ON_RELEASE = 'on-release',
@@ -16,9 +16,9 @@ const BEACON_RECORDER_NAME = 'recordBeacon';
 const GZIP_FIRST_BYTE_VALUE = 31;
 const GZIP_SECOND_BYTE_VALUE = 139;
 const PAGEVIEW_EVENT_NAME = '$pageview';
-export const visitorUserAgent = devices['Desktop Chrome'].userAgent;
+export const VISITOR_USER_AGENT = devices['Desktop Chrome'].userAgent;
 const CAMPAIGN_SEARCH = '?utm_campaign=natal&utm_content=video-ceia&utm_source=meta&fbclid=abc';
-export const checkoutHost = new URL(CHECKOUT_URL).hostname;
+export const CHECKOUT_HOST = new URL(CHECKOUT_URL).hostname;
 const HELD_IMAGE_PATTERN = /\.(?:avif|jpe?g|png|webp)$/u;
 export const iphoneContext = {
   $browser: 'Mobile Safari',
@@ -54,7 +54,7 @@ export async function openShop(
     [COOKIE_CHOICE_STORAGE_KEY, choice] as const,
   );
   const postHogStarted = postHogStart(page, choice);
-  await page.goto(`${pixelPreviewAddress}/${search}`);
+  await page.goto(`${PIXEL_PREVIEW_ADDRESS}/${search}`);
   await postHogStarted;
   return visit;
 }
@@ -82,7 +82,7 @@ export async function openShopBeforePostHog(
     await route.fallback();
   });
   await acceptCookies(page);
-  await page.goto(`${pixelPreviewAddress}/${CAMPAIGN_SEARCH}`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${PIXEL_PREVIEW_ADDRESS}/${CAMPAIGN_SEARCH}`, { waitUntil: 'domcontentloaded' });
   return visit;
 }
 
@@ -102,7 +102,7 @@ export async function clickWhilePostHogLoads(page: Page): Promise<EventPropertie
   });
   await acceptCookies(page);
   const libraryRequested = page.waitForRequest(POST_HOG_LIBRARY_PATTERN);
-  await page.goto(`${pixelPreviewAddress}/${CAMPAIGN_SEARCH}`);
+  await page.goto(`${PIXEL_PREVIEW_ADDRESS}/${CAMPAIGN_SEARCH}`);
   await libraryRequested;
   const click = heroBuyLink(page).click();
   await expect.poll(() => checkoutClickCount(visit)).toBe(1);
@@ -111,7 +111,7 @@ export async function clickWhilePostHogLoads(page: Page): Promise<EventPropertie
   visit.checkoutAnswer = CheckoutAnswer.PAGE;
   await Promise.all(visit.heldCheckouts.map((route) => answerCheckout(route)));
   await click;
-  await page.waitForURL((url) => url.hostname === checkoutHost);
+  await page.waitForURL((url) => url.hostname === CHECKOUT_HOST);
   expect(await checkoutClickCount(visit)).toBe(1);
   return properties;
 }
@@ -137,7 +137,7 @@ export async function clickThroughToCheckout(
   visit: ShopVisit,
 ): Promise<EventProperties | undefined> {
   await heroBuyLink(page).click();
-  await page.waitForURL((url) => url.hostname === checkoutHost);
+  await page.waitForURL((url) => url.hostname === CHECKOUT_HOST);
   await expect.poll(() => checkoutClickCount(visit)).toBe(1);
   const [properties] = await checkoutClicks(visit);
   return properties;
@@ -146,7 +146,7 @@ export async function clickThroughToCheckout(
 export async function tapThroughToCheckout(page: Page): Promise<Request | undefined> {
   const visit = await openShopBeforePostHog(page);
   await heroBuyLink(page).tap();
-  await page.waitForURL((url) => url.hostname === checkoutHost);
+  await page.waitForURL((url) => url.hostname === CHECKOUT_HOST);
   await expect.poll(() => visit.postHogRequests.length).toBe(1);
   const [request] = visit.postHogRequests;
   return request;
@@ -160,7 +160,7 @@ export async function tapBeforePostHog(page: Page): Promise<EventProperties> {
   visit.checkoutAnswer = CheckoutAnswer.PAGE;
   await Promise.all(visit.heldCheckouts.map((route) => answerCheckout(route)));
   await tap;
-  await page.waitForURL((url) => url.hostname === checkoutHost);
+  await page.waitForURL((url) => url.hostname === CHECKOUT_HOST);
   expect(await checkoutClickCount(visit)).toBe(1);
   expect(properties.$session_id).toMatch(SESSION_IDENTIFIER_PATTERN);
   return properties;
@@ -294,11 +294,11 @@ async function routeOutside(context: BrowserContext, visit: ShopVisit): Promise<
         await route.fulfill({ body: '{}', contentType: 'application/json' });
         return;
       }
-      if (hostname === checkoutHost && visit.checkoutAnswer === CheckoutAnswer.ON_RELEASE) {
+      if (hostname === CHECKOUT_HOST && visit.checkoutAnswer === CheckoutAnswer.ON_RELEASE) {
         visit.heldCheckouts.push(route);
         return;
       }
-      if (hostname === checkoutHost) {
+      if (hostname === CHECKOUT_HOST) {
         await answerCheckout(route);
         return;
       }

@@ -6,8 +6,8 @@ export enum PrintedSource {
   FREE_SAMPLE = 'folha-gratis',
 }
 
-export const printedAddress = productionUrl(siteAddress);
+export const PRINTED_ADDRESS = productionUrl(siteAddress);
 
 export function printedLink(source: PrintedSource): string {
-  return `${printedAddress}/?utm_source=${source}`;
+  return `${PRINTED_ADDRESS}/?utm_source=${source}`;
 }

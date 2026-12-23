@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { crispimMailIntroSheet, introPoses } from '#build/crispim-mail-intro';
-import { giftTagCount } from '#build/gift-tags';
-import { greetingCardCount } from '#build/greeting-cards';
+import { GIFT_TAG_COUNT } from '#build/gift-tags';
+import { GREETING_CARD_COUNT } from '#build/greeting-cards';
 import { escapeHtml } from '#build/html-text';
 import { ageRangesInYears } from '#source/age-ranges';
 import {
@@ -27,8 +27,8 @@ test('names the kit and lists every piece, counting the tags and the cards', () 
     bookCopy.text.crispimMailContentsLetter,
     bookCopy.text.crispimMailContentsReply,
     bookCopy.text.crispimMailContentsCertificate,
-    crispimMailContentsTags(giftTagCount),
-    crispimMailContentsColoringCards(greetingCardCount),
+    crispimMailContentsTags(GIFT_TAG_COUNT),
+    crispimMailContentsColoringCards(GREETING_CARD_COUNT),
     bookCopy.text.crispimMailContentsGiftCard,
   ]) {
     expect(html).toContain(escapeHtml(text));

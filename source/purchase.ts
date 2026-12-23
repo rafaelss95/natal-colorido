@@ -3,7 +3,7 @@ import { isRecord, jsonValue, numberAt, textAt, valueAt } from '#source/json-val
 import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
 
-const origin = productionUrl(siteAddress);
+const ORIGIN = productionUrl(siteAddress);
 const PRODUCT_ID = '88c4d930-f673-11f1-9e79-3786c508b002';
 const ADDRESS = 'https://bzr.openai.com/v1/events?pid=UwhvHNs7quitZA5JM36CUr';
 const SECONDS_PER_DAY_COUNT = 86_400;
@@ -31,7 +31,7 @@ function reply(status: Status): Response {
 
 async function saveClick(request: Request, environment: ReadyEnvironment): Promise<Response> {
   const isJson = request.headers.get('Content-Type')?.startsWith('application/json') ?? false;
-  if (request.headers.get('Origin') !== origin || !isJson) {
+  if (request.headers.get('Origin') !== ORIGIN || !isJson) {
     return reply(Status.DENIED);
   }
   const oppref = consentedReference(await request.text());

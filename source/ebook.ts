@@ -32,7 +32,6 @@ export const samplePages = [
   { image: SamplePage.SLEIGH, title: copy.text.pageSleigh },
   { image: SamplePage.GINGERBREAD_HOUSE, title: copy.text.pageGingerbreadHouse },
 ] as const satisfies ReadonlyArray<SamplePageEntry>;
-
 export const ebook: Ebook = {
   guaranteeInDays: 7,
   paymentMethods: copy.text.paymentMethods,

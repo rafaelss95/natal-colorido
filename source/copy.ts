@@ -6,7 +6,6 @@ const longDates = new Intl.DateTimeFormat('pt-BR', {
   timeZone: 'America/Sao_Paulo',
   year: 'numeric',
 });
-
 export const copy = {
   text: {
     benefitCastText:
@@ -329,7 +328,6 @@ export const copy = {
     zoomNote: 'Esta é uma amostra. No livro, a página vem limpa.',
   },
 } as const;
-
 export const bookCopy = {
   text: {
     bookAdventSubtitle: 'Pinte um quadrinho por dia até o Natal.',

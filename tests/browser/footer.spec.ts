@@ -12,7 +12,7 @@ test.skip(
   'only phones keep the footer to one line of links',
 );
 
-const footerSignatureText = footerSignature(new Date().getFullYear());
+const FOOTER_SIGNATURE_TEXT = footerSignature(new Date().getFullYear());
 
 for (const path of ['/', GAME_PATH]) {
   test(`the footer of the ${pageName(path)} fits its links and text on phones`, async ({
@@ -28,7 +28,7 @@ for (const path of ['/', GAME_PATH]) {
       ...(await footer.getByRole('link').or(footer.getByRole('button')).all()),
       footer.getByText(copy.text.footerText),
       footer.getByText(paymentSummary(ebook.guaranteeInDays)),
-      footer.getByText(footerSignatureText),
+      footer.getByText(FOOTER_SIGNATURE_TEXT),
     ];
     for (const content of contents) {
       const box = await requiredBox(content, 'box');

@@ -9,7 +9,6 @@ const controls = [
   { name: copy.text.buyShortTitle, role: 'link' },
   { name: copy.text.themeDarkLabel, role: 'button' },
 ] as const;
-
 const thumbnailCases = [
   { isSelected: 'false', transform: 'matrix(1, 0, 0, 1, 0, -2)' },
   { isSelected: 'true', transform: 'none' },

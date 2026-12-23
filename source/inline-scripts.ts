@@ -40,7 +40,6 @@ const readableInlineScripts = {
   document.querySelector('[data-part="shop"]').dataset.theme = isDark ? 'dark' : 'light';
 })();`,
 } as const;
-
 export const inlineScripts: Readonly<Record<InlineScriptName, string>> = import.meta.env.PROD
   ? compactInlineScripts(readableInlineScripts)
   : readableInlineScripts;

@@ -8,7 +8,7 @@ const STAR_CENTER_IN_PIXELS = 10;
 const STAR_INNER_RADIUS_IN_PIXELS = 4.9;
 const STAR_OUTER_RADIUS_IN_PIXELS = 10;
 const STAR_VIEW_BOX_WIDTH_IN_PIXELS = 20;
-const starSvg = `<svg aria-hidden="true" class="level-star" viewBox="0 0 ${String(STAR_VIEW_BOX_WIDTH_IN_PIXELS)} ${String(STAR_VIEW_BOX_WIDTH_IN_PIXELS)}" xmlns="http://www.w3.org/2000/svg"><path d="${starPath(STAR_CENTER_IN_PIXELS, STAR_CENTER_IN_PIXELS, STAR_OUTER_RADIUS_IN_PIXELS, STAR_INNER_RADIUS_IN_PIXELS)}"/></svg>`;
+const STAR_SVG = `<svg aria-hidden="true" class="level-star" viewBox="0 0 ${String(STAR_VIEW_BOX_WIDTH_IN_PIXELS)} ${String(STAR_VIEW_BOX_WIDTH_IN_PIXELS)}" xmlns="http://www.w3.org/2000/svg"><path d="${starPath(STAR_CENTER_IN_PIXELS, STAR_CENTER_IN_PIXELS, STAR_OUTER_RADIUS_IN_PIXELS, STAR_INNER_RADIUS_IN_PIXELS)}"/></svg>`;
 
 export function levelName(level: DrawingLevel): string {
   switch (level) {
@@ -20,7 +20,7 @@ export function levelName(level: DrawingLevel): string {
 }
 
 export function levelStarsHtml(level: DrawingLevel, className: string): string {
-  return `<span class="${className}">${starSvg.repeat(levelStarCount(level))}</span>`;
+  return `<span class="${className}">${STAR_SVG.repeat(levelStarCount(level))}</span>`;
 }
 
 function levelStarCount(level: DrawingLevel): number {

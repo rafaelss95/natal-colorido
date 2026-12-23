@@ -73,7 +73,6 @@ export const gameDrawings = [
     title: copy.text.drawingSnowflakeMandala,
   },
 ] as const;
-
 export const drawingRoutes = gameDrawings.map(({ id, title }) => ({ id, slug: slug(title) }));
 
 export function drawingLevelOf(text?: string): DrawingLevel | null {

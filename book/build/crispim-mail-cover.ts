@@ -1,5 +1,5 @@
-import { giftTagCount } from '#build/gift-tags';
-import { greetingCardCount } from '#build/greeting-cards';
+import { GIFT_TAG_COUNT } from '#build/gift-tags';
+import { GREETING_CARD_COUNT } from '#build/greeting-cards';
 import { escapeHtml } from '#build/html-text';
 import { logoHtml } from '#build/logo';
 import { coverStarsSvg } from '#build/shared-sheets';
@@ -27,7 +27,7 @@ export function crispimMailCoverSheet(pages: ReadonlyArray<string>): string {
   const badgeHtml = escapeHtml(
     ageNote(ageRangesInYears.book.minimum, ageRangesInYears.book.maximum),
   );
-  const bonusHtml = escapeHtml(crispimMailCoverBonus(greetingCardCount, giftTagCount));
+  const bonusHtml = escapeHtml(crispimMailCoverBonus(GREETING_CARD_COUNT, GIFT_TAG_COUNT));
   const cards = coverCardPositions.map((position, index) => {
     const pageHtml = (pages[index] ?? '').replaceAll(IDENTIFIER_PATTERN, '$<prefix>cover-');
     return `<div class="cover-card cover-card-${position} cover-page"><div class="cover-page-sheet">${pageHtml}</div></div>`;

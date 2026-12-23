@@ -17,10 +17,10 @@ import { gameDrawings } from '#source/game-drawings';
 type Props = { shape?: CoverShape };
 
 const { shape = CoverShape.ROUNDED } = Astro.props;
-const LARGE_STAR_INNER_RADIUS_IN_PIXELS = 2.4;
-const LARGE_STAR_OUTER_RADIUS_IN_PIXELS = 6;
-const SMALL_STAR_INNER_RADIUS_IN_PIXELS = 1.6;
-const SMALL_STAR_OUTER_RADIUS_IN_PIXELS = 4;
+const largeStarInnerRadiusInPixels = 2.4;
+const largeStarOuterRadiusInPixels = 6;
+const smallStarInnerRadiusInPixels = 1.6;
+const smallStarOuterRadiusInPixels = 4;
 const stars = [
   { centerX: 276, centerY: 36, isSmall: true },
   { centerX: 24, centerY: 196, isSmall: false },
@@ -45,11 +45,11 @@ const shapeClasses = {
           star.centerX,
           star.centerY,
           star.isSmall
-            ? SMALL_STAR_OUTER_RADIUS_IN_PIXELS
-            : LARGE_STAR_OUTER_RADIUS_IN_PIXELS,
+            ? smallStarOuterRadiusInPixels
+            : largeStarOuterRadiusInPixels,
           star.isSmall
-            ? SMALL_STAR_INNER_RADIUS_IN_PIXELS
-            : LARGE_STAR_INNER_RADIUS_IN_PIXELS,
+            ? smallStarInnerRadiusInPixels
+            : largeStarInnerRadiusInPixels,
         )}
       />
     ))}

@@ -5,14 +5,14 @@ import { slug } from '#source/slug';
 import { requiredBox } from '#tests/browser/boxes';
 
 const MINIMUM_SWATCH_SHARE_RATIO = 0.9;
-const workshopPath = GAME_PATH + slug(copy.text.drawingWorkshop);
+const WORKSHOP_PATH = GAME_PATH + slug(copy.text.drawingWorkshop);
 
 test.use({ reducedMotion: 'reduce' });
 
 test.skip(({ isMobile }) => !isMobile, 'wide screens keep the colors beside the drawing');
 
 test('the colors get the whole bar below the tools', async ({ page }) => {
-  await page.goto(workshopPath);
+  await page.goto(WORKSHOP_PATH);
   await expect(page.getByRole('heading', { name: copy.text.drawingWorkshop })).toBeVisible();
   const palette = await requiredBox(page.locator('[data-part="game-palette"]'), 'palette');
   const swatches = await requiredBox(
@@ -26,7 +26,7 @@ test('the colors get the whole bar below the tools', async ({ page }) => {
 
 test('a short phone shows the drawing name under the drawing', async ({ page }) => {
   await page.setViewportSize({ height: 729, width: 395 });
-  await page.goto(workshopPath);
+  await page.goto(WORKSHOP_PATH);
   await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
   const title = page.getByRole('heading', { name: copy.text.drawingWorkshop });
   await expect(title).toBeInViewport({ ratio: 1 });

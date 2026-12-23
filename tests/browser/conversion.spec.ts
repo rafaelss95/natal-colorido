@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { CHECKOUT_URL } from '#source/checkout-link';
 import { copy } from '#source/copy';
-import { offerPriceText } from '#source/price-texts';
+import { OFFER_PRICE_TEXT } from '#source/price-texts';
 
 const OFFER_DAY = new Date('2026-12-15T12:00:00-03:00');
 
@@ -16,7 +16,7 @@ test('the price and the buy button show before any scrolling', async ({ page }) 
     const buyLink = (await bar.isVisible()) ? bar.getByRole('link') : heroLink;
     await expect(buyLink).toBeInViewport({ ratio: 0.98 });
   }).toPass();
-  await expect(page.getByText(offerPriceText).first()).toBeInViewport();
+  await expect(page.getByText(OFFER_PRICE_TEXT).first()).toBeInViewport();
 });
 
 test('every buy button opens the same secure checkout', async ({ page }) => {
