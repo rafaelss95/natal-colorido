@@ -5,10 +5,10 @@ import { copy, pricePerPage } from '#source/copy';
 import { PricePhase, offerPhases } from '#source/offer-calendar';
 import {
   formattedPrice,
-  offerPriceText,
+  OFFER_PRICE_TEXT,
   phaseGroups,
   phaseTexts,
-  regularPriceText,
+  REGULAR_PRICE_TEXT,
 } from '#source/price-texts';
 import { prices } from '#source/prices';
 import { repositoryRoot } from '#tests/repository-root';
@@ -25,8 +25,8 @@ const FIFTY_PERCENT = 50;
 const SIXTY_TWO_CENTS = 62;
 
 test('every shown price comes from the price in cents', () => {
-  expect(offerPriceText).toBe(formattedPrice(prices.offerInCents));
-  expect(regularPriceText).toBe(formattedPrice(prices.regularInCents));
+  expect(OFFER_PRICE_TEXT).toBe(formattedPrice(prices.offerInCents));
+  expect(REGULAR_PRICE_TEXT).toBe(formattedPrice(prices.regularInCents));
   expect(formattedPrice(OFFER_PRICE_IN_CENTS)).toMatch(/^R\$ \d+,\d{2}$/u);
   expect(formattedPrice(REGULAR_PRICE_IN_CENTS)).toMatch(/^R\$ \d+,\d{2}$/u);
 });

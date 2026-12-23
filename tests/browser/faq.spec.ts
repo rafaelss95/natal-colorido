@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { copy, faqPayment, faqPriceUntil } from '#source/copy';
 import { ebook } from '#source/ebook';
 import { OFFER_LAST_DAY_NUMBER } from '#source/offer-calendar';
-import { offerPriceText, regularPriceText } from '#source/price-texts';
+import { OFFER_PRICE_TEXT, REGULAR_PRICE_TEXT } from '#source/price-texts';
 
 test.use({ reducedMotion: 'reduce' });
 
@@ -21,7 +21,7 @@ test('the price answer states each price once', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: copy.text.faqPriceQuestion }).click();
   const answer = page.getByRole('region', { name: copy.text.faqPriceQuestion });
-  const expectedAnswer = `${offerPriceText} ${faqPriceUntil(OFFER_LAST_DAY_NUMBER)} ${regularPriceText}${faqPayment(ebook.paymentMethods)}${copy.text.faqPaymentTiming}`;
+  const expectedAnswer = `${OFFER_PRICE_TEXT} ${faqPriceUntil(OFFER_LAST_DAY_NUMBER)} ${REGULAR_PRICE_TEXT}${faqPayment(ebook.paymentMethods)}${copy.text.faqPaymentTiming}`;
   await expect(answer).toHaveText(expectedAnswer);
 });
 

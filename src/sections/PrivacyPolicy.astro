@@ -5,7 +5,7 @@ import { copy, privacyLinksText, privacyUpdated } from '#source/copy';
 import { ebook } from '#source/ebook';
 import { CLICK_RETENTION_IN_DAYS } from '#source/purchase';
 
-const POLICY_UPDATE_DATE = new Date('2026-12-18T12:00:00-03:00');
+const policyUpdateDate = new Date('2026-12-18T12:00:00-03:00');
 const topics = [
   { text: copy.text.privacyVisitsText, title: copy.text.privacyVisitsTitle },
   { text: copy.text.privacySessionText, title: copy.text.privacySessionTitle },
@@ -40,7 +40,7 @@ const topics = [
         {copy.text.privacyRightsLead} <EmailLink address={ebook.supportEmail} />
       </p>
     </div>
-    <p class="privacy-policy-updated">{privacyUpdated(POLICY_UPDATE_DATE)}</p>
+    <p class="privacy-policy-updated">{privacyUpdated(policyUpdateDate)}</p>
     <BackLink href="/" label={copy.text.privacyBackLabel} />
   </div>
 </section>

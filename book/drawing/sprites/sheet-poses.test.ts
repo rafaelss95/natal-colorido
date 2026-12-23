@@ -5,9 +5,9 @@ import { sheetPoses } from '#drawing/sprites/sheet-poses';
 import { SpriteName } from '#drawing/sprites/sprite';
 import { repositoryRoot } from '#tests/repository-root';
 
-const bookFolder = join(repositoryRoot(), 'book');
+const BOOK_FOLDER = join(repositoryRoot(), 'book');
 const poseListFiles = ['drawing/sprites/sheet-poses.ts', 'drawing/sprites/sprite.ts'] as const;
-const sheetFolder = join(bookFolder, 'originals', 'sheet');
+const SHEET_FOLDER = join(BOOK_FOLDER, 'originals', 'sheet');
 const SVG_EXTENSION = '.svg';
 const spriteKeys: ReadonlyMap<string, string> = new Map(
   Object.entries(SpriteName).map(([key, value]) => [value, key]),
@@ -15,7 +15,7 @@ const spriteKeys: ReadonlyMap<string, string> = new Map(
 
 function codeTexts(): ReadonlyArray<string> {
   const texts: string[] = [];
-  for (const path of readdirSync(bookFolder, { encoding: 'utf8', recursive: true })) {
+  for (const path of readdirSync(BOOK_FOLDER, { encoding: 'utf8', recursive: true })) {
     if (
       !path.endsWith('.ts') ||
       path.endsWith('.test.ts') ||
@@ -23,7 +23,7 @@ function codeTexts(): ReadonlyArray<string> {
     ) {
       continue;
     }
-    texts.push(readFileSync(join(bookFolder, path), 'utf8'));
+    texts.push(readFileSync(join(BOOK_FOLDER, path), 'utf8'));
   }
   return texts;
 }
@@ -31,7 +31,7 @@ function codeTexts(): ReadonlyArray<string> {
 function leftoverPoses(): ReadonlyArray<string> {
   const texts = codeTexts();
   const leftovers: string[] = [];
-  for (const path of readdirSync(sheetFolder, { encoding: 'utf8', recursive: true })) {
+  for (const path of readdirSync(SHEET_FOLDER, { encoding: 'utf8', recursive: true })) {
     if (!path.endsWith(SVG_EXTENSION)) {
       continue;
     }
@@ -48,7 +48,7 @@ function leftoverPoses(): ReadonlyArray<string> {
 function missingSources(): ReadonlyArray<string> {
   const missing: string[] = [];
   for (const { source } of sheetPoses) {
-    if (existsSync(join(sheetFolder, source))) {
+    if (existsSync(join(SHEET_FOLDER, source))) {
       continue;
     }
     missing.push(source);

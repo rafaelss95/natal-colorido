@@ -5,17 +5,17 @@ import { sessionReplay } from '#source/session-replay';
 import {
   checkoutClickCount,
   checkoutClicks,
-  checkoutHost,
+  CHECKOUT_HOST,
   heroBuyLink,
   openShop,
   openShopBeforePostHog,
   PRIVATE_PROPERTY_PATTERN,
   SESSION_IDENTIFIER_PATTERN,
-  visitorUserAgent,
+  VISITOR_USER_AGENT,
   clickWhilePostHogLoads,
   clickThroughToCheckout,
 } from '#tests/browser/checkout-click-steps';
-import { pixelPreviewAddress } from '#tests/browser/pixel-preview';
+import { PIXEL_PREVIEW_ADDRESS } from '#tests/browser/pixel-preview';
 
 const earlyClickPropertyNames = [
   '$browser',
@@ -42,7 +42,7 @@ const earlyClickPropertyNames = [
   'utm_content',
 ] as const;
 
-test.use({ userAgent: visitorUserAgent });
+test.use({ userAgent: VISITOR_USER_AGENT });
 
 test('with consent, a buy click sends checkout_clicked once with the campaign and the ad', async ({
   page,
@@ -72,7 +72,7 @@ test('a click before PostHog starts still sends checkout_clicked once, with the 
     $os: 'Windows',
     $pathname: '/',
     $process_person_profile: false,
-    $raw_user_agent: visitorUserAgent,
+    $raw_user_agent: VISITOR_USER_AGENT,
     $session_id: expect.stringMatching(SESSION_IDENTIFIER_PATTERN),
     $timezone: 'America/Sao_Paulo',
     checkout_location: CheckoutLocation.HERO,
@@ -103,7 +103,7 @@ test('a keyboard press on a buy link opens the checkout and sends one event', as
   const visit = await openShop(page, CookieChoice.ACCEPTED);
   await heroBuyLink(page).focus();
   await page.keyboard.press('Enter');
-  await page.waitForURL((url) => url.hostname === checkoutHost);
+  await page.waitForURL((url) => url.hostname === CHECKOUT_HOST);
   await expect.poll(() => checkoutClickCount(visit)).toBe(1);
 });
 
@@ -113,7 +113,7 @@ for (const choice of [null, CookieChoice.REFUSED] as const) {
   }) => {
     const visit = await openShop(page, choice);
     await heroBuyLink(page).click();
-    await page.waitForURL((url) => url.hostname === checkoutHost);
+    await page.waitForURL((url) => url.hostname === CHECKOUT_HOST);
     expect(new URL(page.url()).searchParams.get('utm_content')).toBe('video-ceia');
     expect(visit.postHogRequests).toEqual([]);
   });
@@ -131,9 +131,9 @@ test('after the consent is taken back in another tab, the buy link opens the che
     },
     [COOKIE_CHOICE_STORAGE_KEY, CookieChoice.REFUSED] as const,
   );
-  await otherTab.goto(`${pixelPreviewAddress}/`);
+  await otherTab.goto(`${PIXEL_PREVIEW_ADDRESS}/`);
   await otherTab.close();
   await heroBuyLink(page).click();
-  await page.waitForURL((url) => url.hostname === checkoutHost);
+  await page.waitForURL((url) => url.hostname === CHECKOUT_HOST);
   expect(await checkoutClicks(visit)).toEqual([]);
 });

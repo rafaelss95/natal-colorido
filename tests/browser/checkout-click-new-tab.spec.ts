@@ -2,13 +2,13 @@ import { expect, test } from '@playwright/test';
 import { CookieChoice } from '#source/cookie-consent';
 import {
   checkoutClickCount,
-  checkoutHost,
+  CHECKOUT_HOST,
   heroBuyLink,
   openShop,
-  visitorUserAgent,
+  VISITOR_USER_AGENT,
 } from '#tests/browser/checkout-click-steps';
 
-test.use({ userAgent: visitorUserAgent });
+test.use({ userAgent: VISITOR_USER_AGENT });
 
 const NEW_TAB_CLICK_COUNT = 2;
 
@@ -27,12 +27,12 @@ test('opening the checkout in a new tab keeps the shop open and sends one event 
     context.waitForEvent('page'),
     heroBuyLink(page).click({ modifiers: ['ControlOrMeta'] }),
   ]);
-  await newTab.waitForURL((url) => url.hostname === checkoutHost);
+  await newTab.waitForURL((url) => url.hostname === CHECKOUT_HOST);
   const [middleTab] = await Promise.all([
     context.waitForEvent('page'),
     heroBuyLink(page).click({ button: 'middle' }),
   ]);
-  await middleTab.waitForURL((url) => url.hostname === checkoutHost);
+  await middleTab.waitForURL((url) => url.hostname === CHECKOUT_HOST);
   expect(page.url()).toBe(shopAddress);
   await page.close({ runBeforeUnload: true });
   await expect.poll(() => checkoutClickCount(visit)).toBe(NEW_TAB_CLICK_COUNT);

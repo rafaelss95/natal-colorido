@@ -4,7 +4,7 @@ import type { PixelRecording } from '#tests/browser/pixel-steps';
 import { CheckoutLocation } from '#source/checkout-location';
 import { COOKIE_CHOICE_STORAGE_KEY, CookieChoice } from '#source/cookie-consent';
 import { leaveThroughTop, settleVisit } from '#tests/browser/exit-offer-steps';
-import { pixelPreviewAddress } from '#tests/browser/pixel-preview';
+import { PIXEL_PREVIEW_ADDRESS } from '#tests/browser/pixel-preview';
 import { callsNamed, eventDetails, recordPixel, savedChoice } from '#tests/browser/pixel-steps';
 
 const LOAD_COUNT = 2;
@@ -26,7 +26,7 @@ const visitTags = {
   utm_source: 'instagram',
 } as const;
 
-test.use({ baseURL: pixelPreviewAddress });
+test.use({ baseURL: PIXEL_PREVIEW_ADDRESS });
 
 test('the production page loads the pixel in the head, before the shop it reports on', async ({
   request,

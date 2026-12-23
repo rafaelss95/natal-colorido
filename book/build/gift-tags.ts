@@ -39,7 +39,7 @@ export const tagPoses = [
   SpriteName.RUBI_ORNAMENT,
   SpriteName.ALGODAO_STAR,
 ] as const;
-export const giftTagCount = tagPoses.length + friendDrawingIds.length;
+export const GIFT_TAG_COUNT = tagPoses.length + friendDrawingIds.length;
 
 export function giftTagPages(assets: CrispimMailAssets): ReadonlyArray<KitPage> {
   const poseTags = tagPoses.map((name) =>

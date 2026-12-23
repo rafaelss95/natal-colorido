@@ -4,7 +4,7 @@ import sharp from 'sharp';
 import { DECEMBER_MONTH_NUMBER } from '#source/christmas-clock';
 import { copy, priceDeadline } from '#source/copy';
 import { OFFER_LAST_DAY_NUMBER } from '#source/offer-calendar';
-import { regularPriceText } from '#source/price-texts';
+import { REGULAR_PRICE_TEXT } from '#source/price-texts';
 import { ColorScheme } from '#tests/browser/color-scheme';
 import { MissingPartError } from '#tests/browser/missing-part-error';
 
@@ -67,7 +67,7 @@ async function measureFixedBar(page: Page): Promise<void> {
       return content?.trim() ?? '';
     }),
   );
-  expect(contents).toContain(regularPriceText);
+  expect(contents).toContain(REGULAR_PRICE_TEXT);
   expect(contents).toContain(priceDeadline(OFFER_LAST_DAY_NUMBER, DECEMBER_MONTH_NUMBER));
   for (const text of texts) {
     await expectContrast(text);

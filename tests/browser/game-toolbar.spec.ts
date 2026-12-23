@@ -4,12 +4,12 @@ import { GAME_PATH } from '#source/game-drawings';
 import { slug } from '#source/slug';
 import { overlaps } from '#tests/browser/boxes';
 
-const workshopPath = GAME_PATH + slug(copy.text.drawingWorkshop);
+const WORKSHOP_PATH = GAME_PATH + slug(copy.text.drawingWorkshop);
 
 test.use({ reducedMotion: 'reduce' });
 
 test('the toolbar and the title never cover the drawing', async ({ page }) => {
-  await page.goto(workshopPath);
+  await page.goto(WORKSHOP_PATH);
   const title = page.getByRole('heading', { name: copy.text.drawingWorkshop });
   await expect(title).toBeVisible();
   const sheet = await page.locator('[data-part="game-sheet"]').boundingBox();

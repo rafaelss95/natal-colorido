@@ -2,20 +2,20 @@ import { expect, test } from '@playwright/test';
 import { siteAddress } from '#source/site-address';
 import { productionUrl } from '#source/site-url';
 
-const origin = productionUrl(siteAddress);
+const ORIGIN = productionUrl(siteAddress);
 
 test('every page names its production address as canonical', async ({ page }) => {
   await page.goto('/privacidade/');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    new URL('/privacidade/', origin).href,
+    new URL('/privacidade/', ORIGIN).href,
   );
 });
 
 test('search engines get the robots rules and the sitemap', async ({ page }) => {
   const robots = await page.request.get('/robots.txt');
-  expect(await robots.text()).toContain(`Sitemap: ${new URL('/sitemap.xml', origin).href}`);
+  expect(await robots.text()).toContain(`Sitemap: ${new URL('/sitemap.xml', ORIGIN).href}`);
   const sitemap = await page.request.get('/sitemap.xml');
   expect(sitemap.headers()['content-type']).toMatch(/xml/u);
-  expect(await sitemap.text()).toContain(`<loc>${new URL('/', origin).href}</loc>`);
+  expect(await sitemap.text()).toContain(`<loc>${new URL('/', ORIGIN).href}</loc>`);
 });

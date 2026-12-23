@@ -12,7 +12,7 @@ const COLOR_TOLERANCE_NUMBER = 3;
 const PIXEL_TOLERANCE_IN_PIXELS = 1;
 const HALF_RATIO = 0.5;
 const DARK_TOOLTIP_BACKGROUND = 'rgb(46, 34, 28)';
-const housePath = GAME_PATH + slug(copy.text.drawingGingerbreadHouse);
+const HOUSE_PATH = GAME_PATH + slug(copy.text.drawingGingerbreadHouse);
 const zoomLabels = [copy.text.gameZoomFit, copy.text.gameZoomIn, copy.text.gameZoomOut] as const;
 
 test.use({ reducedMotion: 'reduce' });
@@ -24,7 +24,7 @@ function pixelNumber(text: string): number {
 }
 
 async function openDrawing(page: Page): Promise<void> {
-  await page.goto(housePath);
+  await page.goto(HOUSE_PATH);
   await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
   await expect(
     page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse }),

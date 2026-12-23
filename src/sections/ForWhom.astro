@@ -12,15 +12,15 @@ import type { EdgeSlope } from '#source/props/edge-slope';
 type Props = { slope: EdgeSlope };
 
 const { slope } = Astro.props;
-const PHOTO_LARGE_WIDTH_IN_PIXELS = 1200;
-const PHOTO_MEDIUM_WIDTH_IN_PIXELS = 800;
-const PHOTO_SMALL_WIDTH_IN_PIXELS = 400;
-const PHOTO_MIDDLE_WIDTH_IN_PIXELS = 640;
+const photoLargeWidthInPixels = 1200;
+const photoMediumWidthInPixels = 800;
+const photoSmallWidthInPixels = 400;
+const photoMiddleWidthInPixels = 640;
 const photoWidthsInPixels = [
-  PHOTO_SMALL_WIDTH_IN_PIXELS,
-  PHOTO_MIDDLE_WIDTH_IN_PIXELS,
-  PHOTO_MEDIUM_WIDTH_IN_PIXELS,
-  PHOTO_LARGE_WIDTH_IN_PIXELS,
+  photoSmallWidthInPixels,
+  photoMiddleWidthInPixels,
+  photoMediumWidthInPixels,
+  photoLargeWidthInPixels,
 ] as const;
 ---
 <section class="section section-yellow" data-part="for-whom">

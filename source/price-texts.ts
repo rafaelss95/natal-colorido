@@ -13,8 +13,8 @@ import { prices } from '#source/prices';
 
 const CENTS_PER_REAL_COUNT = 100;
 const priceFormat = new Intl.NumberFormat('pt-BR', { currency: 'BRL', style: 'currency' });
-export const offerPriceText = formattedPrice(prices.offerInCents);
-export const regularPriceText = formattedPrice(prices.regularInCents);
+export const OFFER_PRICE_TEXT = formattedPrice(prices.offerInCents);
+export const REGULAR_PRICE_TEXT = formattedPrice(prices.regularInCents);
 const exitOfferDuringOffer = {
   text: exitOfferPriceText(
     gameDrawings.length,
@@ -42,10 +42,10 @@ export const phaseTexts = {
     [PricePhase.REGULAR]: copy.text.priceLabel,
   },
   price: {
-    [PricePhase.LAST_DAY]: offerPriceText,
-    [PricePhase.LAST_DAYS]: offerPriceText,
-    [PricePhase.OFFER]: offerPriceText,
-    [PricePhase.REGULAR]: regularPriceText,
+    [PricePhase.LAST_DAY]: OFFER_PRICE_TEXT,
+    [PricePhase.LAST_DAYS]: OFFER_PRICE_TEXT,
+    [PricePhase.OFFER]: OFFER_PRICE_TEXT,
+    [PricePhase.REGULAR]: REGULAR_PRICE_TEXT,
   },
   priceNote: {
     [PricePhase.LAST_DAY]: copy.text.priceNoteLastDay,

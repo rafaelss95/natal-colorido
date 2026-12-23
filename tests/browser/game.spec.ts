@@ -10,9 +10,11 @@ import { labelCenters, paintNextPart, paintWholeDrawing } from '#tests/browser/g
 import { MissingPartError } from '#tests/browser/missing-part-error';
 import { securityViolations } from '#tests/browser/security-steps';
 
-const housePath = GAME_PATH + slug(copy.text.drawingGingerbreadHouse);
+const HOUSE_PATH = GAME_PATH + slug(copy.text.drawingGingerbreadHouse);
 const THUMBNAIL_SHAPE_RATIO = 1.25;
-const simpleDrawingCount = gameDrawings.filter(({ level }) => level === DrawingLevel.SIMPLE).length;
+const SIMPLE_DRAWING_COUNT = gameDrawings.filter(
+  ({ level }) => level === DrawingLevel.SIMPLE,
+).length;
 
 test.use({ reducedMotion: 'reduce' });
 
@@ -29,7 +31,7 @@ test('the drawings lists every drawing and filters by level', async ({ page }) =
   const simpleFilter = page.getByRole('button', { name: copy.text.gameFilterSimple });
   await simpleFilter.click();
   await expect(simpleFilter).toHaveAttribute('aria-pressed', 'true');
-  await expect(drawings.locator('visible=true')).toHaveCount(simpleDrawingCount);
+  await expect(drawings.locator('visible=true')).toHaveCount(SIMPLE_DRAWING_COUNT);
 });
 
 test('a drawing opens below the site header and goes back to the drawings', async ({ page }) => {
@@ -51,7 +53,7 @@ test('drawing paths support back and forward without a document request', async 
     }
   });
   await page.getByRole('button', { name: copy.text.drawingGingerbreadHouse }).click();
-  await expect(page).toHaveURL(housePath);
+  await expect(page).toHaveURL(HOUSE_PATH);
   await expect(
     page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse }),
   ).toBeVisible();
@@ -59,7 +61,7 @@ test('drawing paths support back and forward without a document request', async 
   await expect(page).toHaveURL(GAME_PATH);
   await expect(page.getByRole('heading', { name: copy.text.gameTitle })).toBeVisible();
   await page.goForward();
-  await expect(page).toHaveURL(housePath);
+  await expect(page).toHaveURL(HOUSE_PATH);
   await expect(
     page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse }),
   ).toBeVisible();
@@ -67,21 +69,21 @@ test('drawing paths support back and forward without a document request', async 
 });
 
 test('a shared drawing path opens directly and survives a reload', async ({ page }) => {
-  const response = await page.goto(housePath);
+  const response = await page.goto(HOUSE_PATH);
   expect(response?.ok()).toBe(true);
   const heading = page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse });
   await expect(heading).toBeVisible();
-  await expect(page).toHaveURL(housePath);
+  await expect(page).toHaveURL(HOUSE_PATH);
   const reload = await page.reload();
   expect(reload?.ok()).toBe(true);
   await expect(heading).toBeVisible();
-  await expect(page).toHaveURL(housePath);
+  await expect(page).toHaveURL(HOUSE_PATH);
   await expect(page.getByText(copy.text.gameLoading)).toBeHidden();
 });
 
 test('a legacy drawing hash becomes a title path and preserves the query', async ({ page }) => {
   await page.goto(`${GAME_PATH}?from=book#gingerbread-house`);
-  await expect(page).toHaveURL(`${housePath}?from=book`);
+  await expect(page).toHaveURL(`${HOUSE_PATH}?from=book`);
   await expect(
     page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse }),
   ).toBeVisible();
@@ -260,7 +262,7 @@ test('the drawing thumbnails keep their shape', async ({ page }) => {
 });
 
 test('pressing Espiar twice leaves the tools in place', async ({ page }) => {
-  await page.goto(housePath);
+  await page.goto(HOUSE_PATH);
   await expect(page.getByRole('button', { name: copy.text.gamePeek })).toBeVisible();
   const peek = page.getByRole('button', { name: copy.text.gamePeek });
   const pressedPeek = page.getByRole('button', { name: copy.text.gamePeekBack });
@@ -282,7 +284,7 @@ test('a reloaded drawing shows only steady controls until the card is measured',
     await scriptsReleased;
     await route.continue();
   });
-  await page.goto(housePath, { waitUntil: 'commit' });
+  await page.goto(HOUSE_PATH, { waitUntil: 'commit' });
   const back = page.getByRole('button', { name: copy.text.gameBackLabel });
   await expect(page.getByText(copy.text.gameLoading)).toBeVisible();
   await expect(page.getByRole('button', { name: copy.text.gameZoomIn })).toBeHidden();
@@ -321,7 +323,7 @@ test('a finished drawing reopens with the last color selected', async ({ page })
 
 async function readFinishedColors(page: Page, part: PaintedLabel): Promise<FinishedColors> {
   const reading = await page.evaluate((pagePart) => {
-    const CENTER_DIVISOR = 2;
+    const centerDivisor = 2;
     const done = document.querySelector<HTMLCanvasElement>('[data-part="game-done-image"]');
     const paint = document.querySelector<HTMLCanvasElement>('[data-part="game-paint"]');
     const dot = [
@@ -341,8 +343,8 @@ async function readFinishedColors(page: Page, part: PaintedLabel): Promise<Finis
     }
     const { height, width } = context.canvas;
     const scale = Math.min(width / paint.width, height / paint.height);
-    const left = (width - paint.width * scale) / CENTER_DIVISOR;
-    const top = (height - paint.height * scale) / CENTER_DIVISOR;
+    const left = (width - paint.width * scale) / centerDivisor;
+    const top = (height - paint.height * scale) / centerDivisor;
     const pixelX = Math.round(left + pagePart.column * scale);
     const pixelY = Math.round(top + pagePart.row * scale);
     return {

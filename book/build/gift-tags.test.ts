@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { giftTagCount, giftTagPages, tagOutlinePath, tagPoses } from '#build/gift-tags';
+import { GIFT_TAG_COUNT, giftTagPages, tagOutlinePath, tagPoses } from '#build/gift-tags';
 import { bookCopy } from '#source/copy';
 
 const FRAME_OFFSET_IN_PIXELS = 10;
@@ -29,7 +29,9 @@ test('fills one page with the main characters and one with their friends', () =>
   const [firstPose] = tagPoses;
   expect(poseTags?.match(/class="gift-tag"/gu)).toHaveLength(tagPoses.length);
   expect(poseTags).toContain(`src="file:///work/poses/${firstPose}.svg"`);
-  expect(friendTags?.match(/class="cast-portrait"/gu)).toHaveLength(giftTagCount - tagPoses.length);
+  expect(friendTags?.match(/class="cast-portrait"/gu)).toHaveLength(
+    GIFT_TAG_COUNT - tagPoses.length,
+  );
   expect(friendTags).toContain('src="file:///book/art/teddy-color.svg"');
   expect(pages.every(({ title }) => title === bookCopy.text.crispimMailTagsPageTitle)).toBe(true);
 });
@@ -38,6 +40,6 @@ test('gives every tag a different character', () => {
   const sources = giftTagPages(assets).flatMap(({ content }) =>
     Array.from(content.matchAll(/src="(?<source>[^"]+)"/gu), (match) => match.groups?.source),
   );
-  expect(sources).toHaveLength(giftTagCount);
-  expect(new Set(sources).size).toBe(giftTagCount);
+  expect(sources).toHaveLength(GIFT_TAG_COUNT);
+  expect(new Set(sources).size).toBe(GIFT_TAG_COUNT);
 });

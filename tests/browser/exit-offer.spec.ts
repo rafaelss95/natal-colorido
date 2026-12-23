@@ -8,7 +8,7 @@ import { accessibilityViolations } from '#tests/browser/accessibility-steps';
 import { requiredBox } from '#tests/browser/boxes';
 import {
   SETTLED_VISIT_IN_MILLISECONDS,
-  exitOfferTitle,
+  EXIT_OFFER_TITLE,
   leaveThroughTop,
   openPage,
   settleVisit,
@@ -22,7 +22,7 @@ test('a desktop visitor leaving through the top sees the offer once', async ({ p
   await openPage(page);
   await settleVisit(page);
   await leaveThroughTop(page);
-  const offer = page.getByRole('dialog', { name: exitOfferTitle });
+  const offer = page.getByRole('dialog', { name: EXIT_OFFER_TITLE });
   await expect(offer).toBeVisible();
   await offer.getByRole('button', { name: copy.text.exitOfferCloseLabel }).click();
   await expect(offer).toBeHidden();
@@ -40,7 +40,7 @@ test('the exit offer ends in one buy bar attached to its corner and also closes 
   await openPage(page);
   await settleVisit(page);
   await leaveThroughTop(page);
-  const offer = page.getByRole('dialog', { name: exitOfferTitle });
+  const offer = page.getByRole('dialog', { name: EXIT_OFFER_TITLE });
   const buyButton = offer.getByRole('link', { name: copy.text.buyFullTitle });
   await expect(buyButton).toBeVisible();
   await expect(offer.getByRole('link')).toHaveCount(1);
@@ -61,7 +61,7 @@ test('the exit offer ends in one buy bar attached to its corner and also closes 
 test('a visitor who just arrived is not interrupted', async ({ page }) => {
   await openPage(page);
   await leaveThroughTop(page);
-  await expect(page.getByRole('dialog', { name: exitOfferTitle })).toBeHidden();
+  await expect(page.getByRole('dialog', { name: EXIT_OFFER_TITLE })).toBeHidden();
 });
 
 test('a visitor who already went to checkout is not interrupted', async ({ page }) => {
@@ -74,14 +74,14 @@ test('a visitor who already went to checkout is not interrupted', async ({ page 
   await expect(page.getByRole('main')).toBeVisible();
   await settleVisit(page);
   await leaveThroughTop(page);
-  await expect(page.getByRole('dialog', { name: exitOfferTitle })).toBeHidden();
+  await expect(page.getByRole('dialog', { name: EXIT_OFFER_TITLE })).toBeHidden();
 });
 
 test('the exit offer has no accessibility violations', async ({ page }) => {
   await openPage(page);
   await settleVisit(page);
   await leaveThroughTop(page);
-  await expect(page.getByRole('dialog', { name: exitOfferTitle })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: EXIT_OFFER_TITLE })).toBeVisible();
   expect(await accessibilityViolations(page)).toEqual([]);
 });
 
@@ -90,7 +90,7 @@ test('typing the offer shortcut opens the exit offer at once without marking it 
 }) => {
   await page.goto('/');
   await page.keyboard.type(shortcutWord(Shortcut.EXIT_OFFER));
-  const offer = page.getByRole('dialog', { name: exitOfferTitle });
+  const offer = page.getByRole('dialog', { name: EXIT_OFFER_TITLE });
   await expect(offer).toBeVisible();
   await offer.getByRole('button', { name: copy.text.exitOfferCloseLabel }).click();
   await openPage(page);

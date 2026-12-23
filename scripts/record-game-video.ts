@@ -42,11 +42,11 @@ const VIDEO_WIDTH_IN_PIXELS = 720;
 const VIEWPORT_HEIGHT_IN_PIXELS = 800;
 const DRAWING_ID = 'teddy';
 const PAINTED_PATH = 'src/assets/videos/game-preview-painted.jpg';
-const paintedScale = `scale=${String(PAINTED_WIDTH_IN_PIXELS)}:${String(PAINTED_HEIGHT_IN_PIXELS)}:flags=lanczos`;
+const PAINTED_SCALE = `scale=${String(PAINTED_WIDTH_IN_PIXELS)}:${String(PAINTED_HEIGHT_IN_PIXELS)}:flags=lanczos`;
 const POSTER_PATH = 'src/assets/videos/game-preview-poster.jpg';
 const TAP_HIGHLIGHT_STYLE = '* { -webkit-tap-highlight-color: transparent; }';
 const VIDEO_PATH = 'public/videos/game-preview.mp4';
-const videoScale = `scale=${String(VIDEO_WIDTH_IN_PIXELS)}:${String(VIDEO_HEIGHT_IN_PIXELS)}:flags=lanczos`;
+const VIDEO_SCALE = `scale=${String(VIDEO_WIDTH_IN_PIXELS)}:${String(VIDEO_HEIGHT_IN_PIXELS)}:flags=lanczos`;
 const ZOOM_PASS_THROUGH_STYLE = '[data-part="game-zoom"] { pointer-events: none; }';
 
 class FrameRecorder {
@@ -137,7 +137,7 @@ function encodeVideo(frameFolder: string, frameCount: number): void {
       ['-i', framePath(frameFolder, 0)],
       [
         '-filter_complex',
-        `[0:v][1:v]xfade=transition=fade:duration=${String(crossfadeInSeconds)}:offset=${String(durationInSeconds - crossfadeInSeconds)},${videoScale},format=yuv420p`,
+        `[0:v][1:v]xfade=transition=fade:duration=${String(crossfadeInSeconds)}:offset=${String(durationInSeconds - crossfadeInSeconds)},${VIDEO_SCALE},format=yuv420p`,
       ],
       ['-c:v', 'libx264', '-crf', String(VIDEO_QUALITY_FACTOR), '-preset', 'veryfast'],
       ['-threads', String(ENCODER_THREAD_COUNT)],
@@ -213,7 +213,7 @@ async function record(address: string): Promise<void> {
     await paintDrawing(recording);
     await recording.film(CELEBRATION_HOLD_IN_MILLISECONDS);
     encodeVideo(frameFolder, recording.frameCount);
-    saveStill(frameFolder, framePath(frameFolder, 0), POSTER_PATH, videoScale);
+    saveStill(frameFolder, framePath(frameFolder, 0), POSTER_PATH, VIDEO_SCALE);
     await savePaintedDrawing(context, frameFolder, address);
   } finally {
     await browser.close();
@@ -245,7 +245,7 @@ async function savePaintedDrawing(
   await settleAnimations(page);
   const screenshotPath = join(frameFolder, 'painted.jpg');
   writeFileSync(screenshotPath, await stableScreenshot(page));
-  saveStill(frameFolder, screenshotPath, PAINTED_PATH, paintedScale);
+  saveStill(frameFolder, screenshotPath, PAINTED_PATH, PAINTED_SCALE);
 }
 
 function saveStill(frameFolder: string, sourcePath: string, path: string, scale: string): void {

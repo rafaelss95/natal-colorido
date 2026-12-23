@@ -1,9 +1,9 @@
 import { join } from 'node:path';
 import { writeCharacterPortraits } from '#build/character-portraits';
 
-const bookFolder = join(import.meta.dirname, '..');
+const BOOK_FOLDER = join(import.meta.dirname, '..');
 
 await writeCharacterPortraits(
-  join(bookFolder, 'art'),
-  join(bookFolder, '..', 'src', 'assets', 'characters'),
+  join(BOOK_FOLDER, 'art'),
+  join(BOOK_FOLDER, '..', 'src', 'assets', 'characters'),
 );

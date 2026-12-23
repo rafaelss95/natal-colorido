@@ -39,7 +39,7 @@ const flakes = [
   [250, 450],
   [480, 420],
 ] as const;
-const globe = circle(360, 400, 290);
+const GLOBE = circle(360, 400, 290);
 const rim = { height: 40, left: 120, top: 650, width: 480 } as const;
 const plinth = { height: 40, left: 90, top: 840, width: 540 } as const;
 
@@ -54,7 +54,7 @@ export function drawSnowGlobe(sprites: SpriteSource): Drawing {
   for (const [centerX, centerY] of sparkles) {
     sparkleStar(drawing, { centerX, centerY, size: 16 });
   }
-  drawing.shape(globe, {
+  drawing.shape(GLOBE, {
     colorWidth: 8,
     fill: GlobeColor.GLASS,
     lineWidth: 7,
@@ -88,7 +88,7 @@ export function drawSnowGlobe(sprites: SpriteSource): Drawing {
 }
 
 function drawGlobeBase(drawing: Drawing): void {
-  drawing.shape(globe, { colorWidth: 8, fill: Color.NONE, lineFill: Color.NONE, lineWidth: 7 });
+  drawing.shape(GLOBE, { colorWidth: 8, fill: Color.NONE, lineFill: Color.NONE, lineWidth: 7 });
   drawing.paint('M170 260C200 190 260 150 320 140C270 170 230 210 210 270Z', {
     fill: Color.WHITE,
     opacity: '0.7',

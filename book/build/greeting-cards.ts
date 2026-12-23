@@ -173,7 +173,7 @@ const greetingCards = [
     level: DrawingLevel.DETAILED,
   },
 ] as const;
-export const greetingCardCount = greetingCards.length;
+export const GREETING_CARD_COUNT = greetingCards.length;
 
 export function greetingCardPages(assets: CrispimMailAssets): ReadonlyArray<KitPage> {
   return pageGroups(greetingCards, PAGE_CARD_COUNT).map((cards) => ({

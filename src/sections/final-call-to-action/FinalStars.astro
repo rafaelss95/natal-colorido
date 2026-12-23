@@ -1,7 +1,7 @@
 ---
 import { starPath } from '#source/star-path';
 
-const INNER_POINT_SCALE = 0.42;
+const innerPointScale = 0.42;
 const stars = [
   { centerX: 760, centerY: 18, radius: 5 },
   { centerX: 860, centerY: 470, radius: 5 },
@@ -22,7 +22,7 @@ const stars = [
         star.centerX,
         star.centerY,
         star.radius,
-        star.radius * INNER_POINT_SCALE,
+        star.radius * innerPointScale,
       )}
     />
   ))}

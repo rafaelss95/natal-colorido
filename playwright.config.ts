@@ -11,7 +11,7 @@ const LOCAL_HOSTS = 'localhost,127.0.0.1';
 const PIXEL_PREVIEW_TIMEOUT_IN_MILLISECONDS = 180_000;
 const PREVIEW_PORT_NUMBER = 4321;
 const IPHONE_TEST_PATTERN = /checkout-click-(?:instagram|iphone)\.spec\.ts/u;
-const isContinuousIntegration = process.env.CI != null;
+const IS_CONTINUOUS_INTEGRATION = process.env.CI != null;
 
 export default defineConfig({
   expect: {
@@ -55,8 +55,8 @@ export default defineConfig({
       },
     },
   ],
-  reporter: isContinuousIntegration ? [['github'], ['html', { open: 'never' }]] : 'list',
-  retries: isContinuousIntegration ? CONTINUOUS_INTEGRATION_RETRY_COUNT : 0,
+  reporter: IS_CONTINUOUS_INTEGRATION ? [['github'], ['html', { open: 'never' }]] : 'list',
+  retries: IS_CONTINUOUS_INTEGRATION ? CONTINUOUS_INTEGRATION_RETRY_COUNT : 0,
   snapshotPathTemplate: 'tests/browser/screenshots/{projectName}/{arg}{ext}',
   testDir: 'tests/browser',
   use: {
@@ -69,7 +69,7 @@ export default defineConfig({
     {
       command: `pnpm run preview --ignore-lock --port ${String(PREVIEW_PORT_NUMBER)}`,
       port: PREVIEW_PORT_NUMBER,
-      reuseExistingServer: !isContinuousIntegration,
+      reuseExistingServer: !IS_CONTINUOUS_INTEGRATION,
     },
     {
       command: `pnpm run build --outDir ${PIXEL_PREVIEW_FOLDER} && pnpm run preview --ignore-lock --outDir ${PIXEL_PREVIEW_FOLDER} --port ${String(PIXEL_PREVIEW_PORT_NUMBER)}`,
@@ -79,7 +79,7 @@ export default defineConfig({
         WORKERS_CI_BRANCH: 'main',
       },
       port: PIXEL_PREVIEW_PORT_NUMBER,
-      reuseExistingServer: !isContinuousIntegration,
+      reuseExistingServer: !IS_CONTINUOUS_INTEGRATION,
       timeout: PIXEL_PREVIEW_TIMEOUT_IN_MILLISECONDS,
     },
   ],

@@ -7,7 +7,7 @@ import { isMetaPixelEnabled, metaPixelEnvironmentFrom } from '#source/meta-pixel
 import { siteAddress } from '#source/site-address';
 import { siteUrl } from '#source/site-url';
 
-const isMetaPixelOn = isMetaPixelEnabled(metaPixelEnvironmentFrom(process.env).flag);
+const IS_META_PIXEL_ON = isMetaPixelEnabled(metaPixelEnvironmentFrom(process.env).flag);
 
 export default defineConfig({
   build: { inlineStylesheets: 'always' },
@@ -17,8 +17,8 @@ export default defineConfig({
   scopedStyleStrategy: 'where',
   security: {
     csp: {
-      directives: [...contentSecurityDirectivesFor(isMetaPixelOn)],
-      scriptDirective: { resources: [...scriptSourcesFor(isMetaPixelOn)] },
+      directives: [...contentSecurityDirectivesFor(IS_META_PIXEL_ON)],
+      scriptDirective: { resources: [...scriptSourcesFor(IS_META_PIXEL_ON)] },
     },
   },
   site: siteUrl(siteAddress),

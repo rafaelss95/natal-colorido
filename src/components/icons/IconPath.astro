@@ -8,12 +8,12 @@ type Props = {
   strokeWidth?: number;
 };
 
-const DEFAULT_STROKE_WIDTH_IN_PIXELS = 2;
+const defaultStrokeWidthInPixels = 2;
 const {
   fill = IconFill.OUTLINE,
   path,
   size = IconSize.MEDIUM,
-  strokeWidth = DEFAULT_STROKE_WIDTH_IN_PIXELS,
+  strokeWidth = defaultStrokeWidthInPixels,
 } = Astro.props;
 const sizeClasses = {
   [IconSize.EXTRA_LARGE]: 'icon-path-20',

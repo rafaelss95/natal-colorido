@@ -23,31 +23,36 @@ import { BookPage } from '#source/ebook';
 import { NUMBERED_BOOK_FILE, gameDrawings } from '#source/game-drawings';
 
 const MILLISECONDS_IN_SECOND = 1000;
-const bookFolder = join(import.meta.dirname, '..');
-const repositoryFolder = join(bookFolder, '..');
-const artFolder = join(bookFolder, 'art');
-const outputFolder = join(bookFolder, 'out');
-const gameFolder = join(outputFolder, 'game');
-const pagesFolder = join(outputFolder, 'site', 'pages');
-const samplesFolder = join(outputFolder, 'site', 'samples');
-const siteFolders = [gameFolder, pagesFolder, samplesFolder] as const;
+const BOOK_FOLDER = join(import.meta.dirname, '..');
+const REPOSITORY_FOLDER = join(BOOK_FOLDER, '..');
+const ART_FOLDER = join(BOOK_FOLDER, 'art');
+const OUTPUT_FOLDER = join(BOOK_FOLDER, 'out');
+const GAME_FOLDER = join(OUTPUT_FOLDER, 'game');
+const PAGES_FOLDER = join(OUTPUT_FOLDER, 'site', 'pages');
+const SAMPLES_FOLDER = join(OUTPUT_FOLDER, 'site', 'samples');
+const siteFolders = [GAME_FOLDER, PAGES_FOLDER, SAMPLES_FOLDER] as const;
 const segmentationFrame = { height: 900, width: 720 } as const;
 
 async function analyzeDrawings(assets: BookAssets): Promise<ReadonlyMap<string, DrawingAnalysis>> {
   const analyses = new Map<string, DrawingAnalysis>();
   for (const { id } of gameDrawings) {
-    await writeThumbnails(artFolder, id, assets.thumbnailFolder);
+    await writeThumbnails(ART_FOLDER, id, assets.thumbnailFolder);
     const line = grayscale(
-      await renderPage(join(artFolder, `${id}.svg`), segmentationFrame, whiteBackground),
+      await renderPage(join(ART_FOLDER, `${id}.svg`), segmentationFrame, whiteBackground),
     );
     const color = await renderPage(
-      join(artFolder, `${id}-color.svg`),
+      join(ART_FOLDER, `${id}-color.svg`),
       segmentationFrame,
       creamBackground,
     );
     const analysis = analyzeDrawing(line, color);
     analyses.set(id, analysis);
-    await writeGameFiles({ analysis, artFolder, drawingId: id, gameFolder });
+    await writeGameFiles({
+      analysis,
+      artFolder: ART_FOLDER,
+      drawingId: id,
+      gameFolder: GAME_FOLDER,
+    });
     await writeSolvedImage(analysis, line, join(assets.solvedFolder, `${id}.jpg`));
   }
   return analyses;
@@ -57,11 +62,11 @@ async function buildBook(): Promise<void> {
   const startedAt = performance.now();
   const workFolder = mkdtempSync(join(tmpdir(), 'natal-colorido-book-'));
   const assets = {
-    artFolder,
+    artFolder: ART_FOLDER,
     solvedFolder: join(workFolder, 'solved'),
     thumbnailFolder: join(workFolder, 'thumbnails'),
   };
-  const folders = [gameFolder, pagesFolder, samplesFolder, assets.solvedFolder];
+  const folders = [GAME_FOLDER, PAGES_FOLDER, SAMPLES_FOLDER, assets.solvedFolder];
   for (const folder of siteFolders) {
     rmSync(folder, { force: true, recursive: true });
   }
@@ -73,11 +78,15 @@ async function buildBook(): Promise<void> {
     logStep('game files', startedAt);
     await printBooks(assets, [...analyses.values()], workFolder);
     logStep('books', startedAt);
-    await writeSiteImages(artFolder, pagesFolder, samplesFolder);
-    await writeBookPageImages(bookPages(assets, [...analyses.values()]), samplesFolder, workFolder);
+    await writeSiteImages(ART_FOLDER, PAGES_FOLDER, SAMPLES_FOLDER);
+    await writeBookPageImages(
+      bookPages(assets, [...analyses.values()]),
+      SAMPLES_FOLDER,
+      workFolder,
+    );
     logStep('site images', startedAt);
     installSiteFiles();
-    saveDeliveredDigests(repositoryFolder, DeliveredProduct.BOOK);
+    saveDeliveredDigests(REPOSITORY_FOLDER, DeliveredProduct.BOOK);
   } finally {
     rmSync(workFolder, { force: true, recursive: true });
   }
@@ -110,17 +119,17 @@ function bookPages(
 }
 
 function installSiteFiles(): void {
-  const assetsFolder = join(repositoryFolder, 'src', 'assets');
+  const assetsFolder = join(REPOSITORY_FOLDER, 'src', 'assets');
   for (const [folder, name] of [
-    [gameFolder, 'game'],
-    [pagesFolder, 'pages'],
-    [samplesFolder, 'samples'],
+    [GAME_FOLDER, 'game'],
+    [PAGES_FOLDER, 'pages'],
+    [SAMPLES_FOLDER, 'samples'],
   ] as const) {
     const target = join(assetsFolder, name);
     rmSync(target, { force: true, recursive: true });
     cpSync(folder, target, { recursive: true });
   }
-  cpSync(join(outputFolder, 'pinte-por-numero.pdf'), join(repositoryFolder, NUMBERED_BOOK_FILE));
+  cpSync(join(OUTPUT_FOLDER, 'pinte-por-numero.pdf'), join(REPOSITORY_FOLDER, NUMBERED_BOOK_FILE));
 }
 
 function logStep(step: string, startedAt: number): void {
@@ -138,12 +147,12 @@ async function printBooks(
       {
         html: bookDocument(assets),
         name: 'natal-colorido',
-        pdfPath: join(outputFolder, 'natal-colorido.pdf'),
+        pdfPath: join(OUTPUT_FOLDER, 'natal-colorido.pdf'),
       },
       {
         html: numberedBookDocument(assets, analyses),
         name: 'pinte-por-numero',
-        pdfPath: join(outputFolder, 'pinte-por-numero.pdf'),
+        pdfPath: join(OUTPUT_FOLDER, 'pinte-por-numero.pdf'),
       },
     ],
     workFolder,

@@ -6,7 +6,7 @@ const TOOLTIP_FADE_IN_MILLISECONDS = 200;
 const share = requiredElement('[data-part="share"]', HTMLElement);
 const copyButton = requiredElement('[data-part="share-copy"]', HTMLButtonElement);
 const announcement = requiredElement('[data-part="share-announcement"]', HTMLElement);
-const shareUrl = share.dataset.shareUrl ?? globalThis.location.origin;
+const SHARE_URL = share.dataset.shareUrl ?? globalThis.location.origin;
 let copyCount = 0;
 function restoreTooltip(): void {
   copyButton.toggleAttribute('data-tooltip-dismissed', false);
@@ -65,6 +65,6 @@ copyButton.addEventListener('click', () => {
 });
 
 async function copyShareUrl(): Promise<void> {
-  const isCopied = await finishes(navigator.clipboard.writeText(shareUrl));
-  showCopied(isCopied ? (copyButton.dataset.tooltipFeedback ?? '') : shareUrl);
+  const isCopied = await finishes(navigator.clipboard.writeText(SHARE_URL));
+  showCopied(isCopied ? (copyButton.dataset.tooltipFeedback ?? '') : SHARE_URL);
 }

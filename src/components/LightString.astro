@@ -2,11 +2,11 @@
 type Props = { isFirst?: boolean };
 
 const { isFirst = false } = Astro.props;
-const BULB_SOCKET_LEFT_OFFSET_IN_PIXELS = 2.5;
-const STRING_WIDTH_IN_PIXELS = 2560;
-const WIRE_HALF_STEP_IN_PIXELS = 32;
-const WIRE_HOOK_DEPTH_IN_PIXELS = 6;
-const WIRE_STEP_IN_PIXELS = 64;
+const bulbSocketLeftOffsetInPixels = 2.5;
+const stringWidthInPixels = 2560;
+const wireHalfStepInPixels = 32;
+const wireHookDepthInPixels = 6;
+const wireStepInPixels = 64;
 const bulbColorClasses = [
   'light-string-bulb-red',
   'light-string-bulb-yellow',
@@ -14,17 +14,17 @@ const bulbColorClasses = [
   'light-string-bulb-blue',
 ] as const;
 const bulbs = Array.from(
-  { length: STRING_WIDTH_IN_PIXELS / WIRE_STEP_IN_PIXELS },
+  { length: stringWidthInPixels / wireStepInPixels },
   (_value, index) => ({
     colorClass: bulbColorClasses[index % bulbColorClasses.length],
-    middle: index * WIRE_STEP_IN_PIXELS + WIRE_HALF_STEP_IN_PIXELS,
+    middle: index * wireStepInPixels + wireHalfStepInPixels,
   }),
 );
 const wirePath = [
-  `M0 ${String(WIRE_HOOK_DEPTH_IN_PIXELS)}`,
+  `M0 ${String(wireHookDepthInPixels)}`,
   ...bulbs.map(
     ({ middle }) =>
-      `Q${String(middle)} 20 ${String(middle + WIRE_HALF_STEP_IN_PIXELS)} ${String(WIRE_HOOK_DEPTH_IN_PIXELS)}`,
+      `Q${String(middle)} 20 ${String(middle + wireHalfStepInPixels)} ${String(wireHookDepthInPixels)}`,
   ),
 ].join(' ');
 ---
@@ -33,7 +33,7 @@ const wirePath = [
     class="light-string-art"
     focusable="false"
     preserveAspectRatio="xMidYMin slice"
-    viewBox={`0 0 ${String(STRING_WIDTH_IN_PIXELS)} 28`}
+    viewBox={`0 0 ${String(stringWidthInPixels)} 28`}
   >
     {isFirst ? (
       <g id="christmas-lights">
@@ -43,7 +43,7 @@ const wirePath = [
             class="light-string-socket"
             height={4}
             width={5}
-            x={middle - BULB_SOCKET_LEFT_OFFSET_IN_PIXELS}
+            x={middle - bulbSocketLeftOffsetInPixels}
             y={12}
           />
         ))}

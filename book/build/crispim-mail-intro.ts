@@ -1,8 +1,8 @@
 import type { CrispimMailAssets } from '#build/crispim-mail-assets';
 import { bulletListHtml, howToCardHtml } from '#build/book-sheets';
 import { colorPoseUrl } from '#build/crispim-mail-assets';
-import { giftTagCount } from '#build/gift-tags';
-import { greetingCardCount } from '#build/greeting-cards';
+import { GIFT_TAG_COUNT } from '#build/gift-tags';
+import { GREETING_CARD_COUNT } from '#build/greeting-cards';
 import { copyHtml, escapeHtml, strongHtml } from '#build/html-text';
 import { levelNotes } from '#build/level-notes';
 import { levelStarsHtml } from '#build/level-stars';
@@ -24,8 +24,8 @@ const introCards = [
       bookCopy.text.crispimMailContentsLetter,
       bookCopy.text.crispimMailContentsReply,
       bookCopy.text.crispimMailContentsCertificate,
-      crispimMailContentsTags(giftTagCount),
-      crispimMailContentsColoringCards(greetingCardCount),
+      crispimMailContentsTags(GIFT_TAG_COUNT),
+      crispimMailContentsColoringCards(GREETING_CARD_COUNT),
       bookCopy.text.crispimMailContentsGiftCard,
     ],
     title: bookCopy.text.crispimMailContentsTitle,

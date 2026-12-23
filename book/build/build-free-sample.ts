@@ -5,7 +5,7 @@ import { freeSampleDocument } from '#build/free-sample-sheet';
 import { printDocuments } from '#build/pdf-printer';
 import { freeSample } from '#source/free-sample';
 
-const bookFolder = join(import.meta.dirname, '..');
+const BOOK_FOLDER = join(import.meta.dirname, '..');
 
 async function buildFreeSample(): Promise<void> {
   const workFolder = mkdtempSync(join(tmpdir(), 'natal-colorido-free-sample-'));
@@ -13,9 +13,9 @@ async function buildFreeSample(): Promise<void> {
     await printDocuments(
       [
         {
-          html: freeSampleDocument(join(bookFolder, 'art')),
+          html: freeSampleDocument(join(BOOK_FOLDER, 'art')),
           name: 'free-sample',
-          pdfPath: join(bookFolder, '..', 'public', freeSample.path),
+          pdfPath: join(BOOK_FOLDER, '..', 'public', freeSample.path),
         },
       ],
       workFolder,

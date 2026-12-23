@@ -59,9 +59,9 @@ globalThis.addEventListener('pageshow', (event) => {
     syncChoice();
   }
 });
-const savedChoice = readChoice();
-if (savedChoice != null) {
-  applyChoice(savedChoice);
+const SAVED_CHOICE = readChoice();
+if (SAVED_CHOICE != null) {
+  applyChoice(SAVED_CHOICE);
 }
 if (document.querySelector('[data-part="cookie-preview"]') != null) {
   onShortcut(Shortcut.COOKIES, previewBanner);
