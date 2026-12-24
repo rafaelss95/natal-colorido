@@ -32,7 +32,6 @@ const { image, isPressed, label, part } = Astro.props;
 <style>
   .thumb-button {
     border-radius: var(--radius-8);
-    overflow: hidden;
     position: relative;
 
     @media (--below-desktop-screen) {
@@ -41,6 +40,7 @@ const { image, isPressed, label, part } = Astro.props;
   }
 
   .thumb-button-art {
+    border-radius: inherit;
     display: block;
     height: 100%;
     object-fit: cover;

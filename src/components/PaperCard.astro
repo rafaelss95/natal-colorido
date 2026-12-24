@@ -84,10 +84,6 @@ const {
     padding: var(--space-12);
   }
 
-  .paper-card-full-bleed {
-    overflow: hidden;
-  }
-
   .paper-card-full-bleed .paper-card-caption:last-child {
     padding-block: var(--space-16);
   }
@@ -147,6 +143,10 @@ const {
     }
   }
 
+  .paper-card-full-bleed:not(.paper-card-inset) {
+    min-width: 0;
+  }
+
   .paper-card-full-bleed:not([data-part='offer-stage']) .paper-card-caption {
     border-top: 0.0625rem solid var(--line);
 
@@ -157,6 +157,7 @@ const {
 
   .paper-card-inset {
     background-color: var(--card-background);
+    overflow: hidden;
   }
 
   .paper-card:not(.paper-card-inset) {

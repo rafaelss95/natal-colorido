@@ -63,6 +63,7 @@ const sharedClasses = [
           <span class="buy-button-arrow hover-nudge">
             <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
           </span>
+          <span aria-hidden="true" class="buy-button-gloss"></span>
         </a>
       );
     case BuyButtonVariant.COMPACT:
@@ -83,6 +84,7 @@ const sharedClasses = [
                 <Price variant={PriceVariant.COMPACT} />
               </span>
             </span>
+            <span aria-hidden="true" class="buy-button-gloss"></span>
           </span>
         );
       }
@@ -95,6 +97,7 @@ const sharedClasses = [
           <span class="buy-button-arrow hover-nudge">
             <ArrowRightIcon size={IconSize.LARGE} />
           </span>
+          <span aria-hidden="true" class="buy-button-gloss"></span>
         </span>
       ) : (
         <a
@@ -107,6 +110,7 @@ const sharedClasses = [
           <span class="buy-button-arrow hover-nudge">
             <ArrowRightIcon size={IconSize.LARGE} />
           </span>
+          <span aria-hidden="true" class="buy-button-gloss"></span>
         </a>
       );
     case BuyButtonVariant.FULL:
@@ -127,6 +131,7 @@ const sharedClasses = [
           <span class="buy-button-arrow hover-nudge">
             <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
           </span>
+          <span aria-hidden="true" class="buy-button-gloss"></span>
         </a>
       );
   }
@@ -151,7 +156,6 @@ const sharedClasses = [
     align-items: center;
     color: var(--paper-white);
     justify-content: center;
-    overflow: hidden;
     position: relative;
   }
 
@@ -220,6 +224,28 @@ const sharedClasses = [
     gap: var(--space-12);
   }
 
+  .buy-button-gloss {
+    border-radius: inherit;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .buy-button-gloss::after,
+  .buy-button-shine .buy-button-gloss::before {
+    background-image: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgb(255 255 255 / 32%) 50%,
+      transparent 70%
+    );
+    content: '';
+    inset: 0;
+    position: absolute;
+    translate: -100% 0;
+  }
+
   .buy-button-label {
     align-items: center;
     display: inline-flex;
@@ -232,7 +258,7 @@ const sharedClasses = [
     padding: var(--space-8) var(--space-4);
   }
 
-  .buy-button-shine::before {
+  .buy-button-shine .buy-button-gloss::before {
     @media (prefers-reduced-motion: no-preference) {
       animation: buy-shine var(--duration-1200) var(--ease-standard)
         var(--duration-600) 2 var(--reveal-play-state);
@@ -320,22 +346,7 @@ const sharedClasses = [
     width: 100%;
   }
 
-  .buy-button::after,
-  .buy-button-shine::before {
-    background-image: linear-gradient(
-      105deg,
-      transparent 30%,
-      rgb(255 255 255 / 32%) 50%,
-      transparent 70%
-    );
-    content: '';
-    inset: 0;
-    pointer-events: none;
-    position: absolute;
-    translate: -100% 0;
-  }
-
-  .buy-button:hover::after {
+  .buy-button:hover .buy-button-gloss::after {
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       animation: buy-shine var(--duration-800) var(--ease-standard);
     }

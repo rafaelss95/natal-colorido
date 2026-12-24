@@ -34,6 +34,15 @@
   }
 }
 
+.hover-lift:hover::before {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    content: '';
+    inset: 0 -0.125rem -0.5rem;
+    position: absolute;
+    z-index: var(--layer-hover-room);
+  }
+}
+
 .hover-lift:not(:hover) {
   box-shadow: var(--card-shadow, 0 0 transparent);
 }
@@ -97,6 +106,16 @@
 .hover-press:hover:not(:active, :disabled, [aria-pressed='true'], [aria-selected='true']) {
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     transform: translateY(calc(var(--hover-rise, 0.125rem) * -1));
+  }
+}
+
+.hover-press:hover:not(:disabled, [aria-pressed='true'], [aria-selected='true'])::before,
+.hover-raise:hover:not([aria-pressed='true'])::before {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    content: '';
+    inset: 0 0 calc(var(--hover-rise, 0.125rem) * -1 - 0.125rem);
+    position: absolute;
+    z-index: var(--layer-hover-room);
   }
 }
 

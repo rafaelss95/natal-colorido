@@ -135,11 +135,16 @@ const slides = [
   .offer-gallery-stage {
     display: grid;
     height: 100%;
+    overflow: hidden;
+
+    @media (--below-desktop-screen) {
+      border-radius: var(--radius-24) var(--radius-24) 0 0;
+    }
 
     @media (--desktop-screen) {
+      border-radius: 0 var(--radius-24) var(--radius-24) 0;
       grid-column: 2;
       min-height: 0;
-      overflow: hidden;
     }
 
     @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
