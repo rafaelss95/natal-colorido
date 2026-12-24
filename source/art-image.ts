@@ -8,6 +8,7 @@ const loopVideoWidthsInPixels = { large: 720, medium: 560, small: 420, tiny: 300
 const productPairWidthsInPixels = { large: 600, medium: 400, small: 200 } as const;
 const samplePhotoWidthsInPixels = { large: 640, medium: 480, small: 320, tiny: 240 } as const;
 export const ART_IMAGE_QUALITY_PERCENT = 70;
+export const AVIF_IMAGE_QUALITY_PERCENT = 51;
 export const EMPTY_IMAGE_URL = "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'/%3E";
 export const PHONE_MEDIA = '(width < 40rem)';
 export const WIDER_THAN_PHONE_MEDIA = '(width >= 40rem)';

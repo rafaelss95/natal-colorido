@@ -1,5 +1,5 @@
 import postcssGlobalData from '@csstools/postcss-global-data';
-import { defineConfig } from 'astro/config';
+import { defineConfig, sharpImageService } from 'astro/config';
 import postcssCustomMedia from 'postcss-custom-media';
 import postcssNesting from 'postcss-nesting';
 import { contentSecurityDirectivesFor, scriptSourcesFor } from '#source/content-security';
@@ -12,6 +12,7 @@ const IS_META_PIXEL_ON = isMetaPixelEnabled(metaPixelEnvironmentFrom(process.env
 export default defineConfig({
   build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
+  image: { service: sharpImageService({ avif: { tune: 'ssim' } }) },
   output: 'static',
   redirects: { '/natal': '/', '/natal/ebook': '/#oferta' },
   scopedStyleStrategy: 'where',

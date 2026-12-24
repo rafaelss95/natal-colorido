@@ -13,12 +13,13 @@ test('the book and the game of the phone copy load only where they show', async 
   await gotoAndSettle(page, '/');
   const products = page.locator('[data-part="hero-products"]');
   const isShown = await products.isVisible();
-  const pictures = products.locator('picture img');
+  const pictures = products.locator('picture');
   await expect(pictures).toHaveCount(PHONE_PICTURE_COUNT);
   for (const picture of await pictures.all()) {
-    const sources = (await picture.getAttribute('srcset')) ?? '';
-    await expect(picture).toHaveAttribute('fetchpriority', 'high');
-    await expect(picture).toHaveAttribute('loading', 'eager');
+    const image = picture.locator('img');
+    const sources = await picture.innerHTML();
+    await expect(image).toHaveAttribute('fetchpriority', 'high');
+    await expect(image).toHaveAttribute('loading', 'eager');
     const requested = imagePaths.filter(
       (url) => url.startsWith('http') && sources.includes(new URL(url).pathname),
     );

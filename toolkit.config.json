@@ -114,7 +114,7 @@
       "kilobyteBudgets": {
         "document": 50,
         "font": 110,
-        "image": 400,
+        "image": 220,
         "script": 20,
         "stylesheet": 0,
         "total": 500

@@ -1,32 +1,42 @@
 ---
-import { getImage } from 'astro:assets';
-import castLayout from '#assets/characters/cast.json';
-import castSprite from '#assets/characters/cast.webp';
-import type { StoryCharacter } from '#source/story-character';
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import algodao from '#assets/characters/algodao.webp';
+import crispim from '#assets/characters/crispim.webp';
+import mel from '#assets/characters/mel.webp';
+import picole from '#assets/characters/picole.webp';
+import rubi from '#assets/characters/rubi.webp';
+import AvifSource from '#components/AvifSource.astro';
+import { StoryCharacter } from '#source/story-character';
 
 type Props = { character: StoryCharacter };
 
 const { character } = Astro.props;
-const { height, places, width } = castLayout;
-const { left, width: placeWidth } = places[character];
-const sprite = await getImage({ format: 'webp', height: 160, src: castSprite });
+const heightInPixels = 160;
+const portraits = {
+  [StoryCharacter.ALGODAO]: algodao,
+  [StoryCharacter.CRISPIM]: crispim,
+  [StoryCharacter.MEL]: mel,
+  [StoryCharacter.PICOLE]: picole,
+  [StoryCharacter.RUBI]: rubi,
+} satisfies Record<StoryCharacter, ImageMetadata>;
+const portrait = portraits[character];
 ---
-<svg
-  aria-hidden="true"
-  class="character-portrait"
-  focusable="false"
-  height={height}
-  viewBox={`${String(left)} 0 ${String(placeWidth)} ${String(height)}`}
-  width={placeWidth}
->
-  <image height={height} href={sprite.src} width={width} />
-</svg>
+<picture>
+  <AvifSource height={heightInPixels} image={portrait} />
+  <Image
+    alt=""
+    class="character-portrait"
+    height={heightInPixels}
+    loading="lazy"
+    src={portrait}
+  />
+</picture>
 <style>
   .character-portrait {
     display: block;
     filter: drop-shadow(0 0.125rem 0.125rem rgb(0 0 0 / 18%));
     height: 100%;
-    overflow: hidden;
     width: auto;
   }
 </style>
