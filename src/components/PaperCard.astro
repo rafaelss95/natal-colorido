@@ -107,6 +107,7 @@ const {
     }
 
     @media (--tablet-screen) {
+      font-size: var(--font-size-14);
       padding-inline: var(--space-12);
     }
   }
@@ -127,7 +128,7 @@ const {
     }
 
     @media (--tablet-screen) {
-      padding-inline: var(--space-12);
+      padding-inline: var(--space-2);
     }
   }
 
@@ -135,15 +136,22 @@ const {
     padding-inline: var(--space-12);
   }
 
+  .paper-card-full-bleed:not(.paper-card-compact, .paper-card-inset) {
+    container-type: inline-size;
+  }
+
+  .paper-card-full-bleed:not(.paper-card-compact, .paper-card-inset)
+    .paper-card-caption {
+    @media (--tablet-screen) {
+      font-size: clamp(var(--font-size-13), 8cqw, var(--font-size-14));
+    }
+  }
+
   .paper-card-full-bleed:not([data-part='offer-stage']) .paper-card-caption {
     border-top: 0.0625rem solid var(--line);
 
     @media (--phone-screen) {
       font-size: var(--font-size-13);
-    }
-
-    @media (--tablet-screen) {
-      font-size: var(--font-size-14);
     }
   }
 
