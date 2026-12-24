@@ -1,9 +1,9 @@
 import type { BrowserContext, Page } from '@playwright/test';
 import { chromium } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { drawingData } from '#assets/game/teddy/data';
 import { shownColorNumbers } from '#source/drawing-data';
 import { HiddenDrawingError } from '#source/errors/hidden-drawing-error';
@@ -37,7 +37,7 @@ const RANDOM_SEED = 2026;
 const RECORDING_START = new Date('2026-12-15T12:00:00-03:00');
 const TAP_INTERVAL_IN_MILLISECONDS = 120;
 const VIDEO_HEIGHT_IN_PIXELS = 960;
-const VIDEO_QUALITY_FACTOR = 26;
+const VIDEO_QUALITY_FACTOR = 27;
 const VIDEO_WIDTH_IN_PIXELS = 720;
 const VIEWPORT_HEIGHT_IN_PIXELS = 800;
 const DRAWING_ID = 'teddy';
@@ -45,7 +45,7 @@ const PAINTED_PATH = 'src/assets/videos/game-preview-painted.jpg';
 const PAINTED_SCALE = `scale=${String(PAINTED_WIDTH_IN_PIXELS)}:${String(PAINTED_HEIGHT_IN_PIXELS)}:flags=lanczos`;
 const POSTER_PATH = 'src/assets/videos/game-preview-poster.jpg';
 const TAP_HIGHLIGHT_STYLE = '* { -webkit-tap-highlight-color: transparent; }';
-const VIDEO_PATH = 'public/videos/game-preview.mp4';
+const VIDEO_PATH = 'public/videos/game-preview-h264.mp4';
 const VIDEO_SCALE = `scale=${String(VIDEO_WIDTH_IN_PIXELS)}:${String(VIDEO_HEIGHT_IN_PIXELS)}:flags=lanczos`;
 const ZOOM_PASS_THROUGH_STYLE = '[data-part="game-zoom"] { pointer-events: none; }';
 
@@ -139,11 +139,13 @@ function encodeVideo(frameFolder: string, frameCount: number): void {
         '-filter_complex',
         `[0:v][1:v]xfade=transition=fade:duration=${String(crossfadeInSeconds)}:offset=${String(durationInSeconds - crossfadeInSeconds)},${VIDEO_SCALE},format=yuv420p`,
       ],
-      ['-c:v', 'libx264', '-crf', String(VIDEO_QUALITY_FACTOR), '-preset', 'veryfast'],
+      ['-c:v', 'libx264', '-crf', String(VIDEO_QUALITY_FACTOR), '-preset', 'veryslow'],
+      ['-psy-rd', '0:0', '-bf', '8', '-refs', '6', '-g', String(frameCount)],
       ['-threads', String(ENCODER_THREAD_COUNT)],
       ['-movflags', '+faststart', '-an', temporaryPath],
     ].flat(),
   );
+  mkdirSync(dirname(VIDEO_PATH), { recursive: true });
   renameSync(temporaryPath, VIDEO_PATH);
 }
 

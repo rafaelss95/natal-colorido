@@ -55,7 +55,7 @@ The last page of the book and of the numbered book has the same invite, and the 
 
 `pnpm run make:video` serves `dist` and films Mel, o ursinho in fullscreen at 600 by 800 pixels. It paints every numbered part on a stepped clock and scales the frames to 720 by 960. It writes these files.
 
-- `public/videos/game-preview.mp4`, the video
+- `public/videos/game-preview-h264.mp4`, the video. The slow encoder settings make it a quarter lighter at the same look, and only its first frame is a whole picture, since the page never seeks inside it
 - `src/assets/videos/game-preview-painted.jpg`, the finished drawing that the hero shows beside the cover. It comes from a second page 480 pixels wide, where the drawing fills the screen and every color fits, on a white background
 - `src/assets/videos/game-preview-poster.jpg`, the poster of the video
 
