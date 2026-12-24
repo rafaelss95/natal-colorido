@@ -1,0 +1,47 @@
+@font-face {
+  font-display: swap;
+  font-family: 'Fraunces Variable';
+  font-weight: 600;
+  src: url('@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-206F;
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Fraunces Variable';
+  font-weight: 600;
+  src: url('../assets/fonts/fraunces-titles.woff2') format('woff2-variations');
+  unicode-range: U+0020-0022, U+0024-0029, U+002B-003B, U+003F-005A, U+0061-007A, U+007C, U+00A0, U+00A9-00AA, U+00B7, U+00BA, U+00C0-00C3, U+00C7-00CD, U+00D3-00D5, U+00DA, U+00DC, U+00E0-00E3, U+00E7, U+00E9-00EA, U+00ED, U+00F3-00F5, U+00FA, U+00FC, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Fraunces Variable';
+  font-weight: 700 800;
+  src: url('@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-206F;
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Fraunces Variable';
+  font-weight: 700 800;
+  src: url('../assets/fonts/fraunces-prices.woff2') format('woff2-variations');
+  unicode-range: U+0020, U+0024-0025, U+002C, U+002E, U+0030-0039, U+0052, U+00A0;
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Geist Variable';
+  font-weight: 400 800;
+  src: url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-206F;
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Geist Variable';
+  font-weight: 400 800;
+  src: url('../assets/fonts/geist-text.woff2') format('woff2-variations');
+  unicode-range: U+0020-0022, U+0024-0029, U+002B-003B, U+003F-005A, U+0061-007A, U+007C, U+00A0, U+00A9-00AA, U+00B7, U+00BA, U+00C0-00C3, U+00C7-00CD, U+00D3-00D5, U+00DA, U+00DC, U+00E0-00E3, U+00E7, U+00E9-00EA, U+00ED, U+00F3-00F5, U+00FA, U+00FC, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
+}
