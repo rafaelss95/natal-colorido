@@ -33,3 +33,4 @@ for (const tab of previewTabs) {
     tab.addEventListener(eventName, prepareColorPages);
   }
 }
+setPreviewMode(previewGallery.dataset.mode ?? 'line');
