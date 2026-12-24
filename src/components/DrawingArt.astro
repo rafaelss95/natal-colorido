@@ -4,10 +4,11 @@ import { Image } from 'astro:assets';
 import AvifSource from '#components/AvifSource.astro';
 import type { ImageSizing } from '#source/art-image';
 import { ART_IMAGE_QUALITY_PERCENT } from '#source/art-image';
+import { gameThumbnailFrame } from '#source/game-thumbnail';
 
 type Props = {
   colorImage?: ImageMetadata | undefined;
-  image: ImageMetadata;
+  image: ImageMetadata | string;
   imagePart?: string | undefined;
   imageSizing?: ImageSizing | undefined;
 };
@@ -19,24 +20,32 @@ const responsiveImage =
     : { sizes: imageSizing.sizes, widths: [...imageSizing.widths] };
 ---
 <span class="drawing-art">
-  <picture>
-    {imagePart == null && (
+  {typeof image === 'string' ? (
+    <Image
+      {...gameThumbnailFrame}
+      alt=""
+      class="drawing-art-image fill-parent hover-zoom"
+      data-part={imagePart}
+      loading="lazy"
+      src={image}
+    />
+  ) : (
+    <picture>
       <AvifSource
         image={image}
         sizes={imageSizing?.sizes}
         widths={imageSizing?.widths}
       />
-    )}
-    <Image
-      {...responsiveImage}
-      alt=""
-      class="drawing-art-image fill-parent hover-zoom"
-      data-part={imagePart}
-      loading="lazy"
-      quality={ART_IMAGE_QUALITY_PERCENT}
-      src={image}
-    />
-  </picture>
+      <Image
+        {...responsiveImage}
+        alt=""
+        class="drawing-art-image fill-parent hover-zoom"
+        loading="lazy"
+        quality={ART_IMAGE_QUALITY_PERCENT}
+        src={image}
+      />
+    </picture>
+  )}
   {colorImage != null && (
     <span
       aria-hidden="true"

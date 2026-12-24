@@ -105,7 +105,7 @@ The site ships smaller copies from `book/out`.
 - `src/assets/pages` holds the pages that the cover drawn on the hero shows, at 400 pixels wide and without a mark
 - `src/assets/samples` holds the pages with an AMOSTRA mark across them: the sample drawings at 640 by 800 pixels for the samples grid and its zoom, and the pages of the offer gallery at 768 by 1024 pixels. The cover in the gallery has no mark
 - `book/delivered/pinte-por-numero.pdf` holds the numbered bonus book, which `src/pages/jogo/[key]/pinte-por-numero.pdf.ts` publishes under the game address. The book prints that address and a QR code, and no page of the site links to it, so an open game does not give the book away
-- `src/assets/game` holds a folder for each game drawing, named after it, with `data.ts` for its palette, regions, and labels, `ink.webp` for the line art at 1080 by 1350 pixels, `map.png` for the region map as an exact color PNG, and `thumb.webp` for a 400 by 500 thumbnail
+- `src/assets/game` holds a folder for each game drawing, named after it, with `data.ts` for its palette, regions, and labels, `lines.webp` for the line art at 1080 by 1350 pixels, `map.webp` for the region map, and `thumbnail.webp` for the list, at 400 by 500 pixels. All three are lossless WebP. The line art keeps only a few levels of transparency and the thumbnail a few grays, which look the same as all of them and take a third less
 
 The region map paints each region with its own color so a tap can find the region under it. The game never shows it.
 

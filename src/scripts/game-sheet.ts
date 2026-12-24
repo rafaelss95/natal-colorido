@@ -10,14 +10,13 @@ import {
 } from '#scripts/game-canvas';
 import { colorText, freeColor, paletteColor } from '#scripts/game-colors';
 import { paintingState } from '#scripts/game-painting-state';
+import { gameThumbnailFrame } from '#source/game-thumbnail';
 import { PaintMode } from '#source/paint-progress';
 
 const CENTER_DIVISOR = 2;
 const CUBIC_POWER_NUMBER = 3;
 const FILL_DURATION_IN_MILLISECONDS = 260;
-const THUMBNAIL_HEIGHT_IN_PIXELS = 300;
 const THUMBNAIL_QUALITY_RATIO = 0.8;
-const THUMBNAIL_WIDTH_IN_PIXELS = 240;
 const paintCanvas = requiredElement('[data-part="game-paint"]', HTMLCanvasElement);
 const peekCanvas = requiredElement('[data-part="game-peek"]', HTMLCanvasElement);
 const inkCanvas = requiredElement('[data-part="game-ink"]', HTMLCanvasElement);
@@ -52,16 +51,13 @@ export function animateFill(drawing: ActiveDrawing, region: number): void {
   globalThis.requestAnimationFrame(step);
 }
 
-export async function drawInk(url: string): Promise<void> {
-  const image = new Image();
-  image.src = url;
-  await image.decode();
+export function drawInk(image: HTMLImageElement): void {
   const context = inkCanvas.getContext('2d');
   context?.clearRect(0, 0, inkCanvas.width, inkCanvas.height);
   context?.drawImage(image, 0, 0, inkCanvas.width, inkCanvas.height);
 }
 
-export function drawSnapshot(canvas: HTMLCanvasElement): boolean {
+export function drawSnapshot(canvas: HTMLCanvasElement, painted = paintCanvas): boolean {
   const context = canvas.getContext('2d');
   if (context == null) {
     return false;
@@ -72,8 +68,9 @@ export function drawSnapshot(canvas: HTMLCanvasElement): boolean {
   const left = (canvas.width - width) / CENTER_DIVISOR;
   const top = (canvas.height - height) / CENTER_DIVISOR;
   context.fillStyle = colorText(whiteColor);
+  context.imageSmoothingQuality = 'high';
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.drawImage(paintCanvas, left, top, width, height);
+  context.drawImage(painted, left, top, width, height);
   context.drawImage(inkCanvas, left, top, width, height);
   return true;
 }
@@ -82,14 +79,24 @@ export function drawSolution(drawing: ActiveDrawing): void {
   if (solvedDrawings.has(drawing) || peekContext == null) {
     return;
   }
-  const image = peekContext.createImageData(SHEET_WIDTH_IN_PIXELS, SHEET_HEIGHT_IN_PIXELS);
-  const solution = new SheetPixels(image, drawing.regions);
-  for (let region = 1; region < drawing.regions.starts.length - 1; region += 1) {
+  drawRegions(peekContext, drawing, (region) => {
     const { number = 0 } = drawing.data.regions[region - 1] ?? {};
-    solution.paint(region, number > 0 ? paletteColor(drawing, number) : whiteColor);
-  }
-  peekContext.putImageData(image, 0, 0);
+    return number > 0 ? paletteColor(drawing, number) : whiteColor;
+  });
   solvedDrawings.add(drawing);
+}
+
+function drawRegions(
+  context: CanvasRenderingContext2D,
+  drawing: ActiveDrawing,
+  colorOf: (region: number) => RgbColor,
+): void {
+  const image = context.createImageData(SHEET_WIDTH_IN_PIXELS, SHEET_HEIGHT_IN_PIXELS);
+  const pixels = new SheetPixels(image, drawing.regions);
+  for (let region = 1; region < drawing.regions.starts.length - 1; region += 1) {
+    pixels.paint(region, colorOf(region));
+  }
+  context.putImageData(image, 0, 0);
 }
 
 function pixelsOf(drawing: ActiveDrawing): SheetPixels {
@@ -169,9 +176,19 @@ export function sheetPoint(clientX: number, clientY: number): SheetPoint | null 
   return { column, reach: bounds.width / SHEET_WIDTH_IN_PIXELS, row };
 }
 
-export function thumbnailUrl(): string | null {
+export function thumbnailUrl(drawing: ActiveDrawing): string | null {
+  const painted = document.createElement('canvas');
+  painted.width = SHEET_WIDTH_IN_PIXELS;
+  painted.height = SHEET_HEIGHT_IN_PIXELS;
+  const context = painted.getContext('2d');
+  if (context == null) {
+    return null;
+  }
+  drawRegions(context, drawing, (region) => regionColor(drawing, region));
   const canvas = document.createElement('canvas');
-  canvas.width = THUMBNAIL_WIDTH_IN_PIXELS;
-  canvas.height = THUMBNAIL_HEIGHT_IN_PIXELS;
-  return drawSnapshot(canvas) ? canvas.toDataURL('image/jpeg', THUMBNAIL_QUALITY_RATIO) : null;
+  canvas.width = gameThumbnailFrame.width;
+  canvas.height = gameThumbnailFrame.height;
+  return drawSnapshot(canvas, painted)
+    ? canvas.toDataURL('image/jpeg', THUMBNAIL_QUALITY_RATIO)
+    : null;
 }
