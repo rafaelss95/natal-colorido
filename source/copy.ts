@@ -532,7 +532,7 @@ export function bookHowToLevelSimple(minimumAge: number, maximumAge: number): st
 }
 
 export function bookHowToPrintPaper(paperWeightInGrams: number): string {
-  return `Sulfite comum serve para lápis de cor e giz de cera. Para canetinha ou guache, use papel de ${groupedNumber(paperWeightInGrams)} g ou mais.`;
+  return `Sulfite comum serve para lápis de cor e giz de cera. Para canetinha ou guache, use papel de ${groupedNumber(paperWeightInGrams)}\u00A0g ou mais.`;
 }
 
 export function coverLead(drawingCount: number): string {
