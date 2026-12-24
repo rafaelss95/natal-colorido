@@ -11,6 +11,12 @@
   },
   "generatedFiles": [
     {
+      "entries": ["scripts/cut-fonts.ts"],
+      "files": ["src/assets/fonts/"],
+      "inputs": ["package.json", "source/font-axes.json", "src/styles/fonts.css"],
+      "script": "make:fonts"
+    },
+    {
       "entries": [],
       "files": ["book/art/"],
       "inputs": ["book/drawing/", "book/originals/"],
@@ -113,7 +119,7 @@
     {
       "kilobyteBudgets": {
         "document": 50,
-        "font": 110,
+        "font": 45,
         "image": 220,
         "script": 20,
         "stylesheet": 0,
@@ -126,7 +132,7 @@
     {
       "kilobyteBudgets": {
         "document": 25,
-        "font": 110,
+        "font": 45,
         "image": 0,
         "script": 20,
         "stylesheet": 0,

@@ -1,9 +1,7 @@
 ---
-import '@fontsource-variable/fraunces/opsz.css';
-import frauncesLatinUrl from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
-import '@fontsource-variable/geist/index.css';
-import geistLatinUrl from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import '#styles/main.css';
+import frauncesTitlesUrl from '#assets/fonts/fraunces-titles.woff2?url';
+import geistTextUrl from '#assets/fonts/geist-text.woff2?url';
 import { GAME_PATH } from '#source/game-drawings';
 import { inlineScripts, scriptHash } from '#source/inline-scripts';
 import { siteAddress } from '#source/site-address';
@@ -34,14 +32,14 @@ Astro.csp?.insertScriptHash(await scriptHash(inlineScripts.theme));
     <link
       as="font"
       crossorigin
-      href={frauncesLatinUrl}
+      href={frauncesTitlesUrl}
       rel="preload"
       type="font/woff2"
     />
     <link
       as="font"
       crossorigin
-      href={geistLatinUrl}
+      href={geistTextUrl}
       rel="preload"
       type="font/woff2"
     />

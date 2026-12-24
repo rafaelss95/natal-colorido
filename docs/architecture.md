@@ -25,6 +25,12 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 - `GameLayout.astro` adds the game script and wraps the game screens in the main landmark. The game shows the shared footer at the end of the drawing list
 - `ShopLayout.astro` adds the navigation, the buy bar, the exit offer, and the scripts of the shop page: lazy images, mobile menu, navigation, and reveal
 
+## Fonts
+
+`src/styles/fonts.css` declares each font twice: first the full file, then a cut one with only the characters and the weights that the site uses. The later rule wins, so a browser downloads the full file only for a character that the cut one does not have. A new character still shows in the right font, in a heavier page, and `tests/browser/fonts.spec.ts` reports it.
+
+`pnpm run make:fonts` cuts the files of `src/assets/fonts` out of the Fontsource packages. It takes the characters from the `unicode-range` of each cut file, and the weights and optical sizes from `source/font-axes.json`.
+
 ## Shared components
 
 - `Button.astro` for every button, and for a link that looks like one, in a tone for each role. It takes the icon component in its `icon` prop, picks the icon size, and ends the icon on the line where the text sits

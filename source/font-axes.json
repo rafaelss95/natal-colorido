@@ -1,0 +1,5 @@
+{
+  "frauncesPrices": { "opsz": { "max": 72, "min": 9 }, "wght": { "max": 800, "min": 700 } },
+  "frauncesTitles": { "opsz": { "max": 144, "min": 9 }, "wght": 600 },
+  "geistText": { "wght": { "max": 800, "min": 400 } }
+}
