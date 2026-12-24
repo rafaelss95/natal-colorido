@@ -5,14 +5,14 @@ import { purchase } from '#source/purchase';
 const REDIRECT_STATUS_NUMBER = 302;
 const WELL_KNOWN_PREFIX = '/.well-known/';
 
-export function homeRedirect(requestUrl: string): Response {
+function homeRedirect(requestUrl: string): Response {
   const target = new URL(requestUrl);
   target.hash = '';
   target.pathname = '/';
   return Response.redirect(target.href, REDIRECT_STATUS_NUMBER);
 }
 
-export function missingFileResponse(requestUrl: string): Response {
+function missingFileResponse(requestUrl: string): Response {
   const target = new URL(requestUrl);
   if (target.pathname.startsWith(GAME_PATH) && target.pathname !== GAME_PATH) {
     target.pathname = GAME_PATH;

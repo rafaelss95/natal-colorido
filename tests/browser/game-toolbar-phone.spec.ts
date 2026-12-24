@@ -1,11 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { GAME_PATH } from '#source/game-drawings';
-import { slug } from '#source/slug';
 import { requiredBox } from '#tests/browser/boxes';
+import { WORKSHOP_PATH } from '#tests/browser/game-steps';
 
 const MINIMUM_SWATCH_SHARE_RATIO = 0.9;
-const WORKSHOP_PATH = GAME_PATH + slug(copy.text.drawingWorkshop);
 
 test.use({ reducedMotion: 'reduce' });
 

@@ -12,7 +12,7 @@ export enum DeliveredProduct {
   GIFT = 'gift',
 }
 
-export function deliveredDigestsText(digests: Readonly<Record<string, string>>): string {
+function deliveredDigestsText(digests: Readonly<Record<string, string>>): string {
   const sorted: Record<string, string> = {};
   for (const path of Object.keys(digests).toSorted()) {
     sorted[path] = digests[path] ?? '';

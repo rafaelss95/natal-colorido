@@ -13,7 +13,6 @@ test('the colors sit beside the drawing and the tools above it', async ({ page }
   const sheet = await requiredBox(page.locator('[data-part="game-sheet"]'), 'sheet');
   const swatch = await requiredBox(page.locator('[data-part="game-swatch"]').first(), 'swatch');
   const peek = await requiredBox(page.getByRole('button', { name: copy.text.gamePeek }), 'peek');
-  expect(sheet).not.toBeNull();
   expect(swatch.x).toBeLessThan(sheet.x);
   expect(peek.y + peek.height).toBeLessThan(sheet.y);
 });

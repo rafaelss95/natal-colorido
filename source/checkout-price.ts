@@ -6,7 +6,7 @@ import { priceInCentsDuring } from '#source/prices';
 const CODE_PATTERN = /\/(?<code>\w+)$/u;
 const SUCCESS_STATUS_NUMBER = 200;
 
-export function checkoutPriceInCents(html: string): number | null {
+function checkoutPriceInCents(html: string): number | null {
   const code = CODE_PATTERN.exec(CHECKOUT_URL)?.groups?.code ?? '';
   const [, cents] = new RegExp(`"${code}","[^"]*",(\\d+),`, 'u').exec(html) ?? [];
   return cents == null ? null : Number(cents);

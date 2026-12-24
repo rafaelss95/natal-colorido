@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { assets } from '#build/crispim-mail-assets-fixture';
 import { GREETING_CARD_COUNT, greetingCardPages } from '#build/greeting-cards';
 import { escapeHtml } from '#build/html-text';
 import { bookCopy } from '#source/copy';
@@ -18,11 +19,6 @@ const MAXIMUM_CHARACTER_CARD_COUNT = 3;
 const PAGE_CARD_COUNT = 4;
 const SIMPLE_STAR_COUNT = 1;
 const SOURCE_PATTERN = /(?:href|src)="(?<source>file:[^"]+)"/u;
-const assets = {
-  artFolder: '/book/art',
-  colorPoseFolder: '/work/poses',
-  linePoseFolder: '/book/originals/sheet',
-} as const;
 const mainCharacters = ['algodao', 'crispim', 'rubi'] as const;
 const WORKSHOP_POSE = 'kneeling-with-gift';
 

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { MissingPartError } from '#tests/browser/missing-part-error';
+import { requiredBox } from '#tests/browser/boxes';
 
 const HALF_RATIO = 0.5;
 const OFFER_PHASE_TIME = '2026-12-14T12:00:00-03:00';
@@ -23,12 +23,9 @@ for (const { height, width } of screens) {
     const card = page.locator('[data-part="price-card"]');
     const seal = card.locator('[data-part="discount-seal"]');
     await expect(seal).toHaveText(new RegExp(copy.text.discountOff, 'u'));
-    const cardBox = await card.boundingBox();
-    const priceBox = await card.locator('[data-part="price"]').boundingBox();
-    const sealBox = await seal.boundingBox();
-    if (cardBox == null || priceBox == null || sealBox == null) {
-      throw new MissingPartError('price card');
-    }
+    const cardBox = await requiredBox(card, 'price card');
+    const priceBox = await requiredBox(card.locator('[data-part="price"]'), 'price');
+    const sealBox = await requiredBox(seal, 'discount seal');
     expect(sealBox.x + sealBox.width * HALF_RATIO).toBeLessThan(cardBox.x + cardBox.width);
     expect(sealBox.y + sealBox.height * HALF_RATIO).toBeGreaterThan(cardBox.y);
     expect(sealBox.x + sealBox.width).toBeLessThanOrEqual(width);

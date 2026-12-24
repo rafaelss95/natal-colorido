@@ -16,7 +16,6 @@ export default defineConfig({
         statements: COVERAGE_MINIMUM_IN_PERCENT,
       },
     },
-    exclude: ['**/dist/**', '**/node_modules/**'],
     include: ['book/**/*.test.ts', 'tests/**/*.test.ts'],
     sequence: { shuffle: true },
   },

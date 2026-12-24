@@ -2,9 +2,8 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import sharp from 'sharp';
 import { copy } from '#source/copy';
-import { GAME_PATH } from '#source/game-drawings';
-import { slug } from '#source/slug';
 import { ColorScheme } from '#tests/browser/color-scheme';
+import { HOUSE_PATH } from '#tests/browser/game-steps';
 
 const TOOLTIP_GAP_IN_PIXELS = 8;
 const TOOLTIP_EDGE_INSET_IN_PIXELS = 4;
@@ -12,7 +11,6 @@ const COLOR_TOLERANCE_NUMBER = 3;
 const PIXEL_TOLERANCE_IN_PIXELS = 1;
 const HALF_RATIO = 0.5;
 const DARK_TOOLTIP_BACKGROUND = 'rgb(46, 34, 28)';
-const HOUSE_PATH = GAME_PATH + slug(copy.text.drawingGingerbreadHouse);
 const zoomLabels = [copy.text.gameZoomFit, copy.text.gameZoomIn, copy.text.gameZoomOut] as const;
 
 test.use({ reducedMotion: 'reduce' });

@@ -12,6 +12,6 @@ Required when the change affects the interface. Show before and after, on the ph
 
 ## Checks
 
-- [ ] `npm run check`
+- [ ] `pnpm run check`
 - [ ] Browser check of the changed pages, when the change is visible
 - [ ] Screenshots or a video above, when the change is visible

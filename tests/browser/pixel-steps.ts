@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import type { CookieChoice } from '#source/cookie-consent';
-import { COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-consent';
+import { saveCookieChoice } from '#tests/browser/cookie-steps';
 
 const OFFER_DAY = new Date('2026-12-15T12:00:00-03:00');
 const PIXEL_LIBRARY_MOCK = `(() => {
@@ -45,25 +45,18 @@ export async function recordPixel(
       await route.abort();
     },
   );
-  await page.addInitScript(
-    ([key, value]) => {
-      if (value != null) {
-        localStorage.setItem(key, value);
+  if (choice != null) {
+    await saveCookieChoice(page, choice);
+  }
+  await page.addInitScript(() => {
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('[data-part="buy-button"]')) {
+        event.preventDefault();
       }
-      document.addEventListener('click', (event) => {
-        if (event.target instanceof Element && event.target.closest('[data-part="buy-button"]')) {
-          event.preventDefault();
-        }
-      });
-    },
-    [COOKIE_CHOICE_STORAGE_KEY, choice] as const,
-  );
+    });
+  });
   await page.clock.install({ time: day });
   return pixel;
-}
-
-export function savedChoice(choice: CookieChoice): PixelRecordingOptions {
-  return { choice };
 }
 
 export type PixelCall = { command: string; details: unknown; name: string };

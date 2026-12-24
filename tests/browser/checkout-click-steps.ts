@@ -2,8 +2,9 @@ import type { BrowserContext, Locator, Page, Request, Route } from '@playwright/
 import { devices, expect } from '@playwright/test';
 import { CHECKOUT_CLICKED_EVENT_NAME } from '#source/checkout-click';
 import { CHECKOUT_URL } from '#source/checkout-link';
-import { CookieChoice, COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-consent';
+import { CookieChoice } from '#source/cookie-consent';
 import { sessionReplay } from '#source/session-replay';
+import { saveCookieChoice } from '#tests/browser/cookie-steps';
 import { PIXEL_PREVIEW_ADDRESS } from '#tests/browser/pixel-preview';
 
 enum CheckoutAnswer {
@@ -45,14 +46,9 @@ export async function openShop(
   search = CAMPAIGN_SEARCH,
 ): Promise<ShopVisit> {
   const visit = await watchedVisit(page, CheckoutAnswer.PAGE);
-  await page.addInitScript(
-    ([key, value]) => {
-      if (value != null) {
-        localStorage.setItem(key, value);
-      }
-    },
-    [COOKIE_CHOICE_STORAGE_KEY, choice] as const,
-  );
+  if (choice != null) {
+    await saveCookieChoice(page, choice);
+  }
   const postHogStarted = postHogStart(page, choice);
   await page.goto(`${PIXEL_PREVIEW_ADDRESS}/${search}`);
   await postHogStarted;
@@ -81,7 +77,7 @@ export async function openShopBeforePostHog(
     }
     await route.fallback();
   });
-  await acceptCookies(page);
+  await saveCookieChoice(page, CookieChoice.ACCEPTED);
   await page.goto(`${PIXEL_PREVIEW_ADDRESS}/${CAMPAIGN_SEARCH}`, { waitUntil: 'domcontentloaded' });
   return visit;
 }
@@ -100,7 +96,7 @@ export async function clickWhilePostHogLoads(page: Page): Promise<EventPropertie
   await page.route(POST_HOG_LIBRARY_PATTERN, (route) => {
     visit.heldLibraries.push(route);
   });
-  await acceptCookies(page);
+  await saveCookieChoice(page, CookieChoice.ACCEPTED);
   const libraryRequested = page.waitForRequest(POST_HOG_LIBRARY_PATTERN);
   await page.goto(`${PIXEL_PREVIEW_ADDRESS}/${CAMPAIGN_SEARCH}`);
   await libraryRequested;
@@ -164,15 +160,6 @@ export async function tapBeforePostHog(page: Page): Promise<EventProperties> {
   expect(await checkoutClickCount(visit)).toBe(1);
   expect(properties.$session_id).toMatch(SESSION_IDENTIFIER_PATTERN);
   return properties;
-}
-
-async function acceptCookies(page: Page): Promise<void> {
-  await page.addInitScript(
-    ([key, value]) => {
-      localStorage.setItem(key, value);
-    },
-    [COOKIE_CHOICE_STORAGE_KEY, CookieChoice.ACCEPTED] as const,
-  );
 }
 
 async function answerCheckout(route: Route): Promise<void> {

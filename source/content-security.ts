@@ -32,9 +32,6 @@ export function scriptSourcesFor(isMetaPixelOn: boolean): ReadonlyArray<string> 
   return [...sources, META_PIXEL_SCRIPT_HOST];
 }
 
-export const contentSecurityDirectives = contentSecurityDirectivesFor(false);
-export const scriptSources = scriptSourcesFor(false);
-
 function formAction(isMetaPixelOn: boolean): `form-action${string}` {
   if (!isMetaPixelOn) {
     return "form-action 'self'";

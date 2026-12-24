@@ -59,7 +59,7 @@ The last page of the book and of the numbered book has the same invite, and the 
 - `src/assets/videos/game-preview-painted.jpg`, the finished drawing that the hero shows beside the cover. It comes from a second page 480 pixels wide, where the drawing fills the screen and every color fits, on a white background
 - `src/assets/videos/game-preview-poster.jpg`, the poster of the video
 
-Run `pnpm run build` first, and `pnpm run book:build` after it, since the book takes the poster.
+The command builds the site by itself. Run `pnpm run book:build` after it, since the book takes the poster.
 
 ## Correio do Crispim
 
@@ -102,10 +102,10 @@ The PNG is the same gift card at 1080 by 1350 pixels, sized to send on WhatsApp.
 
 The site ships smaller copies from `book/out`.
 
-- `src/assets/pages` holds every page at 400 pixels wide, without a mark, for small decorative cards such as the hero, the final call, and the coloring scene
-- `src/assets/samples` holds the sample pages at 640 by 800 pixels, with an AMOSTRA mark across the page, for the samples grid, its zoom, and the offer gallery
+- `src/assets/pages` holds the pages that the cover drawn on the hero shows, at 400 pixels wide and without a mark
+- `src/assets/samples` holds the pages with an AMOSTRA mark across them: the sample drawings at 640 by 800 pixels for the samples grid and its zoom, and the pages of the offer gallery at 768 by 1024 pixels. The cover in the gallery has no mark
 - `book/delivered/pinte-por-numero.pdf` holds the numbered bonus book, which `src/pages/jogo/[key]/pinte-por-numero.pdf.ts` publishes under the game address. The book prints that address and a QR code, and no page of the site links to it, so an open game does not give the book away
-- `src/assets/game` holds a folder for each game drawing, named after it, with `data.ts` for its palette, regions, and labels, `ink.webp` for the line art at 1080 by 1350 pixels, `map.png` for the region map as an exact color PNG, and `thumb.webp` for a 240 by 300 thumbnail
+- `src/assets/game` holds a folder for each game drawing, named after it, with `data.ts` for its palette, regions, and labels, `ink.webp` for the line art at 1080 by 1350 pixels, `map.png` for the region map as an exact color PNG, and `thumb.webp` for a 400 by 500 thumbnail
 
 The region map paints each region with its own color so a tap can find the region under it. The game never shows it.
 
@@ -113,13 +113,13 @@ Each drawing module exports `drawingData`, checked against the `DrawingData` typ
 
 The enum reads its text from the color keys in `copy.text`, so the book legend, the swatch labels of the game, and the free paints share one name for each color. The game page loads a drawing module only when that drawing opens, and the library counts the colors of each drawing from its module when the site builds.
 
-To publish a change, run `pnpm run book`. The build step copies `book/out/game`, `book/out/pinte-por-numero.pdf`, `book/out/site/pages`, and `book/out/site/samples` into the folders above by itself. `source/ebook.ts` lists the sample pages and the page count of the book.
+To publish a change, run `pnpm run book`. The build step copies `book/out/game`, `book/out/pinte-por-numero.pdf`, `book/out/site/pages`, and `book/out/site/samples` into the folders above by itself. `source/ebook.ts` lists the pages that the site shows.
 
 The full book in `book/out/natal-colorido.pdf` and the numbered one go to the checkout platform, and `book/out/correio-do-crispim.pdf` with `book/out/correio-do-crispim-cartao.png` goes there as the order bump.
 
 ## Keeping generated files current
 
-Generated files are never edited by hand. `source/generated-files.ts` lists the command and the files of each output.
+Generated files are never edited by hand. `generatedFiles` in `toolkit.config.json` lists the command and the files of each output.
 
 | Command                     | What it makes                                             |
 | --------------------------- | --------------------------------------------------------- |
@@ -148,19 +148,19 @@ The committed files are the ones CI makes. The drawings, the game, and the Corre
 - The site samples
 - The video with its poster and painted drawing
 
-The Update generated files workflow runs on the pull request and commits the files, so nobody starts it by hand. `toolkit generated` on another machine is for looking at a change before the workflow runs. The workflow does this in order.
+The Update branch workflow runs on the pull request and commits the files, so nobody starts it by hand. `toolkit generated` on another machine is for looking at a change before the workflow runs. The workflow does this in order.
 
 1. Brings `main` in, runs `toolkit generated`, and commits the files
 2. Updates the screenshots, which show the samples and the poster, and commits them
 3. Sends the PDFs and the card to the `delivered` folder of the private repository `natal-colorido-store` when the digests in `book/delivered-files.json` change, to download there and upload to the checkout platform
 
-[Testing](testing.md#updating-the-screenshots) explains the token it pushes with.
+[Testing](testing.md#continuous-integration) explains the token it pushes with.
 
 The PDFs and the card in `book/out` go to the checkout platform and stay out of Git, so `book/delivered-files.json` keeps their digests.
 
 `pnpm run book:build` and `pnpm run book:gift` write it, so it changes only when one of those files changes, which also means the new file has to go to the checkout platform. CI fails when the job makes one of them differently from the saved digest.
 
-`.gitattributes` marks every tracked generated file, `book/delivered-files.json`, and the screenshots of the browser tests with `linguist-generated`, so GitHub folds them in a diff, and with `-merge`, so Git never mixes two versions of one. A conflict on them is solved by running the command again. The check also fails when a generated file is missing from `.gitattributes`.
+`.gitattributes` marks every tracked generated file, `book/delivered-files.json`, and the pictures in `tests/screenshots` with `linguist-generated`, so GitHub folds them in a diff, and with `-merge`, so Git never mixes two versions of one. A conflict on them is solved by running the command again. The check also fails when a generated file is missing from `.gitattributes`.
 
 The inputs of the book, the gift card and the video are the files their builds import, plus the art, styles and images they read by path.
 
@@ -170,9 +170,9 @@ From `source/copy.ts`, each output counts only the texts and functions its files
 
 The checkout link lives alone in `source/checkout-link.ts` and is never an input, so a new checkout link does not ask for a new video or a new book.
 
-The drawing step reads `book/drawing` and `book/originals`. The book and the Correio do Crispim read `book/art`, `book/build`, `book/originals`, the copy, the drawing list, and the video poster, and the Correio also reads the sprite code.
+The drawing step reads `book/drawing` and `book/originals`. The book and the Correio do Crispim read `book/art`, `book/build`, the copy, and the drawing list. The book also reads the video poster, and the Correio also reads `book/originals` and the sprite code.
 
-The video reads the record script, every file the game page imports, followed through layouts, components, scripts, and `source`, the global styles, and the files of Mel, o ursinho. `source/import-graph.ts` follows those imports, so a change that only the shop uses does not ask for a new video. Tests and checks are never inputs.
+The video reads the record script, every file the game page imports, followed through layouts, components, scripts, and `source`, the global styles, and the files of Mel, o ursinho. The toolkit follows those imports, so a change that only the shop uses does not ask for a new video. Tests and checks are never inputs.
 
 ### Same inputs, same files
 

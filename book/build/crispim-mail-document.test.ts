@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { assets } from '#build/crispim-mail-assets-fixture';
 import {
   crispimMailColorPoses,
   crispimMailDocument,
@@ -14,11 +15,6 @@ const COVER_CARD_COUNT = 3;
 const FIRST_NUMBERED_PAGE_NUMBER = 3;
 const KIT_PAGE_COUNT = 12;
 const COVER_END_PATTERN = /(?<=<\/section>)(?=<section class="sheet text-sheet">)/u;
-const assets = {
-  artFolder: '/book/art',
-  colorPoseFolder: '/work/poses',
-  linePoseFolder: '/book/originals/sheet',
-} as const;
 const pageTitles = [
   bookCopy.text.crispimMailLetterPageTitle,
   bookCopy.text.crispimMailReplyPageTitle,

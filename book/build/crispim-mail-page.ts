@@ -46,7 +46,7 @@ export function signatureHtml(): string {
   return `<div class="signature"><p class="signature-name">${crispimNameHtml}</p>${SIGNATURE_SWASH_SVG}<p class="signature-role">${crispimRoleHtml}</p></div>`;
 }
 
-export function writingLinesHtml(lineCount: number): string {
+function writingLinesHtml(lineCount: number): string {
   return '<span class="writing-line"></span>'.repeat(lineCount);
 }
 

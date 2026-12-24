@@ -19,12 +19,8 @@ export function sessionIdentifierAt(timeInMilliseconds: number, randomIdentifier
   ].join('-');
 }
 
-export function isSessionReplayActive(replay: SessionReplay, isProduction: boolean): boolean {
-  return replay.projectKey != null && isProduction;
-}
-
 export function sessionReplayOptions(replay: SessionReplay, isProduction: boolean): string | null {
-  if (!isSessionReplayActive(replay, isProduction)) {
+  if (replay.projectKey == null || !isProduction) {
     return null;
   }
   return JSON.stringify(replay);

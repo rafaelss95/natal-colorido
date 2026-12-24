@@ -27,10 +27,9 @@ The tests click through the theme, the questions, the book, the color mode, the 
 
 ### What the page must keep
 
-- `accessibility.spec.ts` runs axe on both themes
-- `card-heights.spec.ts` checks at every width from phone to desktop that cards side by side line up. A card is any rounded surface of at least 140 by 100 pixels outside an `aria-hidden` element. A heading beside a card counts as the top of the column it opens
+- `accessibility.spec.ts` checks that the first Tab offers a skip link that jumps to the content
 - `contrast.spec.ts` checks on the phone, the tablet, and the desktop, in both themes, that the prices and the labels of the buy buttons stand out from the painted background, because axe does not judge text over a gradient. It scrolls until the fixed bar shows, so the old price and the deadline of the bar are measured too
-- `enlarged-text.spec.ts` checks that every text of the shop, the privacy page, and the game stays in its box at 320, 360, and 390 wide, also with letters 30% larger. With letters twice as large the open menu and its backdrop follow the header as it grows, and the price still fits the screen
+- `enlarged-text.spec.ts` checks that with letters twice as large the open menu and its backdrop follow the header as it grows, and the price still fits the screen
 - `family-fit.spec.ts` and `offer-fit.spec.ts` check that the family photo and the whole book offer fit each screen in `laptop-screens.ts`
 - `hero-pair.spec.ts` checks at 1024, 1280, and 1440 wide that the captions under the cover and the game stay on one line, inside the screen, and level with the hero buttons
 - `night-stars.spec.ts` checks from phone to desktop that no star of the dark hero touches its text or buttons
@@ -74,7 +73,9 @@ The shop pixel is tested on a production build. Playwright builds the site into 
 
 `toolkit pages` opens the built home, the privacy page, and the game in Chromium and in the engine of Safari, as [the toolkit](https://github.com/rafaelss95/toolkit#page-checks) describes. The game page and its numbered PDF sit at a secret address, so their settings live in the encrypted `toolkit.secret.json`, and the checks name the game page `jogo`. Each page has a budget of requests and kilobytes for its first load, and loads nothing from another origin.
 
-`toolkit screenshots` compares each section with its picture in `tests/screenshots`. The pictures of the game are encrypted, since they show the game to whoever reads the repository. The Update generated files workflow takes the pictures again on every pull request, so a picture taken on another machine never lands on `main`.
+These checks also run axe in both themes and look for a text out of its box and for cards side by side that do not line up.
+
+`toolkit screenshots` compares each section with its picture in `tests/screenshots`. The pictures of the game are encrypted, since they show the game to whoever reads the repository. The Update branch workflow takes the pictures again on every pull request, so a picture taken on another machine never lands on `main`.
 
 `toolkit live-site` opens the published pages of `liveSite` after each merge and once an hour. `pnpm run check:checkout-price` checks that the checkout charges the price the site shows, through `source/checkout-price.ts`.
 

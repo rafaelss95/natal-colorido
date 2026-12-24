@@ -30,8 +30,6 @@ const SECOND_REGION = 2;
 const UNLABELED_REGION = 3;
 const UNNUMBERED_REGION = 4;
 const emptyProgress: SavedProgress = { freeColors: [], numberColors: [], paintedRatio: 0 };
-const progressBook: Partial<Record<string, SavedProgress>> = {};
-const missingProgress = progressBook.missing;
 
 test('covered parts count only the numbered parts that hold a color', () => {
   expect(coveredRatio(regions, new Map())).toBe(0);
@@ -68,7 +66,7 @@ test('covered parts count only the numbered parts that hold a color', () => {
 });
 
 test('a drawing reopens in the mode it was last painted in', () => {
-  expect(savedMode(missingProgress)).toBe(PaintMode.BY_NUMBER);
+  expect(savedMode()).toBe(PaintMode.BY_NUMBER);
   expect(savedMode({ ...emptyProgress, lastMode: PaintMode.FREE })).toBe(PaintMode.FREE);
   expect(
     savedMode({ ...emptyProgress, freeColors: [[1, COLOR_INDEX]], lastMode: PaintMode.BY_NUMBER }),
@@ -92,14 +90,14 @@ test('an older save without a mode reopens in free mode only when only free mode
 
 test('the card shows the progress of the mode the drawing reopens in', () => {
   const progress = { ...emptyProgress, freeRatio: FREE_RATIO, paintedRatio: NUMBER_RATIO };
-  expect(shownRatio(missingProgress)).toBe(0);
+  expect(shownRatio()).toBe(0);
   expect(shownRatio(progress)).toBe(NUMBER_RATIO);
   expect(shownRatio({ ...progress, lastMode: PaintMode.FREE })).toBe(FREE_RATIO);
   expect(shownRatio({ ...emptyProgress, lastMode: PaintMode.FREE })).toBe(0);
 });
 
 test('a drawing is finished when either mode covers every numbered part', () => {
-  expect(isFinished(missingProgress)).toBe(false);
+  expect(isFinished()).toBe(false);
   expect(isFinished({ ...emptyProgress, paintedRatio: 1 })).toBe(true);
   expect(isFinished({ ...emptyProgress, freeRatio: 1, lastMode: PaintMode.BY_NUMBER })).toBe(true);
   expect(isFinished({ ...emptyProgress, freeRatio: OPEN_RATIO, paintedRatio: OPEN_RATIO })).toBe(
@@ -108,7 +106,7 @@ test('a drawing is finished when either mode covers every numbered part', () => 
 });
 
 test('a drawing holds paint when either mode covers a numbered part', () => {
-  expect(hasPaint(missingProgress)).toBe(false);
+  expect(hasPaint()).toBe(false);
   expect(hasPaint(emptyProgress)).toBe(false);
   expect(hasPaint({ ...emptyProgress, freeRatio: SOME_RATIO })).toBe(true);
   expect(hasPaint({ ...emptyProgress, paintedRatio: SOME_RATIO })).toBe(true);

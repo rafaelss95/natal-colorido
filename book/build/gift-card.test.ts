@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { assets } from '#build/crispim-mail-assets-fixture';
 import {
   giftCardHtml,
   giftCardImage,
@@ -12,11 +13,6 @@ import { bookCopy } from '#source/copy';
 
 const IMAGE_HEIGHT_IN_PIXELS = 1350;
 const IMAGE_WIDTH_IN_PIXELS = 1080;
-const assets = {
-  artFolder: '/book/art',
-  colorPoseFolder: '/work/poses',
-  linePoseFolder: '/book/originals/sheet',
-} as const;
 
 test('captures the card as a 1080 by 1350 image for messages', () => {
   const { pixelRatio, viewport } = giftCardImage;

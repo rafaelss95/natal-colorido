@@ -1,9 +1,13 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { copy } from '#source/copy';
+import { GAME_PATH } from '#source/game-drawings';
+import { slug } from '#source/slug';
 
 const HALF_RATIO = 0.5;
+export const HOUSE_PATH = GAME_PATH + slug(copy.text.drawingGingerbreadHouse);
 const MAXIMUM_TAP_COUNT = 200;
+export const WORKSHOP_PATH = GAME_PATH + slug(copy.text.drawingWorkshop);
 
 function paintableLabels(page: Page): Locator {
   return page.locator('[data-part="game-labels"] text[data-current]:not([data-painted])');

@@ -1,14 +1,10 @@
 import { expect, test } from 'vitest';
+import { assets } from '#build/crispim-mail-assets-fixture';
 import { copyHtml, escapeHtml } from '#build/html-text';
 import { LETTER_POSE, letterToCrispimPages } from '#build/letter-to-crispim';
 import { bookCopy, crispimMailLetterAge } from '#source/copy';
 
 const PROMPT_COUNT = 4;
-const assets = {
-  artFolder: '/book/art',
-  colorPoseFolder: '/work/poses',
-  linePoseFolder: '/book/originals/sheet',
-} as const;
 
 function letterContent(): string {
   const [page] = letterToCrispimPages(assets);

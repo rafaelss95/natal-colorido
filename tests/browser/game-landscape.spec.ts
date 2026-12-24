@@ -1,12 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { GAME_PATH } from '#source/game-drawings';
-import { slug } from '#source/slug';
 import { overlaps, requiredBox } from '#tests/browser/boxes';
+import { WORKSHOP_PATH } from '#tests/browser/game-steps';
 
 const EDGE_TOLERANCE_IN_PIXELS = 1;
 const MINIMUM_SHEET_SHARE_RATIO = 0.65;
-const WORKSHOP_PATH = GAME_PATH + slug(copy.text.drawingWorkshop);
 
 test.use({ reducedMotion: 'reduce', viewport: { height: 390, width: 844 } });
 

@@ -44,14 +44,13 @@
         "src/assets/pages/",
         "src/assets/samples/"
       ],
-      "ignoredInputs": ["source/checkout-link.ts", "source/worker.ts"],
+      "ignoredInputs": ["source/checkout-link.ts"],
       "inputs": [
         "book/art/",
         "book/build/book.css",
         "book/build/logo-mark.svg",
         "book/build/numbered-book.css",
         "book/build/site-invite.css",
-        "book/originals/",
         "src/assets/videos/game-preview-poster.jpg"
       ],
       "script": "book:build"
@@ -68,22 +67,21 @@
         "src/assets/videos/game-preview-painted.jpg",
         "src/assets/videos/game-preview-poster.jpg"
       ],
-      "ignoredInputs": ["source/checkout-link.ts", "source/worker.ts"],
+      "ignoredInputs": ["source/checkout-link.ts"],
       "inputs": ["src/assets/game/teddy/", "src/styles/"],
       "script": "make:video"
     },
     {
       "entries": ["book/build/build-crispim-mail.ts"],
       "files": ["book/delivered-files.json"],
-      "ignoredInputs": ["source/checkout-link.ts", "source/worker.ts"],
+      "ignoredInputs": ["source/checkout-link.ts"],
       "inputs": [
         "book/art/",
         "book/build/book.css",
         "book/build/crispim-mail.css",
         "book/build/logo-mark.svg",
         "book/drawing/sprites/",
-        "book/originals/",
-        "src/assets/videos/game-preview-poster.jpg"
+        "book/originals/"
       ],
       "script": "book:gift"
     },
@@ -94,7 +92,7 @@
         "src/sections/Hero.astro"
       ],
       "files": ["public/share-image.jpg"],
-      "ignoredInputs": ["source/checkout-link.ts", "source/worker.ts"],
+      "ignoredInputs": ["source/checkout-link.ts"],
       "inputs": ["src/styles/"],
       "script": "make:share-image"
     }

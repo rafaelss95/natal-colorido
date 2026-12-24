@@ -32,7 +32,8 @@ test('outside the offer the product carries the regular price with no end date',
 });
 
 test('the data can sit inside a script tag', () => {
-  expect(productStructuredData({ ...page, now: new Date('2026-12-12T12:00:00Z') })).not.toContain(
-    '<',
-  );
+  const now = new Date('2026-12-12T12:00:00Z');
+  const data = productStructuredData({ ...page, imageUrl: '</script>', now });
+  expect(data).not.toContain('<');
+  expect(jsonValue(data)).toMatchObject({ image: '</script>' });
 });

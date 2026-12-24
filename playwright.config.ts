@@ -14,14 +14,6 @@ const IPHONE_TEST_PATTERN = /checkout-click-(?:instagram|iphone)\.spec\.ts/u;
 const IS_CONTINUOUS_INTEGRATION = process.env.CI != null;
 
 export default defineConfig({
-  expect: {
-    toHaveScreenshot: {
-      animations: 'disabled',
-      caret: 'hide',
-      maxDiffPixels: 100,
-      threshold: 0.02,
-    },
-  },
   failOnFlakyTests: true,
   forbidOnly: true,
   fullyParallel: true,
@@ -57,7 +49,6 @@ export default defineConfig({
   ],
   reporter: IS_CONTINUOUS_INTEGRATION ? [['github'], ['html', { open: 'never' }]] : 'list',
   retries: IS_CONTINUOUS_INTEGRATION ? CONTINUOUS_INTEGRATION_RETRY_COUNT : 0,
-  snapshotPathTemplate: 'tests/browser/screenshots/{projectName}/{arg}{ext}',
   testDir: 'tests/browser',
   use: {
     baseURL: `http://localhost:${String(PREVIEW_PORT_NUMBER)}`,
