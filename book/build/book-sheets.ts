@@ -24,8 +24,7 @@ import { MissingDrawingError } from '#source/errors/missing-drawing-error';
 import { GAME_PATH, gameDrawings, NUMBERED_BOOK_PATH } from '#source/game-drawings';
 import { paperWeightsInGrams } from '#source/paper-weights';
 import { PrintedSource } from '#source/printed-link';
-import { siteAddress } from '#source/site-address';
-import { productionUrl } from '#source/site-url';
+import { PRODUCTION_URL } from '#source/site-address';
 
 const PICTURE_PAGE_DRAWING_COUNT = 12;
 const coverStars = [{ column: 96, radius: 3, row: 46 }, ...bookCoverStars] as const;
@@ -81,18 +80,17 @@ export function coverSheet(assets: BookAssets): string {
 }
 
 export function gameSheet(assets: BookAssets): string {
-  const siteUrl = productionUrl(siteAddress);
   const steps = gameSteps.map((step) => `<li>${escapeHtml(step)}</li>`).join('');
   const cards = [
     {
       text: bookCopy.text.bookGameTabletText,
       title: bookCopy.text.bookGameTabletTitle,
-      url: `${siteUrl}${GAME_PATH}`,
+      url: `${PRODUCTION_URL}${GAME_PATH}`,
     },
     {
       text: bookCopy.text.bookGamePaperText,
       title: bookCopy.text.bookGamePaperTitle,
-      url: `${siteUrl}${NUMBERED_BOOK_PATH}`,
+      url: `${PRODUCTION_URL}${NUMBERED_BOOK_PATH}`,
     },
   ].map(
     ({ text, title, url }) =>

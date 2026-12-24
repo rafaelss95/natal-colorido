@@ -1,4 +1,4 @@
-import { requiredElement } from '#scripts/elements';
+import { closestTo, pixels, requiredElement } from '#scripts/elements';
 
 const header = requiredElement('header', HTMLElement);
 const headerSizeObserver = new ResizeObserver(keepHeaderHeight);
@@ -14,7 +14,7 @@ function closeMenu(): void {
 }
 
 function keepHeaderHeight(): void {
-  menu.style.setProperty('--header-height', `${String(header.offsetHeight)}px`);
+  menu.style.setProperty('--header-height', pixels(header.offsetHeight));
 }
 
 headerSizeObserver.observe(header);
@@ -24,7 +24,7 @@ menu.addEventListener('toggle', (event) => {
   menuButton.setAttribute('aria-expanded', String(isOpen));
 });
 menu.addEventListener('click', (event) => {
-  if (event.target instanceof Element && event.target.closest('a') != null) {
+  if (closestTo(event, 'a') != null) {
     closeMenu();
   }
 });

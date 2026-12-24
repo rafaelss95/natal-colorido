@@ -6,13 +6,10 @@ import {
 } from '#source/cookie-consent';
 import { copy } from '#source/copy';
 import { PricePhase } from '#source/offer-calendar';
-import { prices } from '#source/prices';
+import { CENTS_PER_REAL_COUNT, prices } from '#source/prices';
 
 const PIXEL_ID_PATTERN = /^\d+$/u;
-const CENTS_PER_REAL_COUNT = 100;
 const META_PIXEL_ENABLED_VALUE = 'on';
-const PIXEL_LIBRARY_ADDRESS = 'https://connect.facebook.net/en_US/fbevents.js';
-const PIXEL_START_COMMAND = ['in', 'it'].join('');
 const productDetails = {
   content_ids: ['natal-colorido'],
   content_name: copy.text.ebookTitle,
@@ -27,36 +24,27 @@ export const metaPixelServerHosts = [
   'https://vwdb33u4tj1q.cloud.run',
 ] as const;
 
-export function isMetaPixelEnabled(flag: string | null): boolean {
-  return flag === META_PIXEL_ENABLED_VALUE;
+export function isMetaPixelEnabled({ META_PIXEL_ENABLED }: MetaPixelEnvironment): boolean {
+  return META_PIXEL_ENABLED === META_PIXEL_ENABLED_VALUE;
 }
 
-export function metaPixelEnvironmentFrom(
-  environment: MetaPixelProcessEnvironment,
-): MetaPixelEnvironment {
-  return {
-    flag: environment.META_PIXEL_ENABLED ?? null,
-    identifier: environment.META_PIXEL_ID ?? null,
-  };
-}
-
-export function metaPixelIdentifier(value: string | null): string | null {
-  if (value == null || !PIXEL_ID_PATTERN.test(value)) {
-    return null;
-  }
-  return value;
+export function metaPixelIdentifier(environment: MetaPixelEnvironment): string | null {
+  const { META_PIXEL_ID = '' } = environment;
+  return isMetaPixelEnabled(environment) && PIXEL_ID_PATTERN.test(META_PIXEL_ID)
+    ? META_PIXEL_ID
+    : null;
 }
 
 export function metaPixelScript(pixelIdentifier: string): string {
   const identifier = JSON.stringify(pixelIdentifier);
-  const libraryAddress = JSON.stringify(PIXEL_LIBRARY_ADDRESS);
+  const libraryAddress = JSON.stringify(`${META_PIXEL_SCRIPT_HOST}/en_US/fbevents.js`);
   const refusedChoice = JSON.stringify(CookieChoice.REFUSED);
   const refusedEvent = JSON.stringify(COOKIE_REFUSED_EVENT_NAME);
-  const startCommand = JSON.stringify(PIXEL_START_COMMAND);
   const storageKey = JSON.stringify(COOKIE_CHOICE_STORAGE_KEY);
-  const snippet = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',${libraryAddress});fbq(${startCommand},${identifier});fbq('track','PageView');`;
+  const snippet = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',${libraryAddress});fbq('init',${identifier});fbq('track','PageView');`;
   return `(() => {
-${shopEventsScript()}
+${shopSignalScript()}
+${shopLifecycleScript()}
   let isHalted = false;
   const start = () => {
     ${snippet}
@@ -81,18 +69,6 @@ ${shopEventsScript()}
   start();
   document.addEventListener(${refusedEvent}, halt, { once: true });
 })();`;
-}
-
-function shopEventsScript(): string {
-  return `${shopSignalScript({
-    offerValue: String(prices.offerInCents / CENTS_PER_REAL_COUNT),
-    other: JSON.stringify(OTHER_CHECKOUT_LOCATION),
-    product: JSON.stringify(productDetails),
-    regularPhase: JSON.stringify(PricePhase.REGULAR),
-    regularValue: String(prices.regularInCents / CENTS_PER_REAL_COUNT),
-    seenMargin: JSON.stringify(SECTION_SEEN_MARGIN),
-  })}
-${shopLifecycleScript()}`;
 }
 
 function shopLifecycleScript(): string {
@@ -120,14 +96,13 @@ function shopLifecycleScript(): string {
   };`;
 }
 
-function shopSignalScript({
-  offerValue,
-  other,
-  product,
-  regularPhase,
-  regularValue,
-  seenMargin,
-}: ShopSignalValues): string {
+function shopSignalScript(): string {
+  const offerValue = String(prices.offerInCents / CENTS_PER_REAL_COUNT);
+  const other = JSON.stringify(OTHER_CHECKOUT_LOCATION);
+  const product = JSON.stringify(productDetails);
+  const regularPhase = JSON.stringify(PricePhase.REGULAR);
+  const regularValue = String(prices.regularInCents / CENTS_PER_REAL_COUNT);
+  const seenMargin = JSON.stringify(SECTION_SEEN_MARGIN);
   return `  const product = ${product};
   const observers = [];
   let clickListener = null;
@@ -161,15 +136,4 @@ function shopSignalScript({
   };`;
 }
 
-export type MetaPixelEnvironment = { flag: string | null; identifier: string | null };
-
-export type MetaPixelProcessEnvironment = { META_PIXEL_ENABLED?: string; META_PIXEL_ID?: string };
-
-type ShopSignalValues = {
-  offerValue: string;
-  other: string;
-  product: string;
-  regularPhase: string;
-  regularValue: string;
-  seenMargin: string;
-};
+type MetaPixelEnvironment = { META_PIXEL_ENABLED?: string; META_PIXEL_ID?: string };

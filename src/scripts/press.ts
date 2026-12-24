@@ -1,7 +1,8 @@
+import { isMotionReduced } from '#scripts/elements';
+
 const MAXIMUM_SCALE_DROP_NUMBER = 0.06;
 const PRESS_DEPTH_IN_PIXELS = 8;
-const PRESS_TARGETS = 'a[href], button, summary, [role="button"]';
-const reducedMotionPreference = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
+const PRESS_TARGETS = 'a[href], button';
 
 function pressTarget(target: EventTarget | null): HTMLElement | null {
   const element = target instanceof Element ? target.closest(PRESS_TARGETS) : null;
@@ -11,7 +12,7 @@ function pressTarget(target: EventTarget | null): HTMLElement | null {
 function press(element: HTMLElement | null): void {
   if (
     element == null ||
-    reducedMotionPreference.matches ||
+    isMotionReduced() ||
     element.dataset.press === 'own' ||
     element.matches(':disabled')
   ) {

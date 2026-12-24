@@ -3,18 +3,17 @@ import { defineConfig, sharpImageService } from 'astro/config';
 import postcssCustomMedia from 'postcss-custom-media';
 import postcssNesting from 'postcss-nesting';
 import { contentSecurityDirectivesFor, scriptSourcesFor } from '#source/content-security';
-import { isMetaPixelEnabled, metaPixelEnvironmentFrom } from '#source/meta-pixel';
+import { isMetaPixelEnabled } from '#source/meta-pixel';
 import { siteAddress } from '#source/site-address';
 import { siteUrl } from '#source/site-url';
 
-const IS_META_PIXEL_ON = isMetaPixelEnabled(metaPixelEnvironmentFrom(process.env).flag);
+const IS_META_PIXEL_ON = isMetaPixelEnabled(process.env);
 
 export default defineConfig({
   build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
   image: { service: sharpImageService({ avif: { tune: 'ssim' } }) },
-  output: 'static',
-  redirects: { '/natal': '/', '/natal/ebook': '/#oferta' },
+  redirects: { '/natal': '/', '/natal/ebook': '/' },
   scopedStyleStrategy: 'where',
   security: {
     csp: {

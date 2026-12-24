@@ -1,7 +1,7 @@
 import type { RgbColor } from '#scripts/game-canvas';
 import type { ActiveDrawing } from '#scripts/game-painting-state';
 import type { SheetPoint } from '#scripts/game-regions';
-import { requiredElement } from '#scripts/elements';
+import { isMotionReduced, requiredElement } from '#scripts/elements';
 import {
   SHEET_HEIGHT_IN_PIXELS,
   SHEET_WIDTH_IN_PIXELS,
@@ -9,9 +9,8 @@ import {
   whiteColor,
 } from '#scripts/game-canvas';
 import { colorText, freeColor, paletteColor } from '#scripts/game-colors';
-import { isMotionReduced } from '#scripts/game-effects';
 import { paintingState } from '#scripts/game-painting-state';
-import { ERASER_INDEX, PaintMode } from '#source/paint-progress';
+import { PaintMode } from '#source/paint-progress';
 
 const CENTER_DIVISOR = 2;
 const CUBIC_POWER_NUMBER = 3;
@@ -141,7 +140,7 @@ function regionColor(drawing: ActiveDrawing, region: number): RgbColor {
 
 function freeRegionColor(drawing: ActiveDrawing, region: number): RgbColor {
   const index = drawing.freeColors.get(region);
-  return index == null || index === ERASER_INDEX ? whiteColor : freeColor(index);
+  return index == null ? whiteColor : freeColor(index);
 }
 
 function numberRegionColor(drawing: ActiveDrawing, region: number): RgbColor {

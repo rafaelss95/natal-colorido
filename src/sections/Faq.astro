@@ -10,7 +10,6 @@ import {
   faqAgeAnswer,
   faqContentsAnswer,
   faqGuaranteeAnswer,
-  faqPayment,
   faqPriceUntil,
   faqPrintAnswer,
 } from '#source/copy';
@@ -49,8 +48,7 @@ const contentsAnswer = faqContentsAnswer(gameDrawings.length);
           {faqPriceUntil(OFFER_LAST_DAY_NUMBER)}{' '}
         </PhaseContent>
         <span class="faq-nowrap">{REGULAR_PRICE_TEXT}</span>
-        {faqPayment(ebook.paymentMethods)}
-        {copy.text.faqPaymentTiming}
+        {copy.text.faqPayment}
       </FaqItem>
       <FaqItem question={copy.text.faqPrintQuestion}>
         {faqPrintAnswer(paperWeightsInGrams.paint)}

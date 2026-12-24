@@ -48,4 +48,4 @@ export function valueAt(value: unknown, keys: ReadonlyArray<string>): unknown {
   return current;
 }
 
-export type JsonRecord = Readonly<Record<string, unknown>>;
+type JsonRecord = Readonly<Record<string, unknown>>;

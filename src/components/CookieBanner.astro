@@ -7,11 +7,7 @@ import { CookieBannerVariant } from '#source/props/cookie-banner-variant';
 import { cookieBannerScript } from '#source/cookie-consent';
 import { copy } from '#source/copy';
 import { scriptHash, servedInlineScript } from '#source/inline-scripts';
-import {
-  isMetaPixelEnabled,
-  metaPixelEnvironmentFrom,
-  metaPixelIdentifier,
-} from '#source/meta-pixel';
+import { metaPixelIdentifier } from '#source/meta-pixel';
 
 type Props = { variant: CookieBannerVariant };
 
@@ -20,10 +16,7 @@ const variantClasses = {
   [CookieBannerVariant.COMPACT]: 'cookie-banner-compact',
   [CookieBannerVariant.REGULAR]: 'cookie-banner-regular',
 } satisfies Record<CookieBannerVariant, string>;
-const environment = metaPixelEnvironmentFrom(process.env);
-const hasAdPixel =
-  isMetaPixelEnabled(environment.flag) &&
-  metaPixelIdentifier(environment.identifier) != null;
+const hasAdPixel = metaPixelIdentifier(process.env) != null;
 const reassurance = hasAdPixel
   ? copy.text.cookieBannerPixelReassurance
   : copy.text.cookieBannerReassurance;

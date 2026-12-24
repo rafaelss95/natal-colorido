@@ -1,4 +1,4 @@
-import { bookCopy } from '#source/copy';
+import { copy } from '#source/copy';
 import { DrawingLevel } from '#source/game-drawings';
 import { starPath } from '#source/star-path';
 
@@ -13,9 +13,9 @@ const STAR_SVG = `<svg aria-hidden="true" class="level-star" viewBox="0 0 ${Stri
 export function levelName(level: DrawingLevel): string {
   switch (level) {
     case DrawingLevel.DETAILED:
-      return bookCopy.text.bookLevelDetailed;
+      return copy.text.drawingLevelDetailed;
     case DrawingLevel.SIMPLE:
-      return bookCopy.text.bookLevelSimple;
+      return copy.text.drawingLevelSimple;
   }
 }
 

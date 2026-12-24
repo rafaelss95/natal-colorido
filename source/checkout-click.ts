@@ -76,11 +76,11 @@ function isKeptProperty(name: string): boolean {
   return name.startsWith('$') && !PRIVATE_PROPERTY_PATTERN.test(name);
 }
 
-export type CheckoutClickBeacon = { address: string; body: string };
+type CheckoutClickBeacon = { address: string; body: string };
 
 export type CheckoutClickProperties = Readonly<Record<string, string>>;
 
-export type EarlyCheckoutClick = {
+type EarlyCheckoutClick = {
   apiHost: string;
   context: EventContext;
   eventIdentifier: string;

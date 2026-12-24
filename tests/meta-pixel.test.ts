@@ -4,38 +4,31 @@ import {
   COOKIE_CHOICE_STORAGE_KEY,
   COOKIE_REFUSED_EVENT_NAME,
 } from '#source/cookie-consent';
-import {
-  isMetaPixelEnabled,
-  metaPixelEnvironmentFrom,
-  metaPixelIdentifier,
-  metaPixelScript,
-} from '#source/meta-pixel';
+import { isMetaPixelEnabled, metaPixelIdentifier, metaPixelScript } from '#source/meta-pixel';
 
 const SAMPLE_IDENTIFIER = '123456789012345';
 
 test('the meta pixel stays off unless the switch is on', () => {
-  expect(isMetaPixelEnabled(null)).toBe(false);
-  expect(isMetaPixelEnabled('')).toBe(false);
-  expect(isMetaPixelEnabled('on')).toBe(true);
-  expect(metaPixelEnvironmentFrom({}).flag).toBeNull();
-  expect(metaPixelEnvironmentFrom({}).identifier).toBeNull();
-  expect(metaPixelEnvironmentFrom({ META_PIXEL_ENABLED: 'on' }).flag).toBe('on');
-  expect(metaPixelEnvironmentFrom({ META_PIXEL_ID: SAMPLE_IDENTIFIER }).identifier).toBe(
-    SAMPLE_IDENTIFIER,
-  );
+  expect(isMetaPixelEnabled({})).toBe(false);
+  expect(isMetaPixelEnabled({ META_PIXEL_ENABLED: '' })).toBe(false);
+  expect(isMetaPixelEnabled({ META_PIXEL_ENABLED: 'on' })).toBe(true);
+  expect(metaPixelIdentifier({ META_PIXEL_ID: SAMPLE_IDENTIFIER })).toBeNull();
+  expect(
+    metaPixelIdentifier({ META_PIXEL_ENABLED: '', META_PIXEL_ID: SAMPLE_IDENTIFIER }),
+  ).toBeNull();
 });
 
 test('the page view script reads a numeric id and ignores anything else', () => {
-  expect(metaPixelIdentifier(null)).toBeNull();
-  expect(metaPixelIdentifier('')).toBeNull();
-  expect(metaPixelIdentifier('not-a-number')).toBeNull();
-  expect(metaPixelIdentifier(SAMPLE_IDENTIFIER)).toBe(SAMPLE_IDENTIFIER);
-  const script = metaPixelScript(SAMPLE_IDENTIFIER);
-  const startCommand = ['in', 'it'].join('');
-  expect(script).toContain('https://connect.facebook.net/en_US/fbevents.js');
-  expect(script).toContain(
-    `fbq(${JSON.stringify(startCommand)},${JSON.stringify(SAMPLE_IDENTIFIER)})`,
+  const enabled = { META_PIXEL_ENABLED: 'on' };
+  expect(metaPixelIdentifier(enabled)).toBeNull();
+  expect(metaPixelIdentifier({ ...enabled, META_PIXEL_ID: '' })).toBeNull();
+  expect(metaPixelIdentifier({ ...enabled, META_PIXEL_ID: 'not-a-number' })).toBeNull();
+  expect(metaPixelIdentifier({ ...enabled, META_PIXEL_ID: SAMPLE_IDENTIFIER })).toBe(
+    SAMPLE_IDENTIFIER,
   );
+  const script = metaPixelScript(SAMPLE_IDENTIFIER);
+  expect(script).toContain('https://connect.facebook.net/en_US/fbevents.js');
+  expect(script).toContain(`fbq('init',${JSON.stringify(SAMPLE_IDENTIFIER)})`);
   expect(script).toContain(COOKIE_CHOICE_STORAGE_KEY);
   expect(script).toContain(CookieChoice.REFUSED);
   expect(script).toContain(COOKIE_REFUSED_EVENT_NAME);

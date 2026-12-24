@@ -1,4 +1,4 @@
-import { requiredElement } from '#scripts/elements';
+import { pixels, requiredElement } from '#scripts/elements';
 
 const ACTIVE_SECTION_OFFSET_IN_PIXELS = 96;
 const BOTTOM_TOLERANCE_IN_PIXELS = 4;
@@ -69,29 +69,21 @@ function currentSectionId(): string | null {
 
 function updateActiveSection(): void {
   const current = currentSectionId();
-  let activeLink: HTMLAnchorElement | null = null;
-  for (const link of navigationLinks) {
-    if (link.dataset.section === current) {
-      link.setAttribute('aria-current', 'true');
-      activeLink = link;
-    } else {
-      link.removeAttribute('aria-current');
-    }
-  }
-  for (const link of mobileLinks) {
+  for (const link of [navigationLinks, mobileLinks].flat()) {
     if (link.dataset.section === current) {
       link.setAttribute('aria-current', 'true');
     } else {
       link.removeAttribute('aria-current');
     }
   }
-  navigationBar.hidden = activeLink === null;
+  const activeLink = navigationLinks.find((link) => link.dataset.section === current);
+  navigationBar.hidden = activeLink == null;
   if (activeLink == null) {
     return;
   }
-  navigationBar.style.left = `${String(activeLink.offsetLeft)}px`;
-  navigationBar.style.width = `${String(activeLink.offsetWidth)}px`;
-  navigationBar.style.top = `${String(activeLink.offsetTop + activeLink.offsetHeight)}px`;
+  navigationBar.style.left = pixels(activeLink.offsetLeft);
+  navigationBar.style.width = pixels(activeLink.offsetWidth);
+  navigationBar.style.top = pixels(activeLink.offsetTop + activeLink.offsetHeight);
 }
 
 scroller.addEventListener('scroll', updateActiveSection, { passive: true });

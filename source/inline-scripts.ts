@@ -1,11 +1,12 @@
 import { transformSync } from 'esbuild';
 
-const readableInlineScripts = {
-  enhancement: "document.documentElement.dataset.enhanced = '';",
-  phaseTexts: `for (const span of document.querySelectorAll('[data-phase-text]')) {
+export const inlineScripts = {
+  enhancement: servedInlineScript("document.documentElement.dataset.enhanced = '';"),
+  phaseTexts:
+    servedInlineScript(`for (const span of document.querySelectorAll('[data-phase-text]')) {
   span.textContent = span.dataset.phaseText;
-}`,
-  pricePhase: `(() => {
+}`),
+  pricePhase: servedInlineScript(`(() => {
   const DECEMBER_MONTH_NUMBER = 12;
   const LAST_DAYS_START_DAY_NUMBER = 21;
   const LAST_DAY_NUMBER = 24;
@@ -26,8 +27,8 @@ const readableInlineScripts = {
     phase = 'last-days';
   }
   document.querySelector('[data-part="shop"]').dataset.pricePhase = phase;
-})();`,
-  theme: `(() => {
+})();`),
+  theme: servedInlineScript(`(() => {
   const savedTheme = (() => {
     try {
       return localStorage.getItem('natal-colorido:theme');
@@ -38,11 +39,8 @@ const readableInlineScripts = {
   const prefersDark = globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches === true;
   const isDark = savedTheme === 'dark' || (savedTheme !== 'light' && prefersDark);
   document.querySelector('[data-part="shop"]').dataset.theme = isDark ? 'dark' : 'light';
-})();`,
+})();`),
 } as const;
-export const inlineScripts: Readonly<Record<InlineScriptName, string>> = import.meta.env.PROD
-  ? compactInlineScripts(readableInlineScripts)
-  : readableInlineScripts;
 
 function compactInlineScript(script: string): string {
   const { code } = transformSync(script, { legalComments: 'none', minify: true, target: 'esnext' });
@@ -57,16 +55,3 @@ export async function scriptHash(code: string): Promise<`sha256-${string}`> {
   const digest = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
   return `sha256-${btoa(String.fromCodePoint(...new Uint8Array(digest)))}`;
 }
-
-function compactInlineScripts(
-  scripts: Readonly<Record<InlineScriptName, string>>,
-): Record<InlineScriptName, string> {
-  return {
-    enhancement: compactInlineScript(scripts.enhancement),
-    phaseTexts: compactInlineScript(scripts.phaseTexts),
-    pricePhase: compactInlineScript(scripts.pricePhase),
-    theme: compactInlineScript(scripts.theme),
-  };
-}
-
-type InlineScriptName = keyof typeof readableInlineScripts;

@@ -1,4 +1,4 @@
-import { pixels, requiredElement } from '#scripts/elements';
+import { closestTo, pixels, requiredElement } from '#scripts/elements';
 import { isOverLightBackdrop } from '#scripts/tooltip-backdrop';
 
 const HALF_RATIO = 0.5;
@@ -25,13 +25,8 @@ function layoutBox(target: HTMLElement): DOMRect {
 }
 
 function showTooltip(target: HTMLElement): void {
-  const label = target.dataset.colorName ?? target.getAttribute('aria-label') ?? '';
-  if (label.length === 0) {
-    hideTooltip();
-    return;
-  }
   const box = layoutBox(target);
-  tooltip.textContent = label;
+  tooltip.textContent = target.dataset.colorName ?? target.getAttribute('aria-label');
   tooltip.style.setProperty('--tooltip-bottom-y', pixels(box.bottom + TOOLTIP_GAP_IN_PIXELS));
   tooltip.style.setProperty('--tooltip-center-x', pixels(box.left + box.width * HALF_RATIO));
   const tooltipBox = tooltip.getBoundingClientRect();
@@ -45,8 +40,8 @@ function showTooltip(target: HTMLElement): void {
   tooltip.dataset.shown = '';
 }
 
-function tooltipTarget(element: Element): HTMLElement | null {
-  const target = element.closest<HTMLElement>(TARGET_SELECTOR);
+function tooltipTarget(event: Event): HTMLElement | null {
+  const target = closestTo(event, TARGET_SELECTOR);
   if (target == null) {
     return null;
   }
@@ -56,20 +51,17 @@ function tooltipTarget(element: Element): HTMLElement | null {
 }
 
 palette.addEventListener('click', (event) => {
-  if (tooltip.dataset.shown == null || !(event.target instanceof Element)) {
-    return;
-  }
-  const target = tooltipTarget(event.target);
-  if (target == null) {
+  const target = tooltipTarget(event);
+  if (tooltip.dataset.shown == null || target == null) {
     return;
   }
   showTooltip(target);
 });
 palette.addEventListener('pointerover', (event) => {
-  if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) {
+  if (event.pointerType !== 'mouse') {
     return;
   }
-  const target = tooltipTarget(event.target);
+  const target = tooltipTarget(event);
   if (target == null) {
     hideTooltip();
     return;

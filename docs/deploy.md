@@ -34,7 +34,7 @@ It also lets browsers keep every file under `/_astro/` for a year without asking
 
 The Meta pixel stays off unless the build environment sets `META_PIXEL_ENABLED` to `on`. The pixel id is read from `META_PIXEL_ID` at build time and is never stored in the repository. Set both variables in the Cloudflare build environment, outside the repository, before turning the switch on.
 
-With the switch off, the content security policy does not allow the Meta hosts, the shop sends no events, and the privacy page hides the ad topic.
+With the switch off, the content security policy does not allow the Meta hosts and the shop sends no events.
 
 With the switch on, the policy allows these hosts.
 

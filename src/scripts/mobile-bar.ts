@@ -1,4 +1,4 @@
-import { isHidden, requiredElement } from '#scripts/elements';
+import { isHidden, isMotionReduced, pixels, requiredElement } from '#scripts/elements';
 
 const EDGE_TOLERANCE_IN_PIXELS = 1;
 const LEAVING_STATE = 'leaving';
@@ -7,7 +7,6 @@ const bar = requiredElement('[data-part="mobile-bar"]', HTMLElement);
 const heroBuyButton = document.querySelector<HTMLElement>(
   '[data-part="hero"] [data-part="buy-button"]',
 );
-const motionQuery = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 const scroller = requiredElement('[data-part="scroll-root"]', HTMLElement);
 const visibilityThresholds = Array.from(
   { length: THRESHOLD_STEP_COUNT + 1 },
@@ -15,7 +14,7 @@ const visibilityThresholds = Array.from(
 );
 
 function hideBar(): void {
-  if (motionQuery.matches) {
+  if (isMotionReduced()) {
     bar.hidden = true;
     keepRoomForBar();
     return;
@@ -57,7 +56,7 @@ function isWhole(button: HTMLElement): boolean {
 
 function keepRoomForBar(): void {
   const heightInPixels = isShown() ? bar.offsetHeight : 0;
-  document.documentElement.style.setProperty('--mobile-bar-height', `${String(heightInPixels)}px`);
+  document.documentElement.style.setProperty('--mobile-bar-height', pixels(heightInPixels));
 }
 
 function settledTop(element: HTMLElement): number {

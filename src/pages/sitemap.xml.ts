@@ -1,9 +1,8 @@
 import type { APIRoute } from 'astro';
 import { sitemapXml, sitePaths } from '#source/search-files';
-import { siteAddress } from '#source/site-address';
-import { productionUrl } from '#source/site-url';
+import { PRODUCTION_URL } from '#source/site-address';
 
 export const GET: APIRoute = () =>
-  new Response(sitemapXml(productionUrl(siteAddress), sitePaths), {
+  new Response(sitemapXml(PRODUCTION_URL, sitePaths), {
     headers: { 'Content-Type': 'application/xml; charset=utf-8' },
   });

@@ -1,4 +1,4 @@
-import { pixels, requiredElement } from '#scripts/elements';
+import { closestTo, isMotionReduced, pixels, requiredElement } from '#scripts/elements';
 import { copy } from '#source/copy';
 
 enum GestureKind {
@@ -26,7 +26,6 @@ const SWATCH_RAIL_PADDING_IN_PIXELS = 20;
 const SWATCH_ROOM_IN_PIXELS = 12;
 const SIDE_SPACE_IN_PIXELS = 200;
 const WHEEL_ZOOM_FACTOR_NUMBER = 1.15;
-const reducedMotionPreference = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 const painting = requiredElement('[data-part="game-painting"]', HTMLElement);
 const rail = requiredElement('[data-part="game-panel"]', HTMLElement);
 const numberSwatches = requiredElement('[data-part="game-number-swatches"]', HTMLElement);
@@ -134,7 +133,7 @@ function layoutRatio(name: string, fallback: number): number {
 }
 
 function glideSheet(): void {
-  if (reducedMotionPreference.matches) {
+  if (isMotionReduced()) {
     return;
   }
   sheet.toggleAttribute('data-gliding', true);
@@ -149,16 +148,22 @@ export function onSheetTap(listener: TapListener): void {
 }
 
 function zoomAround(factor: number, center: Point): void {
-  const next = Math.min(MAXIMUM_SCALE_NUMBER, Math.max(1, view.scale * factor));
-  const ratio = next / view.scale;
-  view.left = center.left - (center.left - view.left) * ratio;
-  view.top = center.top - (center.top - view.top) * ratio;
-  view.scale = next;
-  if (next === 1) {
+  Object.assign(view, scaledView(view, factor, center));
+  if (view.scale === 1) {
     fitSheet();
     return;
   }
   applyView();
+}
+
+function scaledView(start: View, factor: number, center: Point): View {
+  const scale = Math.min(MAXIMUM_SCALE_NUMBER, Math.max(1, start.scale * factor));
+  const ratio = scale / start.scale;
+  return {
+    left: center.left - (center.left - start.left) * ratio,
+    scale,
+    top: center.top - (center.top - start.top) * ratio,
+  };
 }
 
 function applyView(): void {
@@ -181,10 +186,7 @@ function sheetCenter(): Point {
 }
 
 function startGesture(event: PointerEvent): void {
-  if (
-    event.target instanceof Element &&
-    event.target.closest('[data-part="game-stage-bar"], [data-part="game-toolbar"]') != null
-  ) {
+  if (closestTo(event, '[data-part="game-stage-bar"], [data-part="game-toolbar"]') != null) {
     return;
   }
   sheet.toggleAttribute('data-gliding', false);
@@ -234,11 +236,7 @@ function movePinch(pinch: PinchGesture): void {
     return;
   }
   const spread = Math.hypot(first.left - second.left, first.top - second.top) / pinch.distance;
-  const next = Math.min(MAXIMUM_SCALE_NUMBER, Math.max(1, pinch.view.scale * spread));
-  const ratio = next / pinch.view.scale;
-  view.scale = next;
-  view.left = pinch.center.left - (pinch.center.left - pinch.view.left) * ratio;
-  view.top = pinch.center.top - (pinch.center.top - pinch.view.top) * ratio;
+  Object.assign(view, scaledView(pinch.view, spread, pinch.center));
   applyView();
 }
 

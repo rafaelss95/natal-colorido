@@ -1,6 +1,6 @@
 import type { DrawingLevel } from '#source/game-drawings';
 import type { DrawingProgress } from '#source/paint-progress';
-import { isHidden, requiredElement } from '#scripts/elements';
+import { closestTo, isHidden, isMotionReduced, requiredElement } from '#scripts/elements';
 import { loadProgress } from '#scripts/game-storage';
 import { gameProgressText } from '#source/copy';
 import { ALL_LEVELS_FILTER, drawingLevelOf, otherDrawingLevel } from '#source/game-drawings';
@@ -26,7 +26,6 @@ const stateOrder = {
   [DrawingState.GOING]: 0,
   [DrawingState.NEW]: 1,
 } satisfies Record<DrawingState, number>;
-const reducedMotionQuery = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 const revealObserver = new IntersectionObserver(revealEntries, { root: drawings, threshold: 0.1 });
 let currentLevel: DrawingLevel | null = null;
 let hasShownDrawings = false;
@@ -117,7 +116,7 @@ function revealEntries(entries: ReadonlyArray<IntersectionObserverEntry>): void 
 }
 
 function revealItems(): void {
-  if (reducedMotionQuery.matches) {
+  if (isMotionReduced()) {
     return;
   }
   for (const item of [...items, moreItem]) {
@@ -176,8 +175,7 @@ for (const button of filterButtons) {
   });
 }
 grid.addEventListener('click', (event) => {
-  const target = event.target instanceof Element ? event.target : null;
-  if (target?.closest('[data-part="game-more-button"]') != null) {
+  if (closestTo(event, '[data-part="game-more-button"]') != null) {
     setFilter(moreItem.dataset.target);
   }
 });

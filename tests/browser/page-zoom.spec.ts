@@ -48,7 +48,7 @@ test('a zoomed drawing switches between line art and color', async ({ page }) =>
   await expect
     .poll(() => colorLayer.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth))
     .toBeGreaterThan(0);
-  await dialog.getByRole('button', { name: copy.text.zoomCloseLabel }).click();
+  await dialog.getByRole('button', { name: copy.text.closeLabel }).click();
   await expect(page.getByRole('tab', { name: copy.text.previewColorTab })).toHaveAttribute(
     'aria-selected',
     'true',

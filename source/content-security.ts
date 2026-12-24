@@ -3,10 +3,10 @@ import {
   META_PIXEL_SCRIPT_HOST,
   metaPixelServerHosts,
 } from '#source/meta-pixel';
+import { sessionReplay } from '#source/session-replay';
 
 const CLOUDFLARE_BEACON_HOST = 'https://static.cloudflareinsights.com';
 const CLOUDFLARE_REPORT_HOST = 'https://cloudflareinsights.com';
-const POSTHOG_API_HOST = 'https://us.i.posthog.com';
 const POSTHOG_ASSETS_HOST = 'https://us-assets.i.posthog.com';
 
 export function contentSecurityDirectivesFor(isMetaPixelOn: boolean) {
@@ -47,7 +47,7 @@ function frameSource(isMetaPixelOn: boolean): `frame-src${string}` {
 }
 
 function connectSource(isMetaPixelOn: boolean): `connect-src${string}` {
-  const hosts: string[] = [CLOUDFLARE_REPORT_HOST, POSTHOG_ASSETS_HOST, POSTHOG_API_HOST];
+  const hosts: string[] = [CLOUDFLARE_REPORT_HOST, POSTHOG_ASSETS_HOST, sessionReplay.apiHost];
   if (isMetaPixelOn) {
     hosts.push(META_PIXEL_SCRIPT_HOST, META_PIXEL_EVENT_HOST, ...metaPixelServerHosts);
   }

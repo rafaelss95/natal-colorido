@@ -1,4 +1,4 @@
-import { requiredElement } from '#scripts/elements';
+import { isMotionReduced, pixels, requiredElement } from '#scripts/elements';
 
 const CONFETTI_COUNT = 80;
 const CONFETTI_DELAY_IN_SECONDS = 0.8;
@@ -12,7 +12,6 @@ const confettiColors = [
   'var(--paint-blue)',
   'var(--paint-pink)',
 ] as const;
-const reducedMotionPreference = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 const confettiTemplate = requiredElement(
   '[data-part="game-confetti-template"]',
   HTMLTemplateElement,
@@ -21,10 +20,6 @@ const painting = requiredElement('[data-part="game-painting"]', HTMLElement);
 const rippleTemplate = requiredElement('[data-part="game-ripple-template"]', HTMLTemplateElement);
 const sheet = requiredElement('[data-part="game-sheet"]', HTMLElement);
 const stage = requiredElement('[data-part="game-stage"]', HTMLElement);
-
-export function isMotionReduced(): boolean {
-  return reducedMotionPreference.matches;
-}
 
 export function refreshSheet(): void {
   sheet.toggleAttribute('data-refreshing', false);
@@ -45,7 +40,7 @@ export function showConfetti(): void {
     piece.style.left = `${String(Math.random() * PERCENT_COUNT)}%`;
     piece.style.setProperty(
       '--fall-distance',
-      `${String(globalThis.innerHeight * CONFETTI_FALL_SHARE_NUMBER)}px`,
+      pixels(globalThis.innerHeight * CONFETTI_FALL_SHARE_NUMBER),
     );
     piece.style.animationDelay = `${String(Math.random() * CONFETTI_DELAY_IN_SECONDS)}s`;
     piece.style.setProperty(
@@ -71,8 +66,8 @@ export function showRipple(clientX: number, clientY: number, color: string): voi
     return;
   }
   const bounds = stage.getBoundingClientRect();
-  ripple.style.left = `${String(clientX - bounds.left)}px`;
-  ripple.style.top = `${String(clientY - bounds.top)}px`;
+  ripple.style.left = pixels(clientX - bounds.left);
+  ripple.style.top = pixels(clientY - bounds.top);
   ripple.style.setProperty('--swatch-color', color);
   ripple.addEventListener('animationend', () => {
     ripple.remove();

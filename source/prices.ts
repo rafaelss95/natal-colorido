@@ -1,6 +1,7 @@
 import { gameDrawings } from '#source/game-drawings';
 import { PricePhase } from '#source/offer-calendar';
 
+export const CENTS_PER_REAL_COUNT = 100;
 const OFFER_PRICE_PERCENT = 50.07;
 const PERCENT_COUNT = 100;
 const REGULAR_PRICE_IN_CENTS = 2990;

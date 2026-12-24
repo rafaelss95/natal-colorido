@@ -1,8 +1,8 @@
 import { copy } from '#source/copy';
+import { ebook } from '#source/ebook';
 import { offerLastDayText, PricePhase, pricePhaseOn } from '#source/offer-calendar';
-import { priceInCentsDuring } from '#source/prices';
+import { CENTS_PER_REAL_COUNT, priceInCentsDuring } from '#source/prices';
 
-const CENTS_PER_REAL_COUNT = 100;
 const PRICE_DECIMAL_PLACES_COUNT = 2;
 
 export function productStructuredData({ imageUrl, now, pageUrl }: ProductPage): string {
@@ -22,7 +22,7 @@ export function productStructuredData({ imageUrl, now, pageUrl }: ProductPage): 
       hasMerchantReturnPolicy: {
         '@type': 'MerchantReturnPolicy',
         applicableCountry: 'BR',
-        merchantReturnDays: 7,
+        merchantReturnDays: ebook.guaranteeInDays,
         returnFees: 'https://schema.org/FreeReturn',
         returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
       },

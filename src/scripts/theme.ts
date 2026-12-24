@@ -57,9 +57,7 @@ themeToggle.addEventListener('click', () => {
   const next = otherTheme(currentTheme());
   themeIcons.dataset.switching = '';
   switchTheme(next);
-  if (!saveText(THEME_STORAGE_KEY, next)) {
-    themeToggle.dataset.themeUnsaved = '';
-  }
+  saveText(THEME_STORAGE_KEY, next);
 });
 
 type ToggleTexts = { label: string | undefined; title: string | undefined };

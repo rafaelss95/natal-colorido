@@ -1,4 +1,4 @@
-import { requiredElement } from '#scripts/elements';
+import { closestTo, requiredElement } from '#scripts/elements';
 import { hideDrawings, scrollDrawingsToTop, showDrawings } from '#scripts/game-drawings';
 import { closePainting, openDrawing, showLoadError } from '#scripts/game-painting';
 import '#scripts/game-swatch-tooltip';
@@ -54,10 +54,9 @@ function updateRoute(): void {
 }
 
 grid.addEventListener('click', (event) => {
-  const target = event.target instanceof Element ? event.target : null;
-  const item = target
-    ?.closest('[data-part="game-drawing"]')
-    ?.closest<HTMLElement>('[data-part="game-item"]');
+  const item = closestTo(event, '[data-part="game-drawing"]')?.closest<HTMLElement>(
+    '[data-part="game-item"]',
+  );
   const drawing = drawingRoutes.find(({ id }) => id === item?.dataset.id);
   if (drawing != null) {
     history.pushState(null, '', GAME_PATH + drawing.slug + location.search);
