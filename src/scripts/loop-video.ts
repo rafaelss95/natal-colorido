@@ -1,10 +1,9 @@
-import { requiredElement } from '#scripts/elements';
+import { isMotionReduced, requiredElement } from '#scripts/elements';
 
-const reducedMotionQuery = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 const scroller = requiredElement('[data-part="scroll-root"]', HTMLElement);
 
 class LoopPlayer {
-  #shouldPlay = !reducedMotionQuery.matches;
+  #shouldPlay = !isMotionReduced();
   readonly #toggle: HTMLButtonElement;
   readonly #video: HTMLVideoElement;
 

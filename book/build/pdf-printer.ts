@@ -50,12 +50,15 @@ function withFixedDates(pdf: Buffer): Buffer {
 async function withBrowser(
   run: (browser: Browser, workFolder: string) => Promise<void>,
 ): Promise<void> {
-  const browser = await chromium.launch({ channel: BROWSER_CHANNEL });
   const workFolder = mkdtempSync(join(tmpdir(), 'natal-colorido-print-'));
   try {
-    await run(browser, workFolder);
+    const browser = await chromium.launch({ channel: BROWSER_CHANNEL });
+    try {
+      await run(browser, workFolder);
+    } finally {
+      await browser.close();
+    }
   } finally {
-    await browser.close();
     rmSync(workFolder, { force: true, recursive: true });
   }
 }

@@ -1,3 +1,5 @@
+import { closestTo } from '#scripts/elements';
+
 const EXIT_OFFER_DELAY_IN_MILLISECONDS = 5000;
 const TOP_EDGE_IN_PIXELS = 10;
 let exitOffer: HTMLDialogElement | null = null;
@@ -23,11 +25,6 @@ export function startExitOffer(storage: ExitOfferStorage): void {
   for (const image of dialog.querySelectorAll('img')) {
     image.loading = 'eager';
   }
-  const closeExitOffer = (): void => {
-    if (dialog.open) {
-      dialog.close();
-    }
-  };
   document.addEventListener('mouseout', (event) => {
     const isLeavingThroughTop = event.relatedTarget == null && event.clientY <= TOP_EDGE_IN_PIXELS;
     const hasStayedLongEnough = performance.now() >= EXIT_OFFER_DELAY_IN_MILLISECONDS;
@@ -38,12 +35,14 @@ export function startExitOffer(storage: ExitOfferStorage): void {
     showExitOffer();
   });
   dialog.addEventListener('click', (event) => {
-    const isLink = event.target instanceof Element && event.target.closest('a') != null;
+    const isLink = closestTo(event, 'a') != null;
     if (isLink || event.target === dialog) {
-      closeExitOffer();
+      dialog.close();
     }
   });
-  closeButton.addEventListener('click', closeExitOffer);
+  closeButton.addEventListener('click', () => {
+    dialog.close();
+  });
   dialog.dataset.ready = '';
 }
 

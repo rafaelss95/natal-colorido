@@ -65,7 +65,7 @@ PostHog records how visitors move through the page, with clicks, scrolling, and 
 
 It keeps its state in memory, so nothing is stored on the visitor's device, and typed fields stay masked. Surveys are off, since the site has none, so the browser skips their 53 KiB script.
 
-Cookieless mode is off on purpose, because the PostHog SDK refuses to record a session in that mode. When the recorder is active, the privacy policy adds a topic that says so.
+Cookieless mode is off on purpose, because the PostHog SDK refuses to record a session in that mode.
 
 ## Clicks toward the checkout
 

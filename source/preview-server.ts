@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { reportProblems } from '#source/problem-report';
 
 const ASTRO_PATH = 'node_modules/astro/bin/astro.mjs';
 const SERVER_ATTEMPT_COUNT = 60;
@@ -29,20 +30,23 @@ async function isAnswering(address: string): Promise<boolean> {
   }
 }
 
-export async function startPreviewServer(portNumber: number): Promise<PreviewServer> {
+export async function runOnPreviewServer(
+  portNumber: number,
+  run: (address: string) => Promise<void>,
+): Promise<void> {
   const server = spawn(
     process.execPath,
     [ASTRO_PATH, 'preview', '--ignore-lock', '--port', String(portNumber)],
     { env: { ...process.env, ASTRO_PREVIEW_BACKGROUND: '0' }, stdio: 'ignore' },
   );
   const address = `http://localhost:${String(portNumber)}/`;
-  return {
-    address,
-    isReady: await isAddressAnswering(address),
-    stop: () => {
-      server.kill();
-    },
-  };
+  try {
+    if (await isAddressAnswering(address)) {
+      await run(address);
+    } else {
+      process.exitCode = reportProblems([`the preview server did not answer at ${address}`]);
+    }
+  } finally {
+    server.kill();
+  }
 }
-
-export type PreviewServer = { address: string; isReady: boolean; stop: () => void };

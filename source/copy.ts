@@ -24,6 +24,7 @@ export const copy = {
     buyShortTitle: 'Quero o livro',
     checkoutNote: 'Pix ou cartão de crédito.',
     christmasOfferLabel: 'Oferta de Natal',
+    closeLabel: 'Fechar',
     colorBeige: 'Bege',
     colorBlack: 'Preto',
     colorBlue: 'Azul',
@@ -117,7 +118,6 @@ export const copy = {
     drawingWreath: 'Guirlanda',
     ebookText: 'Livro para imprimir e jogo de pintar na tela.',
     ebookTitle: 'Natal Colorido',
-    exitOfferCloseLabel: 'Fechar',
     exitOfferEyebrow: 'Antes de você ir',
     exitOfferPhotoLabel:
       'Uma menina pinta um desenho do livro com giz de cera entre um homem e uma mulher, e os três sorriem.',
@@ -135,8 +135,8 @@ export const copy = {
     faqGiftAnswer: 'Sim. É só enviar o PDF para quem vai ganhar o presente.',
     faqGiftQuestion: 'Posso dar de presente?',
     faqGuaranteeQuestion: 'Como funcionam a garantia e o suporte?',
-    faqPaymentTiming:
-      ', e o livro chega por e-mail em alguns instantes. A página de pagamento pede nome, e-mail, CPF e telefone para cobrar e entregar o livro.',
+    faqPayment:
+      '. Aceitamos Pix ou cartão de crédito, e o livro chega por e-mail em alguns instantes. A página de pagamento pede nome, e-mail, CPF e telefone para cobrar e entregar o livro.',
     faqPriceQuestion: 'Quanto custa e quais são as formas de pagamento?',
     faqPrintQuestion: 'Como imprimo as páginas?',
     faqScreenAnswer:
@@ -157,7 +157,6 @@ export const copy = {
     footerGameLink: 'Jogo',
     footerHomeLink: 'Início',
     footerNavigationLabel: 'Links do rodapé',
-    footerQuestionsLink: 'Dúvidas',
     footerText: 'Livro de colorir 100% digital. Receba por e-mail, imprima e pinte.',
     forWhomEyebrow: 'Para a família',
     forWhomTitle: 'Férias em casa, com lápis na mão',
@@ -263,10 +262,7 @@ export const copy = {
     navigationQuestions: 'Dúvidas',
     offerLabelLastDay: 'Último dia da oferta',
     offerLabelLastDays: 'Últimos dias da oferta',
-    pageGingerbreadHouse: 'A casinha do Gengibrinho',
-    pageSleigh: 'Crispim e Rubi no trenó',
     pageTitle: 'Natal Colorido: livro de colorir de Natal em PDF',
-    paymentMethods: 'Pix ou cartão de crédito',
     paymentNote: 'O livro chega no seu e-mail em alguns instantes.',
     previewColorTab: 'Colorido (inspiração)',
     previewLineTab: 'Preto e branco',
@@ -323,7 +319,6 @@ export const copy = {
     videoCaptionLabel: 'Português',
     videoPause: 'Pausar vídeo',
     videoPlay: 'Reproduzir vídeo',
-    zoomCloseLabel: 'Fechar',
     zoomHint: 'Ampliar',
     zoomNote: 'Esta é uma amostra. No livro, a página vem limpa.',
   },
@@ -418,8 +413,6 @@ export const bookCopy = {
     bookIdeasTitle: 'Ideias de cores',
     bookIndexContinuedTitle: 'Os desenhos (continuação)',
     bookIndexTitle: 'Os desenhos',
-    bookLevelDetailed: 'Detalhado',
-    bookLevelSimple: 'Simples',
     bookName: 'Natal Colorido',
     bookOwnerAge: 'Idade:',
     bookOwnerBanner: 'Este livro pertence a',
@@ -598,12 +591,8 @@ export function faqGuaranteeAnswer(dayCount: number): string {
   return `Você tem ${countedText(dayCount, 'dia', 'dias')} para pedir o dinheiro de volta. Nesse caso, ou se precisar de ajuda, escreva para`;
 }
 
-export function faqPayment(paymentMethods: string): string {
-  return `. Aceitamos ${paymentMethods}`;
-}
-
 export function faqPriceUntil(lastDayNumber: number): string {
-  return `até ${groupedNumber(lastDayNumber)} de dezembro. A partir do dia ${groupedNumber(lastDayNumber + 1)},`;
+  return `${priceNote(lastDayNumber)}. A partir do dia ${groupedNumber(lastDayNumber + 1)},`;
 }
 
 export function faqPrintAnswer(paperWeightInGrams: number): string {

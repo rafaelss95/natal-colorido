@@ -1,4 +1,4 @@
-import { christmasClock } from '#source/christmas-clock';
+import { christmasClock, DECEMBER_MONTH_NUMBER } from '#source/christmas-clock';
 
 export enum PricePhase {
   LAST_DAY = 'last-day',
@@ -7,14 +7,13 @@ export enum PricePhase {
   REGULAR = 'regular',
 }
 
-const DECEMBER_MONTH_TEXT = '12';
 const LAST_DAYS_START_DAY_NUMBER = 21;
 export const OFFER_LAST_DAY_NUMBER = 24;
 export const offerPhases = [PricePhase.LAST_DAY, PricePhase.LAST_DAYS, PricePhase.OFFER] as const;
 
 export function offerLastDayText(now: Date): string {
   const { christmasYearNumber } = christmasClock(now);
-  return `${christmasYearNumber}-${DECEMBER_MONTH_TEXT}-${OFFER_LAST_DAY_NUMBER}`;
+  return `${christmasYearNumber}-${DECEMBER_MONTH_NUMBER}-${OFFER_LAST_DAY_NUMBER}`;
 }
 
 export function pricePhaseOn(now: Date): PricePhase {

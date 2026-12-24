@@ -1,4 +1,4 @@
-import { pixelNumber } from '#scripts/elements';
+import { closestTo, pixelNumber } from '#scripts/elements';
 
 const HALF_RATIO = 0.5;
 const LIGHT_BRIGHTNESS_RATIO = 0.6;
@@ -56,8 +56,7 @@ function isLightAt(left: number, top: number, owner: Element): boolean {
 }
 
 function markBackdrop(event: Event): void {
-  const owner =
-    event.target instanceof Element ? event.target.closest<HTMLElement>('.tooltip') : null;
+  const owner = closestTo(event, '.tooltip');
   if (owner == null) {
     return;
   }

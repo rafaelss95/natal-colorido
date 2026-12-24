@@ -1,3 +1,4 @@
+import { closestTo } from '#scripts/elements';
 import { hasSeenExitOffer, saveExitOfferSeen } from '#scripts/exit-offer-storage';
 import { finishes } from '#scripts/promise-outcome';
 import { onShortcut } from '#scripts/shortcuts';
@@ -15,21 +16,16 @@ async function loadExitOffer(): Promise<() => void> {
 }
 
 async function previewExitOffer(): Promise<void> {
-  const [loading] = await Promise.allSettled([loadExitOffer()]);
-  if (loading?.status === 'fulfilled') {
-    loading.value();
-  }
+  const showExitOffer = await loadExitOffer();
+  showExitOffer();
 }
 
 document.addEventListener('click', (event) => {
-  if (!(event.target instanceof Element)) {
-    return;
-  }
-  if (event.target.closest(FINISHING_LINK_SELECTOR) != null) {
+  if (closestTo(event, FINISHING_LINK_SELECTOR) != null) {
     saveExitOfferSeen();
   }
-  if (event.target.closest('[data-part="exit-offer-preview"]') != null) {
-    void previewExitOffer();
+  if (closestTo(event, '[data-part="exit-offer-preview"]') != null) {
+    void finishes(previewExitOffer());
   }
 });
 if (mousePointerQuery.matches && !hasSeenExitOffer()) {
@@ -38,5 +34,5 @@ if (mousePointerQuery.matches && !hasSeenExitOffer()) {
   }, EXIT_OFFER_LOAD_DELAY_IN_MILLISECONDS);
 }
 onShortcut(Shortcut.EXIT_OFFER, () => {
-  void previewExitOffer();
+  void finishes(previewExitOffer());
 });

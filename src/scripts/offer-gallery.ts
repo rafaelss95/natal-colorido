@@ -24,9 +24,7 @@ async function showOfferSlide(index: number): Promise<void> {
   }
   currentIndex = index;
   for (const [position, thumb] of offerThumbs.entries()) {
-    const isActive = position === index;
-    thumb.setAttribute('aria-pressed', String(isActive));
-    thumb.toggleAttribute('data-active', isActive);
+    thumb.setAttribute('aria-pressed', String(position === index));
   }
   offerLabel.textContent = slide.dataset.label ?? '';
   await prepareSlide(slide);

@@ -1,6 +1,5 @@
 import { chromium } from '@playwright/test';
-import { startPreviewServer } from '#source/preview-server';
-import { reportProblems } from '#source/problem-report';
+import { runOnPreviewServer } from '#source/preview-server';
 import { shareImage } from '#source/share-image';
 
 const PREVIEW_PORT_NUMBER = 4332;
@@ -44,13 +43,4 @@ async function capture(address: string): Promise<void> {
   }
 }
 
-const server = await startPreviewServer(PREVIEW_PORT_NUMBER);
-try {
-  if (server.isReady) {
-    await capture(server.address);
-  } else {
-    process.exitCode = reportProblems([`the preview server did not answer at ${server.address}`]);
-  }
-} finally {
-  server.stop();
-}
+await runOnPreviewServer(PREVIEW_PORT_NUMBER, capture);

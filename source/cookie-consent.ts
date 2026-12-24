@@ -12,7 +12,6 @@ export function cookieBannerScript(): string {
   const storageKey = JSON.stringify(COOKIE_CHOICE_STORAGE_KEY);
   return `(() => {
   const banner = document.querySelector('[data-part="cookie-banner"]');
-  if (banner == null) return;
   let choice = null;
   try { choice = localStorage.getItem(${storageKey}); } catch { choice = null; }
   banner.hidden = choice === ${acceptedChoice} || choice === ${refusedChoice};

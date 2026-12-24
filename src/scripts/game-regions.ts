@@ -3,7 +3,7 @@ import { SHEET_HEIGHT_IN_PIXELS, SHEET_WIDTH_IN_PIXELS } from '#scripts/game-can
 import { paintingState } from '#scripts/game-painting-state';
 
 export function fillLeftovers(drawing: ActiveDrawing): void {
-  if (!drawing.data.palette.every((entry) => isColorDone(drawing, entry.number))) {
+  if (!isDrawingDone(drawing)) {
     return;
   }
   for (const [position, region] of drawing.data.regions.entries()) {

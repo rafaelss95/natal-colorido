@@ -1,7 +1,7 @@
 import type { ActiveDrawing } from '#scripts/game-painting-state';
 import type { SheetPoint } from '#scripts/game-regions';
 import { loadGameData } from '#assets/game-data';
-import { requiredElement } from '#scripts/elements';
+import { closestTo, requiredElement } from '#scripts/elements';
 import { SHEET_HEIGHT_IN_PIXELS, SHEET_WIDTH_IN_PIXELS, regionIndex } from '#scripts/game-canvas';
 import { celebrate, closeCelebration } from '#scripts/game-celebration';
 import { endToast, showToast, updateCoach } from '#scripts/game-coach';
@@ -302,10 +302,7 @@ onSheetTap((point) => {
   tapDrawing(point.left, point.top);
 });
 numberSwatches.addEventListener('click', (event) => {
-  const swatch =
-    event.target instanceof Element
-      ? event.target.closest<HTMLElement>('[data-part="game-swatch"]')
-      : null;
+  const swatch = closestTo(event, '[data-part="game-swatch"]');
   if (swatch == null) {
     return;
   }

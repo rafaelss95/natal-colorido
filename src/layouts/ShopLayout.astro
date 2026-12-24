@@ -16,18 +16,13 @@ import {
   scriptHash,
   servedInlineScript,
 } from '#source/inline-scripts';
-import {
-  isMetaPixelEnabled,
-  metaPixelEnvironmentFrom,
-  metaPixelIdentifier,
-  metaPixelScript,
-} from '#source/meta-pixel';
+import { metaPixelIdentifier, metaPixelScript } from '#source/meta-pixel';
 import { pricePhaseOn } from '#source/offer-calendar';
 import { sessionReplay, sessionReplayOptions } from '#source/session-replay';
 import { shareImage } from '#source/share-image';
 import { ShopPage } from '#source/props/shop-page';
-import { siteAddress } from '#source/site-address';
-import { isProductionBuild, productionUrl } from '#source/site-url';
+import { PRODUCTION_URL, siteAddress } from '#source/site-address';
+import { isProductionBuild } from '#source/site-url';
 import { productStructuredData } from '#source/structured-data';
 
 type Props = { description?: string; page: ShopPage; title?: string };
@@ -39,17 +34,13 @@ const {
 } = Astro.props;
 const isHome = page === ShopPage.HOME;
 const isProduction = isProductionBuild(siteAddress);
-const metaPixelEnvironment = metaPixelEnvironmentFrom(process.env);
-const pixelIdentifier = isMetaPixelEnabled(metaPixelEnvironment.flag)
-  ? metaPixelIdentifier(metaPixelEnvironment.identifier)
-  : null;
+const pixelIdentifier = metaPixelIdentifier(process.env);
 const pixelScript =
   pixelIdentifier == null
     ? null
     : servedInlineScript(metaPixelScript(pixelIdentifier));
 const replayOptions = sessionReplayOptions(sessionReplay, isProduction);
-const canonicalUrl = new URL(Astro.url.pathname, productionUrl(siteAddress))
-  .href;
+const canonicalUrl = new URL(Astro.url.pathname, PRODUCTION_URL).href;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const shareImageUrl = new URL(shareImage.path, Astro.site).href;
 const inlineScriptHashes = await Promise.all(
@@ -62,7 +53,7 @@ for (const hash of inlineScriptHashes) {
 }
 const productData = isHome
   ? productStructuredData({
-      imageUrl: new URL(shareImage.path, productionUrl(siteAddress)).href,
+      imageUrl: new URL(shareImage.path, PRODUCTION_URL).href,
       now: new Date(),
       pageUrl: canonicalUrl,
     })
@@ -108,7 +99,7 @@ const productData = isHome
     class="page-scroller shop-layout-scroller"
     data-checkout-origin={isHome ? new URL(CHECKOUT_URL).origin : null}
     data-part="scroll-root"
-    data-shop-origin={isHome ? productionUrl(siteAddress) : null}
+    data-shop-origin={isHome ? PRODUCTION_URL : null}
   >
     <PageScrollIndicator />
     <main id="content" tabindex="-1">

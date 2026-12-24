@@ -1,17 +1,15 @@
 import { createHmac } from 'node:crypto';
 import { expect, test, vi } from 'vitest';
 import { purchase } from '#source/purchase';
-import { siteAddress } from '#source/site-address';
-import { productionUrl } from '#source/site-url';
+import { PRODUCTION_URL } from '#source/site-address';
 
-const SHOP_ADDRESS = productionUrl(siteAddress);
 const TOKEN = 'synthetic';
 const PRODUCT_ID = '88c4d930-f673-11f1-9e79-3786c508b002';
 
 function message(path: string, body: string): Request {
-  return new Request(`${SHOP_ADDRESS}/ads/${path}`, {
+  return new Request(`${PRODUCTION_URL}/ads/${path}`, {
     body,
-    headers: { 'Content-Type': 'application/json', Origin: SHOP_ADDRESS },
+    headers: { 'Content-Type': 'application/json', Origin: PRODUCTION_URL },
     method: 'POST',
   });
 }

@@ -29,17 +29,13 @@ export const coverPages = {
 } as const satisfies CoverPages;
 export const samplePages = [
   { image: SamplePage.CRISPIM, title: copy.text.drawingCrispim },
-  { image: SamplePage.SLEIGH, title: copy.text.pageSleigh },
-  { image: SamplePage.GINGERBREAD_HOUSE, title: copy.text.pageGingerbreadHouse },
+  { image: SamplePage.SLEIGH, title: copy.text.drawingSleigh },
+  { image: SamplePage.GINGERBREAD_HOUSE, title: copy.text.drawingGingerbreadHouse },
 ] as const satisfies ReadonlyArray<SamplePageEntry>;
-export const ebook: Ebook = {
-  guaranteeInDays: 7,
-  paymentMethods: copy.text.paymentMethods,
-  supportEmail: 'contato@natalcolorido.com.br',
-};
+export const ebook: Ebook = { guaranteeInDays: 7, supportEmail: 'contato@natalcolorido.com.br' };
 
-export type CoverPages = { center: PageImage; left: PageImage; right: PageImage };
+type CoverPages = { center: PageImage; left: PageImage; right: PageImage };
 
-export type Ebook = { guaranteeInDays: number; paymentMethods: string; supportEmail: string };
+type Ebook = { guaranteeInDays: number; supportEmail: string };
 
-export type SamplePageEntry = { image: SamplePage; title: string };
+type SamplePageEntry = { image: SamplePage; title: string };

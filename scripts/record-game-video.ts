@@ -10,8 +10,7 @@ import { HiddenDrawingError } from '#source/errors/hidden-drawing-error';
 import { RestlessPageError } from '#source/errors/restless-page-error';
 import { StuckPressError } from '#source/errors/stuck-press-error';
 import { GAME_PATH } from '#source/game-drawings';
-import { startPreviewServer } from '#source/preview-server';
-import { reportProblems } from '#source/problem-report';
+import { runOnPreviewServer } from '#source/preview-server';
 
 const CELEBRATION_HOLD_IN_MILLISECONDS = 2200;
 const CLOCK_ALIGNMENT_IN_MILLISECONDS = 1000;
@@ -47,7 +46,6 @@ const POSTER_PATH = 'src/assets/videos/game-preview-poster.jpg';
 const TAP_HIGHLIGHT_STYLE = '* { -webkit-tap-highlight-color: transparent; }';
 const VIDEO_PATH = 'public/videos/game-preview.mp4';
 const VIDEO_SCALE = `scale=${String(VIDEO_WIDTH_IN_PIXELS)}:${String(VIDEO_HEIGHT_IN_PIXELS)}:flags=lanczos`;
-const ZOOM_PASS_THROUGH_STYLE = '[data-part="game-zoom"] { pointer-events: none; }';
 
 class FrameRecorder {
   #frameCount = 0;
@@ -205,7 +203,6 @@ async function record(address: string): Promise<void> {
     });
     const page = await context.newPage();
     await openGame(page, address);
-    await page.addStyleTag({ content: ZOOM_PASS_THROUGH_STYLE });
     await settleAnimations(page);
     await alignClock(page);
     const recording = new FrameRecorder(page, frameFolder);
@@ -229,12 +226,6 @@ async function savePaintedDrawing(
   const page = await context.newPage();
   await page.setViewportSize({ height: VIEWPORT_HEIGHT_IN_PIXELS, width: 480 });
   await openGame(page, address);
-  const viewButton = page.locator('[data-part="game-done-view"]');
-  if (await viewButton.isVisible()) {
-    await viewButton.tap();
-    await waitForRelease(page);
-    await page.clock.runFor(LOAD_WAIT_IN_MILLISECONDS);
-  }
   await page.locator('[data-part="game-painting"]').evaluate((painting) => {
     const sheet = painting.querySelector('[data-part="game-sheet"]');
     if (!(painting instanceof HTMLElement) || sheet == null) {
@@ -283,16 +274,7 @@ async function waitForRelease(page: Page): Promise<void> {
   throw new StuckPressError(MAXIMUM_RELEASE_POLL_COUNT);
 }
 
-const server = await startPreviewServer(PREVIEW_PORT_NUMBER);
-try {
-  if (server.isReady) {
-    await record(server.address);
-  } else {
-    process.exitCode = reportProblems([`the preview server did not answer at ${server.address}`]);
-  }
-} finally {
-  server.stop();
-}
+await runOnPreviewServer(PREVIEW_PORT_NUMBER, record);
 
 type AnimationClock = typeof globalThis & AnimationStarts;
 

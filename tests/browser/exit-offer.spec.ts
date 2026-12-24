@@ -24,7 +24,7 @@ test('a desktop visitor leaving through the top sees the offer once', async ({ p
   await leaveThroughTop(page);
   const offer = page.getByRole('dialog', { name: EXIT_OFFER_TITLE });
   await expect(offer).toBeVisible();
-  await offer.getByRole('button', { name: copy.text.exitOfferCloseLabel }).click();
+  await offer.getByRole('button', { name: copy.text.closeLabel }).click();
   await expect(offer).toBeHidden();
   await leaveThroughTop(page);
   await expect(offer).toBeHidden();
@@ -92,7 +92,7 @@ test('typing the offer shortcut opens the exit offer at once without marking it 
   await page.keyboard.type(shortcutWord(Shortcut.EXIT_OFFER));
   const offer = page.getByRole('dialog', { name: EXIT_OFFER_TITLE });
   await expect(offer).toBeVisible();
-  await offer.getByRole('button', { name: copy.text.exitOfferCloseLabel }).click();
+  await offer.getByRole('button', { name: copy.text.closeLabel }).click();
   await openPage(page);
   await settleVisit(page);
   await leaveThroughTop(page);

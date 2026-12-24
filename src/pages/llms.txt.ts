@@ -1,12 +1,11 @@
 import type { APIRoute } from 'astro';
 import { copy } from '#source/copy';
 import { llmsText } from '#source/search-files';
-import { siteAddress } from '#source/site-address';
-import { productionUrl } from '#source/site-url';
+import { PRODUCTION_URL } from '#source/site-address';
 
 export const GET: APIRoute = () =>
   new Response(
-    llmsText(productionUrl(siteAddress), {
+    llmsText(PRODUCTION_URL, {
       details: copy.text.footerText,
       pages: [
         { description: copy.text.metaDescription, path: '/', title: copy.text.llmsHomeLink },

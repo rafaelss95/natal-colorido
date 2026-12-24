@@ -24,7 +24,7 @@ export function paperCardTags(element: PaperCardElement): PaperCardTags {
   }
 }
 
-export type PaperCardTags = {
+type PaperCardTags = {
   block: PaperCardTag.DIV | PaperCardTag.SPAN;
   caption: PaperCardTag.PARAGRAPH | PaperCardTag.SPAN;
   card: PaperCardTag.BUTTON | PaperCardTag.DIV;

@@ -63,16 +63,10 @@ const SAVED_CHOICE = readChoice();
 if (SAVED_CHOICE != null) {
   applyChoice(SAVED_CHOICE);
 }
-if (document.querySelector('[data-part="cookie-preview"]') != null) {
+const previewButton = document.querySelector('[data-part="cookie-preview"]');
+if (previewButton != null) {
   onShortcut(Shortcut.COOKIES, previewBanner);
-  document.addEventListener('click', (event) => {
-    if (
-      event.target instanceof Element &&
-      event.target.closest('[data-part="cookie-preview"]') != null
-    ) {
-      previewBanner();
-    }
-  });
+  previewButton.addEventListener('click', previewBanner);
 }
 
 function previewBanner(): void {
