@@ -12,36 +12,12 @@ import { PaperCardSurface } from '#source/props/paper-card-surface';
 import { Image } from 'astro:assets';
 
 const slides = [
-  {
-    image: bookPageImages[BookPage.COVER],
-    label: copy.text.slideCover,
-    name: BookPage.COVER,
-  },
-  {
-    image: bookPageImages[BookPage.DRAWING],
-    label: includedPages(gameDrawings.length),
-    name: 'drawing',
-  },
-  {
-    image: bookPageImages[BookPage.ADVENT],
-    label: copy.text.includedAdvent,
-    name: BookPage.ADVENT,
-  },
-  {
-    image: bookPageImages[BookPage.CERTIFICATE],
-    label: copy.text.includedCertificate,
-    name: BookPage.CERTIFICATE,
-  },
-  {
-    image: bookPageImages[BookPage.COLOR_IDEAS],
-    label: copy.text.includedColorIdeas,
-    name: BookPage.COLOR_IDEAS,
-  },
-  {
-    image: bookPageImages[BookPage.NUMBERED],
-    label: copy.text.includedGame,
-    name: BookPage.NUMBERED,
-  },
+  { label: copy.text.slideCover, page: BookPage.COVER },
+  { label: includedPages(gameDrawings.length), page: BookPage.DRAWING },
+  { label: copy.text.includedAdvent, page: BookPage.ADVENT },
+  { label: copy.text.includedCertificate, page: BookPage.CERTIFICATE },
+  { label: copy.text.includedColorIdeas, page: BookPage.COLOR_IDEAS },
+  { label: copy.text.includedGame, page: BookPage.NUMBERED },
 ] as const;
 ---
 <div class="offer-gallery-stage">
@@ -62,7 +38,7 @@ const slides = [
           <div
             class:list={[
               'offer-gallery-art',
-              { 'offer-gallery-art-cover': slide.name === BookPage.COVER },
+              { 'offer-gallery-art-cover': slide.page === BookPage.COVER },
             ]}
           >
             <Image
@@ -71,12 +47,12 @@ const slides = [
               loading="lazy"
               quality={ART_IMAGE_QUALITY_PERCENT}
               sizes={bookPageSizing.sizes}
-              src={slide.image}
+              src={bookPageImages[slide.page]}
               widths={[...bookPageSizing.widths]}
             />
             <PageZoom
-              line={slide.image}
-              name={`offer-${slide.name}`}
+              line={bookPageImages[slide.page]}
+              name={`offer-${slide.page}`}
               shape={PageShape.PAGE}
               title={slide.label}
             />
@@ -89,7 +65,7 @@ const slides = [
 <div class="offer-gallery-thumbs">
   {slides.map((slide, index) => (
     <ThumbButton
-      image={slide.image}
+      image={bookPageImages[slide.page]}
       isPressed={index === 0}
       label={viewSlide(slide.label)}
       part="offer-thumb"
@@ -123,8 +99,6 @@ const slides = [
 
   .offer-gallery-slide {
     grid-area: 1 / 1;
-    height: 100%;
-    width: 100%;
   }
 
   .offer-gallery-slide[data-entering] {
@@ -134,11 +108,9 @@ const slides = [
 
   .offer-gallery-stage {
     display: grid;
-    height: 100%;
 
     @media (--desktop-screen) {
       grid-column: 2;
-      min-height: 0;
       overflow: hidden;
     }
 
@@ -153,23 +125,14 @@ const slides = [
     isolation: isolate;
     overflow: hidden;
 
-    @media (--desktop-screen) {
+    @media (--desktop-screen),
+      (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
       flex-grow: 1;
       grid-template-rows: minmax(0, 1fr);
-      min-height: 0;
     }
 
-    @media (--phone-screen) {
-      aspect-ratio: 3 / 4;
-    }
-
-    @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
-      flex-grow: 1;
-      grid-template-rows: minmax(0, 1fr);
-      min-height: 0;
-    }
-
-    @media (--tablet-screen) and (--below-desktop-screen) and (orientation: portrait) {
+    @media (--phone-screen),
+      (--tablet-screen) and (--below-desktop-screen) and (orientation: portrait) {
       aspect-ratio: 3 / 4;
     }
   }
@@ -186,7 +149,6 @@ const slides = [
     }
 
     @media (--desktop-screen) {
-      align-self: stretch;
       border-right: 0.0625rem solid var(--line);
       contain: size;
       gap: var(--space-6);

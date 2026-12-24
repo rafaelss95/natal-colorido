@@ -14,9 +14,7 @@ import { PaperCardElement } from '#source/paper-card-element';
 import { PaperCardSize } from '#source/props/paper-card-size';
 ---
 <ul class="game-drawings-grid" data-part="game-grid" data-sorting>
-  <li class="game-drawings-grid-loading" data-part="game-list-loading">
-    {copy.text.gameListLoading}
-  </li>
+  <li class="game-drawings-grid-loading">{copy.text.gameListLoading}</li>
   {gameDrawings.map((drawing) => {
     const files = gameFiles(drawing.id);
     return (
@@ -92,11 +90,7 @@ import { PaperCardSize } from '#source/props/paper-card-size';
     gap: var(--space-16);
     position: relative;
 
-    @media (--desktop-screen) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    @media (--laptop-screen) and (--below-desktop-screen) {
+    @media (--laptop-screen) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
@@ -208,7 +202,6 @@ import { PaperCardSize } from '#source/props/paper-card-size';
   .game-drawings-grid-progress {
     background-color: var(--line);
     border-radius: var(--radius-pill);
-    display: block;
     height: 0.375rem;
     overflow: hidden;
   }

@@ -2,7 +2,7 @@
   <defs>
     <linearGradient id="for-whom-tape-green" x1="0" x2="0" y1="0" y2="1">
       <stop offset="0%" stop-color="var(--for-whom-tape-green-light)"></stop>
-      <stop offset="100%" stop-color="var(--for-whom-tape-green-dark)"></stop>
+      <stop offset="100%" stop-color="var(--paint-dark-green)"></stop>
     </linearGradient>
     <pattern
       height="10"
@@ -10,20 +10,8 @@
       patternUnits="userSpaceOnUse"
       width="14"
     >
-      <circle
-        cx="3"
-        cy="2"
-        fill="var(--for-whom-tape-snow)"
-        opacity="0.5"
-        r="0.9"
-      ></circle>
-      <circle
-        cx="10"
-        cy="7"
-        fill="var(--for-whom-tape-snow)"
-        opacity="0.38"
-        r="0.7"
-      ></circle>
+      <circle cx="3" cy="2" fill="var(--snow)" opacity="0.5" r="0.9"></circle>
+      <circle cx="10" cy="7" fill="var(--snow)" opacity="0.38" r="0.7"></circle>
     </pattern>
     <path
       d="M0 -3.4 L0.95 -0.95 L3.4 0 L0.95 0.95 L0 3.4 L-0.95 0.95 L-3.4 0 L-0.95 -0.95 Z"
@@ -55,7 +43,7 @@
     ></use>
     <use href="#for-whom-tape-spark" x="118" y="21"></use>
   </g>
-  <g fill="var(--for-whom-tape-cream)" opacity="0.85">
+  <g fill="var(--snow)" opacity="0.85">
     <circle cx="35" cy="22" r="1.1"></circle>
     <circle cx="72" cy="14" r="1"></circle>
     <circle cx="102" cy="23" r="1.1"></circle>
@@ -65,23 +53,19 @@
 </svg>
 <style>
   .for-whom-tape {
-    --for-whom-tape-cream: var(--snow);
     --for-whom-tape-gold: color-mix(
       in srgb,
       var(--paint-yellow) 55%,
       var(--snow)
     );
-    --for-whom-tape-green-dark: var(--paint-dark-green);
     --for-whom-tape-green-light: color-mix(
       in srgb,
       var(--paint-green) 60%,
       var(--sky)
     );
-    --for-whom-tape-snow: var(--snow);
     filter: drop-shadow(0 0.2rem 0.28rem rgb(0 0 0 / 26%));
     grid-row: 2;
     justify-self: center;
-    position: relative;
     z-index: var(--layer-raised);
 
     @media (--below-desktop-screen) {

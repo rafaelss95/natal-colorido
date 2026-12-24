@@ -144,7 +144,7 @@ The game scripts split by concern.
 - `game-regions.ts` answers which parts are open, done, or near a tap
 - `game-sheet.ts` draws the painted sheet and the colored version under it
 - `game-storage.ts` saves progress
-- `game-swatch-tooltip.ts` names a color under the mouse when its name is not on screen
+- `game-swatch-tooltip.ts` names the color under the mouse
 - `game-swatches.ts` fills the palettes
 - `game-view.ts` handles zoom and gestures
 

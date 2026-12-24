@@ -2,6 +2,7 @@
   right: 0;
 }
 
+.tooltip-surface,
 .tooltip::after {
   border-radius: var(--radius-8);
   box-shadow:
@@ -12,10 +13,25 @@
   line-height: var(--line-height-normal);
   padding: var(--space-4) var(--space-10);
   pointer-events: none;
-  position: absolute;
-  top: calc(100% + 0.5rem);
   transition: opacity var(--duration-150) var(--ease-standard);
   white-space: nowrap;
+}
+
+.tooltip-surface:not([data-tooltip-backdrop='light']),
+.tooltip:not([data-tooltip-backdrop='light'])::after {
+  background-color: var(--tooltip-background);
+  color: var(--tooltip-text);
+}
+
+.tooltip-surface[data-tooltip-backdrop='light'],
+.tooltip[data-tooltip-backdrop='light']::after {
+  background-color: var(--tooltip-on-light-background);
+  color: var(--tooltip-on-light-text);
+}
+
+.tooltip::after {
+  position: absolute;
+  top: calc(100% + 0.5rem);
   z-index: var(--layer-tooltip);
 }
 
@@ -30,22 +46,12 @@
   translate: -50% 0;
 }
 
-.tooltip:not([data-tooltip-backdrop='light'])::after {
-  background-color: var(--tooltip-background);
-  color: var(--tooltip-text);
-}
-
 .tooltip:not([data-tooltip-shown], [data-tooltip-dismissed])::after {
   content: attr(data-tooltip);
 }
 
 .tooltip:not([data-tooltip-shown], [data-tooltip-dismissed], :focus-visible, :hover)::after {
   opacity: 0;
-}
-
-.tooltip[data-tooltip-backdrop='light']::after {
-  background-color: var(--tooltip-on-light-background);
-  color: var(--tooltip-on-light-text);
 }
 
 .tooltip[data-tooltip-dismissed]:not([data-tooltip-shown])::after {

@@ -16,7 +16,7 @@ const benefits = [
       <span class="for-whom-list-check">
         <CheckIcon size={IconSize.SMALL} strokeWidth={3} />
       </span>
-      <div class="for-whom-list-body">
+      <div>
         <p class="for-whom-list-title">{benefit.title}</p>
         <p class="for-whom-list-text">{benefit.text}</p>
       </div>
@@ -54,7 +54,6 @@ const benefits = [
     gap: var(--paper-ruling);
     padding: var(--paper-ruling) var(--space-20) var(--paper-ruling)
       var(--paper-margin-room);
-    position: relative;
     rotate: 0.75deg;
 
     @media (--below-desktop-screen) {
@@ -69,11 +68,6 @@ const benefits = [
       grid-column: 2 / 4;
       grid-row: 2;
     }
-  }
-
-  .for-whom-list-body {
-    display: flex;
-    flex-direction: column;
   }
 
   .for-whom-list-check {

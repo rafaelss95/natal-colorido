@@ -2,7 +2,7 @@
 import crispimInFridgePhoto from '#assets/photos/crispim-in-fridge.webp';
 import BuyButton from '#components/BuyButton.astro';
 import FloatCard from '#components/FloatCard.astro';
-import PhaseContent from '#components/PhaseContent.astro';
+import OfferOnly from '#components/OfferOnly.astro';
 import PhaseText from '#components/PhaseText.astro';
 import Price from '#components/Price.astro';
 import SectionEdge from '#components/SectionEdge.astro';
@@ -14,13 +14,9 @@ import { BuyButtonVariant } from '#source/props/buy-button-variant';
 import { ButtonWidth } from '#source/props/button-width';
 import { CheckoutLocation } from '#source/checkout-location';
 import { copy } from '#source/copy';
-import { HeadingSize } from '#source/props/heading-size';
-import { offerPhases } from '#source/offer-calendar';
 import { phaseTexts } from '#source/price-texts';
 import { PriceVariant } from '#source/props/price-variant';
-import { BuyButtonEffect } from '#source/props/buy-button-effect';
-import { SectionHeadingTextWidth } from '#source/props/section-heading-text-width';
-import { SectionHeadingTone } from '#source/props/section-heading-tone';
+import { SectionHeadingVariant } from '#source/props/section-heading-variant';
 import type { EdgeSlope } from '#source/props/edge-slope';
 
 type Props = { slope: EdgeSlope };
@@ -45,11 +41,8 @@ const checkoutLocation = CheckoutLocation.FINAL;
         <div class="final-call-to-action-copy">
           <div class="final-call-to-action-intro">
             <SectionHeading
-              size={HeadingSize.EXTRA_LARGE}
-              slope={slope}
-              textWidth={SectionHeadingTextWidth.WIDE}
               title={copy.text.finalTitle}
-              tone={SectionHeadingTone.ON_DARK}
+              variant={SectionHeadingVariant.LARGE_ON_DARK}
             >
               <p class="final-call-to-action-eyebrow" slot="eyebrow">
                 <span aria-hidden="true" class="final-call-to-action-dot" />
@@ -63,21 +56,18 @@ const checkoutLocation = CheckoutLocation.FINAL;
             <div class="final-call-to-action-deal">
               <p class="final-call-to-action-price-label">
                 <PhaseText texts={phaseTexts.offerLabel} />
-                <PhaseContent phases={offerPhases}>
+                <OfferOnly>
                   <span
                     aria-hidden="true"
                     class="final-call-to-action-price-separator"
                   />
-                </PhaseContent>
-                <PhaseContent phases={offerPhases}>
-                  <PhaseText texts={phaseTexts.priceNote} />
-                </PhaseContent>
+                </OfferOnly>
+                <PhaseText texts={phaseTexts.priceNote} />
               </p>
               <Price variant={PriceVariant.LARGE_ON_DARK} />
             </div>
             <div class="final-call-to-action-buy">
               <BuyButton
-                effect={BuyButtonEffect.SHINE}
                 variant={BuyButtonVariant.FULL}
                 width={ButtonWidth.FULL}
               />
@@ -219,7 +209,6 @@ const checkoutLocation = CheckoutLocation.FINAL;
   .final-call-to-action-visual {
     margin-inline: auto;
     max-width: 21rem;
-    position: relative;
     width: 100%;
 
     @media (--desktop-screen) {

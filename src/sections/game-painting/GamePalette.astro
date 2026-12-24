@@ -96,7 +96,7 @@ const freePaints = [
   }
 
   .game-palette-swatches {
-    --tooltip-shown: 1;
+    scrollbar-width: none;
 
     @media (--rail-layout) {
       display: grid;
@@ -107,7 +107,6 @@ const freePaints = [
       overflow-y: auto;
       padding: var(--space-10) var(--space-8);
       place-content: start center;
-      scrollbar-width: none;
     }
 
     @media (--stacked-layout) {
@@ -118,7 +117,6 @@ const freePaints = [
       overflow-x: auto;
       padding: var(--space-8) var(--space-4) var(--space-4);
       scroll-snap-type: x proximity;
-      scrollbar-width: none;
     }
   }
 </style>

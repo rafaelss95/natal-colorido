@@ -8,19 +8,16 @@ import TrustNotes from '#components/TrustNotes.astro';
 import OfferIncluded from '#sections/offer/OfferIncluded.astro';
 import { BuyButtonVariant } from '#source/props/buy-button-variant';
 import { ButtonWidth } from '#source/props/button-width';
-import { BuyButtonEffect } from '#source/props/buy-button-effect';
 import { BuyButtonShape } from '#source/props/buy-button-shape';
 import { PriceVariant } from '#source/props/price-variant';
 ---
 <div class="hover-lift offer-price-card" data-part="price-card" data-reveal>
   <div class="offer-price-card-body">
-    <div class="offer-price-card-main">
-      <div>
-        <div class="offer-price-card-line">
-          <Price variant={PriceVariant.LARGE} />
-        </div>
-        <DiscountSeal />
+    <div>
+      <div class="offer-price-card-line">
+        <Price variant={PriceVariant.LARGE} />
       </div>
+      <DiscountSeal />
     </div>
     <OfferIncluded />
   </div>
@@ -31,7 +28,6 @@ import { PriceVariant } from '#source/props/price-variant';
       <GiftLink />
     </div>
     <BuyButton
-      effect={BuyButtonEffect.SHINE}
       shape={BuyButtonShape.FLUSH}
       variant={BuyButtonVariant.FULL}
       width={ButtonWidth.FULL}
@@ -48,7 +44,7 @@ import { PriceVariant } from '#source/props/price-variant';
     flex-direction: column;
     position: relative;
 
-    @media (--below-desktop-screen) {
+    @media (--below-desktop-screen), (--tall-screen) {
       gap: var(--space-16);
     }
 
@@ -59,10 +55,6 @@ import { PriceVariant } from '#source/props/price-variant';
 
     @media (--desktop-screen) and (--short-screen) {
       gap: var(--space-12);
-    }
-
-    @media (--desktop-screen) and (--tall-screen) {
-      gap: var(--space-16);
     }
 
     @media (--phone-screen) {
@@ -80,11 +72,7 @@ import { PriceVariant } from '#source/props/price-variant';
     flex-grow: 1;
     padding: var(--offer-pad) var(--offer-pad) 0;
 
-    @media (--below-desktop-screen) {
-      gap: var(--space-16);
-    }
-
-    @media (--desktop-screen) and (--short-screen) {
+    @media (--below-desktop-screen), (--short-screen) {
       gap: var(--space-16);
     }
 
@@ -104,24 +92,17 @@ import { PriceVariant } from '#source/props/price-variant';
     display: flex;
     flex-direction: column;
 
-    @media (--below-desktop-screen) {
+    @media (--below-desktop-screen), (--tall-screen) {
       gap: var(--space-16);
     }
 
     @media (--desktop-screen) and (--short-screen) {
       gap: var(--space-12);
     }
-
-    @media (--desktop-screen) and (--tall-screen) {
-      gap: var(--space-16);
-    }
   }
 
   .offer-price-card-line {
-    align-items: baseline;
-    column-gap: var(--space-8);
     display: flex;
-    flex-wrap: wrap;
 
     @media (--phone-screen) {
       padding-right: var(--space-24);
@@ -130,11 +111,5 @@ import { PriceVariant } from '#source/props/price-variant';
     @media (--tablet-screen) {
       padding-right: var(--space-48);
     }
-  }
-
-  .offer-price-card-main {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-20);
   }
 </style>

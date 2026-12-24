@@ -9,32 +9,29 @@ type Props = {
   colorImage?: ImageMetadata | undefined;
   image: ImageMetadata;
   imagePart?: string | undefined;
-  imageSizing?: ImageSizing | undefined;
+  imageSizing: ImageSizing;
 };
 
 const { colorImage, image, imagePart, imageSizing } = Astro.props;
-const responsiveImage =
-  imageSizing == null
-    ? {}
-    : { sizes: imageSizing.sizes, widths: [...imageSizing.widths] };
 ---
 <span class="drawing-art">
   <picture>
     {imagePart == null && (
       <AvifSource
         image={image}
-        sizes={imageSizing?.sizes}
-        widths={imageSizing?.widths}
+        sizes={imageSizing.sizes}
+        widths={imageSizing.widths}
       />
     )}
     <Image
-      {...responsiveImage}
       alt=""
       class="drawing-art-image fill-parent hover-zoom"
       data-part={imagePart}
       loading="lazy"
       quality={ART_IMAGE_QUALITY_PERCENT}
+      sizes={imageSizing.sizes}
       src={image}
+      widths={[...imageSizing.widths]}
     />
   </picture>
   {colorImage != null && (
@@ -47,16 +44,17 @@ const responsiveImage =
       <picture>
         <AvifSource
           image={colorImage}
-          sizes={imageSizing?.sizes}
-          widths={imageSizing?.widths}
+          sizes={imageSizing.sizes}
+          widths={imageSizing.widths}
         />
         <Image
-          {...responsiveImage}
           alt=""
           class="drawing-art-image fill-parent hover-zoom"
           loading="lazy"
           quality={ART_IMAGE_QUALITY_PERCENT}
+          sizes={imageSizing.sizes}
           src={colorImage}
+          widths={[...imageSizing.widths]}
         />
       </picture>
     </span>

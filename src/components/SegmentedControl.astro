@@ -24,10 +24,10 @@ const sizeClasses = {
   [SegmentedControlSize.MEDIUM]: 'segmented-control-medium',
 } satisfies Record<SegmentedControlSize, string>;
 const widthClasses = {
-  [SegmentedControlWidth.CONTENT]: 'segmented-control-content',
+  [SegmentedControlWidth.CONTENT]: null,
   [SegmentedControlWidth.EQUAL]: 'segmented-control-equal',
   [SegmentedControlWidth.FULL_ON_PHONE]: 'segmented-control-full-on-phone',
-} satisfies Record<SegmentedControlWidth, string>;
+} satisfies Record<SegmentedControlWidth, string | null>;
 ---
 <div
   aria-label={label}
@@ -72,10 +72,6 @@ const widthClasses = {
     position: relative;
   }
 
-  .segmented-control-content .segmented-control-segment {
-    flex: 0 1 auto;
-  }
-
   .segmented-control-equal {
     display: grid;
     grid-auto-columns: 1fr;
@@ -94,10 +90,6 @@ const widthClasses = {
     @media (--phone-screen) {
       flex: 1 1 0%;
     }
-
-    @media (--tablet-screen) {
-      flex: 0 1 auto;
-    }
   }
 
   .segmented-control-large .segmented-control-segment {
@@ -115,15 +107,14 @@ const widthClasses = {
 
   .segmented-control-medium .segmented-control-segment {
     min-height: 2rem;
+    padding-inline: var(--space-12);
 
     @media (--phone-screen) {
       font-size: var(--font-size-13);
-      padding-inline: var(--space-12);
     }
 
     @media (--tablet-screen) {
       font-size: var(--font-size-14);
-      padding-inline: var(--space-12);
     }
   }
 
@@ -139,7 +130,6 @@ const widthClasses = {
     top: 0.25rem;
     translate: var(--pill-left, 0) 0;
     width: var(--pill-width, 0);
-    z-index: 0;
   }
 
   .segmented-control-pill[data-placed] {
