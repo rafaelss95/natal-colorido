@@ -14,11 +14,8 @@ const hatCrown = { height: 92, left: -46, top: -500, width: 92 } as const;
 const hatBand = { height: 22, left: -46, top: -440, width: 92 } as const;
 
 export function snowman(drawing: Drawing, options: SnowmanOptions): void {
-  const scarf = options.scarf ?? Color.GREEN;
-  const scarfShade = options.scarfShade ?? Color.GREEN_SHADE;
-  drawing.group({ left: options.centerX, scale: options.size ?? 1, top: options.baseY }, () => {
-    const leftArm = options.isWaving === false ? 'M-58 -240L-120 -190' : 'M-58 -250L-130 -300';
-    drawing.tube(leftArm, { fill: Color.BROWN, innerWidth: 9 });
+  drawing.group({ left: options.centerX, scale: options.size, top: options.baseY }, () => {
+    drawing.tube('M-58 -240L-120 -190', { fill: Color.BROWN, innerWidth: 9 });
     drawing.tube('M58 -250L132 -214', { fill: Color.BROWN, innerWidth: 9 });
     drawing.line('M-104 -284L-112 -312M118 -222L130 -246', {
       color: Color.BROWN_SHADE,
@@ -48,11 +45,9 @@ export function snowman(drawing: Drawing, options: SnowmanOptions): void {
       fill: Color.WHITE,
       shades: [{ fill: Color.SNOW_SHADE, path: circle(16, -348, 56) }],
     });
-    snowmanScarf(drawing, scarf, scarfShade);
+    snowmanScarf(drawing);
     snowmanFace(drawing);
-    if (options.hasHat !== false) {
-      snowmanHat(drawing);
-    }
+    snowmanHat(drawing);
   });
 }
 
@@ -92,12 +87,16 @@ function snowmanHat(drawing: Drawing): void {
   holly(drawing, { centerX: 28, centerY: -436, size: 0.5 });
 }
 
-function snowmanScarf(drawing: Drawing, scarf: string, scarfShade: string): void {
+function snowmanScarf(drawing: Drawing): void {
   drawing.shape('M-62 -318C-40 -298 40 -298 62 -318L66 -296C40 -278 -40 -278 -66 -296Z', {
-    fill: scarf,
-    shades: [{ fill: scarfShade, path: 'M20 -330L80 -330L80 -270L20 -270Z' }],
+    fill: Color.RED,
+    shades: [{ fill: Color.RED_SHADE, path: 'M20 -330L80 -330L80 -270L20 -270Z' }],
   });
-  drawing.shape('M24 -300L50 -230L76 -238L56 -300Z', { colorWidth: 6, fill: scarf, lineWidth: 5 });
+  drawing.shape('M24 -300L50 -230L76 -238L56 -300Z', {
+    colorWidth: 6,
+    fill: Color.RED,
+    lineWidth: 5,
+  });
   for (const stripeY of [-286, -264, -244] as const) {
     drawing.line(
       svgPath`M${fixed(30 + (stripeY + 300) * 0.37)} ${stripeY}L${fixed(56 + (stripeY + 300) * 0.3)} ${stripeY - 4}`,
@@ -110,12 +109,4 @@ function snowmanScarf(drawing: Drawing, scarf: string, scarfShade: string): void
   });
 }
 
-export type SnowmanOptions = {
-  baseY: number;
-  centerX: number;
-  hasHat?: boolean;
-  isWaving?: boolean;
-  scarf?: string;
-  scarfShade?: string;
-  size?: number;
-};
+export type SnowmanOptions = { baseY: number; centerX: number; size: number };

@@ -36,10 +36,10 @@ export async function renderPage(
   background: RgbColor,
 ): Promise<RasterImage> {
   const rendered = await renderSvgAtWidth(svgPath, page.width);
-  if (rendered.width === page.width && rendered.height === page.height) {
+  if (rendered.height === page.height) {
     return rendered;
   }
-  const fitted = pillowThumbnailSize(rendered, page.width, page.height);
+  const fitted = pillowThumbnailSize(rendered, page.height);
   const resized = pillowLanczosResize(rendered, fitted.width, fitted.height);
   return pasteCentered(resized, page, background);
 }
@@ -54,7 +54,7 @@ export async function renderSvgAtWidth(svgPath: string, width: number): Promise<
     .raw()
     .toBuffer();
   return {
-    channelCount: data.length / (width * height),
+    channelCount: RGB_CHANNEL_COUNT,
     height,
     pixels: new Uint8Array(data.buffer, data.byteOffset, data.length),
     width,

@@ -1,5 +1,4 @@
-import type { GridSize } from '#build/connected-components';
-import type { RasterImage } from '#build/raster-image';
+import type { GridSize, RasterImage } from '#build/raster-image';
 import { nearestFeaturePixels } from '#build/feature-transform';
 import { createRasterImage } from '#build/raster-image';
 

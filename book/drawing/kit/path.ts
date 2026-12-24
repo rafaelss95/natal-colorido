@@ -1,4 +1,4 @@
-import { formatFixed } from '#drawing/kit/number-format';
+import { formatFixed, roundToDigits } from '#drawing/kit/number-format';
 import { EmptyScallopsError } from '#source/errors/empty-scallops-error';
 
 const HALVING_DIVISOR = 2;
@@ -66,8 +66,8 @@ export function polygon(points: ReadonlyArray<Point>): string {
 
 export function rectanglePoints(options: RectanglePointsOptions): ReadonlyArray<Point> {
   const { height, left, step, top, width } = options;
-  const columnCount = Math.max(1, roundHalfEven(width / step));
-  const rowCount = Math.max(1, roundHalfEven(height / step));
+  const columnCount = Math.max(1, roundToDigits(width / step, 0));
+  const rowCount = Math.max(1, roundToDigits(height / step, 0));
   const points: Point[] = [];
   for (let index = 0; index < columnCount; index += 1) {
     points.push([left + (width * index) / columnCount, top]);
@@ -156,15 +156,6 @@ export function fixed(value: number): string {
 
 function pair([pointX, pointY]: Point): string {
   return `${fixed(pointX)} ${fixed(pointY)}`;
-}
-
-function roundHalfEven(value: number): number {
-  const lower = Math.floor(value);
-  const fraction = value - lower;
-  if (fraction !== 1 / HALVING_DIVISOR) {
-    return Math.round(value);
-  }
-  return lower % HALVING_DIVISOR === 0 ? lower : lower + 1;
 }
 
 export type EllipsePointsOptions = {

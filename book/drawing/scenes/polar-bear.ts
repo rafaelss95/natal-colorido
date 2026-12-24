@@ -5,11 +5,11 @@ import { circle, fixed } from '#drawing/kit/path';
 import { svgPath } from '#drawing/kit/path-text';
 import { bunny } from '#drawing/parts/animals';
 import { character } from '#drawing/parts/character';
-import { pine } from '#drawing/parts/landscape';
+import { pine, snowfield } from '#drawing/parts/landscape';
 import { teddy } from '#drawing/parts/pets';
 import { santaHat } from '#drawing/parts/santa-hat';
 import { rectangle, rightShade } from '#drawing/parts/shapes';
-import { cloud, skySprinkle, snowflake } from '#drawing/parts/sky';
+import { cloud, flurry, skySprinkle } from '#drawing/parts/sky';
 import { SpriteName } from '#drawing/sprites/sprite';
 
 const slopeTrees = [60, 160, 240] as const;
@@ -50,13 +50,11 @@ export function drawPolarBear(sprites: SpriteSource): Drawing {
   cloud(drawing, { centerX: 150, centerY: 130, width: 120 });
   pine(drawing, { baseY: 420, centerX: 600, height: 260, width: 120 });
   pine(drawing, { baseY: 470, centerX: 690, height: 200, width: 90 });
-  drawing.shape('M-10 360C120 360 260 420 400 520C520 610 620 660 730 680L730 910L-10 910Z', {
-    colorWidth: 5,
-    fill: Color.WHITE,
-    lineWidth: 4.5,
-    shades: [{ fill: Color.SNOW_SHADE, path: 'M-10 600C200 640 400 700 730 760L730 910L-10 910Z' }],
-    stroke: Color.SNOW_EDGE,
-  });
+  snowfield(
+    drawing,
+    'M-10 360C120 360 260 420 400 520C520 610 620 660 730 680L730 910L-10 910Z',
+    'M-10 600C200 640 400 700 730 760L730 910L-10 910Z',
+  );
   for (const treeX of slopeTrees) {
     const treeY = 360 + (treeX + 10) * 0.25;
     pine(drawing, { baseY: treeY + 10, centerX: treeX, height: 140, width: 64 });
@@ -77,9 +75,7 @@ export function drawPolarBear(sprites: SpriteSource): Drawing {
   drawing.group({ left: 600, scale: 0.5, top: 860 }, () => {
     character(drawing, sprites(SpriteName.ALGODAO_DRUM), { baseY: 0, centerX: 0, height: 500 });
   });
-  for (const [centerX, centerY] of snowflakes) {
-    snowflake(drawing, { centerX, centerY, size: 12, strokeWidth: 4 });
-  }
+  flurry(drawing, snowflakes, 12);
   return drawing;
 }
 
@@ -111,7 +107,6 @@ function drawSled(drawing: Drawing): void {
     fur: Color.WHITE,
     furShade: Color.SNOW_SHADE,
     muzzle: Color.WHITE,
-    scarf: Color.RED,
     size: 0.72,
   });
   santaHat(drawing, { brimY: -196, centerX: 4, tilt: -6, width: 120 });

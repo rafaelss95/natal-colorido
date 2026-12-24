@@ -6,8 +6,9 @@ import { candyCane } from '#drawing/parts/decorations';
 import { cheek, cuteEye } from '#drawing/parts/face';
 import { holly } from '#drawing/parts/holly';
 import { teddy } from '#drawing/parts/pets';
+import { backdrop, floor } from '#drawing/parts/room';
 import { rectangle, rightShade } from '#drawing/parts/shapes';
-import { sparkleStar } from '#drawing/parts/sky';
+import { twinkles } from '#drawing/parts/sky';
 import { blocks, drum } from '#drawing/parts/toys';
 
 enum NutcrackerColor {
@@ -28,25 +29,15 @@ const hat = { height: 130, left: -70, top: -620, width: 140 } as const;
 
 export function drawNutcracker(): Drawing {
   const drawing = new Drawing(720, 900);
-  drawing.shape('M-10 -10L730 -10L730 700L-10 700Z', {
-    fill: NutcrackerColor.WALL,
-    lineFill: Color.WHITE,
-    lineStroke: null,
-    stroke: null,
-  });
+  backdrop(drawing, 700, NutcrackerColor.WALL);
   for (let stripeX = -60; stripeX < 760; stripeX += 120) {
     drawing.shape(
       svgPath`M${stripeX} -10L${stripeX + 60} -10L${stripeX + 60} 700L${stripeX} 700Z`,
-      { fill: NutcrackerColor.WALL_STRIPE, lineFill: Color.WHITE, lineStroke: null, stroke: null },
+      { fill: NutcrackerColor.WALL_STRIPE, lineStroke: null, stroke: null },
     );
   }
-  for (const [centerX, centerY] of sparkles) {
-    sparkleStar(drawing, { centerX, centerY, size: 18 });
-  }
-  drawing.shape('M-10 700L730 700L730 910L-10 910Z', {
-    fill: Color.RED,
-    shades: [{ fill: Color.RED_SHADE, path: 'M-10 800L730 800L730 910L-10 910Z' }],
-  });
+  twinkles(drawing, sparkles, 18);
+  floor(drawing, { fill: Color.RED, shade: Color.RED_SHADE, shadeTop: 800, top: 700 });
   for (let boardX = 0; boardX < 730; boardX += 60) {
     drawing.line(svgPath`M${boardX} 700L${boardX - 20} 910`, {
       color: Color.RED_SHADE,
@@ -59,7 +50,7 @@ export function drawNutcracker(): Drawing {
     drawNutcrackerHead(drawing);
   });
   drum(drawing, { baseY: 860, centerX: 140, height: 110, width: 160 });
-  blocks(drawing, { baseY: 870, count: 3, left: 520, size: 56 });
+  blocks(drawing, { baseY: 870, left: 520, size: 56 });
   drawing.group({ left: 610, scale: 0.5, top: 640 }, () => {
     teddy(drawing, { baseY: 0, centerX: 0, size: 1 });
   });

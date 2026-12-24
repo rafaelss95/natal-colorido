@@ -22,8 +22,8 @@ import {
 import { bookCopy } from '#source/copy';
 
 export function bookDocument(assets: BookAssets): string {
-  return htmlDocument({
-    body: [
+  return bookPageDocument(
+    [
       coverSheet(assets),
       ownerSheet(assets),
       howToSheet(),
@@ -36,17 +36,15 @@ export function bookDocument(assets: BookAssets): string {
       ideasSheets(assets),
       closingSheet(assets),
     ].join(''),
-    styles: [styleSheet('book.css'), styleSheet('site-invite.css'), castStyles()],
-    title: bookCopy.text.bookName,
-  });
+  );
 }
 
 export function numberedBookDocument(
   assets: BookAssets,
   analyses: ReadonlyArray<DrawingAnalysis>,
 ): string {
-  return htmlDocument({
-    body: [
+  return numberedDocument(
+    [
       numberedCoverSheet(assets),
       ownerSheet(assets),
       numberedHowToSheet(assets),
@@ -58,20 +56,13 @@ export function numberedBookDocument(
       answersSheets(assets),
       closingSheet(assets),
     ].join(''),
-    styles: [
-      styleSheet('book.css'),
-      styleSheet('numbered-book.css'),
-      styleSheet('site-invite.css'),
-      castStyles(),
-      legendStyles(analyses),
-    ],
-    title: bookCopy.text.numberedBookTitle,
-  });
+    analyses,
+  );
 }
 
-export function bookPageDocument(sheet: string): string {
+export function bookPageDocument(body: string): string {
   return htmlDocument({
-    body: sheet,
+    body,
     styles: [styleSheet('book.css'), styleSheet('site-invite.css'), castStyles()],
     title: bookCopy.text.bookName,
   });
@@ -81,8 +72,12 @@ export function numberedPageDocument(
   assets: BookAssets,
   analyses: ReadonlyArray<DrawingAnalysis>,
 ): string {
+  return numberedDocument(numberedSampleSheet(assets, analyses), analyses);
+}
+
+function numberedDocument(body: string, analyses: ReadonlyArray<DrawingAnalysis>): string {
   return htmlDocument({
-    body: numberedSampleSheet(assets, analyses),
+    body,
     styles: [
       styleSheet('book.css'),
       styleSheet('numbered-book.css'),

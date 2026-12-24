@@ -7,6 +7,7 @@ import { candyCane } from '#drawing/parts/decorations';
 import { GiftPattern, wrappedGift } from '#drawing/parts/gifts';
 import { holly } from '#drawing/parts/holly';
 import { puppy } from '#drawing/parts/pets';
+import { backdrop, floor } from '#drawing/parts/room';
 import { rectangle, rightShade } from '#drawing/parts/shapes';
 import { ball, windowNight } from '#drawing/parts/toys';
 
@@ -68,10 +69,7 @@ export function drawPuppyStocking(): Drawing {
 }
 
 function drawFloor(drawing: Drawing): void {
-  drawing.shape('M-10 650L730 650L730 910L-10 910Z', {
-    fill: Color.WOOD,
-    shades: [{ fill: Color.WOOD_SHADE, path: 'M-10 770L730 770L730 910L-10 910Z' }],
-  });
+  floor(drawing, { fill: Color.WOOD, shade: Color.WOOD_SHADE, shadeTop: 770, top: 650 });
   for (let boardX = 0; boardX < 730; boardX += 80) {
     drawing.line(svgPath`M${boardX} 650L${boardX - 30} 910`, {
       color: Color.WOOD_SHADE,
@@ -93,17 +91,11 @@ function drawFloor(drawing: Drawing): void {
 }
 
 function drawWall(drawing: Drawing): void {
-  drawing.shape('M-10 -10L730 -10L730 650L-10 650Z', {
-    fill: PuppyColor.WALL,
-    lineFill: Color.WHITE,
-    lineStroke: null,
-    stroke: null,
-  });
+  backdrop(drawing, 650, PuppyColor.WALL);
   for (let stripeX = -10; stripeX < 730; stripeX += 60) {
     drawing.line(svgPath`M${stripeX} -10L${stripeX} 650`, {
       color: PuppyColor.WALL_SHADE,
       colorWidth: 20,
-      lineWidth: 0.1,
       only: Version.COLOR,
     });
   }

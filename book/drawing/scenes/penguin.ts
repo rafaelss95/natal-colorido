@@ -3,7 +3,7 @@ import { Drawing } from '#drawing/kit/drawing';
 import { ellipse, ellipsePoints, fixed, scallopsAlong, circle } from '#drawing/kit/path';
 import { svgPath } from '#drawing/kit/path-text';
 import { cheek, cuteEye } from '#drawing/parts/face';
-import { pine } from '#drawing/parts/landscape';
+import { pine, snowfield } from '#drawing/parts/landscape';
 import { cornerBox } from '#drawing/parts/shapes';
 import { snowflake } from '#drawing/parts/sky';
 
@@ -44,20 +44,10 @@ export function drawPenguin(): Drawing {
   for (const flake of snowflakes) {
     snowflake(drawing, flake);
   }
-  drawing.shape(
+  snowfield(
+    drawing,
     'M-10 470C90 420 200 430 300 470C380 440 470 410 560 440C620 456 680 450 730 430L730 720L-10 720Z',
-    {
-      colorWidth: 5,
-      fill: Color.WHITE,
-      lineWidth: 4.5,
-      shades: [
-        {
-          fill: Color.SNOW_SHADE,
-          path: 'M-10 520C120 500 260 520 380 520C500 520 620 500 730 510L730 720L-10 720Z',
-        },
-      ],
-      stroke: Color.SNOW_EDGE,
-    },
+    'M-10 520C120 500 260 520 380 520C500 520 620 500 730 510L730 720L-10 720Z',
   );
   for (const tree of pines) {
     pine(drawing, tree);
@@ -184,7 +174,6 @@ function drawIgloo(drawing: Drawing, centerX: number, baseY: number, radius: num
           path: svgPath`M${centerX + radius * 0.3} ${baseY - radius}L${centerX + radius + 6} ${baseY - radius}L${centerX + radius + 6} ${baseY + 4}L${centerX + radius * 0.3} ${baseY + 4}Z`,
         },
       ],
-      stroke: Color.OUTLINE,
     },
   );
   for (let row = 1; row < 4; row += 1) {

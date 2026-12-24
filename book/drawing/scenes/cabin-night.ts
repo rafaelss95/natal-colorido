@@ -1,28 +1,22 @@
 import type { SpriteSource } from '#drawing/sprites/sprite';
 import { Color } from '#drawing/kit/color';
 import { Drawing } from '#drawing/kit/drawing';
-import {
-  circle,
-  ellipsePoints,
-  fixed,
-  roundedPolygon,
-  scallopsAlong,
-  star,
-} from '#drawing/kit/path';
+import { circle, fixed, roundedPolygon, star } from '#drawing/kit/path';
 import { svgPath } from '#drawing/kit/path-text';
 import { fox } from '#drawing/parts/animals';
 import { character } from '#drawing/parts/character';
 import { holly } from '#drawing/parts/holly';
 import { ground, lampPost, pine } from '#drawing/parts/landscape';
+import { backdrop } from '#drawing/parts/room';
 import { rectangle, rightShade } from '#drawing/parts/shapes';
-import { moon, snowflake, sparkleStar } from '#drawing/parts/sky';
+import { flurry, moon, twinkles } from '#drawing/parts/sky';
+import { SmokeColor, puffOutline } from '#drawing/parts/smoke';
 import { SpriteName } from '#drawing/sprites/sprite';
 
 enum CabinColor {
   LOG = '#9a6334',
   LOG_SHADE = '#774a24',
   PATH = '#e9eef4',
-  SMOKE = '#e3e8ee',
 }
 
 const sparkles = [
@@ -48,16 +42,9 @@ const snowflakes = [
 
 export function drawCabinNight(sprites: SpriteSource): Drawing {
   const drawing = new Drawing(720, 900);
-  drawing.shape('M-10 -10L730 -10L730 560L-10 560Z', {
-    fill: Color.NIGHT,
-    lineFill: Color.WHITE,
-    lineStroke: null,
-    stroke: null,
-  });
+  backdrop(drawing, 560, Color.NIGHT);
   moon(drawing, { centerX: 120, centerY: 110, radius: 54 });
-  for (const [centerX, centerY] of sparkles) {
-    sparkleStar(drawing, { centerX, centerY, size: 13 });
-  }
+  twinkles(drawing, sparkles, 13);
   drawing.group({ left: 560, rotation: -25, top: 180 }, () => {
     drawing.shape(star(0, 0, 30, 13), { colorWidth: 5, fill: Color.GOLD, lineWidth: 4.5 });
     drawing.line('M-40 6L-180 30M-40 -6L-160 -10', {
@@ -79,9 +66,7 @@ export function drawCabinNight(sprites: SpriteSource): Drawing {
   lampPost(drawing, { baseY: 800, centerX: 600, height: 180 });
   fox(drawing, { baseY: 880, centerX: 110, size: 0.45 });
   character(drawing, sprites(SpriteName.ALGODAO_STAR), { baseY: 890, centerX: 535, height: 155 });
-  for (const [centerX, centerY] of snowflakes) {
-    snowflake(drawing, { centerX, centerY, size: 12, strokeWidth: 4 });
-  }
+  flurry(drawing, snowflakes, 12);
   return drawing;
 }
 
@@ -188,17 +173,10 @@ function drawChimneySmoke(drawing: Drawing, { baseY, height, left, width }: Cabi
     { centerX: left + width * 0.82, centerY: top - width * 0.64, radius: 24 },
     { centerX: left + width * 0.74, centerY: top - width * 0.78, radius: 28 },
   ];
-  for (const { centerX, centerY, radius } of puffs) {
-    const puff = ellipsePoints({
-      centerX,
-      centerY,
-      count: 7,
-      radiusX: radius,
-      radiusY: radius * 0.8,
-    });
-    drawing.shape(scallopsAlong(puff, radius * 0.3), {
+  for (const puff of puffs) {
+    drawing.shape(puffOutline(puff, puff.radius * 0.3), {
       colorWidth: 5,
-      fill: CabinColor.SMOKE,
+      fill: SmokeColor.PUFF,
       lineWidth: 4.5,
     });
   }

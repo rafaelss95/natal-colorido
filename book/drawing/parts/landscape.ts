@@ -32,16 +32,10 @@ export function fence(drawing: Drawing, options: FenceOptions): void {
   }
 }
 
-export function ground(drawing: Drawing, top = 740): void {
+export function ground(drawing: Drawing, top: number): void {
   const path = svgPath`M-10 ${top}C80 ${top - 18} 170 ${top - 10} 250 ${top + 4}C340 ${top + 20} 420 ${top - 4} 500 ${top}C590 ${top + 6} 650 ${top - 12} 730 ${top - 2}L730 910L-10 910Z`;
   const shade = svgPath`M-10 ${top + 100}C120 ${top + 80} 260 ${top + 96} 380 ${top + 100}C500 ${top + 104} 620 ${top + 86} 730 ${top + 92}L730 910L-10 910Z`;
-  drawing.shape(path, {
-    colorWidth: 5,
-    fill: Color.WHITE,
-    lineWidth: 4.5,
-    shades: [{ fill: Color.SNOW_SHADE, path: shade }],
-    stroke: Color.SNOW_EDGE,
-  });
+  snowfield(drawing, path, shade);
 }
 
 export function house(drawing: Drawing, options: HouseOptions): void {
@@ -154,6 +148,16 @@ export function pine(drawing: Drawing, { baseY, centerX, height, width }: PinePl
     [centerX - 12, baseY],
   ] as const;
   drawing.shape(roundedPolygon(trunk, 0.1), { colorWidth: 6, fill: Color.BROWN, lineWidth: 5 });
+}
+
+export function snowfield(drawing: Drawing, path: string, shade: string): void {
+  drawing.shape(path, {
+    colorWidth: 5,
+    fill: Color.WHITE,
+    lineWidth: 4.5,
+    shades: [{ fill: Color.SNOW_SHADE, path: shade }],
+    stroke: Color.SNOW_EDGE,
+  });
 }
 
 function houseChimney(drawing: Drawing, { baseY, height, left, width }: HouseOptions): void {

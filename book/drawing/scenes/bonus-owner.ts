@@ -7,7 +7,7 @@ import { gift } from '#drawing/parts/gifts';
 import { holly } from '#drawing/parts/holly';
 import { santaHat } from '#drawing/parts/santa-hat';
 import { rectangle } from '#drawing/parts/shapes';
-import { sparkleStar } from '#drawing/parts/sky';
+import { twinkles } from '#drawing/parts/sky';
 import {
   bonusFrame,
   BONUS_PAGE_HEIGHT_IN_PIXELS,
@@ -74,8 +74,6 @@ export function drawBonusOwner(sprites: SpriteSource): Drawing {
   for (const present of presents) {
     gift(drawing, present);
   }
-  for (const [centerX, centerY] of sparkles) {
-    sparkleStar(drawing, { centerX, centerY, size: 16 });
-  }
+  twinkles(drawing, sparkles, 16);
   return drawing;
 }

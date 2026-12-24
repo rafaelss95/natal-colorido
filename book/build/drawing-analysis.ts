@@ -1,7 +1,5 @@
-import type { GridSize } from '#build/connected-components';
-import type { RegionLabel } from '#build/label-placement';
-import type { RasterImage } from '#build/raster-image';
-import type { PaletteColor } from '#source/drawing-data';
+import type { GridSize, RasterImage } from '#build/raster-image';
+import type { DrawingRegion, PaletteColor } from '#source/drawing-data';
 import { placeLabel } from '#build/label-placement';
 import { buildPalette } from '#build/palette';
 import { regionIdentifiers } from '#build/region-map';
@@ -30,11 +28,9 @@ export function analyzeDrawing(line: RasterImage, color: RasterImage): DrawingAn
   return { identifiers, palette: palette.entries, regions, size: segmentation.size };
 }
 
-type AnalyzedRegion = { label: RegionLabel | null; number: number };
-
 export type DrawingAnalysis = {
   identifiers: Int32Array;
   palette: ReadonlyArray<PaletteColor>;
-  regions: ReadonlyArray<AnalyzedRegion>;
+  regions: ReadonlyArray<DrawingRegion>;
   size: GridSize;
 };

@@ -24,27 +24,16 @@ async function buildCrispimMail(): Promise<void> {
   mkdirSync(OUTPUT_FOLDER, { recursive: true });
   try {
     await writeColorPoses(assets, crispimMailColorPoses);
-    await printDocuments(
-      [
-        {
-          html: crispimMailDocument(assets),
-          name: 'correio-do-crispim',
-          pdfPath: join(OUTPUT_FOLDER, 'correio-do-crispim.pdf'),
-        },
-      ],
-      workFolder,
-    );
-    await captureImages(
-      [
-        {
-          ...giftCardImage,
-          html: giftCardDocument(assets),
-          name: 'correio-do-crispim-cartao',
-          pngPath: join(OUTPUT_FOLDER, 'correio-do-crispim-cartao.png'),
-        },
-      ],
-      workFolder,
-    );
+    await printDocuments([
+      { html: crispimMailDocument(assets), pdfPath: join(OUTPUT_FOLDER, 'correio-do-crispim.pdf') },
+    ]);
+    await captureImages([
+      {
+        ...giftCardImage,
+        html: giftCardDocument(assets),
+        pngPath: join(OUTPUT_FOLDER, 'correio-do-crispim-cartao.png'),
+      },
+    ]);
     saveDeliveredDigests(join(import.meta.dirname, '..', '..'), DeliveredProduct.GIFT);
   } finally {
     rmSync(workFolder, { force: true, recursive: true });

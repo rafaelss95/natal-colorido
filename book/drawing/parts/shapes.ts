@@ -1,8 +1,8 @@
-import type { Drawing, Shade } from '#drawing/kit/drawing';
+import type { Drawing } from '#drawing/kit/drawing';
 import { circle, fixed, roundedPolygon } from '#drawing/kit/path';
 
 export function box(drawing: Drawing, options: BoxOptions): void {
-  drawing.shape(rectangle(options, options.amount ?? 0.08), {
+  drawing.shape(rectangle(options, options.amount), {
     ...strokeWidths(options),
     fill: options.fill,
     shades: [{ fill: options.shade, path: rightShade(options) }],
@@ -23,27 +23,17 @@ export function cornerBox({ bottom, left, right, top }: Corners, amount: number)
 
 export function disc(drawing: Drawing, options: DiscOptions): void {
   const { centerX, centerY, radius, shade } = options;
-  const shades: ReadonlyArray<Shade> =
-    shade == null
-      ? []
-      : [{ fill: shade, path: circle(centerX + radius * 0.22, centerY + radius * 0.22, radius) }];
   drawing.shape(circle(centerX, centerY, radius), {
     ...strokeWidths(options),
     fill: options.fill,
-    shades,
+    shades: [
+      { fill: shade, path: circle(centerX + radius * 0.22, centerY + radius * 0.22, radius) },
+    ],
   });
 }
 
-export function rectangle({ height, left, top, width }: Frame, amount = 0.08): string {
-  return roundedPolygon(
-    [
-      [left, top],
-      [left + width, top],
-      [left + width, top + height],
-      [left, top + height],
-    ],
-    amount,
-  );
+export function rectangle({ height, left, top, width }: Frame, amount: number): string {
+  return cornerBox({ bottom: top + height, left, right: left + width, top }, amount);
 }
 
 export function rightShade({ height, left, top, width }: Frame, share = 0.28): string {
@@ -60,7 +50,7 @@ function strokeWidths(options: StrokeWidths): StrokeWidths {
 
 export type BoxOptions = BoxStyle & Frame & StrokeWidths;
 
-type BoxStyle = { amount?: number; fill: string; shade: string };
+type BoxStyle = { amount: number; fill: string; shade: string };
 
 export type CircleSpot = { centerX: number; centerY: number; radius: number };
 
@@ -68,7 +58,7 @@ export type Corners = { bottom: number; left: number; right: number; top: number
 
 export type DiscOptions = CircleSpot & FillStyle & StrokeWidths;
 
-type FillStyle = { fill: string; shade?: string | null };
+type FillStyle = { fill: string; shade: string };
 
 export type Frame = { height: number; left: number; top: number; width: number };
 

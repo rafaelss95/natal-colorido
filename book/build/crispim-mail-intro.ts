@@ -4,8 +4,7 @@ import { colorPoseUrl } from '#build/crispim-mail-assets';
 import { GIFT_TAG_COUNT } from '#build/gift-tags';
 import { GREETING_CARD_COUNT } from '#build/greeting-cards';
 import { copyHtml, escapeHtml, strongHtml } from '#build/html-text';
-import { levelNotes } from '#build/level-notes';
-import { levelStarsHtml } from '#build/level-stars';
+import { levelNotesHtml } from '#build/level-notes';
 import { logoHtml } from '#build/logo';
 import { SpriteName } from '#drawing/sprites/sprite';
 import {
@@ -57,12 +56,9 @@ export const introPoses = [
 
 export function crispimMailIntroSheet(assets: CrispimMailAssets): string {
   const cards = introCards.map(({ items, title }) => howToCardHtml(title, bulletListHtml(items)));
-  const levels = levelNotes
-    .map(({ level, text }) => `<li>${levelStarsHtml(level, 'level')}${escapeHtml(text)}</li>`)
-    .join('');
   const useCard = howToCardHtml(
     bookCopy.text.crispimMailUseTitle,
-    `${bulletListHtml(useItems)}<ul class="levels">${levels}</ul>`,
+    `${bulletListHtml(useItems)}${levelNotesHtml()}`,
   );
   const poses = introPoses.map((name) => `<img alt="" src="${colorPoseUrl(assets, name)}">`);
   const crispimMailNameHtml = escapeHtml(bookCopy.text.crispimMailName);

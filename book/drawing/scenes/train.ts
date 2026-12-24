@@ -4,15 +4,13 @@ import { circle, degreesToRadians, ellipse, fixed, star } from '#drawing/kit/pat
 import { svgPath } from '#drawing/kit/path-text';
 import { cuteEye } from '#drawing/parts/face';
 import { gift } from '#drawing/parts/gifts';
-import { pine } from '#drawing/parts/landscape';
+import { pine, snowfield } from '#drawing/parts/landscape';
 import { cornerBox } from '#drawing/parts/shapes';
 import { snowDots, snowflake, sparkleStar } from '#drawing/parts/sky';
 import { smokePuff } from '#drawing/parts/smoke';
 
 enum TrainColor {
   MUZZLE = '#d8a46c',
-  SMOKE = '#e3e8ee',
-  SMOKE_SHADE = '#cfd6df',
   STEEL = '#5b6573',
   WINDOW = '#bfe3f7',
 }
@@ -66,28 +64,17 @@ export function drawTrain(): Drawing {
     sparkleStar(drawing, sparkle);
   }
   snowDots(drawing, dots);
-  drawing.shape('M-10 560C100 500 220 520 330 560C430 520 560 500 730 540L730 910L-10 910Z', {
-    colorWidth: 5,
-    fill: Color.WHITE,
-    lineWidth: 4.5,
-    shades: [
-      {
-        fill: Color.SNOW_SHADE,
-        path: 'M-10 700C120 680 260 700 380 700C500 700 620 680 730 690L730 910L-10 910Z',
-      },
-    ],
-    stroke: Color.SNOW_EDGE,
-  });
+  snowfield(
+    drawing,
+    'M-10 560C100 500 220 520 330 560C430 520 560 500 730 540L730 910L-10 910Z',
+    'M-10 700C120 680 260 700 380 700C500 700 620 680 730 690L730 910L-10 910Z',
+  );
   for (const tree of pines) {
     pine(drawing, tree);
   }
   drawTracks(drawing);
   for (const puff of smokePuffs) {
-    smokePuff(drawing, puff, {
-      bump: puff.radius * 0.32,
-      fill: TrainColor.SMOKE,
-      shade: TrainColor.SMOKE_SHADE,
-    });
+    smokePuff(drawing, puff, puff.radius * 0.32);
   }
   drawLocomotive(drawing);
   return drawing;
@@ -222,7 +209,6 @@ function drawCab(drawing: Drawing): void {
     fill: Color.NONE,
     lineFill: Color.NONE,
     lineWidth: 5,
-    stroke: Color.OUTLINE,
   });
 }
 

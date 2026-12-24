@@ -6,12 +6,11 @@ import { Version } from '#drawing/kit/version';
 import { candle, candyCane, stringLights, wreath } from '#drawing/parts/decorations';
 import { gingerbread } from '#drawing/parts/gingerbread';
 import { holly } from '#drawing/parts/holly';
+import { backdrop, floor } from '#drawing/parts/room';
 import { moon } from '#drawing/parts/sky';
 import { MugPattern, mug, windowNight } from '#drawing/parts/toys';
 
 enum CocoaColor {
-  COOKIE = '#e0a95e',
-  COOKIE_SHADE = '#c58a40',
   WALL = '#fbe3d6',
   WALL_SHADE = '#f2cdb9',
 }
@@ -30,17 +29,11 @@ const lightPoints = [
 
 export function drawCocoaTable(): Drawing {
   const drawing = new Drawing(720, 900);
-  drawing.shape('M-10 -10L730 -10L730 560L-10 560Z', {
-    fill: CocoaColor.WALL,
-    lineFill: Color.WHITE,
-    lineStroke: null,
-    stroke: null,
-  });
+  backdrop(drawing, 560, CocoaColor.WALL);
   for (let stripeX = 0; stripeX < 730; stripeX += 90) {
     drawing.line(svgPath`M${stripeX} -10L${stripeX} 560`, {
       color: CocoaColor.WALL_SHADE,
       colorWidth: 26,
-      lineWidth: 0.1,
       only: Version.COLOR,
     });
   }
@@ -48,10 +41,7 @@ export function drawCocoaTable(): Drawing {
   windowNight(drawing, { height: 260, left: 80, top: 120, width: 240 });
   moon(drawing, { centerX: 260, centerY: 170, radius: 28 });
   wreath(drawing, { centerX: 540, centerY: 250, radius: 100 });
-  drawing.shape('M-10 560L730 560L730 910L-10 910Z', {
-    fill: Color.WOOD,
-    shades: [{ fill: Color.WOOD_SHADE, path: 'M-10 760L730 760L730 910L-10 910Z' }],
-  });
+  floor(drawing, { fill: Color.WOOD, shade: Color.WOOD_SHADE, shadeTop: 760, top: 560 });
   for (const grainY of grainLines) {
     drawing.line(svgPath`M-10 ${grainY}C200 ${grainY - 10} 500 ${grainY + 10} 730 ${grainY}`, {
       color: Color.WOOD_SHADE,
@@ -99,7 +89,7 @@ function drawTreats(drawing: Drawing): void {
   gingerbread(drawing, { centerX: 290, size: 0.5, top: 730 });
   gingerbread(drawing, {
     centerX: 420,
-    fill: CocoaColor.COOKIE_SHADE,
+    fill: Color.COOKIE_SHADE,
     shade: Color.BROWN,
     size: 0.45,
     top: 740,
@@ -107,9 +97,9 @@ function drawTreats(drawing: Drawing): void {
   for (const [centerX, centerY] of starCookies) {
     drawing.shape(star(centerX, centerY, 22, 10), {
       colorWidth: 5,
-      fill: CocoaColor.COOKIE,
+      fill: Color.COOKIE,
       lineWidth: 4.5,
-      shades: [{ fill: CocoaColor.COOKIE_SHADE, path: star(centerX + 4, centerY + 4, 22, 10) }],
+      shades: [{ fill: Color.COOKIE_SHADE, path: star(centerX + 4, centerY + 4, 22, 10) }],
     });
   }
   candyCane(drawing, { bottom: 840, isFlipped: true, left: 600, top: 640 });

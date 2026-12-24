@@ -32,6 +32,12 @@ export function cloud(drawing: Drawing, options: CloudOptions): void {
   });
 }
 
+export function flurry(drawing: Drawing, points: ReadonlyArray<Point>, size: number): void {
+  for (const [centerX, centerY] of points) {
+    snowflake(drawing, { centerX, centerY, size, strokeWidth: 4 });
+  }
+}
+
 export function moon(drawing: Drawing, { centerX, centerY, radius }: CircleSpot): void {
   drawing.group({ left: centerX, rotation: 20, top: centerY }, () => {
     const arc = fixed(radius * 1.25);
@@ -49,7 +55,7 @@ export function moon(drawing: Drawing, { centerX, centerY, radius }: CircleSpot)
   });
 }
 
-export function skySprinkle(drawing: Drawing, points: ReadonlyArray<Point>, seed = 1): void {
+export function skySprinkle(drawing: Drawing, points: ReadonlyArray<Point>, seed: number): void {
   const generator = new PythonRandom(seed);
   for (const [centerX, centerY] of points) {
     const kind = generator.random();
@@ -72,7 +78,6 @@ export function snowDots(drawing: Drawing, dots: ReadonlyArray<CircleSpot>): voi
   for (const { centerX, centerY, radius } of dots) {
     drawing.shape(circle(centerX, centerY, radius), {
       fill: Color.SNOW_BLUE,
-      lineFill: Color.WHITE,
       lineWidth: 3,
       stroke: null,
     });
@@ -116,6 +121,12 @@ export function sparkleStar(drawing: Drawing, { centerX, centerY, size }: Sparkl
       },
     ],
   });
+}
+
+export function twinkles(drawing: Drawing, points: ReadonlyArray<Point>, size: number): void {
+  for (const [centerX, centerY] of points) {
+    sparkleStar(drawing, { centerX, centerY, size });
+  }
 }
 
 export type CloudOptions = {

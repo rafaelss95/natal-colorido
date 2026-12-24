@@ -1,10 +1,10 @@
-import type { ComponentStatistics, GridSize } from '#build/connected-components';
-import type { RasterImage } from '#build/raster-image';
+import type { GridSize, RasterImage } from '#build/raster-image';
 import type { RgbColor } from '#build/rgb-color';
-import { labelComponents } from '#build/connected-components';
+import type { ComponentStatistics } from '#drawing/sprites/components';
 import { dilateTowardBottomRight, erodeSquare } from '#build/morphology';
 import { dominantColor } from '#build/region-color';
 import { baseColor, isWhiteColor } from '#build/shade-colors';
+import { Connectivity, labelComponents } from '#drawing/sprites/components';
 
 const CORE_MINIMUM_PIXEL_COUNT = 20;
 const CORE_RADIUS_IN_PIXELS = 2;
@@ -43,7 +43,7 @@ export function segmentDrawing(line: RasterImage, color: RasterImage): DrawingSe
   const size = { height: line.height, width: line.width };
   const ink = line.pixels.map((value) => (value < INK_THRESHOLD ? 1 : 0));
   const open = dilateTowardBottomRight(ink, size).map((value) => (value === 0 ? 1 : 0));
-  const { components, labels } = labelComponents(open, size.width, size.height);
+  const { components, labels } = labelComponents({ ...size, pixels: open }, Connectivity.EDGES);
   const regions: SegmentedRegion[] = [];
   for (const component of components) {
     if (component.area < REGION_MINIMUM_AREA) {

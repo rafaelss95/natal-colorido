@@ -3,8 +3,10 @@ import { Drawing } from '#drawing/kit/drawing';
 import { ellipse, fixed } from '#drawing/kit/path';
 import { svgPath } from '#drawing/kit/path-text';
 import { cheek, cuteEye } from '#drawing/parts/face';
+import { snowfield } from '#drawing/parts/landscape';
 import { teddy } from '#drawing/parts/pets';
-import { snowflake, sparkleStar } from '#drawing/parts/sky';
+import { backdrop } from '#drawing/parts/room';
+import { flurry, twinkles } from '#drawing/parts/sky';
 
 enum AuroraColor {
   BLUE = '#a6c8ff',
@@ -40,13 +42,11 @@ const snowflakes = [
 export function drawIgloo(): Drawing {
   const drawing = new Drawing(720, 900);
   drawAuroraSky(drawing);
-  drawing.shape('M-10 520C150 480 320 500 460 520C580 490 660 490 730 500L730 910L-10 910Z', {
-    colorWidth: 5,
-    fill: Color.WHITE,
-    lineWidth: 4.5,
-    shades: [{ fill: Color.SNOW_SHADE, path: 'M-10 720L730 720L730 910L-10 910Z' }],
-    stroke: Color.SNOW_EDGE,
-  });
+  snowfield(
+    drawing,
+    'M-10 520C150 480 320 500 460 520C580 490 660 490 730 500L730 910L-10 910Z',
+    'M-10 720L730 720L730 910L-10 910Z',
+  );
   drawIglooDome(drawing);
   teddy(drawing, {
     baseY: 800,
@@ -54,7 +54,6 @@ export function drawIgloo(): Drawing {
     fur: Color.WHITE,
     furShade: Color.SNOW_SHADE,
     muzzle: Color.WHITE,
-    scarf: Color.RED,
     size: 0.62,
   });
   drawPenguin(drawing, {
@@ -79,19 +78,12 @@ export function drawIgloo(): Drawing {
     });
     cuteEye(drawing, { centerX: -24, centerY: -4, radiusX: 5, radiusY: 7 });
   });
-  for (const [centerX, centerY] of snowflakes) {
-    snowflake(drawing, { centerX, centerY, size: 12, strokeWidth: 4 });
-  }
+  flurry(drawing, snowflakes, 12);
   return drawing;
 }
 
 function drawAuroraSky(drawing: Drawing): void {
-  drawing.shape('M-10 -10L730 -10L730 520L-10 520Z', {
-    fill: Color.NIGHT,
-    lineFill: Color.WHITE,
-    lineStroke: null,
-    stroke: null,
-  });
+  backdrop(drawing, 520, Color.NIGHT);
   for (const [index, { fill, shade }] of auroraBands.entries()) {
     const bandY = 120 + index * 70;
     drawing.shape(
@@ -109,9 +101,7 @@ function drawAuroraSky(drawing: Drawing): void {
       },
     );
   }
-  for (const [centerX, centerY] of sparkles) {
-    sparkleStar(drawing, { centerX, centerY, size: 12 });
-  }
+  twinkles(drawing, sparkles, 12);
 }
 
 function drawIglooDome(drawing: Drawing): void {

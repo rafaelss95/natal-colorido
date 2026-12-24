@@ -7,6 +7,7 @@ import { character } from '#drawing/parts/character';
 import { candle, stringLights, wreath } from '#drawing/parts/decorations';
 import { holly } from '#drawing/parts/holly';
 import { pine } from '#drawing/parts/landscape';
+import { backdrop, floor } from '#drawing/parts/room';
 import { rectangle, rightShade } from '#drawing/parts/shapes';
 import { SpriteName } from '#drawing/sprites/sprite';
 
@@ -42,12 +43,7 @@ const lightPoints = [
 
 export function drawFrontDoor(sprites: SpriteSource): Drawing {
   const drawing = new Drawing(720, 900);
-  drawing.shape('M-10 -10L730 -10L730 760L-10 760Z', {
-    fill: PorchColor.WALL,
-    lineFill: Color.WHITE,
-    lineStroke: null,
-    stroke: null,
-  });
+  backdrop(drawing, 760, PorchColor.WALL);
   for (let row = 0; row * 50 + 20 < 760; row += 1) {
     const rowY = 20 + row * 50;
     drawing.line(svgPath`M-10 ${rowY}L730 ${rowY}`, {
@@ -79,9 +75,11 @@ export function drawFrontDoor(sprites: SpriteSource): Drawing {
 }
 
 function drawPorch(drawing: Drawing): void {
-  drawing.shape('M-10 760L730 760L730 910L-10 910Z', {
+  floor(drawing, {
     fill: PorchColor.STONE,
-    shades: [{ fill: PorchColor.STONE_SHADE, path: 'M-10 840L730 840L730 910L-10 910Z' }],
+    shade: PorchColor.STONE_SHADE,
+    shadeTop: 840,
+    top: 760,
   });
   drawing.shape(rectangle(doormat, 0.2), {
     fill: Color.GREEN,

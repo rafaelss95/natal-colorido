@@ -1,4 +1,4 @@
-import type { Drawing } from '#drawing/kit/drawing';
+import type { Drawing, GroupPlacement } from '#drawing/kit/drawing';
 import { Color } from '#drawing/kit/color';
 import { circle, ellipse, lens } from '#drawing/kit/path';
 import { svgPath } from '#drawing/kit/path-text';
@@ -21,12 +21,11 @@ const owlChestMarks = [
 ] as const;
 
 export function bird(drawing: Drawing, options: BirdOptions): void {
-  const fill = options.fill ?? Color.RED;
-  const shade = options.shade ?? Color.RED_SHADE;
+  const { fill, shade } = options;
   const placement = {
     isFlipped: options.isFlipped ?? false,
     left: options.centerX,
-    scale: options.size ?? 1,
+    scale: options.size,
     top: options.centerY,
   };
   drawing.group(placement, () => {
@@ -40,7 +39,7 @@ export function bird(drawing: Drawing, options: BirdOptions): void {
     });
     drawing.shape('M-30 -6C-10 -26 20 -14 22 12C0 20 -20 14 -30 -6Z', {
       colorWidth: 5,
-      fill: fill === shade ? fill : shade,
+      fill: shade,
       lineWidth: 4.5,
     });
     drawing.shape('M38 -12L62 -4L38 4Z', { colorWidth: 4.5, fill: Color.ORANGE, lineWidth: 4 });
@@ -91,22 +90,20 @@ export function bunny(drawing: Drawing, options: CreatureOptions): void {
   });
 }
 
-export function fox(drawing: Drawing, options: FoxOptions): void {
-  const scarf = options.scarf ?? Color.GREEN;
-  const scarfShade = options.scarfShade ?? Color.GREEN_SHADE;
+export function fox(drawing: Drawing, options: CreaturePlacement): void {
   drawing.group(groupPlacement(options), () => {
     foxBody(drawing);
     foxHead(drawing);
     drawing.shape('M-70 -176C-40 -158 40 -158 70 -176L74 -152C40 -134 -40 -134 -74 -152Z', {
       colorWidth: 6,
-      fill: scarf,
+      fill: Color.GREEN,
       lineWidth: 5,
     });
     drawing.shape('M-30 -150L-50 -84L-24 -78L-10 -150Z', {
       colorWidth: 6,
-      fill: scarf,
+      fill: Color.GREEN,
       lineWidth: 5,
-      shades: [{ fill: scarfShade, path: 'M-60 -150L-30 -150L-30 -70L-60 -70Z' }],
+      shades: [{ fill: Color.GREEN_SHADE, path: 'M-60 -150L-30 -150L-30 -70L-60 -70Z' }],
     });
   });
 }
@@ -128,9 +125,6 @@ export function owl(drawing: Drawing, options: OwlOptions): void {
     for (const [row, column] of owlChestMarks) {
       const markX = column * 20 + (row % 2 === 1 ? 10 : 0);
       const markY = -110 + row * 24;
-      if (Math.abs(markX) >= 34) {
-        continue;
-      }
       drawing.line(svgPath`M${markX - 8} ${markY}Q${markX} ${markY + 10} ${markX + 8} ${markY}`, {
         color: shade,
         colorWidth: 4,
@@ -192,18 +186,18 @@ function foxHead(drawing: Drawing): void {
     { colorWidth: 6, fill: Color.WHITE, lineWidth: 5 },
   );
   drawing.shape(ellipse(0, -212, 14, 10), { colorWidth: 4, fill: Color.DARK, lineWidth: 3.5 });
-  smile(drawing, { centerX: 0, centerY: -196, depth: 6, halfWidth: 10, strokeWidth: 4 });
+  smile(drawing, -196, 6);
   cuteEye(drawing, { centerX: -34, centerY: -262, radiusX: 9, radiusY: 12 });
   cuteEye(drawing, { centerX: 34, centerY: -262, radiusX: 9, radiusY: 12 });
   cheek(drawing, { centerX: -56, centerY: -222, radiusX: 11, radiusY: 7 });
   cheek(drawing, { centerX: 56, centerY: -222, radiusX: 11, radiusY: 7 });
 }
 
-function groupPlacement(options: CreaturePlacement): GroupPlacementOf {
+export function groupPlacement(options: CreaturePlacement): GroupPlacement {
   return {
     isFlipped: options.isFlipped ?? false,
     left: options.centerX,
-    scale: options.size ?? 1,
+    scale: options.size,
     top: options.baseY,
   };
 }
@@ -229,11 +223,11 @@ function owlFace(drawing: Drawing, shade: string): void {
 export type BirdOptions = {
   centerX: number;
   centerY: number;
-  fill?: string;
+  fill: string;
   hasCrest?: boolean;
   isFlipped?: boolean;
-  shade?: string;
-  size?: number;
+  shade: string;
+  size: number;
 };
 
 export type CreatureOptions = CreaturePlacement & CreatureStyle;
@@ -242,16 +236,10 @@ export type CreaturePlacement = {
   baseY: number;
   centerX: number;
   isFlipped?: boolean;
-  size?: number;
+  size: number;
 };
 
 type CreatureStyle = { fill?: string; shade?: string };
-
-export type FoxOptions = CreaturePlacement & FoxStyle;
-
-type FoxStyle = { scarf?: string; scarfShade?: string };
-
-type GroupPlacementOf = { isFlipped: boolean; left: number; scale: number; top: number };
 
 export type OwlOptions = CreatureOptions & OwlStyle;
 

@@ -6,15 +6,14 @@ import { bunny } from '#drawing/parts/animals';
 import { character } from '#drawing/parts/character';
 import { holly } from '#drawing/parts/holly';
 import { house, pine } from '#drawing/parts/landscape';
+import { backdrop } from '#drawing/parts/room';
 import { rectangle, rightShade } from '#drawing/parts/shapes';
-import { snowflake, sparkleStar } from '#drawing/parts/sky';
+import { flurry, twinkles } from '#drawing/parts/sky';
 import { SpriteName } from '#drawing/sprites/sprite';
 
 enum GlobeColor {
   GLASS = '#e8f4fc',
   GLASS_SHADE = '#d4ebf8',
-  PEACH = '#f6c9a6',
-  PEACH_SHADE = '#e7ad84',
   WALL = '#ece3f7',
 }
 
@@ -45,15 +44,8 @@ const plinth = { height: 40, left: 90, top: 840, width: 540 } as const;
 
 export function drawSnowGlobe(sprites: SpriteSource): Drawing {
   const drawing = new Drawing(720, 900);
-  drawing.shape('M-10 -10L730 -10L730 910L-10 910Z', {
-    fill: GlobeColor.WALL,
-    lineFill: Color.WHITE,
-    lineStroke: null,
-    stroke: null,
-  });
-  for (const [centerX, centerY] of sparkles) {
-    sparkleStar(drawing, { centerX, centerY, size: 16 });
-  }
+  backdrop(drawing, 910, GlobeColor.WALL);
+  twinkles(drawing, sparkles, 16);
   drawing.shape(GLOBE, {
     colorWidth: 8,
     fill: GlobeColor.GLASS,
@@ -68,8 +60,8 @@ export function drawSnowGlobe(sprites: SpriteSource): Drawing {
     baseY: 560,
     height: 140,
     left: 260,
-    wall: GlobeColor.PEACH,
-    wallShade: GlobeColor.PEACH_SHADE,
+    wall: Color.PEACH,
+    wallShade: Color.PEACH_SHADE,
     width: 200,
   });
   pine(drawing, { baseY: 580, centerX: 170, height: 200, width: 90 });
@@ -80,9 +72,7 @@ export function drawSnowGlobe(sprites: SpriteSource): Drawing {
     height: 145,
   });
   bunny(drawing, { baseY: 660, centerX: 220, size: 0.3 });
-  for (const [centerX, centerY] of flakes) {
-    snowflake(drawing, { centerX, centerY, size: 12, strokeWidth: 4 });
-  }
+  flurry(drawing, flakes, 12);
   drawGlobeBase(drawing);
   return drawing;
 }

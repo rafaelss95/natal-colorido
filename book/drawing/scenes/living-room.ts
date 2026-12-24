@@ -7,6 +7,7 @@ import { stringLights } from '#drawing/parts/decorations';
 import { GiftPattern, wrappedGift } from '#drawing/parts/gifts';
 import { palette } from '#drawing/parts/palette';
 import { kitten, puppy } from '#drawing/parts/pets';
+import { backdrop, floor } from '#drawing/parts/room';
 import { rectangle, rightShade } from '#drawing/parts/shapes';
 import { moon } from '#drawing/parts/sky';
 import { ball, windowNight } from '#drawing/parts/toys';
@@ -32,12 +33,7 @@ const lightPoints = [
 
 export function drawLivingRoom(): Drawing {
   const drawing = new Drawing(720, 900);
-  drawing.shape('M-10 -10L730 -10L730 660L-10 660Z', {
-    fill: LivingRoomColor.WALL,
-    lineFill: Color.WHITE,
-    lineStroke: null,
-    stroke: null,
-  });
+  backdrop(drawing, 660, LivingRoomColor.WALL);
   for (let starX = 30; starX < 720; starX += 60) {
     for (let starY = 30; starY < 660; starY += 60) {
       const offset = Math.floor(starY / 60) % 2 === 1 ? 30 : 0;
@@ -52,10 +48,7 @@ export function drawLivingRoom(): Drawing {
 }
 
 function drawFloor(drawing: Drawing): void {
-  drawing.shape('M-10 660L730 660L730 910L-10 910Z', {
-    fill: Color.WOOD,
-    shades: [{ fill: Color.WOOD_SHADE, path: 'M-10 780L730 780L730 910L-10 910Z' }],
-  });
+  floor(drawing, { fill: Color.WOOD, shade: Color.WOOD_SHADE, shadeTop: 780, top: 660 });
   for (let boardX = -20; boardX < 730; boardX += 70) {
     drawing.line(svgPath`M${boardX} 660L${boardX - 40} 910`, {
       color: Color.WOOD_SHADE,
@@ -79,7 +72,7 @@ function drawFloor(drawing: Drawing): void {
   for (const { paletteIndex, ...present } of presents) {
     wrappedGift(drawing, { ...present, ...itemAt(palette, paletteIndex), seed: paletteIndex });
   }
-  puppy(drawing, { baseY: 880, centerX: 470, hasHat: true, size: 0.5 });
+  puppy(drawing, { baseY: 880, centerX: 470, size: 0.5 });
   ball(drawing, {
     centerX: 120,
     centerY: 850,
@@ -87,13 +80,7 @@ function drawFloor(drawing: Drawing): void {
     radius: 36,
     shade: Color.BLUE_SHADE,
   });
-  kitten(drawing, {
-    baseY: 640,
-    centerX: 640,
-    fill: Color.ORANGE,
-    shade: Color.ORANGE_SHADE,
-    size: 0.34,
-  });
+  kitten(drawing, { baseY: 640, centerX: 640, size: 0.34 });
 }
 
 function drawArmchair(drawing: Drawing, left: number, baseY: number, width: number): void {

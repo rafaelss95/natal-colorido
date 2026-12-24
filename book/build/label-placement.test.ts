@@ -1,6 +1,6 @@
 import { assert, expect, test } from 'vitest';
-import { labelComponents } from '#build/connected-components';
 import { placeLabel } from '#build/label-placement';
+import { Connectivity, labelComponents } from '#drawing/sprites/components';
 import { maskFromRows } from '#drawing/sprites/mask-fixture';
 
 const EDGE_REGION_HEIGHT_IN_PIXELS = 21;
@@ -13,7 +13,7 @@ const THIN_SQUARE_SIDE_LENGTH = 9;
 
 function placedLabel(rows: ReadonlyArray<string>): ReturnType<typeof placeLabel> {
   const mask = maskFromRows(rows);
-  const { components, labels } = labelComponents(mask.pixels, mask.width, mask.height);
+  const { components, labels } = labelComponents(mask, Connectivity.EDGES);
   const [component] = components;
   assert.isDefined(component);
   return placeLabel(labels, mask, component);
@@ -32,7 +32,6 @@ function squareRows(sideLength: number): ReadonlyArray<string> {
 test('puts the label at the deepest point of the region with a size from its depth', () => {
   expect(placedLabel(squareRows(MEDIUM_SQUARE_SIDE_LENGTH))).toEqual({
     column: 11,
-    isSizeClamped: false,
     row: 11,
     size: 11.6,
   });
@@ -41,13 +40,11 @@ test('puts the label at the deepest point of the region with a size from its dep
 test('clamps the label size between ten and thirty pixels', () => {
   expect(placedLabel(squareRows(SMALL_SQUARE_SIDE_LENGTH))).toEqual({
     column: 7,
-    isSizeClamped: true,
     row: 7,
     size: 10,
   });
   expect(placedLabel(squareRows(LARGE_SQUARE_SIDE_LENGTH))).toEqual({
     column: 31,
-    isSizeClamped: true,
     row: 31,
     size: 30,
   });

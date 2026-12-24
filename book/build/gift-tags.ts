@@ -77,7 +77,7 @@ function tagHtml(art: string): string {
   const center = String(TAG_WIDTH_IN_PIXELS * HALF_RATIO);
   const row = String(TAG_HOLE_ROW_IN_PIXELS);
   const viewBox = `0 0 ${String(TAG_WIDTH_IN_PIXELS)} ${String(TAG_HEIGHT_IN_PIXELS)}`;
-  const shape = `<svg class="tag-shape" viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg"><path class="tag-cut" d="${tagOutlinePath(TAG_CUT_OFFSET_IN_PIXELS)}"/><path class="tag-frame" d="${tagOutlinePath(TAG_FRAME_OFFSET_IN_PIXELS)}"/><circle class="tag-ring" cx="${center}" cy="${row}" r="${String(TAG_RING_RADIUS_IN_PIXELS)}"/><circle class="tag-hole" cx="${center}" cy="${row}" r="${String(TAG_HOLE_RADIUS_IN_PIXELS)}"/></svg>`;
+  const shape = `<svg class="fill-parent" viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg"><path class="tag-cut" d="${tagOutlinePath(TAG_CUT_OFFSET_IN_PIXELS)}"/><path class="tag-frame" d="${tagOutlinePath(TAG_FRAME_OFFSET_IN_PIXELS)}"/><circle class="tag-ring" cx="${center}" cy="${row}" r="${String(TAG_RING_RADIUS_IN_PIXELS)}"/><circle class="tag-hole" cx="${center}" cy="${row}" r="${String(TAG_HOLE_RADIUS_IN_PIXELS)}"/></svg>`;
   const crispimMailTagTitleHtml = escapeHtml(bookCopy.text.crispimMailTagTitle);
   return `<div class="gift-tag">${shape}<div class="tag-content"><div class="tag-art">${art}</div><p class="tag-title">${crispimMailTagTitleHtml}</p>${nameLinesHtml()}</div></div>`;
 }

@@ -1,17 +1,11 @@
 :root {
   --cut-line: #a59d92;
+  --line-spacing: 12mm;
 }
 
 .age-blank {
   border-bottom: 0.3mm solid var(--writing-color);
   width: 22mm;
-}
-
-.card-backdrop {
-  height: 100%;
-  inset: 0;
-  position: absolute;
-  width: 100%;
 }
 
 .card-bottom {
@@ -86,10 +80,6 @@
   height: 58mm;
 }
 
-.card-star {
-  fill: var(--gold);
-}
-
 .card-title {
   color: var(--cranberry);
   font-family: Fraunces, serif;
@@ -149,7 +139,6 @@
 
 .certificate-date-line {
   border-bottom: 0.3mm solid var(--writing-color);
-  display: block;
   height: 10mm;
   width: 44mm;
 }
@@ -173,7 +162,6 @@
 
 .certificate-name {
   border-bottom: 0.4mm solid var(--writing-color);
-  display: block;
   height: 14mm;
   width: 130mm;
 }
@@ -302,7 +290,6 @@
   --name-size: 10pt;
   height: 80mm;
   position: relative;
-  width: 58mm;
 }
 
 .greeting-art {
@@ -311,7 +298,9 @@
   width: 100%;
 }
 
-.greeting-art img {
+.greeting-art img,
+.letter-art img,
+.tag-art > img {
   display: block;
   height: 100%;
   object-fit: contain;
@@ -324,7 +313,6 @@
   border: 0.3mm dashed var(--cut-line);
   height: 126mm;
   padding: 4mm;
-  width: 90mm;
 }
 
 .greeting-frame {
@@ -371,7 +359,6 @@
 }
 
 .kit-cast {
-  align-items: flex-end;
   display: flex;
   gap: 1.5mm;
   height: 32mm;
@@ -416,9 +403,7 @@
 }
 
 .letter {
-  --line-spacing: 12mm;
   --prompt-color: var(--ink);
-  --prompt-size: 15pt;
   --writing-color: var(--ink);
   align-self: stretch;
   border: 0.5mm solid var(--ink);
@@ -432,13 +417,6 @@
 
 .letter-art {
   height: 68mm;
-}
-
-.letter-art img {
-  display: block;
-  height: 100%;
-  object-fit: contain;
-  width: 100%;
 }
 
 .letter-greeting {
@@ -500,17 +478,6 @@
   width: 100%;
 }
 
-.piece-backdrop {
-  height: 100%;
-  inset: 0;
-  position: absolute;
-  width: 100%;
-}
-
-.piece-star {
-  fill: var(--gold);
-}
-
 .prompt {
   display: flex;
   flex-direction: column;
@@ -526,16 +493,14 @@
 .prompt-label {
   color: var(--prompt-color);
   font-family: Fraunces, serif;
-  font-size: var(--prompt-size);
+  font-size: 15pt;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
 }
 
 .reply {
-  --line-spacing: 12mm;
   --prompt-color: var(--pine);
-  --prompt-size: 15pt;
   --signature-align: flex-start;
   --writing-color: var(--cocoa);
   background: var(--peach);
@@ -623,7 +588,6 @@
   align-items: center;
   display: flex;
   gap: 6mm;
-  justify-content: space-between;
 }
 
 .seal-arc {
@@ -639,10 +603,6 @@
   stroke: var(--cream);
   stroke-dasharray: 5 4;
   stroke-width: 2.5;
-}
-
-.seal-star {
-  fill: var(--gold);
 }
 
 .seal-text {
@@ -692,13 +652,6 @@
   width: 100%;
 }
 
-.tag-art > img {
-  display: block;
-  height: 100%;
-  object-fit: contain;
-  width: 100%;
-}
-
 .tag-content {
   align-items: center;
   display: flex;
@@ -741,13 +694,6 @@
   stroke-width: 6;
 }
 
-.tag-shape {
-  height: 100%;
-  inset: 0;
-  position: absolute;
-  width: 100%;
-}
-
 .tag-title {
   color: var(--cranberry);
   font-family: Fraunces, serif;
@@ -763,6 +709,5 @@
 
 .writing-line {
   border-bottom: 0.3mm solid var(--writing-color);
-  display: block;
   height: var(--line-spacing);
 }

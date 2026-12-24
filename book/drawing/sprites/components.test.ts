@@ -24,3 +24,10 @@ test('labelComponents joins diagonal neighbors only when corners count', () => {
     JOINED_DIAGONAL_COUNT,
   );
 });
+
+test('labelComponents reports the area and the bounds of each component', () => {
+  const { components } = labelComponents(maskFromRows(['0110', '1100']), Connectivity.EDGES);
+  expect(components).toEqual([
+    { area: 4, bottomRow: 1, label: 1, leftColumn: 0, rightColumn: 2, topRow: 0 },
+  ]);
+});

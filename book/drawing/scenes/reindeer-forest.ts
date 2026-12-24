@@ -8,7 +8,7 @@ import { character } from '#drawing/parts/character';
 import { GiftPattern, wrappedGift } from '#drawing/parts/gifts';
 import { ground, lampPost, pine } from '#drawing/parts/landscape';
 import { rectangle } from '#drawing/parts/shapes';
-import { moon, skySprinkle, snowflake } from '#drawing/parts/sky';
+import { flurry, moon, skySprinkle } from '#drawing/parts/sky';
 import { SpriteName } from '#drawing/sprites/sprite';
 
 const pines = [
@@ -82,9 +82,7 @@ export function drawReindeerForest(sprites: SpriteSource): Drawing {
       width: 68,
     });
   }
-  for (const [centerX, centerY] of snowflakes) {
-    snowflake(drawing, { centerX, centerY, size: 11, strokeWidth: 4 });
-  }
+  flurry(drawing, snowflakes, 11);
   return drawing;
 }
 

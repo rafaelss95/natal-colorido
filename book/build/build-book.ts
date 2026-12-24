@@ -33,8 +33,8 @@ const SAMPLES_FOLDER = join(OUTPUT_FOLDER, 'site', 'samples');
 const siteFolders = [GAME_FOLDER, PAGES_FOLDER, SAMPLES_FOLDER] as const;
 const segmentationFrame = { height: 900, width: 720 } as const;
 
-async function analyzeDrawings(assets: BookAssets): Promise<ReadonlyMap<string, DrawingAnalysis>> {
-  const analyses = new Map<string, DrawingAnalysis>();
+async function analyzeDrawings(assets: BookAssets): Promise<ReadonlyArray<DrawingAnalysis>> {
+  const analyses: DrawingAnalysis[] = [];
   for (const { id } of gameDrawings) {
     await writeThumbnails(ART_FOLDER, id, assets.thumbnailFolder);
     const line = grayscale(
@@ -46,7 +46,7 @@ async function analyzeDrawings(assets: BookAssets): Promise<ReadonlyMap<string, 
       creamBackground,
     );
     const analysis = analyzeDrawing(line, color);
-    analyses.set(id, analysis);
+    analyses.push(analysis);
     await writeGameFiles({
       analysis,
       artFolder: ART_FOLDER,
@@ -66,24 +66,19 @@ async function buildBook(): Promise<void> {
     solvedFolder: join(workFolder, 'solved'),
     thumbnailFolder: join(workFolder, 'thumbnails'),
   };
-  const folders = [GAME_FOLDER, PAGES_FOLDER, SAMPLES_FOLDER, assets.solvedFolder];
   for (const folder of siteFolders) {
     rmSync(folder, { force: true, recursive: true });
   }
-  for (const folder of [folders, [assets.thumbnailFolder]].flat()) {
+  for (const folder of [...siteFolders, assets.solvedFolder, assets.thumbnailFolder]) {
     mkdirSync(folder, { recursive: true });
   }
   try {
     const analyses = await analyzeDrawings(assets);
     logStep('game files', startedAt);
-    await printBooks(assets, [...analyses.values()], workFolder);
+    await printBooks(assets, analyses);
     logStep('books', startedAt);
     await writeSiteImages(ART_FOLDER, PAGES_FOLDER, SAMPLES_FOLDER);
-    await writeBookPageImages(
-      bookPages(assets, [...analyses.values()]),
-      SAMPLES_FOLDER,
-      workFolder,
-    );
+    await writeBookPageImages(bookPages(assets, analyses), SAMPLES_FOLDER, workFolder);
     logStep('site images', startedAt);
     installSiteFiles();
     saveDeliveredDigests(REPOSITORY_FOLDER, DeliveredProduct.BOOK);
@@ -140,23 +135,14 @@ function logStep(step: string, startedAt: number): void {
 async function printBooks(
   assets: BookAssets,
   analyses: ReadonlyArray<DrawingAnalysis>,
-  workFolder: string,
 ): Promise<void> {
-  await printDocuments(
-    [
-      {
-        html: bookDocument(assets),
-        name: 'natal-colorido',
-        pdfPath: join(OUTPUT_FOLDER, 'natal-colorido.pdf'),
-      },
-      {
-        html: numberedBookDocument(assets, analyses),
-        name: 'pinte-por-numero',
-        pdfPath: join(OUTPUT_FOLDER, 'pinte-por-numero.pdf'),
-      },
-    ],
-    workFolder,
-  );
+  await printDocuments([
+    { html: bookDocument(assets), pdfPath: join(OUTPUT_FOLDER, 'natal-colorido.pdf') },
+    {
+      html: numberedBookDocument(assets, analyses),
+      pdfPath: join(OUTPUT_FOLDER, 'pinte-por-numero.pdf'),
+    },
+  ]);
 }
 
 await buildBook();

@@ -3,7 +3,6 @@ import {
   cutFrameHtml,
   kitPageHtml,
   nameLinesHtml,
-  pageGroups,
   promptHtml,
   signatureHtml,
   WRITING_BLANK_HTML,
@@ -14,8 +13,6 @@ import { bookCopy } from '#source/copy';
 const EXTRA_LINE_COUNT = 2;
 const NAME_LINE_COUNT = 2;
 const PAGE_NUMBER = 3;
-const PAGE_ITEM_COUNT = 2;
-const items = ['crispim', 'rubi', 'algodao', 'mel', 'tico'] as const;
 
 test('puts the content above a footer with the brand, the title, and the page number', () => {
   const html = kitPageHtml({ content: '<div>tags</div>', title: 'Tags & cards' }, PAGE_NUMBER);
@@ -33,15 +30,6 @@ test('leaves one blank line for who gets the gift and one for who gives it', () 
   expect(html.indexOf(escapeHtml(bookCopy.text.crispimMailTo))).toBeLessThan(
     html.indexOf(escapeHtml(bookCopy.text.crispimMailFrom)),
   );
-});
-
-test('splits items into pages and keeps the last page short', () => {
-  expect(pageGroups(items, PAGE_ITEM_COUNT)).toEqual([
-    ['crispim', 'rubi'],
-    ['algodao', 'mel'],
-    ['tico'],
-  ]);
-  expect(pageGroups([], PAGE_ITEM_COUNT)).toEqual([]);
 });
 
 test('follows a prompt with a blank on its line and with extra lines to write on', () => {

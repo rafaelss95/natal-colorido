@@ -1,8 +1,9 @@
 import type { Drawing } from '#drawing/kit/drawing';
 import { Color } from '#drawing/kit/color';
-import { circle, fixed, roundedPolygon, star } from '#drawing/kit/path';
+import { circle, fixed, star } from '#drawing/kit/path';
 import { svgPath } from '#drawing/kit/path-text';
 import { PythonRandom } from '#drawing/kit/python-random';
+import { cornerBox } from '#drawing/parts/shapes';
 
 export enum GiftPattern {
   DOTS = 'dots',
@@ -16,15 +17,7 @@ export function gift(drawing: Drawing, options: GiftOptions): void {
   const ribbonShade = options.ribbonShade ?? Color.GOLD_SHADE;
   const lid = height * 0.24;
   drawing.shape(
-    roundedPolygon(
-      [
-        [left, top + lid],
-        [left + width, top + lid],
-        [left + width, top + height],
-        [left, top + height],
-      ],
-      0.05,
-    ),
+    cornerBox({ bottom: top + height, left, right: left + width, top: top + lid }, 0.05),
     {
       fill,
       shades: [
@@ -37,9 +30,6 @@ export function gift(drawing: Drawing, options: GiftOptions): void {
   );
   giftRibbon(drawing, options);
   giftLid(drawing, options);
-  if (options.hasBow === false) {
-    return;
-  }
   giftBow(drawing, { left: left + width / 2, ribbon, ribbonShade, top, width });
 }
 
@@ -47,7 +37,7 @@ export function wrappedGift(drawing: Drawing, options: WrappedGiftOptions): void
   const { height, left, top, width } = options;
   gift(drawing, options);
   const lid = height * 0.24;
-  const generator = new PythonRandom(options.seed ?? 0);
+  const generator = new PythonRandom(options.seed);
   const areas = [
     { from: left + 8, to: left + width / 2 - width * 0.08 - 8 },
     { from: left + width / 2 + width * 0.08 + 8, to: left + width - 8 },
@@ -59,11 +49,7 @@ export function wrappedGift(drawing: Drawing, options: WrappedGiftOptions): void
     for (let row = 0; row < 2; row += 1) {
       const patternX = generator.uniform(from, to);
       const patternY = top + lid + (height - lid) * (0.3 + row * 0.4);
-      giftMark(drawing, {
-        centerX: patternX,
-        centerY: patternY,
-        pattern: options.pattern ?? GiftPattern.DOTS,
-      });
+      giftMark(drawing, { centerX: patternX, centerY: patternY, pattern: options.pattern });
     }
   }
 }
@@ -99,15 +85,7 @@ function giftLid(drawing: Drawing, options: GiftOptions): void {
   const band = width * 0.16;
   const center = left + width / 2;
   drawing.shape(
-    roundedPolygon(
-      [
-        [left - 8, top],
-        [left + width + 8, top],
-        [left + width + 8, top + lid + 2],
-        [left - 8, top + lid + 2],
-      ],
-      0.12,
-    ),
+    cornerBox({ bottom: top + lid + 2, left: left - 8, right: left + width + 8, top }, 0.12),
     {
       fill,
       shades: [
@@ -119,13 +97,8 @@ function giftLid(drawing: Drawing, options: GiftOptions): void {
     },
   );
   drawing.shape(
-    roundedPolygon(
-      [
-        [center - band / 2, top],
-        [center + band / 2, top],
-        [center + band / 2, top + lid + 2],
-        [center - band / 2, top + lid + 2],
-      ],
+    cornerBox(
+      { bottom: top + lid + 2, left: center - band / 2, right: center + band / 2, top },
       0.02,
     ),
     { colorWidth: 5, fill: options.ribbon ?? Color.GOLD, lineWidth: 4.5 },
@@ -138,13 +111,8 @@ function giftRibbon(drawing: Drawing, options: GiftOptions): void {
   const band = width * 0.16;
   const center = left + width / 2;
   drawing.shape(
-    roundedPolygon(
-      [
-        [center - band / 2, top + lid],
-        [center + band / 2, top + lid],
-        [center + band / 2, top + height],
-        [center - band / 2, top + height],
-      ],
+    cornerBox(
+      { bottom: top + height, left: center - band / 2, right: center + band / 2, top: top + lid },
       0.02,
     ),
     {
@@ -184,7 +152,6 @@ type GiftMark = { centerX: number; centerY: number; pattern: GiftPattern };
 
 export type GiftOptions = {
   fill: string;
-  hasBow?: boolean;
   height: number;
   left: number;
   ribbon?: string;
@@ -194,6 +161,6 @@ export type GiftOptions = {
   width: number;
 };
 
-type GiftPatternOptions = { pattern?: GiftPattern; seed?: number };
+type GiftPatternOptions = { pattern: GiftPattern; seed: number };
 
 export type WrappedGiftOptions = GiftOptions & GiftPatternOptions;

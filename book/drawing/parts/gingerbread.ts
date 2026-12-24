@@ -9,7 +9,7 @@ const buttonColors = [Color.RED, Color.GREEN, Color.GOLD] as const;
 export function gingerbread(drawing: Drawing, options: GingerbreadOptions): void {
   const fill = options.fill ?? Color.BROWN;
   const shade = options.shade ?? Color.BROWN_SHADE;
-  drawing.group({ left: options.centerX, scale: options.size ?? 1, top: options.top }, () => {
+  drawing.group({ left: options.centerX, scale: options.size, top: options.top }, () => {
     drawing.shape(
       'M0 0C30 0 44 22 40 48C60 50 84 52 86 70C88 86 66 88 50 84C52 104 58 128 70 150C78 168 56 180 42 168C30 156 16 140 0 128C-16 140 -30 156 -42 168C-56 180 -78 168 -70 150C-58 128 -52 104 -50 84C-66 88 -88 86 -86 70C-84 52 -60 50 -40 48C-44 22 -30 0 0 0Z',
       { fill, shades: [{ fill: shade, path: 'M20 -10L100 -10L100 190L20 190Z' }] },
@@ -20,7 +20,7 @@ export function gingerbread(drawing: Drawing, options: GingerbreadOptions): void
     );
     cuteEye(drawing, { centerX: -12, centerY: 24, radiusX: 5, radiusY: 7 });
     cuteEye(drawing, { centerX: 12, centerY: 24, radiusX: 5, radiusY: 7 });
-    smile(drawing, { centerX: 0, centerY: 34, depth: 7, halfWidth: 10, strokeWidth: 4 });
+    smile(drawing, 34, 7);
     for (const buttonY of [66, 90, 112] as const) {
       drawing.shape(circle(0, buttonY, 7), {
         colorWidth: 3.5,
@@ -40,6 +40,6 @@ export type GingerbreadOptions = {
   centerX: number;
   fill?: string;
   shade?: string;
-  size?: number;
+  size: number;
   top: number;
 };

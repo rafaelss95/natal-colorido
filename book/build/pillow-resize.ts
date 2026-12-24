@@ -19,29 +19,16 @@ export function pillowLanczosResize(
 
 export function pillowThumbnailSize(
   { height, width }: RasterImage,
-  maximumWidth: number,
   maximumHeight: number,
 ): ThumbnailSize {
-  if (maximumWidth >= width && maximumHeight >= height) {
+  if (maximumHeight >= height) {
     return { height, width };
   }
   const aspect = width / height;
-  if (maximumWidth / maximumHeight >= aspect) {
-    const fittedWidth = closestInteger(maximumHeight * aspect, (candidate) =>
-      Math.abs(aspect - candidate / maximumHeight),
-    );
-    return { height: maximumHeight, width: fittedWidth };
-  }
-  const fittedHeight = closestInteger(maximumWidth / aspect, (candidate) =>
-    candidate === 0 ? 0 : Math.abs(aspect - maximumWidth / candidate),
-  );
-  return { height: fittedHeight, width: maximumWidth };
-}
-
-function closestInteger(value: number, error: (candidate: number) => number): number {
-  const lower = Math.floor(value);
-  const upper = Math.ceil(value);
-  return Math.max(error(upper) < error(lower) ? upper : lower, 1);
+  const error = (candidate: number): number => Math.abs(aspect - candidate / maximumHeight);
+  const lower = Math.floor(maximumHeight * aspect);
+  const upper = Math.ceil(maximumHeight * aspect);
+  return { height: maximumHeight, width: Math.max(error(upper) < error(lower) ? upper : lower, 1) };
 }
 
 function convolvedChannel(

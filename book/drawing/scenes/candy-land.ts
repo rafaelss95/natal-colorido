@@ -8,8 +8,6 @@ import { gingerbread } from '#drawing/parts/gingerbread';
 import { cloud, skySprinkle } from '#drawing/parts/sky';
 
 enum CandyColor {
-  COOKIE = '#e0a95e',
-  COOKIE_SHADE = '#c58a40',
   FROSTING = '#fde3ec',
   FROSTING_EDGE = '#f2b6c9',
   FROSTING_LIGHT = '#fff4f8',
@@ -113,13 +111,10 @@ function drawForeground(drawing: Drawing): void {
   for (const { centerX, centerY, radius } of stones) {
     drawing.shape(ellipse(centerX, centerY, radius, radius * 0.4), {
       colorWidth: 5,
-      fill: CandyColor.COOKIE,
+      fill: Color.COOKIE,
       lineWidth: 4.5,
       shades: [
-        {
-          fill: CandyColor.COOKIE_SHADE,
-          path: ellipse(centerX + 6, centerY + 4, radius, radius * 0.4),
-        },
+        { fill: Color.COOKIE_SHADE, path: ellipse(centerX + 6, centerY + 4, radius, radius * 0.4) },
       ],
     });
     for (const offset of [-radius * 0.4, 0, radius * 0.4]) {
@@ -133,7 +128,7 @@ function drawForeground(drawing: Drawing): void {
   gingerbread(drawing, { centerX: 230, size: 0.9, top: 620 });
   gingerbread(drawing, {
     centerX: 520,
-    fill: CandyColor.COOKIE_SHADE,
+    fill: Color.COOKIE_SHADE,
     shade: Color.BROWN,
     size: 0.7,
     top: 650,

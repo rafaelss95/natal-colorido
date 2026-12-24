@@ -24,10 +24,10 @@ const MANTISSA_SCALE = Number.MAX_SAFE_INTEGER + 1;
 
 export class PythonRandom {
   readonly #state = new Uint32Array(STATE_LENGTH);
-  #position = STATE_LENGTH + 1;
+  #position = STATE_LENGTH;
 
   constructor(seed: number) {
-    this.#seedFromArray([Math.abs(seed) >>> 0]);
+    this.#mixSeed(Math.abs(seed) >>> 0);
   }
 
   choice<T>(items: ReadonlyArray<T>): T {
@@ -77,22 +77,17 @@ export class PythonRandom {
     return word >>> 0;
   }
 
-  #seedFromArray(key: ReadonlyArray<number>): void {
+  #mixSeed(seed: number): void {
     this.#seedFromWord(ARRAY_SEED);
     let stateIndex = 1;
-    let keyIndex = 0;
-    for (let step = Math.max(STATE_LENGTH, key.length); step > 0; step -= 1) {
+    for (let step = STATE_LENGTH; step > 0; step -= 1) {
       const previous = this.#word(stateIndex - 1);
       const mixed = Math.imul(previous ^ (previous >>> SEED_SHIFT_IN_BITS), ARRAY_FIRST_MULTIPLIER);
-      this.#state[stateIndex] = (this.#word(stateIndex) ^ mixed) + (key[keyIndex] ?? 0) + keyIndex;
+      this.#state[stateIndex] = (this.#word(stateIndex) ^ mixed) + seed;
       stateIndex += 1;
-      keyIndex += 1;
       if (stateIndex >= STATE_LENGTH) {
         this.#state[0] = this.#word(STATE_LENGTH - 1);
         stateIndex = 1;
-      }
-      if (keyIndex >= key.length) {
-        keyIndex = 0;
       }
     }
     for (let step = STATE_LENGTH - 1; step > 0; step -= 1) {
@@ -109,7 +104,6 @@ export class PythonRandom {
       }
     }
     this.#state[0] = UPPER_BIT_MASK;
-    this.#position = STATE_LENGTH;
   }
 
   #seedFromWord(seed: number): void {

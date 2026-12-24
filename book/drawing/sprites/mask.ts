@@ -44,9 +44,6 @@ export function dilate(mask: Mask, kernel: Kernel): Mask {
   const rowsByReach = new Map<number, Uint8Array>();
   const pixels = new Uint8Array(mask.pixels.length);
   for (const [index, reach] of reaches.entries()) {
-    if (reach < 0) {
-      continue;
-    }
     const spread = rowsByReach.get(reach) ?? horizontalSpread(mask, reach);
     rowsByReach.set(reach, spread);
     const rowShift = index - radius;
@@ -64,15 +61,11 @@ export function ellipseKernel(size: number): Kernel {
   const cells = new Uint8Array(size * size);
   for (let row = 0; row < size; row += 1) {
     const offset = row - radius;
-    if (Math.abs(offset) > radius) {
-      continue;
-    }
     const reach = Math.round(
       radius * Math.sqrt((radius * radius - offset * offset) / (radius * radius)),
     );
-    const start = Math.max(radius - reach, 0);
-    const end = Math.min(radius + reach + 1, size);
-    cells.fill(1, row * size + start, row * size + end);
+    const center = row * size + radius;
+    cells.fill(1, center - reach, center + reach + 1);
   }
   return { cells, size };
 }

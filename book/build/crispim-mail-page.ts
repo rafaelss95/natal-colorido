@@ -25,17 +25,6 @@ export function nameLinesHtml(): string {
   return `<div class="name-lines">${lines.join('')}</div>`;
 }
 
-export function pageGroups<T>(
-  items: ReadonlyArray<T>,
-  pageSize: number,
-): ReadonlyArray<ReadonlyArray<T>> {
-  const groups: T[][] = [];
-  for (let start = 0; start < items.length; start += pageSize) {
-    groups.push(items.slice(start, start + pageSize));
-  }
-  return groups;
-}
-
 export function promptHtml(label: string, extraLineCount: number): string {
   return `<div class="prompt"><p class="prompt-first"><span class="prompt-label">${escapeHtml(label)}</span>${WRITING_BLANK_HTML}</p>${writingLinesHtml(extraLineCount)}</div>`;
 }

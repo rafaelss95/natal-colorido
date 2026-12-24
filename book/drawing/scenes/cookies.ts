@@ -12,13 +12,12 @@ import {
 } from '#drawing/kit/path';
 import { svgPath } from '#drawing/kit/path-text';
 import { Version } from '#drawing/kit/version';
+import { backdrop } from '#drawing/parts/room';
 import { cornerBox } from '#drawing/parts/shapes';
 import { sparkleStar } from '#drawing/parts/sky';
 
 enum KitchenColor {
   CHIP = '#5b3417',
-  COOKIE = '#e0a95e',
-  COOKIE_SHADE = '#c58a40',
   CRUMB = '#f0c070',
   INK = '#7a6a5a',
   NOTE = '#fff6d6',
@@ -71,12 +70,7 @@ const crumbs = [
 
 export function drawCookies(): Drawing {
   const drawing = new Drawing(720, 900);
-  drawing.shape('M-10 -10L730 -10L730 600L-10 600Z', {
-    fill: KitchenColor.WALL,
-    lineFill: Color.WHITE,
-    lineStroke: null,
-    stroke: null,
-  });
+  backdrop(drawing, 600, KitchenColor.WALL);
   drawWindow(drawing);
   drawTable(drawing);
   drawPlate(drawing);
@@ -107,9 +101,9 @@ export function drawCookies(): Drawing {
 function drawCookieRound(drawing: Drawing, { centerX, centerY, chips, radius }: RoundCookie): void {
   drawing.shape(circle(centerX, centerY, radius), {
     colorWidth: 5,
-    fill: KitchenColor.COOKIE,
+    fill: Color.COOKIE,
     lineWidth: 4.5,
-    shades: [{ fill: KitchenColor.COOKIE_SHADE, path: circle(centerX + 6, centerY + 6, radius) }],
+    shades: [{ fill: Color.COOKIE_SHADE, path: circle(centerX + 6, centerY + 6, radius) }],
   });
   for (const [offsetX, offsetY] of chips) {
     drawing.shape(ellipse(centerX + offsetX, centerY + offsetY, 6, 4.5), {
@@ -123,11 +117,9 @@ function drawCookieRound(drawing: Drawing, { centerX, centerY, chips, radius }: 
 function drawCookieStar(drawing: Drawing, centerX: number, centerY: number, size: number): void {
   drawing.shape(star(centerX, centerY, size, size * 0.5), {
     colorWidth: 5,
-    fill: KitchenColor.COOKIE,
+    fill: Color.COOKIE,
     lineWidth: 4.5,
-    shades: [
-      { fill: KitchenColor.COOKIE_SHADE, path: star(centerX + 5, centerY + 5, size, size * 0.5) },
-    ],
+    shades: [{ fill: Color.COOKIE_SHADE, path: star(centerX + 5, centerY + 5, size, size * 0.5) }],
   });
   drawing.line(star(centerX, centerY, size * 0.62, size * 0.3), {
     color: Color.WHITE,
@@ -148,11 +140,11 @@ function drawCookieTree(drawing: Drawing, centerX: number, centerY: number, size
     ),
     {
       colorWidth: 5,
-      fill: KitchenColor.COOKIE,
+      fill: Color.COOKIE,
       lineWidth: 4.5,
       shades: [
         {
-          fill: KitchenColor.COOKIE_SHADE,
+          fill: Color.COOKIE_SHADE,
           path: polygon([
             [centerX, centerY - size - 6],
             [centerX + size, centerY + size * 0.8],
@@ -232,18 +224,10 @@ function drawTable(drawing: Drawing): void {
     );
   }
   for (let lineX = 20; lineX < 730; lineX += 60) {
-    drawing.line(svgPath`M${lineX} 590L${lineX} 910`, {
-      colorWidth: 0.1,
-      lineWidth: 3,
-      only: Version.LINE,
-    });
+    drawing.line(svgPath`M${lineX} 590L${lineX} 910`, { lineWidth: 3, only: Version.LINE });
   }
   for (let lineY = 620; lineY < 910; lineY += 60) {
-    drawing.line(svgPath`M-10 ${lineY}L730 ${lineY}`, {
-      colorWidth: 0.1,
-      lineWidth: 3,
-      only: Version.LINE,
-    });
+    drawing.line(svgPath`M-10 ${lineY}L730 ${lineY}`, { lineWidth: 3, only: Version.LINE });
   }
   drawing.line('M-10 590L730 590', { colorWidth: 6, lineWidth: 5 });
 }
@@ -275,13 +259,7 @@ function drawWindow(drawing: Drawing): void {
     colorWidth: 14,
     lineWidth: 6,
   });
-  drawing.shape(window, {
-    colorWidth: 7,
-    fill: Color.NONE,
-    lineFill: Color.NONE,
-    lineWidth: 6,
-    stroke: Color.OUTLINE,
-  });
+  drawing.shape(window, { colorWidth: 7, fill: Color.NONE, lineFill: Color.NONE, lineWidth: 6 });
   drawing.shape(cornerBox({ bottom: 444, left: 120, right: 600, top: 410 }, 0.3), {
     fill: Color.WHITE,
     shades: [{ fill: Color.ICING_SHADE, path: 'M120 432L600 432L600 448L120 448Z' }],

@@ -5,9 +5,9 @@ import { circle, ellipse, fixed } from '#drawing/kit/path';
 import { svgPath } from '#drawing/kit/path-text';
 import { bird } from '#drawing/parts/animals';
 import { character } from '#drawing/parts/character';
-import { fence, pine } from '#drawing/parts/landscape';
+import { fence, pine, snowfield } from '#drawing/parts/landscape';
 import { rectangle, rightShade } from '#drawing/parts/shapes';
-import { cloud, skySprinkle, snowflake } from '#drawing/parts/sky';
+import { cloud, flurry, skySprinkle } from '#drawing/parts/sky';
 import { snowman } from '#drawing/parts/snowman';
 import { SpriteName } from '#drawing/sprites/sprite';
 
@@ -43,13 +43,11 @@ export function drawSnowmanFamily(sprites: SpriteSource): Drawing {
   skySprinkle(drawing, skyPoints, 7);
   cloud(drawing, { centerX: 170, centerY: 260, width: 150 });
   cloud(drawing, { centerX: 560, centerY: 150, width: 130 });
-  drawing.shape('M-10 520C120 470 260 480 380 520C480 490 600 470 730 500L730 910L-10 910Z', {
-    colorWidth: 5,
-    fill: Color.WHITE,
-    lineWidth: 4.5,
-    shades: [{ fill: Color.SNOW_SHADE, path: 'M-10 700L730 700L730 910L-10 910Z' }],
-    stroke: Color.SNOW_EDGE,
-  });
+  snowfield(
+    drawing,
+    'M-10 520C120 470 260 480 380 520C480 490 600 470 730 500L730 910L-10 910Z',
+    'M-10 700L730 700L730 910L-10 910Z',
+  );
   for (const tree of pines) {
     pine(drawing, tree);
   }
@@ -57,14 +55,7 @@ export function drawSnowmanFamily(sprites: SpriteSource): Drawing {
   drawBirdhouse(drawing, 600, 640, 120);
   bird(drawing, { centerX: 568, centerY: 470, fill: Color.RED, shade: Color.RED_SHADE, size: 0.5 });
   character(drawing, sprites(SpriteName.ALGODAO_BIRD), { baseY: 820, centerX: 250, height: 480 });
-  snowman(drawing, {
-    baseY: 830,
-    centerX: 470,
-    isWaving: false,
-    scarf: Color.RED,
-    scarfShade: Color.RED_SHADE,
-    size: 0.62,
-  });
+  snowman(drawing, { baseY: 830, centerX: 470, size: 0.62 });
   drawSled(drawing, 540, 870, 130);
   for (const { centerX, centerY, radius } of drifts) {
     drawing.shape(ellipse(centerX, centerY, radius, radius * 0.55), {
@@ -76,9 +67,7 @@ export function drawSnowmanFamily(sprites: SpriteSource): Drawing {
       ],
     });
   }
-  for (const [centerX, centerY] of snowflakes) {
-    snowflake(drawing, { centerX, centerY, size: 12, strokeWidth: 4 });
-  }
+  flurry(drawing, snowflakes, 12);
   return drawing;
 }
 

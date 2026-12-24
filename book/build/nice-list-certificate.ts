@@ -76,5 +76,5 @@ function sealSvg(): string {
     SEAL_STAR_INNER_RADIUS_IN_PIXELS,
   );
   const crispimMailCertificateSealHtml = escapeHtml(bookCopy.text.crispimMailCertificateSeal);
-  return `<svg class="certificate-seal" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path class="seal-edge" d="${sealOutlinePath()}"/><circle class="seal-ring" cx="100" cy="100" r="77"/><path class="seal-arc" d="M47 100 A53 53 0 0 1 153 100" id="seal-arc"/><text class="seal-text"><textPath href="#seal-arc" startOffset="50%" text-anchor="middle">${crispimMailCertificateSealHtml}</textPath></text><path class="seal-star" d="${star}"/></svg>`;
+  return `<svg class="certificate-seal" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path class="seal-edge" d="${sealOutlinePath()}"/><circle class="seal-ring" cx="100" cy="100" r="77"/><path class="seal-arc" d="M47 100 A53 53 0 0 1 153 100" id="seal-arc"/><text class="seal-text"><textPath href="#seal-arc" startOffset="50%" text-anchor="middle">${crispimMailCertificateSealHtml}</textPath></text><path class="star" d="${star}"/></svg>`;
 }

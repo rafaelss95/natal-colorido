@@ -7,6 +7,7 @@ import { gift } from '#drawing/parts/gifts';
 import { holly } from '#drawing/parts/holly';
 import { OrnamentPattern, ornament } from '#drawing/parts/ornament';
 import { teddy } from '#drawing/parts/pets';
+import { backdrop } from '#drawing/parts/room';
 import { rectangle, rightShade } from '#drawing/parts/shapes';
 import { snowflake } from '#drawing/parts/sky';
 import { toyTruck } from '#drawing/parts/toy-truck';
@@ -21,12 +22,7 @@ const cuff = { height: 90, left: 180, top: 290, width: 360 } as const;
 
 export function drawBigStocking(): Drawing {
   const drawing = new Drawing(720, 900);
-  drawing.shape('M-10 -10L730 -10L730 910L-10 910Z', {
-    fill: StockingColor.WALL,
-    lineFill: Color.WHITE,
-    lineStroke: null,
-    stroke: null,
-  });
+  backdrop(drawing, 910, StockingColor.WALL);
   for (let dotY = 40; dotY < 900; dotY += 80) {
     for (let dotX = 40; dotX < 720; dotX += 80) {
       const offset = Math.floor(dotY / 80) % 2 === 1 ? 40 : 0;
@@ -99,10 +95,7 @@ function drawSock(drawing: Drawing): void {
   });
   for (let puffX = 200; puffX < 540; puffX += 40) {
     drawing.shape(circle(puffX, 334, 10), {
-      colorWidth: 0.1,
       fill: Color.GRAY_SHADE,
-      lineFill: Color.WHITE,
-      lineWidth: 0.1,
       only: Version.COLOR,
       stroke: null,
     });

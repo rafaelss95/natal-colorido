@@ -196,24 +196,19 @@ export function closingSheet(assets: BookAssets): string {
 }
 
 export function coverStarsSvg(stars: ReadonlyArray<CoverStar>): string {
-  return `<svg class="cover-stars" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg">${starShapesSvg(stars, 'cover-star')}<ellipse class="cover-hill" cx="105" cy="330" rx="190" ry="90"/></svg>`;
+  return `<svg class="fill-parent" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg">${starShapesSvg(stars)}<ellipse class="cover-hill" cx="105" cy="330" rx="190" ry="90"/></svg>`;
 }
 
 export function indexSheets(assets: BookAssets): string {
-  const sheets: string[] = [];
-  for (let start = 0; start < gameDrawings.length; start += INDEX_PAGE_DRAWING_COUNT) {
-    const cells = gameDrawings
-      .slice(start, start + INDEX_PAGE_DRAWING_COUNT)
-      .map(
-        ({ id, level, title }, offset) =>
-          `<div class="thumb"><img alt="" src="${thumbnailUrl(assets, id)}"><p><span class="drawing-number">${String(start + offset + 1)}</span>${escapeHtml(title)} ${levelStarsHtml(level, 'level-stars')}</p></div>`,
-      );
+  const cells = gameDrawings.map(
+    ({ id, level, title }, index) =>
+      `<div class="thumb"><img alt="" src="${thumbnailUrl(assets, id)}"><p><span class="drawing-number">${String(index + 1)}</span>${escapeHtml(title)} ${levelStarsHtml(level, 'level-stars')}</p></div>`,
+  );
+  const sheets = pageGroups(cells, INDEX_PAGE_DRAWING_COUNT).map((page, index) => {
     const heading =
-      start === 0 ? bookCopy.text.bookIndexTitle : bookCopy.text.bookIndexContinuedTitle;
-    sheets.push(
-      `<section class="sheet text-sheet"><h2 class="page-heading">${escapeHtml(heading)}</h2><div class="thumb-grid">${cells.join('')}</div></section>`,
-    );
-  }
+      index === 0 ? bookCopy.text.bookIndexTitle : bookCopy.text.bookIndexContinuedTitle;
+    return `<section class="sheet text-sheet"><h2 class="page-heading">${escapeHtml(heading)}</h2><div class="thumb-grid">${page.join('')}</div></section>`;
+  });
   return sheets.join('');
 }
 
@@ -224,17 +219,28 @@ export function ownerSheet(assets: BookAssets): string {
   );
 }
 
-export function starShapesSvg(stars: ReadonlyArray<CoverStar>, className: string): string {
+export function pageGroups<T>(
+  items: ReadonlyArray<T>,
+  pageSize: number,
+): ReadonlyArray<ReadonlyArray<T>> {
+  const groups: T[][] = [];
+  for (let start = 0; start < items.length; start += pageSize) {
+    groups.push(items.slice(start, start + pageSize));
+  }
+  return groups;
+}
+
+export function starShapesSvg(stars: ReadonlyArray<CoverStar>): string {
   return stars
     .map(
       ({ column, radius, row }) =>
-        `<path class="${className}" d="${starPath(column, row, radius, radius * COVER_STAR_INNER_RATIO)}"/>`,
+        `<path class="star" d="${starPath(column, row, radius, radius * COVER_STAR_INNER_RATIO)}"/>`,
     )
     .join('');
 }
 
 function bonusSheet(artSource: string, texts: ReadonlyArray<string>): string {
-  return `<section class="sheet"><img alt="" class="full-art" src="${artSource}"><svg class="overlay" viewBox="${BONUS_VIEW_BOX}" xmlns="http://www.w3.org/2000/svg">${texts.join('')}</svg></section>`;
+  return `<section class="sheet"><img alt="" class="fill-parent" src="${artSource}"><svg class="fill-parent" viewBox="${BONUS_VIEW_BOX}" xmlns="http://www.w3.org/2000/svg">${texts.join('')}</svg></section>`;
 }
 
 function overlayText({ className, column, isCentered, row, text }: OverlayText): string {
