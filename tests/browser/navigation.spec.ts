@@ -23,6 +23,31 @@ test('the logo goes back to the top without reloading the page', async ({ page }
   expect(loadCount).toBe(1);
 });
 
+test('a visitor who scrolls before the scripts arrive stays in place', async ({ page }) => {
+  const { promise: heldScripts, resolve: releaseScripts } = Promise.withResolvers<void>();
+  await page.route(/\.js$/u, async (route) => {
+    await heldScripts;
+    await route.continue();
+  });
+  await page.goto('/', { waitUntil: 'commit' });
+  const question = page.getByRole('button', { name: copy.text.faqPriceQuestion });
+  await question.scrollIntoViewIfNeeded();
+  const currentLinks = page.locator('[data-part="mobile-menu-link"][aria-current="true"]');
+  await expect(currentLinks).toHaveCount(0);
+  releaseScripts();
+  await expect(currentLinks).toHaveCount(1);
+  let place = 0;
+  await expect
+    .poll(async () => {
+      const previousPlace = place;
+      const box = await question.boundingBox();
+      place = box?.y ?? 0;
+      return place === previousPlace;
+    })
+    .toBe(true);
+  await expect(question).toBeInViewport();
+});
+
 test('the logo clears the section from the address', async ({ page }) => {
   await page.goto('/#livro');
   await page.getByRole('link', { name: copy.text.ebookTitle }).click();

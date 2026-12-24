@@ -23,7 +23,7 @@ The site is an Astro app that builds static pages, served by Cloudflare Workers 
 Both pages build on `BaseLayout.astro`, which holds the document head, the fonts, the theme script, the `.shop` shell, and the scripts every page needs: the cookie consent, which starts the session replay on the pages of `ShopLayout.astro`, the game shortcut, the press spring, the theme, and the tooltip backdrop.
 
 - `GameLayout.astro` adds the game script and wraps the game screens in the main landmark. The game shows the shared footer at the end of the drawing list
-- `ShopLayout.astro` adds the navigation, the buy bar, the exit offer, and the scripts of the shop page: lazy images, mobile menu, navigation, and reveal
+- `ShopLayout.astro` adds the navigation, the buy bar, the exit offer, and the scripts of the shop page: reveal, before everything else, then lazy images, mobile menu, and navigation
 
 ## Fonts
 
@@ -116,7 +116,7 @@ Each script in `src/scripts` handles one feature and is named after it, such as 
 
 `browser-storage.ts` reads and saves what stays in the browser, such as the theme, the cookie choice, and the progress of the game. It returns `null` or `false` when the browser blocks the storage, so nothing else handles that.
 
-`checkout-links.ts` keeps its own two lines for `sessionStorage`: it imports no other script, so Astro writes it inside the page and the buy links are ready without another download.
+`checkout-links.ts` keeps its own two lines for `sessionStorage`: it imports no other script, so Astro writes it inside the page and the buy links are ready without another download. `reveal.ts` imports nothing for the same reason: a visitor who scrolls early, or whose connection drops a file, still sees every section.
 
 `press.ts` gives every button and link a short spring when it is pressed, by mouse, touch, or keyboard. A raised button that already sinks when pressed carries `data-press="own"`, so it keeps only its own press.
 

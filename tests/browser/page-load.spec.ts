@@ -19,6 +19,17 @@ test('the page loads without console errors', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('every section shows even when the script files do not arrive', async ({ page }) => {
+  await page.route(/\.js$/u, (route) => route.abort());
+  await page.goto('/');
+  const sections = await page.locator('[data-reveal]').all();
+  expect(sections.length).toBeGreaterThan(0);
+  for (const section of sections) {
+    await section.scrollIntoViewIfNeeded();
+    await expect(section).toHaveCSS('opacity', '1');
+  }
+});
+
 test('the inline scripts arrive compact in the built page', async ({ request }) => {
   const response = await request.get('/');
   const pageMarkup = await response.text();

@@ -99,7 +99,9 @@ globalThis.addEventListener('resize', updateActiveSection);
 globalThis.addEventListener('hashchange', scrollToHash);
 logoLink.addEventListener('click', returnToTop);
 updateActiveSection();
-scrollToHash();
+if (globalThis.location.hash.length > 0) {
+  scrollToHash();
+}
 await document.fonts.ready;
 updateActiveSection();
 

@@ -5,7 +5,7 @@ const scroller = requiredElement('[data-part="scroll-root"]', HTMLElement);
 const lazyImageSections = new Set<Element>();
 function loadSectionImages(section: Element): void {
   for (const image of section.querySelectorAll<HTMLImageElement>(LAZY_IMAGE_SELECTOR)) {
-    if (!image.checkVisibility()) {
+    if (image.getClientRects().length === 0) {
       continue;
     }
     image.loading = 'eager';
