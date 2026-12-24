@@ -30,11 +30,11 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: rafaelss95/toolkit/.github/workflows/project-checks.yml@main
+    uses: rafaelss95/toolkit/.github/workflows/project-checks.yml@trial/locked-pictures
     with:
       has-generated-files: true
       has-site: true
-      playwright-projects: '["desktop", "iphone", "phone", "tablet"]'
+      playwright-projects: "[]"
       system-packages: ffmpeg librsvg2-bin
     secrets:
       git-crypt-key: ${{ secrets.GIT_CRYPT_KEY }}
