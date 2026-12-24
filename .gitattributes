@@ -8,7 +8,7 @@ book/delivered/pinte-por-numero.pdf -merge linguist-generated
 book/originals/** filter=git-crypt diff=git-crypt
 public/crispim.pdf -merge linguist-generated
 public/share-image.jpg -merge linguist-generated
-public/videos/game-preview.mp4 -merge linguist-generated
+public/videos/game-preview-h264.mp4 -merge linguist-generated
 source/game-key.ts filter=git-crypt diff=git-crypt
 src/assets/characters/** -merge linguist-generated
 src/assets/fonts/** -merge linguist-generated

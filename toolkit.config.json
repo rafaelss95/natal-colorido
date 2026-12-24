@@ -69,7 +69,7 @@
         "src/sections/GamePainting.astro"
       ],
       "files": [
-        "public/videos/game-preview.mp4",
+        "public/videos/game-preview-h264.mp4",
         "src/assets/videos/game-preview-painted.jpg",
         "src/assets/videos/game-preview-poster.jpg"
       ],
