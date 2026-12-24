@@ -31,6 +31,17 @@ function otherTheme(theme: Theme): Theme {
   }
 }
 
+function switchTheme(theme: Theme): void {
+  const running = new Set(document.getAnimations());
+  applyTheme(theme);
+  const colorChanges = document
+    .getAnimations()
+    .filter((animation) => animation instanceof CSSTransition && !running.has(animation));
+  for (const colorChange of colorChanges) {
+    colorChange.finish();
+  }
+}
+
 function toggleTexts(theme: Theme): ToggleTexts {
   const { darkLabel, darkTitle, lightLabel, lightTitle } = themeToggle.dataset;
   switch (theme) {
@@ -45,7 +56,7 @@ applyTheme(currentTheme());
 themeToggle.addEventListener('click', () => {
   const next = otherTheme(currentTheme());
   themeIcons.dataset.switching = '';
-  applyTheme(next);
+  switchTheme(next);
   if (!saveText(THEME_STORAGE_KEY, next)) {
     themeToggle.dataset.themeUnsaved = '';
   }
