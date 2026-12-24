@@ -110,6 +110,9 @@ const productData = isHome
     {pixelScript != null && <script is:inline set:html={pixelScript} />}
   </Fragment>
   <script is:inline set:html={inlineScripts.pricePhase} />
+  <script>
+    import '#scripts/reveal';
+  </script>
   <SkipLink />
   <Header logoHref="/">
     <ShopNavigation />
@@ -143,7 +146,6 @@ const productData = isHome
   import '#scripts/lazy-images';
   import '#scripts/mobile-menu';
   import '#scripts/navigation';
-  import '#scripts/reveal';
 </script>
 <style>
   .shop-layout-scroller {

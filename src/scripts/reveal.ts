@@ -1,6 +1,4 @@
-import { requiredElement } from '#scripts/elements';
-
-const scroller = requiredElement('[data-part="scroll-root"]', HTMLElement);
+const scroller = document.querySelector('[data-part="scroll-root"]');
 const revealObserver = new IntersectionObserver(
   (entries) => {
     for (const entry of entries) {
