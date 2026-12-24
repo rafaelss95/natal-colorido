@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import crispimWithGift from '#assets/characters/crispim-with-gift.webp';
+import AvifSource from '#components/AvifSource.astro';
 import Button from '#components/Button.astro';
 import DownloadIcon from '#components/icons/DownloadIcon.astro';
 import SpeechBubble from '#components/SpeechBubble.astro';
@@ -10,14 +11,21 @@ import { freeSample } from '#source/free-sample';
 ---
 <div class="free-sample hover-lift">
   <div class="free-sample-invite">
-    <Image
-      alt=""
-      class="free-sample-crispim"
-      loading="lazy"
-      sizes="(min-width: 40rem) 7.5rem, 4.5rem"
-      src={crispimWithGift}
-      widths={[120, 240, crispimWithGift.width]}
-    />
+    <picture>
+      <AvifSource
+        image={crispimWithGift}
+        sizes="(min-width: 40rem) 7.5rem, 4.5rem"
+        widths={[120, 240, crispimWithGift.width]}
+      />
+      <Image
+        alt=""
+        class="free-sample-crispim"
+        loading="lazy"
+        sizes="(min-width: 40rem) 7.5rem, 4.5rem"
+        src={crispimWithGift}
+        widths={[120, 240, crispimWithGift.width]}
+      />
+    </picture>
     <SpeechBubble>
       <div class="free-sample-copy">
         <p class="free-sample-label">{copy.text.freeSampleLabel}</p>
@@ -83,6 +91,7 @@ import { freeSample } from '#source/free-sample';
   }
 
   .free-sample-crispim {
+    display: block;
     height: auto;
     width: var(--crispim-width);
   }

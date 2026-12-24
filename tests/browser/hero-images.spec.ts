@@ -24,7 +24,10 @@ test('the phone hero book page and game screen load sharp enough for a 3x screen
       (element: HTMLImageElement) => ({
         chosenSource: new URL(element.currentSrc).pathname,
         shownWidth: element.clientWidth,
-        sourceSet: element.srcset,
+        sourceSet: Array.from(
+          element.closest('picture')?.querySelectorAll('img, source') ?? [],
+          (candidate) => candidate.getAttribute('srcset') ?? '',
+        ).join(','),
       }),
     );
     expect(chosenWidth(sourceSet, chosenSource)).toBeGreaterThanOrEqual(

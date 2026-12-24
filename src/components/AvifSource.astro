@@ -1,0 +1,26 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import { AVIF_IMAGE_QUALITY_PERCENT } from '#source/art-image';
+
+type Props = {
+  height?: number;
+  image: ImageMetadata;
+  sizes?: string | undefined;
+  widths?: ReadonlyArray<number> | undefined;
+};
+
+const { height, image, sizes, widths } = Astro.props;
+const { src, srcSet } = await getImage({
+  format: 'avif',
+  height,
+  quality: AVIF_IMAGE_QUALITY_PERCENT,
+  src: image,
+  ...(widths == null ? {} : { widths: [...widths] }),
+});
+---
+<source
+  sizes={sizes}
+  srcset={srcSet.attribute === '' ? src : srcSet.attribute}
+  type="image/avif"
+/>

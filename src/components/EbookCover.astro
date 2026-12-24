@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { pageImages } from '#assets/page-images';
+import AvifSource from '#components/AvifSource.astro';
 import LogoMark from '#components/LogoMark.astro';
 import {
   ART_IMAGE_QUALITY_PERCENT,
@@ -70,6 +71,11 @@ const shapeClasses = {
       <div class:list={['ebook-cover-card', sideClass]}>
         <picture>
           <source media={PHONE_MEDIA} srcset={EMPTY_IMAGE_URL} />
+          <AvifSource
+            image={pageImages[page]}
+            sizes={artCardSizing.sizes}
+            widths={artCardSizing.widths}
+          />
           <Image
             alt=""
             class="art"

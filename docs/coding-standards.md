@@ -152,8 +152,9 @@ A style sheet or a doc stays under 1000 lines.
 Pick the image format by what the image is:
 
 - SVG for icons, the logo and the favicon, since they are drawn shapes that stay sharp at any size. Icons are Astro components, not files.
-- WebP for page art and thumbnails, made by the Astro `Image` component or `getImage` at the size the page shows them.
-- JPEG for photos kept as sources in `src/assets`, which Astro serves as WebP, and for `public/share-image.jpg`, since some apps that build link previews do not read WebP.
+- AVIF for the photos, the covers, the cards, and the characters of the shop. `AvifSource` goes inside a `picture`, before the WebP `Image` that a browser without AVIF shows.
+- WebP for the pictures of the game and for the book pages of the offer, whose sources already have the size the page shows, so AVIF would only lose detail. The Astro `Image` component or `getImage` makes it at that size.
+- JPEG for photos kept as sources in `src/assets`, which Astro serves as AVIF and WebP, and for `public/share-image.jpg`, since some apps that build link previews do not read WebP.
 - PNG only where every pixel color must stay exact, such as the region maps of the game, which a lossy format would blur into wrong regions, and for `public/apple-touch-icon.png`, since an iPhone takes no SVG for the icon of a saved page.
 
 ## Tests

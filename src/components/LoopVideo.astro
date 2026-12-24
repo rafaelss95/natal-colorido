@@ -1,6 +1,7 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import AvifSource from '#components/AvifSource.astro';
 import IconButton from '#components/IconButton.astro';
 import PauseIcon from '#components/icons/PauseIcon.astro';
 import PlayIcon from '#components/icons/PlayIcon.astro';
@@ -32,15 +33,22 @@ const {
 ---
 <div class="loop-video" data-part="loop-video">
   <div class="loop-video-screen">
-    <Image
-      alt=""
-      class="fill-parent hover-zoom loop-video-poster"
-      loading="lazy"
-      quality={ART_IMAGE_QUALITY_PERCENT}
-      sizes={loopVideoSizing.sizes}
-      src={poster}
-      widths={[...loopVideoSizing.widths]}
-    />
+    <picture>
+      <AvifSource
+        image={poster}
+        sizes={loopVideoSizing.sizes}
+        widths={loopVideoSizing.widths}
+      />
+      <Image
+        alt=""
+        class="fill-parent hover-zoom loop-video-poster"
+        loading="lazy"
+        quality={ART_IMAGE_QUALITY_PERCENT}
+        sizes={loopVideoSizing.sizes}
+        src={poster}
+        widths={[...loopVideoSizing.widths]}
+      />
+    </picture>
     <video
       aria-label={label}
       class="loop-video-media"

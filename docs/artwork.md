@@ -35,7 +35,7 @@ An enriched page builds on a base page and can change it in two ways.
 
 ### Character portraits
 
-`pnpm run book:portraits` cuts five characters out of `book/art` along their own outline and trims each to its own width. It writes them side by side to one sprite, `src/assets/characters/cast.webp`, with the place of each in `cast.json`. The section headings of the shop show them, so each label starts right after its character.
+`pnpm run book:portraits` cuts five characters out of `book/art` along their own outline and trims each to its own width. It writes one picture for each to `src/assets/characters`, named after the character, so a page only loads the ones it reaches. The section headings of the shop show them, so each label starts right after its character.
 
 It also cuts the whole penguin, skates included, who answers the shop questions. The penguin scene sets a darker ink and leaves out the igloo behind it, so the ice and the igloo do not join its outline.
 
