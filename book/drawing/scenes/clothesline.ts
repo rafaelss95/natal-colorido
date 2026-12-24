@@ -8,13 +8,8 @@ import { bird, bunny } from '#drawing/parts/animals';
 import { character } from '#drawing/parts/character';
 import { ground, house, lampPost, pine } from '#drawing/parts/landscape';
 import { rectangle, rightShade } from '#drawing/parts/shapes';
-import { cloud, skySprinkle, snowflake } from '#drawing/parts/sky';
+import { cloud, flurry, skySprinkle, snowflake } from '#drawing/parts/sky';
 import { SpriteName } from '#drawing/sprites/sprite';
-
-enum LaundryColor {
-  MINT = '#cfe7c4',
-  MINT_SHADE = '#b4d3a6',
-}
 
 const mittenStars = [
   [0, 80],
@@ -215,7 +210,6 @@ function drawSock(drawing: Drawing, { centerX, fill, shade, top }: Garment): voi
       lineWidth: 4,
     });
     drawing.line(svgPath`M${centerX - 34} ${stripeY + 10}L${centerX + 34} ${stripeY + 10}`, {
-      colorWidth: 0.1,
       lineWidth: 4,
       only: Version.LINE,
     });
@@ -236,8 +230,8 @@ function drawYard(drawing: Drawing, sprites: SpriteSource): void {
     left: 420,
     roof: Color.BLUE,
     roofShade: Color.BLUE_SHADE,
-    wall: LaundryColor.MINT,
-    wallShade: LaundryColor.MINT_SHADE,
+    wall: Color.MINT,
+    wallShade: Color.MINT_SHADE,
     width: 170,
   });
   pine(drawing, { baseY: 680, centerX: 250, height: 170, width: 80 });
@@ -261,9 +255,7 @@ function drawYard(drawing: Drawing, sprites: SpriteSource): void {
     shade: Color.TAN_SHADE,
     size: 0.42,
   });
-  for (const [centerX, centerY] of snowflakes) {
-    snowflake(drawing, { centerX, centerY, size: 12, strokeWidth: 4 });
-  }
+  flurry(drawing, snowflakes, 12);
 }
 
 function ropeY(ropeX: number): number {

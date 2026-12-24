@@ -15,10 +15,7 @@ export function character(drawing: Drawing, sprite: Sprite, placement: Character
     baseY - (bounds.top + bounds.height) * scale,
     POSITION_DIGIT_COUNT,
   );
-  const transform =
-    placement.isFlipped === true
-      ? `translate(${formatFixed(centerX + (bounds.width * scale) / 2 + bounds.left * scale, POSITION_DIGIT_COUNT)} ${translateY}) scale(${formatFixed(-scale, SCALE_DIGIT_COUNT)} ${formatFixed(scale, SCALE_DIGIT_COUNT)})`
-      : `translate(${formatFixed(centerX - (bounds.width * scale) / 2 - bounds.left * scale, POSITION_DIGIT_COUNT)} ${translateY}) scale(${formatFixed(scale, SCALE_DIGIT_COUNT)})`;
+  const transform = `translate(${formatFixed(centerX - (bounds.width * scale) / 2 - bounds.left * scale, POSITION_DIGIT_COUNT)} ${translateY}) scale(${formatFixed(scale, SCALE_DIGIT_COUNT)})`;
   const line = clipped(
     `<g transform="${transform}">${sprite.line.replaceAll(IDENTIFIER_PLACEHOLDER, `${identifier}l`)}</g>`,
     placement.clip,
@@ -39,10 +36,4 @@ function clipped(body: string, clip: string | undefined, identifier: string): st
   return `<clipPath id="${identifier}"><path d="${clip}"/></clipPath><g clip-path="url(#${identifier})">${body}</g>`;
 }
 
-export type CharacterPlacement = {
-  baseY: number;
-  centerX: number;
-  clip?: string;
-  height: number;
-  isFlipped?: boolean;
-};
+export type CharacterPlacement = { baseY: number; centerX: number; clip?: string; height: number };

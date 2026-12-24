@@ -11,10 +11,6 @@ import { SpriteName } from '#drawing/sprites/sprite';
 enum RooftopColor {
   LILAC = '#e6dcf5',
   LILAC_SHADE = '#cdbfe6',
-  MINT = '#cfe7c4',
-  MINT_SHADE = '#b4d3a6',
-  PEACH = '#f6c9a6',
-  PEACH_SHADE = '#e7ad84',
 }
 
 const houses = [
@@ -24,8 +20,8 @@ const houses = [
     left: -60,
     roof: Color.RED,
     roofShade: Color.RED_SHADE,
-    wall: RooftopColor.PEACH,
-    wallShade: RooftopColor.PEACH_SHADE,
+    wall: Color.PEACH,
+    wallShade: Color.PEACH_SHADE,
     width: 200,
   },
   {
@@ -45,8 +41,8 @@ const houses = [
     left: 200,
     roof: Color.BLUE,
     roofShade: Color.BLUE_SHADE,
-    wall: RooftopColor.MINT,
-    wallShade: RooftopColor.MINT_SHADE,
+    wall: Color.MINT,
+    wallShade: Color.MINT_SHADE,
     width: 320,
   },
 ] as const;

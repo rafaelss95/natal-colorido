@@ -7,7 +7,7 @@ import { candyCane } from '#drawing/parts/decorations';
 import { GiftPattern, wrappedGift } from '#drawing/parts/gifts';
 import { ground, pine } from '#drawing/parts/landscape';
 import { palette } from '#drawing/parts/palette';
-import { moon, skySprinkle, snowflake } from '#drawing/parts/sky';
+import { flurry, moon, skySprinkle } from '#drawing/parts/sky';
 import { decoratedTree } from '#drawing/parts/tree';
 import { SpriteName } from '#drawing/sprites/sprite';
 
@@ -59,8 +59,6 @@ export function drawTreeFriends(sprites: SpriteSource): Drawing {
   });
   candyCane(drawing, { bottom: 880, isFlipped: true, left: 470, top: 760 });
   bunny(drawing, { baseY: 890, centerX: 360, size: 0.4 });
-  for (const [centerX, centerY] of snowflakes) {
-    snowflake(drawing, { centerX, centerY, size: 11, strokeWidth: 4 });
-  }
+  flurry(drawing, snowflakes, 11);
   return drawing;
 }

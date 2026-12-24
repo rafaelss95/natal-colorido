@@ -8,7 +8,7 @@ const brim = { height: 34, left: -82, top: -18, width: 164 } as const;
 export function santaHat(drawing: Drawing, options: SantaHatOptions): void {
   const placement = {
     left: options.centerX,
-    rotation: options.tilt ?? -8,
+    rotation: options.tilt,
     scale: options.width / 160,
     top: options.brimY,
   };
@@ -37,4 +37,4 @@ export function santaHat(drawing: Drawing, options: SantaHatOptions): void {
   });
 }
 
-export type SantaHatOptions = { brimY: number; centerX: number; tilt?: number; width: number };
+export type SantaHatOptions = { brimY: number; centerX: number; tilt: number; width: number };

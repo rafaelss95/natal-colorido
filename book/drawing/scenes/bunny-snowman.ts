@@ -5,7 +5,7 @@ import { circle, ellipse, lens } from '#drawing/kit/path';
 import { bird, bunny } from '#drawing/parts/animals';
 import { character } from '#drawing/parts/character';
 import { ground, pine } from '#drawing/parts/landscape';
-import { cloud, skySprinkle, snowflake } from '#drawing/parts/sky';
+import { cloud, flurry, skySprinkle } from '#drawing/parts/sky';
 import { SpriteName } from '#drawing/sprites/sprite';
 
 const pines = [
@@ -82,9 +82,7 @@ export function drawBunnySnowman(sprites: SpriteSource): Drawing {
     shade: Color.RED_SHADE,
     size: 0.45,
   });
-  for (const [centerX, centerY] of snowflakes) {
-    snowflake(drawing, { centerX, centerY, size: 12, strokeWidth: 4 });
-  }
+  flurry(drawing, snowflakes, 12);
   return drawing;
 }
 

@@ -6,19 +6,15 @@ import { svgPath } from '#drawing/kit/path-text';
 import { bunny } from '#drawing/parts/animals';
 import { character } from '#drawing/parts/character';
 import { bell } from '#drawing/parts/decorations';
-import { fence, house, lampPost, pine } from '#drawing/parts/landscape';
+import { fence, house, lampPost, pine, snowfield } from '#drawing/parts/landscape';
 import { box } from '#drawing/parts/shapes';
-import { moon, skySprinkle, snowflake } from '#drawing/parts/sky';
+import { flurry, moon, skySprinkle } from '#drawing/parts/sky';
 import { SpriteName } from '#drawing/sprites/sprite';
 
 enum VillageColor {
   CHURCH = '#f2e6d0',
   CHURCH_SHADE = '#dccbad',
-  MINT = '#cfe7c4',
-  MINT_SHADE = '#b4d3a6',
   PATH = '#e9eef4',
-  PEACH = '#f6c9a6',
-  PEACH_SHADE = '#e7ad84',
 }
 
 const pines = [
@@ -49,13 +45,11 @@ export function drawVillage(sprites: SpriteSource): Drawing {
   const drawing = new Drawing(720, 900);
   moon(drawing, { centerX: 90, centerY: 90, radius: 46 });
   skySprinkle(drawing, skyPoints, 21);
-  drawing.shape('M-10 470C140 430 300 450 420 470C540 440 640 430 730 450L730 910L-10 910Z', {
-    colorWidth: 5,
-    fill: Color.WHITE,
-    lineWidth: 4.5,
-    shades: [{ fill: Color.SNOW_SHADE, path: 'M-10 600L730 600L730 910L-10 910Z' }],
-    stroke: Color.SNOW_EDGE,
-  });
+  snowfield(
+    drawing,
+    'M-10 470C140 430 300 450 420 470C540 440 640 430 730 450L730 910L-10 910Z',
+    'M-10 600L730 600L730 910L-10 910Z',
+  );
   drawChurch(drawing, { baseY: 520, height: 170, left: 280, width: 170 });
   house(drawing, {
     baseY: 560,
@@ -64,8 +58,8 @@ export function drawVillage(sprites: SpriteSource): Drawing {
     left: 40,
     roof: Color.GREEN,
     roofShade: Color.GREEN_SHADE,
-    wall: VillageColor.PEACH,
-    wallShade: VillageColor.PEACH_SHADE,
+    wall: Color.PEACH,
+    wallShade: Color.PEACH_SHADE,
     width: 190,
   });
   house(drawing, {
@@ -75,8 +69,8 @@ export function drawVillage(sprites: SpriteSource): Drawing {
     left: 500,
     roof: Color.RED,
     roofShade: Color.RED_SHADE,
-    wall: VillageColor.MINT,
-    wallShade: VillageColor.MINT_SHADE,
+    wall: Color.MINT,
+    wallShade: Color.MINT_SHADE,
     width: 180,
   });
   for (const tree of pines) {
@@ -87,13 +81,11 @@ export function drawVillage(sprites: SpriteSource): Drawing {
 }
 
 function drawStreet(drawing: Drawing, sprites: SpriteSource): void {
-  drawing.shape('M-10 640C160 620 300 650 420 640C560 628 640 640 730 636L730 910L-10 910Z', {
-    colorWidth: 5,
-    fill: Color.WHITE,
-    lineWidth: 4.5,
-    shades: [{ fill: Color.SNOW_SHADE, path: 'M-10 780L730 780L730 910L-10 910Z' }],
-    stroke: Color.SNOW_EDGE,
-  });
+  snowfield(
+    drawing,
+    'M-10 640C160 620 300 650 420 640C560 628 640 640 730 636L730 910L-10 910Z',
+    'M-10 780L730 780L730 910L-10 910Z',
+  );
   drawing.shape('M300 910C320 820 340 720 360 640L410 640C420 720 440 820 470 910Z', {
     colorWidth: 5,
     fill: VillageColor.PATH,
@@ -110,9 +102,7 @@ function drawStreet(drawing: Drawing, sprites: SpriteSource): void {
   character(drawing, sprites(SpriteName.ALGODAO_BROOM), { baseY: 880, centerX: 120, height: 230 });
   bunny(drawing, { baseY: 870, centerX: 640, isFlipped: true, size: 0.45 });
   fence(drawing, { baseY: 870, height: 60, left: 560, right: 720, spacing: 50 });
-  for (const [centerX, centerY] of snowflakes) {
-    snowflake(drawing, { centerX, centerY, size: 11, strokeWidth: 4 });
-  }
+  flurry(drawing, snowflakes, 11);
 }
 
 function drawChurch(drawing: Drawing, { baseY, height, left, width }: ChurchFrame): void {

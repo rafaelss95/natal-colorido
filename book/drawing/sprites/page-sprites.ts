@@ -7,16 +7,8 @@ import { Color } from '#drawing/kit/color';
 import { formatFixed, roundToDigits } from '#drawing/kit/number-format';
 import { Connectivity, labelComponents } from '#drawing/sprites/components';
 import { ContourMode } from '#drawing/sprites/contours';
-import {
-  belowThreshold,
-  bounds,
-  combine,
-  dilate,
-  ellipseKernel,
-  interior,
-} from '#drawing/sprites/mask';
+import { belowThreshold, bounds, dilate, ellipseKernel, interior } from '#drawing/sprites/mask';
 import { maskPath } from '#drawing/sprites/mask-path';
-import { fillPolygon } from '#drawing/sprites/polygon-fill';
 import { renderSvgText } from '#drawing/sprites/raster';
 import { inheritedGroup, readSvgSource, withoutPatterns } from '#drawing/sprites/svg-source';
 
@@ -53,7 +45,7 @@ export async function buildPageSprite(
     pixelWidth,
     pixelHeight,
   );
-  const mask = silhouette(belowThreshold(image, DARK_LIMIT), source.keep, scale);
+  const mask = silhouette(belowThreshold(image, DARK_LIMIT));
   const box = bounds(mask);
   const path = maskPath(mask, {
     epsilon: CONTOUR_EPSILON_IN_PIXELS,
@@ -103,16 +95,8 @@ function renderableSvg(
   ].join('');
 }
 
-function silhouette(dark: Mask, keep: ReadonlyArray<UnitPoint> | null, scale: number): Mask {
-  const closed = dilate(dark, ellipseKernel(CLOSING_KERNEL_SIZE_IN_PIXELS));
-  let mask = interior(closed);
-  if (keep != null) {
-    const vertices = keep.map(({ unitX, unitY }) => ({
-      column: roundToDigits(unitX * scale, 0),
-      row: roundToDigits(unitY * scale, 0),
-    }));
-    mask = combine(mask, fillPolygon(mask.width, mask.height, vertices));
-  }
+function silhouette(dark: Mask): Mask {
+  const mask = interior(dilate(dark, ellipseKernel(CLOSING_KERNEL_SIZE_IN_PIXELS)));
   const { areas, count, labels } = labelComponents(mask, Connectivity.EDGES_AND_CORNERS);
   if (count <= 1) {
     return mask;
@@ -128,7 +112,6 @@ function silhouette(dark: Mask, keep: ReadonlyArray<UnitPoint> | null, scale: nu
 export type PageSpriteSource = {
   color: string;
   drop: ReadonlyArray<RegExp>;
-  keep: ReadonlyArray<UnitPoint> | null;
   line: string;
   registration: Registration;
 };
@@ -143,5 +126,3 @@ type Registration = {
   translateX: number;
   translateY: number;
 };
-
-type UnitPoint = { unitX: number; unitY: number };

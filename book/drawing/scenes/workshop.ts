@@ -8,6 +8,7 @@ import { stringLights } from '#drawing/parts/decorations';
 import { GiftPattern, wrappedGift } from '#drawing/parts/gifts';
 import { palette } from '#drawing/parts/palette';
 import { teddy } from '#drawing/parts/pets';
+import { backdrop, floor } from '#drawing/parts/room';
 import { rectangle, rightShade } from '#drawing/parts/shapes';
 import { moon } from '#drawing/parts/sky';
 import { toyTruck } from '#drawing/parts/toy-truck';
@@ -42,12 +43,7 @@ const lightPoints = [
 
 export function drawWorkshop(sprites: SpriteSource): Drawing {
   const drawing = new Drawing(720, 900);
-  drawing.shape('M-10 -10L730 -10L730 640L-10 640Z', {
-    fill: WorkshopColor.WALL,
-    lineFill: Color.WHITE,
-    lineStroke: null,
-    stroke: null,
-  });
+  backdrop(drawing, 640, WorkshopColor.WALL);
   for (let boardX = 40; boardX < 720; boardX += 80) {
     drawing.line(svgPath`M${boardX} -10L${boardX} 640`, {
       color: WorkshopColor.WALL_SHADE,
@@ -59,10 +55,7 @@ export function drawWorkshop(sprites: SpriteSource): Drawing {
   moon(drawing, { centerX: 210, centerY: 120, radius: 26 });
   stringLights(drawing, { points: lightPoints, seed: 4 });
   drawShelves(drawing);
-  drawing.shape('M-10 640L730 640L730 910L-10 910Z', {
-    fill: Color.WOOD,
-    shades: [{ fill: Color.WOOD_SHADE, path: 'M-10 760L730 760L730 910L-10 910Z' }],
-  });
+  floor(drawing, { fill: Color.WOOD, shade: Color.WOOD_SHADE, shadeTop: 760, top: 640 });
   for (let boardX = 0; boardX < 730; boardX += 90) {
     drawing.line(svgPath`M${boardX} 640L${boardX - 30} 910`, {
       color: Color.WOOD_SHADE,
@@ -148,7 +141,7 @@ function drawShelves(drawing: Drawing): void {
     radius: 34,
     shade: Color.BLUE_SHADE,
   });
-  blocks(drawing, { baseY: 250, count: 3, left: 630, size: 30 });
+  blocks(drawing, { baseY: 250, left: 630, size: 30 });
   drawing.shape(rectangle(lowerShelf, 0.2), {
     colorWidth: 6,
     fill: Color.WOOD,

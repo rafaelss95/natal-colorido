@@ -13,7 +13,7 @@ import {
 import { svgPath } from '#drawing/kit/path-text';
 import { Version } from '#drawing/kit/version';
 import { gumdrop, lollipop, peppermint } from '#drawing/parts/candy';
-import { pine } from '#drawing/parts/landscape';
+import { ground, pine } from '#drawing/parts/landscape';
 import { cornerBox } from '#drawing/parts/shapes';
 import { snowDots, sparkleStar } from '#drawing/parts/sky';
 import { smokePuff } from '#drawing/parts/smoke';
@@ -23,8 +23,6 @@ enum HouseColor {
   CHOCOLATE = '#3a2210',
   ROOF = '#6e3d1c',
   ROOF_SHADE = '#55301a',
-  SMOKE = '#e3e8ee',
-  SMOKE_SHADE = '#cfd6df',
 }
 
 const dots = [
@@ -121,21 +119,7 @@ function drawScenery(drawing: Drawing): void {
   });
   pine(drawing, { baseY: 700, centerX: 70, height: 250, width: 110 });
   pine(drawing, { baseY: 705, centerX: 655, height: 230, width: 100 });
-  drawing.shape(
-    'M-10 740C80 722 170 730 250 744C340 760 420 736 500 740C590 746 650 728 730 738L730 910L-10 910Z',
-    {
-      colorWidth: 5,
-      fill: Color.WHITE,
-      lineWidth: 4.5,
-      shades: [
-        {
-          fill: Color.SNOW_SHADE,
-          path: 'M-10 840C120 820 260 836 380 840C500 844 620 826 730 832L730 910L-10 910Z',
-        },
-      ],
-      stroke: Color.SNOW_EDGE,
-    },
-  );
+  ground(drawing, 740);
 }
 
 function drawCandyCanes(drawing: Drawing): void {
@@ -170,7 +154,7 @@ function drawChimney(drawing: Drawing): void {
     },
   );
   for (const puff of smokePuffs) {
-    smokePuff(drawing, puff, { bump: 6, fill: HouseColor.SMOKE, shade: HouseColor.SMOKE_SHADE });
+    smokePuff(drawing, puff, 6);
   }
 }
 
@@ -309,17 +293,12 @@ function drawWalls(drawing: Drawing): void {
     colorWidth: 8,
     lineWidth: 4.5,
   });
-  drawing.line('M330 400L390 400M360 370L360 430', {
-    colorWidth: 0.1,
-    lineWidth: 0.1,
-    only: Version.COLOR,
-  });
+  drawing.line('M330 400L390 400M360 370L360 430', { colorWidth: 0.1, only: Version.COLOR });
   drawing.shape(circle(360, 400, 30), {
     colorWidth: 6,
     fill: Color.NONE,
     lineFill: Color.NONE,
     lineWidth: 5,
-    stroke: Color.OUTLINE,
   });
 }
 
@@ -342,7 +321,6 @@ function drawWindows(drawing: Drawing): void {
       fill: Color.NONE,
       lineFill: Color.NONE,
       lineWidth: 5,
-      stroke: Color.OUTLINE,
     });
     const sill: Point[] = [];
     for (let step = 0; step < 9; step += 1) {

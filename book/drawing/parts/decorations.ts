@@ -46,8 +46,7 @@ export function bell(drawing: Drawing, options: BellOptions): void {
 }
 
 export function candle(drawing: Drawing, options: CandleOptions): void {
-  const { baseY, centerX, fill, height, shade } = options;
-  const width = options.width ?? 34;
+  const { baseY, centerX, fill, height, shade, width } = options;
   const frame = { height, left: centerX - width / 2, top: baseY - height, width };
   drawing.shape(rectangle(frame, 0.1), {
     colorWidth: 6,
@@ -110,7 +109,7 @@ export function stringLights(drawing: Drawing, options: StringLightsOptions): vo
     path += `Q${fixed((startX + endX) / 2)} ${fixed(Math.max(startY, endY) + 36)} ${fixed(endX)} ${fixed(endY)}`;
   }
   drawing.line(path, { color: Color.GREEN_SHADE, colorWidth: 5, lineWidth: 4.5 });
-  const generator = new PythonRandom(options.seed ?? 3);
+  const generator = new PythonRandom(options.seed);
   let colorIndex = 0;
   for (const [[startX, startY], [endX, endY]] of pairs(points)) {
     const count = Math.max(2, Math.trunc(Math.hypot(endX - startX, endY - startY) / spacing));
@@ -142,7 +141,7 @@ export function stringLights(drawing: Drawing, options: StringLightsOptions): vo
   }
 }
 
-export function wreath(drawing: Drawing, options: WreathOptions): void {
+export function wreath(drawing: Drawing, options: CircleSpot): void {
   const { centerX, centerY, radius } = options;
   const inner = fixed(radius * 0.55);
   const innerLeft = fixed(centerX - radius * 0.55);
@@ -182,9 +181,7 @@ export function wreath(drawing: Drawing, options: WreathOptions): void {
       shade: colors.shade,
     });
   }
-  if (options.hasBow !== false) {
-    wreathBow(drawing, options);
-  }
+  wreathBow(drawing, options);
 }
 
 function wreathBow(drawing: Drawing, { centerX, centerY, radius }: CircleSpot): void {
@@ -231,7 +228,7 @@ export type CandleOptions = {
   fill: string;
   height: number;
   shade: string;
-  width?: number;
+  width: number;
 };
 
 export type CandyCaneOptions = {
@@ -242,6 +239,4 @@ export type CandyCaneOptions = {
   top: number;
 };
 
-export type StringLightsOptions = { points: ReadonlyArray<Point>; seed?: number; spacing?: number };
-
-export type WreathOptions = { centerX: number; centerY: number; hasBow?: boolean; radius: number };
+export type StringLightsOptions = { points: ReadonlyArray<Point>; seed: number; spacing?: number };

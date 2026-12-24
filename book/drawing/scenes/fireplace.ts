@@ -6,12 +6,11 @@ import { circle, ellipse, lens, scallopsAlong, star } from '#drawing/kit/path';
 import { svgPath } from '#drawing/kit/path-text';
 import { Version } from '#drawing/kit/version';
 import { gift } from '#drawing/parts/gifts';
+import { backdrop, floor } from '#drawing/parts/room';
 import { cornerBox } from '#drawing/parts/shapes';
 import { sleepingCat } from '#drawing/parts/sleeping-cat';
 
 enum FireplaceColor {
-  BRICK = '#c2563f',
-  BRICK_SHADE = '#9c3f2c',
   FIRE_DARK = '#2b2121',
   LOG_END = '#d8a46c',
   PICTURE_SKY = '#bfe3f7',
@@ -78,24 +77,20 @@ const presents = [
 
 export function drawFireplace(): Drawing {
   const drawing = new Drawing(720, 900);
-  drawing.shape('M-10 -10L730 -10L730 700L-10 700Z', {
-    fill: FireplaceColor.WALL,
-    lineFill: Color.WHITE,
-    lineStroke: null,
-    stroke: null,
-  });
+  backdrop(drawing, 700, FireplaceColor.WALL);
   for (let lineY = 60; lineY <= 620; lineY += 80) {
     drawing.line(svgPath`M-10 ${lineY}L730 ${lineY}`, {
       color: FireplaceColor.WALL_SHADE,
       colorWidth: 3,
-      lineWidth: 0.1,
       only: Version.COLOR,
     });
   }
   drawPicture(drawing);
-  drawing.shape('M-10 700L730 700L730 910L-10 910Z', {
+  floor(drawing, {
     fill: FireplaceColor.WOOD,
-    shades: [{ fill: FireplaceColor.WOOD_SHADE, path: 'M-10 800L730 800L730 910L-10 910Z' }],
+    shade: FireplaceColor.WOOD_SHADE,
+    shadeTop: 800,
+    top: 700,
   });
   for (const boardX of [60, 180, 300, 420, 540, 660] as const) {
     drawing.line(svgPath`M${boardX} 700L${boardX - 20} 910`, {
@@ -124,7 +119,6 @@ function drawRugAndPresents(drawing: Drawing): void {
     colorWidth: 6,
     fill: Color.NONE,
     lineFill: Color.NONE,
-    lineStroke: Color.OUTLINE,
     lineWidth: 4,
     stroke: Color.WHITE,
   });
@@ -136,20 +130,20 @@ function drawRugAndPresents(drawing: Drawing): void {
 
 function drawChimneyBreast(drawing: Drawing): void {
   drawing.shape(cornerBox({ bottom: 720, left: 130, right: 590, top: 330 }, 0.02), {
-    fill: FireplaceColor.BRICK,
-    shades: [{ fill: FireplaceColor.BRICK_SHADE, path: 'M540 320L600 320L600 730L540 730Z' }],
+    fill: Color.BRICK,
+    shades: [{ fill: Color.BRICK_SHADE, path: 'M540 320L600 320L600 730L540 730Z' }],
   });
   for (let row = 0; row * 32 + 350 < 720; row += 1) {
     const rowY = 350 + row * 32;
     drawing.line(svgPath`M130 ${rowY}L590 ${rowY}`, {
-      color: FireplaceColor.BRICK_SHADE,
+      color: Color.BRICK_SHADE,
       colorWidth: 4,
       lineWidth: 3.5,
     });
     const offset = row % 2 === 0 ? 0 : 36;
     for (let jointX = 130 + offset; jointX < 590; jointX += 72) {
       drawing.line(svgPath`M${jointX} ${rowY}L${jointX} ${rowY + 32}`, {
-        color: FireplaceColor.BRICK_SHADE,
+        color: Color.BRICK_SHADE,
         colorWidth: 4,
         lineWidth: 3.5,
       });
@@ -178,7 +172,6 @@ function drawFlame(drawing: Drawing, options: FlameOptions): void {
 function drawHearth(drawing: Drawing): void {
   drawing.shape('M222 720L222 520A138 120 0 0 1 498 520L498 720Z', {
     fill: FireplaceColor.FIRE_DARK,
-    lineFill: Color.WHITE,
   });
   drawing.shape(cornerBox({ bottom: 690, left: 232, right: 488, top: 660 }, 0.4), {
     colorWidth: 5,
@@ -216,7 +209,6 @@ function drawMantel(drawing: Drawing): void {
   drawing.line(scallopsAlong(garlandPoints, 14, false), {
     color: Color.GREEN,
     colorWidth: 22,
-    lineWidth: 0.1,
     only: Version.COLOR,
   });
   for (const [index, [leafX, leafY]] of garlandPoints.entries()) {

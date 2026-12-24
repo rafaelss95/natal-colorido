@@ -1,23 +1,19 @@
 import type { BookAssets } from '#build/book-assets';
+import type { SheetDrawing } from '#build/book-sheets';
 import type { DrawingAnalysis } from '#build/drawing-analysis';
-import type { DrawingLevel } from '#source/game-drawings';
 import { artUrl, colorVariant, solvedUrl, thumbnailUrl } from '#build/book-assets';
-import { pagedGrid, pageFooterHtml } from '#build/book-sheets';
+import { drawingFootHtml, pictureSheets } from '#build/book-sheets';
 import { escapeHtml } from '#build/html-text';
 import { logoHtml } from '#build/logo';
 import { bookCoverStars, coverStarsSvg, DRAWING_VIEW_BOX } from '#build/shared-sheets';
-import { siteLineHtml } from '#build/site-invite';
 import { ageRangesInYears } from '#source/age-ranges';
 import { colorNameText } from '#source/color-name';
 import { bookCopy, minimumAgeNote, numberedBookLead, numberedBookStepOrder } from '#source/copy';
 import { shownColorNumbers } from '#source/drawing-data';
 import { MissingAnalysisError } from '#source/errors/missing-analysis-error';
-import { MissingDrawingError } from '#source/errors/missing-drawing-error';
 import { gameDrawings } from '#source/game-drawings';
-import { PrintedSource } from '#source/printed-link';
 
 const FIRST_COLOR_NUMBER = 1;
-const ANSWERS_PAGE_DRAWING_COUNT = 12;
 const LABEL_FONT_SCALE_RATIO = 0.78;
 const coverStars = [{ column: 140, radius: 3, row: 44 }, ...bookCoverStars] as const;
 const steps = [
@@ -29,17 +25,11 @@ const steps = [
 const HEX_PREFIX_PATTERN = /^#/u;
 
 export function answersSheets(assets: BookAssets): string {
-  return pagedGrid(ANSWERS_PAGE_DRAWING_COUNT, (start) => {
-    const cells = gameDrawings
-      .slice(start, start + ANSWERS_PAGE_DRAWING_COUNT)
-      .map(
-        ({ id, title }, offset) =>
-          `<div class="idea"><img alt="" src="${solvedUrl(assets, id)}"><p><span class="drawing-number">${String(start + offset + 1)}</span>${escapeHtml(title)}</p></div>`,
-      );
-    const bookAnswersTitleHtml = escapeHtml(bookCopy.text.bookAnswersTitle);
-    const bookAnswersIntroHtml = escapeHtml(bookCopy.text.bookAnswersIntro);
-    return `<section class="sheet text-sheet"><h2 class="page-heading">${bookAnswersTitleHtml}</h2><p class="intro-small">${bookAnswersIntroHtml}</p><div class="idea-grid">${cells.join('')}</div></section>`;
-  });
+  return pictureSheets(
+    bookCopy.text.bookAnswersTitle,
+    bookCopy.text.bookAnswersIntro,
+    (drawingId) => solvedUrl(assets, drawingId),
+  );
 }
 
 export function legendStyles(analyses: ReadonlyArray<DrawingAnalysis>): string {
@@ -88,22 +78,19 @@ export function numberedSampleSheet(
 ): string {
   const [drawing] = gameDrawings;
   const [analysis] = analyses;
-  if (drawing == null) {
-    throw new MissingDrawingError('number 1');
-  }
   return numberedSheet(assets, drawing, analysis, null);
 }
 
 function numberedSheet(
   assets: BookAssets,
-  { id, level, title }: NumberedDrawing,
+  { id, level, title }: SheetDrawing,
   analysis: DrawingAnalysis | undefined,
   number: number | null,
 ): string {
   if (analysis == null) {
     throw new MissingAnalysisError(id);
   }
-  return `<section class="sheet page numbered-page"><div class="legend">${legendHtml(analysis)}</div><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"><svg class="numbers-overlay" viewBox="${DRAWING_VIEW_BOX}" xmlns="http://www.w3.org/2000/svg">${labelsSvg(analysis)}</svg></div>${pageFooterHtml({ level, number, title })}${number == null ? '' : siteLineHtml(PrintedSource.BOOK)}</section>`;
+  return `<section class="sheet page numbered-page"><div class="legend">${legendHtml(analysis)}</div><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"><svg class="fill-parent numbers-overlay" viewBox="${DRAWING_VIEW_BOX}" xmlns="http://www.w3.org/2000/svg">${labelsSvg(analysis)}</svg></div>${drawingFootHtml({ level, number, title })}</section>`;
 }
 
 function labelsSvg({ palette, regions }: DrawingAnalysis): string {
@@ -136,5 +123,3 @@ function legendHtml({ palette, regions }: DrawingAnalysis): string {
   }
   return items.join('');
 }
-
-type NumberedDrawing = { id: string; level: DrawingLevel; title: string };

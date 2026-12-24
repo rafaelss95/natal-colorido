@@ -1,7 +1,7 @@
 import type { Drawing } from '#drawing/kit/drawing';
 import type { Frame } from '#drawing/parts/shapes';
 import { Color } from '#drawing/kit/color';
-import { cycleItem } from '#drawing/kit/list';
+import { itemAt } from '#drawing/kit/list';
 import { circle, ellipse, fixed, star } from '#drawing/kit/path';
 import { svgPath } from '#drawing/kit/path-text';
 import { PythonRandom } from '#drawing/kit/python-random';
@@ -29,7 +29,6 @@ const blockColors = [
   { fill: Color.RED, shade: Color.RED_SHADE },
   { fill: Color.BLUE, shade: Color.BLUE_SHADE },
   { fill: Color.GOLD, shade: Color.GOLD_SHADE },
-  { fill: Color.GREEN, shade: Color.GREEN_SHADE },
 ] as const;
 const blockSymbols = [BlockSymbolKind.STAR, BlockSymbolKind.HEART, BlockSymbolKind.CIRCLE] as const;
 const marshmallows = [
@@ -54,10 +53,10 @@ export function ball(drawing: Drawing, options: BallOptions): void {
   const { centerX, centerY, radius } = options;
   const body = circle(centerX, centerY, radius);
   drawing.shape(body, {
-    fill: options.fill ?? Color.RED,
+    fill: options.fill,
     shades: [
       {
-        fill: options.shade ?? Color.RED_SHADE,
+        fill: options.shade,
         path: circle(centerX + radius * 0.25, centerY + radius * 0.25, radius),
       },
     ],
@@ -90,8 +89,8 @@ export function blocks(drawing: Drawing, options: BlocksOptions): void {
     [left + size + 6, baseY - size],
     [left + size / 2 + 3, baseY - size * 2 - 4],
   ] as const;
-  for (const [index, [blockLeft, blockTop]] of positions.slice(0, options.count ?? 3).entries()) {
-    const colors = cycleItem(blockColors, index);
+  for (const [index, [blockLeft, blockTop]] of positions.entries()) {
+    const colors = itemAt(blockColors, index);
     box(drawing, {
       amount: 0.08,
       colorWidth: 6,
@@ -117,10 +116,10 @@ export function drum(drawing: Drawing, options: DrumOptions): void {
   drawing.shape(
     svgPath`M${centerX - width / 2} ${baseY - height}L${centerX - width / 2} ${baseY}A${width / 2} ${width * 0.14} 0 0 0 ${centerX + width / 2} ${baseY}L${centerX + width / 2} ${baseY - height}Z`,
     {
-      fill: options.fill ?? Color.RED,
+      fill: Color.RED,
       shades: [
         {
-          fill: options.shade ?? Color.RED_SHADE,
+          fill: Color.RED_SHADE,
           path: rightShade({
             height: height + width * 0.14,
             left: centerX - width / 2,
@@ -185,9 +184,8 @@ export function mug(drawing: Drawing, options: MugOptions): void {
   });
 }
 
-export function windowNight(drawing: Drawing, options: WindowNightOptions): void {
+export function windowNight(drawing: Drawing, options: Frame): void {
   const { height, left, top, width } = options;
-  const frame = options.frame ?? Color.WHITE;
   const pane = rectangle(options, 0.03);
   const shadeTop = fixed(top + height * 0.72);
   drawing.shape(pane, {
@@ -201,7 +199,7 @@ export function windowNight(drawing: Drawing, options: WindowNightOptions): void
       },
     ],
   });
-  const generator = new PythonRandom(options.seed ?? 2);
+  const generator = new PythonRandom(2);
   for (let index = 0; index < 6; index += 1) {
     const centerX = generator.uniform(left + 20, left + width - 20);
     const centerY = generator.uniform(top + 20, top + height * 0.55);
@@ -214,14 +212,14 @@ export function windowNight(drawing: Drawing, options: WindowNightOptions): void
   );
   drawing.line(
     svgPath`M${left + width / 2} ${top}L${left + width / 2} ${top + height}M${left} ${top + height / 2}L${left + width} ${top + height / 2}`,
-    { color: frame, colorWidth: 12, lineWidth: 5 },
+    { color: Color.WHITE, colorWidth: 12, lineWidth: 5 },
   );
   drawing.shape(pane, { colorWidth: 7, fill: Color.NONE, lineFill: Color.NONE, lineWidth: 6 });
   drawing.shape(
     rectangle({ height: 22, left: left - 16, top: top + height - 4, width: width + 32 }, 0.3),
     {
       colorWidth: 6,
-      fill: frame,
+      fill: Color.WHITE,
       lineWidth: 5,
       shades: [
         {
@@ -235,7 +233,7 @@ export function windowNight(drawing: Drawing, options: WindowNightOptions): void
 
 function blockSymbol(drawing: Drawing, { centerX, centerY, index, size }: BlockSymbol): void {
   const style = { colorWidth: 4, fill: Color.WHITE, lineWidth: 3.5 };
-  switch (cycleItem(blockSymbols, index)) {
+  switch (itemAt(blockSymbols, index)) {
     case BlockSymbolKind.CIRCLE:
       drawing.shape(circle(centerX, centerY, size * 0.22), style);
       return;
@@ -279,23 +277,16 @@ function mugDecoration(drawing: Drawing, pattern: MugPattern): void {
 export type BallOptions = {
   centerX: number;
   centerY: number;
-  fill?: string;
+  fill: string;
   radius: number;
-  shade?: string;
+  shade: string;
 };
 
 type BlockSymbol = { centerX: number; centerY: number; index: number; size: number };
 
-export type BlocksOptions = { baseY: number; count?: number; left: number; size: number };
+export type BlocksOptions = { baseY: number; left: number; size: number };
 
-export type DrumOptions = {
-  baseY: number;
-  centerX: number;
-  fill?: string;
-  height: number;
-  shade?: string;
-  width: number;
-};
+export type DrumOptions = { baseY: number; centerX: number; height: number; width: number };
 
 export type MugOptions = {
   baseY: number;
@@ -305,7 +296,3 @@ export type MugOptions = {
   shade: string;
   size: number;
 };
-
-export type WindowNightOptions = Frame & WindowNightStyle;
-
-type WindowNightStyle = { frame?: string; seed?: number };

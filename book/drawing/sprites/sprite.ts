@@ -9,19 +9,16 @@ export enum SpriteName {
   ALGODAO_ORNAMENT = 'algodao-ornament',
   ALGODAO_STAR = 'algodao-star',
   ALGODAO_TIPPING_HAT = 'algodao-tipping-hat',
-  CRISPIM = 'crispim',
   CRISPIM_KNEELING_WITH_GIFT = 'crispim-kneeling-with-gift',
   CRISPIM_PACKING_SACK = 'crispim-packing-sack',
   CRISPIM_RINGING_BELL = 'crispim-ringing-bell',
   CRISPIM_SLEDDING = 'crispim-sledding',
   CRISPIM_WALKING_WITH_SACK = 'crispim-walking-with-sack',
-  RUBI = 'rubi',
   RUBI_LEAPING = 'rubi-leaping',
   RUBI_ORNAMENT = 'rubi-ornament',
   RUBI_PRANCING = 'rubi-prancing',
   RUBI_SITTING = 'rubi-sitting',
   RUBI_SNIFFING_STAR = 'rubi-sniffing-star',
-  SLEIGH = 'sleigh',
 }
 
 export type Sprite = { bounds: SpriteBounds; color: string; line: string };

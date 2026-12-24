@@ -7,9 +7,10 @@ import { candyCane, stringLights } from '#drawing/parts/decorations';
 import { GiftPattern, wrappedGift } from '#drawing/parts/gifts';
 import { palette } from '#drawing/parts/palette';
 import { teddy } from '#drawing/parts/pets';
+import { backdrop, floor } from '#drawing/parts/room';
 import { santaHat } from '#drawing/parts/santa-hat';
 import { rectangle, rightShade } from '#drawing/parts/shapes';
-import { sparkleStar } from '#drawing/parts/sky';
+import { twinkles } from '#drawing/parts/sky';
 import { toyTruck } from '#drawing/parts/toy-truck';
 import { ball } from '#drawing/parts/toys';
 
@@ -48,20 +49,10 @@ const lightPoints = [
 
 export function drawSantaSack(): Drawing {
   const drawing = new Drawing(720, 900);
-  drawing.shape('M-10 -10L730 -10L730 910L-10 910Z', {
-    fill: SackColor.WALL,
-    lineFill: Color.WHITE,
-    lineStroke: null,
-    stroke: null,
-  });
+  backdrop(drawing, 910, SackColor.WALL);
   stringLights(drawing, { points: lightPoints, seed: 15 });
-  for (const [centerX, centerY] of sparkles) {
-    sparkleStar(drawing, { centerX, centerY, size: 16 });
-  }
-  drawing.shape('M-10 780L730 780L730 910L-10 910Z', {
-    fill: Color.WOOD,
-    shades: [{ fill: Color.WOOD_SHADE, path: 'M-10 840L730 840L730 910L-10 910Z' }],
-  });
+  twinkles(drawing, sparkles, 16);
+  floor(drawing, { fill: Color.WOOD, shade: Color.WOOD_SHADE, shadeTop: 840, top: 780 });
   drawToys(drawing);
   drawing.shape(
     'M150 780C90 700 100 520 200 450C230 420 260 400 280 380L440 380C460 400 490 420 520 450C620 520 630 700 570 780Z',

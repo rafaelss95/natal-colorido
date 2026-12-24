@@ -120,7 +120,7 @@ class SvgWriter {
     }
     const width = this.#isColor
       ? (style.colorWidth ?? COLOR_STROKE_WIDTH_IN_PIXELS)
-      : (style.lineWidth ?? style.colorWidth ?? LINE_STROKE_WIDTH_IN_PIXELS);
+      : (style.lineWidth ?? LINE_STROKE_WIDTH_IN_PIXELS);
     const color = this.#isColor ? style.color : style.lineColor;
     const strokeWidth = String(this.#strokeWidth(width));
     const stroke = `<path d="${path}" fill="none" stroke="${color}" stroke-width="${strokeWidth}" ${ROUND_ENDS}/>`;
@@ -146,7 +146,7 @@ class SvgWriter {
     if (!this.#isColor) {
       const width = String(this.#strokeWidth(style.lineWidth ?? LINE_STROKE_WIDTH_IN_PIXELS));
       const stroke =
-        style.lineStroke == null || style.lineStroke.length === 0
+        style.lineStroke == null
           ? ''
           : ` stroke="${style.lineStroke}" stroke-width="${width}" ${ROUND_JOINS}`;
       this.#body.push(`<path d="${path}" fill="${style.lineFill}" fill-rule="evenodd"${stroke}/>`);
@@ -155,10 +155,10 @@ class SvgWriter {
     this.#body.push(`<path d="${path}" fill="${style.fill}" fill-rule="evenodd"/>`);
     if (style.shades.length > 0) {
       const identifier = this.#clip(path);
-      const shades = style.shades.map(({ fill, opacity, path: shadePath }) => {
-        const opacityText = opacity == null ? '' : ` opacity="${opacity}"`;
-        return `<path d="${shadePath}" fill="${fill}" fill-rule="evenodd"${opacityText}/>`;
-      });
+      const shades = style.shades.map(
+        ({ fill, path: shadePath }) =>
+          `<path d="${shadePath}" fill="${fill}" fill-rule="evenodd"/>`,
+      );
       this.#body.push(`<g clip-path="url(#${identifier})">${shades.join('')}</g>`);
     }
     if (style.stroke != null) {
@@ -169,10 +169,10 @@ class SvgWriter {
     }
   }
 
-  #writeTube({ fill, innerWidth, lineFill, path }: TubeItem): void {
+  #writeTube({ fill, innerWidth, path }: TubeItem): void {
     const edge = this.#isColor ? COLOR_STROKE_WIDTH_IN_PIXELS : LINE_STROKE_WIDTH_IN_PIXELS;
     const outerWidth = String(innerWidth + TUBE_SIDE_COUNT * this.#strokeWidth(edge));
-    const innerColor = this.#isColor ? fill : lineFill;
+    const innerColor = this.#isColor ? fill : Color.WHITE;
     this.#body.push(
       `<path d="${path}" fill="none" stroke="${Color.OUTLINE}" stroke-width="${outerWidth}" ${ROUND_ENDS}/>`,
       `<path d="${path}" fill="none" stroke="${innerColor}" stroke-width="${String(innerWidth)}" ${ROUND_ENDS}/>`,

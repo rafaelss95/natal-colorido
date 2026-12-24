@@ -80,7 +80,6 @@
         "book/build/book.css",
         "book/build/crispim-mail.css",
         "book/build/logo-mark.svg",
-        "book/drawing/sprites/",
         "book/originals/"
       ],
       "script": "book:gift"

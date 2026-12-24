@@ -40,13 +40,7 @@ export function drawBells(): Drawing {
   drawing.tube('M-10 80Q360 180 730 80', { fill: Color.GREEN, innerWidth: 28 });
   for (let leafX = 20; leafX < 720; leafX += 60) {
     const leafY = 80 + 100 * (1 - ((leafX - 360) / 370) ** 2) * 0.75;
-    const { path } = lens({
-      angle: leafX % 120 === 0 ? -20 : 20,
-      centerX: leafX,
-      centerY: leafY,
-      length: 44,
-      width: 10,
-    });
+    const { path } = lens({ angle: 20, centerX: leafX, centerY: leafY, length: 44, width: 10 });
     drawing.shape(path, { colorWidth: 4, fill: Color.GREEN_LIGHT, lineWidth: 3.5 });
   }
   stringLights(drawing, { points: lightPoints, seed: 14, spacing: 46 });
@@ -61,22 +55,8 @@ function drawBellPair(drawing: Drawing): void {
     colorWidth: 6,
     lineWidth: 5,
   });
-  bell(drawing, {
-    angle: 12,
-    centerX: 230,
-    centerY: 560,
-    fill: Color.GOLD,
-    shade: Color.GOLD_SHADE,
-    size: 1.4,
-  });
-  bell(drawing, {
-    angle: -12,
-    centerX: 490,
-    centerY: 560,
-    fill: Color.GOLD,
-    shade: Color.GOLD_SHADE,
-    size: 1.4,
-  });
+  bell(drawing, { angle: 12, centerX: 230, centerY: 560, size: 1.4 });
+  bell(drawing, { angle: -12, centerX: 490, centerY: 560, size: 1.4 });
   for (const hollyX of [230, 490] as const) {
     holly(drawing, { centerX: hollyX, centerY: 470, size: 1 });
   }
@@ -102,12 +82,7 @@ function drawCandles(drawing: Drawing): void {
   }
   drawing.shape(ellipse(360, 884, 260, 30), { colorWidth: 6, fill: Color.GREEN, lineWidth: 5 });
   for (let hollyX = 130; hollyX < 600; hollyX += 60) {
-    holly(drawing, {
-      angle: hollyX % 120 === 0 ? 180 : 0,
-      centerX: hollyX,
-      centerY: 880,
-      size: 0.55,
-    });
+    holly(drawing, { centerX: hollyX, centerY: 880, size: 0.55 });
   }
 }
 

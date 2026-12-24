@@ -6,6 +6,7 @@ import type { BookPage } from '#source/ebook';
 import { colorVariant } from '#build/book-assets';
 import { rasterSharp } from '#build/image-files';
 import { captureImages } from '#build/pdf-printer';
+import { createRasterImage } from '#build/raster-image';
 import { renderSvgAtWidth } from '#build/svg-raster';
 import { watermarkSvg } from '#build/watermark';
 import { PageImage, samplePages } from '#source/ebook';
@@ -67,12 +68,10 @@ export async function writeBookPageImages(
   await captureImages(
     pages.map(({ html, page }) => ({
       html,
-      name: `page-${page}`,
       pixelRatio: 1,
       pngPath: join(workFolder, `${page}.png`),
       viewport: a4Viewport,
     })),
-    workFolder,
   );
   const watermark = Buffer.from(watermarkSvg(galleryFrame));
   for (const { fit, page } of pages) {
@@ -146,18 +145,13 @@ async function renderCover(svgPath: string, frame: CoverFrame): Promise<RasterIm
       : first;
   const left = Math.floor((rendered.width - frame.width) / CENTER_DIVISOR);
   const top = Math.floor((rendered.height - frame.height) / CENTER_DIVISOR);
-  const cropped = new Uint8Array(frame.width * frame.height * RGB_CHANNEL_COUNT);
+  const cropped = createRasterImage(frame.width, frame.height, RGB_CHANNEL_COUNT);
   const rowLength = frame.width * RGB_CHANNEL_COUNT;
   for (let row = 0; row < frame.height; row += 1) {
     const start = ((top + row) * rendered.width + left) * RGB_CHANNEL_COUNT;
-    cropped.set(rendered.pixels.subarray(start, start + rowLength), row * rowLength);
+    cropped.pixels.set(rendered.pixels.subarray(start, start + rowLength), row * rowLength);
   }
-  return {
-    channelCount: RGB_CHANNEL_COUNT,
-    height: frame.height,
-    pixels: cropped,
-    width: frame.width,
-  };
+  return cropped;
 }
 
 export type BookPageDocument = { fit: PageFit; html: string; page: BookPage };

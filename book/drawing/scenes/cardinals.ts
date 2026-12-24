@@ -5,12 +5,7 @@ import { bird, bunny } from '#drawing/parts/animals';
 import { bell } from '#drawing/parts/decorations';
 import { holly } from '#drawing/parts/holly';
 import { ground, house, pine } from '#drawing/parts/landscape';
-import { moon, skySprinkle, snowflake } from '#drawing/parts/sky';
-
-enum CardinalsColor {
-  WALL = '#f6c9a6',
-  WALL_SHADE = '#e7ad84',
-}
+import { flurry, moon, skySprinkle } from '#drawing/parts/sky';
 
 const snowCaps = [
   [60, 488],
@@ -103,13 +98,7 @@ function drawUpperBranch(drawing: Drawing): void {
   holly(drawing, { angle: -12, centerX: 90, centerY: 168, size: 0.9 });
   bird(drawing, { centerX: 196, centerY: 158, fill: Color.RED, shade: Color.RED_SHADE, size: 0.9 });
   drawing.line('M60 160L60 214', { colorWidth: 4, lineWidth: 3.5 });
-  bell(drawing, {
-    centerX: 60,
-    centerY: 244,
-    fill: Color.GOLD,
-    shade: Color.GOLD_SHADE,
-    size: 0.4,
-  });
+  bell(drawing, { centerX: 60, centerY: 244, size: 0.4 });
 }
 
 function drawCottage(drawing: Drawing): void {
@@ -118,14 +107,12 @@ function drawCottage(drawing: Drawing): void {
     baseY: 860,
     height: 120,
     left: 420,
-    wall: CardinalsColor.WALL,
-    wallShade: CardinalsColor.WALL_SHADE,
+    wall: Color.PEACH,
+    wallShade: Color.PEACH_SHADE,
     width: 180,
   });
   pine(drawing, { baseY: 860, centerX: 640, height: 180, width: 80 });
   pine(drawing, { baseY: 860, centerX: 100, height: 160, width: 74 });
   bunny(drawing, { baseY: 880, centerX: 260, size: 0.45 });
-  for (const [centerX, centerY] of snowflakes) {
-    snowflake(drawing, { centerX, centerY, size: 12, strokeWidth: 4 });
-  }
+  flurry(drawing, snowflakes, 12);
 }

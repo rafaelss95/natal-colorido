@@ -9,7 +9,7 @@ import { holly } from '#drawing/parts/holly';
 import { ground, pine } from '#drawing/parts/landscape';
 import { OrnamentPattern, ornament } from '#drawing/parts/ornament';
 import { santaHat } from '#drawing/parts/santa-hat';
-import { skySprinkle, snowflake } from '#drawing/parts/sky';
+import { flurry, skySprinkle } from '#drawing/parts/sky';
 
 enum OwlMoonColor {
   MOON_SHADE = '#f9d86a',
@@ -86,9 +86,7 @@ export function drawOwlMoon(): Drawing {
   drawBranchFriends(drawing);
   ground(drawing, 760);
   bunny(drawing, { baseY: 880, centerX: 360, size: 0.55 });
-  for (const [centerX, centerY] of snowflakes) {
-    snowflake(drawing, { centerX, centerY, size: 12, strokeWidth: 4 });
-  }
+  flurry(drawing, snowflakes, 12);
   return drawing;
 }
 
@@ -103,7 +101,6 @@ function drawMoon(drawing: Drawing): void {
     drawing.shape(circle(centerX, centerY, radius), {
       colorWidth: 4,
       fill: OwlMoonColor.MOON_SHADE,
-      lineFill: Color.WHITE,
       lineWidth: 3.5,
     });
   }

@@ -1,4 +1,4 @@
-import { roundHalfToEven } from '#build/python-number';
+import { roundToDigits } from '#drawing/kit/number-format';
 import { HexColorError } from '#source/errors/hex-color-error';
 
 const HEX_PAIR_LENGTH = 2;
@@ -7,7 +7,7 @@ const HEX_COLOR_PATTERN = /^#(?<red>[\da-f]{2})(?<green>[\da-f]{2})(?<blue>[\da-
 
 export function formatHexColor({ blue, green, red }: RgbColor): string {
   const pairs = [red, green, blue].map((channel) =>
-    roundHalfToEven(channel).toString(HEX_RADIX).padStart(HEX_PAIR_LENGTH, '0'),
+    roundToDigits(channel, 0).toString(HEX_RADIX).padStart(HEX_PAIR_LENGTH, '0'),
   );
   return `#${pairs.join('')}`;
 }

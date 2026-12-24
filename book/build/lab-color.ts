@@ -1,5 +1,5 @@
 import type { RgbColor } from '#build/rgb-color';
-import { roundHalfToEven } from '#build/python-number';
+import { roundToDigits } from '#drawing/kit/number-format';
 
 const A_SCALE = 500;
 const B_SCALE = 200;
@@ -90,7 +90,7 @@ function buildCubeRootTable(): Int32Array {
             value * Math.fround(CUBE_ROOT_LINEAR_SCALE) + Math.fround(CUBE_ROOT_LINEAR_BIAS),
           )
         : Math.fround(value ** CUBE_ROOT_EXPONENT);
-    table[index] = roundHalfToEven(Math.fround((1 << COMBINED_SHIFT) * root));
+    table[index] = roundToDigits(Math.fround((1 << COMBINED_SHIFT) * root), 0);
   }
   table[cubeRootTableOverride.index] = cubeRootTableOverride.value;
   return table;
@@ -100,7 +100,7 @@ function buildGammaTable(): Int32Array {
   const table = new Int32Array(CHANNEL_MAXIMUM + 1);
   for (let index = 0; index <= CHANNEL_MAXIMUM; index += 1) {
     const value = Math.fround(index / CHANNEL_MAXIMUM);
-    table[index] = roundHalfToEven(Math.fround(GAMMA_TABLE_SCALE * applyGamma(value)));
+    table[index] = roundToDigits(Math.fround(GAMMA_TABLE_SCALE * applyGamma(value)), 0);
   }
   return table;
 }

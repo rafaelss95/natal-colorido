@@ -5,7 +5,7 @@ import { ColorName } from '#source/color-name';
 const CLAMPED_SIZE_IN_PIXELS = 10;
 const LABEL_COLUMN_NUMBER = 270;
 const LABEL_ROW_NUMBER = 127;
-const LABEL_SIZE_IN_PIXELS = 14.66;
+const LABEL_SIZE_IN_PIXELS = 14.7;
 const SHEET_HEIGHT_IN_PIXELS = 900;
 const SHEET_WIDTH_IN_PIXELS = 720;
 const analysis = {
@@ -17,21 +17,11 @@ const analysis = {
   regions: [
     { label: null, number: 0 },
     {
-      label: {
-        column: LABEL_COLUMN_NUMBER,
-        isSizeClamped: false,
-        row: LABEL_ROW_NUMBER,
-        size: LABEL_SIZE_IN_PIXELS,
-      },
+      label: { column: LABEL_COLUMN_NUMBER, row: LABEL_ROW_NUMBER, size: LABEL_SIZE_IN_PIXELS },
       number: 1,
     },
     {
-      label: {
-        column: LABEL_COLUMN_NUMBER,
-        isSizeClamped: true,
-        row: LABEL_ROW_NUMBER,
-        size: CLAMPED_SIZE_IN_PIXELS,
-      },
+      label: { column: LABEL_COLUMN_NUMBER, row: LABEL_ROW_NUMBER, size: CLAMPED_SIZE_IN_PIXELS },
       number: 2,
     },
   ],

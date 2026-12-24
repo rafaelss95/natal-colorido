@@ -6,6 +6,7 @@ import { svgPath } from '#drawing/kit/path-text';
 import { Version } from '#drawing/kit/version';
 import { stringLights, wreath } from '#drawing/parts/decorations';
 import { gingerbread } from '#drawing/parts/gingerbread';
+import { backdrop, floor } from '#drawing/parts/room';
 import { rectangle, rightShade } from '#drawing/parts/shapes';
 import { windowNight } from '#drawing/parts/toys';
 
@@ -13,8 +14,6 @@ enum BakeryColor {
   CLOTH = '#f0f4f7',
   CLOTH_SHADE = '#dfe6ec',
   CLOTH_STRIPE = '#e3eef5',
-  COOKIE = '#e0a95e',
-  COOKIE_SHADE = '#c58a40',
   PAPER = '#fff8ef',
   WALL = '#fff1d6',
   WALL_SHADE = '#f7e0b5',
@@ -50,12 +49,7 @@ const lightPoints = [
 
 export function drawGingerbreadFamily(): Drawing {
   const drawing = new Drawing(720, 900);
-  drawing.shape('M-10 -10L730 -10L730 560L-10 560Z', {
-    fill: BakeryColor.WALL,
-    lineFill: Color.WHITE,
-    lineStroke: null,
-    stroke: null,
-  });
+  backdrop(drawing, 560, BakeryColor.WALL);
   for (let row = 0; row * 60 + 30 < 560; row += 1) {
     const dotY = 30 + row * 60;
     for (let dotX = 30 + (row % 2 === 1 ? 30 : 0); dotX < 730; dotX += 60) {
@@ -66,15 +60,16 @@ export function drawGingerbreadFamily(): Drawing {
   windowNight(drawing, { height: 230, left: 60, top: 110, width: 210 });
   drawShelf(drawing);
   wreath(drawing, { centerX: 500, centerY: 410, radius: 82 });
-  drawing.shape('M-10 560L730 560L730 910L-10 910Z', {
+  floor(drawing, {
     fill: BakeryColor.CLOTH,
-    shades: [{ fill: BakeryColor.CLOTH_SHADE, path: 'M-10 760L730 760L730 910L-10 910Z' }],
+    shade: BakeryColor.CLOTH_SHADE,
+    shadeTop: 760,
+    top: 560,
   });
   for (let stripeX = -10; stripeX < 730; stripeX += 60) {
     drawing.line(svgPath`M${stripeX} 560L${stripeX} 910`, {
       color: BakeryColor.CLOTH_STRIPE,
       colorWidth: 20,
-      lineWidth: 0.1,
       only: Version.COLOR,
     });
   }
@@ -178,7 +173,7 @@ function drawTray(drawing: Drawing): void {
   gingerbread(drawing, { centerX: 250, size: 1, top: 640 });
   gingerbread(drawing, {
     centerX: 400,
-    fill: BakeryColor.COOKIE_SHADE,
+    fill: Color.COOKIE_SHADE,
     shade: Color.BROWN,
     size: 0.8,
     top: 660,
@@ -187,9 +182,9 @@ function drawTray(drawing: Drawing): void {
   for (const [centerX, centerY] of starCookies) {
     drawing.shape(star(centerX, centerY, 26, 12), {
       colorWidth: 5,
-      fill: BakeryColor.COOKIE,
+      fill: Color.COOKIE,
       lineWidth: 4.5,
-      shades: [{ fill: BakeryColor.COOKIE_SHADE, path: star(centerX + 4, centerY + 4, 26, 12) }],
+      shades: [{ fill: Color.COOKIE_SHADE, path: star(centerX + 4, centerY + 4, 26, 12) }],
     });
     drawing.line(star(centerX, centerY, 15, 7), {
       color: Color.WHITE,

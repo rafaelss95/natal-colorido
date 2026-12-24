@@ -35,7 +35,7 @@ export const giftCardPoses = cardPoses.map(({ name }) => name);
 
 export function giftCardHtml(assets: CrispimMailAssets): string {
   const viewBox = `0 0 ${String(CARD_WIDTH_IN_PIXELS)} ${String(CARD_HEIGHT_IN_PIXELS)}`;
-  const backdrop = `<svg class="card-backdrop" viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg">${starShapesSvg(cardStars, 'card-star')}<ellipse class="card-hill" cx="300" cy="930" rx="560" ry="310"/></svg>`;
+  const backdrop = `<svg class="fill-parent" viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg">${starShapesSvg(cardStars)}<ellipse class="card-hill" cx="300" cy="930" rx="560" ry="310"/></svg>`;
   const poses = cardPoses.map(
     ({ className, name }) =>
       `<img alt="" class="${className}" src="${colorPoseUrl(assets, name)}">`,

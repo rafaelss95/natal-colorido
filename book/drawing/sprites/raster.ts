@@ -19,9 +19,8 @@ export async function renderSvgFile(filePath: string, width: number): Promise<Gr
   try {
     execFileSync('rsvg-convert', ['-w', String(width), '-b', 'white', '-o', pngPath, filePath]);
     const metadata = await sharp(pngPath).metadata();
-    const channelCount = metadata.hasAlpha ? metadata.channels - 1 : metadata.channels;
     const data = await sharp(pngPath).removeAlpha().raw().toBuffer();
-    return grayFromRgb(data, { channelCount, height: metadata.height, width: metadata.width });
+    return grayFromRgb(data, metadata.width, metadata.height);
   } finally {
     rmSync(folder, { force: true, recursive: true });
   }
@@ -38,20 +37,18 @@ export async function renderSvgText(
     .removeAlpha()
     .raw()
     .toBuffer();
-  return grayFromRgb(data, { channelCount: RGB_CHANNEL_COUNT, height, width });
+  return grayFromRgb(data, width, height);
 }
 
-function grayFromRgb(data: Uint8Array, { channelCount, height, width }: RasterShape): GrayImage {
+function grayFromRgb(data: Uint8Array, width: number, height: number): GrayImage {
   const pixels = new Uint8Array(width * height);
   for (let index = 0; index < pixels.length; index += 1) {
-    const offset = index * channelCount;
+    const offset = index * RGB_CHANNEL_COUNT;
     const [red = 0, green = 0, blue = 0] = data.subarray(offset, offset + RGB_CHANNEL_COUNT);
     const weighted = red * RED_WEIGHT + green * GREEN_WEIGHT + blue * BLUE_WEIGHT + WEIGHT_ROUNDING;
-    pixels[index] = channelCount < RGB_CHANNEL_COUNT ? red : weighted >> WEIGHT_SHIFT_IN_BITS;
+    pixels[index] = weighted >> WEIGHT_SHIFT_IN_BITS;
   }
   return { height, pixels, width };
 }
 
 export type GrayImage = { height: number; pixels: Uint8Array; width: number };
-
-type RasterShape = { channelCount: number; height: number; width: number };

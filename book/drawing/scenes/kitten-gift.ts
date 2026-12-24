@@ -1,13 +1,13 @@
 import { Color } from '#drawing/kit/color';
 import { Drawing } from '#drawing/kit/drawing';
-import { cycleItem } from '#drawing/kit/list';
 import { circle, fixed, star } from '#drawing/kit/path';
 import { svgPath } from '#drawing/kit/path-text';
 import { candyCane, wreath } from '#drawing/parts/decorations';
 import { OrnamentPattern, ornament } from '#drawing/parts/ornament';
 import { kitten } from '#drawing/parts/pets';
+import { backdrop, floor } from '#drawing/parts/room';
 import { box, rectangle, rightShade } from '#drawing/parts/shapes';
-import { snowflake, sparkleStar } from '#drawing/parts/sky';
+import { twinkles } from '#drawing/parts/sky';
 import { windowNight } from '#drawing/parts/toys';
 
 enum KittenColor {
@@ -15,17 +15,11 @@ enum KittenColor {
   WALL_SHADE = '#cfe2f4',
 }
 
-const ornamentPatterns = [
-  OrnamentPattern.DOTS,
-  OrnamentPattern.BAND,
-  OrnamentPattern.STAR,
-  OrnamentPattern.STRIPES,
-] as const;
 const hangingOrnaments = [
-  { centerX: 120, fill: Color.RED, shade: Color.RED_SHADE },
-  { centerX: 250, fill: Color.GOLD, shade: Color.GOLD_SHADE },
-  { centerX: 470, fill: Color.BLUE, shade: Color.BLUE_SHADE },
-  { centerX: 600, fill: Color.PURPLE, shade: Color.PURPLE_SHADE },
+  { centerX: 120, fill: Color.RED, pattern: OrnamentPattern.DOTS, shade: Color.RED_SHADE },
+  { centerX: 250, fill: Color.GOLD, pattern: OrnamentPattern.STAR, shade: Color.GOLD_SHADE },
+  { centerX: 470, fill: Color.BLUE, pattern: OrnamentPattern.STAR, shade: Color.BLUE_SHADE },
+  { centerX: 600, fill: Color.PURPLE, pattern: OrnamentPattern.DOTS, shade: Color.PURPLE_SHADE },
 ] as const;
 const sparkles = [
   [250, 250],
@@ -44,50 +38,29 @@ export function drawKittenGift(): Drawing {
 }
 
 function drawWall(drawing: Drawing): void {
-  drawing.shape('M-10 -10L730 -10L730 700L-10 700Z', {
-    fill: KittenColor.WALL,
-    lineFill: Color.WHITE,
-    lineStroke: null,
-    stroke: null,
-  });
+  backdrop(drawing, 700, KittenColor.WALL);
   for (let patternY = 40; patternY < 700; patternY += 90) {
     for (let patternX = 40; patternX < 730; patternX += 90) {
       const centerX = patternX + (Math.floor(patternY / 90) % 2 === 1 ? 45 : 0);
-      if ((patternX + patternY) % 180 === 40) {
-        snowflake(drawing, { centerX, centerY: patternY, size: 14, strokeWidth: 4 });
-      } else {
-        drawing.paint(circle(centerX, patternY, 6), { fill: KittenColor.WALL_SHADE });
-      }
+      drawing.paint(circle(centerX, patternY, 6), { fill: KittenColor.WALL_SHADE });
     }
   }
   drawing.tube('M-10 60Q180 140 360 70Q540 140 730 60', { fill: Color.GREEN, innerWidth: 22 });
-  for (const { centerX, fill, shade } of hangingOrnaments) {
+  for (const { centerX, fill, pattern, shade } of hangingOrnaments) {
     const hookY = 60 + 60 * Math.sin((centerX / 720) * Math.PI * 2) ** 2 + 40;
     drawing.line(svgPath`M${centerX} ${fixed(hookY - 30)}L${centerX} ${fixed(hookY + 20)}`, {
       colorWidth: 4,
       lineWidth: 3.5,
     });
-    ornament(drawing, {
-      centerX,
-      centerY: hookY + 70,
-      fill,
-      pattern: cycleItem(ornamentPatterns, centerX % 4),
-      radius: 30,
-      shade,
-    });
+    ornament(drawing, { centerX, centerY: hookY + 70, fill, pattern, radius: 30, shade });
   }
   wreath(drawing, { centerX: 95, centerY: 330, radius: 70 });
   windowNight(drawing, { height: 170, left: 560, top: 230, width: 130 });
-  for (const [centerX, centerY] of sparkles) {
-    sparkleStar(drawing, { centerX, centerY, size: 14 });
-  }
+  twinkles(drawing, sparkles, 14);
 }
 
 function drawFloor(drawing: Drawing): void {
-  drawing.shape('M-10 700L730 700L730 910L-10 910Z', {
-    fill: Color.WOOD,
-    shades: [{ fill: Color.WOOD_SHADE, path: 'M-10 800L730 800L730 910L-10 910Z' }],
-  });
+  floor(drawing, { fill: Color.WOOD, shade: Color.WOOD_SHADE, shadeTop: 800, top: 700 });
   for (let boardX = 0; boardX < 730; boardX += 80) {
     drawing.line(svgPath`M${boardX} 700L${boardX - 30} 910`, {
       color: Color.WOOD_SHADE,
@@ -119,13 +92,7 @@ function drawGiftBox(drawing: Drawing): void {
     svgPath`M${left - 20} ${top - 30}L${left + 60} ${top - 140}L${left + 140} ${top - 120}L${left + 40} ${top - 10}Z`,
     { colorWidth: 6, fill: Color.RED, lineWidth: 5 },
   );
-  kitten(drawing, {
-    baseY: top + 40,
-    centerX: 360,
-    fill: Color.ORANGE,
-    shade: Color.ORANGE_SHADE,
-    size: 1,
-  });
+  kitten(drawing, { baseY: top + 40, centerX: 360, size: 1 });
   box(drawing, { ...giftBox, amount: 0.03, fill: Color.RED, shade: Color.RED_SHADE });
   const ribbon = { height, left: left + width / 2 - 30, top, width: 60 };
   drawing.shape(rectangle(ribbon, 0.02), {
@@ -138,9 +105,6 @@ function drawGiftBox(drawing: Drawing): void {
     for (let column = 0; column < 4; column += 1) {
       const starX = left + 40 + column * 100 + (column < 2 ? 0 : 30);
       const starY = top + 60 + row * 80;
-      if (left + width / 2 - 40 < starX && starX < left + width / 2 + 40) {
-        continue;
-      }
       drawing.shape(star(starX, starY, 16, 7), {
         colorWidth: 4,
         fill: Color.WHITE,

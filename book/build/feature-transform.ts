@@ -1,4 +1,4 @@
-import type { GridSize } from '#build/connected-components';
+import type { GridSize } from '#build/raster-image';
 
 const HIDDEN_CHECK_POINT_COUNT = 2;
 
@@ -14,13 +14,21 @@ export function nearestFeaturePixels(isFeature: Uint8Array, size: GridSize): Int
     }
     let position = 0;
     for (let column = 0; column < size.width; column += 1) {
-      position = closestEnvelopePosition(line, envelope, { column, last, position });
+      position = closestPosition(
+        (candidate) => columnDistance(line, envelope[candidate] ?? 0, column),
+        last,
+        position,
+      );
       const featureColumn = envelope[position] ?? 0;
       nearest[row * size.width + column] =
         (featureRows[row * size.width + featureColumn] ?? 0) * size.width + featureColumn;
     }
   }
   return nearest;
+}
+
+function columnDistance(line: FeatureLine, featureColumn: number, column: number): number {
+  return rowDistance(line, featureColumn) + (featureColumn - column) * (featureColumn - column);
 }
 
 function envelopeOf(line: FeatureLine): ReadonlyArray<number> {
@@ -40,40 +48,13 @@ function envelopeOf(line: FeatureLine): ReadonlyArray<number> {
   return envelope;
 }
 
-function closestEnvelopePosition(
-  line: FeatureLine,
-  envelope: ReadonlyArray<number>,
-  { column, last, position }: EnvelopeQuery,
+function closestPosition(
+  distanceTo: (position: number) => number,
+  last: number,
+  start: number,
 ): number {
-  const distanceTo = (candidate: number): number =>
-    rowDistance(line, candidate) + (candidate - column) * (candidate - column);
-  let closest = position;
-  let best = distanceTo(envelope[closest] ?? 0);
-  while (closest < last) {
-    const next = distanceTo(envelope[closest + 1] ?? 0);
-    if (best <= next) {
-      break;
-    }
-    best = next;
-    closest += 1;
-  }
-  return closest;
-}
-
-function closestRowPosition(
-  rows: Int32Array,
-  rowCount: number,
-  row: number,
-  position: number,
-): number {
-  let closest = position;
-  let best = Math.abs((rows[closest] ?? 0) - row);
-  while (closest < rowCount - 1) {
-    const next = Math.abs((rows[closest + 1] ?? 0) - row);
-    if (best <= next) {
-      break;
-    }
-    best = next;
+  let closest = start;
+  while (closest < last && distanceTo(closest) > distanceTo(closest + 1)) {
     closest += 1;
   }
   return closest;
@@ -109,7 +90,11 @@ function nearestRowsInColumns(isFeature: Uint8Array, { height, width }: GridSize
     }
     let position = 0;
     for (let row = 0; row < height; row += 1) {
-      position = closestRowPosition(rows, rowCount, row, position);
+      position = closestPosition(
+        (candidate) => Math.abs((rows[candidate] ?? 0) - row),
+        rowCount - 1,
+        position,
+      );
       featureRows[row * width + column] = rows[position] ?? 0;
     }
   }
@@ -120,7 +105,5 @@ function rowDistance({ featureRows, row, width }: FeatureLine, column: number): 
   const featureRow = featureRows[row * width + column] ?? 0;
   return (featureRow - row) * (featureRow - row);
 }
-
-type EnvelopeQuery = { column: number; last: number; position: number };
 
 type FeatureLine = { featureRows: Int32Array; row: number; width: number };

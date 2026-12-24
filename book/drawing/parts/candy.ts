@@ -40,7 +40,6 @@ export function lollipop(drawing: Drawing, options: LollipopOptions): void {
   drawing.tube(svgPath`M${centerX} ${centerY + radius - 4}L${centerX} ${options.stickBottom}`, {
     fill: Color.WHITE,
     innerWidth: 10,
-    lineFill: Color.WHITE,
   });
   drawing.shape(circle(centerX, centerY, radius), {
     fill: options.fill,
@@ -56,7 +55,7 @@ export function lollipop(drawing: Drawing, options: LollipopOptions): void {
     spiral += `L${fixed(centerX + distance * Math.cos(angle))} ${fixed(centerY + distance * Math.sin(angle))}`;
   }
   drawing.line(spiral, { color: Color.WHITE, colorWidth: 9, lineWidth: 4.5 });
-  drawing.line(spiral, { colorWidth: 4, lineWidth: 0.1, only: Version.COLOR });
+  drawing.line(spiral, { colorWidth: 4, only: Version.COLOR });
   drawing.shape(
     roundedPolygon(
       [
@@ -89,8 +88,8 @@ export function peppermint(drawing: Drawing, { centerX, centerY, radius }: Circl
       svgPath`A${outer} ${outer} 0 0 1 ${fixed(centerX + outer * Math.cos(end))} ${fixed(centerY + outer * Math.sin(end))}`,
       `L${fixed(centerX + inner * Math.cos(end))} ${fixed(centerY + inner * Math.sin(end))}Z`,
     ].join('');
-    drawing.shape(path, { fill: Color.RED, lineFill: Color.WHITE, lineWidth: 3, stroke: null });
-    drawing.line(path, { colorWidth: 0.1, lineWidth: 3, only: Version.LINE });
+    drawing.shape(path, { fill: Color.RED, lineWidth: 3, stroke: null });
+    drawing.line(path, { lineWidth: 3, only: Version.LINE });
   }
 }
 

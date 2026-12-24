@@ -4,6 +4,7 @@ import { circle } from '#drawing/kit/path';
 import { candyCane, stringLights } from '#drawing/parts/decorations';
 import { GiftPattern, wrappedGift } from '#drawing/parts/gifts';
 import { kitten, teddy } from '#drawing/parts/pets';
+import { floor } from '#drawing/parts/room';
 import { rectangle } from '#drawing/parts/shapes';
 import { skySprinkle } from '#drawing/parts/sky';
 import { ball, blocks } from '#drawing/parts/toys';
@@ -107,10 +108,7 @@ export function drawGiftPile(): Drawing {
   const drawing = new Drawing(720, 900);
   stringLights(drawing, { points: lightPoints, seed: 12 });
   skySprinkle(drawing, skyPoints, 71);
-  drawing.shape('M-10 780L730 780L730 910L-10 910Z', {
-    fill: Color.WOOD,
-    shades: [{ fill: Color.WOOD_SHADE, path: 'M-10 850L730 850L730 910L-10 910Z' }],
-  });
+  floor(drawing, { fill: Color.WOOD, shade: Color.WOOD_SHADE, shadeTop: 850, top: 780 });
   for (const [index, present] of presents.entries()) {
     wrappedGift(drawing, { ...present, seed: index });
   }
@@ -130,13 +128,7 @@ export function drawGiftPile(): Drawing {
     colorWidth: 4,
     lineWidth: 3,
   });
-  kitten(drawing, {
-    baseY: 800,
-    centerX: 650,
-    fill: Color.ORANGE,
-    shade: Color.ORANGE_SHADE,
-    size: 0.42,
-  });
+  kitten(drawing, { baseY: 800, centerX: 650, size: 0.42 });
   teddy(drawing, { baseY: 830, centerX: 70, scarf: Color.GREEN, size: 0.3 });
   candyCane(drawing, { bottom: 840, isFlipped: true, left: 560, top: 680 });
   ball(drawing, {
@@ -146,6 +138,6 @@ export function drawGiftPile(): Drawing {
     radius: 40,
     shade: Color.RED_SHADE,
   });
-  blocks(drawing, { baseY: 860, count: 3, left: 380, size: 40 });
+  blocks(drawing, { baseY: 860, left: 380, size: 40 });
   return drawing;
 }

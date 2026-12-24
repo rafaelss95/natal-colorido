@@ -170,7 +170,7 @@ From `source/copy.ts`, each output counts only the texts and functions its files
 
 The checkout link lives alone in `source/checkout-link.ts` and is never an input, so a new checkout link does not ask for a new video or a new book.
 
-The drawing step reads `book/drawing` and `book/originals`. The book and the Correio do Crispim read `book/art`, `book/build`, the copy, and the drawing list. The book also reads the video poster, and the Correio also reads `book/originals` and the sprite code.
+The drawing step reads `book/drawing` and `book/originals`. The book and the Correio do Crispim read `book/art`, `book/build`, the copy, the drawing list, and the files of `book/drawing` they import. The book also reads the video poster, and the Correio also reads `book/originals`.
 
 The video reads the record script, every file the game page imports, followed through layouts, components, scripts, and `source`, the global styles, and the files of Mel, o ursinho. The toolkit follows those imports, so a change that only the shop uses does not ask for a new video. Tests and checks are never inputs.
 

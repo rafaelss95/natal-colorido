@@ -2,7 +2,7 @@ import type { SpriteSource } from '#drawing/sprites/sprite';
 import { Drawing } from '#drawing/kit/drawing';
 import { character } from '#drawing/parts/character';
 import { ground } from '#drawing/parts/landscape';
-import { skySprinkle, snowflake } from '#drawing/parts/sky';
+import { flurry, skySprinkle } from '#drawing/parts/sky';
 import { SpriteName } from '#drawing/sprites/sprite';
 
 const snowflakes = [
@@ -25,9 +25,7 @@ export function drawSnowman(sprites: SpriteSource): Drawing {
   const drawing = new Drawing(720, 900);
   skySprinkle(drawing, skyPoints, 412);
   ground(drawing, 760);
-  for (const [centerX, centerY] of snowflakes) {
-    snowflake(drawing, { centerX, centerY, size: 12, strokeWidth: 4 });
-  }
+  flurry(drawing, snowflakes, 12);
   character(drawing, sprites(SpriteName.ALGODAO), { baseY: 830, centerX: 360, height: 700 });
   return drawing;
 }

@@ -3,17 +3,16 @@ import type { CreaturePlacement } from '#drawing/parts/animals';
 import { Color } from '#drawing/kit/color';
 import { circle, ellipse, ellipsePoints, scallopsAlong } from '#drawing/kit/path';
 import { svgPath } from '#drawing/kit/path-text';
+import { groupPlacement } from '#drawing/parts/animals';
 import { cheek, cuteEye } from '#drawing/parts/face';
 import { disc, rectangle } from '#drawing/parts/shapes';
 
-export function kitten(drawing: Drawing, options: PetOptions): void {
-  const fill = options.fill ?? Color.GRAY;
-  const shade = options.shade ?? Color.GRAY_DARK;
-  drawing.group(placementOf(options), () => {
-    drawing.tube('M50 -30C120 -30 120 -110 80 -130', { fill, innerWidth: 16 });
+export function kitten(drawing: Drawing, options: CreaturePlacement): void {
+  drawing.group(groupPlacement(options), () => {
+    drawing.tube('M50 -30C120 -30 120 -110 80 -130', { fill: Color.ORANGE, innerWidth: 16 });
     drawing.shape(ellipse(0, -70, 66, 72), {
-      fill,
-      shades: [{ fill: shade, path: ellipse(16, -60, 62, 68) }],
+      fill: Color.ORANGE,
+      shades: [{ fill: Color.ORANGE_SHADE, path: ellipse(16, -60, 62, 68) }],
     });
     drawing.shape(ellipse(0, -60, 34, 46), { colorWidth: 5, fill: Color.WHITE, lineWidth: 4.5 });
     for (const pawX of [-30, 30] as const) {
@@ -26,7 +25,7 @@ export function kitten(drawing: Drawing, options: PetOptions): void {
     for (const side of [-1, 1] as const) {
       drawing.shape(svgPath`M${side * 20} -250L${side * 70} -290L${side * 70} -220Z`, {
         colorWidth: 6,
-        fill,
+        fill: Color.ORANGE,
         lineWidth: 5,
       });
       drawing.shape(svgPath`M${side * 34} -246L${side * 62} -270L${side * 62} -232Z`, {
@@ -36,12 +35,12 @@ export function kitten(drawing: Drawing, options: PetOptions): void {
       });
     }
     drawing.shape(ellipse(0, -196, 76, 66), {
-      fill,
-      shades: [{ fill: shade, path: ellipse(16, -186, 72, 62) }],
+      fill: Color.ORANGE,
+      shades: [{ fill: Color.ORANGE_SHADE, path: ellipse(16, -186, 72, 62) }],
     });
     for (const stripeX of [-20, 0, 20] as const) {
       drawing.line(svgPath`M${stripeX} -258L${stripeX} -238`, {
-        color: shade,
+        color: Color.ORANGE_SHADE,
         colorWidth: 5,
         lineWidth: 4,
       });
@@ -66,19 +65,20 @@ function kittenFace(drawing: Drawing): void {
   cheek(drawing, { centerX: 46, centerY: -176, radiusX: 10, radiusY: 6 });
 }
 
-export function puppy(drawing: Drawing, options: PuppyOptions): void {
-  const fill = options.fill ?? Color.TAN;
-  const shade = options.shade ?? Color.TAN_SHADE;
-  const spot = options.spot ?? Color.FUR_BROWN;
-  drawing.group(placementOf(options), () => {
-    drawing.tube('M60 -50C110 -60 120 -110 100 -130', { fill, innerWidth: 18 });
+export function puppy(drawing: Drawing, options: CreaturePlacement): void {
+  drawing.group(groupPlacement(options), () => {
+    drawing.tube('M60 -50C110 -60 120 -110 100 -130', { fill: Color.TAN, innerWidth: 18 });
     drawing.shape(ellipse(0, -80, 76, 82), {
-      fill,
-      shades: [{ fill: shade, path: ellipse(18, -70, 72, 78) }],
+      fill: Color.TAN,
+      shades: [{ fill: Color.TAN_SHADE, path: ellipse(18, -70, 72, 78) }],
     });
-    drawing.shape(ellipse(30, -110, 26, 20), { colorWidth: 5, fill: spot, lineWidth: 4.5 });
+    drawing.shape(ellipse(30, -110, 26, 20), {
+      colorWidth: 5,
+      fill: Color.FUR_BROWN,
+      lineWidth: 4.5,
+    });
     for (const pawX of [-34, 34] as const) {
-      drawing.shape(ellipse(pawX, -12, 28, 18), { colorWidth: 5, fill, lineWidth: 4.5 });
+      drawing.shape(ellipse(pawX, -12, 28, 18), { colorWidth: 5, fill: Color.TAN, lineWidth: 4.5 });
     }
     drawing.shape('M-70 -150C-30 -138 30 -138 70 -150L72 -128C30 -116 -30 -116 -72 -128Z', {
       colorWidth: 6,
@@ -97,17 +97,15 @@ export function puppy(drawing: Drawing, options: PuppyOptions): void {
     for (const side of [-1, 1] as const) {
       drawing.shape(
         svgPath`M${side * 60} -290C${side * 120} -290 ${side * 120} -200 ${side * 90} -170C${side * 76} -160 ${side * 60} -190 ${side * 60} -230Z`,
-        { colorWidth: 6, fill: spot, lineWidth: 5 },
+        { colorWidth: 6, fill: Color.FUR_BROWN, lineWidth: 5 },
       );
     }
     drawing.shape(circle(0, -230, 82), {
-      fill,
-      shades: [{ fill: shade, path: circle(16, -220, 78) }],
+      fill: Color.TAN,
+      shades: [{ fill: Color.TAN_SHADE, path: circle(16, -220, 78) }],
     });
     puppyFace(drawing);
-    if (options.hasHat !== false) {
-      puppyHat(drawing);
-    }
+    puppyHat(drawing);
   });
 }
 
@@ -115,7 +113,7 @@ export function teddy(drawing: Drawing, options: TeddyOptions): void {
   const fur = options.fur ?? Color.FUR_BROWN;
   const furShade = options.furShade ?? Color.FUR_BROWN_SHADE;
   const muzzle = options.muzzle ?? Color.TAN;
-  drawing.group(placementOf(options), () => {
+  drawing.group(groupPlacement(options), () => {
     for (const earX of [-70, 70] as const) {
       drawing.shape(circle(earX, -300, 34), {
         colorWidth: 6,
@@ -169,15 +167,6 @@ function teddyLimbs(drawing: Drawing, { fur, furShade, muzzle }: TeddyColors): v
   }
 }
 
-function placementOf(options: CreaturePlacement): PetPlacement {
-  return {
-    isFlipped: options.isFlipped ?? false,
-    left: options.centerX,
-    scale: options.size ?? 1,
-    top: options.baseY,
-  };
-}
-
 function puppyFace(drawing: Drawing): void {
   drawing.shape(ellipse(0, -196, 40, 30), { colorWidth: 5, fill: Color.WHITE, lineWidth: 4.5 });
   drawing.shape(ellipse(0, -212, 15, 11), { colorWidth: 4, fill: Color.DARK, lineWidth: 3.5 });
@@ -224,16 +213,6 @@ function teddyHead(drawing: Drawing, { fur, furShade, muzzle }: TeddyColors): vo
   cheek(drawing, { centerX: -54, centerY: -226, radiusX: 13, radiusY: 8 });
   cheek(drawing, { centerX: 54, centerY: -226, radiusX: 13, radiusY: 8 });
 }
-
-export type PetOptions = CreaturePlacement & PetStyle;
-
-type PetPlacement = { isFlipped: boolean; left: number; scale: number; top: number };
-
-type PetStyle = { fill?: string; shade?: string };
-
-export type PuppyOptions = PetOptions & PuppyStyle;
-
-type PuppyStyle = { hasHat?: boolean; spot?: string };
 
 type TeddyColors = { fur: string; furShade: string; muzzle: string };
 

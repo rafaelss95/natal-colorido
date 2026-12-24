@@ -24,20 +24,6 @@ export function cuteEye(drawing: Drawing, { centerX, centerY, radiusX, radiusY }
   });
 }
 
-export function smile(drawing: Drawing, options: SmileOptions): void {
-  const { centerX, centerY, halfWidth } = options;
-  const depth = options.depth ?? halfWidth * 0.55;
-  const strokeWidth = options.strokeWidth ?? 5;
-  drawing.line(
-    svgPath`M${centerX - halfWidth} ${centerY}Q${centerX} ${centerY + depth} ${centerX + halfWidth} ${centerY}`,
-    { colorWidth: strokeWidth, lineWidth: strokeWidth - 0.5 },
-  );
+export function smile(drawing: Drawing, top: number, depth: number): void {
+  drawing.line(svgPath`M-10 ${top}Q0 ${top + depth} 10 ${top}`, { colorWidth: 4, lineWidth: 3.5 });
 }
-
-export type SmileOptions = {
-  centerX: number;
-  centerY: number;
-  depth?: number;
-  halfWidth: number;
-  strokeWidth?: number;
-};

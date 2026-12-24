@@ -6,7 +6,7 @@ import { svgPath } from '#drawing/kit/path-text';
 import { character } from '#drawing/parts/character';
 import { bell, candyCane } from '#drawing/parts/decorations';
 import { holly } from '#drawing/parts/holly';
-import { sparkleStar } from '#drawing/parts/sky';
+import { twinkles } from '#drawing/parts/sky';
 import {
   bonusFrame,
   BONUS_PAGE_HEIGHT_IN_PIXELS,
@@ -33,12 +33,10 @@ export function drawBonusCertificate(sprites: SpriteSource): Drawing {
   });
   drawing.line('M140 600L580 600', { colorWidth: 4, lineWidth: 3.5 });
   for (const hollyX of [110, 610] as const) {
-    holly(drawing, { angle: 0, centerX: hollyX, centerY: 450, size: 0.8 });
+    holly(drawing, { centerX: hollyX, centerY: 450, size: 0.8 });
   }
   drawing.line('M110 840L320 840M400 840L610 840', { colorWidth: 4, lineWidth: 3.5 });
-  for (const [centerX, centerY] of sparkles) {
-    sparkleStar(drawing, { centerX, centerY, size: 15 });
-  }
+  twinkles(drawing, sparkles, 15);
   character(drawing, sprites(SpriteName.CRISPIM_PACKING_SACK), {
     baseY: 812,
     centerX: 610,

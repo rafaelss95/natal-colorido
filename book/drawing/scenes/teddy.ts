@@ -7,12 +7,11 @@ import { cheek, cuteEye } from '#drawing/parts/face';
 import { gift } from '#drawing/parts/gifts';
 import { ground, pine } from '#drawing/parts/landscape';
 import { cornerBox } from '#drawing/parts/shapes';
-import { snowflake } from '#drawing/parts/sky';
+import { flurry, snowflake } from '#drawing/parts/sky';
 
 enum TeddyColor {
   FUR = '#b0743c',
   FUR_SHADE = '#8c5a2b',
-  MUZZLE = '#e8c497',
 }
 
 const bigStars = [
@@ -97,9 +96,7 @@ export function drawTeddy(): Drawing {
     });
   }
   stringLights(drawing, { points: lightPoints, seed: 18 });
-  for (const [centerX, centerY] of skyFlakes) {
-    snowflake(drawing, { centerX, centerY, size: 14, strokeWidth: 4 });
-  }
+  flurry(drawing, skyFlakes, 14);
   ground(drawing, 790);
   for (const tree of pines) {
     pine(drawing, tree);
@@ -118,11 +115,7 @@ function drawBody(drawing: Drawing): void {
     fill: TeddyColor.FUR,
     shades: [{ fill: TeddyColor.FUR_SHADE, path: ellipse(400, 630, 150, 166) }],
   });
-  drawing.shape(ellipse(360, 640, 96, 110), {
-    colorWidth: 6,
-    fill: TeddyColor.MUZZLE,
-    lineWidth: 5,
-  });
+  drawing.shape(ellipse(360, 640, 96, 110), { colorWidth: 6, fill: Color.TAN, lineWidth: 5 });
 }
 
 function drawHead(drawing: Drawing): void {
@@ -130,11 +123,7 @@ function drawHead(drawing: Drawing): void {
     fill: TeddyColor.FUR,
     shades: [{ fill: TeddyColor.FUR_SHADE, path: circle(390, 350, 146) }],
   });
-  drawing.shape(ellipse(360, 392, 64, 50), {
-    colorWidth: 6,
-    fill: TeddyColor.MUZZLE,
-    lineWidth: 5,
-  });
+  drawing.shape(ellipse(360, 392, 64, 50), { colorWidth: 6, fill: Color.TAN, lineWidth: 5 });
   drawing.shape(ellipse(360, 370, 24, 17), {
     fill: Color.OUTLINE,
     lineFill: Color.OUTLINE,
@@ -158,7 +147,7 @@ function drawHead(drawing: Drawing): void {
       fill: TeddyColor.FUR,
       shades: [{ fill: TeddyColor.FUR_SHADE, path: circle(earX + 12, 226, 50) }],
     });
-    drawing.shape(circle(earX, 214, 27), { colorWidth: 6, fill: TeddyColor.MUZZLE, lineWidth: 5 });
+    drawing.shape(circle(earX, 214, 27), { colorWidth: 6, fill: Color.TAN, lineWidth: 5 });
   }
   drawing.shape(cornerBox({ bottom: 296, left: 196, right: 524, top: 240 }, 0.45), {
     fill: Color.WHITE,
@@ -191,15 +180,11 @@ function drawPresents(drawing: Drawing): void {
       fill: TeddyColor.FUR,
       shades: [{ fill: TeddyColor.FUR_SHADE, path: ellipse(centerX + 14, 778, 64, 42) }],
     });
-    drawing.shape(ellipse(padX, 770, 34, 26), {
-      colorWidth: 6,
-      fill: TeddyColor.MUZZLE,
-      lineWidth: 5,
-    });
+    drawing.shape(ellipse(padX, 770, 34, 26), { colorWidth: 6, fill: Color.TAN, lineWidth: 5 });
     for (const offset of [-16, 0, 16] as const) {
       drawing.shape(circle(padX + offset, 744, 7), {
         colorWidth: 4,
-        fill: TeddyColor.MUZZLE,
+        fill: Color.TAN,
         lineWidth: 3.5,
       });
     }

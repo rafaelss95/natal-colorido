@@ -1,8 +1,10 @@
-import type { ComponentStatistics, GridSize } from '#build/connected-components';
+import type { GridSize } from '#build/raster-image';
 import type { Crop } from '#build/segmentation';
+import type { ComponentStatistics } from '#drawing/sprites/components';
+import type { DrawingLabel } from '#source/drawing-data';
 import { chamferDistances } from '#build/chamfer-distance';
-import { roundToTenths } from '#build/python-number';
 import { componentCrop, componentMask } from '#build/segmentation';
+import { roundToDigits } from '#drawing/kit/number-format';
 
 const CHAMFER_BORDER_IN_PIXELS = 2;
 const LABEL_MINIMUM_DISTANCE_IN_PIXELS = 6;
@@ -14,7 +16,7 @@ export function placeLabel(
   labels: Int32Array,
   size: GridSize,
   component: ComponentStatistics,
-): RegionLabel | null {
+): DrawingLabel | null {
   const crop = componentCrop(component, size, CHAMFER_BORDER_IN_PIXELS);
   const distances = chamferDistances(
     componentMask(labels, size.width, crop, component.label),
@@ -35,7 +37,7 @@ export function placeLabel(
   return {
     column: crop.left + deepest.pixel - row * crop.width,
     row: crop.top + row,
-    ...labelSize(deepest.distance * LABEL_SCALE_RATIO),
+    size: labelSize(deepest.distance * LABEL_SCALE_RATIO),
   };
 }
 
@@ -46,15 +48,10 @@ function edgeDistance(pixel: number, crop: Crop, { height, width }: GridSize): n
   return Math.min(column + 1, width - column, row + 1, height - row);
 }
 
-function labelSize(scaled: number): LabelSize {
-  if (scaled <= MINIMUM_LABEL_SIZE_IN_PIXELS) {
-    return { isSizeClamped: true, size: MINIMUM_LABEL_SIZE_IN_PIXELS };
-  } else if (scaled >= MAXIMUM_LABEL_SIZE_IN_PIXELS) {
-    return { isSizeClamped: true, size: MAXIMUM_LABEL_SIZE_IN_PIXELS };
-  }
-  return { isSizeClamped: false, size: roundToTenths(scaled) };
+function labelSize(scaled: number): number {
+  const clamped = Math.min(
+    Math.max(scaled, MINIMUM_LABEL_SIZE_IN_PIXELS),
+    MAXIMUM_LABEL_SIZE_IN_PIXELS,
+  );
+  return roundToDigits(clamped, 1);
 }
-
-type LabelSize = { isSizeClamped: boolean; size: number };
-
-export type RegionLabel = { column: number; isSizeClamped: boolean; row: number; size: number };

@@ -15,27 +15,23 @@ export const spriteNames = [
   sheetPoses.map(({ name }) => name),
 ].flat();
 
-export async function buildSprite(name: SpriteName, folder = bookPaths.sprites): Promise<Sprite> {
+export async function buildSprite(name: SpriteName): Promise<void> {
   const sprite = await createSprite(name);
-  mkdirSync(folder, { recursive: true });
-  writeFileSync(spriteFile(folder, name), `${JSON.stringify(sprite)}\n`);
-  return sprite;
+  mkdirSync(bookPaths.sprites, { recursive: true });
+  writeFileSync(spriteFile(name), `${JSON.stringify(sprite)}\n`);
 }
 
-export async function ensureSprites(
-  names: ReadonlyArray<SpriteName>,
-  folder = bookPaths.sprites,
-): Promise<void> {
+export async function ensureSprites(names: ReadonlyArray<SpriteName>): Promise<void> {
   for (const name of new Set(names)) {
-    if (existsSync(spriteFile(folder, name))) {
+    if (existsSync(spriteFile(name))) {
       continue;
     }
-    await buildSprite(name, folder);
+    await buildSprite(name);
   }
 }
 
-export function loadSprite(name: SpriteName, folder = bookPaths.sprites): Sprite {
-  const saved = jsonValue(readFileSync(spriteFile(folder, name), 'utf8'));
+export function loadSprite(name: SpriteName): Sprite {
+  const saved = jsonValue(readFileSync(spriteFile(name), 'utf8'));
   const bounds = {
     height: numberAt(saved, ['bounds', 'height']),
     left: numberAt(saved, ['bounds', 'left']),
@@ -68,6 +64,6 @@ function createSprite(name: SpriteName): Promise<Sprite> {
   return buildSheetSprite(join(bookPaths.originals, SHEET_FOLDER), pose);
 }
 
-function spriteFile(folder: string, name: SpriteName): string {
-  return join(folder, `${name}.json`);
+function spriteFile(name: SpriteName): string {
+  return join(bookPaths.sprites, `${name}.json`);
 }

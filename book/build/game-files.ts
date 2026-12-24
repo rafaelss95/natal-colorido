@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import type { DrawingAnalysis } from '#build/drawing-analysis';
 import type { RasterImage } from '#build/raster-image';
 import { gameDataModule } from '#build/game-data';
-import { rasterSharp, writePng } from '#build/image-files';
+import { rasterSharp } from '#build/image-files';
 import { createRasterImage } from '#build/raster-image';
 import { regionMapImage } from '#build/region-map';
 import { grayscale, renderPage, whiteBackground } from '#build/svg-raster';
@@ -32,10 +32,9 @@ export async function writeGameFiles({
   const drawingFolder = join(gameFolder, drawingId);
   mkdirSync(drawingFolder, { recursive: true });
   writeFileSync(join(drawingFolder, 'data.ts'), gameDataModule(analysis));
-  await writePng(
-    regionMapImage(analysis.identifiers, analysis.size),
-    join(drawingFolder, 'map.png'),
-  );
+  await rasterSharp(regionMapImage(analysis.identifiers, analysis.size))
+    .png()
+    .toFile(join(drawingFolder, 'map.png'));
   const artPath = join(artFolder, `${drawingId}.svg`);
   const line = grayscale(await renderPage(artPath, inkFrame, whiteBackground));
   await rasterSharp(inkImage(line))

@@ -43,7 +43,7 @@ export function crispimReplyPages(assets: CrispimMailAssets): ReadonlyArray<KitP
     GOOD_DEED_EXTRA_LINE_COUNT,
   );
   const friendsPrompt = promptHtml(bookCopy.text.crispimMailReplyFriends, 0);
-  const backdrop = `<svg class="piece-backdrop" viewBox="0 0 184 248" xmlns="http://www.w3.org/2000/svg">${starShapesSvg(replyStars, 'piece-star')}</svg>`;
+  const backdrop = `<svg class="fill-parent" viewBox="0 0 184 248" xmlns="http://www.w3.org/2000/svg">${starShapesSvg(replyStars)}</svg>`;
   const top = `<div class="reply-top"><div class="reply-heading"><p class="kit-kicker">${crispimMailReplyKickerHtml}</p><h1 class="reply-greeting">${crispimMailReplyGreetingHtml}</h1></div>${topPose ?? ''}</div>`;
   const body = `<div class="reply-body"><p class="reply-text">${crispimMailReplyOpeningHtml}</p>${goodDeedPrompt}${friendsPrompt}<p class="reply-text">${crispimMailReplyWishHtml}</p></div>`;
   const bottom = `<div class="reply-bottom"><div class="reply-signoff"><p class="reply-text">${crispimMailReplyClosingHtml}</p>${signatureHtml()}</div><div class="reply-cast">${bottomPoses.join('')}</div></div>`;

@@ -1,5 +1,5 @@
 import type { RgbColor } from '#build/rgb-color';
-import { roundHalfToEven } from '#build/python-number';
+import { roundToDigits } from '#drawing/kit/number-format';
 
 const BLUE_HUE_SECTOR = 4;
 const CHANNEL_MAXIMUM = 255;
@@ -29,7 +29,7 @@ export function hsvColor(color: RgbColor): HsvColor {
 function buildDivisorTable(numerator: number): Int32Array {
   const table = new Int32Array(CHANNEL_MAXIMUM + 1);
   for (let index = 1; index <= CHANNEL_MAXIMUM; index += 1) {
-    table[index] = roundHalfToEven(numerator / index);
+    table[index] = roundToDigits(numerator / index, 0);
   }
   return table;
 }

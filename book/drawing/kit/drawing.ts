@@ -63,7 +63,7 @@ export class Drawing {
     return this.#items;
   }
 
-  line(path: string, style: LineStyle = {}): void {
+  line(path: string, style: LineStyle): void {
     this.#items.push({ kind: DrawingItemKind.LINE, path, style: { ...lineDefaults, ...style } });
   }
 
@@ -95,7 +95,6 @@ export class Drawing {
       fill: style.fill,
       innerWidth: style.innerWidth,
       kind: DrawingItemKind.TUBE,
-      lineFill: style.lineFill ?? Color.WHITE,
       path,
     });
   }
@@ -164,7 +163,7 @@ type RawItem = { color: string; kind: DrawingItemKind.RAW; line: string };
 
 type ResolvedShapeStyle = ShapeDefaults & Pick<ShapeStyle, 'fill'>;
 
-export type Shade = { fill: string; opacity?: string; path: string };
+type Shade = { fill: string; path: string };
 
 type ShapeDefaults = {
   colorWidth: number | null;
@@ -193,8 +192,7 @@ export type TubeItem = {
   fill: string;
   innerWidth: number;
   kind: DrawingItemKind.TUBE;
-  lineFill: string;
   path: string;
 };
 
-export type TubeStyle = { fill: string; innerWidth: number; lineFill?: string };
+export type TubeStyle = { fill: string; innerWidth: number };

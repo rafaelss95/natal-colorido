@@ -102,7 +102,7 @@ function drawDots(drawing: Drawing, options: OrnamentOptions): void {
 
 function drawPattern(drawing: Drawing, options: OrnamentOptions, body: string): void {
   const { centerX, centerY, radius } = options;
-  switch (options.pattern ?? OrnamentPattern.BAND) {
+  switch (options.pattern) {
     case OrnamentPattern.BAND:
       drawBand(drawing, options, body);
       break;
@@ -138,12 +138,7 @@ function drawStripes(drawing: Drawing, options: OrnamentOptions, body: string): 
 }
 
 function drawTrack(drawing: Drawing, { accent, body, path, width }: Track): void {
-  drawing.line(path, {
-    clip: body,
-    color: Color.OUTLINE,
-    colorWidth: width + 4,
-    lineWidth: width + 4,
-  });
+  drawing.line(path, { clip: body, colorWidth: width + 4, lineWidth: width + 4 });
   drawing.line(path, {
     clip: body,
     color: accent,
@@ -168,7 +163,7 @@ export type OrnamentOptions = {
   centerX: number;
   centerY: number;
   fill: string;
-  pattern?: OrnamentPattern;
+  pattern: OrnamentPattern;
   radius: number;
   shade: string;
 };

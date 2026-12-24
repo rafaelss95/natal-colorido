@@ -28,7 +28,7 @@ export type DrawingData = {
   width: number;
 };
 
-type DrawingLabel = { column: number; row: number; size: number };
+export type DrawingLabel = { column: number; row: number; size: number };
 
 export type DrawingRegion = { label: DrawingLabel | null; number: number };
 

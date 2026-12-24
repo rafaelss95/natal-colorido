@@ -18,7 +18,7 @@ const ornamentPatterns = [
 
 export function decoratedTree(drawing: Drawing, options: DecoratedTreeOptions): void {
   const { baseY, centerX, height } = options;
-  const generator = new PythonRandom(options.seed ?? 5);
+  const generator = new PythonRandom(options.seed);
   const layers = treeLayers(options);
   const trunk = {
     height: height * 0.06 + 10,
@@ -53,12 +53,10 @@ export function decoratedTree(drawing: Drawing, options: DecoratedTreeOptions): 
     }
   }
   treeOrnaments(drawing, { centerX, generator, layers });
-  if (options.hasTopper !== false) {
-    drawing.shape(star(centerX, baseY - height - 10, 50, 22), {
-      fill: Color.GOLD,
-      shades: [{ fill: Color.GOLD_SHADE, path: star(centerX + 8, baseY - height - 2, 50, 22) }],
-    });
-  }
+  drawing.shape(star(centerX, baseY - height - 10, 50, 22), {
+    fill: Color.GOLD,
+    shades: [{ fill: Color.GOLD_SHADE, path: star(centerX + 8, baseY - height - 2, 50, 22) }],
+  });
 }
 
 function treeOrnaments(drawing: Drawing, { centerX, generator, layers }: OrnamentSpread): void {
@@ -124,9 +122,8 @@ export type DecoratedTreeOptions = {
   baseY: number;
   centerX: number;
   hasLights?: boolean;
-  hasTopper?: boolean;
   height: number;
-  seed?: number;
+  seed: number;
   width: number;
 };
 

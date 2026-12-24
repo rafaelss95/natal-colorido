@@ -10,18 +10,12 @@ const TALL_HEIGHT_IN_PIXELS = 915;
 
 test('fits a tall page inside the frame like the Pillow thumbnail', () => {
   const image = createRasterImage(PAGE_WIDTH_IN_PIXELS, TALL_HEIGHT_IN_PIXELS, 1);
-  expect(pillowThumbnailSize(image, PAGE_WIDTH_IN_PIXELS, PAGE_HEIGHT_IN_PIXELS)).toEqual({
-    height: 900,
-    width: 708,
-  });
+  expect(pillowThumbnailSize(image, PAGE_HEIGHT_IN_PIXELS)).toEqual({ height: 900, width: 708 });
 });
 
 test('leaves an image that already fits at its size', () => {
   const image = createRasterImage(PAGE_WIDTH_IN_PIXELS, PAGE_HEIGHT_IN_PIXELS, 1);
-  expect(pillowThumbnailSize(image, PAGE_WIDTH_IN_PIXELS, PAGE_HEIGHT_IN_PIXELS)).toEqual({
-    height: 900,
-    width: 720,
-  });
+  expect(pillowThumbnailSize(image, PAGE_HEIGHT_IN_PIXELS)).toEqual({ height: 900, width: 720 });
 });
 
 test('keeps a flat color flat when it resamples', () => {

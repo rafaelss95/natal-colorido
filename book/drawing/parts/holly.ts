@@ -17,7 +17,7 @@ export function holly(drawing: Drawing, options: HollyOptions): void {
   const placement = {
     left: options.centerX,
     rotation: options.angle ?? 0,
-    scale: options.size ?? 1,
+    scale: options.size,
     top: options.centerY,
   };
   drawing.group(placement, () => {
@@ -48,4 +48,4 @@ export function holly(drawing: Drawing, options: HollyOptions): void {
   });
 }
 
-export type HollyOptions = { angle?: number; centerX: number; centerY: number; size?: number };
+export type HollyOptions = { angle?: number; centerX: number; centerY: number; size: number };
