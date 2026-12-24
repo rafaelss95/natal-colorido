@@ -1,10 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { GAME_PATH } from '#source/game-drawings';
-import { slug } from '#source/slug';
 import { overlaps } from '#tests/browser/boxes';
-
-const WORKSHOP_PATH = GAME_PATH + slug(copy.text.drawingWorkshop);
+import { WORKSHOP_PATH } from '#tests/browser/game-steps';
 
 test.use({ reducedMotion: 'reduce' });
 

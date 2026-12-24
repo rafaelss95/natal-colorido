@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { assets } from '#build/crispim-mail-assets-fixture';
 import { crispimMailIntroSheet, introPoses } from '#build/crispim-mail-intro';
 import { GIFT_TAG_COUNT } from '#build/gift-tags';
 import { GREETING_CARD_COUNT } from '#build/greeting-cards';
@@ -14,11 +15,6 @@ import {
 
 const INTRO_CARD_COUNT = 4;
 const LEVEL_STAR_COUNT = 3;
-const assets = {
-  artFolder: '/book/art',
-  colorPoseFolder: '/work/poses',
-  linePoseFolder: '/book/originals/sheet',
-} as const;
 
 test('names the kit and lists every piece, counting the tags and the cards', () => {
   const html = crispimMailIntroSheet(assets);

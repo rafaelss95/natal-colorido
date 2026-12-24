@@ -34,7 +34,7 @@ export function productStructuredData({ imageUrl, now, pageUrl }: ProductPage): 
   };
   return JSON.stringify(product, (_key, value: unknown) => value ?? undefined).replaceAll(
     '<',
-    String.raw`<`,
+    String.raw`\u003c`,
   );
 }
 

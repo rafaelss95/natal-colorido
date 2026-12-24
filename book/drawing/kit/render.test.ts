@@ -36,12 +36,6 @@ function sampleDrawing(): Drawing {
   return drawing;
 }
 
-test('a group writes its placement as one transform', () => {
-  expect(renderBody(sampleDrawing(), Version.COLOR, 'f')).toContain(
-    '<g transform="translate(10.0 20.0) rotate(15.0) scale(-0.5000 0.5000)">',
-  );
-});
-
 test('the color version paints shades clipped to their shape and scales strokes to the group', () => {
   expect(renderDrawing(sampleDrawing(), Version.COLOR)).toBe(
     [

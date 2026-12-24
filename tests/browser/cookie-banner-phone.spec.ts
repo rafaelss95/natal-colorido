@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { MissingPartError } from '#tests/browser/missing-part-error';
+import { requiredBox } from '#tests/browser/boxes';
 import { PIXEL_PREVIEW_ADDRESS } from '#tests/browser/pixel-preview';
 
 const DEFAULT_TEXT_IN_PERCENT = 100;
@@ -61,11 +61,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function heightOf(notice: Locator): Promise<number> {
-  const box = await notice.boundingBox();
-  if (box == null) {
-    throw new MissingPartError('cookie notice');
-  }
-  return box.height;
+  const { height } = await requiredBox(notice, 'cookie notice');
+  return height;
 }
 
 for (const { address, label } of shopBuilds) {
@@ -111,10 +108,8 @@ test('a tap on the top of the buy bar never opens the link of the cookie notice'
   const bar = page.locator('[data-part="mobile-bar"]');
   await expect(bar).toBeVisible();
   await page.waitForFunction(() => document.fonts.status === 'loaded');
-  const [linkBox, barBox] = await Promise.all([link.boundingBox(), bar.boundingBox()]);
-  if (linkBox == null || barBox == null) {
-    throw new MissingPartError('link in the notice or buy bar');
-  }
+  const linkBox = await requiredBox(link, 'link in the cookie notice');
+  const barBox = await requiredBox(bar, 'buy bar');
   const isOnBuyBar = await page.evaluate(
     ([left = 0, top = 0]) => {
       const buyBar = document.querySelector('[data-part="mobile-bar"]');
@@ -132,13 +127,8 @@ test('the focus ring of the link stays inside the cookie notice', async ({ page 
   const notice = page.locator('[data-part="cookie-banner"]');
   await expect(page.locator('[data-part="mobile-bar"]')).toBeVisible();
   await page.waitForFunction(() => document.fonts.status === 'loaded');
-  const [linkBox, noticeBox] = await Promise.all([
-    notice.locator('a').boundingBox(),
-    notice.boundingBox(),
-  ]);
-  if (linkBox == null || noticeBox == null) {
-    throw new MissingPartError('cookie notice with its link');
-  }
+  const linkBox = await requiredBox(notice.locator('a'), 'link in the cookie notice');
+  const noticeBox = await requiredBox(notice, 'cookie notice');
   const linkBottom = linkBox.y + linkBox.height + FOCUS_RING_IN_PIXELS;
   expect(linkBottom).toBeLessThanOrEqual(noticeBox.y + noticeBox.height);
   await expect(notice).toHaveCSS('overflow', 'visible');
@@ -180,18 +170,12 @@ test('the phone cookie notice keeps each label inside its button when the text g
 
 async function expectButtonsToFit(page: Page, situation: string): Promise<void> {
   const notice = page.locator('[data-part="cookie-banner"]');
-  const noticeBox = await notice.boundingBox();
-  if (noticeBox == null) {
-    throw new MissingPartError('cookie notice');
-  }
+  const noticeBox = await requiredBox(notice, 'cookie notice');
   const widths: number[] = [];
   for (const name of phoneLabelNames) {
     const button = page.getByRole('button', { name });
     await expect(button, situation).toBeInViewport({ ratio: 1 });
-    const box = await button.boundingBox();
-    if (box == null) {
-      throw new MissingPartError(name);
-    }
+    const box = await requiredBox(button, name);
     expect(box.x, situation).toBeGreaterThanOrEqual(noticeBox.x - WIDTH_TOLERANCE_IN_PIXELS);
     expect(box.x + box.width, situation).toBeLessThanOrEqual(
       noticeBox.x + noticeBox.width + WIDTH_TOLERANCE_IN_PIXELS,

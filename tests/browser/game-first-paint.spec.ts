@@ -1,9 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
-import { slug } from '#source/slug';
-
-const HOUSE_PATH = GAME_PATH + slug(copy.text.drawingGingerbreadHouse);
+import { HOUSE_PATH } from '#tests/browser/game-steps';
 
 test.use({ javaScriptEnabled: false });
 

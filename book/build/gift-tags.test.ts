@@ -1,14 +1,10 @@
 import { expect, test } from 'vitest';
+import { assets } from '#build/crispim-mail-assets-fixture';
 import { GIFT_TAG_COUNT, giftTagPages, tagOutlinePath, tagPoses } from '#build/gift-tags';
 import { bookCopy } from '#source/copy';
 
 const FRAME_OFFSET_IN_PIXELS = 10;
 const TAG_PAGE_COUNT = 2;
-const assets = {
-  artFolder: '/book/art',
-  colorPoseFolder: '/work/poses',
-  linePoseFolder: '/book/originals/sheet',
-} as const;
 
 test('draws the tag with cut top corners', () => {
   expect(tagOutlinePath(0)).toBe(

@@ -5,7 +5,7 @@ The site is an Astro app that builds static pages, served by Cloudflare Workers 
 ## Folders
 
 - `book` holds the book sources and the routines that draw the scenes and build the PDFs
-- `public` holds the files served as they are, such as the game preview video, the numbered PDF, and the security headers
+- `public` holds the files served as they are, such as the game preview video, the free sheet, and the security headers
 - `scripts` holds the commands behind `pnpm run` that the toolkit does not cover, such as the check of the checkout price and the video recording
 - `source` holds the TypeScript that the site, the book, and the tests share, such as the visitor copy, the book facts, and the worker. `source/errors` holds one error class for each failure, and `source/props` holds the enums that name the choices of the components
 - `src/assets` holds the photos, with the address of the site in a corner of each photo of children, the pages, the samples, the video poster, and the game drawings
@@ -20,10 +20,10 @@ The site is an Astro app that builds static pages, served by Cloudflare Workers 
 
 ## Layouts
 
-Both pages build on `BaseLayout.astro`, which holds the document head, the fonts, the theme script, the `.shop` shell, and the scripts every page needs: the game shortcut, the press spring, the theme, and the tooltip backdrop.
+Both pages build on `BaseLayout.astro`, which holds the document head, the fonts, the theme script, the `.shop` shell, and the scripts every page needs: the cookie consent, which starts the session replay on the pages of `ShopLayout.astro`, the game shortcut, the press spring, the theme, and the tooltip backdrop.
 
 - `GameLayout.astro` adds the game script and wraps the game screens in the main landmark. The game shows the shared footer at the end of the drawing list
-- `ShopLayout.astro` adds the navigation, the buy bar, the exit offer, and the scripts of the shop page: lazy images, mobile menu, navigation, reveal, and session replay
+- `ShopLayout.astro` adds the navigation, the buy bar, the exit offer, and the scripts of the shop page: lazy images, mobile menu, navigation, and reveal
 
 ## Shared components
 
@@ -54,9 +54,11 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 
 `Hero.astro` holds the title and the copy. The rest lives in `src/sections/hero`:
 
+- `CrayonDoodle.astro` for the crayon arrow, sparkles, and star, drawn with the grain of `CrayonGrain.astro`
 - `DeviceFrame.astro` for the tablet frame around the game still, in the `--device-frame` color of each theme
 - `HeroBuy.astro` for the price, the buttons, and the payment line
 - `HeroPrice.astro` for the price, the price per page, and the note under them
+- `NightStars.astro` for the stars of the dark theme
 - `PhonePicture.astro` for the book and the game in the phone copy. They load first on a phone, and a wider screen, which shows the showcase variant, does not download them
 - `ProductPair.astro` for the book and the game side by side with a plus between them. The compact variant sits in the phone copy, and the showcase variant fills the hero art from the tablet up, with the captions that line up with the buttons
 - `Snowfall.astro` for the snow falling behind the hero
@@ -99,7 +101,7 @@ Both pages build on `BaseLayout.astro`, which holds the document head, the fonts
 `Offer.astro` holds the heading and the columns. The rest lives in `src/sections/offer`:
 
 - `OfferGallery.astro` for the book pages with their thumbnails, and the gallery script
-- `OfferIncluded.astro` for what the book includes, with a tag on each item
+- `OfferIncluded.astro` for what the book includes, with a tag on the bonus
 - `OfferPriceCard.astro` for the price, the countdown, and the buy button
 
 ## Scripts
@@ -112,7 +114,7 @@ Each script in `src/scripts` handles one feature and is named after it, such as 
 
 `press.ts` gives every button and link a short spring when it is pressed, by mouse, touch, or keyboard. A raised button that already sinks when pressed carries `data-press="own"`, so it keeps only its own press.
 
-`tooltip-backdrop.ts` gives a tooltip its dark version when the surface under it is light, such as the drawing, so it never fades into the page. Every tooltip opens below its control, centered on it, except one pinned to the edge of a dialog.
+`tooltip-backdrop.ts` gives a tooltip its dark version when the surface under it is light, such as the drawing, so it never fades into the page. Every tooltip opens below its control, centered on it. One near the right edge of the screen, a dialog, or the video ends where its control ends instead.
 
 `shortcuts.ts` runs an action when a word is typed on the page, such as `jogo` for the game and `oferta` for the exit offer.
 
@@ -143,11 +145,10 @@ The game scripts split by concern.
 The drawing always sits in a card with the toolbar attached to it. `game-view.ts` places the card from the fitted size of the drawing. The rest follows the screen.
 
 - On a phone on its side the page hides its header, and the card holds the colors on the left and the toolbar on the right of a full-height drawing
-- On a short phone the drawing name hides too, to give the drawing more width
 - On phones and in portrait the toolbar is the top row of the card, and the colors get the whole bar at the bottom
 - On wide screens in landscape the toolbar is the top row of the card, and the colors sit at its side
 
-The colors take as many columns as the drawing's own colors need, and the free colors scroll when they need more room.
+Beside the drawing, each palette takes as many columns as its own colors need. In the bar at the bottom, a palette scrolls sideways.
 
 `src/assets/game-files.ts` finds the drawing files with `import.meta.glob`, so the page links each file and fetches it only when the drawing opens. `src/assets/game-data.ts` imports the data module of a drawing the same way.
 
@@ -156,17 +157,19 @@ The colors take as many columns as the drawing's own colors need, and the free c
 `src/styles` holds one concern per file.
 
 - `animations.css` holds the shared reveal, fade, and hover animations
-- `breakpoints.css` names the breakpoints, `--touch-screen` for a screen driven by touch, and the layouts of the drawing screen: `--card-layout` for wide screens in landscape and `--stacked-layout` for every other screen. The override check knows these layouts never overlap
+- `breakpoints.css` names the breakpoints, `--touch-screen` for a screen driven by touch, and the layouts of the drawing screen: `--card-layout` for wide screens in landscape, `--side-layout` for a phone on its side, and `--stacked-layout` for every other screen. `--rail-layout` covers `--card-layout` and `--side-layout`, and `--top-toolbar-layout` covers all but a phone on its side. The override check knows these layouts never overlap
 - `layout.css` holds the container, the section spacing, and `.page-scroller`, the scrolling area of both pages, whose scrollbar stops above the footer
 - `media.css` sizes page art
+- `price-phase.css` hides the texts of the price phases that are not on
 - `reset.css` sets element defaults
 - `speech-tail.css` draws the tail of a speech bubble, for `SpeechBubble.astro` and for the labels of the section headings
 - `theme.css` holds the light and dark colors and the theme icon each theme shows
 - `tokens.css` holds the design tokens
+- `tooltip.css` draws the tooltip of a control
 - `visually-hidden.css` hides a text from the eye and keeps it for screen readers: always, on phones, or on a phone on its side
 
 The build writes the styles into each page, so the first paint waits for one file and not for five. Astro adds the hash of each style block to the content security policy.
 
-`main.css` only imports these files, in alphabetical order. That order is safe because the files do not compete. Each one styles its own selectors, and the reset uses only element selectors, which any class outweighs.
+`main.css` only imports these files, in alphabetical order, except `breakpoints.css`, which `astro.config.ts` gives to every style sheet. That order is safe because the files do not compete. Each one styles its own selectors, and the reset uses only element selectors, which any class outweighs.
 
 A touch screen draws its own scroll indicator over the page and ignores the margin of the scrollbar track, in Chrome on an iPhone as well. So on `--touch-screen` the scroller hides that indicator, and `PageScrollIndicator.astro` draws a thin one that fades in while the page scrolls and ends above the footer.

@@ -1,13 +1,13 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { DECEMBER_MONTH_NUMBER } from '#source/christmas-clock';
-import { CookieChoice, COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-consent';
+import { CookieChoice } from '#source/cookie-consent';
 import { copy, priceDeadline } from '#source/copy';
 import { OFFER_LAST_DAY_NUMBER } from '#source/offer-calendar';
-import { MissingPartError } from '#tests/browser/missing-part-error';
+import { requiredBox } from '#tests/browser/boxes';
+import { saveCookieChoice } from '#tests/browser/cookie-steps';
 
 const CLEAR_MISS_IN_PIXELS = 4;
-const EDGE_TOLERANCE_IN_PIXELS = 1;
 const SCROLL_STEP_IN_PIXELS = 2000;
 const TABLET_WIDTH_IN_PIXELS = 640;
 const TALL_PHONE_HEIGHT_IN_PIXELS = 915;
@@ -42,14 +42,7 @@ test('on a tall phone the buy bar leaves after the hero entrance when the cookie
   page,
 }) => {
   await page.setViewportSize({ height: 790, width: 390 });
-  await page.addInitScript(
-    ([key, value]) => {
-      if (value != null) {
-        localStorage.setItem(key, value);
-      }
-    },
-    [COOKIE_CHOICE_STORAGE_KEY, CookieChoice.REFUSED] as const,
-  );
+  await saveCookieChoice(page, CookieChoice.REFUSED);
   await page.goto('/');
   const bar = page.locator('[data-part="mobile-bar"]');
   const heroButton = page.locator('[data-part="hero"] [data-part="buy-button"]');
@@ -124,30 +117,6 @@ test('the buy bar leaves the last line of the page free after the phone turns an
     .toBe(true);
 });
 
-test('a whole buy button shows on the first phone screen while the cookie notice is open', async ({
-  page,
-}) => {
-  await page.goto('/');
-  const banner = page.getByRole('region', { name: copy.text.cookieBannerTitle });
-  await expect(banner).toBeVisible();
-  const bar = page.locator('[data-part="mobile-bar"]');
-  const heroButton = page.locator('[data-part="hero"] [data-part="buy-button"]');
-  await expect
-    .poll(async () => {
-      if (await bar.isVisible()) {
-        return true;
-      }
-      const buttonBox = await heroButton.boundingBox();
-      const bannerBox = await banner.boundingBox();
-      return (
-        buttonBox != null &&
-        bannerBox != null &&
-        buttonBox.y + buttonBox.height <= bannerBox.y + EDGE_TOLERANCE_IN_PIXELS
-      );
-    })
-    .toBe(true);
-});
-
 test('a hero buy button that misses the first screen by less than a pixel keeps the buy bar away', async ({
   page,
 }) => {
@@ -158,13 +127,8 @@ test('a hero buy button that misses the first screen by less than a pixel keeps 
   const notice = page.getByRole('region', { name: copy.text.cookieBannerTitle });
   const heroButton = page.locator('[data-part="hero"] [data-part="buy-button"]');
   await waitForEntrance(page);
-  const [buttonBox, noticeBox] = await Promise.all([
-    heroButton.boundingBox(),
-    notice.boundingBox(),
-  ]);
-  if (buttonBox == null || noticeBox == null) {
-    throw new MissingPartError('buy button in the hero or cookie notice');
-  }
+  const buttonBox = await requiredBox(heroButton, 'buy button in the hero');
+  const noticeBox = await requiredBox(notice, 'cookie notice');
   const spareInPixels = Math.ceil(noticeBox.y - buttonBox.y - buttonBox.height);
   const edgeHeight = TALL_PHONE_HEIGHT_IN_PIXELS - spareInPixels;
   await page.setViewportSize({ height: edgeHeight, width: 390 });

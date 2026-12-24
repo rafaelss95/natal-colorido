@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { CHECKOUT_URL } from '#source/checkout-link';
-import { checkoutPriceInCents, checkoutProblems } from '#source/checkout-price';
+import { checkoutProblems } from '#source/checkout-price';
 import { prices } from '#source/prices';
 
 const DAY_AFTER_OFFER = new Date('2026-12-25T00:07:00-03:00');
@@ -11,11 +11,6 @@ function checkoutPage(priceInCents: number): string {
   const code = CHECKOUT_URL.split('/').at(-1) ?? '';
   return `x("${code}","Natal Colorido: livro",${String(priceInCents)},"#247ef3")`;
 }
-
-test('the price of the checkout page is read in cents', () => {
-  expect(checkoutPriceInCents(checkoutPage(prices.offerInCents))).toBe(prices.offerInCents);
-  expect(checkoutPriceInCents('<p>1497</p>')).toBeNull();
-});
 
 test('the checkout has to charge what the site shows on that day', () => {
   const offerAnswer = { status: FOUND_STATUS_NUMBER, text: checkoutPage(prices.offerInCents) };
@@ -31,7 +26,7 @@ test('a checkout page that does not answer or hides its price is a problem', () 
   expect(checkoutProblems({ status: 404, text: '' }, OFFER_DAY)).toEqual([
     'The checkout page answers 404',
   ]);
-  expect(checkoutProblems({ status: FOUND_STATUS_NUMBER, text: '' }, OFFER_DAY)).toEqual([
-    'The price of the checkout page could not be read',
-  ]);
+  expect(checkoutProblems({ status: FOUND_STATUS_NUMBER, text: '<p>1497</p>' }, OFFER_DAY)).toEqual(
+    ['The price of the checkout page could not be read'],
+  );
 });

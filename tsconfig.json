@@ -13,7 +13,6 @@
       "#tests/*": ["./tests/*"]
     }
   },
-  "exclude": ["dist", "dist-pixel", "node_modules"],
   "extends": ["astro/tsconfigs/strict", "@rafaelss95/toolkit/tsconfig.json"],
   "include": [
     ".astro/types.d.ts",

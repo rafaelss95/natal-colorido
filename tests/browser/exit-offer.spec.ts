@@ -4,7 +4,7 @@ import { copy } from '#source/copy';
 import { PricePhase } from '#source/offer-calendar';
 import { phaseTexts } from '#source/price-texts';
 import { Shortcut, shortcutWord } from '#source/typed-shortcut';
-import { accessibilityViolations } from '#tests/browser/accessibility-steps';
+import { screenAccessibilityViolations } from '#tests/browser/accessibility-steps';
 import { requiredBox } from '#tests/browser/boxes';
 import {
   SETTLED_VISIT_IN_MILLISECONDS,
@@ -82,7 +82,7 @@ test('the exit offer has no accessibility violations', async ({ page }) => {
   await settleVisit(page);
   await leaveThroughTop(page);
   await expect(page.getByRole('dialog', { name: EXIT_OFFER_TITLE })).toBeVisible();
-  expect(await accessibilityViolations(page)).toEqual([]);
+  expect(await screenAccessibilityViolations(page)).toEqual([]);
 });
 
 test('typing the offer shortcut opens the exit offer at once without marking it as seen', async ({

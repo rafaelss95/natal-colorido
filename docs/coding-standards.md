@@ -54,7 +54,7 @@ Sort the props passed to a component alphabetically.
 
 A script finds an element through its `data-part` with `querySelector`.
 
-Represent interactive state with data attributes, such as `data-open` or `data-tone`, not with a class.
+Represent interactive state with data attributes, such as `data-open` or `data-toggled`, not with a class.
 
 A section that the navigation links to uses the navigation label as its eyebrow, through the same copy key, and its `id` is that label written as a lowercase slug without accents or a leading article, so `navigationBook` is `#livro`. The menu item, the section title, and the address always say the same thing.
 
@@ -64,7 +64,7 @@ A disabled control uses `cursor: not-allowed`. A disabled `input`, `select`, or 
 
 A component takes props that name the choice, such as `width={ButtonWidth.FULL}`, and sets its own classes from them.
 
-It maps each enum member to its class by name, as in `const widthClasses = { [ButtonWidth.FULL]: 'buy-width-full' } satisfies Record<ButtonWidth, string>`, so a search for the class finds where it is set and a new member fails the type check until it has a class.
+It maps each enum member to its class by name, as in `const widthClasses = { [ButtonWidth.FULL]: 'buy-button-width-full' } satisfies Record<ButtonWidth, string>`, so a search for the class finds where it is set and a new member fails the type check until it has a class.
 
 A member that keeps the base look maps to `null`, so the page carries no class without a style.
 
@@ -137,7 +137,7 @@ The motion runs only where `hover: hover` matches. With reduced motion nothing m
 
 Give `:hover` a `(hover: none)` fallback, because a tap leaves touch screens in the hover state.
 
-A component that follows the state of an element outside it reads an inherited custom property that the state sets, as the pages of the preview gallery read `--color-page-opacity` from its mode and the shine of the buy button reads `--reveal-play-state` from `[data-visible]`. A parent that needs another look of a component gives it a prop.
+A component that follows the state of an element outside it reads an inherited custom property that the state sets, as the shine of the buy button reads `--reveal-play-state` from `[data-visible]`. A parent that needs another look of a component gives it a prop.
 
 Cards placed side by side line up at the top and at the bottom. When one side holds a single card and the other a stack, the stack as a whole matches it. A heading that opens only one of the sides is part of its stack.
 
@@ -182,7 +182,6 @@ Tools enforce every other rule. The [toolkit](https://github.com/rafaelss95/tool
 
 <!-- sort:automatic-rules -->
 
-- [`.oxfmtrc.json`](../.oxfmtrc.json) formats scripts and sorts imports, and the toolkit formats Astro files
 - [`.oxlintrc.json`](../.oxlintrc.json) extends the lint of the toolkit, and [lint-exceptions.md](lint-exceptions.md) says why the shop turns a rule off
 - [`.stylelintrc.json`](../.stylelintrc.json) extends the style rules of the toolkit for tokens, order, margins, and overrides
 - [`docs/testing.md`](testing.md) says how the checks and the tests run

@@ -1,35 +1,24 @@
 import { expect, test } from 'vitest';
 import { labelComponents } from '#build/connected-components';
-
-function foregroundFromRows(rows: ReadonlyArray<string>): Uint8Array {
-  return Uint8Array.from(rows.join(''), (character) => (character === '#' ? 1 : 0));
-}
+import { maskFromRows, maskRows } from '#drawing/sprites/mask-fixture';
 
 function labelRows(rows: ReadonlyArray<string>): ReadonlyArray<string> {
-  const [firstRow = ''] = rows;
-  const width = firstRow.length;
-  const foreground = foregroundFromRows(rows);
-  const { labels } = labelComponents(foreground, width, rows.length);
-  return rows.map((row, rowIndex) =>
-    Array.from(row, (_character, column) => {
-      const label = labels[rowIndex * width + column] ?? 0;
-      return label === 0 ? '.' : String(label);
-    }).join(''),
-  );
+  const mask = maskFromRows(rows);
+  const { labels } = labelComponents(mask.pixels, mask.width, mask.height);
+  return maskRows({ ...mask, pixels: Uint8Array.from(labels) });
 }
 
 test('labels four connected components in the raster order of their first pixel', () => {
-  expect(labelRows(['..#.', '##..', '..##', '...#'])).toEqual(['..1.', '22..', '..33', '...3']);
+  expect(labelRows(['0010', '1100', '0011', '0001'])).toEqual(['0010', '2200', '0033', '0003']);
 });
 
 test('keeps diagonal neighbors apart', () => {
-  expect(labelRows(['#.', '.#'])).toEqual(['1.', '.2']);
+  expect(labelRows(['10', '01'])).toEqual(['10', '02']);
 });
 
 test('reports the area and the bounds of each component', () => {
-  const rows = ['.##.', '##..'] as const;
-  const [firstRow] = rows;
-  const { components } = labelComponents(foregroundFromRows(rows), firstRow.length, rows.length);
+  const { height, pixels, width } = maskFromRows(['0110', '1100']);
+  const { components } = labelComponents(pixels, width, height);
   expect(components).toEqual([
     { area: 4, bottomRow: 1, label: 1, leftColumn: 0, rightColumn: 2, topRow: 0 },
   ]);

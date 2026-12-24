@@ -1,7 +1,6 @@
 const BRASILIA_TIME_ZONE = 'America/Sao_Paulo';
 const CHRISTMAS_DAY_NUMBER = 25;
 export const DECEMBER_MONTH_NUMBER = 12;
-const MILLISECONDS_PER_DAY_COUNT = 86_400_000;
 const MILLISECONDS_PER_SECOND_COUNT = 1000;
 const SECONDS_PER_DAY_COUNT = 86_400;
 const SECONDS_PER_HOUR_COUNT = 3600;
@@ -29,7 +28,6 @@ export function christmasClock(now: Date): ChristmasClock {
   );
   const estimatedChristmas = christmasWallTime - offsetInMilliseconds(now);
   const christmas = christmasWallTime - offsetInMilliseconds(new Date(estimatedChristmas));
-  const todayWallTime = Date.UTC(today.yearNumber, today.monthNumber - 1, today.dayNumber);
   const isDecember = today.monthNumber === DECEMBER_MONTH_NUMBER;
   const remainingSecondCount = Math.floor(
     Math.max(0, christmas - now.getTime()) / MILLISECONDS_PER_SECOND_COUNT,
@@ -37,9 +35,6 @@ export function christmasClock(now: Date): ChristmasClock {
   return {
     christmasYearNumber,
     dayOfDecemberNumber: isDecember ? today.dayNumber : 0,
-    daysUntilChristmasCount: Math.round(
-      (christmasWallTime - todayWallTime) / MILLISECONDS_PER_DAY_COUNT,
-    ),
     isChristmas: isDecember && today.dayNumber === CHRISTMAS_DAY_NUMBER,
     isInSeason: isDecember && today.dayNumber <= CHRISTMAS_DAY_NUMBER,
     remaining: {
@@ -96,7 +91,6 @@ type BrasiliaDate = {
 type ChristmasClock = {
   christmasYearNumber: number;
   dayOfDecemberNumber: number;
-  daysUntilChristmasCount: number;
   isChristmas: boolean;
   isInSeason: boolean;
   remaining: CountdownParts;

@@ -5,7 +5,7 @@ import { CheckoutLocation } from '#source/checkout-location';
 import { COOKIE_CHOICE_STORAGE_KEY, CookieChoice } from '#source/cookie-consent';
 import { leaveThroughTop, settleVisit } from '#tests/browser/exit-offer-steps';
 import { PIXEL_PREVIEW_ADDRESS } from '#tests/browser/pixel-preview';
-import { callsNamed, eventDetails, recordPixel, savedChoice } from '#tests/browser/pixel-steps';
+import { callsNamed, eventDetails, recordPixel } from '#tests/browser/pixel-steps';
 
 const LOAD_COUNT = 2;
 const OFFER_VALUE = 14.97;
@@ -101,7 +101,7 @@ test('a refusal saved in another tab while the page loads stops the pixel too', 
 test('a returning visitor with saved consent is reported on every load, once per page', async ({
   page,
 }) => {
-  const pixel = await recordPixel(page, savedChoice(CookieChoice.ACCEPTED));
+  const pixel = await recordPixel(page, { choice: CookieChoice.ACCEPTED });
   await page.goto('/');
   await expect.poll(() => callsNamed(pixel, 'ViewContent')).toHaveLength(1);
   await expectShopVisit(page, pixel);
@@ -130,7 +130,7 @@ test('every buy button reports where it sits and keeps the visit tags', async ({
   hasTouch,
   page,
 }) => {
-  const pixel = await recordPixel(page, savedChoice(CookieChoice.ACCEPTED));
+  const pixel = await recordPixel(page, { choice: CookieChoice.ACCEPTED });
   await page.goto(`/?${new URLSearchParams(visitTags).toString()}`);
   await expect.poll(() => callsNamed(pixel, 'ViewContent')).toHaveLength(1);
   for (const location of buyLocations(page, hasTouch)) {

@@ -32,7 +32,6 @@ for (const path of ['/', GAME_PATH]) {
     ];
     for (const content of contents) {
       const box = await requiredBox(content, 'box');
-      expect(box).not.toBeNull();
       expect(box.y).toBeGreaterThanOrEqual(footerTop);
       expect(box.y + box.height).toBeLessThanOrEqual(footerBottom);
     }

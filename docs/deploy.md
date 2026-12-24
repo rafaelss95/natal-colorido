@@ -1,6 +1,6 @@
 # Deploy
 
-Cloudflare Workers Builds publishes the site with `wrangler.jsonc`, which serves the `dist` folder as static assets. A request that matches no file reaches `source/worker.ts`, which redirects it to the home page and keeps the query string, so an old or mistyped link with campaign parameters still lands on the shop.
+Cloudflare Workers Builds publishes the site with `wrangler.jsonc`, which serves the `dist` folder as static assets. A request that matches no file reaches `source/worker.ts`, which redirects it to the home page and keeps the query string, so an old or mistyped link with campaign parameters still lands on the shop. A mistyped address under the game page goes to the drawing list instead, and `source/purchase.ts` answers `/ads/click` and `/ads/kiwify`.
 
 A missing file under `/.well-known/` answers 404 instead, so a tool that looks for a file there, such as the ARD manifest that Lighthouse checks, learns that the site has none instead of reading the home page. The build command is `pnpm run build`. A push to `main` runs `pnpm exec wrangler deploy`.
 
@@ -82,12 +82,12 @@ No job attaches a file it makes, since anyone can download what a run of a publi
 
 ## Watching the live site
 
-The Check the live site workflow runs after every deploy and 7 minutes past every hour, so the run of 0:07 comes right after the day the offer ends. It opens the pages and files of `liveSite` in `toolkit.config.json`, and the secret ones in `toolkit.secret.json`, then runs `pnpm run check:checkout-price`, which compares the price on the checkout page with the one the site shows on that day. `toolkit live-site` does the same on any machine.
+The Live site workflow runs after every deploy and 7 minutes past every hour, so the run of 0:07 comes right after the day the offer ends. It opens the pages and files of `liveSite` in `toolkit.config.json`, and the secret ones in `toolkit.secret.json`, then runs `pnpm run check:checkout-price`, which compares the price on the checkout page with the one the site shows on that day. `toolkit live-site` does the same on any machine.
 
 On GitHub every run first waits for the deploy of the last commit to end, so a run that starts in the middle of a deploy does not judge the old version.
 
 A problem that lasts three attempts opens an issue assigned to the repository owner, and the issue closes itself once everything is right.
 
-After a merge the workflow first opens the pages while the old version is still up, and again once the deploy ends. When they worked before and break after, and no other merge came since, it also opens a pull request that undoes that merge. That one merges by itself once its checks pass, and closes by itself when the pages work again before that. [Testing](testing.md) lists what it has to meet.
+After a merge the workflow first opens the pages while the old version is still up, and again once the deploy ends. When they worked before and break after, and no other merge came since, it also opens a pull request that undoes that merge. That one merges by itself once its checks pass, and closes by itself when the pages work again before that. [The toolkit](https://github.com/rafaelss95/toolkit#live-site) says when the undo goes in.
 
 It never undoes a merge because of the checkout, since the price there is changed by hand. When it cannot push the branch, such as for a change to a workflow, an issue asks for the undo.

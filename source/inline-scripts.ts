@@ -44,7 +44,7 @@ export const inlineScripts: Readonly<Record<InlineScriptName, string>> = import.
   ? compactInlineScripts(readableInlineScripts)
   : readableInlineScripts;
 
-export function compactInlineScript(script: string): string {
+function compactInlineScript(script: string): string {
   const { code } = transformSync(script, { legalComments: 'none', minify: true, target: 'esnext' });
   return code.trim();
 }

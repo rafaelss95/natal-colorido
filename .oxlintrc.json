@@ -1,12 +1,5 @@
 {
   "extends": ["./node_modules/@rafaelss95/toolkit/.oxlintrc.json"],
-  "ignorePatterns": [
-    "**/.astro/**",
-    "**/coverage/**",
-    "**/dist/**",
-    "**/dist-pixel/**",
-    "**/node_modules/**"
-  ],
   "overrides": [
     {
       "files": [

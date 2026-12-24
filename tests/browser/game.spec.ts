@@ -6,11 +6,15 @@ import { DrawingLevel, GAME_PATH, gameDrawings } from '#source/game-drawings';
 import { slug } from '#source/slug';
 import { screenAccessibilityViolations } from '#tests/browser/accessibility-steps';
 import { ColorScheme } from '#tests/browser/color-scheme';
-import { labelCenters, paintNextPart, paintWholeDrawing } from '#tests/browser/game-steps';
+import {
+  HOUSE_PATH,
+  labelCenters,
+  paintNextPart,
+  paintWholeDrawing,
+} from '#tests/browser/game-steps';
 import { MissingPartError } from '#tests/browser/missing-part-error';
 import { securityViolations } from '#tests/browser/security-steps';
 
-const HOUSE_PATH = GAME_PATH + slug(copy.text.drawingGingerbreadHouse);
 const THUMBNAIL_SHAPE_RATIO = 1.25;
 const SIMPLE_DRAWING_COUNT = gameDrawings.filter(
   ({ level }) => level === DrawingLevel.SIMPLE,

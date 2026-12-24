@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { assets } from '#build/crispim-mail-assets-fixture';
 import { WRITING_BLANK_HTML } from '#build/crispim-mail-page';
 import { crispimReplyPages, replyPoses } from '#build/crispim-reply';
 import { copyHtml, escapeHtml } from '#build/html-text';
@@ -6,11 +7,6 @@ import { SpriteName } from '#drawing/sprites/sprite';
 import { bookCopy, crispimMailReplyGreeting } from '#source/copy';
 
 const PARENT_BLANK_COUNT = 2;
-const assets = {
-  artFolder: '/book/art',
-  colorPoseFolder: '/work/poses',
-  linePoseFolder: '/book/originals/sheet',
-} as const;
 
 function replyContent(): string {
   const [page] = crispimReplyPages(assets);

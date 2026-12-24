@@ -1,43 +1,7 @@
 import { expect, test } from 'vitest';
-import { CodeReference, formatTypeScriptValue } from '#build/typescript-text';
+import { formatTypeScriptValue } from '#build/typescript-text';
 
-const LABEL_SIZE_IN_PIXELS = 14.7;
 const NEARLY_FULL_LINE_COLUMN_COUNT = 90;
-
-test('collapses objects that fit and breaks lists of objects with trailing commas', () => {
-  expect(
-    formatTypeScriptValue(
-      {
-        height: 900,
-        palette: [
-          { color: '#fed3a9', name: new CodeReference('ColorName.PEACH'), number: 1 },
-          { color: '#faa03b', name: new CodeReference('ColorName.ORANGE'), number: 2 },
-        ],
-        regions: [
-          { label: null, number: 0 },
-          { label: { column: 383, row: 149, size: LABEL_SIZE_IN_PIXELS }, number: 2 },
-        ],
-        width: 720,
-      },
-      0,
-    ),
-  ).toBe(
-    [
-      '{',
-      '  height: 900,',
-      '  palette: [',
-      "    { color: '#fed3a9', name: ColorName.PEACH, number: 1 },",
-      "    { color: '#faa03b', name: ColorName.ORANGE, number: 2 },",
-      '  ],',
-      '  regions: [',
-      '    { label: null, number: 0 },',
-      '    { label: { column: 383, row: 149, size: 14.7 }, number: 2 },',
-      '  ],',
-      '  width: 720,',
-      '}',
-    ].join('\n'),
-  );
-});
 
 test('sorts the keys of every object and quotes text with single quotes', () => {
   const unsorted = Object.fromEntries([

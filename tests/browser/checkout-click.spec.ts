@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { CheckoutLocation } from '#source/checkout-location';
-import { CookieChoice, COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-consent';
+import { CookieChoice } from '#source/cookie-consent';
 import { sessionReplay } from '#source/session-replay';
 import {
   checkoutClickCount,
@@ -15,6 +15,7 @@ import {
   clickWhilePostHogLoads,
   clickThroughToCheckout,
 } from '#tests/browser/checkout-click-steps';
+import { saveCookieChoice } from '#tests/browser/cookie-steps';
 import { PIXEL_PREVIEW_ADDRESS } from '#tests/browser/pixel-preview';
 
 const earlyClickPropertyNames = [
@@ -125,12 +126,7 @@ test('after the consent is taken back in another tab, the buy link opens the che
 }) => {
   const visit = await openShop(page, CookieChoice.ACCEPTED);
   const otherTab = await context.newPage();
-  await otherTab.addInitScript(
-    ([key, value]) => {
-      localStorage.setItem(key, value);
-    },
-    [COOKIE_CHOICE_STORAGE_KEY, CookieChoice.REFUSED] as const,
-  );
+  await saveCookieChoice(otherTab, CookieChoice.REFUSED);
   await otherTab.goto(`${PIXEL_PREVIEW_ADDRESS}/`);
   await otherTab.close();
   await heroBuyLink(page).click();

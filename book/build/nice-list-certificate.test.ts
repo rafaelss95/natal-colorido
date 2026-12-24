@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { assets } from '#build/crispim-mail-assets-fixture';
 import { escapeHtml } from '#build/html-text';
 import {
   certificatePoses,
@@ -12,11 +13,6 @@ const SEAL_CENTER_IN_PIXELS = 100;
 const SEAL_DEPTH_IN_PIXELS = 8;
 const SEAL_POINT_COUNT = 160;
 const SEAL_RADIUS_IN_PIXELS = 92;
-const assets = {
-  artFolder: '/book/art',
-  colorPoseFolder: '/work/poses',
-  linePoseFolder: '/book/originals/sheet',
-} as const;
 
 function certificateContent(): string {
   const [page] = niceListCertificatePages(assets);

@@ -1,12 +1,7 @@
 import { expect, test } from 'vitest';
 import { colorPoseSvg, colorPoseUrl, linePoseUrl } from '#build/crispim-mail-assets';
+import { assets } from '#build/crispim-mail-assets-fixture';
 import { SpriteName } from '#drawing/sprites/sprite';
-
-const assets = {
-  artFolder: '/book/art',
-  colorPoseFolder: '/work/poses',
-  linePoseFolder: '/book/originals/sheet',
-} as const;
 
 test('frames a colored pose with its bounds and names its clip path', () => {
   const svg = colorPoseSvg({
