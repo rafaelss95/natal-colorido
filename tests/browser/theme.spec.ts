@@ -11,6 +11,21 @@ test('the theme toggle switches and remembers the theme', async ({ page }) => {
   await expect(page.getByRole('button', { name: copy.text.themeLightLabel })).toBeVisible();
 });
 
+test('the theme toggle changes every color at once', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: copy.text.themeDarkLabel }).press('Enter');
+  const changingColorCount = await page.evaluate(
+    () =>
+      document
+        .getAnimations()
+        .filter(
+          (animation) =>
+            animation instanceof CSSTransition && animation.transitionProperty.endsWith('color'),
+        ).length,
+  );
+  expect(changingColorCount).toBe(0);
+});
+
 test('the theme toggle tooltip names the theme it switches to', async ({ page }) => {
   await page.goto('/');
   const toggle = page.getByRole('button', { name: copy.text.themeDarkLabel });
