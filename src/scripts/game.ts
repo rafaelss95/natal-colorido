@@ -45,7 +45,6 @@ async function route(): Promise<void> {
   const isOpen = await openDrawing(drawing.id).catch(() => false);
   if (!isOpen && location.pathname === drawingPath) {
     showLoadError();
-    returnToList();
   }
 }
 
