@@ -43,12 +43,12 @@ export function animateFill(drawing: ActiveDrawing, region: number): void {
     pixelsOf(drawing).shade({ base, color: target, index: region, share });
     paintContext.putImageData(drawing.image, 0, 0);
     if (progress < 1) {
-      globalThis.requestAnimationFrame(step);
+      requestAnimationFrame(step);
       return;
     }
     drawing.animating.delete(region);
   };
-  globalThis.requestAnimationFrame(step);
+  requestAnimationFrame(step);
 }
 
 export function drawInk(image: HTMLImageElement): void {

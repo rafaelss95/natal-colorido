@@ -36,9 +36,15 @@ const namedColors = [
 const namedColorValues = namedColors.map(({ hex, name }) => ({ color: parseHexColor(hex), name }));
 
 export function nearestColorName(color: RgbColor): ColorName {
-  return namedColorValues.reduce((accumulator, candidate) =>
-    labDistance(color, candidate.color) < labDistance(color, accumulator.color)
-      ? candidate
-      : accumulator,
-  ).name;
+  const [{ name: firstName }] = namedColors;
+  let nearestDistance = Number.POSITIVE_INFINITY;
+  let nearestName: ColorName = firstName;
+  for (const { color: namedColor, name } of namedColorValues) {
+    const distance = labDistance(color, namedColor);
+    if (distance < nearestDistance) {
+      nearestDistance = distance;
+      nearestName = name;
+    }
+  }
+  return nearestName;
 }

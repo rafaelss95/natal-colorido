@@ -24,24 +24,24 @@ function hasModifierKey(event: MouseEvent): boolean {
 }
 
 function returnToTop(event: MouseEvent): void {
-  if (!isPlainClick(event) || logoLink.pathname !== globalThis.location.pathname) {
+  if (!isPlainClick(event) || logoLink.pathname !== location.pathname) {
     return;
   }
   event.preventDefault();
-  if (globalThis.location.hash.length > 0) {
-    globalThis.history.pushState(null, '', logoLink.pathname);
+  if (location.hash.length > 0) {
+    history.pushState(null, '', logoLink.pathname);
   }
   scroller.scrollTo({ behavior: 'smooth', top: 0 });
 }
 
 function scrollToHash(): void {
-  globalThis.clearTimeout(timers.hash);
-  const id = globalThis.location.hash.slice(1);
+  clearTimeout(timers.hash);
+  const id = location.hash.slice(1);
   if (id.length === 0) {
     scroller.scrollTo({ top: 0 });
     return;
   }
-  timers.hash = globalThis.setTimeout(() => {
+  timers.hash = setTimeout(() => {
     document
       .querySelector(`#${CSS.escape(id)}`)
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -87,11 +87,11 @@ function updateActiveSection(): void {
 }
 
 scroller.addEventListener('scroll', updateActiveSection, { passive: true });
-globalThis.addEventListener('resize', updateActiveSection);
-globalThis.addEventListener('hashchange', scrollToHash);
+addEventListener('resize', updateActiveSection);
+addEventListener('hashchange', scrollToHash);
 logoLink.addEventListener('click', returnToTop);
 updateActiveSection();
-if (globalThis.location.hash.length > 0) {
+if (location.hash.length > 0) {
   scrollToHash();
 }
 await document.fonts.ready;
@@ -99,4 +99,4 @@ updateActiveSection();
 
 type NavigationTimers = { hash?: TimerHandle };
 
-type TimerHandle = ReturnType<typeof globalThis.setTimeout>;
+type TimerHandle = ReturnType<typeof setTimeout>;

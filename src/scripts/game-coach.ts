@@ -12,11 +12,11 @@ const coachSwatchTemplate = requiredElement(
   '[data-part="game-coach-swatch-template"]',
   HTMLTemplateElement,
 );
-const mousePointerQuery = globalThis.matchMedia('(hover: hover) and (pointer: fine)');
+const mousePointerQuery = matchMedia('(hover: hover) and (pointer: fine)');
 const timers: CoachTimers = { toast: null };
 
 export function endToast(): void {
-  globalThis.clearTimeout(timers.toast ?? undefined);
+  clearTimeout(timers.toast ?? undefined);
   timers.toast = null;
   coach.toggleAttribute('data-flash', false);
   updateCoach();
@@ -27,12 +27,12 @@ function pointerVerbText(clickText: string, touchText: string): string {
 }
 
 export function showToast(text: string): void {
-  globalThis.clearTimeout(timers.toast ?? undefined);
+  clearTimeout(timers.toast ?? undefined);
   coach.textContent = text;
   coach.toggleAttribute('data-flash', false);
   coach.getBoundingClientRect();
   coach.toggleAttribute('data-flash', true);
-  timers.toast = globalThis.setTimeout(endToast, TOAST_DURATION_IN_MILLISECONDS);
+  timers.toast = setTimeout(endToast, TOAST_DURATION_IN_MILLISECONDS);
 }
 
 export function updateCoach(): void {
@@ -80,4 +80,4 @@ function showNumberCoach(drawing: ActiveDrawing): void {
   );
 }
 
-type CoachTimers = { toast: ReturnType<typeof globalThis.setTimeout> | null };
+type CoachTimers = { toast: ReturnType<typeof setTimeout> | null };

@@ -38,14 +38,14 @@ function syntheticDrawing(): SyntheticDrawing {
 test('splits the drawing along its ink lines and samples each region color', () => {
   const { color, line } = syntheticDrawing();
   const { regions, size } = segmentDrawing(line, color);
-  expect(size).toEqual({ height: 20, width: 30 });
+  expect(size).toStrictEqual({ height: 20, width: 30 });
   expect(
     regions.map(({ color: regionColor, component, isBlank }) => ({
       area: component.area,
       isBlank,
       regionColor,
     })),
-  ).toEqual([
+  ).toStrictEqual([
     { area: 284, isBlank: false, regionColor: red },
     { area: 260, isBlank: true, regionColor: cream },
   ]);
@@ -57,7 +57,7 @@ test('drops the closed ring because its inside is filled by the dilated ink', ()
   const ringCenter =
     lineRows.indexOf(RING_SIDE_ROW) * PLAIN_ROW.length + RING_SIDE_ROW.indexOf('#.#') + 1;
   expect(labels[ringCenter]).toBe(0);
-  expect(regions.map(({ component }) => ({ label: component.label }))).toEqual([
+  expect(regions.map(({ component }) => ({ label: component.label }))).toStrictEqual([
     { label: 1 },
     { label: 2 },
   ]);

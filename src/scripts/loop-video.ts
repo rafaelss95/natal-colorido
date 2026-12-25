@@ -44,7 +44,7 @@ class LoopPlayer {
         continue;
       }
       if (this.#shouldPlay) {
-        void this.#play();
+        this.#play().catch(reportError);
       }
     }
   }
@@ -75,7 +75,7 @@ class LoopPlayer {
   #togglePlayback(): void {
     this.#shouldPlay = this.#video.paused;
     if (this.#shouldPlay) {
-      void this.#play();
+      this.#play().catch(reportError);
       return;
     }
     this.#video.pause();

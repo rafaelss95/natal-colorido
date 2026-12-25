@@ -1,8 +1,9 @@
 ---
+import type { GetStaticPathsResult } from 'astro';
 import GameLayout from '#layouts/GameLayout.astro';
 import { GAME_KEY } from '#source/game-key';
 
-export function getStaticPaths() {
+export function getStaticPaths(): GetStaticPathsResult {
   return [{ params: { key: GAME_KEY } }];
 }
 ---

@@ -5,7 +5,7 @@ test('the policy keeps everything on the site and lets only the analytics hosts 
   const directives = contentSecurityDirectivesFor(false);
   expect(directives).toContain("default-src 'self'");
   expect(directives).toContain("object-src 'none'");
-  expect(scriptSourcesFor(false)).toEqual([
+  expect(scriptSourcesFor(false)).toStrictEqual([
     "'self'",
     'https://static.cloudflareinsights.com',
     'https://us-assets.i.posthog.com',

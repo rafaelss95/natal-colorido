@@ -1,9 +1,10 @@
 ---
+import type { GetStaticPathsResult } from 'astro';
 import GameLayout from '#layouts/GameLayout.astro';
 import { drawingRoutes } from '#source/game-drawings';
 import { GAME_KEY } from '#source/game-key';
 
-export function getStaticPaths() {
+export function getStaticPaths(): GetStaticPathsResult {
   return drawingRoutes.map(({ id, slug }) => ({
     params: { drawing: slug, key: GAME_KEY },
     props: { id },

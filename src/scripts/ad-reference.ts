@@ -1,16 +1,11 @@
-import { finishes } from '#scripts/promise-outcome';
 import { textAt } from '#source/json-values';
 
 const REFERENCE_PATTERN = /^[0-9a-f]{32}$/u;
 
 async function registerClick(): Promise<void> {
-  const oppref = new URLSearchParams(globalThis.location.search).get('oppref');
+  const oppref = new URLSearchParams(location.search).get('oppref');
   const shop = document.querySelector<HTMLElement>('[data-part="scroll-root"]');
-  if (
-    oppref == null ||
-    oppref.length === 0 ||
-    globalThis.location.origin !== shop?.dataset.shopOrigin
-  ) {
+  if (oppref == null || oppref.length === 0 || location.origin !== shop?.dataset.shopOrigin) {
     return;
   }
   const response = await fetch('/ads/click', {
@@ -38,5 +33,5 @@ async function registerClick(): Promise<void> {
 }
 
 export function trackClick(): void {
-  void finishes(registerClick());
+  registerClick().catch(reportError);
 }

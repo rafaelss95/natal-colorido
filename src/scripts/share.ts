@@ -6,7 +6,7 @@ const TOOLTIP_FADE_IN_MILLISECONDS = 200;
 const share = requiredElement('[data-part="share"]', HTMLElement);
 const copyButton = requiredElement('[data-part="share-copy"]', HTMLButtonElement);
 const announcement = requiredElement('[data-part="share-announcement"]', HTMLElement);
-const SHARE_URL = share.dataset.shareUrl ?? globalThis.location.origin;
+const SHARE_URL = share.dataset.shareUrl ?? location.origin;
 let copyCount = 0;
 function restoreTooltip(): void {
   copyButton.toggleAttribute('data-tooltip-dismissed', false);
@@ -21,7 +21,7 @@ function hideCopied(): void {
   if (copyButton.matches(':hover, :focus-visible')) {
     return;
   }
-  globalThis.setTimeout(() => {
+  setTimeout(() => {
     if (hiddenCount !== copyCount) {
       return;
     }
@@ -35,7 +35,7 @@ function showCopied(text: string): void {
   announcement.textContent = text;
   copyCount += 1;
   const shownCount = copyCount;
-  globalThis.setTimeout(() => {
+  setTimeout(() => {
     if (shownCount !== copyCount) {
       return;
     }
@@ -61,7 +61,7 @@ for (const element of document.querySelectorAll<HTMLElement>('[data-tooltip]')) 
 copyButton.addEventListener('blur', restoreTooltip);
 copyButton.addEventListener('pointerleave', restoreTooltip);
 copyButton.addEventListener('click', () => {
-  void copyShareUrl();
+  copyShareUrl().catch(reportError);
 });
 
 async function copyShareUrl(): Promise<void> {

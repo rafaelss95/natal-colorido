@@ -68,7 +68,7 @@ const {
   }
 
   .paper-card-caption:not(:last-child) {
-    flex-grow: 1;
+    flex: auto;
     padding-block: var(--space-10);
   }
 
@@ -103,10 +103,12 @@ const {
 
   .paper-card-inset .paper-card-caption {
     font-size: var(--font-size-14);
+  }
 
+  .paper-card-inset .paper-card-caption:last-child {
     @media (--desktop-screen),
       (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
-      flex-shrink: 0;
+      flex: none;
     }
   }
 

@@ -62,9 +62,9 @@ function poseReferences(pose: string): ReadonlyArray<string> {
 }
 
 test('every colored pose reads a file of the character sheet', () => {
-  expect(missingSources()).toEqual([]);
+  expect(missingSources()).toStrictEqual([]);
 });
 
 test('every pose of the character sheet is drawn by a page or a piece of the kit', () => {
-  expect(leftoverPoses()).toEqual([]);
+  expect(leftoverPoses()).toStrictEqual([]);
 });

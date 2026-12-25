@@ -22,4 +22,4 @@ function renderCountdown(): void {
 }
 
 renderCountdown();
-globalThis.setInterval(renderCountdown, COUNTDOWN_INTERVAL_IN_MILLISECONDS);
+setInterval(renderCountdown, COUNTDOWN_INTERVAL_IN_MILLISECONDS);

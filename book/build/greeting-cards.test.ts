@@ -117,7 +117,7 @@ test('shows one character on a simple card and a detailed book page scene on a d
 test('draws every card from approved line art, each source once, with its own greeting', () => {
   const cards = allCards();
   const greetings = cards.map(({ greeting }) => greeting);
-  expect(cards.filter(({ source }) => !isApprovedLineArt(source))).toEqual([]);
+  expect(cards.filter(({ source }) => !isApprovedLineArt(source))).toStrictEqual([]);
   expect(new Set(cards.map(({ crop }) => crop)).size).toBe(CARD_COUNT);
   expect(new Set(greetings).size).toBe(CARD_COUNT);
   expect(greetings).toContain(escapeHtml(bookCopy.text.crispimMailGreetingLetter));
@@ -133,7 +133,7 @@ test('spreads the whole cast over the cards, with no character on more than thre
 
 test('keeps the two cards of each column on a page free of a shared character', () => {
   for (const { content } of greetingCardPages(assets)) {
-    expect(columnSharedCharacters(cardSummaries(content))).toEqual([]);
+    expect(columnSharedCharacters(cardSummaries(content))).toStrictEqual([]);
   }
 });
 

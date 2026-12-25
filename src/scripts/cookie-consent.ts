@@ -49,12 +49,12 @@ function syncChoice(): void {
   }
 }
 
-globalThis.addEventListener('storage', (event) => {
+addEventListener('storage', (event) => {
   if (event.key == null || event.key === COOKIE_CHOICE_STORAGE_KEY) {
     syncChoice();
   }
 });
-globalThis.addEventListener('pageshow', (event) => {
+addEventListener('pageshow', (event) => {
   if (event.persisted) {
     syncChoice();
   }

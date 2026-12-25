@@ -17,7 +17,7 @@ test('the page loads without console errors', async ({ page }) => {
   const question = page.getByRole('button', { name: copy.text.faqPriceQuestion });
   await question.scrollIntoViewIfNeeded();
   await expect(question).toBeInViewport();
-  expect(errors).toEqual([]);
+  expect(errors).toStrictEqual([]);
 });
 
 test('a button that hides its tooltip raises no errors', async ({ page }) => {
@@ -28,7 +28,7 @@ test('a button that hides its tooltip raises no errors', async ({ page }) => {
   await back.focus();
   await back.click();
   await expect(back).toBeHidden();
-  expect(errors).toEqual([]);
+  expect(errors).toStrictEqual([]);
 });
 
 test('every section shows even when the script files do not arrive', async ({ page }) => {

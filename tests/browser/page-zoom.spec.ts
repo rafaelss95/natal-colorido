@@ -32,7 +32,7 @@ test('the zoom dialog keeps its size while the drawing loads', async ({ page }) 
   await expect
     .poll(() => image.evaluate((element: HTMLImageElement) => element.complete))
     .toBe(true);
-  expect(sizeOf(await dialog.boundingBox())).toEqual(loadingSize);
+  expect(sizeOf(await dialog.boundingBox())).toStrictEqual(loadingSize);
 });
 
 test('a zoomed drawing switches between line art and color', async ({ page }) => {

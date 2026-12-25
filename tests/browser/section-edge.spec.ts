@@ -16,6 +16,6 @@ test('the top of each colored section is cut on a slant', async ({ page }) => {
   );
   expect(edges).not.toHaveLength(0);
   for (const edge of edges) {
-    expect(edge).toEqual({ box: 'rgba(0, 0, 0, 0)', isCut: true, isSectionColor: true });
+    expect(edge).toStrictEqual({ box: 'rgba(0, 0, 0, 0)', isCut: true, isSectionColor: true });
   }
 });

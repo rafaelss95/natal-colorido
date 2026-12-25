@@ -82,7 +82,7 @@ test('the exit offer has no accessibility violations', async ({ page }) => {
   await settleVisit(page);
   await leaveThroughTop(page);
   await expect(page.getByRole('dialog', { name: EXIT_OFFER_TITLE })).toBeVisible();
-  expect(await screenAccessibilityViolations(page)).toEqual([]);
+  expect(await screenAccessibilityViolations(page)).toStrictEqual([]);
 });
 
 test('typing the offer shortcut opens the exit offer at once without marking it as seen', async ({

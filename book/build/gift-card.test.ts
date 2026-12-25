@@ -28,7 +28,7 @@ test('tells the child about the book and shows Crispim, Rubi, and Algodao', () =
   expect(html).toContain(escapeHtml(bookCopy.text.crispimMailGiftCardTitle));
   expect(html).toContain(escapeHtml(bookCopy.text.crispimMailGiftCardKicker));
   expect(html).toContain('class="name-lines"');
-  expect(giftCardPoses).toEqual([
+  expect(giftCardPoses).toStrictEqual([
     SpriteName.RUBI_SITTING,
     SpriteName.CRISPIM_RINGING_BELL,
     SpriteName.ALGODAO_GIFT,

@@ -29,18 +29,14 @@ const ring = maskFromRows(['11111', '10001', '10101', '10001', '11111', '00000']
 
 test('ellipseKernel matches the OpenCV elliptic structuring element', () => {
   const kernel = ellipseKernel(KERNEL_SIZE_IN_PIXELS);
-  expect(maskRows({ height: kernel.size, pixels: kernel.cells, width: kernel.size })).toEqual([
-    '00100',
-    '11111',
-    '11111',
-    '11111',
-    '00100',
-  ]);
+  expect(maskRows({ height: kernel.size, pixels: kernel.cells, width: kernel.size })).toStrictEqual(
+    ['00100', '11111', '11111', '11111', '00100'],
+  );
 });
 
 test('dilate grows every pixel by the kernel and clips at the edges', () => {
   const grown = dilate(scattered, ellipseKernel(KERNEL_SIZE_IN_PIXELS));
-  expect(maskRows(grown)).toEqual([
+  expect(maskRows(grown)).toStrictEqual([
     '000000111',
     '000000111',
     '000010001',
@@ -54,14 +50,21 @@ test('dilate grows every pixel by the kernel and clips at the edges', () => {
 });
 
 test('interior keeps the blocked pixels and what they enclose', () => {
-  expect(maskRows(interior(ring))).toEqual(['11111', '11111', '11111', '11111', '11111', '00000']);
+  expect(maskRows(interior(ring))).toStrictEqual([
+    '11111',
+    '11111',
+    '11111',
+    '11111',
+    '11111',
+    '00000',
+  ]);
 });
 
 test('inverse, combine and bounds work cell by cell', () => {
   const inside = combine(inverse(ring), interior(ring));
-  expect(maskRows(inside)).toEqual(['00000', '01110', '01010', '01110', '00000', '00000']);
-  expect(bounds(inside)).toEqual({ bottom: 3, left: 1, right: 3, top: 1 });
-  expect(bounds(maskFromRows(['000']))).toEqual({ bottom: -1, left: 3, right: -1, top: 1 });
+  expect(maskRows(inside)).toStrictEqual(['00000', '01110', '01010', '01110', '00000', '00000']);
+  expect(bounds(inside)).toStrictEqual({ bottom: 3, left: 1, right: 3, top: 1 });
+  expect(bounds(maskFromRows(['000']))).toStrictEqual({ bottom: -1, left: 3, right: -1, top: 1 });
 });
 
 test('belowThreshold marks the dark pixels of a gray image', () => {
@@ -70,5 +73,5 @@ test('belowThreshold marks the dark pixels of a gray image', () => {
     pixels: Uint8Array.of(0, JUST_DARK_LEVEL, DARK_LIMIT, WHITE_LEVEL),
     width: 4,
   };
-  expect(maskRows(belowThreshold(image, DARK_LIMIT))).toEqual(['1100']);
+  expect(maskRows(belowThreshold(image, DARK_LIMIT))).toStrictEqual(['1100']);
 });

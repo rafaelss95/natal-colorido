@@ -49,6 +49,8 @@ for (const path of ['/', '/privacidade/', GAME_PATH]) {
     await page.goto(path);
     await expect(page.locator('[data-part="cookie-banner"]')).toBeVisible();
     await page.waitForFunction(() => document.fonts.status === 'loaded');
-    await expect.poll(() => page.evaluate(shortControls, MINIMUM_TOUCH_AREA_IN_PIXELS)).toEqual([]);
+    await expect
+      .poll(() => page.evaluate(shortControls, MINIMUM_TOUCH_AREA_IN_PIXELS))
+      .toStrictEqual([]);
   });
 }

@@ -28,14 +28,18 @@ test('on a tall phone the buy bar comes after the hero buy button and leaves onl
   const firstScrollerBox = await scroller.boundingBox();
   await page.locator('[data-part="previews"]').scrollIntoViewIfNeeded();
   await expect(bar).toBeInViewport({ ratio: 1 });
-  expect(await scroller.boundingBox(), 'the bar slides over the page').toEqual(firstScrollerBox);
+  expect(await scroller.boundingBox(), 'the bar slides over the page').toStrictEqual(
+    firstScrollerBox,
+  );
   await heroButton.scrollIntoViewIfNeeded();
   await expect(heroButton).toBeInViewport({ ratio: 1 });
   await expect(bar).toBeInViewport({ ratio: 1 });
   await page.locator('[data-part="logo"]').first().click();
   await expect(bar).toBeHidden();
   await expect(heroButton).toBeInViewport({ ratio: 1 });
-  expect(await scroller.boundingBox(), 'the bar leaves without a jump').toEqual(firstScrollerBox);
+  expect(await scroller.boundingBox(), 'the bar leaves without a jump').toStrictEqual(
+    firstScrollerBox,
+  );
 });
 
 test('on a tall phone the buy bar leaves after the hero entrance when the cookie choice is already saved', async ({
@@ -64,7 +68,9 @@ test('dismissing the cookie notice after scrolling keeps the buy bar over the pa
   const settledScrollerBox = await scroller.boundingBox();
   await page.locator('[data-part="logo"]').first().click();
   await expect(bar).toBeHidden();
-  expect(await scroller.boundingBox(), 'the bar leaves without a jump').toEqual(settledScrollerBox);
+  expect(await scroller.boundingBox(), 'the bar leaves without a jump').toStrictEqual(
+    settledScrollerBox,
+  );
 });
 
 test('reopening the cookie notice after scrolling keeps the buy bar over the page', async ({
@@ -80,7 +86,9 @@ test('reopening the cookie notice after scrolling keeps the buy bar over the pag
   await expect(notice).toBeVisible();
   await expect(bar).toBeInViewport({ ratio: 1 });
   await refuseOverBar(notice, bar);
-  expect(await scroller.boundingBox(), 'the bar stays over the page').toEqual(settledScrollerBox);
+  expect(await scroller.boundingBox(), 'the bar stays over the page').toStrictEqual(
+    settledScrollerBox,
+  );
 });
 
 test('on a short phone the buy bar stays from the first screen on', async ({ page }) => {

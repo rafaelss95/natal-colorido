@@ -54,13 +54,13 @@ export function startSessionReplay(): void {
   }
   hasStarted = true;
   const start = (): void => {
-    void startRecording(replay);
+    startRecording(replay).catch(reportError);
   };
   if (document.readyState === 'complete') {
     startWhenIdle(start);
     return;
   }
-  globalThis.addEventListener(
+  addEventListener(
     'load',
     () => {
       startWhenIdle(start);
@@ -94,7 +94,7 @@ async function startRecording({ apiHost, projectKey }: SessionReplay): Promise<v
 function browserReading(): BrowserReading {
   const { userAgentData, vendor } = navigator as NavigatorHints;
   return {
-    devicePixelRatio: globalThis.devicePixelRatio,
+    devicePixelRatio,
     host: location.host,
     isBrave: 'brave' in navigator,
     language: navigator.language,
@@ -106,8 +106,8 @@ function browserReading(): BrowserReading {
     userAgent: navigator.userAgent,
     userAgentPlatform: userAgentData?.platform ?? '',
     vendor,
-    viewportHeight: globalThis.innerHeight,
-    viewportWidth: globalThis.innerWidth,
+    viewportHeight: innerHeight,
+    viewportWidth: innerWidth,
   };
 }
 
@@ -128,10 +128,10 @@ function session(): string {
 
 function startWhenIdle(start: () => void): void {
   if ('requestIdleCallback' in globalThis) {
-    globalThis.requestIdleCallback(start);
+    requestIdleCallback(start);
     return;
   }
-  globalThis.setTimeout(start, IDLE_FALLBACK_DELAY_IN_MILLISECONDS);
+  setTimeout(start, IDLE_FALLBACK_DELAY_IN_MILLISECONDS);
 }
 
 function visitor(): string {

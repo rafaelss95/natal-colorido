@@ -1,3 +1,4 @@
+import type { APIContext } from 'astro';
 import {
   META_PIXEL_EVENT_HOST,
   META_PIXEL_SCRIPT_HOST,
@@ -9,7 +10,9 @@ const CLOUDFLARE_BEACON_HOST = 'https://static.cloudflareinsights.com';
 const CLOUDFLARE_REPORT_HOST = 'https://cloudflareinsights.com';
 const POSTHOG_ASSETS_HOST = 'https://us-assets.i.posthog.com';
 
-export function contentSecurityDirectivesFor(isMetaPixelOn: boolean) {
+export function contentSecurityDirectivesFor(
+  isMetaPixelOn: boolean,
+): ReadonlyArray<ContentSecurityDirective> {
   return [
     "base-uri 'self'",
     connectSource(isMetaPixelOn),
@@ -21,7 +24,7 @@ export function contentSecurityDirectivesFor(isMetaPixelOn: boolean) {
     "media-src 'self'",
     "object-src 'none'",
     "worker-src 'self' blob:",
-  ] as const;
+  ];
 }
 
 export function scriptSourcesFor(isMetaPixelOn: boolean): ReadonlyArray<string> {
@@ -60,3 +63,7 @@ function imageSource(isMetaPixelOn: boolean): `img-src${string}` {
   }
   return `img-src 'self' data: ${META_PIXEL_EVENT_HOST}`;
 }
+
+type ContentSecurityDirective = Parameters<
+  Exclude<APIContext['csp'], undefined>['insertDirective']
+>[0];

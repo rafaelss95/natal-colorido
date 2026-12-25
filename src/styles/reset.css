@@ -17,19 +17,19 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-thumb-hover);
+  background-color: var(--scrollbar-thumb-hover);
 }
 
 ::-webkit-scrollbar-thumb:not(:hover) {
-  background: var(--scrollbar-thumb);
+  background-color: var(--scrollbar-thumb);
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background-color: transparent;
 }
 
 ::selection {
-  background: var(--base-text);
+  background-color: var(--base-text);
   color: var(--base-text-inverse);
 }
 

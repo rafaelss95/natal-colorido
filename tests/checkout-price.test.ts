@@ -14,19 +14,19 @@ function checkoutPage(priceInCents: number): string {
 
 test('the checkout has to charge what the site shows on that day', () => {
   const offerAnswer = { status: FOUND_STATUS_NUMBER, text: checkoutPage(prices.offerInCents) };
-  expect(checkoutProblems(offerAnswer, OFFER_DAY)).toEqual([]);
-  expect(checkoutProblems(offerAnswer, DAY_AFTER_OFFER)).toEqual([
+  expect(checkoutProblems(offerAnswer, OFFER_DAY)).toStrictEqual([]);
+  expect(checkoutProblems(offerAnswer, DAY_AFTER_OFFER)).toStrictEqual([
     'The site shows R$ 29,90 and the checkout charges R$ 14,97. Change the price on the checkout platform',
   ]);
   const regularAnswer = { status: FOUND_STATUS_NUMBER, text: checkoutPage(prices.regularInCents) };
-  expect(checkoutProblems(regularAnswer, DAY_AFTER_OFFER)).toEqual([]);
+  expect(checkoutProblems(regularAnswer, DAY_AFTER_OFFER)).toStrictEqual([]);
 });
 
 test('a checkout page that does not answer or hides its price is a problem', () => {
-  expect(checkoutProblems({ status: 404, text: '' }, OFFER_DAY)).toEqual([
+  expect(checkoutProblems({ status: 404, text: '' }, OFFER_DAY)).toStrictEqual([
     'The checkout page answers 404',
   ]);
-  expect(checkoutProblems({ status: FOUND_STATUS_NUMBER, text: '<p>1497</p>' }, OFFER_DAY)).toEqual(
-    ['The price of the checkout page could not be read'],
-  );
+  expect(
+    checkoutProblems({ status: FOUND_STATUS_NUMBER, text: '<p>1497</p>' }, OFFER_DAY),
+  ).toStrictEqual(['The price of the checkout page could not be read']);
 });

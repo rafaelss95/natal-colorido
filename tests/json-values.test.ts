@@ -11,7 +11,7 @@ test('a record is a plain object and nothing else', () => {
 });
 
 test('broken JSON reads as null', () => {
-  expect(jsonValue('{"saved":true}')).toEqual({ saved: true });
+  expect(jsonValue('{"saved":true}')).toStrictEqual({ saved: true });
   expect(jsonValue('{')).toBeNull();
 });
 
@@ -24,6 +24,6 @@ test('a value is read along its keys, and a missing or other kind of value reads
 });
 
 test('a text record keeps only the text values', () => {
-  expect(textRecord({ name: 'text', size: SAVED_NUMBER })).toEqual({ name: 'text' });
-  expect(textRecord([])).toEqual({});
+  expect(textRecord({ name: 'text', size: SAVED_NUMBER })).toStrictEqual({ name: 'text' });
+  expect(textRecord([])).toStrictEqual({});
 });

@@ -137,8 +137,8 @@ function glideSheet(): void {
     return;
   }
   sheet.toggleAttribute('data-gliding', true);
-  globalThis.clearTimeout(timers.glide);
-  timers.glide = globalThis.setTimeout(() => {
+  clearTimeout(timers.glide);
+  timers.glide = setTimeout(() => {
     sheet.toggleAttribute('data-gliding', false);
   }, GLIDE_DURATION_IN_MILLISECONDS);
 }
@@ -347,4 +347,4 @@ type TapListener = (point: Point) => void;
 
 type View = { left: number; scale: number; top: number };
 
-type ViewTimers = { glide?: ReturnType<typeof globalThis.setTimeout> };
+type ViewTimers = { glide?: ReturnType<typeof setTimeout> };
