@@ -10,7 +10,7 @@
     "@fontsource-variable/fraunces": "5.3.1",
     "@fontsource-variable/geist": "5.3.1",
     "@playwright/test": "1.66.0",
-    "@rafaelss95/toolkit": "github:rafaelss95/toolkit#10c62febe2eb49e302c91905161392f17e7094ba",
+    "@rafaelss95/toolkit": "github:rafaelss95/toolkit#3662f966f50af15d8215bf8743ede311150f91cd",
     "@types/node": "22.20.7",
     "@types/qrcode": "1.5.6",
     "@types/subset-font": "2.3.0",
