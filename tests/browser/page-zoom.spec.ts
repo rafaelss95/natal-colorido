@@ -1,5 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy';
+import { copy, includedPages, viewSlide, zoomPageLabel } from '#source/copy';
+import { gameDrawings } from '#source/game-drawings';
+import { requiredBox } from '#tests/browser/boxes';
+
+const LONGEST_TITLE = includedPages(gameDrawings.length);
 
 test('the zoom dialog keeps its size while the drawing loads', async ({ page }) => {
   await page.goto('/');
@@ -53,6 +57,25 @@ test('a zoomed drawing switches between line art and color', async ({ page }) =>
     'aria-selected',
     'true',
   );
+});
+
+test('on a phone on its side the whole title of a zoomed page fits beside the close button', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ height: 390, width: 844 });
+  await page.goto('/');
+  await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
+  await page.getByRole('button', { name: viewSlide(LONGEST_TITLE) }).click();
+  await page.getByRole('button', { name: zoomPageLabel(LONGEST_TITLE) }).click();
+  const dialog = page.getByRole('dialog');
+  const title = dialog.getByRole('heading', { name: LONGEST_TITLE });
+  await expect(title).toBeVisible();
+  expect(await title.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+  const closeButton = dialog.getByRole('button', { name: copy.text.zoomCloseLabel });
+  const { height: closeButtonHeight } = await requiredBox(closeButton, 'close button');
+  const { height: titleHeight } = await requiredBox(title, 'title');
+  expect(titleHeight).toBeLessThanOrEqual(closeButtonHeight);
 });
 
 function sizeOf(box: DialogBox | null): DialogBox | null {

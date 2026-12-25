@@ -131,7 +131,11 @@ const titleId = `${dialogId}-title`;
   }
 
   .page-zoom-body-whole {
-    width: min(36rem, calc(100vw - 2rem), calc((100dvh - 11rem) * 3 / 4));
+    width: clamp(
+      min(20rem, calc(100vw - 2rem)),
+      calc((100dvh - 11rem) * 3 / 4),
+      min(36rem, calc(100vw - 2rem))
+    );
   }
 
   .page-zoom-body-whole .page-zoom-art,
