@@ -93,6 +93,7 @@ const titleId = `${dialogId}-title`;
 <style>
   .page-zoom {
     --focus-ring-offset: -0.25rem;
+    border-radius: inherit;
     cursor: zoom-in;
     inset: 0;
     position: absolute;
@@ -125,8 +126,16 @@ const titleId = `${dialogId}-title`;
     aspect-ratio: 4 / 5;
   }
 
+  .page-zoom-body-sample .page-zoom-image {
+    filter: var(--page-photo-filter);
+  }
+
   .page-zoom-body-whole {
-    width: min(36rem, calc(100vw - 2rem), calc((100dvh - 11rem) * 3 / 4));
+    width: clamp(
+      min(20rem, calc(100vw - 2rem)),
+      calc((100dvh - 11rem) * 3 / 4),
+      min(36rem, calc(100vw - 2rem))
+    );
   }
 
   .page-zoom-body-whole .page-zoom-art,
@@ -215,9 +224,8 @@ const titleId = `${dialogId}-title`;
     color: var(--book-ink);
     font-family: var(--font-festive);
     font-size: var(--font-size-18);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-width: 0;
+    text-wrap: balance;
   }
 
   .page-zoom:hover:not(:focus-visible) .page-zoom-hint {

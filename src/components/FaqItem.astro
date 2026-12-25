@@ -13,7 +13,7 @@ const questionId = `faq-${slug(question)}-question`;
 const answerId = `faq-${slug(question)}-answer`;
 ---
 <div class="faq-item" data-open={isOpen ? '' : undefined} data-part="faq-item">
-  <h3>
+  <h3 class="faq-item-heading">
     <button
       aria-controls={answerId}
       aria-expanded={isOpen ? 'true' : 'false'}
@@ -126,6 +126,10 @@ const answerId = `faq-${slug(question)}-answer`;
     overflow: hidden;
   }
 
+  .faq-item-heading {
+    transition: background-color var(--duration-150) var(--ease-standard);
+  }
+
   .faq-item-host {
     height: auto;
     rotate: 4deg;
@@ -143,6 +147,7 @@ const answerId = `faq-${slug(question)}-answer`;
 
   .faq-item-question {
     align-items: center;
+    border-radius: inherit;
     display: flex;
     font-size: var(--font-size-16);
     gap: var(--space-16);
@@ -150,6 +155,14 @@ const answerId = `faq-${slug(question)}-answer`;
     padding: var(--space-16) var(--space-20);
     text-align: left;
     width: 100%;
+  }
+
+  .faq-item:first-child .faq-item-heading {
+    border-radius: var(--radius-16) var(--radius-16) 0 0;
+  }
+
+  .faq-item:last-child:not([data-open]) .faq-item-heading {
+    border-radius: 0 0 var(--radius-16) var(--radius-16);
   }
 
   .faq-item:not(:last-child) {
@@ -161,18 +174,18 @@ const answerId = `faq-${slug(question)}-answer`;
     transition: opacity var(--duration-250) var(--ease-standard);
   }
 
+  .faq-item:not([data-open]) .faq-item-heading:hover {
+    @media (hover: hover) {
+      background-color: var(--hover-background);
+    }
+  }
+
   .faq-item:not([data-open]) .faq-item-panel {
     grid-template-rows: 0fr;
   }
 
   .faq-item:not([data-open]) .faq-item-question {
     color: var(--text);
-  }
-
-  .faq-item:not([data-open]) .faq-item-question:hover {
-    @media (hover: hover) {
-      background-color: var(--hover-background);
-    }
   }
 
   .faq-item[data-open] .faq-item-bubble {

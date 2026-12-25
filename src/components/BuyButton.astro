@@ -54,6 +54,7 @@ const sharedClasses = [
           <span class="buy-button-arrow hover-nudge">
             <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
           </span>
+          <span aria-hidden="true" class="buy-button-gloss"></span>
         </a>
       );
     case BuyButtonVariant.COMPACT:
@@ -72,6 +73,7 @@ const sharedClasses = [
               <Price variant={PriceVariant.COMPACT} />
             </span>
           </span>
+          <span aria-hidden="true" class="buy-button-gloss"></span>
         </span>
       ) : (
         <a
@@ -84,6 +86,7 @@ const sharedClasses = [
           <span class="buy-button-arrow hover-nudge">
             <ArrowRightIcon size={IconSize.LARGE} />
           </span>
+          <span aria-hidden="true" class="buy-button-gloss"></span>
         </a>
       );
     case BuyButtonVariant.FULL:
@@ -100,6 +103,7 @@ const sharedClasses = [
           <span class="buy-button-arrow hover-nudge">
             <ArrowRightIcon size={IconSize.EXTRA_LARGE} />
           </span>
+          <span aria-hidden="true" class="buy-button-gloss"></span>
         </a>
       );
   }
@@ -124,7 +128,6 @@ const sharedClasses = [
     align-items: center;
     color: var(--paper-white);
     justify-content: center;
-    overflow: hidden;
     position: relative;
   }
 
@@ -174,17 +177,52 @@ const sharedClasses = [
 
   .buy-button-full {
     border-radius: var(--radius-16);
-    gap: var(--space-12);
     max-width: 100%;
     min-height: 3.25rem;
     padding: var(--space-10) var(--space-20);
   }
 
-  .buy-button-full::before {
+  .buy-button-full .buy-button-gloss::before {
     @media (prefers-reduced-motion: no-preference) {
       animation: buy-shine var(--duration-1200) var(--ease-standard)
         var(--duration-600) 2 var(--reveal-play-state);
     }
+  }
+
+  .buy-button-full.buy-button-width-full {
+    @media (--below-desktop-screen) {
+      gap: var(--space-4);
+    }
+
+    @media (--desktop-screen) {
+      gap: var(--space-12);
+    }
+  }
+
+  .buy-button-full:not(.buy-button-width-full) {
+    gap: var(--space-12);
+  }
+
+  .buy-button-gloss {
+    border-radius: inherit;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .buy-button-gloss::after,
+  .buy-button-full .buy-button-gloss::before {
+    background-image: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgb(255 255 255 / 32%) 50%,
+      transparent 70%
+    );
+    content: '';
+    inset: 0;
+    position: absolute;
+    translate: -100% 0;
   }
 
   .buy-button-label {
@@ -233,8 +271,6 @@ const sharedClasses = [
   }
 
   .buy-button-width-full {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
     width: 100%;
   }
 
@@ -249,6 +285,22 @@ const sharedClasses = [
     @media (--tablet-screen) {
       display: inline-flex;
       width: max-content;
+    }
+  }
+
+  .buy-button-width-full.buy-button-flush {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .buy-button-width-full:not(.buy-button-flush) {
+    @media (--below-desktop-screen) {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+    }
+
+    @media (--desktop-screen) {
+      display: flex;
     }
   }
 
@@ -267,22 +319,7 @@ const sharedClasses = [
     border-radius: 0 0 var(--buy-flush-radius) var(--buy-flush-radius);
   }
 
-  .buy-button::after,
-  .buy-button-full::before {
-    background-image: linear-gradient(
-      105deg,
-      transparent 30%,
-      rgb(255 255 255 / 32%) 50%,
-      transparent 70%
-    );
-    content: '';
-    inset: 0;
-    pointer-events: none;
-    position: absolute;
-    translate: -100% 0;
-  }
-
-  .buy-button:hover::after {
+  .buy-button:hover .buy-button-gloss::after {
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       animation: buy-shine var(--duration-800) var(--ease-standard);
     }

@@ -3,6 +3,8 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { requiredBox } from '#tests/browser/boxes';
 
+const EDGE_DISTANCE_IN_PIXELS = 1;
+const HALF_RATIO = 0.5;
 const RISE_IN_PIXELS = 2;
 const SINK_IN_PIXELS = 3;
 const controls = [
@@ -64,4 +66,31 @@ test('a thumbnail of the book rises on hover, and the selected one stays in plac
     await thumbnail.first().hover();
     await expect(thumbnail.first()).toHaveCSS('transform', transform);
   }
+});
+
+test('a thumbnail of the book stays raised under a pointer on its bottom edge', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const [{ isSelected, transform }] = thumbnailCases;
+  const thumbnails = page.locator(`[data-part="offer-thumb"][aria-pressed="${isSelected}"]`);
+  const thumbnail = thumbnails.first();
+  await thumbnail.hover();
+  await expect(thumbnail).toHaveCSS('transform', transform);
+  await thumbnails.last().hover();
+  await expect(thumbnail).toHaveCSS('transform', 'none');
+  const { height, width, x: left, y: top } = await requiredBox(thumbnail, 'thumbnail');
+  const edgeLeft = left + width * HALF_RATIO;
+  const edgeTop = top + height - EDGE_DISTANCE_IN_PIXELS;
+  await page.mouse.move(edgeLeft, edgeTop);
+  await expect(thumbnail).toHaveCSS('transform', transform);
+  const isUnderPointer = await page.evaluate(
+    ([pointerLeft = 0, pointerTop = 0]) => {
+      const raised = document.querySelector('[data-part="offer-thumb"][aria-pressed="false"]');
+      return raised?.contains(document.elementFromPoint(pointerLeft, pointerTop)) ?? false;
+    },
+    [edgeLeft, edgeTop],
+  );
+  expect(isUnderPointer).toBe(true);
 });
