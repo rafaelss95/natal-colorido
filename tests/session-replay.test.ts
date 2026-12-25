@@ -26,8 +26,8 @@ test('a session id from a random UUID is a valid UUID version 7', () => {
 });
 
 test('the replay options of the page are read back, and options without a host read as none', () => {
-  expect(sessionReplayOf(JSON.stringify(replay))).toEqual(replay);
-  expect(sessionReplayOf(JSON.stringify({ apiHost: replay.apiHost }))).toEqual({
+  expect(sessionReplayOf(JSON.stringify(replay))).toStrictEqual(replay);
+  expect(sessionReplayOf(JSON.stringify({ apiHost: replay.apiHost }))).toStrictEqual({
     apiHost: replay.apiHost,
     projectKey: null,
   });

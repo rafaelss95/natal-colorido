@@ -20,7 +20,7 @@ export function enterSwatches(): void {
   for (const swatch of swatches) {
     swatch.toggleAttribute('data-entering', true);
   }
-  globalThis.setTimeout(() => {
+  setTimeout(() => {
     for (const swatch of swatches) {
       swatch.toggleAttribute('data-entering', false);
     }

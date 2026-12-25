@@ -190,13 +190,11 @@ function bodyText(body: Buffer): Promise<string> | string {
       .pipeThrough(new DecompressionStream('gzip'));
     return new Response(stream).text();
   }
-  const text = body.toString();
+  const text = String(body);
   const unwrapped = text.startsWith(BEACON_DATA_PREFIX)
     ? decodeURIComponent(text.slice(BEACON_DATA_PREFIX.length))
     : text;
-  return JSON_START_PATTERN.test(unwrapped)
-    ? unwrapped
-    : Buffer.from(unwrapped, 'base64').toString();
+  return JSON_START_PATTERN.test(unwrapped) ? unwrapped : String(Buffer.from(unwrapped, 'base64'));
 }
 
 async function eventsNamed(
@@ -237,7 +235,7 @@ async function recordBeacons(page: Page, visit: ShopVisit): Promise<void> {
   await page.addInitScript((recorderName) => {
     const blobTexts = new WeakMap<Blob, string>();
     const NativeBlob = Blob;
-    globalThis.Blob = class TextRecordingBlob extends NativeBlob {
+    Blob = class TextRecordingBlob extends NativeBlob {
       constructor(parts?: BlobPart[], options?: BlobPropertyBag) {
         super(parts, options);
         const texts: string[] = [];
@@ -263,7 +261,7 @@ async function recordBeacons(page: Page, visit: ShopVisit): Promise<void> {
         for (const byte of new TextEncoder().encode(text)) {
           binary += String.fromCodePoint(byte);
         }
-        void Reflect.apply(recorder, globalThis, [btoa(binary)]);
+        Reflect.apply(recorder, globalThis, [btoa(binary)]);
       }
       return send(address, data);
     };

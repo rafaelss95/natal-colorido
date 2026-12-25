@@ -7,6 +7,6 @@ const shop = requiredElement('[data-part="shop"]', HTMLElement);
 onShortcut(Shortcut.GAME, () => {
   const { gameAddress } = shop.dataset;
   if (gameAddress != null) {
-    globalThis.location.assign(atob(gameAddress));
+    location.assign(atob(gameAddress));
   }
 });

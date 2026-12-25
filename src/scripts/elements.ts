@@ -1,7 +1,7 @@
 import { MissingElementError } from '#source/errors/missing-element-error';
 
 const PIXEL_UNIT_PATTERN = /px$/u;
-const reducedMotionPreference = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
+const motionQuery = matchMedia('(prefers-reduced-motion: no-preference)');
 
 export function closestTo(event: Event, selector: string): HTMLElement | null {
   return event.target instanceof Element ? event.target.closest<HTMLElement>(selector) : null;
@@ -20,7 +20,7 @@ export function isHidden(element: HTMLElement): boolean {
 }
 
 export function isMotionReduced(): boolean {
-  return reducedMotionPreference.matches;
+  return !motionQuery.matches;
 }
 
 export function pixelNumber(text: string): number {

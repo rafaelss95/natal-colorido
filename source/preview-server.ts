@@ -15,7 +15,7 @@ export async function isAddressAnswering(
       return true;
     }
     await new Promise((resolve) => {
-      globalThis.setTimeout(resolve, delayInMilliseconds);
+      setTimeout(resolve, delayInMilliseconds);
     });
   }
   return false;

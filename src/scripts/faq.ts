@@ -1,6 +1,6 @@
 const REVEAL_GAP_IN_PIXELS = 16;
 const faqItems = [...document.querySelectorAll<HTMLElement>('[data-part="faq-item"]')];
-const reducedMotion = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
+const motionQuery = matchMedia('(prefers-reduced-motion: no-preference)');
 
 function revealItem(item: HTMLElement): void {
   const scroller = item.closest<HTMLElement>('[data-part="scroll-root"]');
@@ -17,7 +17,7 @@ function revealItem(item: HTMLElement): void {
   if (distance <= 0) {
     return;
   }
-  scroller.scrollBy({ behavior: reducedMotion.matches ? 'auto' : 'smooth', top: distance });
+  scroller.scrollBy({ behavior: motionQuery.matches ? 'smooth' : 'auto', top: distance });
 }
 
 function setFaqItem(item: HTMLElement, isOpen: boolean): void {

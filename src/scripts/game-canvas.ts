@@ -16,6 +16,26 @@ export const whiteColor: RgbColor = [
   WHITE_CHANNEL_NUMBER,
 ];
 
+export async function decodedImage(url: string): Promise<HTMLImageElement> {
+  const image = new Image();
+  image.src = url;
+  await image.decode();
+  return image;
+}
+
+export async function imagePixels(url: string): Promise<Uint8ClampedArray> {
+  const image = await decodedImage(url);
+  const scratch = document.createElement('canvas');
+  scratch.width = SHEET_WIDTH_IN_PIXELS;
+  scratch.height = SHEET_HEIGHT_IN_PIXELS;
+  const context = scratch.getContext('2d', { willReadFrequently: true });
+  if (context == null) {
+    return new Uint8ClampedArray();
+  }
+  context.drawImage(image, 0, 0);
+  return context.getImageData(0, 0, SHEET_WIDTH_IN_PIXELS, SHEET_HEIGHT_IN_PIXELS).data;
+}
+
 export function regionIndex(mapPixels: Uint8ClampedArray, regionCount: number): RegionIndex {
   const owners = regionOwners(mapPixels);
   const starts = regionStarts(owners, regionCount);

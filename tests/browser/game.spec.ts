@@ -69,7 +69,7 @@ test('drawing paths support back and forward without a document request', async 
   await expect(
     page.getByRole('heading', { name: copy.text.drawingGingerbreadHouse }),
   ).toBeVisible();
-  expect(navigations).toEqual([]);
+  expect(navigations).toStrictEqual([]);
 });
 
 test('a shared drawing path opens directly and survives a reload', async ({ page }) => {
@@ -241,15 +241,15 @@ test('the game runs within its content security policy', async ({ page }) => {
   await page.getByRole('button', { name: copy.text.drawingRubi }).click();
   await expect(page.getByRole('heading', { name: copy.text.drawingRubi })).toBeVisible();
   await expect.poll(() => paintNextPart(page)).toBe(true);
-  expect(violations).toEqual([]);
+  expect(violations).toStrictEqual([]);
 });
 
 async function expectAccessibleGame(page: Page): Promise<void> {
   await page.goto(GAME_PATH);
-  expect(await screenAccessibilityViolations(page)).toEqual([]);
+  expect(await screenAccessibilityViolations(page)).toStrictEqual([]);
   await page.getByRole('button', { name: copy.text.drawingRubi }).click();
   await expect(page.getByRole('heading', { name: copy.text.drawingRubi })).toBeVisible();
-  expect(await screenAccessibilityViolations(page)).toEqual([]);
+  expect(await screenAccessibilityViolations(page)).toStrictEqual([]);
 }
 
 test('a dialog opens with focus on itself, not on a button', async ({ page }) => {
@@ -278,10 +278,10 @@ test('pressing Espiar twice leaves the tools in place', async ({ page }) => {
   const firstEdges = [firstBox?.x, firstBox?.width];
   await peek.click();
   const pressedBox = await pressedPeek.boundingBox();
-  expect([pressedBox?.x, pressedBox?.width]).toEqual(firstEdges);
+  expect([pressedBox?.x, pressedBox?.width]).toStrictEqual(firstEdges);
   await pressedPeek.click();
   const releasedBox = await peek.boundingBox();
-  expect([releasedBox?.x, releasedBox?.width]).toEqual(firstEdges);
+  expect([releasedBox?.x, releasedBox?.width]).toStrictEqual(firstEdges);
 });
 
 test('a reloaded drawing shows only steady controls until the card is measured', async ({
@@ -301,7 +301,7 @@ test('a reloaded drawing shows only steady controls until the card is measured',
   releaseScripts();
   await expect(page.getByRole('button', { name: copy.text.gameZoomIn })).toBeVisible();
   await expect(page.getByText(copy.text.gameLoading)).toBeHidden();
-  expect(await back.boundingBox()).toEqual(backBox);
+  expect(await back.boundingBox()).toStrictEqual(backBox);
 });
 
 test('the finished picture shows the last painted part in its color', async ({ page }) => {
@@ -315,7 +315,7 @@ test('the finished picture shows the last painted part in its color', async ({ p
     throw new MissingPartError('painted part');
   }
   const { actual, expected } = await readFinishedColors(page, last);
-  expect(actual).toEqual(expected);
+  expect(actual).toStrictEqual(expected);
 });
 
 test('a finished drawing reopens with the last color selected', async ({ page }) => {

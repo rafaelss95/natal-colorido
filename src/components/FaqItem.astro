@@ -115,7 +115,7 @@ const answerId = `faq-${slug(question)}-answer`;
 
   .faq-item-chevron {
     color: var(--pine-ink);
-    flex-shrink: 0;
+    flex: none;
 
     @media (prefers-reduced-motion: no-preference) {
       transition: transform var(--duration-400) var(--ease-standard);
@@ -153,7 +153,7 @@ const answerId = `faq-${slug(question)}-answer`;
     gap: var(--space-16);
     justify-content: space-between;
     padding: var(--space-16) var(--space-20);
-    text-align: left;
+    text-align: start;
     width: 100%;
   }
 

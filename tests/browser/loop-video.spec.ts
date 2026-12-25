@@ -8,7 +8,7 @@ const VIDEO_PATH = '/videos/game-preview-h264.mp4';
 test('the game video loads only once the visitor reaches it', async ({ page }) => {
   const videoRequests = watchRequests(page);
   await gotoAndSettle(page, '/');
-  expect(videoRequests).toEqual([]);
+  expect(videoRequests).toStrictEqual([]);
   const videoRequest = page.waitForRequest(isVideoRequest);
   await page.getByLabel(copy.text.gamePreviewVideoLabel).scrollIntoViewIfNeeded();
   await videoRequest;
@@ -20,7 +20,7 @@ test('with reduced motion the game video waits for the visitor to press play', a
   await page.goto('/');
   await page.getByLabel(copy.text.gamePreviewVideoLabel).scrollIntoViewIfNeeded();
   await expect(videoToggle(page, copy.text.videoPlay)).toBeVisible();
-  expect(videoRequests).toEqual([]);
+  expect(videoRequests).toStrictEqual([]);
 });
 
 test('the game video plays when the visitor comes back after scrolling past it while it loads', async ({
@@ -79,7 +79,7 @@ function isVideoRequest(request: Request): boolean {
   return new URL(request.url()).pathname === VIDEO_PATH;
 }
 
-function videoToggle(page: Page, name: string) {
+function videoToggle(page: Page, name: string): Locator {
   return page
     .locator('[data-part="loop-video"]')
     .filter({ has: page.getByLabel(copy.text.gamePreviewVideoLabel) })

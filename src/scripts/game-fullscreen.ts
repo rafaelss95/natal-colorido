@@ -1,5 +1,4 @@
 import { requiredElement } from '#scripts/elements';
-import { finishes } from '#scripts/promise-outcome';
 import { copy } from '#source/copy';
 
 const fullscreenButton = requiredElement('[data-part="game-fullscreen"]', HTMLButtonElement);
@@ -17,6 +16,6 @@ fullscreenButton.hidden = !document.fullscreenEnabled;
 fullscreenButton.addEventListener('click', () => {
   const request =
     document.fullscreenElement == null ? painting.requestFullscreen() : document.exitFullscreen();
-  void finishes(request);
+  request.catch(reportError);
 });
 document.addEventListener('fullscreenchange', updateFullscreen);

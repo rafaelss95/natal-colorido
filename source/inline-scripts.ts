@@ -36,7 +36,7 @@ export const inlineScripts = {
       return null;
     }
   })();
-  const prefersDark = globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches === true;
+  const prefersDark = matchMedia?.('(prefers-color-scheme: dark)').matches === true;
   const isDark = savedTheme === 'dark' || (savedTheme !== 'light' && prefersDark);
   document.querySelector('[data-part="shop"]').dataset.theme = isDark ? 'dark' : 'light';
 })();`),
@@ -52,6 +52,6 @@ export function servedInlineScript(script: string): string {
 }
 
 export async function scriptHash(code: string): Promise<`sha256-${string}`> {
-  const digest = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
   return `sha256-${btoa(String.fromCodePoint(...new Uint8Array(digest)))}`;
 }

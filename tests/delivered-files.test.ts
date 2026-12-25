@@ -17,7 +17,7 @@ test('a book saves the digests of its files and keeps the others, sorted by path
   const saved = textRecord(jsonValue(savedText));
   expect(savedText).toBe(`${JSON.stringify(saved, null, '  ')}\n`);
   expect(saved['book/out/natal-colorido.pdf']).toBe('kept');
-  expect(Object.keys(saved)).toEqual([
+  expect(Object.keys(saved)).toStrictEqual([
     'book/out/correio-do-crispim-cartao.png',
     'book/out/correio-do-crispim.pdf',
     'book/out/natal-colorido.pdf',

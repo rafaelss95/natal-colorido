@@ -5,10 +5,8 @@ const PAINTED_TIME_IN_MILLISECONDS = 2600;
 const PAINT_STAGGER_IN_MILLISECONDS = 180;
 const scroller = requiredElement('[data-part="scroll-root"]', HTMLElement);
 const previewGallery = requiredElement('[data-part="preview-gallery"]', HTMLElement);
-const mousePointerQuery = globalThis.matchMedia('(hover: hover) and (pointer: fine)');
-const touchQuery = globalThis.matchMedia(
-  '(hover: none) and (prefers-reduced-motion: no-preference)',
-);
+const mousePointerQuery = matchMedia('(hover: hover) and (pointer: fine)');
+const touchQuery = matchMedia('(hover: none) and (prefers-reduced-motion: no-preference)');
 const paintObserver = new IntersectionObserver(
   (entries) => {
     const cards = entries.flatMap((entry) =>
@@ -34,8 +32,8 @@ function colorImage(card: HTMLElement): HTMLImageElement | null {
 }
 
 function paintCard(card: HTMLElement, order: number): void {
-  globalThis.setTimeout(() => {
-    void flashPaint(card);
+  setTimeout(() => {
+    flashPaint(card).catch(reportError);
   }, order * PAINT_STAGGER_IN_MILLISECONDS);
 }
 
@@ -45,7 +43,7 @@ async function flashPaint(card: HTMLElement): Promise<void> {
     return;
   }
   card.toggleAttribute('data-painted', true);
-  globalThis.setTimeout(() => {
+  setTimeout(() => {
     card.toggleAttribute('data-painted', false);
   }, PAINTED_TIME_IN_MILLISECONDS);
 }
@@ -77,7 +75,7 @@ for (const card of previewGallery.querySelectorAll<HTMLElement>('[data-part="sam
       return;
     }
     colorImage(card);
-    void peekAfterFrames(card);
+    peekAfterFrames(card).catch(reportError);
   });
   const stopPeeking = (): void => {
     card.toggleAttribute('data-peeking', false);

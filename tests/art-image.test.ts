@@ -24,7 +24,7 @@ const sizings = [
 test('every image sizing lists its widths from the narrowest to the widest', () => {
   for (const { sizes, widths } of sizings) {
     expect(sizes.length).toBeGreaterThan(0);
-    expect(widths).toEqual(widths.toSorted((one, other) => one - other));
+    expect(widths).toStrictEqual(widths.toSorted((one, other) => one - other));
     expect(new Set(widths).size).toBe(widths.length);
   }
 });

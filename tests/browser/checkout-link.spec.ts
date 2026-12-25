@@ -16,17 +16,17 @@ test('the campaign reaches every buy button on the next pages, also after refusi
 }) => {
   const campaign = '?src=ad1&utm_campaign=winter&utm_source=meta';
   await page.goto(`/${campaign}&fbclid=click`);
-  expect(await checkoutParameters(page)).toEqual([
+  expect(await checkoutParameters(page)).toStrictEqual([
     '?src=ad1&fbclid=click&utm_campaign=winter&utm_source=meta',
   ]);
   await page.getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
   await page.goto('/privacidade/');
-  expect(await checkoutParameters(page)).toEqual([campaign]);
+  expect(await checkoutParameters(page)).toStrictEqual([campaign]);
   await page.goto('/');
-  expect(await checkoutParameters(page)).toEqual([campaign]);
+  expect(await checkoutParameters(page)).toStrictEqual([campaign]);
 });
 
 test('a visit without a campaign says it came from the site', async ({ page }) => {
   await page.goto('/');
-  expect(await checkoutParameters(page)).toEqual(['?src=site']);
+  expect(await checkoutParameters(page)).toStrictEqual(['?src=site']);
 });

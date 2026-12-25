@@ -2,8 +2,12 @@ import { expect, test } from 'vitest';
 import { baseColor, isWhiteColor } from '#build/shade-colors';
 
 test('replaces a shade with the base color it darkens', () => {
-  expect(baseColor({ blue: 168, green: 106, red: 42 })).toEqual({ blue: 214, green: 143, red: 61 });
-  expect(baseColor({ blue: 248, green: 236, red: 220 })).toEqual({
+  expect(baseColor({ blue: 168, green: 106, red: 42 })).toStrictEqual({
+    blue: 214,
+    green: 143,
+    red: 61,
+  });
+  expect(baseColor({ blue: 248, green: 236, red: 220 })).toStrictEqual({
     blue: 255,
     green: 255,
     red: 255,

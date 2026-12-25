@@ -59,6 +59,6 @@ test('no star of the night sky touches the text or the buttons of the hero', asy
       }
       return touched;
     });
-    expect(touchedTexts, `at ${String(width)}px`).toEqual([]);
+    expect(touchedTexts, `at ${String(width)}px`).toStrictEqual([]);
   }
 });

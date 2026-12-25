@@ -29,9 +29,9 @@ test('the drawing keeps its size when the mode changes', async ({ page }) => {
   await modes.getByRole('button', { name: copy.text.gameModeFree }).click();
   await expect(page.getByRole('button', { name: copy.text.gameEraserLabel })).toBeVisible();
   const freeBox = await requiredBox(sheet, 'free');
-  expect([freeBox.width, freeBox.height]).toEqual(numberSize);
+  expect([freeBox.width, freeBox.height]).toStrictEqual(numberSize);
   await modes.getByRole('button', { name: copy.text.gameModeNumber }).click();
   await expect(page.getByRole('button', { name: copy.text.gameEraserLabel })).toBeHidden();
   const backBox = await requiredBox(sheet, 'back');
-  expect([backBox.width, backBox.height]).toEqual(numberSize);
+  expect([backBox.width, backBox.height]).toStrictEqual(numberSize);
 });

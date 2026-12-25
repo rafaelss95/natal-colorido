@@ -120,7 +120,7 @@ const slides = [
     }
 
     @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
-      flex: 1 1 0%;
+      flex: 1;
       min-height: 0;
     }
   }
@@ -132,7 +132,7 @@ const slides = [
 
     @media (--desktop-screen),
       (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
-      flex-grow: 1;
+      flex: auto;
       grid-template-rows: minmax(0, 1fr);
     }
 

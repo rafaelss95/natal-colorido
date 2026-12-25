@@ -40,14 +40,14 @@ test('prints the cover, the intro and then the numbered pieces, with the gift ca
     html.matchAll(/<span class="page-number">(?<number>\d+)<\/span>/gu),
     (match) => Number(match.groups?.number),
   );
-  expect(pageNumbers).toEqual(
+  expect(pageNumbers).toStrictEqual(
     pageTitles.map((_title, index) => index + FIRST_NUMBERED_PAGE_NUMBER),
   );
   const titles = Array.from(
     html.matchAll(/<p class="page-title">(?<title>[^<]+)<\/p>/gu),
     (match) => match.groups?.title,
   );
-  expect(titles).toEqual(pageTitles.map((title) => escapeHtml(title)));
+  expect(titles).toStrictEqual(pageTitles.map((title) => escapeHtml(title)));
   expect(cover).toContain('.cast-portrait[data-portrait="teddy"] img');
 });
 
@@ -64,7 +64,7 @@ test('renders the card alone for the message image', () => {
 
 test('prepares each colored pose once, including those of the reply and the certificate', () => {
   expect(new Set(crispimMailColorPoses).size).toBe(crispimMailColorPoses.length);
-  expect(crispimMailColorPoses).toEqual(
+  expect(crispimMailColorPoses).toStrictEqual(
     expect.arrayContaining([giftCardPoses, certificatePoses, replyPoses].flat()),
   );
 });

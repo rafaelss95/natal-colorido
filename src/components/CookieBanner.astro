@@ -85,7 +85,7 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 
   .cookie-banner-action {
     display: grid;
-    flex: 1 1 0;
+    flex: 1;
     min-width: max-content;
   }
 
@@ -98,7 +98,7 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
   .cookie-banner-compact {
     @media (--phone-screen) {
       border-radius: var(--radius-16) var(--radius-16) 0 0;
-      flex-shrink: 0;
+      flex: none;
       padding: var(--space-6) var(--space-12);
       position: relative;
       translate: 0 calc(-1 * var(--mobile-bar-height, 0rem));
@@ -183,7 +183,7 @@ Astro.csp?.insertScriptHash(await scriptHash(bannerScript));
 
     @media (--stacked-layout) {
       border-radius: var(--radius-20) var(--radius-20) 0 0;
-      flex-shrink: 0;
+      flex: none;
       padding: var(--space-16) var(--space-20)
         calc(var(--space-16) + env(safe-area-inset-bottom));
       position: relative;

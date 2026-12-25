@@ -49,7 +49,7 @@ import { PriceVariant } from '#source/props/price-variant';
     }
 
     @media (--desktop-screen) {
-      flex-grow: 1;
+      flex: auto;
       justify-content: space-between;
     }
 
@@ -68,8 +68,8 @@ import { PriceVariant } from '#source/props/price-variant';
 
   .offer-price-card-body {
     display: flex;
+    flex: auto;
     flex-direction: column;
-    flex-grow: 1;
     padding: var(--offer-pad) var(--offer-pad) 0;
 
     @media (--below-desktop-screen), (--short-screen) {

@@ -15,14 +15,14 @@ function nearestRows(rows: ReadonlyArray<string>): ReadonlyArray<string> {
 }
 
 test('points every pixel at its nearest feature pixel', () => {
-  expect(nearestRows(['a..', '...', '..b'])).toEqual(['aaa', 'aab', 'abb']);
+  expect(nearestRows(['a..', '...', '..b'])).toStrictEqual(['aaa', 'aab', 'abb']);
 });
 
 test('breaks a tie toward the feature above and then toward the left', () => {
-  expect(nearestRows(['a', '.', 'b'])).toEqual(['a', 'a', 'b']);
-  expect(nearestRows(['a.b'])).toEqual(['aab']);
+  expect(nearestRows(['a', '.', 'b'])).toStrictEqual(['a', 'a', 'b']);
+  expect(nearestRows(['a.b'])).toStrictEqual(['aab']);
 });
 
 test('leaves every pixel unset when there is no feature', () => {
-  expect(nearestRows(['..', '..'])).toEqual(['??', '??']);
+  expect(nearestRows(['..', '..'])).toStrictEqual(['??', '??']);
 });

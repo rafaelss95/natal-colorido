@@ -50,7 +50,7 @@ function decodedBeacon(body: string): unknown {
 
 test('the click carries its location and only the campaign and ad names', () => {
   const address = `${CHECKOUT_ADDRESS}?src=site&utm_campaign=natal&utm_content=video-ceia&utm_source=meta&fbclid=abc&sck=0f`;
-  expect(checkoutClickProperties(address, CheckoutLocation.HERO)).toEqual({
+  expect(checkoutClickProperties(address, CheckoutLocation.HERO)).toStrictEqual({
     checkout_location: CheckoutLocation.HERO,
     utm_campaign: 'natal',
     utm_content: 'video-ceia',
@@ -63,7 +63,7 @@ test('a visit without campaign names sends only the location', () => {
       `${CHECKOUT_ADDRESS}?src=site&utm_campaign=%20`,
       CheckoutLocation.FINAL,
     ),
-  ).toEqual({ checkout_location: CheckoutLocation.FINAL });
+  ).toStrictEqual({ checkout_location: CheckoutLocation.FINAL });
 });
 
 test('the click event drops addresses, click ids, and person properties', () => {
@@ -92,7 +92,7 @@ test('the click event drops addresses, click ids, and person properties', () => 
     timestamp: CLICK_TIME,
     uuid: 'event',
   };
-  expect(withoutPrivateCheckoutDetails(event)).toEqual({
+  expect(withoutPrivateCheckoutDetails(event)).toStrictEqual({
     event: CHECKOUT_CLICKED_EVENT_NAME,
     properties: {
       $browser: 'Chrome',
@@ -118,7 +118,7 @@ test('other events pass through unchanged', () => {
 test('a click before PostHog starts goes to the capture endpoint with the click, the device, and the session', () => {
   const { address, body } = earlyCheckoutClickBeacon(earlyClick);
   expect(address).toBe('https://us.i.posthog.com/e/?compression=base64');
-  expect(decodedBeacon(body)).toEqual({
+  expect(decodedBeacon(body)).toStrictEqual({
     event: CHECKOUT_CLICKED_EVENT_NAME,
     properties: {
       $browser: 'Mobile Safari',
@@ -142,5 +142,5 @@ test('a click before PostHog starts goes to the capture endpoint with the click,
 
 test('a click before PostHog starts carries nothing that the filter of PostHog clicks would drop', () => {
   const event = beaconEvent(earlyCheckoutClickBeacon(earlyClick).body);
-  expect(withoutPrivateCheckoutDetails(event).properties).toEqual(event.properties);
+  expect(withoutPrivateCheckoutDetails(event).properties).toStrictEqual(event.properties);
 });

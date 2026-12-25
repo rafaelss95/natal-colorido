@@ -13,11 +13,11 @@ const campaignParameterNames = [
 const clickParameterNames = ['fbclid', 'gclid'] as const;
 
 export function campaignOf(visitSearch: string, savedCampaign: string | null): string {
-  const campaign = filledParameters(visitSearch, campaignParameterNames).toString();
+  const campaign = String(filledParameters(visitSearch, campaignParameterNames));
   if (campaign.length > 0) {
     return campaign;
   }
-  return filledParameters(savedCampaign ?? '', campaignParameterNames).toString();
+  return String(filledParameters(savedCampaign ?? '', campaignParameterNames));
 }
 
 export function checkoutLink(

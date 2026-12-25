@@ -27,7 +27,7 @@ test('random follows the Python Mersenne Twister sequence', () => {
     first: generator.random(),
     second: generator.random(),
     third: generator.random(),
-  }).toEqual(sequence);
+  }).toStrictEqual(sequence);
 });
 
 test('uniform, choice and integerBetween consume the sequence like Python', () => {
@@ -41,7 +41,7 @@ test('uniform, choice and integerBetween consume the sequence like Python', () =
 test('choice draws with rejection sampling like Python', () => {
   const generator = new PythonRandom(CHOICE_SEED);
   const picks = Array.from({ length: PICK_COUNT }, () => generator.choice(smallNames));
-  expect(picks).toEqual(['seven', 'six', 'seven', 'five', 'five']);
+  expect(picks).toStrictEqual(['seven', 'six', 'seven', 'five', 'five']);
 });
 
 test('choice rejects an empty list', () => {

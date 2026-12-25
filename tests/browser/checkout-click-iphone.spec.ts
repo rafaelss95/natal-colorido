@@ -40,5 +40,5 @@ test('on an iPhone without consent, a tap opens the checkout and nothing reaches
   await heroBuyLink(page).tap();
   await page.waitForURL((url) => url.hostname === CHECKOUT_HOST);
   expect(new URL(page.url()).searchParams.get('utm_campaign')).toBe('natal');
-  expect(visit.postHogRequests).toEqual([]);
+  expect(visit.postHogRequests).toStrictEqual([]);
 });

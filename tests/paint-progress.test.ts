@@ -125,7 +125,7 @@ test('saved progress is read field by field, and a save without a painted share 
       numberColors: [],
       paintedRatio: FREE_RATIO,
     }),
-  ).toEqual({
+  ).toStrictEqual({
     freeColors: [[1, SAVED_COLOR_INDEX]],
     lastMode: PaintMode.FREE,
     lastPaintedAt: 0,

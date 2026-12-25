@@ -37,7 +37,7 @@ const androidTablet = {
 } as const;
 
 test('an iPhone in the Instagram browser reads as the PostHog SDK reads it', () => {
-  expect(eventContext(iphone)).toEqual({
+  expect(eventContext(iphone)).toStrictEqual({
     $browser: 'Mobile Safari',
     $browser_language: 'pt-BR',
     $browser_language_prefix: 'pt',
@@ -62,7 +62,7 @@ test('an iPhone in the Instagram browser reads as the PostHog SDK reads it', () 
 test('every property of the context passes the filter that PostHog clicks go through', () => {
   const context = eventContext(iphone);
   const click = { event: CHECKOUT_CLICKED_EVENT_NAME, properties: context, uuid: 'event' };
-  expect(withoutPrivateCheckoutDetails(click).properties).toEqual(context);
+  expect(withoutPrivateCheckoutDetails(click).properties).toStrictEqual(context);
 });
 
 test('the iPhone Chrome keeps its own browser name and no app', () => {

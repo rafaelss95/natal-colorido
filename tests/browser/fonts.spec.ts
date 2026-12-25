@@ -22,7 +22,7 @@ for (const path of ['/', '/privacidade/', GAME_PATH]) {
       }
       await document.fonts.ready;
     });
-    expect(cutFontNames).toEqual(expect.arrayContaining([...fontNames]));
+    expect(cutFontNames).toStrictEqual(expect.arrayContaining([...fontNames]));
     expect(fontNames.size).toBeGreaterThan(0);
   });
 }

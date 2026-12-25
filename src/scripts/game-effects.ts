@@ -38,10 +38,7 @@ export function showConfetti(): void {
       return;
     }
     piece.style.left = `${String(Math.random() * PERCENT_COUNT)}%`;
-    piece.style.setProperty(
-      '--fall-distance',
-      pixels(globalThis.innerHeight * CONFETTI_FALL_SHARE_NUMBER),
-    );
+    piece.style.setProperty('--fall-distance', pixels(innerHeight * CONFETTI_FALL_SHARE_NUMBER));
     piece.style.animationDelay = `${String(Math.random() * CONFETTI_DELAY_IN_SECONDS)}s`;
     piece.style.setProperty(
       '--confetti-color',
@@ -50,7 +47,7 @@ export function showConfetti(): void {
     pieces.push(piece);
   }
   painting.append(...pieces);
-  globalThis.setTimeout(() => {
+  setTimeout(() => {
     for (const piece of pieces) {
       piece.remove();
     }

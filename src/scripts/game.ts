@@ -2,14 +2,12 @@ import { closestTo, requiredElement } from '#scripts/elements';
 import { hideDrawings, scrollDrawingsToTop, showDrawings } from '#scripts/game-drawings';
 import { closePainting, openDrawing, showLoadError } from '#scripts/game-painting';
 import '#scripts/game-swatch-tooltip';
-import { finishes } from '#scripts/promise-outcome';
 import { GAME_PATH, drawingRoutes } from '#source/game-drawings';
 
 const TRAILING_SLASH_PATTERN = /\/$/u;
 const logoLink = requiredElement('[data-part="logo"]', HTMLAnchorElement);
 const grid = requiredElement('[data-part="game-grid"]', HTMLElement);
 const shell = requiredElement('[data-part="game-shell"]', HTMLElement);
-const { history, location } = globalThis;
 
 function returnToList(): void {
   history.replaceState(null, '', GAME_PATH + location.search);
@@ -20,6 +18,15 @@ function showList(): void {
   closePainting();
   showDrawings();
   shell.toggleAttribute('data-painting', false);
+}
+
+async function opensDrawing(id: string): Promise<boolean> {
+  try {
+    return await openDrawing(id);
+  } catch (error) {
+    reportError(error);
+    return false;
+  }
 }
 
 async function route(): Promise<void> {
@@ -42,14 +49,14 @@ async function route(): Promise<void> {
   }
   hideDrawings();
   shell.toggleAttribute('data-painting', true);
-  const isOpen = await openDrawing(drawing.id).catch(() => false);
+  const isOpen = await opensDrawing(drawing.id);
   if (!isOpen && location.pathname === drawingPath) {
     showLoadError();
   }
 }
 
 function updateRoute(): void {
-  void finishes(route());
+  route().catch(reportError);
 }
 
 grid.addEventListener('click', (event) => {
@@ -75,5 +82,5 @@ requiredElement('[data-part="game-done-next"]', HTMLElement).addEventListener(
   'click',
   returnToList,
 );
-globalThis.addEventListener('popstate', updateRoute);
+addEventListener('popstate', updateRoute);
 await route();

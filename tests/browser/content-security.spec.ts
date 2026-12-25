@@ -8,5 +8,5 @@ test('the page runs within its content security policy', async ({ page }) => {
   await page.getByRole('button', { name: copy.text.faqPriceQuestion }).click();
   await page.locator('footer').scrollIntoViewIfNeeded();
   await page.goto('/privacidade');
-  expect(violations).toEqual([]);
+  expect(violations).toStrictEqual([]);
 });

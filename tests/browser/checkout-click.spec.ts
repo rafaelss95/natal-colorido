@@ -57,7 +57,7 @@ test('with consent, a buy click sends checkout_clicked once with the campaign an
   });
   expect(
     Object.keys(properties ?? {}).filter((name) => PRIVATE_PROPERTY_PATTERN.test(name)),
-  ).toEqual([]);
+  ).toStrictEqual([]);
 });
 
 test('a click before PostHog starts still sends checkout_clicked once, with the click, the device, and the session', async ({
@@ -65,7 +65,7 @@ test('a click before PostHog starts still sends checkout_clicked once, with the 
 }) => {
   const visit = await openShopBeforePostHog(page);
   const properties = await clickThroughToCheckout(page, visit);
-  expect(Object.keys(properties ?? {}).toSorted()).toEqual(earlyClickPropertyNames);
+  expect(Object.keys(properties ?? {}).toSorted()).toStrictEqual(earlyClickPropertyNames);
   expect(properties).toMatchObject({
     $browser: 'Chrome',
     $device_type: 'Desktop',
@@ -116,7 +116,7 @@ for (const choice of [null, CookieChoice.REFUSED] as const) {
     await heroBuyLink(page).click();
     await page.waitForURL((url) => url.hostname === CHECKOUT_HOST);
     expect(new URL(page.url()).searchParams.get('utm_content')).toBe('video-ceia');
-    expect(visit.postHogRequests).toEqual([]);
+    expect(visit.postHogRequests).toStrictEqual([]);
   });
 }
 
@@ -131,5 +131,5 @@ test('after the consent is taken back in another tab, the buy link opens the che
   await otherTab.close();
   await heroBuyLink(page).click();
   await page.waitForURL((url) => url.hostname === CHECKOUT_HOST);
-  expect(await checkoutClicks(visit)).toEqual([]);
+  expect(await checkoutClicks(visit)).toStrictEqual([]);
 });

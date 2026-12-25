@@ -44,7 +44,7 @@ test('a first visit reports the shop while the cookie notice is still open', asy
   await expect(page.locator('[data-part="cookie-banner"]')).toBeVisible();
   await expect
     .poll(() => eventDetails(pixel, 'ViewContent'))
-    .toEqual({ ...productDetails, content_name: expect.any(String), value: OFFER_VALUE });
+    .toStrictEqual({ ...productDetails, content_name: expect.any(String), value: OFFER_VALUE });
   expect(pixel.libraryLoadCount).toBe(1);
   expect(callsNamed(pixel, 'PageView')).toHaveLength(1);
   await expectShopVisit(page, pixel);
@@ -68,12 +68,12 @@ test('refusing cookies stops later events and blocks the pixel on the next load'
   await page.keyboard.press('Escape');
   await page.locator('[data-part="offer"]').scrollIntoViewIfNeeded();
   await page.locator('[data-part="offer"] [data-part="buy-button"]').first().click();
-  expect(eventCounts(pixel)).toEqual(counts);
+  expect(eventCounts(pixel)).toStrictEqual(counts);
   await page.reload();
   await expect(page.locator('[data-part="cookie-banner"]')).toBeHidden();
   expect(pixel.libraryLoadCount).toBe(1);
-  expect(eventCounts(pixel)).toEqual(counts);
-  expect(pixel.blockedHosts.filter((host) => host.includes('facebook'))).toEqual([]);
+  expect(eventCounts(pixel)).toStrictEqual(counts);
+  expect(pixel.blockedHosts.filter((host) => host.includes('facebook'))).toStrictEqual([]);
 });
 
 test('a refusal saved in another tab while the page loads stops the pixel too', async ({
@@ -95,7 +95,7 @@ test('a refusal saved in another tab while the page loads stops the pixel too', 
   const counts = eventCounts(pixel);
   await page.locator('[data-part="offer"]').scrollIntoViewIfNeeded();
   await page.locator('[data-part="offer"] [data-part="buy-button"]').first().click();
-  expect(eventCounts(pixel)).toEqual(counts);
+  expect(eventCounts(pixel)).toStrictEqual(counts);
 });
 
 test('a returning visitor with saved consent is reported on every load, once per page', async ({
@@ -131,7 +131,7 @@ test('every buy button reports where it sits and keeps the visit tags', async ({
   page,
 }) => {
   const pixel = await recordPixel(page, { choice: CookieChoice.ACCEPTED });
-  await page.goto(`/?${new URLSearchParams(visitTags).toString()}`);
+  await page.goto(`/?${String(new URLSearchParams(visitTags))}`);
   await expect.poll(() => callsNamed(pixel, 'ViewContent')).toHaveLength(1);
   for (const location of buyLocations(page, hasTouch)) {
     const button = await shownBuyButton(page, location);
@@ -148,9 +148,9 @@ test('every buy button reports where it sits and keeps the visit tags', async ({
       value: OFFER_VALUE,
     });
   }
-  expect(pixel.calls.filter(({ name }) => checkoutEvents.some((event) => event === name))).toEqual(
-    [],
-  );
+  expect(
+    pixel.calls.filter(({ name }) => checkoutEvents.some((event) => event === name)),
+  ).toStrictEqual([]);
 });
 
 function buyLocations(page: Page, hasTouch: boolean): ReadonlyArray<CheckoutLocation> {

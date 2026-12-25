@@ -31,11 +31,11 @@ test('groups close colors, orders them by hue and names each one', () => {
     { area: 70, color: blue, isBlank: false },
     { area: 500, color: white, isBlank: true },
   ]);
-  expect(palette.entries).toEqual([
+  expect(palette.entries).toStrictEqual([
     { color: '#3d8fd6', name: ColorName.BLUE, number: 1 },
     { color: '#e3262d', name: ColorName.RED, number: 2 },
   ]);
-  expect(palette.regionNumbers.map((number) => ({ number }))).toEqual([
+  expect(palette.regionNumbers.map((number) => ({ number }))).toStrictEqual([
     { number: 2 },
     { number: 2 },
     { number: 1 },
@@ -47,7 +47,7 @@ test('merges the closest pair into the larger color until twelve colors remain',
   const palette = buildPalette(
     distinctColors.map((color, index) => ({ area: index + 1, color, isBlank: false })),
   );
-  expect(palette.entries).toEqual([
+  expect(palette.entries).toStrictEqual([
     { color: '#8a5428', name: ColorName.BROWN, number: 1 },
     { color: '#f6891f', name: ColorName.ORANGE, number: 2 },
     { color: '#f7c42a', name: ColorName.YELLOW, number: 3 },
@@ -61,7 +61,7 @@ test('merges the closest pair into the larger color until twelve colors remain',
     { color: '#e3262d', name: ColorName.RED, number: 11 },
     { color: '#aab4c0', name: ColorName.GRAY, number: 12 },
   ]);
-  expect({ number: palette.regionNumbers[DARK_BLUE_INDEX] }).toEqual({
+  expect({ number: palette.regionNumbers[DARK_BLUE_INDEX] }).toStrictEqual({
     number: palette.regionNumbers[BLACK_INDEX],
   });
 });
@@ -70,5 +70,5 @@ test('rounds a mean channel half to even when it writes the hex color', () => {
   const palette = buildPalette([
     { area: 1, color: { blue: 44.5, green: 38.5, red: 226.5 }, isBlank: false },
   ]);
-  expect(palette.entries).toEqual([{ color: '#e2262c', name: ColorName.RED, number: 1 }]);
+  expect(palette.entries).toStrictEqual([{ color: '#e2262c', name: ColorName.RED, number: 1 }]);
 });

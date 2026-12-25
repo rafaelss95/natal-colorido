@@ -5,10 +5,10 @@ const PAGE_ITEM_COUNT = 2;
 const items = ['crispim', 'rubi', 'algodao', 'mel', 'tico'] as const;
 
 test('splits items into pages and keeps the last page short', () => {
-  expect(pageGroups(items, PAGE_ITEM_COUNT)).toEqual([
+  expect(pageGroups(items, PAGE_ITEM_COUNT)).toStrictEqual([
     ['crispim', 'rubi'],
     ['algodao', 'mel'],
     ['tico'],
   ]);
-  expect(pageGroups([], PAGE_ITEM_COUNT)).toEqual([]);
+  expect(pageGroups([], PAGE_ITEM_COUNT)).toStrictEqual([]);
 });

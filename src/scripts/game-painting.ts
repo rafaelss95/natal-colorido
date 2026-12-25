@@ -2,7 +2,13 @@ import type { ActiveDrawing } from '#scripts/game-painting-state';
 import type { SheetPoint } from '#scripts/game-regions';
 import { loadGameData } from '#assets/game-data';
 import { closestTo, requiredElement } from '#scripts/elements';
-import { SHEET_HEIGHT_IN_PIXELS, SHEET_WIDTH_IN_PIXELS, regionIndex } from '#scripts/game-canvas';
+import {
+  SHEET_HEIGHT_IN_PIXELS,
+  SHEET_WIDTH_IN_PIXELS,
+  decodedImage,
+  imagePixels,
+  regionIndex,
+} from '#scripts/game-canvas';
 import { celebrate, closeCelebration } from '#scripts/game-celebration';
 import { endToast, showToast, updateCoach } from '#scripts/game-coach';
 import { colorText, freeColor, paletteColor } from '#scripts/game-colors';
@@ -78,9 +84,7 @@ export async function openDrawing(id: string): Promise<boolean> {
   loading.hidden = false;
   sheet.style.visibility = 'hidden';
   fitSheet();
-  const loaded = await loadDrawing(id, { ink: inkUrl, map: mapUrl }, paintContext).catch(
-    () => null,
-  );
+  const loaded = await loadDrawing(id, { ink: inkUrl, map: mapUrl }, paintContext);
   if (opening !== openingCount) {
     return true;
   }
@@ -170,49 +174,34 @@ function finishTap(drawing: ActiveDrawing, region: number, number: number): void
   }
 }
 
-async function decodedImage(url: string): Promise<HTMLImageElement> {
-  const image = new Image();
-  image.src = url;
-  await image.decode();
-  return image;
-}
-
-async function imagePixels(url: string): Promise<Uint8ClampedArray> {
-  const image = await decodedImage(url);
-  const scratch = document.createElement('canvas');
-  scratch.width = SHEET_WIDTH_IN_PIXELS;
-  scratch.height = SHEET_HEIGHT_IN_PIXELS;
-  const context = scratch.getContext('2d', { willReadFrequently: true });
-  if (context == null) {
-    return new Uint8ClampedArray();
-  }
-  context.drawImage(image, 0, 0);
-  return context.getImageData(0, 0, SHEET_WIDTH_IN_PIXELS, SHEET_HEIGHT_IN_PIXELS).data;
-}
-
 async function loadDrawing(
   id: string,
   urls: DrawingUrls,
   context: CanvasRenderingContext2D,
-): Promise<LoadedDrawing> {
-  const [data, ink, mapPixels] = await Promise.all([
-    loadGameData(id),
-    decodedImage(urls.ink),
-    imagePixels(urls.map),
-  ]);
-  const saved = loadProgress()[id];
-  const drawing: ActiveDrawing = {
-    animating: new Set(),
-    clock: new PaintingClock(saved?.spentInMilliseconds ?? 0),
-    data,
-    freeColors: new Map(saved?.freeColors),
-    id,
-    image: context.createImageData(SHEET_WIDTH_IN_PIXELS, SHEET_HEIGHT_IN_PIXELS),
-    numberColors: new Map(saved?.numberColors),
-    regions: regionIndex(mapPixels, data.regions.length),
-    shownNumbers: shownColorNumbers(data.palette, data.regions),
-  };
-  return { drawing, ink };
+): Promise<LoadedDrawing | null> {
+  try {
+    const [data, ink, mapPixels] = await Promise.all([
+      loadGameData(id),
+      decodedImage(urls.ink),
+      imagePixels(urls.map),
+    ]);
+    const saved = loadProgress()[id];
+    const drawing: ActiveDrawing = {
+      animating: new Set(),
+      clock: new PaintingClock(saved?.spentInMilliseconds ?? 0),
+      data,
+      freeColors: new Map(saved?.freeColors),
+      id,
+      image: context.createImageData(SHEET_WIDTH_IN_PIXELS, SHEET_HEIGHT_IN_PIXELS),
+      numberColors: new Map(saved?.numberColors),
+      regions: regionIndex(mapPixels, data.regions.length),
+      shownNumbers: shownColorNumbers(data.palette, data.regions),
+    };
+    return { drawing, ink };
+  } catch (error) {
+    reportError(error);
+    return null;
+  }
 }
 
 function completeRegion(drawing: ActiveDrawing, region: number, number: number): void {
@@ -330,7 +319,7 @@ function tapNumber(drawing: ActiveDrawing, { clientX, clientY, point }: SheetTap
   finishTap(drawing, region, number);
 }
 
-globalThis.addEventListener('pagehide', persistThumbnail);
+addEventListener('pagehide', persistThumbnail);
 document.addEventListener('visibilitychange', persistThumbnail);
 onSheetTap((point) => {
   tapDrawing(point.left, point.top);

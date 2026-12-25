@@ -27,6 +27,7 @@
   --section-accent: var(--paint-purple);
   --section-label-background: color-mix(in srgb, var(--paint-purple) 30%, var(--paper-white));
   --selected-background: var(--pine-soft);
+  --shine: rgb(255 255 255 / 32%);
   --snow: #fcf6ec;
   --star: #ffb92a;
   --tooltip-background: var(--text);

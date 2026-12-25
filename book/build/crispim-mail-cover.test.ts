@@ -17,7 +17,7 @@ test('fans out the letter, the certificate, and the reply under the title', () =
     html.matchAll(/cover-card-(?<position>\w+) cover-page/gu),
     (match) => match.groups?.position,
   );
-  expect(positions).toEqual(['left', 'center', 'right']);
+  expect(positions).toStrictEqual(['left', 'center', 'right']);
   expect(html.indexOf('letter')).toBeLessThan(html.indexOf('reply'));
 });
 

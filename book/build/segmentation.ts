@@ -65,7 +65,10 @@ function samplePixels(
   const crop = componentCrop(component, size, CORE_RADIUS_IN_PIXELS);
   const mask = componentMask(labels, size.width, crop, component.label);
   const core = erodeSquare(mask, crop, CORE_RADIUS_IN_PIXELS);
-  const corePixelCount = core.reduce((accumulator, value) => accumulator + value, 0);
+  let corePixelCount = 0;
+  for (const value of core) {
+    corePixelCount += value;
+  }
   const sampled = corePixelCount > CORE_MINIMUM_PIXEL_COUNT ? core : mask;
   const pixels: number[] = [];
   for (let row = 0; row < crop.height; row += 1) {

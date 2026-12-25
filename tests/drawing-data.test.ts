@@ -18,7 +18,7 @@ test('numbers only the colors that have a labeled region, one after another', ()
     { label, number: 0 },
     { label, number: 4 },
   ]);
-  expect(Array.from(shown, ([original, displayed]) => ({ displayed, original }))).toEqual([
+  expect(Array.from(shown, ([original, displayed]) => ({ displayed, original }))).toStrictEqual([
     { displayed: 1, original: 2 },
     { displayed: 2, original: 4 },
   ]);

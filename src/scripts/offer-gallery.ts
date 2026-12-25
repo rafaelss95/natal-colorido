@@ -1,5 +1,4 @@
 import { requiredElement } from '#scripts/elements';
-import { finishes } from '#scripts/promise-outcome';
 
 const offerSlides = [...document.querySelectorAll<HTMLElement>('[data-part="offer-slide"]')];
 const offerThumbs = [...document.querySelectorAll<HTMLButtonElement>('[data-part="offer-thumb"]')];
@@ -14,7 +13,11 @@ async function prepareSlide(slide: HTMLElement): Promise<void> {
     return;
   }
   image.loading = 'eager';
-  await image.decode().catch(() => null);
+  try {
+    await image.decode();
+  } catch (error) {
+    reportError(error);
+  }
 }
 
 async function showOfferSlide(index: number): Promise<void> {
@@ -52,7 +55,7 @@ const stageObserver = new IntersectionObserver(
     }
     stageObserver.unobserve(offerStage);
     for (const offerSlide of offerSlides) {
-      void finishes(prepareSlide(offerSlide));
+      prepareSlide(offerSlide).catch(reportError);
     }
   },
   { root: scroller, rootMargin: '0px 0px 50% 0px' },
@@ -61,6 +64,6 @@ const stageObserver = new IntersectionObserver(
 stageObserver.observe(offerStage);
 for (const [position, thumb] of offerThumbs.entries()) {
   thumb.addEventListener('click', () => {
-    void finishes(showOfferSlide(position));
+    showOfferSlide(position).catch(reportError);
   });
 }

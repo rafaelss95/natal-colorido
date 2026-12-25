@@ -30,7 +30,7 @@ function squareRows(sideLength: number): ReadonlyArray<string> {
 }
 
 test('puts the label at the deepest point of the region with a size from its depth', () => {
-  expect(placedLabel(squareRows(MEDIUM_SQUARE_SIDE_LENGTH))).toEqual({
+  expect(placedLabel(squareRows(MEDIUM_SQUARE_SIDE_LENGTH))).toStrictEqual({
     column: 11,
     row: 11,
     size: 11.6,
@@ -38,12 +38,12 @@ test('puts the label at the deepest point of the region with a size from its dep
 });
 
 test('clamps the label size between ten and thirty pixels', () => {
-  expect(placedLabel(squareRows(SMALL_SQUARE_SIDE_LENGTH))).toEqual({
+  expect(placedLabel(squareRows(SMALL_SQUARE_SIDE_LENGTH))).toStrictEqual({
     column: 7,
     row: 7,
     size: 10,
   });
-  expect(placedLabel(squareRows(LARGE_SQUARE_SIDE_LENGTH))).toEqual({
+  expect(placedLabel(squareRows(LARGE_SQUARE_SIDE_LENGTH))).toStrictEqual({
     column: 31,
     row: 31,
     size: 30,

@@ -34,7 +34,7 @@ Use `switch` instead of a chain of `if` tests on one value. Sequential `if` test
 
 A parameter is `ReadonlyArray<T>` unless the function changes it.
 
-Fuse a chain of array methods into one pass when the intermediate array is thrown away. Use a `for` loop with `push` when the fused callback would be hard to read.
+Fuse a chain of array methods into one pass when the intermediate array is thrown away.
 
 Name things in full. A collection is plural. A number ends in `Count` or `Number`. A name is positive. Invert the condition instead of using a negative name. A boolean starts with `can`, `has`, `is`, or `should`. A comparator takes `(one, other)`, including one declared as its own function.
 
@@ -93,9 +93,9 @@ A global class never sets a property that a component sets on the same element. 
 
 A color or another value that changes with the theme, such as the icon the theme toggle shows, is a token with its light value on `.shop[data-theme="light"]` and its dark value on `.shop[data-theme="dark"]` in `theme.css`. A token that is the same in both themes sits on `.shop`. Components use the token and do not add a dark theme rule.
 
-Name a token by its role or by the color it holds, as in `--background`, `--pine-ink`, or `--text-soft`. Do not prefix tokens with the project name. Delete a token nothing reads.
+Name a color token for its role, as in `--background`, `--pine-ink`, or `--text-soft`. A shade that serves more than one role takes the name of its color, as in `--paint-light-green`. Do not prefix tokens with the project name. Delete a token nothing reads.
 
-Where the space changes between siblings, group them in a wrapper with its own `gap`. An optical nudge uses `translate` or padding, and an overlap uses relative positioning.
+Where the space changes between siblings, group them in a wrapper with its own `gap`. An optical nudge uses `translate`, and an overlap uses relative positioning.
 
 A spacing token in `src/styles/tokens.css` is named by its size in pixels, from `--space-2` to `--space-80`. An offset that is not a space between things, such as the room the discount seal takes, gets a named custom property.
 

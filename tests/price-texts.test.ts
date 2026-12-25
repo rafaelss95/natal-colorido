@@ -60,7 +60,7 @@ test('phases that share a text render it once and a missing text renders nothing
       [PricePhase.OFFER]: 'later',
       [PricePhase.REGULAR]: null,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     { phases: [PricePhase.LAST_DAY, PricePhase.LAST_DAYS], text: 'soon' },
     { phases: [PricePhase.OFFER], text: 'later' },
   ]);
@@ -76,12 +76,12 @@ test('only the Price component shows the current price', () => {
   const owners = styledFiles().filter((path) =>
     CURRENT_PRICE_PATTERN.test(readFileSync(join(REPOSITORY_ROOT, path), 'utf8')),
   );
-  expect(owners.filter((path) => path !== PRICE_FILE)).toEqual([]);
+  expect(owners.filter((path) => path !== PRICE_FILE)).toStrictEqual([]);
 });
 
 test('only the CompareAtPrice component strikes a price', () => {
   const owners = styledFiles().filter((path) =>
     STRUCK_TEXT_PATTERN.test(readFileSync(join(REPOSITORY_ROOT, path), 'utf8')),
   );
-  expect(owners.filter((path) => path !== COMPARE_AT_PRICE_FILE)).toEqual([]);
+  expect(owners.filter((path) => path !== COMPARE_AT_PRICE_FILE)).toStrictEqual([]);
 });

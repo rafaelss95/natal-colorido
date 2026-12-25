@@ -98,10 +98,12 @@ function resampleKernels(inputLength: number, outputLength: number): ReadonlyArr
     const start = Math.max(Math.trunc(center - support + ROUNDING_BIAS), 0);
     const end = Math.min(Math.trunc(center + support + ROUNDING_BIAS), inputLength);
     const rawWeights: number[] = [];
+    let total = 0;
     for (let tap = start; tap < end; tap += 1) {
-      rawWeights.push(lanczos((tap - center + PIXEL_CENTER_RATIO) * inverseFilterScale));
+      const weight = lanczos((tap - center + PIXEL_CENTER_RATIO) * inverseFilterScale);
+      rawWeights.push(weight);
+      total += weight;
     }
-    const total = rawWeights.reduce((accumulator, weight) => accumulator + weight, 0);
     const weights = rawWeights.map((weight) => {
       const normalized = total === 0 ? weight : weight / total;
       return Math.trunc(normalized * FIXED_POINT_SCALE + Math.sign(normalized) * ROUNDING_BIAS);

@@ -9,8 +9,8 @@ export async function finishes(task: Promise<unknown>): Promise<boolean> {
 
 export function nextFrames(): Promise<void> {
   return new Promise((resolve) => {
-    globalThis.requestAnimationFrame(() => {
-      globalThis.requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
         resolve();
       });
     });

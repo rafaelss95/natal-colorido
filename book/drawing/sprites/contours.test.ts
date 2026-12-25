@@ -28,7 +28,7 @@ const STAIRCASE_TEXT =
 
 test('the two level mode lists every outer border followed by its holes like OpenCV', () => {
   const contours = findContours(framedIsland, ContourMode.TWO_LEVEL);
-  expect(contours.map((contour) => pointsText(contour))).toEqual([
+  expect(contours.map((contour) => pointsText(contour))).toStrictEqual([
     ISLAND_TEXT,
     OUTER_TEXT,
     HOLE_TEXT,
@@ -37,7 +37,7 @@ test('the two level mode lists every outer border followed by its holes like Ope
 
 test('the external mode keeps only the outer borders', () => {
   const contours = findContours(framedIsland, ContourMode.EXTERNAL);
-  expect(contours.map((contour) => pointsText(contour))).toEqual([OUTER_TEXT]);
+  expect(contours.map((contour) => pointsText(contour))).toStrictEqual([OUTER_TEXT]);
 });
 
 test('contourArea measures the enclosed area with the shoelace formula', () => {

@@ -50,7 +50,7 @@ class ScrollIndicator {
     if (this.#fadeTimer != null) {
       clearTimeout(this.#fadeTimer);
     }
-    this.#fadeTimer = globalThis.setTimeout(() => {
+    this.#fadeTimer = setTimeout(() => {
       this.#indicator.toggleAttribute('data-scrolling', false);
     }, FADE_DELAY_IN_MILLISECONDS);
   }
