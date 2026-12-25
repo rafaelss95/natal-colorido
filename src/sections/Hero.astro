@@ -103,15 +103,10 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
     color: var(--cocoa);
     font-size: var(--font-size-13);
     font-weight: 600;
-    line-height: var(--line-height-normal);
     padding: var(--space-4) var(--space-12);
     position: relative;
 
-    @media (--desktop-screen) {
-      align-self: flex-start;
-    }
-
-    @media (--phone-screen) {
+    @media (--phone-screen), (--desktop-screen) {
       align-self: flex-start;
     }
 
@@ -149,10 +144,6 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
     color: var(--text-soft);
     font-size: var(--font-size-14);
     line-height: var(--line-height-relaxed);
-
-    @media (--phone-screen) {
-      display: block;
-    }
 
     @media (--tablet-screen) {
       display: none;
@@ -216,10 +207,6 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
   }
 
   .hero-products {
-    @media (--phone-screen) {
-      display: block;
-    }
-
     @media (--tablet-screen) {
       display: none;
     }
@@ -242,9 +229,6 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
   .hero-title {
     color: var(--pine-ink);
     font-family: var(--font-festive);
-    font-weight: 600;
-    letter-spacing: var(--letter-spacing-tight);
-    line-height: var(--line-height-tight);
     text-wrap: balance;
 
     @media (--phone-screen) {
@@ -258,7 +242,6 @@ const { lastWord: accentLastWord, leadingText: accentLeadingText } =
 
   .hero-visual {
     margin-inline: auto;
-    position: relative;
     width: 100%;
 
     @media (--desktop-screen) {

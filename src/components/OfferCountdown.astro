@@ -1,9 +1,8 @@
 ---
 import TimerIcon from '#components/icons/TimerIcon.astro';
+import OfferOnly from '#components/OfferOnly.astro';
 import TextWithIcon from '#components/TextWithIcon.astro';
-import PhaseContent from '#components/PhaseContent.astro';
 import { copy } from '#source/copy';
-import { offerPhases } from '#source/offer-calendar';
 
 const units = [
   { key: 'days', label: copy.text.daysUnit },
@@ -12,7 +11,7 @@ const units = [
   { key: 'seconds', label: copy.text.secondsUnit },
 ] as const;
 ---
-<PhaseContent phases={offerPhases}>
+<OfferOnly>
   <span class="hover-group offer-countdown" data-part="countdown" hidden>
     <span class="offer-countdown-label">
       <TextWithIcon icon={TimerIcon}>{copy.text.countdownLabel}</TextWithIcon>
@@ -32,7 +31,7 @@ const units = [
       ))}
     </span>
   </span>
-</PhaseContent>
+</OfferOnly>
 <script>
   import '#scripts/countdown';
 </script>

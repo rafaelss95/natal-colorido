@@ -8,9 +8,6 @@ import { siteAddress } from '#source/site-address';
 import { isProductionBuild } from '#source/site-url';
 import { ebook } from '#source/ebook';
 
-type Props = { hasExitOffer?: boolean };
-
-const { hasExitOffer = false } = Astro.props;
 const isGame = Astro.url.pathname.startsWith(GAME_PATH);
 const isTestingBuild = !isProductionBuild(siteAddress);
 const footerSignatureText = footerSignature(new Date().getFullYear());
@@ -39,17 +36,17 @@ const footerSignatureText = footerSignature(new Date().getFullYear());
         </FooterLink>
         <TestingOnly>
           {!isGame && (
-            <FooterLink href={GAME_PATH} variant={FooterLinkVariant.TESTING}>
-              {copy.text.footerGameLink}
-            </FooterLink>
-          )}
-          {hasExitOffer && (
-            <FooterLink
-              part="exit-offer-preview"
-              variant={FooterLinkVariant.TESTING}
-            >
-              {copy.text.footerExitOfferLink}
-            </FooterLink>
+            <Fragment>
+              <FooterLink href={GAME_PATH} variant={FooterLinkVariant.TESTING}>
+                {copy.text.footerGameLink}
+              </FooterLink>
+              <FooterLink
+                part="exit-offer-preview"
+                variant={FooterLinkVariant.TESTING}
+              >
+                {copy.text.footerExitOfferLink}
+              </FooterLink>
+            </Fragment>
           )}
         </TestingOnly>
         <FooterLink href="/privacidade/" variant={FooterLinkVariant.REGULAR}>

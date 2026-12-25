@@ -36,7 +36,7 @@ const variantClasses = {
       {heroBookLabel(gameDrawings.length)}
     </span>
   </li>
-  <li class="product-pair-game product-pair-item">
+  <li class="product-pair-item">
     <span class="product-pair-picture">
       <span aria-hidden="true" class="product-pair-plus">
         +
@@ -63,10 +63,13 @@ const variantClasses = {
   .product-pair {
     display: grid;
     gap: var(--product-pair-gap);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
   }
 
   .product-pair-caption {
+    align-items: center;
     color: var(--pine-ink);
+    display: flex;
     font-weight: 600;
     gap: var(--space-6);
     line-height: var(--line-height-snug);
@@ -74,22 +77,19 @@ const variantClasses = {
 
   .product-pair-compact {
     --product-pair-gap: var(--space-8);
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
   }
 
   .product-pair-compact .product-pair-caption {
-    align-items: center;
-    display: flex;
     font-size: clamp(0.75rem, 2.9vw, 0.8125rem);
     text-wrap: balance;
   }
 
   .product-pair-compact .product-pair-item {
-    display: flex;
     gap: var(--space-6);
   }
 
   .product-pair-item {
+    display: flex;
     flex-direction: column;
   }
 
@@ -118,46 +118,16 @@ const variantClasses = {
 
   .product-pair-showcase {
     --product-pair-gap: var(--space-12);
-
-    @media (--phone-screen) {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    @media (--tablet-screen) {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-    }
   }
 
   .product-pair-showcase .product-pair-caption {
-    @media (--phone-screen) {
-      display: none;
-    }
-
-    @media (--tablet-screen) {
-      align-items: center;
-      display: flex;
-      font-size: clamp(0.75rem, 1.1vw, 0.875rem);
-      justify-content: center;
-      min-height: var(--product-pair-caption-height, auto);
-      white-space: nowrap;
-    }
-  }
-
-  .product-pair-showcase .product-pair-game {
-    @media (--phone-screen) {
-      display: none;
-    }
-
-    @media (--tablet-screen) {
-      display: flex;
-    }
+    font-size: clamp(0.75rem, 1.1vw, 0.875rem);
+    justify-content: center;
+    min-height: var(--product-pair-caption-height, auto);
+    white-space: nowrap;
   }
 
   .product-pair-showcase .product-pair-item {
     gap: var(--space-12);
-  }
-
-  .product-pair-showcase .product-pair-item:not(.product-pair-game) {
-    display: flex;
   }
 </style>

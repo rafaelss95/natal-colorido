@@ -6,7 +6,6 @@ import HeroPrice from '#sections/hero/HeroPrice.astro';
 import { ButtonTone } from '#source/props/button-tone';
 import { BuyButtonVariant } from '#source/props/buy-button-variant';
 import { ButtonWidth } from '#source/props/button-width';
-import { BuyButtonEffect } from '#source/props/buy-button-effect';
 import { copy, paymentSummary } from '#source/copy';
 import { ebook } from '#source/ebook';
 ---
@@ -18,7 +17,6 @@ import { ebook } from '#source/ebook';
       <ArrowDownIcon />
     </Button>
     <BuyButton
-      effect={BuyButtonEffect.SHINE}
       variant={BuyButtonVariant.FULL}
       width={ButtonWidth.FULL_ON_PHONE}
     />
@@ -49,7 +47,6 @@ import { ebook } from '#source/ebook';
 
     @media (--tablet-screen) {
       align-items: center;
-      flex-direction: row;
       gap: var(--space-12);
     }
 

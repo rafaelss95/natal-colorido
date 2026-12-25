@@ -61,10 +61,6 @@ const checkoutLocation = CheckoutLocation.EXIT_OFFER;
     display: grid;
     position: relative;
 
-    @media (--phone-screen) {
-      grid-template-columns: 1fr;
-    }
-
     @media (--tablet-screen) {
       grid-template-columns: 16rem 1fr;
     }
@@ -98,7 +94,6 @@ const checkoutLocation = CheckoutLocation.EXIT_OFFER;
   }
 
   .exit-offer-image {
-    display: block;
     object-fit: cover;
   }
 
@@ -125,7 +120,5 @@ const checkoutLocation = CheckoutLocation.EXIT_OFFER;
     color: var(--text);
     font-family: var(--font-festive);
     font-size: var(--font-size-24);
-    font-weight: 600;
-    line-height: var(--line-height-tight);
   }
 </style>

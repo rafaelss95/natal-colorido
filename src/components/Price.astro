@@ -1,10 +1,10 @@
 ---
 import CompareAtPrice from '#components/CompareAtPrice.astro';
-import PhaseContent from '#components/PhaseContent.astro';
+import OfferOnly from '#components/OfferOnly.astro';
 import PhaseText from '#components/PhaseText.astro';
 import { DECEMBER_MONTH_NUMBER } from '#source/christmas-clock';
 import { priceDeadline } from '#source/copy';
-import { OFFER_LAST_DAY_NUMBER, offerPhases } from '#source/offer-calendar';
+import { OFFER_LAST_DAY_NUMBER } from '#source/offer-calendar';
 import { phaseTexts } from '#source/price-texts';
 import { PriceVariant } from '#source/props/price-variant';
 
@@ -18,28 +18,28 @@ const variantClasses = {
 } satisfies Record<PriceVariant, string>;
 ---
 <span class:list={['price-deal', variantClasses[variant]]}>
-  <PhaseContent phases={offerPhases}>
+  <OfferOnly>
     <CompareAtPrice variant={variant} />
-  </PhaseContent>
+  </OfferOnly>
   <span class="price-deal-now" data-part="price">
     <PhaseText texts={phaseTexts.price} />
   </span>
   {shouldShowDeadline && (
-    <PhaseContent phases={offerPhases}>
+    <OfferOnly>
       <span class="price-deal-deadline">
         {priceDeadline(OFFER_LAST_DAY_NUMBER, DECEMBER_MONTH_NUMBER)}
       </span>
-    </PhaseContent>
+    </OfferOnly>
   )}
 </span>
 <style>
   .price-deal {
     align-items: baseline;
     display: inline-flex;
+    flex-wrap: wrap;
   }
 
   .price-deal-compact {
-    flex-wrap: wrap;
     gap: var(--space-6);
     justify-content: center;
   }
@@ -71,7 +71,6 @@ const variantClasses = {
   }
 
   .price-deal:not(.price-deal-compact) {
-    flex-wrap: wrap;
     gap: var(--space-10);
   }
 

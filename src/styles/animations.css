@@ -34,7 +34,8 @@
   }
 }
 
-.hover-lift:not(:hover) {
+.hover-lift:not(:hover),
+.hover-swing:not(:hover) {
   box-shadow: var(--card-shadow, 0 0 transparent);
 }
 
@@ -137,10 +138,6 @@
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     rotate: var(--swing-angle);
   }
-}
-
-.hover-swing:not(:hover) {
-  box-shadow: var(--card-shadow, 0 0 transparent);
 }
 
 .hover-tilt {

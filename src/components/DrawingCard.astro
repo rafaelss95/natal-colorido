@@ -5,7 +5,6 @@ import PaperCard from '#components/PaperCard.astro';
 import type { ImageSizing } from '#source/art-image';
 import { PaperCardElement, paperCardTags } from '#source/paper-card-element';
 import { PaperCardSize } from '#source/props/paper-card-size';
-import { PaperCardSurface } from '#source/props/paper-card-surface';
 
 type Props = {
   caption: string;
@@ -32,13 +31,7 @@ const art = { colorImage, image, imagePart, imageSizing };
 const hasDetails = Astro.slots.has('details');
 const { block: ArtTag } = paperCardTags(element);
 ---
-<PaperCard
-  caption={caption}
-  element={element}
-  part={part}
-  size={size}
-  surface={PaperCardSurface.FULL_BLEED}
->
+<PaperCard caption={caption} element={element} part={part} size={size}>
   <ArtTag class="drawing-card-art">
     <DrawingArt {...art} />
     <slot />
@@ -48,7 +41,6 @@ const { block: ArtTag } = paperCardTags(element);
 <style>
   .drawing-card-art {
     aspect-ratio: 4 / 5;
-    display: block;
     position: relative;
   }
 </style>

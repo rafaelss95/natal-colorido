@@ -123,7 +123,6 @@ const answerId = `faq-${slug(question)}-answer`;
   }
 
   .faq-item-clip {
-    min-height: 0;
     overflow: hidden;
   }
 
@@ -146,7 +145,6 @@ const answerId = `faq-${slug(question)}-answer`;
     align-items: center;
     display: flex;
     font-size: var(--font-size-16);
-    font-weight: 600;
     gap: var(--space-16);
     justify-content: space-between;
     padding: var(--space-16) var(--space-20);
@@ -189,7 +187,6 @@ const answerId = `faq-${slug(question)}-answer`;
   }
 
   .faq-item[data-open] .faq-item-clip {
-    opacity: 1;
     transition: opacity var(--duration-400) var(--ease-standard)
       var(--duration-150);
   }

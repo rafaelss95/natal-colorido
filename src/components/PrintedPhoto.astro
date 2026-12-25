@@ -19,7 +19,7 @@ const { alt, image, sizes, widths } = Astro.props;
       <AvifSource image={image} sizes={sizes} widths={widths} />
       <Image
         alt={alt}
-        class="hover-zoom printed-photo-image"
+        class="art hover-zoom"
         loading="lazy"
         quality={ART_IMAGE_QUALITY_PERCENT}
         sizes={sizes}
@@ -41,11 +41,5 @@ const { alt, image, sizes, widths } = Astro.props;
     border-radius: var(--radius-2);
     isolation: isolate;
     overflow: hidden;
-  }
-
-  .printed-photo-image {
-    display: block;
-    height: auto;
-    width: 100%;
   }
 </style>

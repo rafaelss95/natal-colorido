@@ -18,7 +18,7 @@ const {
   element = PaperCardElement.DIV,
   part,
   size = PaperCardSize.REGULAR,
-  surface = PaperCardSurface.FRAMED,
+  surface = PaperCardSurface.FULL_BLEED,
 } = Astro.props;
 const detailsContent = await Astro.slots.render('details');
 const hasDetails = detailsContent != null && detailsContent.trim().length > 0;
@@ -27,15 +27,10 @@ const sizeClasses = {
   [PaperCardSize.REGULAR]: null,
 } satisfies Record<PaperCardSize, string | null>;
 const surfaceClasses = {
-  [PaperCardSurface.FRAMED]: ['hover-lift', 'paper-card-framed'],
-  [PaperCardSurface.FULL_BLEED]: ['hover-lift', 'paper-card-full-bleed'],
-  [PaperCardSurface.INSET]: ['paper-card-full-bleed', 'paper-card-inset'],
-} satisfies Record<PaperCardSurface, ReadonlyArray<string>>;
-const cardClasses = [
-  'paper-card',
-  sizeClasses[size],
-  ...surfaceClasses[surface],
-];
+  [PaperCardSurface.FULL_BLEED]: 'hover-lift',
+  [PaperCardSurface.INSET]: 'paper-card-inset',
+} satisfies Record<PaperCardSurface, string>;
+const cardClasses = ['paper-card', sizeClasses[size], surfaceClasses[surface]];
 const {
   block: DetailsTag,
   caption: CaptionTag,
@@ -60,6 +55,7 @@ const {
       0 0 0 0.0625rem var(--line), 0 0.75rem 1.5rem -1rem rgb(46 34 28 / 35%);
     display: flex;
     flex-direction: column;
+    overflow: hidden;
   }
 
   .paper-card-caption {
@@ -68,41 +64,17 @@ const {
     text-align: center;
   }
 
-  .paper-card-caption:not(:last-child) {
-    flex-grow: 1;
-  }
-
-  .paper-card-details {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
-  }
-
-  .paper-card-framed {
-    gap: var(--space-8);
-    justify-content: center;
-    padding: var(--space-12);
-  }
-
-  .paper-card-full-bleed {
-    overflow: hidden;
-  }
-
-  .paper-card-full-bleed .paper-card-caption:last-child {
+  .paper-card-caption:last-child {
     padding-block: var(--space-16);
   }
 
-  .paper-card-full-bleed .paper-card-caption:not(:last-child) {
+  .paper-card-caption:not(:last-child) {
+    flex-grow: 1;
     padding-block: var(--space-10);
   }
 
-  .paper-card-full-bleed .paper-card-details {
-    padding-bottom: var(--space-10);
-  }
-
-  .paper-card-full-bleed.paper-card-compact .paper-card-caption {
+  .paper-card-compact .paper-card-caption {
     @media (--phone-screen) {
-      overflow-wrap: break-word;
       padding-inline: var(--space-4);
     }
 
@@ -111,17 +83,33 @@ const {
     }
   }
 
-  .paper-card-full-bleed.paper-card-compact .paper-card-details {
-    @media (--phone-screen) {
-      padding-inline: 0;
-    }
-
+  .paper-card-compact .paper-card-details {
     @media (--tablet-screen) {
       padding-inline: var(--space-12);
     }
   }
 
-  .paper-card-full-bleed:not(.paper-card-compact) .paper-card-caption {
+  .paper-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-bottom: var(--space-10);
+  }
+
+  .paper-card-inset {
+    background-color: var(--card-background);
+  }
+
+  .paper-card-inset .paper-card-caption {
+    font-size: var(--font-size-14);
+
+    @media (--desktop-screen),
+      (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
+      flex-shrink: 0;
+    }
+  }
+
+  .paper-card:not(.paper-card-compact) .paper-card-caption {
     @media (--phone-screen) {
       padding-inline: var(--space-6);
     }
@@ -131,11 +119,16 @@ const {
     }
   }
 
-  .paper-card-full-bleed:not(.paper-card-compact) .paper-card-details {
+  .paper-card:not(.paper-card-compact) .paper-card-details {
     padding-inline: var(--space-12);
   }
 
-  .paper-card-full-bleed:not([data-part='offer-stage']) .paper-card-caption {
+  .paper-card:not(.paper-card-inset) {
+    background-color: var(--book-paper-background);
+    border-radius: var(--radius-20);
+  }
+
+  .paper-card:not(.paper-card-inset) .paper-card-caption {
     border-top: 0.0625rem solid var(--line);
 
     @media (--phone-screen) {
@@ -144,39 +137,6 @@ const {
 
     @media (--tablet-screen) {
       font-size: var(--font-size-14);
-    }
-  }
-
-  .paper-card-inset {
-    background-color: var(--card-background);
-  }
-
-  .paper-card:not(.paper-card-inset) {
-    background-color: var(--book-paper-background);
-    border-radius: var(--radius-20);
-  }
-
-  [data-part='offer-stage'] {
-    @media (--desktop-screen) {
-      height: 100%;
-      min-height: 0;
-    }
-
-    @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
-      height: 100%;
-      min-height: 0;
-    }
-  }
-
-  [data-part='offer-stage'] .paper-card-caption {
-    font-size: var(--font-size-14);
-
-    @media (--desktop-screen) {
-      flex-shrink: 0;
-    }
-
-    @media (--tablet-screen) and (--below-desktop-screen) and (orientation: landscape) {
-      flex-shrink: 0;
     }
   }
 </style>

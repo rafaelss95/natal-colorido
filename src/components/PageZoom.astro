@@ -215,21 +215,12 @@ const titleId = `${dialogId}-title`;
     color: var(--book-ink);
     font-family: var(--font-festive);
     font-size: var(--font-size-18);
-    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .page-zoom:focus-visible .page-zoom-hint {
-    opacity: 1;
-  }
-
   .page-zoom:hover:not(:focus-visible) .page-zoom-hint {
-    @media (hover: hover) {
-      opacity: 1;
-    }
-
     @media (hover: none) {
       opacity: 0;
     }
