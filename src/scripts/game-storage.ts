@@ -18,8 +18,12 @@ export function loadProgress(): ProgressBook {
   return book;
 }
 
-export function saveDrawingProgress(id: string, progress: DrawingProgress): boolean {
-  return saveText(PROGRESS_STORAGE_KEY, JSON.stringify({ ...loadProgress(), [id]: progress }));
+export function saveDrawingProgress(id: string, change: Partial<DrawingProgress>): boolean {
+  const book = loadProgress();
+  return saveText(
+    PROGRESS_STORAGE_KEY,
+    JSON.stringify({ ...book, [id]: { ...book[id], ...change } }),
+  );
 }
 
 export type ProgressBook = Readonly<Record<string, DrawingProgress | undefined>>;

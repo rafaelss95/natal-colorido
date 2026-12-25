@@ -1,11 +1,8 @@
 export const SHEET_HEIGHT_IN_PIXELS = 900;
 export const SHEET_WIDTH_IN_PIXELS = 720;
-const ALPHA_CHANNEL_NUMBER = 3;
-const BLUE_CHANNEL_NUMBER = 2;
-const CHANNEL_COUNT = 4;
-const GREEN_CHANNEL_NUMBER = 1;
-const MAP_CHANNEL_RANGE_NUMBER = 256;
+const COLOR_CHANNEL_COUNT = 3;
 const OPAQUE_ALPHA_NUMBER = 255;
+const REGION_BIT_MASK = 65_535;
 const SENTINEL_SLOT_COUNT = 2;
 const STRIPE_PERIOD_IN_PIXELS = 14;
 const STRIPE_WIDTH_IN_PIXELS = 4;
@@ -35,18 +32,17 @@ export function regionIndex(mapPixels: Uint8ClampedArray, regionCount: number): 
 
 function regionOwners(mapPixels: Uint8ClampedArray): Int32Array {
   const owners = new Int32Array(PIXEL_COUNT);
+  const pixels = new Int32Array(mapPixels.buffer);
   for (let index = 0; index < PIXEL_COUNT; index += 1) {
-    const pixel = index * CHANNEL_COUNT;
-    owners[index] =
-      (mapPixels[pixel] ?? 0) +
-      (mapPixels[pixel + GREEN_CHANNEL_NUMBER] ?? 0) * MAP_CHANNEL_RANGE_NUMBER;
+    owners[index] = (pixels[index] ?? 0) & REGION_BIT_MASK;
   }
   return owners;
 }
 
 function regionStarts(owners: Int32Array, regionCount: number): Int32Array {
   const sizes = new Int32Array(regionCount + 1);
-  for (const owner of owners) {
+  for (let index = 0; index < PIXEL_COUNT; index += 1) {
+    const owner = owners[index] ?? 0;
     sizes[owner] = (sizes[owner] ?? 0) + 1;
   }
   const starts = new Int32Array(regionCount + SENTINEL_SLOT_COUNT);
@@ -57,55 +53,55 @@ function regionStarts(owners: Int32Array, regionCount: number): Int32Array {
 }
 
 export class SheetPixels {
-  readonly #data: Uint8ClampedArray;
+  readonly #pixels: Int32Array;
   readonly #regions: RegionIndex;
 
   constructor(image: ImageData, regions: RegionIndex) {
-    this.#data = image.data;
+    this.#pixels = new Int32Array(image.data.buffer);
     this.#regions = regions;
   }
 
-  colorsOf(region: number): Uint8ClampedArray {
-    const start = this.#regions.starts[region] ?? 0;
-    const end = this.#regions.starts[region + 1] ?? 0;
-    const colors = new Uint8ClampedArray((end - start) * ALPHA_CHANNEL_NUMBER);
-    for (let slot = start; slot < end; slot += 1) {
-      const pixel = (this.#regions.members[slot] ?? 0) * CHANNEL_COUNT;
-      const place = (slot - start) * ALPHA_CHANNEL_NUMBER;
-      colors[place] = this.#data[pixel] ?? 0;
-      colors[place + GREEN_CHANNEL_NUMBER] = this.#data[pixel + GREEN_CHANNEL_NUMBER] ?? 0;
-      colors[place + BLUE_CHANNEL_NUMBER] = this.#data[pixel + BLUE_CHANNEL_NUMBER] ?? 0;
+  colorsOf(region: number): Int32Array {
+    const members = this.#members(region);
+    const colors = new Int32Array(members.length);
+    for (let slot = 0; slot < members.length; slot += 1) {
+      colors[slot] = this.#pixels[members[slot] ?? 0] ?? 0;
     }
     return colors;
   }
 
   paint(region: number, color: RgbColor): void {
-    for (const index of this.#members(region)) {
-      this.#write(index, color);
+    const members = this.#members(region);
+    const packed = packedColor(color);
+    for (const index of members) {
+      this.#pixels[index] = packed;
     }
   }
 
   shade({ base, color, index, share }: RegionBlend): void {
-    const start = this.#regions.starts[index] ?? 0;
-    for (let slot = start; slot < (this.#regions.starts[index + 1] ?? 0); slot += 1) {
-      const pixel = (this.#regions.members[slot] ?? 0) * CHANNEL_COUNT;
-      const place = (slot - start) * ALPHA_CHANNEL_NUMBER;
-      for (let channel = 0; channel < ALPHA_CHANNEL_NUMBER; channel += 1) {
-        const from = base[place + channel] ?? 0;
-        this.#data[pixel + channel] = from + ((color[channel] ?? 0) - from) * share;
+    const members = this.#members(index);
+    let [from = 0] = base;
+    let blended = blendedColor(from, color, share);
+    const blends = new Map([[from, blended]]);
+    for (let slot = 0; slot < members.length; slot += 1) {
+      const packed = base[slot] ?? 0;
+      if (packed !== from) {
+        from = packed;
+        blended = blends.get(packed) ?? blendedColor(packed, color, share);
+        blends.set(packed, blended);
       }
-      this.#data[pixel + ALPHA_CHANNEL_NUMBER] = OPAQUE_ALPHA_NUMBER;
+      this.#pixels[members[slot] ?? 0] = blended;
     }
   }
 
   stripe(region: number, color: RgbColor): void {
-    const tint = stripeTint(color);
-    for (const index of this.#members(region)) {
+    const members = this.#members(region);
+    const tint = packedColor(stripeTint(color));
+    const white = packedColor(whiteColor);
+    for (const index of members) {
       const diagonal = (index % SHEET_WIDTH_IN_PIXELS) + Math.floor(index / SHEET_WIDTH_IN_PIXELS);
-      this.#write(
-        index,
-        diagonal % STRIPE_PERIOD_IN_PIXELS < STRIPE_WIDTH_IN_PIXELS ? tint : whiteColor,
-      );
+      this.#pixels[index] =
+        diagonal % STRIPE_PERIOD_IN_PIXELS < STRIPE_WIDTH_IN_PIXELS ? tint : white;
     }
   }
 
@@ -115,14 +111,25 @@ export class SheetPixels {
       this.#regions.starts[region + 1] ?? 0,
     );
   }
+}
 
-  #write(index: number, [red, green, blue]: RgbColor): void {
-    const pixel = index * CHANNEL_COUNT;
-    this.#data[pixel] = red;
-    this.#data[pixel + GREEN_CHANNEL_NUMBER] = green;
-    this.#data[pixel + BLUE_CHANNEL_NUMBER] = blue;
-    this.#data[pixel + ALPHA_CHANNEL_NUMBER] = OPAQUE_ALPHA_NUMBER;
+function blendedColor(packed: number, color: RgbColor, share: number): number {
+  const channels = new Uint8ClampedArray(Int32Array.of(packed).buffer);
+  for (let channel = 0; channel < COLOR_CHANNEL_COUNT; channel += 1) {
+    const from = channels[channel] ?? 0;
+    channels[channel] = from + ((color[channel] ?? 0) - from) * share;
   }
+  channels[COLOR_CHANNEL_COUNT] = OPAQUE_ALPHA_NUMBER;
+  return packedPixel(channels);
+}
+
+function packedColor([red, green, blue]: RgbColor): number {
+  return packedPixel(Uint8ClampedArray.of(red, green, blue, OPAQUE_ALPHA_NUMBER));
+}
+
+function packedPixel({ buffer }: Uint8ClampedArray): number {
+  const [pixel = 0] = new Int32Array(buffer);
+  return pixel;
 }
 
 function stripeTint(color: RgbColor): RgbColor {
@@ -134,12 +141,7 @@ function stripeTint(color: RgbColor): RgbColor {
   return [red ?? WHITE_CHANNEL_NUMBER, green ?? WHITE_CHANNEL_NUMBER, blue ?? WHITE_CHANNEL_NUMBER];
 }
 
-export type RegionBlend = {
-  base: Uint8ClampedArray;
-  color: RgbColor;
-  index: number;
-  share: number;
-};
+export type RegionBlend = { base: Int32Array; color: RgbColor; index: number; share: number };
 
 export type RegionIndex = { members: Int32Array; owners: Int32Array; starts: Int32Array };
 

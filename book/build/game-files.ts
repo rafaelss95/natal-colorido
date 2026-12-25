@@ -7,6 +7,7 @@ import { rasterSharp } from '#build/image-files';
 import { createRasterImage } from '#build/raster-image';
 import { regionMapImage } from '#build/region-map';
 import { grayscale, renderPage, whiteBackground } from '#build/svg-raster';
+import { gameThumbnailFrame } from '#source/game-thumbnail';
 
 const ALPHA_DIVISOR = 200;
 const ALPHA_CHANNEL_INDEX = 3;
@@ -15,13 +16,12 @@ const CHANNEL_MAXIMUM = 255;
 const INK_BLUE = 20;
 const INK_GREEN = 20;
 const INK_RED = 26;
+const INK_LEVEL_COUNT = 16;
 const INK_WHITE_LEVEL = 235;
-const INK_WEBP_EFFORT = 6;
-const INK_WEBP_QUALITY = 90;
 const RGBA_CHANNEL_COUNT = 4;
-const THUMBNAIL_WEBP_QUALITY = 78;
+const THUMBNAIL_LEVEL_COUNT = 10;
 const inkFrame = { height: 1350, width: 1080 } as const;
-const thumbnailFrame = { height: 500, width: 400 } as const;
+const losslessWebp = { effort: 6, lossless: true, quality: 90 } as const;
 
 export async function writeGameFiles({
   analysis,
@@ -33,16 +33,16 @@ export async function writeGameFiles({
   mkdirSync(drawingFolder, { recursive: true });
   writeFileSync(join(drawingFolder, 'data.ts'), gameDataModule(analysis));
   await rasterSharp(regionMapImage(analysis.identifiers, analysis.size))
-    .png()
-    .toFile(join(drawingFolder, 'map.png'));
+    .webp(losslessWebp)
+    .toFile(join(drawingFolder, 'map.webp'));
   const artPath = join(artFolder, `${drawingId}.svg`);
   const line = grayscale(await renderPage(artPath, inkFrame, whiteBackground));
-  await rasterSharp(inkImage(line))
-    .webp({ effort: INK_WEBP_EFFORT, lossless: true, quality: INK_WEBP_QUALITY })
-    .toFile(join(drawingFolder, 'ink.webp'));
-  await rasterSharp(await renderPage(artPath, thumbnailFrame, whiteBackground))
-    .webp({ quality: THUMBNAIL_WEBP_QUALITY })
-    .toFile(join(drawingFolder, 'thumb.webp'));
+  await rasterSharp(inkImage(line)).webp(losslessWebp).toFile(join(drawingFolder, 'lines.webp'));
+  const thumbnail = grayscale(await renderPage(artPath, gameThumbnailFrame, whiteBackground));
+  const pixels = thumbnail.pixels.map((level) => roundedLevel(level, THUMBNAIL_LEVEL_COUNT));
+  await rasterSharp({ ...thumbnail, pixels })
+    .webp(losslessWebp)
+    .toFile(join(drawingFolder, 'thumbnail.webp'));
 }
 
 function inkImage(line: RasterImage): RasterImage {
@@ -53,9 +53,17 @@ function inkImage(line: RasterImage): RasterImage {
     ink.pixels[offset] = INK_RED;
     ink.pixels[offset + 1] = INK_GREEN;
     ink.pixels[offset + BLUE_CHANNEL_INDEX] = INK_BLUE;
-    ink.pixels[offset + ALPHA_CHANNEL_INDEX] = Math.min(Math.max(alpha, 0), CHANNEL_MAXIMUM);
+    ink.pixels[offset + ALPHA_CHANNEL_INDEX] = roundedLevel(
+      Math.min(Math.max(alpha, 0), CHANNEL_MAXIMUM),
+      INK_LEVEL_COUNT,
+    );
   }
   return ink;
+}
+
+export function roundedLevel(level: number, levelCount: number): number {
+  const step = CHANNEL_MAXIMUM / (levelCount - 1);
+  return Math.round(Math.round(level / step) * step);
 }
 
 type GameFileSources = {
