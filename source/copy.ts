@@ -189,6 +189,7 @@ export const copy = {
     gameIntro:
       'Escolha um desenho e pinte por número, com a cor de cada área, ou do seu jeito, no modo livre. O progresso fica salvo neste dispositivo.',
     gameListLoading: 'Carregando os desenhos...',
+    gameLoadError: 'Não foi possível abrir o desenho',
     gameLoading: 'Carregando o desenho...',
     gameModeFree: 'Livre',
     gameModeFreeHint: 'Pinte com as cores que quiser',
@@ -221,7 +222,6 @@ export const copy = {
     gameStageLabel: 'Desenho para pintar',
     gameTitle: 'Pinte na tela',
     gameToastColorDone: 'Cor completa!',
-    gameToastLoadError: 'Não foi possível abrir o desenho',
     gameToastModes: 'Cada modo guarda a sua pintura',
     gameZoomFit: 'Restaurar zoom',
     gameZoomFitHint: 'Disponível depois de aumentar o zoom',

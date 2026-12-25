@@ -30,7 +30,11 @@ type Props = { openTitle?: string | null };
     <div class="game-painting-sheet-frame">
       <GameSheet />
     </div>
-    <p class="game-painting-stage-loading" data-part="game-loading">
+    <p
+      class="game-painting-stage-loading"
+      data-part="game-loading"
+      role="status"
+    >
       {copy.text.gameLoading}
     </p>
     <div class="container game-painting-stage-bar" data-part="game-stage-bar">
@@ -164,10 +168,12 @@ type Props = { openTitle?: string | null };
 
   .game-painting-stage-loading {
     color: var(--text-soft);
-    left: 50%;
+    left: 0;
+    padding-inline: var(--page-gutter);
     position: absolute;
+    right: 0;
+    text-align: center;
     top: 45%;
-    translate: -50% 0;
   }
 
   .game-painting-stage-title {

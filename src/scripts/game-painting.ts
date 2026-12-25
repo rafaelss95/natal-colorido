@@ -74,13 +74,20 @@ export async function openDrawing(id: string): Promise<boolean> {
   painting.hidden = false;
   showMode(savedMode(loadProgress()[id]));
   title.textContent = drawingTitle;
+  loading.textContent = copy.text.gameLoading;
   loading.hidden = false;
   sheet.style.visibility = 'hidden';
   fitSheet();
-  const { drawing, ink } = await loadDrawing(id, { ink: inkUrl, map: mapUrl }, paintContext);
+  const loaded = await loadDrawing(id, { ink: inkUrl, map: mapUrl }, paintContext).catch(
+    () => null,
+  );
   if (opening !== openingCount) {
     return true;
   }
+  if (loaded == null) {
+    return false;
+  }
+  const { drawing, ink } = loaded;
   drawInk(ink);
   paintingState.drawing = drawing;
   setPeeking(false);
@@ -99,7 +106,10 @@ export async function openDrawing(id: string): Promise<boolean> {
 }
 
 export function showLoadError(): void {
-  showToast(copy.text.gameToastLoadError);
+  painting.hidden = false;
+  painting.toggleAttribute('data-ready', false);
+  loading.textContent = copy.text.gameLoadError;
+  loading.hidden = false;
 }
 
 function completeDrawing(): void {
@@ -227,12 +237,13 @@ function modeColors(drawing: ActiveDrawing): Map<number, number> {
 }
 
 function setMode(next: PaintMode): void {
-  if (paintingState.drawing != null && next !== paintingState.mode) {
-    showToast(copy.text.gameToastModes);
-  }
+  const isSwitch = paintingState.drawing != null && next !== paintingState.mode;
   persistThumbnail();
   showMode(next);
   setPeeking(false);
+  if (isSwitch) {
+    showToast(copy.text.gameToastModes);
+  }
   drawAll();
   renderSwatches();
   fitSheet();
