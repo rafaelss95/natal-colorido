@@ -33,7 +33,7 @@ type Props = { openTitle?: string | null };
     <p class="game-painting-stage-loading" data-part="game-loading">
       {copy.text.gameLoading}
     </p>
-    <div class="game-painting-stage-bar" data-part="game-stage-bar">
+    <div class="container game-painting-stage-bar" data-part="game-stage-bar">
       <GameBackButton />
       <div class="game-painting-modes">
         <SegmentedControl
@@ -135,18 +135,12 @@ type Props = { openTitle?: string | null };
     }
 
     @media (--side-layout) {
-      --caption-ratio: 1;
       --card-toolbar-ratio: 0;
       --side-toolbar-ratio: 1;
     }
 
-    @media (--stacked-layout) {
+    @media (--side-layout), (--stacked-layout) {
       --caption-ratio: 1;
-    }
-
-    @media (--top-toolbar-layout) {
-      --card-toolbar-ratio: 1;
-      --side-toolbar-ratio: 0;
     }
   }
 
@@ -155,12 +149,10 @@ type Props = { openTitle?: string | null };
     display: flex;
     justify-content: space-between;
     left: 0;
-    margin-inline: auto;
     pointer-events: none;
     position: absolute;
     right: 0;
     top: 0.75rem;
-    width: min(100% - 2 * var(--page-gutter), 69rem);
     z-index: var(--layer-game-stage-bar);
 
     @media (--desktop-screen) and (--card-layout) {
@@ -182,7 +174,6 @@ type Props = { openTitle?: string | null };
     color: var(--book-ink);
     font-family: var(--font-festive);
     font-size: var(--font-size-16);
-    font-weight: 600;
     overflow: hidden;
     pointer-events: none;
     position: absolute;
@@ -198,19 +189,7 @@ type Props = { openTitle?: string | null };
       width: calc(var(--rail-width) + var(--fit-width) - 20rem);
     }
 
-    @media (--side-layout) {
-      border-top: 0.0625rem solid var(--line);
-      height: var(--caption-height);
-      left: calc(var(--fit-left) - var(--rail-width));
-      line-height: var(--caption-height);
-      padding-inline: var(--space-12);
-      top: calc(var(--fit-top) + var(--fit-height));
-      width: calc(
-        var(--rail-width) + var(--fit-width) + var(--side-toolbar-width)
-      );
-    }
-
-    @media (--stacked-layout) {
+    @media (--side-layout), (--stacked-layout) {
       border-top: 0.0625rem solid var(--line);
       height: var(--caption-height);
       left: calc(var(--fit-left) - var(--rail-width));

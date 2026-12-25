@@ -10,14 +10,10 @@ import {
   PHONE_MEDIA,
 } from '#source/art-image';
 import { copy, coverLead } from '#source/copy';
-import { CoverShape } from '#source/props/cover-shape';
 import { coverPages } from '#source/ebook';
 import { starPath } from '#source/star-path';
 import { gameDrawings } from '#source/game-drawings';
 
-type Props = { shape?: CoverShape };
-
-const { shape = CoverShape.ROUNDED } = Astro.props;
 const largeStarInnerRadiusInPixels = 2.4;
 const largeStarOuterRadiusInPixels = 6;
 const smallStarInnerRadiusInPixels = 1.6;
@@ -32,12 +28,8 @@ const cards = [
   { page: coverPages.right, sideClass: 'ebook-cover-card-right' },
   { page: coverPages.center, sideClass: 'ebook-cover-card-center' },
 ];
-const shapeClasses = {
-  [CoverShape.ROUNDED]: 'ebook-cover-rounded',
-  [CoverShape.SQUARE]: null,
-} satisfies Record<CoverShape, string | null>;
 ---
-<div class:list={['ebook-cover', shapeClasses[shape]]}>
+<div class="ebook-cover">
   <svg aria-hidden="true" class="fill-parent" viewBox="0 0 300 400">
     {stars.map((star) => (
       <path
@@ -57,9 +49,7 @@ const shapeClasses = {
     <path class="ebook-cover-snow" d="M0 330 Q150 300 300 330 V400 H0 Z" />
   </svg>
   <div class="ebook-cover-top">
-    <div class="ebook-cover-top-row">
-      <p class="ebook-cover-kicker">{copy.text.coverKicker}</p>
-    </div>
+    <p class="ebook-cover-kicker">{copy.text.coverKicker}</p>
     <p class="ebook-cover-title">
       <LogoMark />
       {copy.text.ebookTitle}
@@ -94,6 +84,10 @@ const shapeClasses = {
   .ebook-cover {
     aspect-ratio: 3 / 4;
     background-image: linear-gradient(var(--pine) 85%, var(--cover-ground) 85%);
+    border-radius: var(--radius-20);
+    box-shadow:
+      0 0 0 0.0625rem rgb(0 0 0 / 5%),
+      0 1.5rem 3.75rem -1.25rem rgb(21 54 42 / 55%);
     color: var(--snow);
     container-type: inline-size;
     overflow: hidden;
@@ -143,28 +137,18 @@ const shapeClasses = {
 
   .ebook-cover-kicker {
     color: color-mix(in oklab, var(--gold) 42%, var(--snow));
-    font-size: max(0.3125rem, 3.8cqw);
+    font-size: 3.8cqw;
     font-weight: 600;
     letter-spacing: var(--letter-spacing-widest);
+    padding-bottom: 7cqw;
     text-transform: uppercase;
   }
 
   .ebook-cover-lead {
     color: color-mix(in oklab, var(--snow) 82%, transparent);
-    font-size: max(0.3125rem, 4.4cqw);
+    font-size: 4.4cqw;
     font-weight: 500;
     line-height: var(--line-height-snug);
-
-    @container (width < 6rem) {
-      display: none;
-    }
-  }
-
-  .ebook-cover-rounded {
-    border-radius: var(--radius-20);
-    box-shadow:
-      0 0 0 0.0625rem rgb(0 0 0 / 5%),
-      0 1.5rem 3.75rem -1.25rem rgb(21 54 42 / 55%);
   }
 
   .ebook-cover-snow {
@@ -177,7 +161,7 @@ const shapeClasses = {
   }
 
   .ebook-cover-title {
-    --logo-font-size: max(0.5625rem, 12cqw);
+    --logo-font-size: 12cqw;
     --logo-mark-ratio: 0.85;
     font-family: var(--font-festive);
     font-size: var(--logo-font-size);
@@ -197,13 +181,5 @@ const shapeClasses = {
     position: absolute;
     right: 0;
     top: 0;
-  }
-
-  .ebook-cover-top-row {
-    align-items: center;
-    display: flex;
-    gap: 2cqw;
-    justify-content: space-between;
-    padding-bottom: 7cqw;
   }
 </style>

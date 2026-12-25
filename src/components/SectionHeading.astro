@@ -2,94 +2,54 @@
 import CharacterPortrait from '#components/CharacterPortrait.astro';
 import DrawnUnderline from '#components/DrawnUnderline.astro';
 import { EdgeSlope } from '#source/props/edge-slope';
-import { HeadingSize } from '#source/props/heading-size';
 import { splitLastWord } from '#source/last-word';
-import { SectionHeadingTextWidth } from '#source/props/section-heading-text-width';
-import { SectionHeadingTone } from '#source/props/section-heading-tone';
+import { SectionHeadingVariant } from '#source/props/section-heading-variant';
 import { StoryCharacter } from '#source/story-character';
 
-type Props = {
-  character?: StoryCharacter;
-  eyebrow?: string;
+type Heading = {
   shouldReveal?: boolean;
-  size?: HeadingSize;
-  slope?: EdgeSlope;
-  textWidth?: SectionHeadingTextWidth;
   title: string;
-  titlePart?: string;
-  tone?: SectionHeadingTone;
+  variant?: SectionHeadingVariant;
 };
+type Label = { character: StoryCharacter; eyebrow: string; slope: EdgeSlope };
+type OmittedLabel = Partial<Record<keyof Label, never>>;
+type Props = Heading & (Label | OmittedLabel);
 
 const {
   character,
   eyebrow,
   shouldReveal = false,
-  size = HeadingSize.MEDIUM,
   slope,
-  textWidth = SectionHeadingTextWidth.NARROW,
   title,
-  titlePart,
-  tone = SectionHeadingTone.DEFAULT,
+  variant = SectionHeadingVariant.DEFAULT,
 } = Astro.props;
 const { lastWord, leadingText } = splitLastWord(title);
 const labelSlopeClasses = {
   [EdgeSlope.DOWNHILL]: 'section-heading-label-downhill',
   [EdgeSlope.UPHILL]: 'section-heading-label-uphill',
 } satisfies Record<EdgeSlope, string>;
-const labelSlopeClass = slope == null ? null : labelSlopeClasses[slope];
-const hasEyebrowSlot = Astro.slots.has('eyebrow');
 const hasText = Astro.slots.has('default');
-const sizeClasses = {
-  [HeadingSize.EXTRA_LARGE]: 'section-heading-extra-large',
-  [HeadingSize.LARGE]: 'section-heading-large',
-  [HeadingSize.MEDIUM]: 'section-heading-medium',
-} satisfies Record<HeadingSize, string>;
-const textWidthClasses = {
-  [SectionHeadingTextWidth.NARROW]: null,
-  [SectionHeadingTextWidth.WIDE]: 'section-heading-wide',
-} satisfies Record<SectionHeadingTextWidth, string | null>;
-const toneClasses = {
-  [SectionHeadingTone.DEFAULT]: null,
-  [SectionHeadingTone.ON_DARK]: 'section-heading-on-dark',
-} satisfies Record<SectionHeadingTone, string | null>;
+const variantClasses = {
+  [SectionHeadingVariant.DEFAULT]: null,
+  [SectionHeadingVariant.LARGE_ON_DARK]: 'section-heading-large-on-dark',
+} satisfies Record<SectionHeadingVariant, string | null>;
 ---
 <div
-  class:list={[
-    'section-heading',
-    sizeClasses[size],
-    textWidthClasses[textWidth],
-    toneClasses[tone],
-  ]}
+  class:list={['section-heading', variantClasses[variant]]}
   data-part="section-heading"
   data-reveal={shouldReveal ? '' : undefined}
 >
   <div class="section-heading-top">
-    {hasEyebrowSlot ? (
-      <slot name="eyebrow" />
-    ) : (
-      <div
-        class:list={[
-          'section-heading-label',
-          { 'section-heading-label-with-character': character != null },
-          labelSlopeClass,
-        ]}
-      >
-        {character != null && (
-          <span class="section-heading-character">
-            <CharacterPortrait character={character} />
-          </span>
-        )}
-        <p
-          class:list={[
-            'section-heading-eyebrow',
-            { 'speech-tail': character != null },
-          ]}
-        >
-          <slot name="eyebrow-text">{eyebrow}</slot>
-        </p>
+    <slot name="eyebrow" />
+    {character != null && (
+      <div class:list={['section-heading-label', labelSlopeClasses[slope]]}>
+        <span class="section-heading-character">
+          <CharacterPortrait character={character} />
+        </span>
+        <p class="section-heading-eyebrow speech-tail">{eyebrow}</p>
       </div>
     )}
-    <h2 class="section-heading-title" data-part={titlePart}>
+    <h2 class="section-heading-title">
       {leadingText}
       <DrawnUnderline>{lastWord}</DrawnUnderline>
     </h2>
@@ -114,8 +74,6 @@ const toneClasses = {
   }
 
   .section-heading-extra-large .section-heading-title {
-    line-height: var(--line-height-tight);
-
     @media (--phone-screen) {
       font-size: clamp(var(--font-size-28), 8.75vw, var(--font-size-36));
     }
@@ -130,16 +88,29 @@ const toneClasses = {
   }
 
   .section-heading-eyebrow {
+    background-color: var(--section-label-background);
+    border-radius: var(--radius-pill);
+    color: var(--cocoa);
     font-size: var(--font-size-13);
     font-weight: 600;
     letter-spacing: var(--letter-spacing-widest);
+    padding: var(--space-4) var(--space-12);
+    position: relative;
     text-transform: uppercase;
+    z-index: var(--layer-raised);
+  }
+
+  .section-heading-eyebrow::before {
+    left: -0.625rem;
+    top: calc(50% - var(--speech-tail-height) * 0.6);
   }
 
   .section-heading-label {
+    --speech-tail-height: 0.875rem;
+    --speech-tail-length: 1.25rem;
     align-items: flex-end;
     display: flex;
-    position: relative;
+    gap: var(--space-10);
 
     @media (--phone-screen) {
       --section-heading-character-height: 2.25rem;
@@ -160,35 +131,55 @@ const toneClasses = {
     transform-origin: left bottom;
   }
 
-  .section-heading-label-with-character {
-    --speech-tail-height: 0.875rem;
-    --speech-tail-length: 1.25rem;
-    gap: var(--space-10);
+  .section-heading-large-on-dark .section-heading-text {
+    color: color-mix(in oklab, var(--snow) 80%, transparent);
+
+    @media (--below-desktop-screen) {
+      max-width: 28rem;
+    }
   }
 
-  .section-heading-label-with-character .section-heading-eyebrow::before {
-    left: -0.625rem;
-    top: calc(50% - var(--speech-tail-height) * 0.6);
-  }
-
-  .section-heading-large .section-heading-title {
-    line-height: var(--line-height-tight);
+  .section-heading-large-on-dark .section-heading-title {
+    color: var(--snow);
 
     @media (--phone-screen) {
-      font-size: clamp(var(--font-size-24), 7.5vw, var(--font-size-32));
+      font-size: clamp(var(--font-size-28), 8.75vw, var(--font-size-36));
     }
 
     @media (--tablet-screen) {
-      font-size: var(--font-size-44);
+      font-size: var(--font-size-48);
     }
   }
 
-  .section-heading-medium {
+  .section-heading-large-on-dark .section-heading-top {
+    gap: var(--space-16);
+  }
+
+  .section-heading-text {
+    line-height: var(--line-height-loose);
+    text-wrap: balance;
+  }
+
+  .section-heading-title {
+    font-family: var(--font-festive);
+    text-wrap: balance;
+  }
+
+  .section-heading-top {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .section-heading:not(.section-heading-large-on-dark) {
     max-width: 42rem;
   }
 
-  .section-heading-medium .section-heading-title {
-    line-height: var(--line-height-tight);
+  .section-heading:not(.section-heading-large-on-dark) .section-heading-text {
+    color: var(--text-soft);
+  }
+
+  .section-heading:not(.section-heading-large-on-dark) .section-heading-title {
+    color: var(--pine-ink);
 
     @media (--phone-screen) {
       font-size: clamp(var(--font-size-20), 6.6vw, var(--font-size-28));
@@ -199,63 +190,8 @@ const toneClasses = {
     }
   }
 
-  .section-heading-on-dark .section-heading-eyebrow {
-    color: color-mix(in oklab, var(--gold) 42%, var(--snow));
-  }
-
-  .section-heading-on-dark .section-heading-text {
-    color: color-mix(in oklab, var(--snow) 80%, transparent);
-    max-width: 28rem;
-  }
-
-  .section-heading-on-dark .section-heading-title {
-    color: var(--snow);
-  }
-
-  .section-heading-text {
-    font-size: var(--font-size-16);
-    line-height: var(--line-height-loose);
-    text-wrap: balance;
-  }
-
-  .section-heading-title {
-    font-family: var(--font-festive);
-    font-weight: 600;
-    letter-spacing: var(--letter-spacing-tight);
-    text-wrap: balance;
-  }
-
-  .section-heading-top {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .section-heading-wide .section-heading-text {
-    @media (--desktop-screen) {
-      max-width: none;
-    }
-  }
-
-  .section-heading:not(.section-heading-extra-large) .section-heading-top {
+  .section-heading:not(.section-heading-large-on-dark) .section-heading-top {
     gap: var(--space-8);
-  }
-
-  .section-heading:not(.section-heading-on-dark) .section-heading-eyebrow {
-    background-color: var(--section-label-background);
-    border-radius: var(--radius-pill);
-    color: var(--cocoa);
-    padding: var(--space-4) var(--space-12);
-    position: relative;
-    width: fit-content;
-    z-index: var(--layer-raised);
-  }
-
-  .section-heading:not(.section-heading-on-dark) .section-heading-text {
-    color: var(--text-soft);
-  }
-
-  .section-heading:not(.section-heading-on-dark) .section-heading-title {
-    color: var(--pine-ink);
   }
 
   .section-heading[data-visible] .section-heading-character {

@@ -8,45 +8,39 @@ import PaletteIcon from '#components/icons/PaletteIcon.astro';
 import { copy, includedPages } from '#source/copy';
 import { gameDrawings } from '#source/game-drawings';
 import { IconSize } from '#source/props/icons';
-import type { IncludedItem } from '#source/props/included-tag';
-import { IncludedTag } from '#source/props/included-tag';
 
 const includedItems = [
   {
     icon: BookOpenIcon,
     label: includedPages(gameDrawings.length),
     purpose: copy.text.includedPagesPurpose,
-    tag: IncludedTag.INCLUDED,
+    tag: null,
   },
   {
     icon: CalendarIcon,
     label: copy.text.includedAdvent,
     purpose: copy.text.includedAdventPurpose,
-    tag: IncludedTag.INCLUDED,
+    tag: null,
   },
   {
     icon: AwardIcon,
     label: copy.text.includedCertificate,
     purpose: copy.text.includedCertificatePurpose,
-    tag: IncludedTag.INCLUDED,
+    tag: null,
   },
   {
     icon: PaletteIcon,
     label: copy.text.includedColorIdeas,
     purpose: copy.text.includedColorIdeasPurpose,
-    tag: IncludedTag.INCLUDED,
+    tag: null,
   },
   {
     icon: PaintBucketIcon,
     label: copy.text.includedGame,
     purpose: copy.text.includedGamePurpose,
-    tag: IncludedTag.BONUS,
+    tag: copy.text.includedBonusTag,
   },
-] as const satisfies ReadonlyArray<IncludedItem>;
-const tagLabels = {
-  [IncludedTag.BONUS]: copy.text.includedBonusTag,
-  [IncludedTag.INCLUDED]: null,
-} as const satisfies Readonly<Record<IncludedTag, string | null>>;
+] as const;
 ---
 <div class="offer-included">
   <h3 class="offer-included-title">{copy.text.includedTitle}</h3>
@@ -58,9 +52,7 @@ const tagLabels = {
           <span class="offer-included-label">{item.label}</span>
           <span class="offer-included-purpose">{item.purpose}</span>
         </span>
-        {tagLabels[item.tag] != null && (
-          <span class="offer-included-tag">{tagLabels[item.tag]}</span>
-        )}
+        {item.tag != null && <span class="offer-included-tag">{item.tag}</span>}
       </li>
     ))}
   </ul>
@@ -71,16 +63,12 @@ const tagLabels = {
     flex-direction: column;
     flex-grow: 1;
 
-    @media (--below-desktop-screen) {
+    @media (--below-desktop-screen), (--tall-screen) {
       gap: var(--space-12);
     }
 
     @media (--desktop-screen) and (--short-screen) {
       gap: var(--space-8);
-    }
-
-    @media (--desktop-screen) and (--tall-screen) {
-      gap: var(--space-12);
     }
   }
 
@@ -119,7 +107,6 @@ const tagLabels = {
 
   .offer-included-purpose {
     color: var(--text-soft);
-    font-size: var(--font-size-15);
 
     @media (--desktop-screen) and (--very-short-screen) {
       display: none;

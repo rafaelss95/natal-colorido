@@ -36,22 +36,12 @@ function showTooltip(target: HTMLElement): void {
     tooltipBox.width,
     tooltipBox.height,
   );
-  tooltip.dataset.backdrop = isOverLightBackdrop(placedBox, target) ? 'light' : 'dark';
+  tooltip.dataset.tooltipBackdrop = isOverLightBackdrop(placedBox, target) ? 'light' : 'dark';
   tooltip.dataset.shown = '';
 }
 
-function tooltipTarget(event: Event): HTMLElement | null {
-  const target = closestTo(event, TARGET_SELECTOR);
-  if (target == null) {
-    return null;
-  }
-  return getComputedStyle(target).getPropertyValue('--tooltip-shown').trim() === '1'
-    ? target
-    : null;
-}
-
 palette.addEventListener('click', (event) => {
-  const target = tooltipTarget(event);
+  const target = closestTo(event, TARGET_SELECTOR);
   if (tooltip.dataset.shown == null || target == null) {
     return;
   }
@@ -61,7 +51,7 @@ palette.addEventListener('pointerover', (event) => {
   if (event.pointerType !== 'mouse') {
     return;
   }
-  const target = tooltipTarget(event);
+  const target = closestTo(event, TARGET_SELECTOR);
   if (target == null) {
     hideTooltip();
     return;

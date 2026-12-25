@@ -17,7 +17,7 @@ const { alt, image } = Astro.props;
     />
     <Image
       alt={alt}
-      class="device-frame-image"
+      class="art device-frame-image"
       loading="lazy"
       sizes={deviceFrameSizing.sizes}
       src={image}
@@ -38,8 +38,5 @@ const { alt, image } = Astro.props;
 
   .device-frame-image {
     border-radius: calc(var(--radius-20) - var(--space-6));
-    display: block;
-    height: auto;
-    width: 100%;
   }
 </style>

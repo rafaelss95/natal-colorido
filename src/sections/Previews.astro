@@ -101,7 +101,6 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
             </div>
             <BuyButton
               element={BuyButtonElement.FACE}
-              hasPrice
               shape={BuyButtonShape.FLUSH}
               variant={BuyButtonVariant.COMPACT}
               width={ButtonWidth.FULL}
@@ -174,12 +173,10 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
       0 0 0 0.0625rem var(--line), 0 0.75rem 1.5rem -1rem rgb(46 34 28 / 35%);
     background-color: var(--pine);
     border-radius: var(--buy-flush-radius);
-    color: inherit;
     display: flex;
     flex-direction: column;
     height: 100%;
     text-align: center;
-    text-decoration: none;
   }
 
   .previews-sample-more-body {
@@ -215,21 +212,15 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
   .previews-sample-more-detail {
     color: color-mix(in oklab, var(--snow) 75%, transparent);
     font-size: var(--font-size-15);
-    line-height: var(--line-height-normal);
 
     @media (--below-laptop-screen) {
       display: none;
-    }
-
-    @media (--laptop-screen) {
-      display: block;
     }
   }
 
   .previews-sample-more-text {
     color: color-mix(in oklab, var(--snow) 85%, transparent);
     font-size: var(--font-size-15);
-    line-height: var(--line-height-normal);
   }
 
   .previews-sample-note {
@@ -243,6 +234,5 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
     align-items: center;
     display: flex;
     flex-direction: column;
-    gap: var(--space-10);
   }
 </style>

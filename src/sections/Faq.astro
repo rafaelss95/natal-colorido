@@ -1,7 +1,7 @@
 ---
 import EmailLink from '#components/EmailLink.astro';
 import FaqItem from '#components/FaqItem.astro';
-import PhaseContent from '#components/PhaseContent.astro';
+import OfferOnly from '#components/OfferOnly.astro';
 import SectionEdge from '#components/SectionEdge.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import { StoryCharacter } from '#source/story-character';
@@ -14,7 +14,7 @@ import {
   faqPrintAnswer,
 } from '#source/copy';
 import { ebook } from '#source/ebook';
-import { OFFER_LAST_DAY_NUMBER, offerPhases } from '#source/offer-calendar';
+import { OFFER_LAST_DAY_NUMBER } from '#source/offer-calendar';
 import { OFFER_PRICE_TEXT, REGULAR_PRICE_TEXT } from '#source/price-texts';
 import { ageRangesInYears } from '#source/age-ranges';
 import { gameDrawings } from '#source/game-drawings';
@@ -43,10 +43,10 @@ const contentsAnswer = faqContentsAnswer(gameDrawings.length);
         {copy.text.faqFormatAnswer}
       </FaqItem>
       <FaqItem question={copy.text.faqPriceQuestion}>
-        <PhaseContent phases={offerPhases}>
+        <OfferOnly>
           <span class="faq-nowrap">{OFFER_PRICE_TEXT}</span>{' '}
           {faqPriceUntil(OFFER_LAST_DAY_NUMBER)}{' '}
-        </PhaseContent>
+        </OfferOnly>
         <span class="faq-nowrap">{REGULAR_PRICE_TEXT}</span>
         {copy.text.faqPayment}
       </FaqItem>

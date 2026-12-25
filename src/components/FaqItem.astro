@@ -123,7 +123,6 @@ const answerId = `faq-${slug(question)}-answer`;
   }
 
   .faq-item-clip {
-    min-height: 0;
     overflow: hidden;
   }
 
@@ -151,7 +150,6 @@ const answerId = `faq-${slug(question)}-answer`;
     border-radius: inherit;
     display: flex;
     font-size: var(--font-size-16);
-    font-weight: 600;
     gap: var(--space-16);
     justify-content: space-between;
     padding: var(--space-16) var(--space-20);
@@ -163,7 +161,7 @@ const answerId = `faq-${slug(question)}-answer`;
     border-radius: var(--radius-16) var(--radius-16) 0 0;
   }
 
-  .faq-item:last-child .faq-item-heading {
+  .faq-item:last-child:not([data-open]) .faq-item-heading {
     border-radius: 0 0 var(--radius-16) var(--radius-16);
   }
 
@@ -202,7 +200,6 @@ const answerId = `faq-${slug(question)}-answer`;
   }
 
   .faq-item[data-open] .faq-item-clip {
-    opacity: 1;
     transition: opacity var(--duration-400) var(--ease-standard)
       var(--duration-150);
   }
