@@ -257,7 +257,7 @@ function seedRandomNumbers(seed: number): void {
   const modulus = 2_147_483_647;
   const multiplier = 48_271;
   let state = seed;
-  Math.random = () => {
+  Math.random = (): number => {
     state = (state * multiplier) % modulus;
     return state / modulus;
   };
