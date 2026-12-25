@@ -72,7 +72,7 @@ test('on a phone on its side the whole title of a zoomed page fits beside the cl
   const title = dialog.getByRole('heading', { name: LONGEST_TITLE });
   await expect(title).toBeVisible();
   expect(await title.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
-  const closeButton = dialog.getByRole('button', { name: copy.text.zoomCloseLabel });
+  const closeButton = dialog.getByRole('button', { name: copy.text.closeLabel });
   const { height: closeButtonHeight } = await requiredBox(closeButton, 'close button');
   const { height: titleHeight } = await requiredBox(title, 'title');
   expect(titleHeight).toBeLessThanOrEqual(closeButtonHeight);
