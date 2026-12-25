@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { gotoAndSettle } from '#tests/browser/network-steps';
 
-const VIDEO_PATH = '/videos/game-preview.mp4';
+const VIDEO_PATH = '/videos/game-preview-h264.mp4';
 
 test('the game video loads only once the visitor reaches it', async ({ page }) => {
   const videoRequests = watchRequests(page);

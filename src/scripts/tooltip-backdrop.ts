@@ -60,8 +60,11 @@ function markBackdrop(event: Event): void {
   if (owner == null) {
     return;
   }
-  const box = owner.getBoundingClientRect();
   const tooltip = getComputedStyle(owner, '::after');
+  if (tooltip.display === 'none') {
+    return;
+  }
+  const box = owner.getBoundingClientRect();
   const width = pixelNumber(tooltip.width);
   const height = pixelNumber(tooltip.height);
   const left = owner.classList.contains('tooltip-end')

@@ -55,7 +55,7 @@ The last page of the book and of the numbered book has the same invite, and the 
 
 `pnpm run make:video` serves `dist` and films Mel, o ursinho in fullscreen at 600 by 800 pixels. It paints every numbered part on a stepped clock and scales the frames to 720 by 960. It writes these files.
 
-- `public/videos/game-preview.mp4`, the video
+- `public/videos/game-preview-h264.mp4`, the video. The slow encoder settings make it a quarter lighter at the same look, and only its first frame is a whole picture, since the page never seeks inside it
 - `src/assets/videos/game-preview-painted.jpg`, the finished drawing that the hero shows beside the cover. It comes from a second page 480 pixels wide, where the drawing fills the screen and every color fits, on a white background
 - `src/assets/videos/game-preview-poster.jpg`, the poster of the video
 
@@ -105,7 +105,7 @@ The site ships smaller copies from `book/out`.
 - `src/assets/pages` holds the pages that the cover drawn on the hero shows, at 400 pixels wide and without a mark
 - `src/assets/samples` holds the pages with an AMOSTRA mark across them: the sample drawings at 640 by 800 pixels for the samples grid and its zoom, and the pages of the offer gallery at 768 by 1024 pixels. The cover in the gallery has no mark
 - `book/delivered/pinte-por-numero.pdf` holds the numbered bonus book, which `src/pages/jogo/[key]/pinte-por-numero.pdf.ts` publishes under the game address. The book prints that address and a QR code, and no page of the site links to it, so an open game does not give the book away
-- `src/assets/game` holds a folder for each game drawing, named after it, with `data.ts` for its palette, regions, and labels, `ink.webp` for the line art at 1080 by 1350 pixels, `map.png` for the region map as an exact color PNG, and `thumb.webp` for a 400 by 500 thumbnail
+- `src/assets/game` holds a folder for each game drawing, named after it, with `data.ts` for its palette, regions, and labels, `lines.webp` for the line art at 1080 by 1350 pixels, `map.webp` for the region map, and `thumbnail.webp` for the list, at 400 by 500 pixels. All three are lossless WebP. The line art keeps only a few levels of transparency and the thumbnail a few grays, which look the same as all of them and take a third less
 
 The region map paints each region with its own color so a tap can find the region under it. The game never shows it.
 

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
+import { HOUSE_PATH } from '#tests/browser/game-steps';
 
 test.use({ reducedMotion: 'reduce' });
 
@@ -16,6 +17,17 @@ test('the page loads without console errors', async ({ page }) => {
   const question = page.getByRole('button', { name: copy.text.faqPriceQuestion });
   await question.scrollIntoViewIfNeeded();
   await expect(question).toBeInViewport();
+  expect(errors).toEqual([]);
+});
+
+test('a button that hides its tooltip raises no errors', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(HOUSE_PATH);
+  const back = page.getByRole('button', { name: copy.text.gameBackLabel });
+  await back.focus();
+  await back.click();
+  await expect(back).toBeHidden();
   expect(errors).toEqual([]);
 });
 

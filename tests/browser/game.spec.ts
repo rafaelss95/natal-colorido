@@ -118,7 +118,11 @@ test('a started drawing is saved and moves to the front', async ({ page }) => {
   await expect(village).toHaveAttribute('data-state', 'going');
   await expect(village.getByText(copy.text.gameBadgeContinue)).toBeVisible();
   await expect(village).toHaveCSS('order', '0');
-  await expect(village.locator('img')).toHaveAttribute('src', /^data:image\/jpeg/u);
+  const shownPicture = (): Promise<string> =>
+    village
+      .locator('img')
+      .evaluate(({ complete, currentSrc }: HTMLImageElement) => (complete ? currentSrc : ''));
+  await expect.poll(shownPicture).toMatch(/^data:image\/jpeg/u);
 });
 
 test('a drawing painted in free mode reopens in free mode and its card shows that progress', async ({
