@@ -105,10 +105,15 @@ export const bookPages = [
   ]),
   scene('bonus-advent', () => drawBonusAdvent()),
   scene('snowman', (sprites) => drawSnowman(sprites), [SpriteName.ALGODAO]),
-  { name: 'nativity', render: (): PageText => drawEnrichedNativity(readOriginal('nativity')), sprites: [] },
+  {
+    name: 'nativity',
+    render: (): PageText => drawEnrichedNativity(readOriginal('nativity')),
+    sprites: [],
+  },
   {
     name: 'sleigh',
-    render: (sprites: SpriteSource): PageText => drawEnrichedSleigh(sprites, readOriginal('sleigh')),
+    render: (sprites: SpriteSource): PageText =>
+      drawEnrichedSleigh(sprites, readOriginal('sleigh')),
     sprites: [SpriteName.ALGODAO, SpriteName.RUBI_LEAPING],
   },
 ] as const;
