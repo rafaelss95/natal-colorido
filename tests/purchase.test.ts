@@ -23,8 +23,8 @@ const entries = new Map<string, string>();
 const environment = {
   ADS_KEY: 'fixture',
   CLICKS: {
-    get: (key: string) => Promise.resolve(entries.get(key) ?? null),
-    put: (key: string, value: string) => {
+    get: (key: string): Promise<string | null> => Promise.resolve(entries.get(key) ?? null),
+    put: (key: string, value: string): Promise<void> => {
       entries.set(key, value);
       return Promise.resolve();
     },
