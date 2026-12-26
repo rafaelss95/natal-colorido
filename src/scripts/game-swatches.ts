@@ -1,3 +1,4 @@
+import { numberFrom } from '@rafaelss95/toolkit/parsed-number';
 import { requiredElement } from '#scripts/elements';
 import { templateElement } from '#scripts/game-effects';
 import { paintingState } from '#scripts/game-painting-state';
@@ -35,7 +36,7 @@ export function renderSwatches(): void {
   for (const button of freeSwatchButtons) {
     button.setAttribute(
       'aria-pressed',
-      String(Number(button.dataset.free) === paintingState.freeIndex),
+      String(numberFrom(button.dataset.free) === paintingState.freeIndex),
     );
   }
   if (drawing == null) {
@@ -69,7 +70,7 @@ for (const button of freeSwatchButtons) {
     button.style.setProperty('--swatch-color', `var(--paint-${button.dataset.paint})`);
   }
   button.addEventListener('click', () => {
-    paintingState.freeIndex = Number(button.dataset.free);
+    paintingState.freeIndex = numberFrom(button.dataset.free);
     renderSwatches();
   });
 }

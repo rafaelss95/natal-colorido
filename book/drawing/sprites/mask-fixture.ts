@@ -1,3 +1,4 @@
+import { numberFrom } from '@rafaelss95/toolkit/parsed-number';
 import type { PixelPoint } from '#drawing/sprites/contours';
 import type { Mask } from '#drawing/sprites/mask';
 
@@ -20,8 +21,8 @@ export function maskRows(mask: Mask): ReadonlyArray<string> {
 
 export function pointsFromText(text: string): ReadonlyArray<PixelPoint> {
   return text.split(' ').map((pair) => {
-    const [column = '', row = ''] = pair.split(',');
-    return { column: Number(column), row: Number(row) };
+    const [column, row] = pair.split(',');
+    return { column: numberFrom(column), row: numberFrom(row) };
   });
 }
 

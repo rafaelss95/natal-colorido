@@ -1,3 +1,4 @@
+import { numberOrNull } from '@rafaelss95/toolkit/parsed-number';
 import { MissingElementError } from '#source/errors/missing-element-error';
 
 const PIXEL_UNIT_PATTERN = /px$/u;
@@ -24,7 +25,7 @@ export function isMotionReduced(): boolean {
 }
 
 export function pixelNumber(text: string): number {
-  return Number(text.replace(PIXEL_UNIT_PATTERN, ''));
+  return numberOrNull(text.replace(PIXEL_UNIT_PATTERN, '')) ?? 0;
 }
 
 export function pixels(value: number): string {

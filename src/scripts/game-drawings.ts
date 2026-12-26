@@ -1,3 +1,4 @@
+import { numberFrom } from '@rafaelss95/toolkit/parsed-number';
 import type { DrawingLevel } from '#source/game-drawings';
 import type { DrawingProgress } from '#source/paint-progress';
 import { closestTo, isHidden, isMotionReduced, requiredElement } from '#scripts/elements';
@@ -107,7 +108,7 @@ function revealEntries(entries: ReadonlyArray<IntersectionObserverEntry>): void 
     revealObserver.unobserve(entry.target);
     arriving.push(entry.target);
   }
-  arriving.sort((one, other) => Number(one.style.order) - Number(other.style.order));
+  arriving.sort((one, other) => numberFrom(one.style.order) - numberFrom(other.style.order));
   for (const [index, item] of arriving.entries()) {
     item.style.setProperty('--entry-index', String(index));
     delete item.dataset.waiting;

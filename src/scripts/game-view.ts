@@ -1,3 +1,4 @@
+import { numberFrom } from '@rafaelss95/toolkit/parsed-number';
 import { closestTo, isMotionReduced, pixels, requiredElement } from '#scripts/elements';
 import { copy } from '#source/copy';
 
@@ -129,7 +130,7 @@ function sizeSwatches(railHeight: number): void {
 
 function layoutRatio(name: string, fallback: number): number {
   const text = getComputedStyle(stage).getPropertyValue(name).trim();
-  return text.length === 0 ? fallback : Number(text);
+  return text.length === 0 ? fallback : numberFrom(text);
 }
 
 function glideSheet(): void {

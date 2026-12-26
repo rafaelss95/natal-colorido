@@ -1,3 +1,4 @@
+import { numberFrom } from '@rafaelss95/toolkit/parsed-number';
 import type { ActiveDrawing } from '#scripts/game-painting-state';
 import type { SheetPoint } from '#scripts/game-regions';
 import { loadGameData } from '#assets/game-data';
@@ -329,7 +330,7 @@ numberSwatches.addEventListener('click', (event) => {
   if (swatch == null) {
     return;
   }
-  paintingState.selectedNumber = Number(swatch.dataset.number);
+  paintingState.selectedNumber = numberFrom(swatch.dataset.number);
   for (const other of numberSwatches.querySelectorAll('[data-part="game-swatch"]')) {
     other.setAttribute('aria-pressed', String(other === swatch));
   }

@@ -1,3 +1,4 @@
+import { numberFrom } from '@rafaelss95/toolkit/parsed-number';
 import { isMotionReduced, requiredElement } from '#scripts/elements';
 
 const scroller = requiredElement('[data-part="scroll-root"]', HTMLElement);
@@ -10,7 +11,7 @@ class LoopPlayer {
   constructor(video: HTMLVideoElement, toggle: HTMLButtonElement) {
     this.#toggle = toggle;
     this.#video = video;
-    const playbackRatio = Number(video.dataset.playbackRatio ?? 1);
+    const playbackRatio = numberFrom(video.dataset.playbackRatio);
     this.#video.defaultPlaybackRate = playbackRatio;
     this.#video.playbackRate = playbackRatio;
   }

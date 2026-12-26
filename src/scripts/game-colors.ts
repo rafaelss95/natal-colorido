@@ -1,10 +1,10 @@
+import { hexadecimalFrom, numberFrom } from '@rafaelss95/toolkit/parsed-number';
 import type { RgbColor } from '#scripts/game-canvas';
 import type { ActiveDrawing } from '#scripts/game-painting-state';
 import { whiteColor } from '#scripts/game-canvas';
 import { freeSwatchButtons } from '#scripts/game-swatches';
 import { ERASER_INDEX } from '#source/paint-progress';
 
-const HEXADECIMAL_BASE_NUMBER = 16;
 const HEX_COLOR_PATTERN = /^#(?<red>[\da-f]{2})(?<green>[\da-f]{2})(?<blue>[\da-f]{2})$/iu;
 const colorContext = document.createElement('canvas').getContext('2d');
 
@@ -15,11 +15,7 @@ function colorFromText(text: string): RgbColor {
   colorContext.fillStyle = text.trim();
   const [, red = '0', green = '0', blue = '0'] =
     HEX_COLOR_PATTERN.exec(colorContext.fillStyle) ?? [];
-  return [
-    Number.parseInt(red, HEXADECIMAL_BASE_NUMBER),
-    Number.parseInt(green, HEXADECIMAL_BASE_NUMBER),
-    Number.parseInt(blue, HEXADECIMAL_BASE_NUMBER),
-  ];
+  return [hexadecimalFrom(red), hexadecimalFrom(green), hexadecimalFrom(blue)];
 }
 
 export function colorText(color: RgbColor): string {
@@ -27,7 +23,7 @@ export function colorText(color: RgbColor): string {
 }
 
 export function freeColor(index: number): RgbColor {
-  const swatch = freeSwatchButtons.find((button) => Number(button.dataset.free) === index);
+  const swatch = freeSwatchButtons.find((button) => numberFrom(button.dataset.free) === index);
   if (swatch == null || index === ERASER_INDEX) {
     return whiteColor;
   }

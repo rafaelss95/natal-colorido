@@ -1,3 +1,5 @@
+import { numberFrom } from '@rafaelss95/toolkit/parsed-number';
+
 const BRASILIA_TIME_ZONE = 'America/Sao_Paulo';
 const CHRISTMAS_DAY_NUMBER = 25;
 export const DECEMBER_MONTH_NUMBER = 12;
@@ -49,17 +51,16 @@ export function christmasClock(now: Date): ChristmasClock {
 }
 
 function brasiliaDate(date: Date): BrasiliaDate {
-  const values = new Map<string, number>();
-  for (const { type, value } of brasiliaFormat.formatToParts(date)) {
-    values.set(type, Number(value));
-  }
+  const parts = new Map<string, string>(
+    brasiliaFormat.formatToParts(date).map(({ type, value }) => [type, value]),
+  );
   return {
-    dayNumber: values.get('day') ?? 1,
-    hourNumber: values.get('hour') ?? 0,
-    minuteNumber: values.get('minute') ?? 0,
-    monthNumber: values.get('month') ?? 1,
-    secondNumber: values.get('second') ?? 0,
-    yearNumber: values.get('year') ?? date.getUTCFullYear(),
+    dayNumber: numberFrom(parts.get('day')),
+    hourNumber: numberFrom(parts.get('hour')),
+    minuteNumber: numberFrom(parts.get('minute')),
+    monthNumber: numberFrom(parts.get('month')),
+    secondNumber: numberFrom(parts.get('second')),
+    yearNumber: numberFrom(parts.get('year')),
   };
 }
 
