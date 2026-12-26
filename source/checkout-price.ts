@@ -1,3 +1,4 @@
+import { numberOrNull } from '@rafaelss95/toolkit/parsed-number';
 import { CHECKOUT_URL } from '#source/checkout-link';
 import { pricePhaseOn } from '#source/offer-calendar';
 import { formattedPrice } from '#source/price-texts';
@@ -9,7 +10,7 @@ const SUCCESS_STATUS_NUMBER = 200;
 function checkoutPriceInCents(html: string): number | null {
   const code = CODE_PATTERN.exec(CHECKOUT_URL)?.groups?.code ?? '';
   const [, cents] = new RegExp(`"${code}","[^"]*",(\\d+),`, 'u').exec(html) ?? [];
-  return cents == null ? null : Number(cents);
+  return numberOrNull(cents);
 }
 
 export function checkoutProblems(answer: CheckoutAnswer, now: Date): ReadonlyArray<string> {

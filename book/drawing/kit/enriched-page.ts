@@ -1,3 +1,4 @@
+import { numberFrom } from '@rafaelss95/toolkit/parsed-number';
 import type { PageText } from '#drawing/kit/save-drawing';
 import { pageBackground } from '#drawing/kit/color';
 import { Drawing } from '#drawing/kit/drawing';
@@ -71,8 +72,8 @@ function nestedOriginal(text: string): string {
   const [viewWidth = 1, viewHeight = 1] = viewBox
     .trim()
     .split(SPACE_PATTERN)
-    .map(Number)
-    .slice(VIEW_BOX_DIMENSIONS_START);
+    .slice(VIEW_BOX_DIMENSIONS_START)
+    .map((side) => numberFrom(side));
   const start = text.indexOf('>', text.indexOf('<svg')) + 1;
   let inner = text.slice(start, text.lastIndexOf('</svg>'));
   for (const pattern of originalBackgrounds) {

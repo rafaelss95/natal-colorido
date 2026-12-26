@@ -1,11 +1,12 @@
 ---
+import { instantFrom } from '@rafaelss95/toolkit/parsed-date';
 import BackLink from '#components/BackLink.astro';
 import EmailLink from '#components/EmailLink.astro';
 import { copy, privacyLinksText, privacyUpdated } from '#source/copy';
 import { ebook } from '#source/ebook';
 import { CLICK_RETENTION_IN_DAYS } from '#source/purchase';
 
-const policyUpdateDate = new Date('2026-12-18T12:00:00-03:00');
+const policyUpdateDate = instantFrom('2026-12-18T12:00:00-03:00');
 const topics = [
   { text: copy.text.privacyVisitsText, title: copy.text.privacyVisitsTitle },
   { text: copy.text.privacySessionText, title: copy.text.privacySessionTitle },

@@ -1,6 +1,6 @@
+import { hexadecimalFrom } from '@rafaelss95/toolkit/parsed-number';
 import { parse } from 'postcss';
 
-const HEXADECIMAL_RADIX = 16;
 const RANGE_PATTERN = /U\+(?<first>[\dA-F]+)(?:-(?<last>[\dA-F]+))?/gu;
 
 export function fontCharacters(styles: string, fileName: string): ReadonlySet<string> {
@@ -14,16 +14,12 @@ export function fontCharacters(styles: string, fileName: string): ReadonlySet<st
       return;
     }
     for (const { groups } of (descriptors.get('unicode-range') ?? '').matchAll(RANGE_PATTERN)) {
-      const first = codePoint(groups?.first);
-      const last = codePoint(groups?.last ?? groups?.first);
+      const first = hexadecimalFrom(groups?.first);
+      const last = hexadecimalFrom(groups?.last ?? groups?.first);
       for (let point = first; point <= last; point += 1) {
         characters.add(String.fromCodePoint(point));
       }
     }
   });
   return characters;
-}
-
-function codePoint(hexadecimal = '0'): number {
-  return Number.parseInt(hexadecimal, HEXADECIMAL_RADIX);
 }

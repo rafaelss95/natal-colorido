@@ -1,3 +1,5 @@
+import { numberFrom } from '@rafaelss95/toolkit/parsed-number';
+
 const BINARY_BASE = 2;
 const DECIMAL_BASE = 10;
 
@@ -15,7 +17,7 @@ export function formatFixed(value: number, digitCount: number): string {
 }
 
 export function roundToDigits(value: number, digitCount: number): number {
-  return Number(formatFixed(value, digitCount));
+  return numberFrom(formatFixed(value, digitCount));
 }
 
 function isHalfway(value: number, digitCount: number): boolean {

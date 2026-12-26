@@ -1,3 +1,4 @@
+import { numberFrom } from '@rafaelss95/toolkit/parsed-number';
 import type { ActiveDrawing } from '#scripts/game-painting-state';
 import { requiredElement } from '#scripts/elements';
 import { paintingState } from '#scripts/game-painting-state';
@@ -12,11 +13,11 @@ export function markLabelPainted(region: number): void {
 
 export function markLabels(drawing: ActiveDrawing): void {
   for (const label of labels.querySelectorAll<SVGTextElement>('text')) {
-    const region = Number(label.dataset.region);
+    const region = numberFrom(label.dataset.region);
     label.toggleAttribute('data-painted', drawing.numberColors.has(region));
     label.toggleAttribute(
       'data-current',
-      Number(label.dataset.number) === paintingState.selectedNumber,
+      numberFrom(label.dataset.number) === paintingState.selectedNumber,
     );
   }
 }

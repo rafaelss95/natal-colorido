@@ -1,3 +1,4 @@
+import { numberOrNull } from '@rafaelss95/toolkit/parsed-number';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
@@ -48,7 +49,8 @@ function differingShare(ours: Uint8Array, theirs: Uint8Array): number {
 }
 
 function rasterize(svg: string): Promise<Uint8Array> {
-  const width = Number(ROOT_WIDTH_PATTERN.exec(svg)?.groups?.width ?? COMPARE_WIDTH_IN_PIXELS);
+  const width =
+    numberOrNull(ROOT_WIDTH_PATTERN.exec(svg)?.groups?.width) ?? COMPARE_WIDTH_IN_PIXELS;
   const density = (SCREEN_DENSITY * COMPARE_WIDTH_IN_PIXELS) / width;
   return sharp(Buffer.from(svg), { density, limitInputPixels: false })
     .resize(COMPARE_WIDTH_IN_PIXELS, COMPARE_HEIGHT_IN_PIXELS, { fit: 'fill' })

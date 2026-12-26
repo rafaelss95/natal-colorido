@@ -1,3 +1,4 @@
+import { hexadecimalFrom } from '@rafaelss95/toolkit/parsed-number';
 import { roundToDigits } from '#drawing/kit/number-format';
 import { HexColorError } from '#source/errors/hex-color-error';
 
@@ -18,11 +19,7 @@ export function parseHexColor(text: string): RgbColor {
     throw new HexColorError(text);
   }
   const { blue = '', green = '', red = '' } = groups;
-  return {
-    blue: Number.parseInt(blue, HEX_RADIX),
-    green: Number.parseInt(green, HEX_RADIX),
-    red: Number.parseInt(red, HEX_RADIX),
-  };
+  return { blue: hexadecimalFrom(blue), green: hexadecimalFrom(green), red: hexadecimalFrom(red) };
 }
 
 export type RgbColor = { blue: number; green: number; red: number };

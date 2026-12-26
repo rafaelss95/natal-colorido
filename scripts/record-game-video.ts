@@ -1,5 +1,6 @@
 import type { BrowserContext, Page } from '@playwright/test';
 import { chromium } from '@playwright/test';
+import { instantFrom } from '@rafaelss95/toolkit/parsed-date';
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -33,7 +34,7 @@ const PAINTED_WIDTH_IN_PIXELS = 720;
 const POSTER_QUALITY_SCALE = 4;
 const PREVIEW_PORT_NUMBER = 4331;
 const RANDOM_SEED = 2026;
-const RECORDING_START = new Date('2026-12-15T12:00:00-03:00');
+const RECORDING_START = instantFrom('2026-12-15T12:00:00-03:00');
 const TAP_INTERVAL_IN_MILLISECONDS = 120;
 const VIDEO_HEIGHT_IN_PIXELS = 960;
 const VIDEO_QUALITY_FACTOR = 27;
