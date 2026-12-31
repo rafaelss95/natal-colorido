@@ -15,6 +15,13 @@ const recolor = {
 const NESTED_ORIGINAL =
   '<svg x="0.00" y="0.00" width="720.00" height="900.00" viewBox="0 0 360 450"><path d="M0 0L5 5"/></svg>';
 
+function clipPathAttributes(text: string): ReadonlyArray<string | undefined> {
+  return Array.from(
+    text.matchAll(/<clipPath (?<attributes>[^>]*)>/gu),
+    ({ groups }) => groups?.attributes,
+  );
+}
+
 test('the two layers name their sprites apart so both can share one page', () => {
   const { behind, front } = enrichedLayers();
   expect(behind.nextSpriteIdentifier()).not.toBe(front.nextSpriteIdentifier());
@@ -28,7 +35,7 @@ test('a hidden area clips that part of the original out of both versions', () =>
       `<path clip-rule="evenodd" d="M0 0H720V900H0Z${HIDDEN_AREA}"/></clipPath>`,
     );
     expect(text).toContain(`<g clip-path="url(#hidden-area)">${NESTED_ORIGINAL}</g>`);
-    expect(text.match(/"hidden-area"/gu)).toHaveLength(1);
+    expect(clipPathAttributes(text)).toStrictEqual(['id="hidden-area"']);
   }
 });
 
@@ -50,7 +57,7 @@ test('a recolor paints over the colored original and draws its ink again on top'
   expect(page.color).toContain(
     `<path d="M0 0H12V12H0Z"/></clipPath></defs><path d="M0 0H10V10H0Z" fill="#ffffff"/><g clip-path="url(#recolor-ink)">${ink}</g>`,
   );
-  expect(page.color.match(/"recolor-ink"/gu)).toHaveLength(1);
+  expect(clipPathAttributes(page.color)).toStrictEqual(['id="recolor-ink"']);
   expect(page.line).not.toContain('recolor-ink');
   expect(page.line).toContain(NESTED_ORIGINAL);
 });
