@@ -22,11 +22,11 @@ export function letterToCrispimPages(assets: CrispimMailAssets): ReadonlyArray<K
     promptHtml(label, extraLineCount),
   );
   const intro = `<div class="letter-intro"><p class="letter-greeting">${crispimMailLetterGreetingHtml}</p>${namePrompt}<p class="prompt-first prompt-label">${crispimMailLetterAgeHtml}</p></div>`;
-  const art = `<div class="letter-art"><img alt="" src="${linePoseUrl(assets, LETTER_POSE)}"></div>`;
-  const drawingBox = `<div class="drawing-box"><p class="drawing-label">${crispimMailLetterDrawingHtml}</p></div>`;
+  const art = `<div class="letter-art"><img alt="" class="letter-image" src="${linePoseUrl(assets, LETTER_POSE)}"></div>`;
+  const drawingBox = `<div class="drawing-box" data-part="drawing-box"><p class="drawing-label">${crispimMailLetterDrawingHtml}</p></div>`;
   return [
     {
-      content: `<div class="letter"><div class="letter-top">${intro}${art}</div><div class="letter-prompts">${prompts.join('')}</div>${drawingBox}</div>`,
+      content: `<div class="letter" data-part="letter"><div class="letter-top">${intro}${art}</div><div class="letter-prompts">${prompts.join('')}</div>${drawingBox}</div>`,
       title: bookCopy.text.crispimMailLetterPageTitle,
     },
   ];

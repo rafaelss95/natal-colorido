@@ -46,7 +46,7 @@ export function giftCardHtml(assets: CrispimMailAssets): string {
   const bookCoverLeadHtml = escapeHtml(coverLead(gameDrawings.length));
   const heading = `<div class="card-heading"><p class="kit-kicker">${crispimMailGiftCardKickerHtml}</p><h1 class="card-title">${crispimMailGiftCardTitleHtml}</h1></div>`;
   const brand = `<div class="card-brand"><p class="kit-brand">${bookNameHtml}</p><p class="card-lead">${bookCoverLeadHtml}</p></div>`;
-  return `<div class="gift-card">${backdrop}<div class="card-content"><div class="card-top">${heading}${brand}</div><div class="card-bottom"><div class="card-cast">${poses.join('')}</div>${nameLinesHtml()}</div></div></div>`;
+  return `<div class="gift-card" data-part="gift-card">${backdrop}<div class="card-content"><div class="card-top">${heading}${brand}</div><div class="card-bottom"><div class="card-cast">${poses.join('')}</div>${nameLinesHtml()}</div></div></div>`;
 }
 
 export function giftCardPages(assets: CrispimMailAssets): ReadonlyArray<KitPage> {

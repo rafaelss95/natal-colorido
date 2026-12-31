@@ -22,6 +22,10 @@ const {
 } = Astro.props;
 const detailsContent = await Astro.slots.render('details');
 const hasDetails = detailsContent != null && detailsContent.trim().length > 0;
+const elementClasses = {
+  [PaperCardElement.BUTTON]: 'control',
+  [PaperCardElement.DIV]: null,
+} satisfies Record<PaperCardElement, string | null>;
 const sizeClasses = {
   [PaperCardSize.COMPACT]: 'paper-card-compact',
   [PaperCardSize.REGULAR]: null,
@@ -30,7 +34,12 @@ const surfaceClasses = {
   [PaperCardSurface.FULL_BLEED]: 'hover-lift',
   [PaperCardSurface.INSET]: 'paper-card-inset',
 } satisfies Record<PaperCardSurface, string>;
-const cardClasses = ['paper-card', sizeClasses[size], surfaceClasses[surface]];
+const cardClasses = [
+  elementClasses[element],
+  'paper-card',
+  sizeClasses[size],
+  surfaceClasses[surface],
+];
 const {
   block: DetailsTag,
   caption: CaptionTag,

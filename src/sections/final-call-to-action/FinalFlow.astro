@@ -11,7 +11,7 @@ const flowSteps = [
   { icon: PencilLineIcon, label: copy.text.finalFlowPaint },
 ];
 ---
-<ol aria-label={copy.text.finalFlowLabel} class="final-flow">
+<ol aria-label={copy.text.finalFlowLabel} class="final-flow plain-list">
   {flowSteps.map((step) => (
     <li class="final-flow-step hover-group">
       <TextWithIcon icon={step.icon}>{step.label}</TextWithIcon>

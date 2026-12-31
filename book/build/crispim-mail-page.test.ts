@@ -16,17 +16,15 @@ const PAGE_NUMBER = 3;
 
 test('puts the content above a footer with the brand, the title, and the page number', () => {
   const html = kitPageHtml({ content: '<div>tags</div>', title: 'Tags & cards' }, PAGE_NUMBER);
-  expect(html).toMatch(
-    /^<section class="sheet kit-page"><div class="kit-page-content"><div>tags<\/div><\/div>/u,
-  );
-  expect(html).toContain('<p class="page-title">Tags &amp; cards</p>');
-  expect(html).toContain(`<span class="page-number">${String(PAGE_NUMBER)}</span>`);
+  expect(html).toMatch(/^<section [^>]*data-part="kit-page"><div [^>]*><div>tags<\/div><\/div>/u);
+  expect(html).toContain('data-part="page-title">Tags &amp; cards</p>');
+  expect(html).toContain(`data-part="page-number">${String(PAGE_NUMBER)}</span>`);
   expect(html).toContain(escapeHtml(bookCopy.text.bookName));
 });
 
 test('leaves one blank line for who gets the gift and one for who gives it', () => {
   const html = nameLinesHtml();
-  expect(html.match(/class="name-blank"/gu)).toHaveLength(NAME_LINE_COUNT);
+  expect(html.match(/data-part="name-blank"/gu)).toHaveLength(NAME_LINE_COUNT);
   expect(html.indexOf(escapeHtml(bookCopy.text.crispimMailTo))).toBeLessThan(
     html.indexOf(escapeHtml(bookCopy.text.crispimMailFrom)),
   );
@@ -35,7 +33,7 @@ test('leaves one blank line for who gets the gift and one for who gives it', () 
 test('follows a prompt with a blank on its line and with extra lines to write on', () => {
   const html = promptHtml('Eu gosto de <pintar>', EXTRA_LINE_COUNT);
   expect(html).toBe(
-    `<div class="prompt"><p class="prompt-first"><span class="prompt-label">Eu gosto de &lt;pintar&gt;</span>${WRITING_BLANK_HTML}</p>${'<span class="writing-line"></span>'.repeat(EXTRA_LINE_COUNT)}</div>`,
+    `<div class="prompt" data-part="prompt"><p class="prompt-first"><span class="prompt-label">Eu gosto de &lt;pintar&gt;</span>${WRITING_BLANK_HTML}</p>${'<span class="writing-line"></span>'.repeat(EXTRA_LINE_COUNT)}</div>`,
   );
   expect(promptHtml('Nome', 0)).not.toContain('writing-line');
 });
@@ -44,9 +42,11 @@ test('signs as Crispim, the Santa Claus of the book', () => {
   const html = signatureHtml();
   expect(html).toContain(escapeHtml(bookCopy.text.bookCharacterCrispimName));
   expect(html).toContain(escapeHtml(bookCopy.text.bookCharacterCrispimRole));
-  expect(html).toContain('class="signature-swash"');
+  expect(html).toContain('data-part="signature-swash"');
 });
 
 test('wraps a piece in a dashed cut line', () => {
-  expect(cutFrameHtml('<div>card</div>')).toBe('<div class="cut-frame"><div>card</div></div>');
+  expect(cutFrameHtml('<div>card</div>')).toBe(
+    '<div class="cut-frame" data-part="cut-frame"><div>card</div></div>',
+  );
 });

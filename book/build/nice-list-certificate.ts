@@ -39,13 +39,13 @@ export function niceListCertificatePages(assets: CrispimMailAssets): ReadonlyArr
   const crispimMailCertificateReasonHtml = escapeHtml(bookCopy.text.crispimMailCertificateReason);
   const crispimMailCertificateDateHtml = escapeHtml(bookCopy.text.crispimMailCertificateDate);
   const heading = `<div class="certificate-heading"><p class="kit-kicker">${crispimMailCertificateKickerHtml}</p><h1 class="certificate-title">${crispimMailCertificateTitleHtml}</h1></div>`;
-  const body = `<div class="certificate-body"><p class="certificate-lead">${crispimMailCertificateLeadHtml}</p><span class="certificate-name"></span><p class="certificate-statement">${crispimMailCertificateStatementHtml}</p><p class="certificate-reason">${crispimMailCertificateReasonHtml}</p></div>`;
+  const body = `<div class="certificate-body"><p class="certificate-lead">${crispimMailCertificateLeadHtml}</p><span class="certificate-name" data-part="certificate-name"></span><p class="certificate-statement">${crispimMailCertificateStatementHtml}</p><p class="certificate-reason">${crispimMailCertificateReasonHtml}</p></div>`;
   const date = `<div class="certificate-date"><span class="certificate-date-line"></span><p class="certificate-label">${crispimMailCertificateDateHtml}</p></div>`;
   const bottom = `<div class="certificate-bottom">${date}${sealSvg()}${signatureHtml()}</div>`;
   return [
     {
       content: cutFrameHtml(
-        `<div class="certificate"><div class="certificate-paper">${heading}<div class="certificate-cast">${poses.join('')}</div>${body}${bottom}</div></div>`,
+        `<div class="certificate" data-part="certificate"><div class="certificate-paper">${heading}<div class="certificate-cast">${poses.join('')}</div>${body}${bottom}</div></div>`,
       ),
       title: bookCopy.text.crispimMailCertificatePageTitle,
     },
@@ -76,5 +76,5 @@ function sealSvg(): string {
     SEAL_STAR_INNER_RADIUS_IN_PIXELS,
   );
   const crispimMailCertificateSealHtml = escapeHtml(bookCopy.text.crispimMailCertificateSeal);
-  return `<svg class="certificate-seal" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path class="seal-edge" d="${sealOutlinePath()}"/><circle class="seal-ring" cx="100" cy="100" r="77"/><path class="seal-arc" d="M47 100 A53 53 0 0 1 153 100" id="seal-arc"/><text class="seal-text"><textPath href="#seal-arc" startOffset="50%" text-anchor="middle">${crispimMailCertificateSealHtml}</textPath></text><path class="star" d="${star}"/></svg>`;
+  return `<svg class="certificate-seal" data-part="certificate-seal" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path class="seal-edge" d="${sealOutlinePath()}"/><circle class="seal-ring" cx="100" cy="100" r="77"/><path class="seal-arc" d="M47 100 A53 53 0 0 1 153 100" id="seal-arc"/><text class="seal-text"><textPath href="#seal-arc" startOffset="50%" text-anchor="middle">${crispimMailCertificateSealHtml}</textPath></text><path class="star" d="${star}"/></svg>`;
 }

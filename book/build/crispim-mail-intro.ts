@@ -60,11 +60,13 @@ export function crispimMailIntroSheet(assets: CrispimMailAssets): string {
     bookCopy.text.crispimMailUseTitle,
     `${bulletListHtml(useItems)}${levelNotesHtml()}`,
   );
-  const poses = introPoses.map((name) => `<img alt="" src="${colorPoseUrl(assets, name)}">`);
+  const poses = introPoses.map(
+    (name) => `<img alt="" class="kit-pose" src="${colorPoseUrl(assets, name)}">`,
+  );
   const crispimMailNameHtml = escapeHtml(bookCopy.text.crispimMailName);
   const bookNameHtml = logoHtml(bookCopy.text.bookName);
   const crispimMailIntroHtml = escapeHtml(bookCopy.text.crispimMailIntro);
   const bookHelpHtml = copyHtml(bookHelp, strongHtml(ebook.supportEmail));
   const heading = `<div class="kit-heading"><div class="kit-title"><p class="kit-kicker">${crispimMailNameHtml}</p><h1 class="kit-brand">${bookNameHtml}</h1></div><div class="kit-cast">${poses.join('')}</div></div>`;
-  return `<section class="sheet text-sheet">${heading}<p class="intro">${crispimMailIntroHtml}</p><div class="how-grid">${cards.join('')}${useCard}</div><p class="help">${bookHelpHtml}</p></section>`;
+  return `<section class="sheet text-sheet" data-part="kit-intro">${heading}<p class="intro">${crispimMailIntroHtml}</p><div class="how-grid">${cards.join('')}${useCard}</div><p class="help">${bookHelpHtml}</p></section>`;
 }

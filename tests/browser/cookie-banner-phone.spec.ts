@@ -110,14 +110,8 @@ test('a tap on the top of the buy bar never opens the link of the cookie notice'
   await page.waitForFunction(() => document.fonts.status === 'loaded');
   const linkBox = await requiredBox(link, 'link in the cookie notice');
   const barBox = await requiredBox(bar, 'buy bar');
-  const isOnBuyBar = await page.evaluate(
-    ([left = 0, top = 0]) => {
-      const buyBar = document.querySelector('[data-part="mobile-bar"]');
-      return buyBar?.contains(document.elementFromPoint(left, top)) ?? false;
-    },
-    [linkBox.x + EDGE_DISTANCE_IN_PIXELS, barBox.y + EDGE_DISTANCE_IN_PIXELS],
-  );
-  expect(isOnBuyBar).toBe(true);
+  await page.mouse.move(linkBox.x + EDGE_DISTANCE_IN_PIXELS, barBox.y + EDGE_DISTANCE_IN_PIXELS);
+  await expect(bar.and(page.locator(':hover'))).toHaveCount(1);
 });
 
 test('the focus ring of the link stays inside the cookie notice', async ({ page }) => {
@@ -197,14 +191,10 @@ async function showTextScale(
   enlargement: TextEnlargement,
   scaleInPercent: number,
 ): Promise<void> {
-  await page.evaluate(
-    async ({ isLetters, percent, textRatio }) => {
+  const noticeParts = page.locator('[data-part="cookie-banner"], [data-part="cookie-banner"] *');
+  await noticeParts.evaluateAll(
+    async (elements, { isLetters, percent, textRatio }) => {
       await document.fonts.ready;
-      const elements = [
-        ...document.querySelectorAll<HTMLElement>(
-          '[data-part="cookie-banner"], [data-part="cookie-banner"] *',
-        ),
-      ];
       for (const element of elements) {
         element.style.fontSize = '';
       }

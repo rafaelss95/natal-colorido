@@ -29,7 +29,7 @@ const titleId = `${dialogId}-title`;
 <button
   aria-controls={dialogId}
   aria-label={zoomPageLabel(title)}
-  class="hover-press page-zoom"
+  class="control hover-press page-zoom"
   data-part="page-zoom"
   type="button"
 >
@@ -46,7 +46,7 @@ const titleId = `${dialogId}-title`;
 >
   <div class:list={['page-zoom-body', shapeClasses[shape]]}>
     <div class="page-zoom-header">
-      <h3 class="page-zoom-title" id={titleId}>
+      <h3 class="heading page-zoom-title" id={titleId}>
         {title}
       </h3>
       <CloseButton part="page-zoom-close" />

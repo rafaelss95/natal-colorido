@@ -43,7 +43,7 @@ export const GIFT_TAG_COUNT = tagPoses.length + friendDrawingIds.length;
 
 export function giftTagPages(assets: CrispimMailAssets): ReadonlyArray<KitPage> {
   const poseTags = tagPoses.map((name) =>
-    tagHtml(`<img alt="" src="${colorPoseUrl(assets, name)}">`),
+    tagHtml(`<img alt="" class="tag-image" src="${colorPoseUrl(assets, name)}">`),
   );
   const friendTags = friendDrawingIds.map((drawingId) =>
     tagHtml(castPortraitHtml(assets, drawingId)),
@@ -79,5 +79,5 @@ function tagHtml(art: string): string {
   const viewBox = `0 0 ${String(TAG_WIDTH_IN_PIXELS)} ${String(TAG_HEIGHT_IN_PIXELS)}`;
   const shape = `<svg class="fill-parent" viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg"><path class="tag-cut" d="${tagOutlinePath(TAG_CUT_OFFSET_IN_PIXELS)}"/><path class="tag-frame" d="${tagOutlinePath(TAG_FRAME_OFFSET_IN_PIXELS)}"/><circle class="tag-ring" cx="${center}" cy="${row}" r="${String(TAG_RING_RADIUS_IN_PIXELS)}"/><circle class="tag-hole" cx="${center}" cy="${row}" r="${String(TAG_HOLE_RADIUS_IN_PIXELS)}"/></svg>`;
   const crispimMailTagTitleHtml = escapeHtml(bookCopy.text.crispimMailTagTitle);
-  return `<div class="gift-tag">${shape}<div class="tag-content"><div class="tag-art">${art}</div><p class="tag-title">${crispimMailTagTitleHtml}</p>${nameLinesHtml()}</div></div>`;
+  return `<div class="gift-tag" data-part="gift-tag">${shape}<div class="tag-content"><div class="tag-art">${art}</div><p class="tag-title">${crispimMailTagTitleHtml}</p>${nameLinesHtml()}</div></div>`;
 }

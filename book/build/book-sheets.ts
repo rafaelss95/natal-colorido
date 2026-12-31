@@ -80,7 +80,7 @@ export function coverSheet(assets: BookAssets): string {
 }
 
 export function gameSheet(assets: BookAssets): string {
-  const steps = gameSteps.map((step) => `<li>${escapeHtml(step)}</li>`).join('');
+  const steps = gameSteps.map((step) => `<li class="game-step">${escapeHtml(step)}</li>`).join('');
   const cards = [
     {
       text: bookCopy.text.bookGameTabletText,
@@ -94,13 +94,13 @@ export function gameSheet(assets: BookAssets): string {
     },
   ].map(
     ({ text, title, url }) =>
-      `<a class="game-card" href="${escapeHtml(url)}">${qrCodeSvg(url)}<div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p></div></a>`,
+      `<a class="game-card" href="${escapeHtml(url)}">${qrCodeSvg(url)}<div><h3 class="game-card-title">${escapeHtml(title)}</h3><p class="game-card-text">${escapeHtml(text)}</p></div></a>`,
   );
   const bookGameTitleHtml = escapeHtml(bookCopy.text.bookGameTitle);
   const bookGameIntroHtml = escapeHtml(bookCopy.text.bookGameIntro);
   const bookGameNoteHtml = escapeHtml(bookCopy.text.bookGameNote);
   const bookGameHelpHtml = copyHtml(bookGameHelp, strongHtml(ebook.supportEmail));
-  return `<section class="sheet text-sheet"><h2 class="page-heading">${bookGameTitleHtml}</h2><div class="game-top"><img alt="" class="game-poster" src="${posterUrl(assets)}"><div class="game-steps"><p class="intro">${bookGameIntroHtml}</p><ol>${steps}</ol><p class="game-note">${bookGameNoteHtml}</p></div></div><div class="game-grid">${cards.join('')}</div><p class="help">${bookGameHelpHtml}</p></section>`;
+  return `<section class="sheet text-sheet"><h2 class="page-heading">${bookGameTitleHtml}</h2><div class="game-top"><img alt="" class="game-poster" src="${posterUrl(assets)}"><div class="game-steps"><p class="intro">${bookGameIntroHtml}</p><ol class="game-step-list">${steps}</ol><p class="game-note">${bookGameNoteHtml}</p></div></div><div class="game-grid">${cards.join('')}</div><p class="help">${bookGameHelpHtml}</p></section>`;
 }
 
 export function howToSheet(): string {
@@ -140,7 +140,7 @@ export function pictureSheets(
 ): string {
   const cells = gameDrawings.map(
     (drawing, index) =>
-      `<div class="idea"><img alt="" src="${imageUrl(drawing.id)}"><p><span class="drawing-number">${String(index + 1)}</span>${escapeHtml(drawing.title)}</p></div>`,
+      `<div class="idea"><img alt="" class="idea-image" src="${imageUrl(drawing.id)}"><p class="idea-title"><span class="drawing-number">${String(index + 1)}</span>${escapeHtml(drawing.title)}</p></div>`,
   );
   const heading = `<h2 class="page-heading">${escapeHtml(title)}</h2><p class="intro-small">${escapeHtml(intro)}</p>`;
   const sheets = pageGroups(cells, PICTURE_PAGE_DRAWING_COUNT).map(
@@ -151,11 +151,11 @@ export function pictureSheets(
 }
 
 export function bulletListHtml(items: ReadonlyArray<string>): string {
-  return `<ul class="bullets">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
+  return `<ul class="bullets">${items.map((item) => `<li class="bullet">${escapeHtml(item)}</li>`).join('')}</ul>`;
 }
 
 export function howToCardHtml(title: string, content: string): string {
-  return `<div class="how-card"><h3>${escapeHtml(title)}</h3>${content}</div>`;
+  return `<div class="how-card" data-part="how-card"><h3 class="how-card-title">${escapeHtml(title)}</h3>${content}</div>`;
 }
 
 function coloringSheet(
@@ -163,7 +163,7 @@ function coloringSheet(
   { id, level, title }: SheetDrawing,
   number: number | null,
 ): string {
-  return `<section class="sheet page coloring-page"><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"></div>${drawingFootHtml({ level, number, title })}</section>`;
+  return `<section class="sheet page coloring-page"><div class="art-frame"><img alt="" class="art-frame-image" src="${artUrl(assets, id)}"></div>${drawingFootHtml({ level, number, title })}</section>`;
 }
 
 type PageFooter = { level: DrawingLevel; number: number | null; title: string };

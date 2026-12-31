@@ -32,7 +32,13 @@ const toneClasses = {
 } satisfies Record<ButtonTone, string>;
 ---
 <Element
-  class:list={['button', 'hover-press', sizeClasses[size], toneClasses[tone]]}
+  class:list={[
+    'button',
+    'control',
+    'hover-press',
+    sizeClasses[size],
+    toneClasses[tone],
+  ]}
   data-part={part}
   data-press="own"
   {...elementAttributes}

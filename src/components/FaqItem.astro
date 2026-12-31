@@ -13,11 +13,11 @@ const questionId = `faq-${slug(question)}-question`;
 const answerId = `faq-${slug(question)}-answer`;
 ---
 <div class="faq-item" data-open={isOpen ? '' : undefined} data-part="faq-item">
-  <h3 class="faq-item-heading">
+  <h3 class="faq-item-heading heading">
     <button
       aria-controls={answerId}
       aria-expanded={isOpen ? 'true' : 'false'}
-      class="faq-item-question hover-press"
+      class="control faq-item-question hover-press"
       data-part="faq-button"
       id={questionId}
       type="button"

@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { clipPaths } from '#drawing/kit/clip-paths-fixture';
 import { Color } from '#drawing/kit/color';
 import { Drawing } from '#drawing/kit/drawing';
 import { circle } from '#drawing/kit/path';
@@ -76,7 +77,9 @@ test('the line version leaves shapes white, drops shades and paint, and inks eve
 
 test('renderBody names clip paths with the given prefix so two bodies can share a page', () => {
   const body = renderBody(sampleDrawing(), Version.COLOR, 'b');
-  expect(body).toContain('<clipPath id="b1">');
+  expect(clipPaths(body)).toStrictEqual([
+    { attributes: 'id="b1"', content: `<path d="${BALL_PATH}"/>` },
+  ]);
   expect(body).toContain('clip-path="url(#b1)"');
   expect(body.startsWith('<defs>')).toBe(true);
 });

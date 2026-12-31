@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { clipPaths } from '#drawing/kit/clip-paths-fixture';
 import { enrichedLayers, enrichedPage } from '#drawing/kit/enriched-page';
 
 const HIDDEN_AREA = 'M10 10L20 10L20 20Z';
@@ -24,10 +25,13 @@ test('a hidden area clips that part of the original out of both versions', () =>
   const { behind, front } = enrichedLayers();
   const page = enrichedPage({ behind, front, hiddenArea: HIDDEN_AREA, original, recolor: null });
   for (const text of [page.color, page.line]) {
-    expect(text).toContain(
-      `<clipPath id="hidden-area"><path clip-rule="evenodd" d="M0 0H720V900H0Z${HIDDEN_AREA}"/></clipPath>`,
-    );
     expect(text).toContain(`<g clip-path="url(#hidden-area)">${NESTED_ORIGINAL}</g>`);
+    expect(clipPaths(text)).toStrictEqual([
+      {
+        attributes: 'id="hidden-area"',
+        content: `<path clip-rule="evenodd" d="M0 0H720V900H0Z${HIDDEN_AREA}"/>`,
+      },
+    ]);
   }
 });
 
@@ -47,8 +51,11 @@ test('a recolor paints over the colored original and draws its ink again on top'
   const ink =
     '<svg x="0.00" y="0.00" width="720.00" height="900.00" viewBox="0 0 360 450"><path d="M1 1L2 2" fill="#000000"/></svg>';
   expect(page.color).toContain(
-    `<defs><clipPath id="recolor-ink"><path d="M0 0H12V12H0Z"/></clipPath></defs><path d="M0 0H10V10H0Z" fill="#ffffff"/><g clip-path="url(#recolor-ink)">${ink}</g>`,
+    `<path d="M0 0H12V12H0Z"/></clipPath></defs><path d="M0 0H10V10H0Z" fill="#ffffff"/><g clip-path="url(#recolor-ink)">${ink}</g>`,
   );
+  expect(clipPaths(page.color)).toStrictEqual([
+    { attributes: 'id="recolor-ink"', content: '<path d="M0 0H12V12H0Z"/>' },
+  ]);
   expect(page.line).not.toContain('recolor-ink');
   expect(page.line).toContain(NESTED_ORIGINAL);
 });

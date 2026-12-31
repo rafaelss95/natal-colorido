@@ -17,7 +17,7 @@ test('prints the reply once, inside a dashed cut line', () => {
   const [page, ...otherPages] = crispimReplyPages(assets);
   expect(otherPages).toHaveLength(0);
   expect(page?.title).toBe(bookCopy.text.crispimMailReplyPageTitle);
-  expect(page?.content).toMatch(/^<div class="cut-frame"><div class="reply">/u);
+  expect(page?.content).toMatch(/^<div [^>]*data-part="cut-frame"><div [^>]*data-part="reply">/u);
 });
 
 test('greets the child by a name the parent writes and leaves two blanks to complete', () => {
@@ -33,8 +33,8 @@ test('greets the child by a name the parent writes and leaves two blanks to comp
   ]) {
     expect(content).toContain(escapeHtml(text));
   }
-  expect(content.match(/class="prompt"/gu)).toHaveLength(PARENT_BLANK_COUNT);
-  expect(content).toContain('class="signature"');
+  expect(content.match(/data-part="prompt"/gu)).toHaveLength(PARENT_BLANK_COUNT);
+  expect(content).toContain('data-part="signature"');
 });
 
 test('shows Crispim, Rubi, and Algodao in color', () => {

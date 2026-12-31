@@ -27,7 +27,7 @@ test('tells the child about the book and shows Crispim, Rubi, and Algodao', () =
   const html = giftCardHtml(assets);
   expect(html).toContain(escapeHtml(bookCopy.text.crispimMailGiftCardTitle));
   expect(html).toContain(escapeHtml(bookCopy.text.crispimMailGiftCardKicker));
-  expect(html).toContain('class="name-lines"');
+  expect(html).toContain('data-part="name-lines"');
   expect(giftCardPoses).toStrictEqual([
     SpriteName.RUBI_SITTING,
     SpriteName.CRISPIM_RINGING_BELL,
@@ -43,5 +43,5 @@ test('prints the card once as an extra, inside a dashed cut line below a note fo
   expect(otherPages).toHaveLength(0);
   expect(page?.title).toBe(bookCopy.text.crispimMailGiftCardPageTitle);
   expect(page?.content).toContain(escapeHtml(bookCopy.text.crispimMailGiftCardNote));
-  expect(page?.content).toContain('<div class="cut-frame"><div class="gift-card">');
+  expect(page?.content).toMatch(/data-part="cut-frame"><div [^>]*data-part="gift-card">/u);
 });

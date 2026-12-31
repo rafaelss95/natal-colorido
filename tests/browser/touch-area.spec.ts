@@ -10,7 +10,10 @@ test.skip(
   'only phones need the larger touch areas',
 );
 
-function shortControls(minimumInPixels: number): ReadonlyArray<string> {
+function shortControls(
+  controls: ReadonlyArray<Element>,
+  minimumInPixels: number,
+): ReadonlyArray<string> {
   const half = 0.5;
   const reach = (control: Element, left: number, top: number, step: number): number => {
     let pointCount = 0;
@@ -24,7 +27,7 @@ function shortControls(minimumInPixels: number): ReadonlyArray<string> {
     return pointCount;
   };
   const names: string[] = [];
-  for (const control of document.querySelectorAll('a[href], button, summary')) {
+  for (const control of controls) {
     if (!control.checkVisibility({ opacityProperty: true, visibilityProperty: true })) {
       continue;
     }
@@ -50,7 +53,11 @@ for (const path of ['/', '/privacidade/', GAME_PATH]) {
     await expect(page.locator('[data-part="cookie-banner"]')).toBeVisible();
     await page.waitForFunction(() => document.fonts.status === 'loaded');
     await expect
-      .poll(() => page.evaluate(shortControls, MINIMUM_TOUCH_AREA_IN_PIXELS))
+      .poll(() =>
+        page
+          .locator('a[href], button, summary')
+          .evaluateAll(shortControls, MINIMUM_TOUCH_AREA_IN_PIXELS),
+      )
       .toStrictEqual([]);
   });
 }

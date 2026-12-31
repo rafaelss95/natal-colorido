@@ -13,7 +13,7 @@ const variantClasses = {
 } satisfies Record<FooterLinkVariant, string>;
 ---
 <Element
-  class:list={['footer-link', 'hover-press', variantClasses[variant]]}
+  class:list={['control footer-link hover-press', variantClasses[variant]]}
   data-part={part}
   {...elementAttributes}
 >

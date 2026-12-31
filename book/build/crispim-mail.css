@@ -298,15 +298,6 @@
   width: 100%;
 }
 
-.greeting-art img,
-.letter-art img,
-.tag-art > img {
-  display: block;
-  height: 100%;
-  object-fit: contain;
-  width: 100%;
-}
-
 .greeting-card {
   --name-color: var(--ink);
   --name-size: 11pt;
@@ -331,6 +322,15 @@
   display: grid;
   gap: 6mm;
   grid-template-columns: repeat(2, 90mm);
+}
+
+.greeting-image,
+.letter-image,
+.tag-image {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
 }
 
 .greeting-text {
@@ -364,10 +364,6 @@
   height: 32mm;
 }
 
-.kit-cast img {
-  height: 100%;
-}
-
 .kit-heading {
   align-items: flex-end;
   display: flex;
@@ -394,6 +390,10 @@
   display: flex;
   flex: 1;
   justify-content: center;
+}
+
+.kit-pose {
+  height: 100%;
 }
 
 .kit-title {

@@ -10,10 +10,10 @@ const CARD_DATA_PATTERN =
   /^data-characters="(?<characters>[a-z -]+)" data-level="(?<level>[a-z]+)"/u;
 const CAST_MINIMUM_COUNT = 12;
 const COLUMN_COUNT = 2;
-const CROP_PATTERN = /<svg class="page-crop"[^>]*><svg[^>]*>/u;
+const CROP_PATTERN = /<svg [^>]*><svg [^>]*><image [^>]*>/u;
 const DETAILED_STAR_COUNT = 2;
-const GREETING_PATTERN = /<p class="greeting-text">(?<greeting>[^<]+)<\/p>/u;
-const LEVEL_STAR_PATTERN = /class="level-star"/gu;
+const GREETING_PATTERN = /data-part="greeting-text">(?<greeting>[^<]+)<\/p>/u;
+const LEVEL_STAR_PATTERN = /data-part="level-star"/gu;
 const LEVEL_CARD_COUNT = 8;
 const MAXIMUM_CHARACTER_CARD_COUNT = 3;
 const PAGE_CARD_COUNT = 4;
@@ -28,7 +28,7 @@ function allCards(): ReadonlyArray<CardSummary> {
 
 function cardSummaries(content: string): ReadonlyArray<CardSummary> {
   return content
-    .split('<div class="greeting-card" ')
+    .split(/<div [^>]*(?=data-characters=)/u)
     .slice(1)
     .map((html) => cardSummary(html));
 }
@@ -88,7 +88,7 @@ test('lays out sixteen cards, four on each page', () => {
   expect(GREETING_CARD_COUNT).toBe(CARD_COUNT);
   expect(pages).toHaveLength(CARD_COUNT / PAGE_CARD_COUNT);
   for (const { content, title } of pages) {
-    expect(content.match(/class="greeting-card"/gu)).toHaveLength(PAGE_CARD_COUNT);
+    expect(content.match(/data-part="greeting-card"/gu)).toHaveLength(PAGE_CARD_COUNT);
     expect(title).toBe(bookCopy.text.crispimMailColoringPageTitle);
   }
 });
@@ -101,7 +101,7 @@ test('marks eight simple cards with one star and eight detailed cards with two',
   expect(detailedCards).toHaveLength(LEVEL_CARD_COUNT);
   expect(simpleCards.every(({ starCount }) => starCount === SIMPLE_STAR_COUNT)).toBe(true);
   expect(detailedCards.every(({ starCount }) => starCount === DETAILED_STAR_COUNT)).toBe(true);
-  expect(cards.every(({ html }) => html.includes('class="card-level"'))).toBe(true);
+  expect(cards.every(({ html }) => html.includes('data-part="level-stars"'))).toBe(true);
 });
 
 test('shows one character on a simple card and a detailed book page scene on a detailed one', () => {

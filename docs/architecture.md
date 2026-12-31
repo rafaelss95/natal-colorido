@@ -166,8 +166,9 @@ Beside the drawing, each palette takes as many columns as its own colors need. I
 - `breakpoints.css` names the breakpoints, `--touch-screen` for a screen driven by touch, and the layouts of the drawing screen: `--card-layout` for wide screens in landscape, `--side-layout` for a phone on its side, and `--stacked-layout` for every other screen. `--rail-layout` covers `--card-layout` and `--side-layout`, and `--top-toolbar-layout` covers all but a phone on its side. The override check knows these layouts never overlap
 - `layout.css` holds the container, the section spacing, and `.page-scroller`, the scrolling area of both pages, whose scrollbar stops above the footer
 - `media.css` sizes page art
+- `plain-elements.css` takes the browser look out of the elements that carry its classes: `control` for a link or a button, `heading` for a title, `plain-list` for a list without markers, and `vector` for an SVG
 - `price-phase.css` hides the texts of the price phases that are not on
-- `reset.css` sets element defaults
+- `reset.css` sets the defaults of the page
 - `speech-tail.css` draws the tail of a speech bubble, for `SpeechBubble.astro` and for the labels of the section headings
 - `theme.css` holds the light and dark colors and the theme icon each theme shows
 - `tokens.css` holds the design tokens
@@ -176,6 +177,6 @@ Beside the drawing, each palette takes as many columns as its own colors need. I
 
 The build writes the styles into each page, so the first paint waits for one file and not for five. Astro adds the hash of each style block to the content security policy.
 
-`main.css` only imports these files, in alphabetical order, except `breakpoints.css`, which `astro.config.ts` gives to every style sheet. That order is safe because the files do not compete. Each one styles its own selectors, and the reset uses only element selectors, which any class outweighs.
+`main.css` only imports these files, in alphabetical order, except `breakpoints.css`, which `astro.config.ts` gives to every style sheet. That order is safe because the files do not compete. Each one styles its own selectors, and the classes of `plain-elements.css` sit inside `:where`, so any other class outweighs them.
 
 A touch screen draws its own scroll indicator over the page and ignores the margin of the scrollbar track, in Chrome on an iPhone as well. So on `--touch-screen` the scroller hides that indicator, and `PageScrollIndicator.astro` draws a thin one that fades in while the page scrolls and ends above the footer.

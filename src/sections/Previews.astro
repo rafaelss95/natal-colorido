@@ -58,7 +58,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
       <div class="previews-toolbar">
         <PreviewModeSwitch />
       </div>
-      <ul class="previews-sample-grid">
+      <ul class="plain-list previews-sample-grid">
         {samples.map((page) => (
           <li class="previews-sample-item" data-part="sample-card">
             <DrawingCard
@@ -84,7 +84,7 @@ const checkoutLocation = CheckoutLocation.PREVIEWS;
         ))}
         <li>
           <a
-            class="hover-lift previews-sample-more"
+            class="control hover-lift previews-sample-more"
             data-part="buy-button"
             href={checkoutLink()}
           >

@@ -43,7 +43,7 @@
   text-align: center;
 }
 
-.site-line a {
+.site-line-link {
   color: var(--cocoa);
   text-decoration: none;
 }
