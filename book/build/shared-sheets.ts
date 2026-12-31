@@ -163,14 +163,14 @@ export function castSheet(assets: BookAssets): string {
 }
 
 export function castPortraitHtml(assets: Pick<BookAssets, 'artFolder'>, drawingId: string): string {
-  return `<div class="cast-portrait" data-portrait="${drawingId}"><img alt="" src="${artUrl(assets, colorVariant(drawingId))}"></div>`;
+  return `<div class="cast-portrait" data-portrait="${drawingId}"><img alt="" class="cast-portrait-image" src="${artUrl(assets, colorVariant(drawingId))}"></div>`;
 }
 
 export function castStyles(): string {
   return castMembers
     .map((member) => {
       const { left, top, width } = portraitPlacement(member);
-      return `.cast-portrait[data-portrait="${member.drawingId}"] img { left: ${left}; top: ${top}; width: ${width}; }`;
+      return `.cast-portrait[data-portrait="${member.drawingId}"] .cast-portrait-image { left: ${left}; top: ${top}; width: ${width}; }`;
     })
     .join('\n');
 }
@@ -202,7 +202,7 @@ export function coverStarsSvg(stars: ReadonlyArray<CoverStar>): string {
 export function indexSheets(assets: BookAssets): string {
   const cells = gameDrawings.map(
     ({ id, level, title }, index) =>
-      `<div class="thumb"><img alt="" src="${thumbnailUrl(assets, id)}"><p><span class="drawing-number">${String(index + 1)}</span>${escapeHtml(title)} ${levelStarsHtml(level, 'level-stars')}</p></div>`,
+      `<div class="thumb"><img alt="" class="thumb-image" src="${thumbnailUrl(assets, id)}"><p class="thumb-title"><span class="drawing-number">${String(index + 1)}</span>${escapeHtml(title)} ${levelStarsHtml(level, 'level-stars')}</p></div>`,
   );
   const sheets = pageGroups(cells, INDEX_PAGE_DRAWING_COUNT).map((page, index) => {
     const heading =

@@ -15,7 +15,7 @@ test('fills one page with the letter the child writes to Crispim', () => {
   const [page, ...otherPages] = letterToCrispimPages(assets);
   expect(otherPages).toHaveLength(0);
   expect(page?.title).toBe(bookCopy.text.crispimMailLetterPageTitle);
-  expect(page?.content).toMatch(/^<div class="letter">/u);
+  expect(page?.content).toMatch(/^<div [^>]*data-part="letter">/u);
 });
 
 test('asks for the name, the age, and a few short answers, with a box to draw', () => {
@@ -31,8 +31,8 @@ test('asks for the name, the age, and a few short answers, with a box to draw', 
     expect(content).toContain(escapeHtml(text));
   }
   expect(content).toContain(copyHtml(crispimMailLetterAge, '<span class="age-blank"></span>'));
-  expect(content.match(/class="prompt"/gu)).toHaveLength(PROMPT_COUNT);
-  expect(content).toContain('class="drawing-box"');
+  expect(content.match(/data-part="prompt"/gu)).toHaveLength(PROMPT_COUNT);
+  expect(content).toContain('data-part="drawing-box"');
 });
 
 test('prints in black and white with an original line pose of Crispim to paint', () => {

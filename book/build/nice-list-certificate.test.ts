@@ -23,7 +23,9 @@ test('prints the certificate once, inside a dashed cut line', () => {
   const [page, ...otherPages] = niceListCertificatePages(assets);
   expect(otherPages).toHaveLength(0);
   expect(page?.title).toBe(bookCopy.text.crispimMailCertificatePageTitle);
-  expect(page?.content).toMatch(/^<div class="cut-frame"><div class="certificate">/u);
+  expect(page?.content).toMatch(
+    /^<div [^>]*data-part="cut-frame"><div [^>]*data-part="certificate">/u,
+  );
 });
 
 test('puts the child on the nice list with a name line, a date, a seal, and the signature', () => {
@@ -39,9 +41,9 @@ test('puts the child on the nice list with a name line, a date, a seal, and the 
   ]) {
     expect(content).toContain(escapeHtml(text));
   }
-  expect(content).toContain('class="certificate-name"');
-  expect(content).toContain('class="certificate-seal"');
-  expect(content).toContain('class="signature"');
+  expect(content).toContain('data-part="certificate-name"');
+  expect(content).toContain('data-part="certificate-seal"');
+  expect(content).toContain('data-part="signature"');
 });
 
 test('stays apart from the artist certificate of the book', () => {

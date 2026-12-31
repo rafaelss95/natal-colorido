@@ -14,7 +14,7 @@ test('fans out the letter, the certificate, and the reply under the title', () =
   expect(html).toContain(escapeHtml(bookCopy.text.crispimMailCoverTitleFirstLine));
   expect(html).toContain(escapeHtml(bookCopy.text.crispimMailCoverLead));
   const positions = Array.from(
-    html.matchAll(/cover-card-(?<position>\w+) cover-page/gu),
+    html.matchAll(/data-position="(?<position>\w+)"/gu),
     (match) => match.groups?.position,
   );
   expect(positions).toStrictEqual(['left', 'center', 'right']);
@@ -23,5 +23,9 @@ test('fans out the letter, the certificate, and the reply under the title', () =
 
 test('renames the identifiers of a page so they stay unique in the book', () => {
   const html = crispimMailCoverSheet(pages);
-  expect(html).toContain('<path id="cover-seal-arc"/><textPath href="#cover-seal-arc"/>');
+  expect(html.match(/"#?cover-seal-arc"/gu)).toStrictEqual([
+    '"cover-seal-arc"',
+    '"#cover-seal-arc"',
+  ]);
+  expect(html).not.toMatch(/"#?seal-arc"/u);
 });

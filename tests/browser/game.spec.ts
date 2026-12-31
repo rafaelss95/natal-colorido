@@ -1,6 +1,5 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import type { PaintedLabel } from '#tests/browser/game-steps';
 import { copy, gameDoneSummary, gameProgressText } from '#source/copy';
 import { DrawingLevel, GAME_PATH, gameDrawings } from '#source/game-drawings';
 import { slug } from '#source/slug';
@@ -11,6 +10,7 @@ import {
   labelCenters,
   paintNextPart,
   paintWholeDrawing,
+  readFinishedColors,
 } from '#tests/browser/game-steps';
 import { MissingPartError } from '#tests/browser/missing-part-error';
 import { securityViolations } from '#tests/browser/security-steps';
@@ -328,51 +328,3 @@ test('a finished drawing reopens with the last color selected', async ({ page })
   await expect(swatches.last()).toHaveAttribute('aria-pressed', 'true');
   await expect(swatches.first()).toHaveAttribute('aria-pressed', 'false');
 });
-
-async function readFinishedColors(page: Page, part: PaintedLabel): Promise<FinishedColors> {
-  const reading = await page.evaluate((pagePart) => {
-    const centerDivisor = 2;
-    const done = document.querySelector<HTMLCanvasElement>('[data-part="game-done-image"]');
-    const paint = document.querySelector<HTMLCanvasElement>('[data-part="game-paint"]');
-    const dot = [
-      ...document.querySelectorAll<HTMLElement>(
-        '[data-part="game-number-swatches"] [data-part="game-swatch"]',
-      ),
-    ]
-      .find(
-        (candidate) =>
-          candidate.querySelector('[data-part="swatch-number"]')?.textContent ===
-          pagePart.shownNumber,
-      )
-      ?.querySelector<HTMLElement>('.swatch-button-dot');
-    const context = done?.getContext('2d');
-    if (paint == null || dot == null || context == null) {
-      return null;
-    }
-    const { height, width } = context.canvas;
-    const scale = Math.min(width / paint.width, height / paint.height);
-    const left = (width - paint.width * scale) / centerDivisor;
-    const top = (height - paint.height * scale) / centerDivisor;
-    const pixelX = Math.round(left + pagePart.column * scale);
-    const pixelY = Math.round(top + pagePart.row * scale);
-    return {
-      dotColor: getComputedStyle(dot).backgroundColor,
-      pixel: [...context.getImageData(pixelX, pixelY, 1, 1).data],
-    };
-  }, part);
-  if (reading == null) {
-    throw new MissingPartError('finished picture with its palette');
-  }
-  return {
-    actual: colorChannels(reading.pixel),
-    expected: colorChannels(reading.dotColor.match(/\d+/gu)?.map(Number) ?? []),
-  };
-}
-
-function colorChannels([red = 0, green = 0, blue = 0]: ReadonlyArray<number>): ColorChannels {
-  return { blue, green, red };
-}
-
-type ColorChannels = { blue: number; green: number; red: number };
-
-type FinishedColors = { actual: ColorChannels; expected: ColorChannels };

@@ -3,6 +3,7 @@ import { expect } from '@playwright/test';
 import { copy } from '#source/copy';
 import { GAME_PATH } from '#source/game-drawings';
 import { slug } from '#source/slug';
+import { MissingPartError } from '#tests/browser/missing-part-error';
 
 const HALF_RATIO = 0.5;
 export const HOUSE_PATH = GAME_PATH + slug(copy.text.drawingGingerbreadHouse);
@@ -66,6 +67,51 @@ export async function paintWholeDrawing(page: Page): Promise<PaintedLabel | null
   }
   return last;
 }
+
+export async function readFinishedColors(page: Page, part: PaintedLabel): Promise<FinishedColors> {
+  const dot = page
+    .locator('[data-part="game-number-swatches"] [data-part="game-swatch"]')
+    .filter({ has: page.getByText(part.shownNumber, { exact: true }) })
+    .locator('[data-part="swatch-dot"]');
+  const dotColor = await dot.evaluate((element) => getComputedStyle(element).backgroundColor);
+  const paintSize = await page
+    .locator('[data-part="game-paint"]')
+    .evaluate((paint: HTMLCanvasElement) => ({ height: paint.height, width: paint.width }));
+  const pixel = await page.locator('[data-part="game-done-image"]').evaluate(
+    (done: HTMLCanvasElement, { column, paintHeight, paintWidth, row }) => {
+      const centerDivisor = 2;
+      const { height, width } = done;
+      const scale = Math.min(width / paintWidth, height / paintHeight);
+      const left = (width - paintWidth * scale) / centerDivisor;
+      const top = (height - paintHeight * scale) / centerDivisor;
+      const pixelX = Math.round(left + column * scale);
+      const pixelY = Math.round(top + row * scale);
+      const context = done.getContext('2d');
+      return context == null ? null : [...context.getImageData(pixelX, pixelY, 1, 1).data];
+    },
+    {
+      column: part.column,
+      paintHeight: paintSize.height,
+      paintWidth: paintSize.width,
+      row: part.row,
+    },
+  );
+  if (pixel == null) {
+    throw new MissingPartError('finished picture');
+  }
+  return {
+    actual: colorChannels(pixel),
+    expected: colorChannels(dotColor.match(/\d+/gu)?.map(Number) ?? []),
+  };
+}
+
+function colorChannels([red = 0, green = 0, blue = 0]: ReadonlyArray<number>): ColorChannels {
+  return { blue, green, red };
+}
+
+type ColorChannels = { blue: number; green: number; red: number };
+
+type FinishedColors = { actual: ColorChannels; expected: ColorChannels };
 
 export type PaintedLabel = { column: number; row: number; shownNumber: string };
 

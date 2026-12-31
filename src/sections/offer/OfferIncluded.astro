@@ -43,8 +43,8 @@ const includedItems = [
 ] as const;
 ---
 <div class="offer-included">
-  <h3 class="offer-included-title">{copy.text.includedTitle}</h3>
-  <ul class="offer-included-list">
+  <h3 class="heading offer-included-title">{copy.text.includedTitle}</h3>
+  <ul class="offer-included-list plain-list">
     {includedItems.map((item) => (
       <li class="hover-group offer-included-item">
         <HoverIcon icon={item.icon} size={IconSize.LARGE} />

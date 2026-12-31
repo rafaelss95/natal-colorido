@@ -41,7 +41,7 @@ const sharedClasses = [
     case BuyButtonVariant.BAR:
       return (
         <a
-          class="buy-button buy-button-bar hover-group hover-press"
+          class="buy-button buy-button-bar control hover-group hover-press"
           data-part="buy-button"
           href={href}
         >
@@ -77,7 +77,7 @@ const sharedClasses = [
         </span>
       ) : (
         <a
-          class:list={[sharedClasses, 'buy-button-compact']}
+          class:list={['control', sharedClasses, 'buy-button-compact']}
           data-part="buy-button"
           data-press="own"
           href={href}
@@ -92,7 +92,7 @@ const sharedClasses = [
     case BuyButtonVariant.FULL:
       return (
         <a
-          class:list={[sharedClasses, 'buy-button-full']}
+          class:list={['control', sharedClasses, 'buy-button-full']}
           data-part="buy-button"
           data-press="own"
           href={href}

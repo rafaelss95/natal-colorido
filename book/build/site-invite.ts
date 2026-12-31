@@ -10,7 +10,7 @@ export function siteInviteHtml({ lead, source, text }: SiteInvite): string {
 }
 
 export function siteLineHtml(source: PrintedSource): string {
-  return `<p class="site-line"><a href="${escapeHtml(printedLink(source))}">${escapeHtml(PRODUCTION_URL)}</a></p>`;
+  return `<p class="site-line"><a class="site-line-link" href="${escapeHtml(printedLink(source))}">${escapeHtml(PRODUCTION_URL)}</a></p>`;
 }
 
 type SiteInvite = { lead: string; source: PrintedSource; text: string };

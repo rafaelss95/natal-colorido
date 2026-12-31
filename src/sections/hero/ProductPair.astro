@@ -21,7 +21,7 @@ const variantClasses = {
   [ProductPairVariant.SHOWCASE]: 'product-pair-showcase',
 } satisfies Record<ProductPairVariant, string>;
 ---
-<ul class:list={['product-pair', variantClasses[variant]]}>
+<ul class:list={['plain-list product-pair', variantClasses[variant]]}>
   <li class="product-pair-item">
     {isShowcase ? (
       <EbookCover />

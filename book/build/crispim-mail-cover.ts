@@ -30,7 +30,7 @@ export function crispimMailCoverSheet(pages: ReadonlyArray<string>): string {
   const bonusHtml = escapeHtml(crispimMailCoverBonus(GREETING_CARD_COUNT, GIFT_TAG_COUNT));
   const cards = coverCardPositions.map((position, index) => {
     const pageHtml = (pages[index] ?? '').replaceAll(IDENTIFIER_PATTERN, '$<prefix>cover-');
-    return `<div class="cover-card cover-card-${position} cover-page"><div class="cover-page-sheet">${pageHtml}</div></div>`;
+    return `<div class="cover-card cover-card-${position} cover-page" data-position="${position}"><div class="cover-page-sheet">${pageHtml}</div></div>`;
   });
-  return `<section class="sheet cover">${coverStarsSvg(coverStars)}<div class="cover-top"><p class="cover-logo">${bookNameHtml}</p><h1 class="cover-title">${titleFirstLineHtml}<br>${titleSecondLineHtml}</h1><p class="cover-lead">${leadHtml}</p></div><div class="cover-cards">${cards.join('')}</div><div class="cover-bottom"><p class="cover-badge">${badgeHtml}</p><p class="cover-bonus">${bonusHtml}</p></div></section>`;
+  return `<section class="sheet cover" data-part="kit-cover">${coverStarsSvg(coverStars)}<div class="cover-top"><p class="cover-logo">${bookNameHtml}</p><h1 class="cover-title">${titleFirstLineHtml}<br>${titleSecondLineHtml}</h1><p class="cover-lead">${leadHtml}</p></div><div class="cover-cards">${cards.join('')}</div><div class="cover-bottom"><p class="cover-badge">${badgeHtml}</p><p class="cover-bonus">${bonusHtml}</p></div></section>`;
 }

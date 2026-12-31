@@ -45,6 +45,7 @@ const widthClasses = {
       aria-pressed={isTablist ? null : mode === selectedMode}
       aria-selected={isTablist ? mode === selectedMode : null}
       class:list={[
+        'control',
         'hover-press',
         'segmented-control-segment',
         { tooltip: hint != null },

@@ -85,12 +85,5 @@ test('a thumbnail of the book stays raised under a pointer on its bottom edge', 
   const edgeTop = top + height - EDGE_DISTANCE_IN_PIXELS;
   await page.mouse.move(edgeLeft, edgeTop);
   await expect(thumbnail).toHaveCSS('transform', transform);
-  const isUnderPointer = await page.evaluate(
-    ([pointerLeft = 0, pointerTop = 0]) => {
-      const raised = document.querySelector('[data-part="offer-thumb"][aria-pressed="false"]');
-      return raised?.contains(document.elementFromPoint(pointerLeft, pointerTop)) ?? false;
-    },
-    [edgeLeft, edgeTop],
-  );
-  expect(isUnderPointer).toBe(true);
+  await expect(thumbnail.and(page.locator(':hover'))).toHaveCount(1);
 });

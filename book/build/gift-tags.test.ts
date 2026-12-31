@@ -23,11 +23,9 @@ test('fills one page with the main characters and one with their friends', () =>
   expect(pages).toHaveLength(TAG_PAGE_COUNT);
   const [poseTags, friendTags] = pages.map(({ content }) => content);
   const [firstPose] = tagPoses;
-  expect(poseTags?.match(/class="gift-tag"/gu)).toHaveLength(tagPoses.length);
+  expect(poseTags?.match(/data-part="gift-tag"/gu)).toHaveLength(tagPoses.length);
   expect(poseTags).toContain(`src="file:///work/poses/${firstPose}.svg"`);
-  expect(friendTags?.match(/class="cast-portrait"/gu)).toHaveLength(
-    GIFT_TAG_COUNT - tagPoses.length,
-  );
+  expect(friendTags?.match(/data-portrait="/gu)).toHaveLength(GIFT_TAG_COUNT - tagPoses.length);
   expect(friendTags).toContain('src="file:///book/art/teddy-color.svg"');
   expect(pages.every(({ title }) => title === bookCopy.text.crispimMailTagsPageTitle)).toBe(true);
 });

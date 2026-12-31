@@ -14,7 +14,7 @@ import { bookCopy } from '#source/copy';
 const COVER_CARD_COUNT = 3;
 const FIRST_NUMBERED_PAGE_NUMBER = 3;
 const KIT_PAGE_COUNT = 12;
-const COVER_END_PATTERN = /(?<=<\/section>)(?=<section class="sheet text-sheet">)/u;
+const COVER_END_PATTERN = /(?<=<\/section>)(?=<section [^>]*data-part="kit-intro">)/u;
 const pageTitles = [
   bookCopy.text.crispimMailLetterPageTitle,
   bookCopy.text.crispimMailReplyPageTitle,
@@ -33,22 +33,22 @@ test('prints the cover, the intro and then the numbered pieces, with the gift ca
   const [cover = '', html = ''] = crispimMailDocument(assets).split(COVER_END_PATTERN);
   const crispimMailNameHtml = escapeHtml(bookCopy.text.crispimMailName);
   expect(cover).toContain(`<title>${crispimMailNameHtml}</title>`);
-  expect(cover).toContain('<section class="sheet cover">');
-  expect(cover.match(/<section class="sheet kit-page">/gu)).toHaveLength(COVER_CARD_COUNT);
-  expect(html.match(/<section class="sheet/gu)).toHaveLength(KIT_PAGE_COUNT - 1);
+  expect(cover).toContain('data-part="kit-cover"');
+  expect(cover.match(/data-part="kit-page"/gu)).toHaveLength(COVER_CARD_COUNT);
+  expect(html.match(/<section /gu)).toHaveLength(KIT_PAGE_COUNT - 1);
   const pageNumbers = Array.from(
-    html.matchAll(/<span class="page-number">(?<number>\d+)<\/span>/gu),
+    html.matchAll(/data-part="page-number">(?<number>\d+)<\/span>/gu),
     (match) => Number(match.groups?.number),
   );
   expect(pageNumbers).toStrictEqual(
     pageTitles.map((_title, index) => index + FIRST_NUMBERED_PAGE_NUMBER),
   );
   const titles = Array.from(
-    html.matchAll(/<p class="page-title">(?<title>[^<]+)<\/p>/gu),
+    html.matchAll(/data-part="page-title">(?<title>[^<]+)<\/p>/gu),
     (match) => match.groups?.title,
   );
   expect(titles).toStrictEqual(pageTitles.map((title) => escapeHtml(title)));
-  expect(cover).toContain('.cast-portrait[data-portrait="teddy"] img');
+  expect(cover).toContain('[data-portrait="teddy"]');
 });
 
 test('draws the characters only from the poses the owner approved', () => {
@@ -58,8 +58,8 @@ test('draws the characters only from the poses the owner approved', () => {
 
 test('renders the card alone for the message image', () => {
   const html = giftCardDocument(assets);
-  expect(html).toContain('<body><div class="gift-card">');
-  expect(html).not.toContain('class="sheet');
+  expect(html).toMatch(/<body><div [^>]*data-part="gift-card">/u);
+  expect(html).not.toContain('<section');
 });
 
 test('prepares each colored pose once, including those of the reply and the certificate', () => {

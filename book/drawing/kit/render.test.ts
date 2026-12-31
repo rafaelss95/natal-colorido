@@ -76,7 +76,7 @@ test('the line version leaves shapes white, drops shades and paint, and inks eve
 
 test('renderBody names clip paths with the given prefix so two bodies can share a page', () => {
   const body = renderBody(sampleDrawing(), Version.COLOR, 'b');
-  expect(body).toContain('<clipPath id="b1">');
+  expect(body.match(/"b1"/gu)).toHaveLength(1);
   expect(body).toContain('clip-path="url(#b1)"');
   expect(body.startsWith('<defs>')).toBe(true);
 });

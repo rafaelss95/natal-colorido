@@ -33,7 +33,7 @@ test('names the kit and lists every piece, counting the tags and the cards', () 
 
 test('explains printing, cutting, and using the kit in four cards beside the characters', () => {
   const html = crispimMailIntroSheet(assets);
-  expect(html.match(/class="how-card"/gu)).toHaveLength(INTRO_CARD_COUNT);
+  expect(html.match(/data-part="how-card"/gu)).toHaveLength(INTRO_CARD_COUNT);
   expect(html).toContain(escapeHtml(bookCopy.text.crispimMailCutTitle));
   expect(html).toContain(escapeHtml(bookCopy.text.crispimMailUseTitle));
   for (const name of introPoses) {
@@ -43,8 +43,8 @@ test('explains printing, cutting, and using the kit in four cards beside the cha
 
 test('tells the two card levels apart with the stars of the book', () => {
   const html = crispimMailIntroSheet(assets);
-  expect(html).toContain('<ul class="levels">');
-  expect(html.match(/class="level-star"/gu)).toHaveLength(LEVEL_STAR_COUNT);
+  expect(html).toContain('data-part="levels"');
+  expect(html.match(/data-part="level-star"/gu)).toHaveLength(LEVEL_STAR_COUNT);
   expect(html).toContain(
     escapeHtml(
       bookHowToLevelSimple(ageRangesInYears.book.minimum, ageRangesInYears.simpleDrawings.maximum),

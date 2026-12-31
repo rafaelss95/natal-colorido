@@ -1,0 +1,31 @@
+:where(.control) {
+  background-color: transparent;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  opacity: 1;
+  text-decoration: none;
+}
+
+:where(.control:disabled) {
+  cursor: not-allowed;
+}
+
+:where(.control:not(:disabled)) {
+  cursor: pointer;
+}
+
+:where(.heading) {
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+}
+
+:where(.plain-list) {
+  list-style: none;
+}
+
+:where(.vector) {
+  display: block;
+}

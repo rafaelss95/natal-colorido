@@ -29,5 +29,5 @@ export function freeSampleSheet(artFolder: string): string {
     source: PrintedSource.FREE_SAMPLE,
     text: bookCopy.text.freeSampleInviteText,
   });
-  return `<section class="sheet page coloring-page free-sample-page"><div class="art-frame"><img alt="" src="${artUrl({ artFolder }, id)}"></div>${footer}${invite}</section>`;
+  return `<section class="sheet page coloring-page free-sample-page"><div class="art-frame"><img alt="" class="art-frame-image" src="${artUrl({ artFolder }, id)}"></div>${footer}${invite}</section>`;
 }

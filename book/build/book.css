@@ -36,11 +36,25 @@
   width: 186mm;
 }
 
-.art-frame img {
+.art-frame-image {
   display: block;
   height: 100%;
   object-fit: contain;
   width: 100%;
+}
+
+.bullet {
+  font-size: 12.5pt;
+  line-height: 1.45;
+  padding-left: 4mm;
+  position: relative;
+}
+
+.bullet::before {
+  color: var(--gold-ink);
+  content: "•";
+  left: 0;
+  position: absolute;
 }
 
 .bullets {
@@ -48,20 +62,6 @@
   flex-direction: column;
   gap: 2.5mm;
   list-style: none;
-}
-
-.bullets li {
-  font-size: 12.5pt;
-  line-height: 1.45;
-  padding-left: 4mm;
-  position: relative;
-}
-
-.bullets li::before {
-  color: var(--gold-ink);
-  content: "•";
-  left: 0;
-  position: absolute;
 }
 
 .cast-grid {
@@ -98,7 +98,7 @@
   width: 36mm;
 }
 
-.cast-portrait img {
+.cast-portrait-image {
   position: absolute;
 }
 
@@ -287,10 +287,18 @@
   text-decoration: none;
 }
 
-.game-card p {
+.game-card-text {
   font-size: 12pt;
   line-height: 1.45;
   margin-top: 2mm;
+}
+
+.game-card-title,
+.how-card-title {
+  color: var(--cranberry);
+  font-family: Fraunces, serif;
+  font-size: 18pt;
+  font-weight: 700;
 }
 
 .game-note {
@@ -305,27 +313,27 @@
   width: 80mm;
 }
 
-.game-steps {
-  display: flex;
-  flex-direction: column;
-  gap: 5mm;
-}
-
-.game-steps li {
+.game-step {
   font-size: 13pt;
   line-height: 1.4;
 }
 
-.game-steps li::marker {
-  color: var(--cranberry);
-  font-weight: 700;
-}
-
-.game-steps ol {
+.game-step-list {
   display: flex;
   flex-direction: column;
   gap: 3mm;
   padding-left: 6mm;
+}
+
+.game-step::marker {
+  color: var(--cranberry);
+  font-weight: 700;
+}
+
+.game-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 5mm;
 }
 
 .game-top {
@@ -349,14 +357,6 @@
   padding: 6mm;
 }
 
-.game-card h3,
-.how-card h3 {
-  color: var(--cranberry);
-  font-family: Fraunces, serif;
-  font-size: 18pt;
-  font-weight: 700;
-}
-
 .game-grid,
 .how-grid {
   display: grid;
@@ -364,21 +364,21 @@
   grid-template-columns: 1fr 1fr;
 }
 
-.idea img {
+.idea-grid {
+  display: grid;
+  gap: 6mm 5mm;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.idea-image {
   border-radius: 2mm;
   display: block;
   width: 100%;
 }
 
-.idea p {
+.idea-title {
   font-size: 9pt;
   margin-top: 1.5mm;
-}
-
-.idea-grid {
-  display: grid;
-  gap: 6mm 5mm;
-  grid-template-columns: repeat(4, 1fr);
 }
 
 .intro {
@@ -402,6 +402,13 @@
   width: 11mm;
 }
 
+.level-note {
+  display: flex;
+  font-size: 12.5pt;
+  gap: 2.5mm;
+  line-height: 1.45;
+}
+
 .level-star {
   fill: currentcolor;
   height: 0.92em;
@@ -422,13 +429,6 @@
   display: flex;
   flex-direction: column;
   gap: 2.5mm;
-}
-
-.levels li {
-  display: flex;
-  font-size: 12.5pt;
-  gap: 2.5mm;
-  line-height: 1.45;
 }
 
 .logo {
@@ -559,23 +559,23 @@
   padding: 18mm 16mm;
 }
 
-.thumb img {
+.thumb-grid {
+  display: grid;
+  gap: 5mm 4mm;
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.thumb-image {
   border: 0.3mm solid var(--sand-dark);
   border-radius: 2mm;
   display: block;
   width: 100%;
 }
 
-.thumb p {
+.thumb-title {
   font-size: 7pt;
   line-height: 1.25;
   margin-top: 1.2mm;
-}
-
-.thumb-grid {
-  display: grid;
-  gap: 5mm 4mm;
-  grid-template-columns: repeat(6, 1fr);
 }
 
 body {

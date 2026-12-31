@@ -3,7 +3,11 @@ type Props = { part: string };
 
 const { part } = Astro.props;
 ---
-<button class="dashed-card-button hover-press" data-part={part} type="button">
+<button
+  class="control dashed-card-button hover-press"
+  data-part={part}
+  type="button"
+>
   <slot />
 </button>
 <style>

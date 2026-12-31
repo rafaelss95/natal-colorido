@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { GAME_PATH } from '#source/game-drawings';
+import { openEveryDialog } from '#tests/browser/dialog-steps';
 import { gotoAndSettle } from '#tests/browser/network-steps';
 import { pageName } from '#tests/browser/page-names';
 
@@ -16,12 +17,7 @@ for (const path of ['/', '/privacidade/', GAME_PATH]) {
       }
     });
     await gotoAndSettle(page, path);
-    await page.evaluate(async () => {
-      for (const dialog of document.querySelectorAll('dialog')) {
-        dialog.showModal();
-      }
-      await document.fonts.ready;
-    });
+    await openEveryDialog(page);
     expect(cutFontNames).toStrictEqual(expect.arrayContaining([...fontNames]));
     expect(fontNames.size).toBeGreaterThan(0);
   });

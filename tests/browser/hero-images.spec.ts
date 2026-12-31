@@ -14,23 +14,24 @@ test('the phone hero book page and game screen load sharp enough for a 3x screen
   page,
 }) => {
   await page.goto('/');
-  const images = await page.locator('[data-part="hero-products"] img').all();
-  expect(images.length).toBeGreaterThan(0);
-  for (const image of images) {
+  const products = page.locator('[data-part="hero-products"]');
+  const pictures = await products.locator('picture').all();
+  expect(pictures.length).toBeGreaterThan(0);
+  await expect(products.locator('img')).toHaveCount(pictures.length);
+  for (const picture of pictures) {
+    const image = picture.locator('img');
     await expect
       .poll(() => image.evaluate((element: HTMLImageElement) => element.complete))
       .toBe(true);
-    const { chosenSource, shownWidth, sourceSet } = await image.evaluate(
-      (element: HTMLImageElement) => ({
-        chosenSource: new URL(element.currentSrc).pathname,
-        shownWidth: element.clientWidth,
-        sourceSet: Array.from(
-          element.closest('picture')?.querySelectorAll('img, source') ?? [],
-          (candidate) => candidate.getAttribute('srcset') ?? '',
-        ).join(','),
-      }),
-    );
-    expect(chosenWidth(sourceSet, chosenSource)).toBeGreaterThanOrEqual(
+    const { chosenSource, shownWidth } = await image.evaluate((element: HTMLImageElement) => ({
+      chosenSource: new URL(element.currentSrc).pathname,
+      shownWidth: element.clientWidth,
+    }));
+    const sourceSets: string[] = [];
+    for (const candidate of await picture.locator('img, source').all()) {
+      sourceSets.push((await candidate.getAttribute('srcset')) ?? '');
+    }
+    expect(chosenWidth(sourceSets.join(','), chosenSource)).toBeGreaterThanOrEqual(
       shownWidth * SHARP_DENSITY_NUMBER,
     );
   }

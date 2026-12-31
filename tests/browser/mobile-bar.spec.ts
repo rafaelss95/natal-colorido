@@ -141,14 +141,20 @@ test('a hero buy button that misses the first screen by less than a pixel keeps 
   const edgeHeight = TALL_PHONE_HEIGHT_IN_PIXELS - spareInPixels;
   await page.setViewportSize({ height: edgeHeight, width: 390 });
   await page.addInitScript(() => {
-    const watchBar = (): void => {
-      const buyBar = document.querySelector('[data-part="mobile-bar"]');
-      if (buyBar instanceof HTMLElement && buyBar.hidden === false) {
+    const observer = new MutationObserver((changes) => {
+      const isBarShown = changes
+        .flatMap(({ addedNodes, target }) => [target, ...addedNodes])
+        .some(
+          (node) =>
+            node instanceof HTMLElement &&
+            node.dataset.part === 'mobile-bar' &&
+            node.hidden === false,
+        );
+      if (isBarShown) {
         document.documentElement.dataset.barShown = 'true';
       }
-      requestAnimationFrame(watchBar);
-    };
-    watchBar();
+    });
+    observer.observe(document, { attributeFilter: ['hidden'], childList: true, subtree: true });
   });
   await page.reload();
   await waitForEntrance(page);

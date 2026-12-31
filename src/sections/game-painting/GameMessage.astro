@@ -10,7 +10,7 @@ const { text, textPart, title, titleIdentifier } = Astro.props;
 ---
 <div class="game-message">
   <slot name="heading" />
-  <h2 class="game-message-title" id={titleIdentifier}>
+  <h2 class="game-message-title heading" id={titleIdentifier}>
     {title}
   </h2>
   <p class="game-message-text" data-part={textPart}>

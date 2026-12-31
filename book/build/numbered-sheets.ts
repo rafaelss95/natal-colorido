@@ -56,11 +56,11 @@ export function numberedCoverSheet(assets: BookAssets): string {
 }
 
 export function numberedHowToSheet(assets: BookAssets): string {
-  const items = steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('');
+  const items = steps.map((step) => `<li class="step">${escapeHtml(step)}</li>`).join('');
   const numberedBookHowToTitleHtml = escapeHtml(bookCopy.text.numberedBookHowToTitle);
   const numberedBookExampleHtml = escapeHtml(bookCopy.text.numberedBookExample);
   const numberedBookHelpHtml = escapeHtml(bookCopy.text.numberedBookHelp);
-  return `<section class="sheet text-sheet"><h2 class="page-heading">${numberedBookHowToTitleHtml}</h2><ol class="steps">${items}</ol><div class="example"><img alt="" src="${thumbnailUrl(assets, colorVariant('crispim'))}"><p class="intro">${numberedBookExampleHtml}</p></div><p class="help">${numberedBookHelpHtml}</p></section>`;
+  return `<section class="sheet text-sheet"><h2 class="page-heading">${numberedBookHowToTitleHtml}</h2><ol class="steps">${items}</ol><div class="example"><img alt="" class="example-image" src="${thumbnailUrl(assets, colorVariant('crispim'))}"><p class="intro">${numberedBookExampleHtml}</p></div><p class="help">${numberedBookHelpHtml}</p></section>`;
 }
 
 export function numberedPageSheets(
@@ -90,7 +90,7 @@ function numberedSheet(
   if (analysis == null) {
     throw new MissingAnalysisError(id);
   }
-  return `<section class="sheet page numbered-page"><div class="legend">${legendHtml(analysis)}</div><div class="art-frame"><img alt="" src="${artUrl(assets, id)}"><svg class="fill-parent numbers-overlay" viewBox="${DRAWING_VIEW_BOX}" xmlns="http://www.w3.org/2000/svg">${labelsSvg(analysis)}</svg></div>${drawingFootHtml({ level, number, title })}</section>`;
+  return `<section class="sheet page numbered-page"><div class="legend">${legendHtml(analysis)}</div><div class="art-frame"><img alt="" class="art-frame-image" src="${artUrl(assets, id)}"><svg class="fill-parent" viewBox="${DRAWING_VIEW_BOX}" xmlns="http://www.w3.org/2000/svg">${labelsSvg(analysis)}</svg></div>${drawingFootHtml({ level, number, title })}</section>`;
 }
 
 function labelsSvg({ palette, regions }: DrawingAnalysis): string {
@@ -103,7 +103,7 @@ function labelsSvg({ palette, regions }: DrawingAnalysis): string {
     }
     const fontSize = (label.size * LABEL_FONT_SCALE_RATIO).toFixed(1);
     labels.push(
-      `<text font-size="${fontSize}" x="${String(label.column)}" y="${String(label.row)}">${String(shownNumber)}</text>`,
+      `<text class="overlay-number" font-size="${fontSize}" x="${String(label.column)}" y="${String(label.row)}">${String(shownNumber)}</text>`,
     );
   }
   return labels.join('');
@@ -118,7 +118,7 @@ function legendHtml({ palette, regions }: DrawingAnalysis): string {
       continue;
     }
     items.push(
-      `<div class="legend-item"><div class="legend-dot" data-color="${color.replace(HEX_PREFIX_PATTERN, '')}"><span>${String(shownNumber)}</span></div><p class="legend-name">${escapeHtml(colorNameText(name))}</p></div>`,
+      `<div class="legend-item"><div class="legend-dot" data-color="${color.replace(HEX_PREFIX_PATTERN, '')}"><span class="legend-number">${String(shownNumber)}</span></div><p class="legend-name">${escapeHtml(colorNameText(name))}</p></div>`,
     );
   }
   return items.join('');

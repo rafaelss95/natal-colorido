@@ -50,7 +50,10 @@ export async function recordPixel(
   }
   await page.addInitScript(() => {
     document.addEventListener('click', (event) => {
-      if (event.target instanceof Element && event.target.closest('[data-part="buy-button"]')) {
+      const isOnBuyButton = event
+        .composedPath()
+        .some((target) => target instanceof HTMLElement && target.dataset.part === 'buy-button');
+      if (isOnBuyButton) {
         event.preventDefault();
       }
     });

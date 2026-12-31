@@ -50,7 +50,7 @@ export function crispimReplyPages(assets: CrispimMailAssets): ReadonlyArray<KitP
   return [
     {
       content: cutFrameHtml(
-        `<div class="reply">${backdrop}<div class="reply-content">${top}${body}${bottom}</div></div>`,
+        `<div class="reply" data-part="reply">${backdrop}<div class="reply-content">${top}${body}${bottom}</div></div>`,
       ),
       title: bookCopy.text.crispimMailReplyPageTitle,
     },

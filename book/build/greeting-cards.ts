@@ -154,11 +154,11 @@ function greetingCardHtml(
   assets: CrispimMailAssets,
   { art, characters, greeting, level }: GreetingCard,
 ): string {
-  return `<div class="greeting-card" data-characters="${characters.join(' ')}" data-level="${level}"><div class="greeting-frame"><p class="greeting-text">${escapeHtml(greeting)}</p><div class="greeting-art">${art(assets)}</div>${nameLinesHtml()}${levelStarsHtml(level, 'card-level')}</div></div>`;
+  return `<div class="greeting-card" data-characters="${characters.join(' ')}" data-level="${level}" data-part="greeting-card"><div class="greeting-frame"><p class="greeting-text" data-part="greeting-text">${escapeHtml(greeting)}</p><div class="greeting-art">${art(assets)}</div>${nameLinesHtml()}${levelStarsHtml(level, 'card-level')}</div></div>`;
 }
 
 function linePoseArt(pose: string): CardArt {
-  return (assets) => `<img alt="" src="${linePoseUrl(assets, pose)}">`;
+  return (assets) => `<img alt="" class="greeting-image" src="${linePoseUrl(assets, pose)}">`;
 }
 
 function pageCropArt(crop: PageCrop): CardArt {

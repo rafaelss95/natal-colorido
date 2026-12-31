@@ -54,6 +54,8 @@ Sort the props passed to a component alphabetically.
 
 A script finds an element through its `data-part` with `querySelector`.
 
+A link or a button carries `control`, a title carries `heading`, a list without markers carries `plain-list`, and an `svg` carries `vector`, because no style names an element.
+
 Represent interactive state with data attributes, such as `data-open` or `data-toggled`, not with a class.
 
 A section that the navigation links to uses the navigation label as its eyebrow, through the same copy key, and its `id` is that label written as a lowercase slug without accents or a leading article, so `navigationBook` is `#livro`. The menu item, the section title, and the address always say the same thing.
@@ -164,7 +166,7 @@ Pick the image format by what the image is:
 
 Vitest files end in `.test.ts`, and each one tests one module. An enum that only lists its members needs no test of its own.
 
-Browser tests end in `.spec.ts`, one file per feature, named after the script in `src/scripts` it exercises where there is one, as in `tests/browser/faq.spec.ts`. They use `getByLabel`, `getByRole`, and `getByText`. Drive the page with clicks, keys, dragging, and hover.
+Browser tests end in `.spec.ts`, one file per feature, named after the script in `src/scripts` it exercises where there is one, as in `tests/browser/faq.spec.ts`. They use `getByLabel`, `getByRole`, and `getByText`, or the `data-part` of an element without a role or a text. Drive the page with clicks, keys, dragging, and hover.
 
 ## Verification
 

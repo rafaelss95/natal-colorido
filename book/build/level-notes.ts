@@ -23,7 +23,8 @@ const levelNotes = [
 
 export function levelNotesHtml(): string {
   const items = levelNotes.map(
-    ({ level, text }) => `<li>${levelStarsHtml(level, 'level')}${escapeHtml(text)}</li>`,
+    ({ level, text }) =>
+      `<li class="level-note">${levelStarsHtml(level, 'level')}${escapeHtml(text)}</li>`,
   );
-  return `<ul class="levels">${items.join('')}</ul>`;
+  return `<ul class="levels" data-part="levels">${items.join('')}</ul>`;
 }

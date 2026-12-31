@@ -26,17 +26,19 @@ const topics = [
   <div class="container privacy-policy">
     <BackLink />
     <div class="privacy-policy-heading">
-      <h1 class="privacy-policy-title">{copy.text.privacyTitle}</h1>
+      <h1 class="heading privacy-policy-title">{copy.text.privacyTitle}</h1>
       <p class="privacy-policy-text">{copy.text.privacyIntro}</p>
     </div>
     {topics.map((topic) => (
       <div class="privacy-policy-topic">
-        <h2 class="privacy-policy-topic-title">{topic.title}</h2>
+        <h2 class="heading privacy-policy-topic-title">{topic.title}</h2>
         <p class="privacy-policy-text">{topic.text}</p>
       </div>
     ))}
     <div class="privacy-policy-topic">
-      <h2 class="privacy-policy-topic-title">{copy.text.privacyRightsTitle}</h2>
+      <h2 class="heading privacy-policy-topic-title">
+        {copy.text.privacyRightsTitle}
+      </h2>
       <p class="privacy-policy-text">
         {copy.text.privacyRightsLead} <EmailLink address={ebook.supportEmail} />
       </p>

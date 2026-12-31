@@ -23,12 +23,12 @@ const hasNumber = variant === SwatchVariant.NUMBER;
 <button
   aria-label={label}
   aria-pressed={isPressed}
-  class:list={['hover-raise swatch-button', variantClasses[variant]]}
+  class:list={['control hover-raise swatch-button', variantClasses[variant]]}
   data-part={part}
   type="button"
   {...dataAttributes}
 >
-  <span class="swatch-button-dot">
+  <span class="swatch-button-dot" data-part="swatch-dot">
     {hasNumber ? (
       <span class="swatch-button-number" data-part="swatch-number" />
     ) : (

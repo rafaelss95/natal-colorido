@@ -12,7 +12,7 @@ import { IconSize } from '#source/props/icons';
 import { PaperCardElement } from '#source/paper-card-element';
 import { PaperCardSize } from '#source/props/paper-card-size';
 ---
-<ul class="game-drawings-grid" data-part="game-grid" data-sorting>
+<ul class="game-drawings-grid plain-list" data-part="game-grid" data-sorting>
   <li class="game-drawings-grid-loading">{copy.text.gameListLoading}</li>
   {gameDrawings.map((drawing) => {
     const files = gameFiles(drawing.id);
