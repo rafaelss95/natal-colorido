@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { clipPaths } from '#drawing/kit/clip-paths-fixture';
 import { enrichedLayers, enrichedPage } from '#drawing/kit/enriched-page';
 
 const HIDDEN_AREA = 'M10 10L20 10L20 20Z';
@@ -15,13 +16,6 @@ const recolor = {
 const NESTED_ORIGINAL =
   '<svg x="0.00" y="0.00" width="720.00" height="900.00" viewBox="0 0 360 450"><path d="M0 0L5 5"/></svg>';
 
-function clipPathAttributes(text: string): ReadonlyArray<string | undefined> {
-  return Array.from(
-    text.matchAll(/<clipPath (?<attributes>[^>]*)>/gu),
-    ({ groups }) => groups?.attributes,
-  );
-}
-
 test('the two layers name their sprites apart so both can share one page', () => {
   const { behind, front } = enrichedLayers();
   expect(behind.nextSpriteIdentifier()).not.toBe(front.nextSpriteIdentifier());
@@ -31,11 +25,13 @@ test('a hidden area clips that part of the original out of both versions', () =>
   const { behind, front } = enrichedLayers();
   const page = enrichedPage({ behind, front, hiddenArea: HIDDEN_AREA, original, recolor: null });
   for (const text of [page.color, page.line]) {
-    expect(text).toContain(
-      `<path clip-rule="evenodd" d="M0 0H720V900H0Z${HIDDEN_AREA}"/></clipPath>`,
-    );
     expect(text).toContain(`<g clip-path="url(#hidden-area)">${NESTED_ORIGINAL}</g>`);
-    expect(clipPathAttributes(text)).toStrictEqual(['id="hidden-area"']);
+    expect(clipPaths(text)).toStrictEqual([
+      {
+        attributes: 'id="hidden-area"',
+        content: `<path clip-rule="evenodd" d="M0 0H720V900H0Z${HIDDEN_AREA}"/>`,
+      },
+    ]);
   }
 });
 
@@ -57,7 +53,9 @@ test('a recolor paints over the colored original and draws its ink again on top'
   expect(page.color).toContain(
     `<path d="M0 0H12V12H0Z"/></clipPath></defs><path d="M0 0H10V10H0Z" fill="#ffffff"/><g clip-path="url(#recolor-ink)">${ink}</g>`,
   );
-  expect(clipPathAttributes(page.color)).toStrictEqual(['id="recolor-ink"']);
+  expect(clipPaths(page.color)).toStrictEqual([
+    { attributes: 'id="recolor-ink"', content: '<path d="M0 0H12V12H0Z"/>' },
+  ]);
   expect(page.line).not.toContain('recolor-ink');
   expect(page.line).toContain(NESTED_ORIGINAL);
 });
