@@ -81,13 +81,12 @@ test('a refusal saved in another tab while the page loads stops the pixel too', 
 }) => {
   const pixel = await recordPixel(page);
   await page.addInitScript(
-    ({ choice, key }) => {
+    ({ choice, key }) =>
       document.addEventListener('readystatechange', () => {
         if (document.readyState === 'interactive') {
           localStorage.setItem(key, choice);
         }
-      });
-    },
+      }),
     { choice: CookieChoice.REFUSED, key: COOKIE_CHOICE_STORAGE_KEY },
   );
   await page.goto('/');

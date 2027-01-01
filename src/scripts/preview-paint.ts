@@ -57,13 +57,7 @@ function paintOnce(card: HTMLElement, order: number): void {
     paintCard(card, order);
     return;
   }
-  image.addEventListener(
-    'load',
-    () => {
-      paintCard(card, order);
-    },
-    { once: true },
-  );
+  image.addEventListener('load', () => paintCard(card, order), { once: true });
 }
 
 for (const card of previewGallery.querySelectorAll<HTMLElement>('[data-part="sample-card"]')) {

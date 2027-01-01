@@ -161,14 +161,14 @@ function drawCandyTree(drawing: Drawing, options: CandyTreeOptions): void {
   }
   for (const [index, radius] of [height * 0.3, height * 0.24, height * 0.18].entries()) {
     const centerY = baseY - height * 0.45 - index * height * 0.2;
-    const crown = ellipsePoints({
+    const crownPoints = ellipsePoints({
       centerX,
       centerY,
       count: 10,
       radiusX: radius,
       radiusY: radius * 0.55,
     });
-    drawing.shape(scallopsAlong(crown, radius * 0.22), {
+    drawing.shape(scallopsAlong(crownPoints, radius * 0.22), {
       fill: options.fill,
       shades: [
         { fill: options.shade, path: ellipse(centerX + 10, centerY + 10, radius, radius * 0.55) },

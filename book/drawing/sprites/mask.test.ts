@@ -49,7 +49,7 @@ test('dilate grows every pixel by the kernel and clips at the edges', () => {
   ]);
 });
 
-test('interior keeps the blocked pixels and what they enclose', () => {
+test('interior keeps the blocked pixels and what they enclose', () =>
   expect(maskRows(interior(ring))).toStrictEqual([
     '11111',
     '11111',
@@ -57,8 +57,7 @@ test('interior keeps the blocked pixels and what they enclose', () => {
     '11111',
     '11111',
     '00000',
-  ]);
-});
+  ]));
 
 test('inverse, combine and bounds work cell by cell', () => {
   const inside = combine(inverse(ring), interior(ring));

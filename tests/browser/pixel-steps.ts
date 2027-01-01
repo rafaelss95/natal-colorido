@@ -48,7 +48,7 @@ export async function recordPixel(
   if (choice != null) {
     await saveCookieChoice(page, choice);
   }
-  await page.addInitScript(() => {
+  await page.addInitScript(() =>
     document.addEventListener('click', (event) => {
       const isOnBuyButton = event
         .composedPath()
@@ -56,8 +56,8 @@ export async function recordPixel(
       if (isOnBuyButton) {
         event.preventDefault();
       }
-    });
-  });
+    }),
+  );
   await page.clock.install({ time: day });
   return pixel;
 }

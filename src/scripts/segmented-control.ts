@@ -20,9 +20,7 @@ for (const control of document.querySelectorAll<HTMLElement>('[data-part="segmen
   if (pill == null) {
     continue;
   }
-  const place = (): void => {
-    placePill(control, pill);
-  };
+  const place = (): void => placePill(control, pill);
   const resizeObserver = new ResizeObserver(place);
   for (const segment of control.querySelectorAll('button')) {
     resizeObserver.observe(segment);

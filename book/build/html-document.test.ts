@@ -16,6 +16,5 @@ test('embeds both book fonts before the page styles and escapes the title', () =
   expect(html.indexOf('font-family: Geist')).toBeLessThan(html.indexOf('.page { color: red; }'));
 });
 
-test('reads a style sheet that sits next to the build modules', () => {
-  expect(styleSheet('book.css')).toContain('size: A4 portrait;');
-});
+test('reads a style sheet that sits next to the build modules', () =>
+  expect(styleSheet('book.css')).toContain('size: A4 portrait;'));

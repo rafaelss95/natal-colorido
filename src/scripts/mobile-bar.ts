@@ -86,12 +86,6 @@ if (heroBuyButton != null) {
     },
     { threshold: visibilityThresholds },
   ).observe(heroBuyButton);
-  scroller.addEventListener(
-    'scroll',
-    () => {
-      hideBarAtTop(heroBuyButton);
-    },
-    { passive: true },
-  );
+  scroller.addEventListener('scroll', () => hideBarAtTop(heroBuyButton), { passive: true });
 }
 new ResizeObserver(keepRoomForBar).observe(bar);

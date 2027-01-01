@@ -118,7 +118,7 @@ function drawWall(drawing: Drawing): void {
 }
 
 function drawBone(drawing: Drawing, { angle, centerX, centerY, size }: BonePlacement): void {
-  drawing.group({ left: centerX, rotation: angle, scale: size, top: centerY }, () => {
+  drawing.group({ left: centerX, rotation: angle, scale: size, top: centerY }, () =>
     drawing.shape(
       'M-50 -10L50 -10C54 -30 80 -30 80 -14C92 -14 92 14 80 14C80 30 54 30 50 10L-50 10C-54 30 -80 30 -80 14C-92 14 -92 -14 -80 -14C-80 -30 -54 -30 -50 -10Z',
       {
@@ -127,8 +127,8 @@ function drawBone(drawing: Drawing, { angle, centerX, centerY, size }: BonePlace
         lineWidth: 5,
         shades: [{ fill: Color.ICING_SHADE, path: 'M-100 2L100 2L100 40L-100 40Z' }],
       },
-    );
-  });
+    ),
+  );
 }
 
 function drawStocking(drawing: Drawing, { fill, left, shade }: StockingPlacement): void {

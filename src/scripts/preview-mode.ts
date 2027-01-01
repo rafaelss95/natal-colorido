@@ -23,9 +23,7 @@ function setPreviewMode(mode: string): void {
 }
 
 for (const tab of previewTabs) {
-  tab.addEventListener('click', () => {
-    setPreviewMode(tab.dataset.mode ?? 'line');
-  });
+  tab.addEventListener('click', () => setPreviewMode(tab.dataset.mode ?? 'line'));
   if (tab.dataset.mode !== 'color') {
     continue;
   }

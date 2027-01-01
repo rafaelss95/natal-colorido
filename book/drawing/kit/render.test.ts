@@ -37,7 +37,7 @@ function sampleDrawing(): Drawing {
   return drawing;
 }
 
-test('the color version paints shades clipped to their shape and scales strokes to the group', () => {
+test('the color version paints shades clipped to their shape and scales strokes to the group', () =>
   expect(renderDrawing(sampleDrawing(), Version.COLOR)).toBe(
     [
       '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 100 100">',
@@ -55,10 +55,9 @@ test('the color version paints shades clipped to their shape and scales strokes 
       '<path d="M0 0L5 5Z" fill="none" fill-rule="evenodd"/>',
       '</svg>\n',
     ].join(''),
-  );
-});
+  ));
 
-test('the line version leaves shapes white, drops shades and paint, and inks every line', () => {
+test('the line version leaves shapes white, drops shades and paint, and inks every line', () =>
   expect(renderDrawing(sampleDrawing(), Version.LINE)).toBe(
     [
       '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 100 100">',
@@ -72,8 +71,7 @@ test('the line version leaves shapes white, drops shades and paint, and inks eve
       '<path d="M0 0L5 5Z" fill="none" fill-rule="evenodd"/>',
       '</svg>\n',
     ].join(''),
-  );
-});
+  ));
 
 test('renderBody names clip paths with the given prefix so two bodies can share a page', () => {
   const body = renderBody(sampleDrawing(), Version.COLOR, 'b');

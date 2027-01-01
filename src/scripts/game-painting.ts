@@ -322,9 +322,7 @@ function tapNumber(drawing: ActiveDrawing, { clientX, clientY, point }: SheetTap
 
 addEventListener('pagehide', persistThumbnail);
 document.addEventListener('visibilitychange', persistThumbnail);
-onSheetTap((point) => {
-  tapDrawing(point.left, point.top);
-});
+onSheetTap((point) => tapDrawing(point.left, point.top));
 numberSwatches.addEventListener('click', (event) => {
   const swatch = closestTo(event, '[data-part="game-swatch"]');
   if (swatch == null) {
@@ -338,9 +336,7 @@ numberSwatches.addEventListener('click', (event) => {
   drawAll();
 });
 for (const button of modeButtons) {
-  button.addEventListener('click', () => {
-    setMode(paintModeOf(button.dataset.mode));
-  });
+  button.addEventListener('click', () => setMode(paintModeOf(button.dataset.mode)));
 }
 peekButton.addEventListener('click', () => {
   setPeeking(!paintingState.isPeeking);
@@ -355,9 +351,7 @@ requiredElement('[data-part="game-restart-open"]', HTMLButtonElement).addEventLi
 );
 requiredElement('[data-part="game-restart-cancel"]', HTMLButtonElement).addEventListener(
   'click',
-  () => {
-    restartDialog.close();
-  },
+  () => restartDialog.close(),
 );
 requiredElement('[data-part="game-restart-confirm"]', HTMLButtonElement).addEventListener(
   'click',

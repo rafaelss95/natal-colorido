@@ -29,13 +29,12 @@ function squareRows(sideLength: number): ReadonlyArray<string> {
   ].flat();
 }
 
-test('puts the label at the deepest point of the region with a size from its depth', () => {
+test('puts the label at the deepest point of the region with a size from its depth', () =>
   expect(placedLabel(squareRows(MEDIUM_SQUARE_SIDE_LENGTH))).toStrictEqual({
     column: 11,
     row: 11,
     size: 11.6,
-  });
-});
+  }));
 
 test('clamps the label size between ten and thirty pixels', () => {
   expect(placedLabel(squareRows(SMALL_SQUARE_SIDE_LENGTH))).toStrictEqual({
@@ -50,9 +49,8 @@ test('clamps the label size between ten and thirty pixels', () => {
   });
 });
 
-test('leaves a thin region without a label', () => {
-  expect(placedLabel(squareRows(THIN_SQUARE_SIDE_LENGTH))).toBeNull();
-});
+test('leaves a thin region without a label', () =>
+  expect(placedLabel(squareRows(THIN_SQUARE_SIDE_LENGTH))).toBeNull());
 
 test('keeps the label away from the edge of the image', () => {
   const rows = Array.from(

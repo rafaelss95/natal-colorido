@@ -129,8 +129,18 @@ function drawHat(drawing: Drawing, { centerX, fill, shade, top }: Garment): void
     fill: Color.WHITE,
     lineWidth: 5,
   });
-  const pompom = ellipsePoints({ centerX, centerY: top + 22, count: 8, radiusX: 28, radiusY: 26 });
-  drawing.shape(scallopsAlong(pompom, 9), { colorWidth: 5, fill: Color.WHITE, lineWidth: 4.5 });
+  const pompomPoints = ellipsePoints({
+    centerX,
+    centerY: top + 22,
+    count: 8,
+    radiusX: 28,
+    radiusY: 26,
+  });
+  drawing.shape(scallopsAlong(pompomPoints, 9), {
+    colorWidth: 5,
+    fill: Color.WHITE,
+    lineWidth: 4.5,
+  });
 }
 
 function drawMitten(
@@ -181,13 +191,13 @@ function drawScarf(drawing: Drawing, { centerX, fill, shade, top }: Garment): vo
       { colorWidth: 4.5, fill: Color.WHITE, lineWidth: 4 },
     );
   }
-  const fringe: string[] = [];
+  const fringePoints: string[] = [];
   for (let step = 0; step < 6; step += 1) {
-    fringe.push(
+    fringePoints.push(
       svgPath`M${centerX - 34 + step * 14} ${top + 230}L${centerX - 34 + step * 14} ${top + 256}`,
     );
   }
-  drawing.line(fringe.join(' '), { colorWidth: 5, lineWidth: 4.5 });
+  drawing.line(fringePoints.join(' '), { colorWidth: 5, lineWidth: 4.5 });
 }
 
 function drawSock(drawing: Drawing, { centerX, fill, shade, top }: Garment): void {

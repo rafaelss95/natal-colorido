@@ -51,23 +51,25 @@ function menuBackdropTop(menu: HTMLElement): string {
 }
 
 async function enlargeLetters(page: Page, ratio: number): Promise<void> {
-  await page.addInitScript((lettersRatio) => {
-    document.addEventListener('DOMContentLoaded', () => {
-      const elements = [document.body];
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT, (node) =>
-        node instanceof HTMLElement ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
-      );
-      while (walker.nextNode() != null) {
-        if (!(walker.currentNode instanceof HTMLElement)) {
-          continue;
+  await page.addInitScript(
+    (lettersRatio) =>
+      document.addEventListener('DOMContentLoaded', () => {
+        const elements = [document.body];
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT, (node) =>
+          node instanceof HTMLElement ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+        );
+        while (walker.nextNode() != null) {
+          if (!(walker.currentNode instanceof HTMLElement)) {
+            continue;
+          }
+          elements.push(walker.currentNode);
         }
-        elements.push(walker.currentNode);
-      }
-      const sizes = Array.from(elements, (element) => getComputedStyle(element).fontSize);
-      for (const [index, element] of elements.entries()) {
-        const size = `calc(${sizes[index] ?? '1rem'} * ${String(lettersRatio)})`;
-        element.style.setProperty('font-size', size, 'important');
-      }
-    });
-  }, ratio);
+        const sizes = Array.from(elements, (element) => getComputedStyle(element).fontSize);
+        for (const [index, element] of elements.entries()) {
+          const size = `calc(${sizes[index] ?? '1rem'} * ${String(lettersRatio)})`;
+          element.style.setProperty('font-size', size, 'important');
+        }
+      }),
+    ratio,
+  );
 }

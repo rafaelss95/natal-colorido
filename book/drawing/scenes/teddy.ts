@@ -153,8 +153,14 @@ function drawHead(drawing: Drawing): void {
     fill: Color.WHITE,
     shades: [{ fill: Color.ICING_SHADE, path: 'M196 278L524 278L524 300L196 300Z' }],
   });
-  const pompom = ellipsePoints({ centerX: 604, centerY: 156, count: 9, radiusX: 36, radiusY: 34 });
-  drawing.shape(scallopsAlong(pompom, 10), {
+  const pompomPoints = ellipsePoints({
+    centerX: 604,
+    centerY: 156,
+    count: 9,
+    radiusX: 36,
+    radiusY: 34,
+  });
+  drawing.shape(scallopsAlong(pompomPoints, 10), {
     fill: Color.WHITE,
     shades: [{ fill: Color.ICING_SHADE, path: circle(616, 168, 34) }],
   });

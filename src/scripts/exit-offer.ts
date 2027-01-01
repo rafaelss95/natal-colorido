@@ -40,9 +40,7 @@ export function startExitOffer(storage: ExitOfferStorage): void {
       dialog.close();
     }
   });
-  closeButton.addEventListener('click', () => {
-    dialog.close();
-  });
+  closeButton.addEventListener('click', () => dialog.close());
   dialog.dataset.ready = '';
 }
 

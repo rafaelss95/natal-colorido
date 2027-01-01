@@ -147,12 +147,12 @@ test('the zoom in tooltip shows above the colors beside the drawing', async ({ p
   const placement = await tooltipPlacement(zoomIn);
   const tooltipLeft = placement.center - pixelNumber(style.width) * HALF_RATIO;
   const [red = 0, green = 0, blue = 0] = (style.background.match(/\d+/gu) ?? []).map(Number);
-  const color = await shownColor(
+  const shownChannels = await shownColor(
     page,
     tooltipLeft + TOOLTIP_EDGE_INSET_IN_PIXELS,
     placement.top + pixelNumber(style.height) * HALF_RATIO,
   );
-  const [shownRed = 0, shownGreen = 0, shownBlue = 0] = color;
+  const [shownRed = 0, shownGreen = 0, shownBlue = 0] = shownChannels;
   expect(Math.abs(shownRed - red)).toBeLessThanOrEqual(COLOR_TOLERANCE_NUMBER);
   expect(Math.abs(shownGreen - green)).toBeLessThanOrEqual(COLOR_TOLERANCE_NUMBER);
   expect(Math.abs(shownBlue - blue)).toBeLessThanOrEqual(COLOR_TOLERANCE_NUMBER);

@@ -5,13 +5,13 @@ const FARTHEST_SEARCH_PASS_COUNT = 3;
 const CLEANUP_TOLERANCE_SHARE = 0.5;
 const MINIMUM_POLYGON_POINT_COUNT = 2;
 
-export function approximatePolygon(contour: Contour, epsilon: number): Contour {
-  const count = contour.length;
+export function approximatePolygon(contourPoints: Contour, epsilon: number): Contour {
+  const count = contourPoints.length;
   if (count === 0) {
     return [];
   }
   const squaredEpsilon = epsilon * epsilon;
-  const kept = simplifiedPoints(contour, squaredEpsilon);
+  const kept = simplifiedPoints(contourPoints, squaredEpsilon);
   return cleanedPoints(kept, squaredEpsilon);
 }
 
@@ -61,19 +61,19 @@ function cleanedPoints(kept: ReadonlyArray<PixelPoint>, squaredEpsilon: number):
   return points.slice(0, keptCount);
 }
 
-function farthestSplit(contour: Contour, squaredEpsilon: number): FarthestSplit {
-  const count = contour.length;
+function farthestSplit(contourPoints: Contour, squaredEpsilon: number): FarthestSplit {
+  const count = contourPoints.length;
   let position = 0;
   let farthestOffset = 0;
   let isWithinEpsilon = false;
-  let start = itemAt(contour, 0);
+  let start = itemAt(contourPoints, 0);
   for (let pass = 0; pass < FARTHEST_SEARCH_PASS_COUNT; pass += 1) {
     let farthestDistance = 0;
     position = (position + farthestOffset) % count;
-    start = itemAt(contour, position);
+    start = itemAt(contourPoints, position);
     position = (position + 1) % count;
     for (let offset = 1; offset < count; offset += 1) {
-      const point = itemAt(contour, position);
+      const point = itemAt(contourPoints, position);
       position = (position + 1) % count;
       const deltaColumn = point.column - start.column;
       const deltaRow = point.row - start.row;
@@ -88,12 +88,12 @@ function farthestSplit(contour: Contour, squaredEpsilon: number): FarthestSplit 
   return { farthestOffset, isWithinEpsilon, position, start };
 }
 
-function simplifiedPoints(contour: Contour, squaredEpsilon: number): PixelPoint[] {
-  const count = contour.length;
+function simplifiedPoints(contourPoints: Contour, squaredEpsilon: number): PixelPoint[] {
+  const count = contourPoints.length;
   const kept: PixelPoint[] = [];
   const stack: SliceRange[] = [];
   const { farthestOffset, isWithinEpsilon, position, start } = farthestSplit(
-    contour,
+    contourPoints,
     squaredEpsilon,
   );
   if (isWithinEpsilon) {
@@ -105,9 +105,9 @@ function simplifiedPoints(contour: Contour, squaredEpsilon: number): PixelPoint[
   }
   while (stack.length > 0) {
     const slice = stack.pop() ?? { end: 0, start: 0 };
-    const end = itemAt(contour, slice.end);
+    const end = itemAt(contourPoints, slice.end);
     let cursor = slice.start;
-    const first = itemAt(contour, cursor);
+    const first = itemAt(contourPoints, cursor);
     cursor = (cursor + 1) % count;
     if (cursor === slice.end) {
       kept.push(first);
@@ -117,7 +117,7 @@ function simplifiedPoints(contour: Contour, squaredEpsilon: number): PixelPoint[
     let farthestDistance = 0;
     let splitAt = slice.start;
     while (cursor !== slice.end) {
-      const distance = scaledSegmentDistance(itemAt(contour, cursor), chord);
+      const distance = scaledSegmentDistance(itemAt(contourPoints, cursor), chord);
       cursor = (cursor + 1) % count;
       if (distance > farthestDistance) {
         farthestDistance = distance;

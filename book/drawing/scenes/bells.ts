@@ -68,9 +68,7 @@ function drawBellPair(drawing: Drawing): void {
     });
     drawBellStars(drawing);
   });
-  drawing.group({ left: 490, rotation: -12, scale: 1.4, top: 560 }, () => {
-    drawBellStars(drawing);
-  });
+  drawing.group({ left: 490, rotation: -12, scale: 1.4, top: 560 }, () => drawBellStars(drawing));
 }
 
 function drawCandles(drawing: Drawing): void {

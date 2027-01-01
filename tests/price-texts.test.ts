@@ -28,9 +28,8 @@ test('every shown price comes from the price in cents', () => {
   expect(REGULAR_PRICE_TEXT).toBe(formattedPrice(prices.regularInCents));
 });
 
-test('the discount seal rounds the saving to a whole percent', () => {
-  expect(prices.discountPercent).toBe(FIFTY_PERCENT);
-});
+test('the discount seal rounds the saving to a whole percent', () =>
+  expect(prices.discountPercent).toBe(FIFTY_PERCENT));
 
 test('the price per page follows the price of each phase', () => {
   expect(phaseTexts.pricePerPage[PricePhase.OFFER]).toBe(
@@ -52,7 +51,7 @@ test('the exit offer says that the price doubles only while waiting doubles it',
   expect(phaseTexts.exitOfferTitle[PricePhase.REGULAR]).toBe(copy.text.exitOfferTitle);
 });
 
-test('phases that share a text render it once and a missing text renders nothing', () => {
+test('phases that share a text render it once and a missing text renders nothing', () =>
   expect(
     phaseGroups({
       [PricePhase.LAST_DAY]: 'soon',
@@ -63,8 +62,7 @@ test('phases that share a text render it once and a missing text renders nothing
   ).toStrictEqual([
     { phases: [PricePhase.LAST_DAY, PricePhase.LAST_DAYS], text: 'soon' },
     { phases: [PricePhase.OFFER], text: 'later' },
-  ]);
-});
+  ]));
 
 function styledFiles(): ReadonlyArray<string> {
   return execFileSync('git', ['ls-files', 'src'], { cwd: REPOSITORY_ROOT, encoding: 'utf8' })

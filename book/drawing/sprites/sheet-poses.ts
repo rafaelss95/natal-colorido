@@ -28,7 +28,7 @@ export enum SheetColor {
 
 export const sheetPoses = [
   {
-    background: [],
+    backgroundLabels: [],
     name: SpriteName.ALGODAO_BIRD,
     regions: [
       { color: SheetColor.HAT, labels: [4, 9, 5] },
@@ -40,7 +40,7 @@ export const sheetPoses = [
     source: 'algodao/bird.svg',
   },
   {
-    background: [],
+    backgroundLabels: [],
     name: SpriteName.ALGODAO_ORNAMENT,
     regions: [
       { color: SheetColor.HAT, labels: [5, 10, 6] },
@@ -52,7 +52,7 @@ export const sheetPoses = [
     source: 'algodao/ornament.svg',
   },
   {
-    background: [],
+    backgroundLabels: [],
     name: SpriteName.ALGODAO_GIFT,
     regions: [
       { color: SheetColor.HAT, labels: [3, 14, 4] },
@@ -64,7 +64,7 @@ export const sheetPoses = [
     source: 'algodao/gift.svg',
   },
   {
-    background: [],
+    backgroundLabels: [],
     name: SpriteName.ALGODAO_JUGGLING,
     regions: [
       { color: SheetColor.HAT, labels: [4, 11, 6] },
@@ -75,7 +75,7 @@ export const sheetPoses = [
     source: 'algodao/juggling.svg',
   },
   {
-    background: [],
+    backgroundLabels: [],
     name: SpriteName.ALGODAO_STAR,
     regions: [
       { color: SheetColor.HAT, labels: [5, 11, 6] },
@@ -86,7 +86,7 @@ export const sheetPoses = [
     source: 'algodao/star.svg',
   },
   {
-    background: [],
+    backgroundLabels: [],
     name: SpriteName.ALGODAO_BROOM,
     regions: [
       { color: SheetColor.HAT, labels: [5, 13, 7] },
@@ -98,7 +98,7 @@ export const sheetPoses = [
     source: 'algodao/broom.svg',
   },
   {
-    background: [],
+    backgroundLabels: [],
     name: SpriteName.ALGODAO_DRUM,
     regions: [
       { color: SheetColor.HAT, labels: [4, 16, 6] },
@@ -112,7 +112,7 @@ export const sheetPoses = [
     source: 'algodao/drum.svg',
   },
   {
-    background: [4],
+    backgroundLabels: [4],
     name: SpriteName.ALGODAO_TIPPING_HAT,
     regions: [
       { color: SheetColor.HAT, labels: [5, 11, 8, 10] },
@@ -122,7 +122,7 @@ export const sheetPoses = [
     source: 'algodao/tipping-hat.svg',
   },
   {
-    background: [22],
+    backgroundLabels: [22],
     name: SpriteName.ALGODAO_CANDY_CANE,
     regions: [
       { color: SheetColor.HAT, labels: [4, 17, 5] },
@@ -133,7 +133,7 @@ export const sheetPoses = [
     source: 'algodao/candy-cane.svg',
   },
   {
-    background: [],
+    backgroundLabels: [],
     name: SpriteName.CRISPIM_WALKING_WITH_SACK,
     regions: [
       { color: SheetColor.RED, labels: [4, 36, 25, 27, 29, 11, 7, 31, 21, 17] },
@@ -148,7 +148,7 @@ export const sheetPoses = [
     source: 'crispim/walking-with-sack.svg',
   },
   {
-    background: [],
+    backgroundLabels: [],
     name: SpriteName.CRISPIM_KNEELING_WITH_GIFT,
     regions: [
       { color: SheetColor.RED, labels: [2, 5, 17, 30, 31, 3] },
@@ -163,7 +163,7 @@ export const sheetPoses = [
     source: 'crispim/kneeling-with-gift.svg',
   },
   {
-    background: [],
+    backgroundLabels: [],
     name: SpriteName.CRISPIM_RINGING_BELL,
     regions: [
       { color: SheetColor.RED, labels: [4, 33, 5, 25, 22, 14, 18, 12, 10] },
@@ -176,7 +176,7 @@ export const sheetPoses = [
     source: 'crispim/ringing-bell.svg',
   },
   {
-    background: [],
+    backgroundLabels: [],
     name: SpriteName.CRISPIM_PACKING_SACK,
     regions: [
       { color: SheetColor.RED, labels: [5, 28, 31, 4, 16, 17, 26, 39] },
@@ -191,7 +191,7 @@ export const sheetPoses = [
     source: 'crispim/packing-sack.svg',
   },
   {
-    background: [],
+    backgroundLabels: [],
     name: SpriteName.CRISPIM_SLEDDING,
     regions: [
       { color: SheetColor.RED, labels: [4, 14, 27, 12, 8, 20, 30, 38, 53, 54] },
@@ -210,7 +210,7 @@ export const sheetPoses = [
     source: 'crispim/sledding.svg',
   },
   {
-    background: [23],
+    backgroundLabels: [23],
     name: SpriteName.RUBI_SITTING,
     regions: [
       { color: SheetColor.BODY, labels: [2, 5, 15, 1, 7, 9, 14] },
@@ -224,7 +224,7 @@ export const sheetPoses = [
     source: 'rubi/sitting.svg',
   },
   {
-    background: [],
+    backgroundLabels: [],
     name: SpriteName.RUBI_LEAPING,
     regions: [
       { color: SheetColor.BODY, labels: [2, 9, 1, 7, 5, 8] },
@@ -238,7 +238,7 @@ export const sheetPoses = [
     source: 'rubi/leaping.svg',
   },
   {
-    background: [],
+    backgroundLabels: [],
     name: SpriteName.RUBI_PRANCING,
     regions: [
       { color: SheetColor.BODY, labels: [2, 1, 12, 5, 7, 9, 8] },
@@ -252,7 +252,7 @@ export const sheetPoses = [
     source: 'rubi/prancing.svg',
   },
   {
-    background: [],
+    backgroundLabels: [],
     name: SpriteName.RUBI_SNIFFING_STAR,
     regions: [
       { color: SheetColor.BODY, labels: [2, 6, 1, 5, 11, 7] },
@@ -267,7 +267,7 @@ export const sheetPoses = [
     source: 'rubi/sniffing-star.svg',
   },
   {
-    background: [],
+    backgroundLabels: [],
     name: SpriteName.RUBI_ORNAMENT,
     regions: [
       { color: SheetColor.BODY, labels: [2, 1, 6, 4, 8] },

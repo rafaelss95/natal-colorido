@@ -51,9 +51,9 @@ export function drawNutcracker(): Drawing {
   });
   drum(drawing, { baseY: 860, centerX: 140, height: 110, width: 160 });
   blocks(drawing, { baseY: 870, left: 520, size: 56 });
-  drawing.group({ left: 610, scale: 0.5, top: 640 }, () => {
-    teddy(drawing, { baseY: 0, centerX: 0, size: 1 });
-  });
+  drawing.group({ left: 610, scale: 0.5, top: 640 }, () =>
+    teddy(drawing, { baseY: 0, centerX: 0, size: 1 }),
+  );
   holly(drawing, { centerX: 60, centerY: 680, size: 0.9 });
   candyCane(drawing, { bottom: 880, left: 660, top: 700 });
   return drawing;

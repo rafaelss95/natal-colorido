@@ -92,11 +92,11 @@ async function contrastMargin(text: Locator): Promise<number> {
   const pixels = await sharp(image).removeAlpha().raw().toBuffer();
   let lowest = Number.POSITIVE_INFINITY;
   for (let offset = 0; offset < pixels.length; offset += ink.channels.length) {
-    const background = [...pixels.subarray(offset, offset + ink.channels.length)];
-    const shown = background.map(
+    const backgroundChannels = [...pixels.subarray(offset, offset + ink.channels.length)];
+    const shown = backgroundChannels.map(
       (value, channel) => (ink.channels[channel] ?? 0) * ink.alpha + value * (1 - ink.alpha),
     );
-    const [lighter = 0, darker = 0] = [luminance(shown), luminance(background)].toSorted(
+    const [lighter = 0, darker = 0] = [luminance(shown), luminance(backgroundChannels)].toSorted(
       (one, other) => other - one,
     );
     lowest = Math.min(lowest, (lighter + FLARE_RATIO) / (darker + FLARE_RATIO));

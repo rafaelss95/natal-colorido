@@ -192,8 +192,18 @@ function puppyHat(drawing: Drawing): void {
     fill: Color.WHITE,
     lineWidth: 5,
   });
-  const pompom = ellipsePoints({ centerX: 104, centerY: -300, count: 7, radiusX: 20, radiusY: 18 });
-  drawing.shape(scallopsAlong(pompom, 7), { colorWidth: 5, fill: Color.WHITE, lineWidth: 4.5 });
+  const pompomPoints = ellipsePoints({
+    centerX: 104,
+    centerY: -300,
+    count: 7,
+    radiusX: 20,
+    radiusY: 18,
+  });
+  drawing.shape(scallopsAlong(pompomPoints, 7), {
+    colorWidth: 5,
+    fill: Color.WHITE,
+    lineWidth: 4.5,
+  });
 }
 
 function teddyHead(drawing: Drawing, { fur, furShade, muzzle }: TeddyColors): void {

@@ -112,12 +112,12 @@ function drawGiftBox(drawing: Drawing): void {
       });
     }
   }
-  drawing.group({ left: 410, rotation: -15, scale: 0.7, top: 500 }, () => {
+  drawing.group({ left: 410, rotation: -15, scale: 0.7, top: 500 }, () =>
     drawing.shape('M0 0C40 -60 100 -50 90 10C80 50 30 30 0 0Z', {
       fill: Color.GOLD,
       shades: [{ fill: Color.GOLD_SHADE, path: 'M0 0L100 0L100 60L0 60Z' }],
-    });
-  });
+    }),
+  );
 }
 
 function drawYarn(drawing: Drawing, options: YarnOptions): void {

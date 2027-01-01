@@ -29,13 +29,9 @@ function press(element: HTMLElement | null): void {
   });
 }
 
-document.addEventListener(
-  'pointerdown',
-  (event) => {
-    press(pressTarget(event.target));
-  },
-  { passive: true },
-);
+document.addEventListener('pointerdown', (event) => press(pressTarget(event.target)), {
+  passive: true,
+});
 document.addEventListener('keydown', (event) => {
   if (event.repeat || (event.key !== 'Enter' && event.key !== ' ')) {
     return;

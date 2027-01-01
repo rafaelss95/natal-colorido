@@ -31,7 +31,7 @@ export async function buildPageSprite(
   originals: string,
   source: PageSpriteSource,
 ): Promise<Sprite> {
-  const patterns = [backgroundPatterns, source.drop].flat();
+  const patterns = [backgroundPatterns, source.droppedPatterns].flat();
   const lineSource = readSvgSource(readFileSync(join(originals, source.line), 'utf8'));
   const colorSource = readSvgSource(readFileSync(join(originals, source.color), 'utf8'));
   const lineInner = inheritedGroup(lineSource, withoutPatterns(lineSource.inner, patterns));
@@ -111,7 +111,7 @@ function silhouette(dark: Mask): Mask {
 
 export type PageSpriteSource = {
   color: string;
-  drop: ReadonlyArray<RegExp>;
+  droppedPatterns: ReadonlyArray<RegExp>;
   line: string;
   registration: Registration;
 };

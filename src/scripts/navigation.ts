@@ -41,11 +41,13 @@ function scrollToHash(): void {
     scroller.scrollTo({ top: 0 });
     return;
   }
-  timers.hash = setTimeout(() => {
-    document
-      .querySelector(`#${CSS.escape(id)}`)
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, HASH_SCROLL_DELAY_IN_MILLISECONDS);
+  timers.hash = setTimeout(
+    () =>
+      document
+        .querySelector(`#${CSS.escape(id)}`)
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+    HASH_SCROLL_DELAY_IN_MILLISECONDS,
+  );
 }
 
 function currentSectionId(): string | null {

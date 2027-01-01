@@ -14,11 +14,10 @@ test('only production with a project key records sessions', () => {
   expect(sessionReplayOptions({ ...replay, projectKey: null }, true)).toBeNull();
 });
 
-test('a session id is a UUID version 7 that starts at the given time and keeps the random part', () => {
+test('a session id is a UUID version 7 that starts at the given time and keeps the random part', () =>
   expect(sessionIdentifierAt(SESSION_START.getTime(), RANDOM_IDENTIFIER)).toBe(
     '01a2803a-1aeb-7c3d-8e4f-5a6b7c8d9e0f',
-  );
-});
+  ));
 
 test('a session id from a random UUID is a valid UUID version 7', () => {
   expect(sessionIdentifierAt(Date.now(), crypto.randomUUID())).toMatch(VERSION_SEVEN_PATTERN);

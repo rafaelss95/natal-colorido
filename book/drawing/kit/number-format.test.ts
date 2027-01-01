@@ -30,11 +30,9 @@ const roundCases = [
 
 test.each(formatCases)(
   'formatFixed writes $value with $digitCount digits as $expected',
-  (fixture) => {
-    expect(formatFixed(fixture.value, fixture.digitCount)).toBe(fixture.expected);
-  },
+  (fixture) => expect(formatFixed(fixture.value, fixture.digitCount)).toBe(fixture.expected),
 );
 
-test.each(roundCases)('roundToDigits rounds $value to $expected', (fixture) => {
-  expect(roundToDigits(fixture.value, fixture.digitCount)).toBe(fixture.expected);
-});
+test.each(roundCases)('roundToDigits rounds $value to $expected', (fixture) =>
+  expect(roundToDigits(fixture.value, fixture.digitCount)).toBe(fixture.expected),
+);

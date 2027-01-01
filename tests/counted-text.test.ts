@@ -16,6 +16,5 @@ test('a counted text puts the number before the form that agrees with it', () =>
   expect(countedText(MANY_COUNT, 'one', 'many')).toBe('2 many');
 });
 
-test('a large count is grouped by thousands as in Brazil', () => {
-  expect(groupedNumber(THOUSANDS_COUNT)).toBe('1.200');
-});
+test('a large count is grouped by thousands as in Brazil', () =>
+  expect(groupedNumber(THOUSANDS_COUNT)).toBe('1.200'));
