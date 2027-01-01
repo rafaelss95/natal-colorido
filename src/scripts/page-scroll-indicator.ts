@@ -21,9 +21,7 @@ class ScrollIndicator {
       'scroll',
       () => {
         cancelAnimationFrame(this.#frame);
-        this.#frame = requestAnimationFrame(() => {
-          this.#showThumb();
-        });
+        this.#frame = requestAnimationFrame(() => this.#showThumb());
       },
       { passive: true },
     );

@@ -204,10 +204,10 @@ export function indexSheets(assets: BookAssets): string {
     ({ id, level, title }, index) =>
       `<div class="thumb"><img alt="" class="thumb-image" src="${thumbnailUrl(assets, id)}"><p class="thumb-title"><span class="drawing-number">${String(index + 1)}</span>${escapeHtml(title)} ${levelStarsHtml(level, 'level-stars')}</p></div>`,
   );
-  const sheets = pageGroups(cells, INDEX_PAGE_DRAWING_COUNT).map((page, index) => {
+  const sheets = pageGroups(cells, INDEX_PAGE_DRAWING_COUNT).map((pageCells, index) => {
     const heading =
       index === 0 ? bookCopy.text.bookIndexTitle : bookCopy.text.bookIndexContinuedTitle;
-    return `<section class="sheet text-sheet"><h2 class="page-heading">${escapeHtml(heading)}</h2><div class="thumb-grid">${page.join('')}</div></section>`;
+    return `<section class="sheet text-sheet"><h2 class="page-heading">${escapeHtml(heading)}</h2><div class="thumb-grid">${pageCells.join('')}</div></section>`;
   });
   return sheets.join('');
 }

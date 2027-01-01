@@ -12,7 +12,7 @@ function product(now: Date): unknown {
   return jsonValue(productStructuredData({ ...page, now }));
 }
 
-test('during the Christmas offer the product carries the offer price until the 24th', () => {
+test('during the Christmas offer the product carries the offer price until the 24th', () =>
   expect(product(new Date('2026-12-12T12:00:00Z'))).toMatchObject({
     name: copy.text.ebookTitle,
     offers: {
@@ -22,8 +22,7 @@ test('during the Christmas offer the product carries the offer price until the 2
       priceValidUntil: '2026-12-24',
       url: page.pageUrl,
     },
-  });
-});
+  }));
 
 test('outside the offer the product carries the regular price with no end date', () => {
   const offers = valueAt(product(new Date('2027-02-10T12:00:00Z')), ['offers']);

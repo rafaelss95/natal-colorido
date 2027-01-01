@@ -59,9 +59,7 @@ export function drawPolarBear(sprites: SpriteSource): Drawing {
     const treeY = 360 + (treeX + 10) * 0.25;
     pine(drawing, { baseY: treeY + 10, centerX: treeX, height: 140, width: 64 });
   }
-  drawing.group({ left: 360, rotation: 24, top: 560 }, () => {
-    drawSled(drawing);
-  });
+  drawing.group({ left: 360, rotation: 24, top: 560 }, () => drawSled(drawing));
   for (const { centerX, centerY, radius } of snowballs) {
     drawing.shape(circle(centerX, centerY, radius), {
       colorWidth: 4,
@@ -72,9 +70,9 @@ export function drawPolarBear(sprites: SpriteSource): Drawing {
   }
   bunny(drawing, { baseY: 850, centerX: 120, size: 0.55 });
   bunny(drawing, { baseY: 870, centerX: 230, fill: Color.TAN, shade: Color.TAN_SHADE, size: 0.45 });
-  drawing.group({ left: 600, scale: 0.5, top: 860 }, () => {
-    character(drawing, sprites(SpriteName.ALGODAO_DRUM), { baseY: 0, centerX: 0, height: 500 });
-  });
+  drawing.group({ left: 600, scale: 0.5, top: 860 }, () =>
+    character(drawing, sprites(SpriteName.ALGODAO_DRUM), { baseY: 0, centerX: 0, height: 500 }),
+  );
   flurry(drawing, snowflakes, 12);
   return drawing;
 }

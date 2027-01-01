@@ -38,9 +38,7 @@ test('a book stops on saved digests it cannot read instead of dropping them', ()
   const files = madeFiles(DeliveredProduct.BOOK);
   for (const savedText of ['<<<<<<< ours\n', '{ "book/out/correio-do-crispim.pdf": 7 }\n']) {
     const root = writeTree({ ...files, 'book/delivered-files.json': savedText });
-    expect(() => {
-      saveDeliveredDigests(root, DeliveredProduct.BOOK);
-    }).toThrow(BrokenDigestFileError);
+    expect(() => saveDeliveredDigests(root, DeliveredProduct.BOOK)).toThrow(BrokenDigestFileError);
     expect(readFileSync(join(root, 'book/delivered-files.json'), 'utf8')).toBe(savedText);
   }
 });

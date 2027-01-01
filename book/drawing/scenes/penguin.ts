@@ -154,8 +154,14 @@ function drawHat(drawing: Drawing): void {
     fill: Color.WHITE,
     shades: [{ fill: Color.ICING_SHADE, path: 'M256 378L464 378L464 396L256 396Z' }],
   });
-  const pompom = ellipsePoints({ centerX: 360, centerY: 250, count: 9, radiusX: 30, radiusY: 26 });
-  drawing.shape(scallopsAlong(pompom, 8), {
+  const pompomPoints = ellipsePoints({
+    centerX: 360,
+    centerY: 250,
+    count: 9,
+    radiusX: 30,
+    radiusY: 26,
+  });
+  drawing.shape(scallopsAlong(pompomPoints, 8), {
     fill: Color.WHITE,
     shades: [{ fill: Color.ICING_SHADE, path: circle(370, 260, 28) }],
   });

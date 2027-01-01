@@ -171,9 +171,7 @@ function stateOfProgress(progress: DrawingProgress | undefined): DrawingState {
 }
 
 for (const button of filterButtons) {
-  button.addEventListener('click', () => {
-    setFilter(button.dataset.mode);
-  });
+  button.addEventListener('click', () => setFilter(button.dataset.mode));
 }
 grid.addEventListener('click', (event) => {
   if (closestTo(event, '[data-part="game-more-button"]') != null) {

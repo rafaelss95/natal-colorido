@@ -28,7 +28,7 @@ const analysis = {
   size: { height: SHEET_HEIGHT_IN_PIXELS, width: SHEET_WIDTH_IN_PIXELS },
 } as const;
 
-test('writes a drawing as a typed module that names its colors with the shared enum', () => {
+test('writes a drawing as a typed module that names its colors with the shared enum', () =>
   expect(gameDataModule(analysis)).toBe(
     [
       "import type { DrawingData } from '#source/drawing-data';",
@@ -49,5 +49,4 @@ test('writes a drawing as a typed module that names its colors with the shared e
       '} satisfies DrawingData;',
       '',
     ].join('\n'),
-  );
-});
+  ));

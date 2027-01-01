@@ -322,12 +322,12 @@ function drawWindows(drawing: Drawing): void {
       lineFill: Color.NONE,
       lineWidth: 5,
     });
-    const sill: Point[] = [];
+    const sillPoints: Point[] = [];
     for (let step = 0; step < 9; step += 1) {
-      sill.push([left - 10 + step * 11, 652]);
+      sillPoints.push([left - 10 + step * 11, 652]);
     }
     drawing.shape(
-      `${scallopsAlong(sill, 6, false)}${svgPath`L${right + 10} 664L${left - 10} 664Z`}`,
+      `${scallopsAlong(sillPoints, 6, false)}${svgPath`L${right + 10} 664L${left - 10} 664Z`}`,
       { colorWidth: 5, fill: Color.WHITE, lineWidth: 4.5 },
     );
   }

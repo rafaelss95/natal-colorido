@@ -6,17 +6,15 @@ import { bookCopy } from '#source/copy';
 const FRAME_OFFSET_IN_PIXELS = 10;
 const TAG_PAGE_COUNT = 2;
 
-test('draws the tag with cut top corners', () => {
+test('draws the tag with cut top corners', () =>
   expect(tagOutlinePath(0)).toBe(
     'M100.0 0.0 L480.0 0.0 L580.0 100.0 L580.0 800.0 L0.0 800.0 L0.0 100.0 Z',
-  );
-});
+  ));
 
-test('moves the cut corners inward along the diagonal for an inner frame', () => {
+test('moves the cut corners inward along the diagonal for an inner frame', () =>
   expect(tagOutlinePath(FRAME_OFFSET_IN_PIXELS)).toBe(
     'M104.1 10.0 L475.9 10.0 L570.0 104.1 L570.0 790.0 L10.0 790.0 L10.0 104.1 Z',
-  );
-});
+  ));
 
 test('fills one page with the main characters and one with their friends', () => {
   const pages = giftTagPages(assets);

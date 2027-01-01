@@ -17,24 +17,14 @@ class LoopPlayer {
   }
 
   follow(): void {
-    this.#video.addEventListener('click', () => {
-      this.#togglePlayback();
+    this.#video.addEventListener('click', () => this.#togglePlayback());
+    this.#video.addEventListener('pause', () => this.#showPlaybackState());
+    this.#video.addEventListener('play', () => this.#showPlaybackState());
+    this.#toggle.addEventListener('click', () => this.#togglePlayback());
+    const observer = new IntersectionObserver((entries) => this.#followVisibility(entries), {
+      root: scroller,
+      threshold: 0.4,
     });
-    this.#video.addEventListener('pause', () => {
-      this.#showPlaybackState();
-    });
-    this.#video.addEventListener('play', () => {
-      this.#showPlaybackState();
-    });
-    this.#toggle.addEventListener('click', () => {
-      this.#togglePlayback();
-    });
-    const observer = new IntersectionObserver(
-      (entries) => {
-        this.#followVisibility(entries);
-      },
-      { root: scroller, threshold: 0.4 },
-    );
     observer.observe(this.#video);
   }
 

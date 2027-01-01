@@ -130,12 +130,12 @@ export function drum(drawing: Drawing, options: DrumOptions): void {
       ],
     },
   );
-  const zigzag: string[] = [];
+  const zigzagPoints: string[] = [];
   for (let step = 0; step < 9; step += 1) {
     const zigzagY = baseY - height + (step % 2 === 0 ? height * 0.2 : height * 0.8);
-    zigzag.push(`${fixed(centerX - width / 2 + (width * step) / 8)} ${fixed(zigzagY)}`);
+    zigzagPoints.push(`${fixed(centerX - width / 2 + (width * step) / 8)} ${fixed(zigzagY)}`);
   }
-  drawing.line(`M${zigzag.join('L')}`, { color: Color.GOLD, colorWidth: 6, lineWidth: 4.5 });
+  drawing.line(`M${zigzagPoints.join('L')}`, { color: Color.GOLD, colorWidth: 6, lineWidth: 4.5 });
   drawing.shape(ellipse(centerX, baseY - height, width / 2, width * 0.14), {
     colorWidth: 6,
     fill: Color.WHITE,

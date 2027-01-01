@@ -14,14 +14,12 @@ function distanceRows(rows: ReadonlyArray<string>): ReadonlyArray<string> {
   );
 }
 
-test('measures the five by five chamfer distance to the nearest background pixel', () => {
+test('measures the five by five chamfer distance to the nearest background pixel', () =>
   expect(distanceRows(['011', '111', '111'])).toStrictEqual([
     '0 1 2',
     '1 1.4 2.1969',
     '2 2.1969 2.8',
-  ]);
-});
+  ]));
 
-test('treats the space outside the image as far away', () => {
-  expect(distanceRows(['111'])).toStrictEqual(['Infinity Infinity Infinity']);
-});
+test('treats the space outside the image as far away', () =>
+  expect(distanceRows(['111'])).toStrictEqual(['Infinity Infinity Infinity']));

@@ -21,14 +21,14 @@ export function santaHat(drawing: Drawing, options: SantaHatOptions): void {
       fill: Color.WHITE,
       shades: [{ fill: Color.ICING_SHADE, path: rightShade(brim, 0.3) }],
     });
-    const pompom = ellipsePoints({
+    const pompomPoints = ellipsePoints({
       centerX: 118,
       centerY: -44,
       count: 8,
       radiusX: 24,
       radiusY: 22,
     });
-    drawing.shape(scallopsAlong(pompom, 8), {
+    drawing.shape(scallopsAlong(pompomPoints, 8), {
       colorWidth: 5,
       fill: Color.WHITE,
       lineWidth: 4.5,

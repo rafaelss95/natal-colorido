@@ -37,7 +37,7 @@ export async function buildSheetSprite(sheetFolder: string, pose: SheetPose): Pr
   const scale = RENDER_WIDTH_IN_PIXELS / source.viewBox.width;
   const ink = belowThreshold(await renderSvgFile(filePath, RENDER_WIDTH_IN_PIXELS), INK_LIMIT);
   const regionLabels = rankedRegions(ink);
-  const shape = silhouette(ink, labelMask(regionLabels, ink, pose.background));
+  const shape = silhouette(ink, labelMask(regionLabels, ink, pose.backgroundLabels));
   const pathOf = (mask: Mask, epsilon: number, pixelScale: number): string =>
     maskPath(mask, {
       epsilon,
@@ -116,7 +116,7 @@ function silhouette(ink: Mask, background: Mask): Mask {
 type PathMaker = (mask: Mask, epsilon: number, pixelScale: number) => string;
 
 export type SheetPose = {
-  background: ReadonlyArray<number>;
+  backgroundLabels: ReadonlyArray<number>;
   regions: ReadonlyArray<SheetRegion>;
   source: string;
 };

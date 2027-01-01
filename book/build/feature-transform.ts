@@ -7,19 +7,19 @@ export function nearestFeaturePixels(isFeature: Uint8Array, size: GridSize): Int
   const nearest = new Int32Array(size.width * size.height).fill(-1);
   for (let row = 0; row < size.height; row += 1) {
     const line = { featureRows, row, width: size.width };
-    const envelope = envelopeOf(line);
-    const last = envelope.length - 1;
+    const envelopeColumns = envelopeOf(line);
+    const last = envelopeColumns.length - 1;
     if (last < 0) {
       continue;
     }
     let position = 0;
     for (let column = 0; column < size.width; column += 1) {
       position = closestPosition(
-        (candidate) => columnDistance(line, envelope[candidate] ?? 0, column),
+        (candidate) => columnDistance(line, envelopeColumns[candidate] ?? 0, column),
         last,
         position,
       );
-      const featureColumn = envelope[position] ?? 0;
+      const featureColumn = envelopeColumns[position] ?? 0;
       nearest[row * size.width + column] =
         (featureRows[row * size.width + featureColumn] ?? 0) * size.width + featureColumn;
     }
@@ -32,20 +32,25 @@ function columnDistance(line: FeatureLine, featureColumn: number, column: number
 }
 
 function envelopeOf(line: FeatureLine): ReadonlyArray<number> {
-  const envelope: number[] = [];
+  const envelopeColumns: number[] = [];
   for (let column = 0; column < line.width; column += 1) {
     if ((line.featureRows[line.row * line.width + column] ?? -1) < 0) {
       continue;
     }
     while (
-      envelope.length >= HIDDEN_CHECK_POINT_COUNT &&
-      isHidden(line, envelope.at(-HIDDEN_CHECK_POINT_COUNT) ?? 0, envelope.at(-1) ?? 0, column)
+      envelopeColumns.length >= HIDDEN_CHECK_POINT_COUNT &&
+      isHidden(
+        line,
+        envelopeColumns.at(-HIDDEN_CHECK_POINT_COUNT) ?? 0,
+        envelopeColumns.at(-1) ?? 0,
+        column,
+      )
     ) {
-      envelope.pop();
+      envelopeColumns.pop();
     }
-    envelope.push(column);
+    envelopeColumns.push(column);
   }
-  return envelope;
+  return envelopeColumns;
 }
 
 function closestPosition(

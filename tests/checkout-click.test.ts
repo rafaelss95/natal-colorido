@@ -57,14 +57,13 @@ test('the click carries its location and only the campaign and ad names', () => 
   });
 });
 
-test('a visit without campaign names sends only the location', () => {
+test('a visit without campaign names sends only the location', () =>
   expect(
     checkoutClickProperties(
       `${CHECKOUT_ADDRESS}?src=site&utm_campaign=%20`,
       CheckoutLocation.FINAL,
     ),
-  ).toStrictEqual({ checkout_location: CheckoutLocation.FINAL });
-});
+  ).toStrictEqual({ checkout_location: CheckoutLocation.FINAL }));
 
 test('the click event drops addresses, click ids, and person properties', () => {
   const event = {

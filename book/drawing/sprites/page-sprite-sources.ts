@@ -3,7 +3,7 @@ import { SpriteName } from '#drawing/sprites/sprite';
 export const pageSpriteSources = [
   {
     color: 'originals/characters/algodao-color.svg',
-    drop: [
+    droppedPatterns: [
       /<path d="M0 262 Q120 242 240 262 V300 H0 Z"[^>]*><\/path>/gsu,
       /<g stroke-width="2">(?:<line [^>]*\/>){3}<\/g>/gsu,
     ],

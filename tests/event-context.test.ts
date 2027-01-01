@@ -36,7 +36,7 @@ const androidTablet = {
   vendor: 'Google Inc.',
 } as const;
 
-test('an iPhone in the Instagram browser reads as the PostHog SDK reads it', () => {
+test('an iPhone in the Instagram browser reads as the PostHog SDK reads it', () =>
   expect(eventContext(iphone)).toStrictEqual({
     $browser: 'Mobile Safari',
     $browser_language: 'pt-BR',
@@ -56,8 +56,7 @@ test('an iPhone in the Instagram browser reads as the PostHog SDK reads it', () 
     $viewport_width: 393,
     $webview_app: 'Instagram',
     $webview_app_version: '389.0.0.36.84',
-  });
-});
+  }));
 
 test('every property of the context passes the filter that PostHog clicks go through', () => {
   const context = eventContext(iphone);
@@ -83,9 +82,8 @@ test('an Android tablet that asks for the desktop site still counts as a tablet'
   ).toMatchObject({ $device_type: 'Desktop' });
 });
 
-test('a Brave browser, which hides from the user agent, is named from its own hint', () => {
-  expect(eventContext({ ...androidTablet, isBrave: true })).toMatchObject({ $browser: 'Brave' });
-});
+test('a Brave browser, which hides from the user agent, is named from its own hint', () =>
+  expect(eventContext({ ...androidTablet, isBrave: true })).toMatchObject({ $browser: 'Brave' }));
 
 test('a value the browser does not give is left out instead of sent empty', () => {
   const context = eventContext({ ...iphone, language: '', userAgent: '', vendor: '' });

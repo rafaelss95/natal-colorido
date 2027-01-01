@@ -3,15 +3,14 @@ import { christmasClock } from '#source/christmas-clock';
 
 const CHRISTMAS_EVE_DAY_NUMBER = 24;
 
-test('the countdown runs on Brasilia time', () => {
+test('the countdown runs on Brasilia time', () =>
   expect(christmasClock(new Date('2026-12-15T15:00:00Z'))).toStrictEqual({
     christmasYearNumber: 2026,
     dayOfDecemberNumber: 15,
     isChristmas: false,
     isInSeason: true,
     remaining: { days: 9, hours: 12, minutes: 0, seconds: 0 },
-  });
-});
+  }));
 
 test('the day before Christmas lasts until midnight in Brasilia', () => {
   const eve = christmasClock(new Date('2026-12-25T02:30:15Z'));

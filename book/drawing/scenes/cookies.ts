@@ -85,11 +85,17 @@ export function drawCookies(): Drawing {
     colorWidth: 4,
     lineWidth: 3.5,
   });
-  const seal = ellipsePoints({ centerX: 548, centerY: 844, count: 6, radiusX: 12, radiusY: 12 });
-  drawing.shape(scallopsAlong(seal, 5), { colorWidth: 4, fill: Color.RED, lineWidth: 3.5 });
+  const sealPoints = ellipsePoints({
+    centerX: 548,
+    centerY: 844,
+    count: 6,
+    radiusX: 12,
+    radiusY: 12,
+  });
+  drawing.shape(scallopsAlong(sealPoints, 5), { colorWidth: 4, fill: Color.RED, lineWidth: 3.5 });
   for (const [centerX, centerY] of crumbs) {
-    const crumb = ellipsePoints({ centerX, centerY, count: 6, radiusX: 10, radiusY: 8 });
-    drawing.shape(scallopsAlong(crumb, 4), {
+    const crumbPoints = ellipsePoints({ centerX, centerY, count: 6, radiusX: 10, radiusY: 8 });
+    drawing.shape(scallopsAlong(crumbPoints, 4), {
       colorWidth: 4,
       fill: KitchenColor.CRUMB,
       lineWidth: 3.5,

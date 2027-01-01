@@ -77,7 +77,7 @@ export async function readFinishedColors(page: Page, part: PaintedLabel): Promis
   const paintSize = await page
     .locator('[data-part="game-paint"]')
     .evaluate((paint: HTMLCanvasElement) => ({ height: paint.height, width: paint.width }));
-  const pixel = await page.locator('[data-part="game-done-image"]').evaluate(
+  const pixelChannels = await page.locator('[data-part="game-done-image"]').evaluate(
     (done: HTMLCanvasElement, { column, paintHeight, paintWidth, row }) => {
       const centerDivisor = 2;
       const { height, width } = done;
@@ -96,11 +96,11 @@ export async function readFinishedColors(page: Page, part: PaintedLabel): Promis
       row: part.row,
     },
   );
-  if (pixel == null) {
+  if (pixelChannels == null) {
     throw new MissingPartError('finished picture');
   }
   return {
-    actual: colorChannels(pixel),
+    actual: colorChannels(pixelChannels),
     expected: colorChannels(dotColor.match(/\d+/gu)?.map(Number) ?? []),
   };
 }

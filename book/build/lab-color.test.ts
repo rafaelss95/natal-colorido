@@ -20,9 +20,8 @@ test('converts colors to eight bit Lab exactly like OpenCV', () => {
   });
 });
 
-test('truncates fractional channels before it converts them', () => {
-  expect(labColor({ blue: 45.9, green: 38.99, red: 227.5 })).toStrictEqual(labColor(red));
-});
+test('truncates fractional channels before it converts them', () =>
+  expect(labColor({ blue: 45.9, green: 38.99, red: 227.5 })).toStrictEqual(labColor(red)));
 
 test('measures the Euclidean distance between Lab colors', () => {
   expect(labDistance(red, white).toFixed(ROUNDED_DIGIT_COUNT)).toBe('96.670417');

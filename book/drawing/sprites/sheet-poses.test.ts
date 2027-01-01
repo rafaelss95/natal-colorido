@@ -61,10 +61,8 @@ function poseReferences(pose: string): ReadonlyArray<string> {
   return key == null ? [`'${pose}'`] : [`'${pose}'`, `SpriteName.${key}`];
 }
 
-test('every colored pose reads a file of the character sheet', () => {
-  expect(missingSources()).toStrictEqual([]);
-});
+test('every colored pose reads a file of the character sheet', () =>
+  expect(missingSources()).toStrictEqual([]));
 
-test('every pose of the character sheet is drawn by a page or a piece of the kit', () => {
-  expect(leftoverPoses()).toStrictEqual([]);
-});
+test('every pose of the character sheet is drawn by a page or a piece of the kit', () =>
+  expect(leftoverPoses()).toStrictEqual([]));

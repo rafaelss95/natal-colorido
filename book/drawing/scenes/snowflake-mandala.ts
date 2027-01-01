@@ -30,13 +30,13 @@ export function drawSnowflakeMandala(): Drawing {
     lineWidth: 5,
   });
   for (let index = 0; index < 24; index += 1) {
-    drawing.group({ left: CENTER_X, rotation: index * 15, top: CENTER_Y }, () => {
+    drawing.group({ left: CENTER_X, rotation: index * 15, top: CENTER_Y }, () =>
       drawing.shape(circle(0, -318, 10), {
         colorWidth: 4,
         fill: index % 2 === 1 ? Color.BLUE : Color.GOLD,
         lineWidth: 3.5,
-      });
-    });
+      }),
+    );
   }
   drawing.shape(circle(CENTER_X, CENTER_Y, 300), {
     colorWidth: 6,
@@ -44,9 +44,9 @@ export function drawSnowflakeMandala(): Drawing {
     lineWidth: 5,
   });
   for (let index = 0; index < 6; index += 1) {
-    drawing.group({ left: CENTER_X, rotation: index * 60, top: CENTER_Y }, () => {
-      drawSpoke(drawing);
-    });
+    drawing.group({ left: CENTER_X, rotation: index * 60, top: CENTER_Y }, () =>
+      drawSpoke(drawing),
+    );
   }
   for (let index = 0; index < 6; index += 1) {
     drawing.group({ left: CENTER_X, rotation: index * 60 + 30, top: CENTER_Y }, () => {

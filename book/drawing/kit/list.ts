@@ -11,11 +11,11 @@ export function itemAt<T>(items: ReadonlyArray<T>, index: number): T {
 }
 
 export function pairs<T>(items: ReadonlyArray<T>): ReadonlyArray<ItemPair<T>> {
-  const result: ItemPair<T>[] = [];
+  const neighbors: ItemPair<T>[] = [];
   for (let index = 1; index < items.length; index += 1) {
-    result.push([itemAt(items, index - 1), itemAt(items, index)]);
+    neighbors.push([itemAt(items, index - 1), itemAt(items, index)]);
   }
-  return result;
+  return neighbors;
 }
 
 export type ItemPair<T> = readonly [T, T];

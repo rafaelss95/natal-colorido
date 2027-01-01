@@ -9,9 +9,8 @@ test('a script hash is the base64 SHA-256 that a content security policy expects
   );
 });
 
-test('the dev server serves a script as written', () => {
-  expect(servedInlineScript(READABLE_SCRIPT)).toBe(READABLE_SCRIPT);
-});
+test('the dev server serves a script as written', () =>
+  expect(servedInlineScript(READABLE_SCRIPT)).toBe(READABLE_SCRIPT));
 
 test('a built page serves every inline script compacted', async () => {
   vi.stubEnv('PROD', true);

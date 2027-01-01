@@ -85,12 +85,10 @@ const icons = [
   AdventIcon.BIG_STAR,
 ] as const;
 const iconPainters: Record<AdventIcon, IconPainter> = {
-  [AdventIcon.BALL]: (drawing, { centerX, centerY }) => {
-    ball(drawing, { centerX, centerY, fill: Color.PURPLE, radius: 34, shade: Color.PURPLE_SHADE });
-  },
-  [AdventIcon.BELL]: (drawing, { centerX, centerY }) => {
-    bell(drawing, { centerX, centerY: centerY + 4, size: 0.42 });
-  },
+  [AdventIcon.BALL]: (drawing, { centerX, centerY }) =>
+    ball(drawing, { centerX, centerY, fill: Color.PURPLE, radius: 34, shade: Color.PURPLE_SHADE }),
+  [AdventIcon.BELL]: (drawing, { centerX, centerY }) =>
+    bell(drawing, { centerX, centerY: centerY + 4, size: 0.42 }),
   [AdventIcon.BIG_STAR]: (drawing, { centerX, centerY }) => {
     drawing.shape(star(centerX, centerY, 40, 17), {
       colorWidth: 5,
@@ -99,10 +97,9 @@ const iconPainters: Record<AdventIcon, IconPainter> = {
     });
     sparkleStar(drawing, { centerX: centerX + 40, centerY: centerY - 34, size: 9 });
   },
-  [AdventIcon.BIRD]: (drawing, { centerX, centerY }) => {
-    bird(drawing, { centerX, centerY, fill: Color.RED, shade: Color.RED_SHADE, size: 0.62 });
-  },
-  [AdventIcon.CANDLE]: (drawing, { centerX, centerY }) => {
+  [AdventIcon.BIRD]: (drawing, { centerX, centerY }) =>
+    bird(drawing, { centerX, centerY, fill: Color.RED, shade: Color.RED_SHADE, size: 0.62 }),
+  [AdventIcon.CANDLE]: (drawing, { centerX, centerY }) =>
     candle(drawing, {
       baseY: centerY + 48,
       centerX,
@@ -110,26 +107,21 @@ const iconPainters: Record<AdventIcon, IconPainter> = {
       height: 52,
       shade: Color.RED_SHADE,
       width: 24,
-    });
-  },
-  [AdventIcon.CANE]: (drawing, { centerX, centerY }) => {
+    }),
+  [AdventIcon.CANE]: (drawing, { centerX, centerY }) =>
     candyCane(drawing, {
       bottom: centerY + 46,
       left: centerX - 10,
       thickness: 12,
       top: centerY - 44,
-    });
-  },
-  [AdventIcon.CLOUD]: (drawing, { centerX, centerY }) => {
-    cloud(drawing, { centerX, centerY, width: 90 });
-  },
-  [AdventIcon.COOKIE]: (drawing, { centerX, centerY }) => {
-    gingerbread(drawing, { centerX, size: 0.48, top: centerY - 44 });
-  },
-  [AdventIcon.DRUM]: (drawing, { centerX, centerY }) => {
-    drum(drawing, { baseY: centerY + 34, centerX, height: 44, width: 64 });
-  },
-  [AdventIcon.GIFT]: (drawing, { centerX, centerY }) => {
+    }),
+  [AdventIcon.CLOUD]: (drawing, { centerX, centerY }) =>
+    cloud(drawing, { centerX, centerY, width: 90 }),
+  [AdventIcon.COOKIE]: (drawing, { centerX, centerY }) =>
+    gingerbread(drawing, { centerX, size: 0.48, top: centerY - 44 }),
+  [AdventIcon.DRUM]: (drawing, { centerX, centerY }) =>
+    drum(drawing, { baseY: centerY + 34, centerX, height: 44, width: 64 }),
+  [AdventIcon.GIFT]: (drawing, { centerX, centerY }) =>
     gift(drawing, {
       fill: Color.RED,
       height: 58,
@@ -137,24 +129,19 @@ const iconPainters: Record<AdventIcon, IconPainter> = {
       shade: Color.RED_SHADE,
       top: centerY - 26,
       width: 64,
-    });
-  },
-  [AdventIcon.HAT]: (drawing, { centerX, centerY }) => {
-    santaHat(drawing, { brimY: centerY + 24, centerX: centerX - 6, tilt: -8, width: 92 });
-  },
-  [AdventIcon.HEART]: (drawing, { centerX, centerY }) => {
+    }),
+  [AdventIcon.HAT]: (drawing, { centerX, centerY }) =>
+    santaHat(drawing, { brimY: centerY + 24, centerX: centerX - 6, tilt: -8, width: 92 }),
+  [AdventIcon.HEART]: (drawing, { centerX, centerY }) =>
     drawing.shape(
       svgPath`M${centerX} ${centerY + 30}C${centerX - 60} ${centerY - 4} ${centerX - 30} ${centerY - 50} ${centerX} ${centerY - 20}C${centerX + 30} ${centerY - 50} ${centerX + 60} ${centerY - 4} ${centerX} ${centerY + 30}Z`,
       { colorWidth: 6, fill: Color.RED, lineWidth: 5 },
-    );
-  },
-  [AdventIcon.HOLLY]: (drawing, { centerX, centerY }) => {
-    holly(drawing, { centerX, centerY, size: 0.9 });
-  },
-  [AdventIcon.LAMP]: (drawing, { centerX, centerY }) => {
-    lampPost(drawing, { baseY: centerY + 50, centerX, height: 30 });
-  },
-  [AdventIcon.LOLLIPOP]: (drawing, { centerX, centerY }) => {
+    ),
+  [AdventIcon.HOLLY]: (drawing, { centerX, centerY }) =>
+    holly(drawing, { centerX, centerY, size: 0.9 }),
+  [AdventIcon.LAMP]: (drawing, { centerX, centerY }) =>
+    lampPost(drawing, { baseY: centerY + 50, centerX, height: 30 }),
+  [AdventIcon.LOLLIPOP]: (drawing, { centerX, centerY }) =>
     lollipop(drawing, {
       centerX,
       centerY: centerY - 12,
@@ -162,9 +149,8 @@ const iconPainters: Record<AdventIcon, IconPainter> = {
       radius: 28,
       shade: Color.WHITE,
       stickBottom: centerY + 50,
-    });
-  },
-  [AdventIcon.MITTEN]: (drawing, { centerX, centerY }) => {
+    }),
+  [AdventIcon.MITTEN]: (drawing, { centerX, centerY }) =>
     drawing.group({ left: centerX - 10, scale: 0.48, top: centerY - 46 }, () => {
       drawing.shape(
         'M-40 30L-40 120C-40 160 -10 180 20 180C50 180 70 160 70 120L70 60C80 50 96 50 98 66C100 90 86 110 70 116L70 30Z',
@@ -173,21 +159,18 @@ const iconPainters: Record<AdventIcon, IconPainter> = {
       drawing.shape(rectangle({ height: 40, left: -48, top: 0, width: 126 }, 0.4), {
         fill: Color.WHITE,
       });
-    });
-  },
-  [AdventIcon.MOON]: (drawing, { centerX, centerY }) => {
-    moon(drawing, { centerX, centerY, radius: 36 });
-  },
-  [AdventIcon.MUG]: (drawing, { centerX, centerY }) => {
+    }),
+  [AdventIcon.MOON]: (drawing, { centerX, centerY }) =>
+    moon(drawing, { centerX, centerY, radius: 36 }),
+  [AdventIcon.MUG]: (drawing, { centerX, centerY }) =>
     mug(drawing, {
       baseY: centerY + 42,
       centerX: centerX - 6,
       fill: Color.GREEN,
       shade: Color.GREEN_SHADE,
       size: 0.34,
-    });
-  },
-  [AdventIcon.ORNAMENT]: (drawing, { centerX, centerY }) => {
+    }),
+  [AdventIcon.ORNAMENT]: (drawing, { centerX, centerY }) =>
     ornament(drawing, {
       centerX,
       centerY: centerY + 10,
@@ -195,19 +178,16 @@ const iconPainters: Record<AdventIcon, IconPainter> = {
       pattern: OrnamentPattern.BAND,
       radius: 30,
       shade: Color.BLUE_SHADE,
-    });
-  },
-  [AdventIcon.SNOWFLAKE]: (drawing, { centerX, centerY }) => {
-    snowflake(drawing, { centerX, centerY, size: 36, strokeWidth: 6 });
-  },
-  [AdventIcon.STAR]: (drawing, { centerX, centerY }) => {
+    }),
+  [AdventIcon.SNOWFLAKE]: (drawing, { centerX, centerY }) =>
+    snowflake(drawing, { centerX, centerY, size: 36, strokeWidth: 6 }),
+  [AdventIcon.STAR]: (drawing, { centerX, centerY }) =>
     drawing.shape(star(centerX, centerY, 34, 15), {
       colorWidth: 5,
       fill: Color.GOLD,
       lineWidth: 4.5,
-    });
-  },
-  [AdventIcon.STOCKING]: (drawing, { centerX, centerY }) => {
+    }),
+  [AdventIcon.STOCKING]: (drawing, { centerX, centerY }) =>
     drawing.group({ left: centerX, scale: 0.27, top: centerY - 44 }, () => {
       drawing.shape(
         'M-60 30L-60 200C-60 230 -80 250 -100 262C-130 280 -120 320 -80 320L20 300C60 290 70 260 70 230L70 30Z',
@@ -216,14 +196,11 @@ const iconPainters: Record<AdventIcon, IconPainter> = {
       drawing.shape(rectangle({ height: 50, left: -74, top: 0, width: 156 }, 0.3), {
         fill: Color.WHITE,
       });
-    });
-  },
-  [AdventIcon.TEDDY]: (drawing, { centerX, centerY }) => {
-    teddy(drawing, { baseY: centerY + 50, centerX, size: 0.26 });
-  },
-  [AdventIcon.TREE]: (drawing, { centerX, centerY }) => {
-    pine(drawing, { baseY: centerY + 44, centerX, height: 96, width: 54 });
-  },
+    }),
+  [AdventIcon.TEDDY]: (drawing, { centerX, centerY }) =>
+    teddy(drawing, { baseY: centerY + 50, centerX, size: 0.26 }),
+  [AdventIcon.TREE]: (drawing, { centerX, centerY }) =>
+    pine(drawing, { baseY: centerY + 44, centerX, height: 96, width: 54 }),
 };
 
 export function drawBonusAdvent(): Drawing {

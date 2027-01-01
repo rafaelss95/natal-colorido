@@ -44,6 +44,5 @@ test('choice draws with rejection sampling like Python', () => {
   expect(picks).toStrictEqual(['seven', 'six', 'seven', 'five', 'five']);
 });
 
-test('choice rejects an empty list', () => {
-  expect(() => new PythonRandom(SEQUENCE_SEED).choice([])).toThrow(RangeError);
-});
+test('choice rejects an empty list', () =>
+  expect(() => new PythonRandom(SEQUENCE_SEED).choice([])).toThrow(RangeError));

@@ -28,9 +28,7 @@ export function drawBonusCertificate(sprites: SpriteSource): Drawing {
   for (const side of [-1, 1] as const) {
     candyCane(drawing, { bottom: 300, isFlipped: side > 0, left: 360 + side * 300, top: 80 });
   }
-  drawing.group({ left: 360, scale: 0.92, top: 190 }, () => {
-    drawMedal(drawing);
-  });
+  drawing.group({ left: 360, scale: 0.92, top: 190 }, () => drawMedal(drawing));
   drawing.line('M140 600L580 600', { colorWidth: 4, lineWidth: 3.5 });
   for (const hollyX of [110, 610] as const) {
     holly(drawing, { centerX: hollyX, centerY: 450, size: 0.8 });
@@ -60,8 +58,14 @@ function drawMedal(drawing: Drawing): void {
       },
     );
   }
-  const rosette = ellipsePoints({ centerX: 0, centerY: 0, count: 16, radiusX: 90, radiusY: 90 });
-  drawing.shape(scallopsAlong(rosette, 14), {
+  const rosettePoints = ellipsePoints({
+    centerX: 0,
+    centerY: 0,
+    count: 16,
+    radiusX: 90,
+    radiusY: 90,
+  });
+  drawing.shape(scallopsAlong(rosettePoints, 14), {
     fill: Color.GOLD,
     shades: [{ fill: Color.GOLD_SHADE, path: circle(10, 10, 92) }],
   });

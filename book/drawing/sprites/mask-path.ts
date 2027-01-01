@@ -8,11 +8,11 @@ const COORDINATE_DIGIT_COUNT = 2;
 
 export function maskPath(mask: Mask, options: MaskPathOptions): string {
   const parts: string[] = [];
-  for (const contour of findContours(mask, options.mode)) {
-    if (contourArea(contour) < options.minimumArea) {
+  for (const contourPoints of findContours(mask, options.mode)) {
+    if (contourArea(contourPoints) < options.minimumArea) {
       continue;
     }
-    const points = approximatePolygon(contour, options.epsilon).map(({ column, row }) => {
+    const points = approximatePolygon(contourPoints, options.epsilon).map(({ column, row }) => {
       const pointX = formatFixed(column / options.scale + options.offsetX, COORDINATE_DIGIT_COUNT);
       const pointY = formatFixed(row / options.scale + options.offsetY, COORDINATE_DIGIT_COUNT);
       return `${pointX} ${pointY}`;

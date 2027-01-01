@@ -60,13 +60,7 @@ export function startSessionReplay(): void {
     startWhenIdle(start);
     return;
   }
-  addEventListener(
-    'load',
-    () => {
-      startWhenIdle(start);
-    },
-    { once: true },
-  );
+  addEventListener('load', () => startWhenIdle(start), { once: true });
 }
 
 async function startRecording({ apiHost, projectKey }: SessionReplay): Promise<void> {

@@ -40,8 +40,7 @@ test('the page view script reads a numeric id and ignores anything else', () => 
   expect(script.indexOf(refusedCheck)).toBeLessThan(script.indexOf('\n  start();\n'));
 });
 
-test('a refusal before the page is ready keeps the shop events from starting', () => {
+test('a refusal before the page is ready keeps the shop events from starting', () =>
   expect(metaPixelScript(SAMPLE_IDENTIFIER)).toContain(
     'if (isHalted || shopElement() == null) return;',
-  );
-});
+  ));

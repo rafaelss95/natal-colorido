@@ -45,8 +45,7 @@ test('signs as Crispim, the Santa Claus of the book', () => {
   expect(html).toContain('data-part="signature-swash"');
 });
 
-test('wraps a piece in a dashed cut line', () => {
+test('wraps a piece in a dashed cut line', () =>
   expect(cutFrameHtml('<div>card</div>')).toBe(
     '<div class="cut-frame" data-part="cut-frame"><div>card</div></div>',
-  );
-});
+  ));

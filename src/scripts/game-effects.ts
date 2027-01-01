@@ -66,9 +66,7 @@ export function showRipple(clientX: number, clientY: number, color: string): voi
   ripple.style.left = pixels(clientX - bounds.left);
   ripple.style.top = pixels(clientY - bounds.top);
   ripple.style.setProperty('--swatch-color', color);
-  ripple.addEventListener('animationend', () => {
-    ripple.remove();
-  });
+  ripple.addEventListener('animationend', () => ripple.remove());
   stage.append(ripple);
 }
 

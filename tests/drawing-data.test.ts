@@ -24,6 +24,5 @@ test('numbers only the colors that have a labeled region, one after another', ()
   ]);
 });
 
-test('shows no color when no region has a label', () => {
-  expect(shownColorNumbers(palette, [{ label: null, number: 3 }]).size).toBe(0);
-});
+test('shows no color when no region has a label', () =>
+  expect(shownColorNumbers(palette, [{ label: null, number: 3 }]).size).toBe(0));

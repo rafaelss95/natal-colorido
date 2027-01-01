@@ -28,7 +28,7 @@ import { PRODUCTION_URL } from '#source/site-address';
 
 const PICTURE_PAGE_DRAWING_COUNT = 12;
 const coverStars = [{ column: 96, radius: 3, row: 46 }, ...bookCoverStars] as const;
-const howToCards = [
+const instructionCards = [
   {
     items: [
       bookCopy.text.bookHowToPrintSheet,
@@ -104,7 +104,9 @@ export function gameSheet(assets: BookAssets): string {
 }
 
 export function howToSheet(): string {
-  const cards = howToCards.map(({ items, title }) => howToCardHtml(title, bulletListHtml(items)));
+  const cards = instructionCards.map(({ items, title }) =>
+    howToCardHtml(title, bulletListHtml(items)),
+  );
   const bookHowToTitleHtml = escapeHtml(bookCopy.text.bookHowToTitle);
   const bookHowToIntroHtml = escapeHtml(bookHowToIntro(gameDrawings.length));
   const bookHowToLevelTitleHtml = howToCardHtml(
@@ -144,8 +146,8 @@ export function pictureSheets(
   );
   const heading = `<h2 class="page-heading">${escapeHtml(title)}</h2><p class="intro-small">${escapeHtml(intro)}</p>`;
   const sheets = pageGroups(cells, PICTURE_PAGE_DRAWING_COUNT).map(
-    (page) =>
-      `<section class="sheet text-sheet">${heading}<div class="idea-grid">${page.join('')}</div></section>`,
+    (pageCells) =>
+      `<section class="sheet text-sheet">${heading}<div class="idea-grid">${pageCells.join('')}</div></section>`,
   );
   return sheets.join('');
 }
