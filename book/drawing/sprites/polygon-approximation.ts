@@ -88,7 +88,10 @@ function farthestSplit(contourPoints: Contour, squaredEpsilon: number): Farthest
   return { farthestOffset, isWithinEpsilon, position, start };
 }
 
-function simplifiedPoints(contourPoints: Contour, squaredEpsilon: number): PixelPoint[] {
+function simplifiedPoints(
+  contourPoints: Contour,
+  squaredEpsilon: number,
+): ReadonlyArray<PixelPoint> {
   const count = contourPoints.length;
   const kept: PixelPoint[] = [];
   const stack: SliceRange[] = [];
