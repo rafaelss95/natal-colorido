@@ -173,13 +173,14 @@ async function paintDrawing(recording: FrameRecorder): Promise<void> {
   if (bounds == null) {
     throw new HiddenDrawingError();
   }
+  const regionsByNumber = Map.groupBy(drawingData.regions, ({ number }) => number);
   for (const number of shownColorNumbers(drawingData.palette, drawingData.regions).keys()) {
     await page
       .locator(`[data-part="game-number-swatches"] [data-number="${String(number)}"]`)
       .tap();
     await waitForRelease(page);
     await recording.film(COLOR_PAUSE_IN_MILLISECONDS);
-    for (const { label } of drawingData.regions.filter((region) => region.number === number)) {
+    for (const { label } of regionsByNumber.get(number) ?? []) {
       if (label == null) {
         continue;
       }
